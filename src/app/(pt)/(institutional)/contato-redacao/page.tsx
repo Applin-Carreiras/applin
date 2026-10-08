@@ -1,8 +1,25 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://applin.com.br'),
   title: 'Contato da Redação | Applin Notícias',
   description: 'Canal oficial de atendimento a assessorias, órgãos e leitores.',
+  alternates: { canonical: 'https://applin.com.br/contato-redacao' },
+  openGraph: {
+    title: 'Contato da Redação | Applin Notícias',
+    description: 'Canal oficial de atendimento a assessorias, órgãos e leitores.',
+    url: 'https://applin.com.br/contato-redacao',
+    type: 'website',
+    siteName: 'Applin',
+    locale: 'pt_BR',
+    images: [{ url: 'https://applin.com.br/opengraph-image', width: 1200, height: 630, alt: 'Contato da Redação | Applin Notícias' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contato da Redação | Applin Notícias',
+    description: 'Canal oficial de atendimento a assessorias, órgãos e leitores.',
+    images: ['https://applin.com.br/opengraph-image'],
+  },
   robots: {
     index: true,
     follow: true,

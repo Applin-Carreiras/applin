@@ -105,7 +105,7 @@ export async function fetchRemoteArticlesList(options?: {
       method: "POST",
       headers,
       body: JSON.stringify({
-        limit: options?.limit ?? 100,
+        limit: options?.limit ?? 200,
         offset: options?.offset ?? 0,
         cluster: options?.cluster,
         category: options?.category,
@@ -151,6 +151,9 @@ export function mapRemoteListItemToBlogPost(
     localFallback?.updatedAt ||
     new Date().toISOString();
 
+  const rawCluster = item.cluster ? item.cluster.trim().toLowerCase() : undefined;
+  const cluster = (rawCluster as BlogCluster) || localFallback?.cluster || "carreira";
+
   return {
     articleId: (localFallback?.articleId || item.slug) as BlogPost["articleId"],
     slug: item.slug as BlogPostSlug,
@@ -163,7 +166,7 @@ export function mapRemoteListItemToBlogPost(
     excerpt:
       item.excerpt || localFallback?.excerpt || item.description || item.title,
     category: item.category || localFallback?.category || "Carreira & Nichos",
-    cluster: (item.cluster as BlogCluster) || localFallback?.cluster || "carreira",
+    cluster,
     searchIntent: localFallback?.searchIntent || "informational",
     primaryQuestion: localFallback?.primaryQuestion || item.title,
     locale: "pt-BR",

@@ -3,7 +3,7 @@ import HeroFeatureSection from "@/components/editorial/HeroFeatureSection";
 import RecentPublicationsSection from "@/components/editorial/RecentPublicationsSection";
 import SecondaryArticlesGrid from "@/components/editorial/SecondaryArticlesGrid";
 import ThemeSection from "@/components/editorial/ThemeSection";
-import { type BlogRegistryPost } from "@/lib/editorial/registry";
+import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { buildNewsEditorialData } from "@/lib/editorial/homeData";
 
@@ -21,11 +21,13 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Applin',
     locale: 'pt_BR',
+    images: [{ url: 'https://applin.com.br/opengraph-image', width: 1200, height: 630, alt: 'Notícias | Applin' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Notícias | Applin',
     description: 'Acompanhe as últimas notícias sobre recrutamento, currículo e mercado de trabalho.',
+    images: ['https://applin.com.br/opengraph-image'],
   },
   robots: {
     index: true,
@@ -46,7 +48,13 @@ const sectionTitles: Record<string, string> = {
 const sectionOrder = ["curriculo", "carreira", "emprego", "profissoes", "mercado-de-trabalho"];
 
 export default async function NewsHubPage() {
-  const livePosts = (await fetchLiveEditorialPosts()) as readonly BlogRegistryPost[];
+  let livePosts: readonly BlogRegistryPost[];
+  try {
+    livePosts = (await fetchLiveEditorialPosts()) as readonly BlogRegistryPost[];
+  } catch (err) {
+    console.warn("[NewsHubPage] Fallback para registro local:", err);
+    livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
+  }
   const data = buildNewsEditorialData(livePosts);
 
   const jsonLd = {

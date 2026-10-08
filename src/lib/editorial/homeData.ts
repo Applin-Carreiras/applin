@@ -25,10 +25,14 @@ interface EditorialSelectionFields {
   contentRole?: string;
 }
 
+function parseArticleDate(article: BlogRegistryPost): number {
+  return Date.parse(article.updatedAt || article.publishedAt || "") || 0;
+}
+
 export function buildHomeEditorialData(articles: readonly BlogRegistryPost[]): HomeEditorialData {
   const sorted = articles
     .filter((article) => article.status === "published" && article.locale === "pt-BR" && article.type !== "news")
-    .toSorted((first, second) => Date.parse(second.updatedAt) - Date.parse(first.updatedAt));
+    .toSorted((first, second) => parseArticleDate(second) - parseArticleDate(first));
   const selectionFields = (article: BlogRegistryPost) => article as BlogRegistryPost & EditorialSelectionFields;
   const featured = sorted.find((article) => selectionFields(article).editorial?.priority === "A")
     ?? sorted.find((article) => selectionFields(article).contentRole === "pillar")
@@ -37,7 +41,7 @@ export function buildHomeEditorialData(articles: readonly BlogRegistryPost[]): H
   const secondary = sorted.filter((article) => article !== featured).slice(0, 3);
   const byTheme: Record<string, BlogRegistryPost[]> = {};
   for (const article of sorted) {
-    const section = getBlogHubForCluster(article.cluster).id;
+    const section = getBlogHubForCluster(article.cluster)?.id;
     if (section && (byTheme[section]?.length ?? 0) < 6) {
       (byTheme[section] ??= []).push(article);
     }
@@ -54,7 +58,7 @@ export function buildHomeEditorialData(articles: readonly BlogRegistryPost[]): H
 export function buildNewsEditorialData(articles: readonly BlogRegistryPost[]): HomeEditorialData {
   const sorted = articles
     .filter((article) => article.status === "published" && article.locale === "pt-BR" && article.type === "news")
-    .toSorted((first, second) => Date.parse(second.updatedAt) - Date.parse(first.updatedAt));
+    .toSorted((first, second) => parseArticleDate(second) - parseArticleDate(first));
   const selectionFields = (article: BlogRegistryPost) => article as BlogRegistryPost & EditorialSelectionFields;
   const featured = sorted.find((article) => selectionFields(article).editorial?.priority === "A")
     ?? sorted.find((article) => selectionFields(article).contentRole === "pillar")
@@ -71,7 +75,7 @@ export function buildNewsEditorialData(articles: readonly BlogRegistryPost[]): H
 
   const byTheme: Record<string, BlogRegistryPost[]> = {};
   for (const article of remaining) {
-    const section = getBlogHubForCluster(article.cluster).id;
+    const section = getBlogHubForCluster(article.cluster)?.id;
     if (section && (byTheme[section]?.length ?? 0) < 6) {
       (byTheme[section] ??= []).push(article);
     }
