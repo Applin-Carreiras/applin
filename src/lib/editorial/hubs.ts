@@ -83,22 +83,36 @@ export const BLOG_HUBS: readonly BlogHub[] = [
 
 export const BLOG_HUB_BY_ID = Object.fromEntries(BLOG_HUBS.map((hub) => [hub.id, hub])) as Record<BlogHubId, BlogHub>;
 
-export const CLUSTER_TO_HUB: Record<BlogCluster, BlogHubId> = {
+export const CLUSTER_TO_HUB: Record<string, BlogHubId> = {
   "ats-fundamentos": "curriculo",
   "formatacao-legibilidade": "curriculo",
   "palavras-chave": "curriculo",
+  curriculo: "curriculo",
   "plataformas-recrutamento": "emprego",
+  emprego: "emprego",
   carreira: "carreira",
+  tecnologia: "carreira",
   "profissoes-oficios": "profissoes",
+  profissoes: "profissoes",
   "profissionais-50-plus": "mercado-de-trabalho",
   "experiencia-informal-autonomo": "mercado-de-trabalho",
   "retorno-mercado": "mercado-de-trabalho",
+  mercado: "mercado-de-trabalho",
+  "mercado-de-trabalho": "mercado-de-trabalho",
 };
 
 export function getBlogHubById(id: string): BlogHub | undefined {
   return BLOG_HUB_BY_ID[id as BlogHubId];
 }
 
-export function getBlogHubForCluster(cluster: BlogCluster): BlogHub {
-  return BLOG_HUB_BY_ID[CLUSTER_TO_HUB[cluster]];
+export function getBlogHubForCluster(cluster?: string | null): BlogHub {
+  if (!cluster) {
+    return BLOG_HUB_BY_ID["carreira"];
+  }
+  const key = cluster.trim().toLowerCase();
+  const hubId = CLUSTER_TO_HUB[key];
+  if (hubId && BLOG_HUB_BY_ID[hubId]) {
+    return BLOG_HUB_BY_ID[hubId];
+  }
+  return BLOG_HUB_BY_ID["carreira"];
 }

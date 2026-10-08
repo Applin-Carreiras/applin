@@ -24,8 +24,9 @@ describe("blog performance safeguards", () => {
     expect(posts.every((post) => post.slug && post.articleId)).toBe(true);
   });
 
-  it("includes every published article in the sitemap", () => {
-    const urls = new Set(sitemap().map((entry) => entry.url));
+  it("includes every published article in the sitemap", async () => {
+    const entries = await sitemap();
+    const urls = new Set(entries.map((entry) => entry.url));
     const missing = blogPostsFromRegistry
       .filter((post) => post.status === "published")
       .filter((post) => !urls.has(post.type === "news" ? `https://applin.com.br/noticias/${post.slug}` : `https://applin.com.br/blog/${post.slug}`));

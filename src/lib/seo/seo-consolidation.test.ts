@@ -16,8 +16,8 @@ describe("consolidação SEO PT-BR", () => {
     }), propertyOptions);
   });
 
-  it("gera somente URLs canônicas permitidas no sitemap", () => {
-    const entries = sitemap();
+  it("gera somente URLs canônicas permitidas no sitemap", async () => {
+    const entries = await sitemap();
     expect(entries.length).toBeLessThanOrEqual(1000);
     expect(new Set(entries.map(({ url }) => url)).size).toBe(entries.length);
     fc.assert(fc.property(fc.constantFrom(...entries), ({ url }) => {

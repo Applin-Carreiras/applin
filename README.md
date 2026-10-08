@@ -1,6 +1,6 @@
 # Applin — Modern Career Platform & AI Frontend
 
-[![CI Validation](https://github.com/genildoburgos/applin/actions/workflows/ci.yml/badge.svg)](https://github.com/genildoburgos/applin/actions/workflows/ci.yml)
+[![Front SEO CI](https://github.com/genildoburgos/applin/actions/workflows/applin-ci.yml/badge.svg)](https://github.com/genildoburgos/applin/actions/workflows/applin-ci.yml)
 [![Semantic Release](https://github.com/genildoburgos/applin/actions/workflows/release.yml/badge.svg)](https://github.com/genildoburgos/applin/actions/workflows/release.yml)
 [![RAG Ingest](https://github.com/genildoburgos/applin/actions/workflows/rag-ingest.yml/badge.svg)](https://github.com/genildoburgos/applin/actions/workflows/rag-ingest.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -102,20 +102,17 @@ npm run validate:redirects
 
 O repositório possui esteiras automatizadas de alta confiabilidade via GitHub Actions:
 
-1. **`ci.yml` (Integração Contínua):**
-   - Dispara em push ou pull request nas branches `main` e `developer`.
-   - Executa instalação limpa (`npm ci`), verificação de tipos (`tsc`), checagem do registro editorial, validações de SEO e execução da suíte de testes do Vitest.
+1. **`applin-ci.yml` (Front SEO CI — Validação, Docker Push & Deploy VPS):**
+   - Dispara em push ou pull request nas branches `main` e `developer`, ou via `workflow_dispatch`.
+   - Executa instalação limpa (`npm ci`), verificação de tipos (`tsc`), checagem do registro editorial, validações de SEO, links, redirects e suíte de testes Vitest.
+   - Ao comitar na `main` (ou via dispatch com `deploy: true`), executa o build da imagem Docker otimizada multi-stage e envia para o Docker Hub (`latest` e `sha-<hash>`).
+   - Conecta via SSH na VPS (suportando tanto autenticação por senha `VPS_PASSWORD` quanto por chave `VPS_SSH_KEY`) e atualiza o serviço do Docker Compose de forma atômica e resiliente.
 
 2. **`release.yml` (Controle de Release Semântico):**
-   - Dispara automaticamente a cada merge na branch `main` ou via `workflow_dispatch`.
-   - Avalia as mensagens de commits desde a última tag (padrão *Conventional Commits*).
-   - Determina se deve incrementar **PATCH**, **MINOR** ou **MAJOR** e gera a release no GitHub com release notes contextuais.
+   - Dispara a cada merge na branch `main` ou via `workflow_dispatch`.
+   - Avalia o histórico de commits (*Conventional Commits*) desde a tag anterior para calcular versionamento semântico (PATCH, MINOR, MAJOR) e publica a release no GitHub.
 
-3. **`deploy.yml` (Deploy Contínuo):**
-   - Cria a imagem Docker otimizada multi-stage e envia para o Docker Hub (`latest` e `sha-<hash>`).
-   - Conecta via SSH na VPS e atualiza o serviço do Docker Compose de forma atômica e resiliente.
-
-4. **`rag-ingest.yml` (Ingestão Semântica RAG):**
+3. **`rag-ingest.yml` (Ingestão Semântica RAG):**
    - Dispara a cada alteração no conteúdo editorial (`src/content/blog/**`) ou sob demanda.
    - Executa healthcheck preflight na API e vetoriza artigos no PostgreSQL/pgvector.
 
@@ -123,17 +120,20 @@ O repositório possui esteiras automatizadas de alta confiabilidade via GitHub A
 
 ## 🔐 Configuração de Secrets do Repositório
 
-Para a operação completa das pipelines no GitHub Actions, configure os seguintes segredos no repositório (`Settings > Secrets and variables > Actions`):
+Para a operação completa das pipelines no GitHub Actions, os seguintes segredos devem estar configurados no repositório (`Settings > Secrets and variables > Actions`):
 
-| Secret | Finalidade |
-|---|---|
-| `DOCKER_USERNAME` | Usuário para login no Docker Hub |
-| `DOCKER_PASSWORD` | Token de acesso para push da imagem no Docker Hub |
-| `VPS_HOST` | Endereço ou IP da VPS de produção |
-| `VPS_USERNAME` | Usuário SSH da VPS |
-| `VPS_SSH_KEY` | Chave privada SSH autorizada para deploy |
-| `BLOG_RAG_API_KEY` | Chave de API de autenticação no backend GB / Applin |
-| `BLOG_RAG_WORKSPACE_ID` | UUID do workspace no tenant para isolamento RAG |
+| Secret | Obrigatório | Finalidade |
+|---|---|---|
+| `DOCKER_USERNAME` | Sim | Usuário para login no Docker Hub |
+| `DOCKER_PASSWORD` | Sim | Token de acesso para push da imagem no Docker Hub |
+| `VPS_HOST` ou `VPS_IP` | Sim | IP ou domínio da máquina VPS |
+| `VPS_USERNAME` | Sim | Usuário SSH da VPS |
+| `VPS_PASSWORD` | Sim* | Senha de autenticação SSH na VPS (*usado caso não possua `VPS_SSH_KEY`) |
+| `VPS_SSH_KEY` | Opcional | Chave privada SSH autorizada para deploy |
+| `BLOG_RAG_API_KEY` | Sim | Chave de autenticação no backend GB / Applin |
+| `BLOG_RAG_WORKSPACE_ID` | Sim | UUID do workspace no tenant para isolamento RAG |
+| `BLOG_RAG_INGEST_API_URL` | Sim | URL pública/interna da API GB para ingestão RAG |
+| `NEXT_PUBLIC_API_URL` | Opcional | URL da API pública para o frontend (fallback para https://api.genildoburgos.tech) |
 
 ---
 

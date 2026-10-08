@@ -42,7 +42,7 @@ jobs:
 
       - name: Export and Ingest Articles
         env:
-          BLOG_RAG_INGEST_API_URL: ${{ vars.BLOG_RAG_INGEST_API_URL || secrets.BLOG_RAG_INGEST_API_URL || 'https://api.genildoburgos.tech' }}
+          BLOG_RAG_INGEST_API_URL: ${{ secrets.BLOG_RAG_INGEST_API_URL || vars.BLOG_RAG_INGEST_API_URL || 'https://api.genildoburgos.tech' }}
           BLOG_RAG_API_KEY: ${{ secrets.BLOG_RAG_API_KEY || secrets.BLOG_RAG_ADMIN_TOKEN }}
           BLOG_RAG_WORKSPACE_ID: ${{ secrets.BLOG_RAG_WORKSPACE_ID }}
         run: |

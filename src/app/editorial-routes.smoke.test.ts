@@ -42,4 +42,16 @@ describe("editorial route integrity", () => {
     expect(articlePage).toContain("export async function generateMetadata");
     expect(articlePage).toContain("export async function generateStaticParams");
   });
+
+  it("defines canonical and openGraph for /contato-redacao", () => {
+    const contatoPage = read("(pt)/(institutional)/contato-redacao/page.tsx");
+    expect(contatoPage).toContain("canonical: 'https://applin.com.br/contato-redacao'");
+    expect(contatoPage).toContain("url: 'https://applin.com.br/contato-redacao'");
+  });
+
+  it("defines canonical and openGraph for /noticias", () => {
+    const noticiasPage = read("(pt)/(editorial)/noticias/page.tsx");
+    expect(noticiasPage).toContain("canonical: 'https://applin.com.br/noticias'");
+    expect(noticiasPage).toContain("url: 'https://applin.com.br/noticias'");
+  });
 });
