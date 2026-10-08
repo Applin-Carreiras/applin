@@ -1,0 +1,329 @@
+import { describe, it, expect } from "vitest";
+import {
+  buildBlogPostingStructuredData,
+  buildHowToNode,
+} from "./StructuredData";
+import type { BlogPost } from "@/lib/seo/blog";
+import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
+
+interface HowToStep {
+  "@type": string;
+  position: number;
+  name?: string;
+  text?: string;
+  url?: string;
+}
+
+interface BlogPostingNode {
+  "@type": string;
+  isAccessibleForFree?: boolean;
+  creativeWorkStatus?: string;
+  lastReviewed?: string;
+  reviewedBy?: {
+    "@type": string;
+    name: string;
+    jobTitle?: string;
+  };
+  speakable?: {
+    "@type": string;
+    cssSelector: string[];
+  };
+  audience?: {
+    "@type": string;
+    audienceType: string;
+  };
+}
+
+interface NewsArticleNode {
+  "@type": string;
+  headline?: string;
+  isAccessibleForFree?: boolean;
+  dateline?: string;
+  citation?: Array<{
+    name: string;
+    publisher?: string;
+  }>;
+}
+
+interface BreadcrumbListNode {
+  "@type": string;
+  itemListElement: Array<{
+    "@type"?: string;
+    position?: number;
+    name: string;
+    item?: string;
+  }>;
+}
+
+interface FaqPageNode {
+  "@type": string;
+  inLanguage?: string;
+  mainEntity?: unknown[];
+}
+
+interface HowToNode {
+  "@type": string;
+  name?: string;
+  totalTime?: string;
+  step?: HowToStep[];
+}
+
+describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
+  const basePost: BlogPost = {
+    articleId: "administrative-assistant-resume" as BlogPost["articleId"],
+    slug: "como-fazer-curriculo-perfeito" as BlogPost["slug"],
+    primaryTopicId: "como-fazer-curriculo-perfeito",
+    status: "published",
+    title: "Como Fazer um Currículo Perfeito em 2026",
+    seoTitle: "Como Fazer Currículo Perfeito: Guia Completo Passo a Passo",
+    type: "guide",
+    description: "Aprenda o passo a passo completo para montar um currículo campeão e passar na triagem da Gupy.",
+    excerpt: "Guia prático definitivo com passos sequenciais e exemplos reais.",
+    category: "Carreira & Nichos",
+    cluster: "carreira",
+    searchIntent: "informational",
+    primaryQuestion: "Como fazer um currículo do zero?",
+    locale: "pt-BR",
+    commercialTarget: "/servicos",
+    recommendedOn: ["/servicos"],
+    relatedArticleIds: ["curriculo-programador"],
+    publishedAt: "2026-09-28T09:00:00Z",
+    updatedAt: "2026-09-28T10:00:00Z",
+    reviewedAt: "2026-09-28T10:30:00Z",
+    reviewerName: "Genildo Burgos (Editor-Chefe)",
+    readingTime: "7 min",
+    authorName: "Redação Applin",
+    heroAnswer: "Para criar um currículo de alto impacto, estruture seus dados com métricas e palavras-chave da vaga.",
+    tags: ["currículo", "carreira", "gupy", "recolocação"],
+    keyTakeaways: [
+      "Defina seu objetivo profissional de forma sucinta",
+      "Destaque resultados quantitativos nas experiências anteriores",
+      "Insira palavras-chave técnicas alinhadas à vaga desejada",
+    ],
+    faq: [
+      {
+        question: "Quantas páginas deve ter o currículo?",
+        answer: "O ideal para profissionais em início ou meio de carreira é ter entre 1 e 2 páginas.",
+      },
+    ],
+    persona: "Profissionais em busca de recolocação ou primeiro emprego",
+  };
+
+  describe("buildHowToNode", () => {
+    it("extracts HowToSteps from checklist blocks in AST", () => {
+      const blocks: EditorialBlock[] = [
+        {
+          type: "heading",
+          level: 2,
+          text: "Passo a passo para formatar o currículo",
+        },
+        {
+          type: "checklist",
+          items: [
+            "Escolha um modelo clean sem colunas duplas",
+            "Adicione dados de contato essenciais (LinkedIn e E-mail)",
+            "Revise a ortografia e exporte sempre em formato PDF",
+          ],
+        },
+      ];
+
+      const howTo = buildHowToNode(
+        basePost,
+        "https://applin.com.br/blog/como-fazer-curriculo-perfeito",
+        "https://applin.com.br/blog/como-fazer-curriculo-perfeito#webpage",
+        blocks,
+      );
+
+      expect(howTo).toBeDefined();
+      expect(howTo!["@type"]).toBe("HowTo");
+      expect(howTo!.name).toBe(basePost.title);
+      expect(howTo!.totalTime).toBe("PT7M");
+
+      const steps = howTo!.step as Array<{
+        "@type": string;
+        position: number;
+        name: string;
+        text: string;
+        url: string;
+      }>;
+      expect(steps).toHaveLength(3);
+      expect(steps[0].position).toBe(1);
+      expect(steps[0].text).toBe("Escolha um modelo clean sem colunas duplas");
+      expect(steps[0].url).toContain("#step-1");
+    });
+
+    it("extracts HowToSteps from ordered list blocks in AST", () => {
+      const blocks: EditorialBlock[] = [
+        {
+          type: "list",
+          ordered: true,
+          items: [
+            "Crie o cabeçalho com contatos",
+            "Escreva o resumo profissional em 4 linhas",
+            "Liste as experiências em ordem cronológica reversa",
+          ],
+        },
+      ];
+
+      const howTo = buildHowToNode(
+        basePost,
+        "https://applin.com.br/blog/como-fazer-curriculo-perfeito",
+        "https://applin.com.br/blog/como-fazer-curriculo-perfeito#webpage",
+        blocks,
+      );
+
+      expect(howTo).not.toBeNull();
+      const steps = howTo!.step as HowToStep[];
+      expect(steps).toHaveLength(3);
+      expect(steps[1].position).toBe(2);
+      expect(steps[1].text).toContain("Escreva o resumo profissional");
+    });
+
+    it("extracts HowToSteps from step headings paired with paragraphs", () => {
+      const blocks: EditorialBlock[] = [
+        {
+          type: "heading",
+          level: 2,
+          text: "Passo 1: Definir o Cargo Desejado",
+        },
+        {
+          type: "paragraph",
+          content: "Antes de começar a escrever, escolha claramente a função almejada.",
+        },
+        {
+          type: "heading",
+          level: 2,
+          text: "Passo 2: Inserir as Competências Chave",
+        },
+        {
+          type: "paragraph",
+          content: "Identifique termos técnicos e ferramentas requeridas na vaga.",
+        },
+      ];
+
+      const howTo = buildHowToNode(
+        basePost,
+        "https://applin.com.br/blog/como-fazer-curriculo-perfeito",
+        "https://applin.com.br/blog/como-fazer-curriculo-perfeito#webpage",
+        blocks,
+      );
+
+      expect(howTo).not.toBeNull();
+      const steps = howTo!.step as HowToStep[];
+      expect(steps).toHaveLength(2);
+      expect(steps[0].name).toBe("Passo 1: Definir o Cargo Desejado");
+      expect(steps[0].text).toContain("Antes de começar a escrever");
+    });
+
+    it("falls back to keyTakeaways for practical guide when no blocks are provided", () => {
+      const howTo = buildHowToNode(
+        basePost,
+        "https://applin.com.br/blog/como-fazer-curriculo-perfeito",
+        "https://applin.com.br/blog/como-fazer-curriculo-perfeito#webpage",
+      );
+
+      expect(howTo).not.toBeNull();
+      const steps = howTo!.step as HowToStep[];
+      expect(steps).toHaveLength(3);
+      expect(steps[0].text).toBe(basePost.keyTakeaways![0]);
+    });
+
+    it("returns null for non-guide informational article without step blocks", () => {
+      const nonGuidePost: BlogPost = {
+        ...basePost,
+        type: "article",
+        title: "História e Evolução das Relações de Trabalho no Brasil",
+        searchIntent: "informational",
+        keyTakeaways: undefined,
+      };
+
+      const howTo = buildHowToNode(
+        nonGuidePost,
+        "https://applin.com.br/blog/historia-trabalho",
+        "https://applin.com.br/blog/historia-trabalho#webpage",
+      );
+
+      expect(howTo).toBeNull();
+    });
+  });
+
+  describe("buildBlogPostingStructuredData - E-E-A-T & NewsArticle Enrichment", () => {
+    it("generates rich BlogPosting with E-E-A-T reviewer, audience, speakable and HowTo", () => {
+      const result = buildBlogPostingStructuredData(basePost);
+      expect(result["@context"]).toBe("https://schema.org");
+
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+      const blogPosting = graph.find((n) => n["@type"] === "BlogPosting") as BlogPostingNode | undefined;
+      expect(blogPosting).toBeDefined();
+
+      // Check E-E-A-T enhancements
+      expect(blogPosting!.isAccessibleForFree).toBe(true);
+      expect(blogPosting!.creativeWorkStatus).toBe("Published");
+      expect(blogPosting!.reviewedBy).toBeDefined();
+      expect(blogPosting!.reviewedBy?.["@type"]).toBe("Person");
+      expect(blogPosting!.reviewedBy?.name).toBe("Genildo Burgos (Editor-Chefe)");
+      expect(blogPosting!.reviewedBy?.jobTitle).toBe("Editor e Auditor E-E-A-T");
+      expect(blogPosting!.lastReviewed).toBe("2026-09-28T10:30:00Z");
+
+      // Check Speakable for Voice Search & AI Overviews
+      expect(blogPosting!.speakable).toBeDefined();
+      expect(blogPosting!.speakable?.["@type"]).toBe("SpeakableSpecification");
+      expect(blogPosting!.speakable?.cssSelector).toContain("h1");
+
+      // Check Audience Persona
+      expect(blogPosting!.audience).toBeDefined();
+      expect(blogPosting!.audience?.audienceType).toBe(basePost.persona);
+
+      // Check FAQPage linkage
+      const faq = graph.find((n) => n["@type"] === "FAQPage") as FaqPageNode | undefined;
+      expect(faq).toBeDefined();
+      expect(faq!.inLanguage).toBe("pt-BR");
+      expect(faq!.mainEntity).toHaveLength(1);
+
+      // Check HowTo inclusion
+      const howTo = graph.find((n) => n["@type"] === "HowTo") as HowToNode | undefined;
+      expect(howTo).toBeDefined();
+      expect(howTo!.name).toBe(basePost.title);
+    });
+
+    it("generates NewsArticle with dateline and sources citation for news posts", () => {
+      const newsPost: BlogPost = {
+        ...basePost,
+        articleId: "mte-novas-regras-fgts-2026" as BlogPost["articleId"],
+        slug: "mte-novas-regras-fgts-2026" as BlogPost["slug"],
+        type: "news",
+        title: "MTE Anuncia Novas Regras para Saque do FGTS em 2026",
+        factDate: "2026-09-28",
+        sources: [
+          {
+            title: "Ministério do Trabalho e Emprego",
+            url: "https://www.gov.br/trabalho-e-emprego/noticias/fgts-2026",
+            publisher: "Governo Federal",
+            isPrimary: true,
+          },
+        ],
+        media: {
+          coverHorizontal: "/images/news/mte-horizontal.webp",
+          coverSquare: "/images/news/mte-square.webp",
+        },
+      };
+
+      const result = buildBlogPostingStructuredData(newsPost);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+
+      const newsArticle = graph.find((n) => n["@type"] === "NewsArticle") as NewsArticleNode | undefined;
+      expect(newsArticle).toBeDefined();
+      expect(newsArticle!.headline).toBe(newsPost.title);
+      expect(newsArticle!.isAccessibleForFree).toBe(true);
+      expect(newsArticle!.dateline).toBe("2026-09-28 — Redação Applin");
+      expect(newsArticle!.citation).toBeDefined();
+      expect(newsArticle!.citation?.[0].name).toBe("Ministério do Trabalho e Emprego");
+      expect(newsArticle!.citation?.[0].publisher).toBe("Governo Federal");
+
+      // Verify breadcrumb points to /noticias
+      const breadcrumb = graph.find((n) => n["@type"] === "BreadcrumbList") as BreadcrumbListNode | undefined;
+      expect(breadcrumb!.itemListElement[1].name).toBe("Notícias");
+      expect(breadcrumb!.itemListElement[1].item).toBe("https://applin.com.br/noticias");
+    });
+  });
+});

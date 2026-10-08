@@ -1,0 +1,55 @@
+name: RAG Semantic Ingest
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/content/blog/**"
+      - "scripts/blog-rag-*.mjs"
+      - ".github/workflows/rag-ingest.yml"
+  workflow_dispatch:
+    inputs:
+      statusFilter:
+        description: "Filtro de status dos artigos para ingestão"
+        required: true
+        default: "published"
+        type: choice
+        options:
+          - "published"
+          - "all"
+
+concurrency:
+  group: rag-ingest-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    name: Export & Ingest Articles into Vector Store
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Export and Ingest Articles
+        env:
+          BLOG_RAG_INGEST_API_URL: ${{ vars.BLOG_RAG_INGEST_API_URL || secrets.BLOG_RAG_INGEST_API_URL || 'https://api.genildoburgos.tech' }}
+          BLOG_RAG_API_KEY: ${{ secrets.BLOG_RAG_API_KEY || secrets.BLOG_RAG_ADMIN_TOKEN }}
+          BLOG_RAG_WORKSPACE_ID: ${{ secrets.BLOG_RAG_WORKSPACE_ID }}
+        run: |
+          FILTER="${{ github.event.inputs.statusFilter || 'published' }}"
+          echo "Starting RAG ingestion with filter: $FILTER"
+          if [ "$FILTER" = "all" ]; then
+            npm run blog:rag-ingest -- --all
+          else
+            npm run blog:rag-ingest
+          fi

@@ -1,0 +1,419 @@
+import type { BlogPost } from "@/lib/seo/blog";
+import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
+import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb, getBlogHubPath } from "@/lib/seo/blog";
+
+const SITE_URL = "https://applin.com.br";
+const LOGO_URL = `${SITE_URL}/images/logo-full.png`;
+
+const socialProfiles = [
+  "https://www.linkedin.com/company/applin-ia",
+  "https://www.instagram.com/applin.ia/",
+  "https://www.tiktok.com/@applin.ia",
+  "https://www.youtube.com/@applin_ia",
+  "https://www.facebook.com/applin.ia/",
+] as const;
+
+interface StructuredDataProps {
+  data: unknown;
+}
+
+function cleanTextForSchema(raw: string): string {
+  return raw
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[*_`#]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function buildHowToNode(
+  post: BlogPost,
+  pageUrl: string,
+  webPageId: string,
+  blocks?: readonly EditorialBlock[]
+): Record<string, unknown> | null {
+  const isCandidate =
+    post.type === "guide" ||
+    post.title.toLowerCase().startsWith("como ") ||
+    Boolean(post.primaryQuestion?.toLowerCase().startsWith("como "));
+
+  const steps: Array<{
+    "@type": "HowToStep";
+    position: number;
+    name: string;
+    text: string;
+    url: string;
+  }> = [];
+
+  // 1. Extração estruturada a partir de blocos AST
+  if (blocks && Array.isArray(blocks) && blocks.length > 0) {
+    // Prioridade A: bloco checklist
+    const checklistBlock = blocks.find(
+      (b): b is Extract<EditorialBlock, { type: "checklist" }> =>
+        b.type === "checklist" && Array.isArray(b.items) && b.items.length >= 2
+    );
+    if (checklistBlock) {
+      checklistBlock.items.forEach((item: string, idx: number) => {
+        const cleaned = cleanTextForSchema(item);
+        if (cleaned) {
+          const shortName = cleaned.split(/[.:-]/)[0].trim().slice(0, 70);
+          steps.push({
+            "@type": "HowToStep",
+            position: idx + 1,
+            name: `Passo ${idx + 1}: ${shortName || `Etapa ${idx + 1}`}`,
+            text: cleaned,
+            url: `${pageUrl}#step-${idx + 1}`,
+          });
+        }
+      });
+    }
+
+    // Prioridade B: lista numerada/ordenada (ordered list)
+    if (steps.length === 0) {
+      const orderedList = blocks.find(
+        (b): b is Extract<EditorialBlock, { type: "list" }> =>
+          b.type === "list" && Boolean(b.ordered) && Array.isArray(b.items) && b.items.length >= 2
+      );
+      if (orderedList) {
+        orderedList.items.forEach((item: string, idx: number) => {
+          const cleaned = cleanTextForSchema(item);
+          if (cleaned) {
+            const shortName = cleaned.split(/[.:-]/)[0].trim().slice(0, 70);
+            steps.push({
+              "@type": "HowToStep",
+              position: idx + 1,
+              name: `Passo ${idx + 1}: ${shortName || `Etapa ${idx + 1}`}`,
+              text: cleaned,
+              url: `${pageUrl}#step-${idx + 1}`,
+            });
+          }
+        });
+      }
+    }
+
+    // Prioridade C: cabeçalhos sequenciais de passos ("Passo 1", "Etapa 1", etc.)
+    if (steps.length === 0) {
+      for (let i = 0; i < blocks.length; i++) {
+        const b = blocks[i];
+        if (
+          b.type === "heading" &&
+          /(?:passo|etapa|fase)\s*\d+|^\d+[\.\)]\s+/i.test(b.text)
+        ) {
+          const headingText = cleanTextForSchema(b.text);
+          let stepText = headingText;
+          const nextBlock = blocks[i + 1];
+          if (nextBlock && nextBlock.type === "paragraph" && nextBlock.content) {
+            stepText = cleanTextForSchema(nextBlock.content);
+          }
+          steps.push({
+            "@type": "HowToStep",
+            position: steps.length + 1,
+            name: headingText,
+            text: stepText,
+            url: `${pageUrl}#step-${steps.length + 1}`,
+          });
+        }
+      }
+    }
+  }
+
+  // 2. Fallback por keyTakeaways para guias práticos
+  if (
+    steps.length < 2 &&
+    isCandidate &&
+    post.keyTakeaways &&
+    post.keyTakeaways.length >= 2
+  ) {
+    steps.length = 0;
+    post.keyTakeaways.forEach((item, idx) => {
+      const cleaned = cleanTextForSchema(item);
+      const shortName = cleaned.split(/[.:-]/)[0].trim().slice(0, 70);
+      steps.push({
+        "@type": "HowToStep",
+        position: idx + 1,
+        name: `Passo ${idx + 1}: ${shortName || `Diretriz ${idx + 1}`}`,
+        text: cleaned,
+        url: `${pageUrl}#step-${idx + 1}`,
+      });
+    });
+  }
+
+  if (steps.length < 2) {
+    return null;
+  }
+
+  const minutes = parseInt(post.readingTime, 10);
+  const totalTime = !isNaN(minutes) && minutes > 0 ? `PT${minutes}M` : undefined;
+
+  return {
+    "@type": "HowTo",
+    "@id": `${pageUrl}#howto`,
+    name: post.title,
+    description: post.description,
+    inLanguage: post.locale,
+    isPartOf: {
+      "@id": webPageId,
+    },
+    ...(totalTime ? { totalTime } : {}),
+    step: steps,
+  };
+}
+
+export function buildEditorialHomeStructuredData(posts: readonly (Pick<BlogPost, "slug" | "title" | "locale"> & Partial<Pick<BlogPost, "type">>)[] = []) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "Applin",
+        url: SITE_URL,
+        logo: { "@type": "ImageObject", url: LOGO_URL },
+        sameAs: socialProfiles,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "Applin — Portal de Carreira e Empregabilidade",
+        url: SITE_URL,
+        description: "Conteúdo editorial sobre currículo, carreira, emprego e empregabilidade.",
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/?q={search_term_string}` },
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/#collection`,
+        url: `${SITE_URL}/`,
+        name: "Applin — Portal de Carreira e Empregabilidade",
+        description: "Conteúdo editorial sobre currículo, carreira, emprego e empregabilidade.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        hasPart: posts.map((post) => ({
+          "@type": "BlogPosting",
+          "@id": `${getAbsoluteBlogPostUrl(post)}#article`,
+          url: getAbsoluteBlogPostUrl(post),
+          name: post.title,
+        })),
+      },
+    ],
+  };
+}
+
+function buildApplinOrganization() {
+  return {
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: "Applin",
+    url: SITE_URL,
+    logo: buildDefaultImageObject("Logo Applin"),
+    sameAs: socialProfiles,
+  };
+}
+
+function buildApplinWebSite() {
+  return {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: "Applin",
+    url: SITE_URL,
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  };
+}
+
+function buildDefaultImageObject(caption: string, url = `${SITE_URL}/opengraph-image`) {
+  return {
+    "@type": "ImageObject",
+    url,
+    width: 1200,
+    height: 630,
+    caption,
+  };
+}
+
+export function buildBlogPostingStructuredData(
+  post: BlogPost,
+  blocks?: readonly EditorialBlock[],
+) {
+  const pageUrl = getAbsoluteBlogPostUrl(post);
+  const breadcrumb = getBlogBreadcrumb(post);
+  const breadcrumbCategoryUrl = `${SITE_URL}${breadcrumb.href}`;
+  const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const webPageId = `${pageUrl}#webpage`;
+  const articleId = `${pageUrl}#article`;
+  const isNews = post.type === "news";
+
+  const articleNode: Record<string, unknown> = {
+    "@type": isNews ? "NewsArticle" : "BlogPosting",
+    "@id": articleId,
+    headline: post.title,
+    description: post.description,
+    ...(post.status === "published" && post.publishedAt ? { datePublished: post.publishedAt } : {}),
+    dateModified: post.updatedAt,
+    inLanguage: post.locale,
+    mainEntityOfPage: {
+      "@id": webPageId,
+    },
+    isAccessibleForFree: true,
+    creativeWorkStatus: post.status === "published" ? "Published" : "Draft",
+    ...(post.category ? { articleSection: post.category } : {}),
+    ...(post.tags && post.tags.length > 0 ? { keywords: post.tags.join(", ") } : {}),
+    ...(isNews && post.factDate ? { dateline: `${post.factDate} — Redação Applin` } : {}),
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", ".hero-answer", "article > p:first-of-type"],
+    },
+    image: isNews && post.media ? [
+      `${SITE_URL}${post.media.coverHorizontal}`,
+      `${SITE_URL}${post.media.coverSquare}`,
+      `${SITE_URL}${post.media.coverSquare}` // 1x1 fallback
+    ].filter(Boolean) : buildDefaultImageObject(`${post.title} | Blog Applin`, getBlogArticleOgImageUrl(post)),
+    author: {
+      "@type": "Person",
+      name: post.authorName,
+      jobTitle: labels.authorRole,
+      url: `${SITE_URL}${getBlogAuthorUrl(post.authorName)}`,
+      image: `${SITE_URL}/testimonials/prova-applin/Genildo-Burgos-Analista-De-Automacao.png`
+    },
+    ...(post.reviewerName ? {
+      reviewedBy: {
+        "@type": "Person",
+        name: post.reviewerName,
+        jobTitle: "Editor e Auditor E-E-A-T",
+        url: `${SITE_URL}${getBlogAuthorUrl(post.reviewerName)}`,
+      },
+      lastReviewed: post.reviewedAt || post.updatedAt,
+    } : {}),
+    ...(post.persona ? {
+      audience: {
+        "@type": "Audience",
+        audienceType: post.persona,
+      },
+    } : {}),
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    about: post.tags.map((tag) => ({
+      "@type": "Thing",
+      name: tag,
+    })),
+  };
+
+  if (post.sources && post.sources.length > 0) {
+    articleNode.citation = post.sources.map((source) => ({
+      "@type": "CreativeWork",
+      name: source.title,
+      url: source.url,
+      ...(source.publisher ? { publisher: source.publisher } : {}),
+    }));
+  }
+
+  const graph: Array<Record<string, unknown>> = [
+    buildApplinOrganization(),
+    buildApplinWebSite(),
+    {
+      "@type": "WebPage",
+      "@id": webPageId,
+      name: post.title,
+      url: pageUrl,
+      inLanguage: post.locale,
+      isPartOf: {
+        "@id": `${SITE_URL}/#website`,
+      },
+      breadcrumb: {
+        "@id": breadcrumbId,
+      },
+      mainEntity: {
+        "@id": articleId,
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": breadcrumbId,
+      itemListElement: post.type === "news"
+        ? [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Início",
+              item: SITE_URL,
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: breadcrumb.label,
+              item: breadcrumbCategoryUrl,
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: post.title,
+              item: pageUrl,
+            },
+          ]
+        : [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: labels.blogName,
+              item: `${SITE_URL}${getBlogHubPath(post.locale)}`,
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: breadcrumb.label,
+              item: breadcrumbCategoryUrl,
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: post.title,
+              item: pageUrl,
+            },
+          ],
+    },
+    articleNode,
+  ];
+
+  if (post.faq && post.faq.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${pageUrl}#faq`,
+      isPartOf: {
+        "@id": webPageId,
+      },
+      inLanguage: post.locale,
+      mainEntity: post.faq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    });
+  }
+
+  const howToNode = buildHowToNode(post, pageUrl, webPageId, blocks);
+  if (howToNode) {
+    graph.push(howToNode);
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
+  };
+}
+
+export default function StructuredData({ data }: StructuredDataProps) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}

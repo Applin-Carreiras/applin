@@ -1,0 +1,70 @@
+import { revalidatePath, revalidateTag } from "next/cache";
+import { type NextRequest, NextResponse } from "next/server";
+
+export async function POST(request: NextRequest) {
+  const secret =
+    request.nextUrl.searchParams.get("secret") ||
+    request.headers.get("x-revalidate-secret");
+  const expectedSecret =
+    process.env.REVALIDATION_SECRET || "applin-editorial-revalidate-secret";
+
+  if (secret !== expectedSecret) {
+    return NextResponse.json(
+      { message: "Invalid revalidation secret" },
+      { status: 401 },
+    );
+  }
+
+  try {
+    const body = (await request.json().catch(() => ({}))) as {
+      tag?: string;
+      tags?: string[];
+      path?: string;
+    };
+    const tag = request.nextUrl.searchParams.get("tag") || body.tag;
+    const tags = Array.isArray(body.tags) ? body.tags : tag ? [tag] : [];
+    const path = request.nextUrl.searchParams.get("path") || body.path;
+
+    if (tags.length === 0 && !path) {
+      return NextResponse.json(
+        { message: "Missing tag or path parameter for revalidation" },
+        { status: 400 },
+      );
+    }
+
+    const revalidated: { tag?: string; tags?: string[]; path?: string } = {};
+
+    if (tags.length > 0) {
+      for (const t of tags) {
+        revalidateTag(t, "default");
+      }
+      revalidated.tags = tags;
+      if (tags.length === 1) {
+        revalidated.tag = tags[0];
+      }
+    }
+
+    if (path) {
+      revalidatePath(path);
+      revalidated.path = path;
+      if (path.startsWith("/noticias/")) {
+        revalidatePath("/sitemap-news.xml");
+      }
+    }
+
+    if (tags.includes("sitemap-news") || tags.includes("news-feed")) {
+      revalidatePath("/sitemap-news.xml");
+    }
+
+    return NextResponse.json({
+      revalidated: true,
+      now: Date.now(),
+      ...revalidated,
+    });
+  } catch (error) {
+    return NextResponse.json(
+      { message: "Error revalidating", error: (error as Error).message },
+      { status: 500 },
+    );
+  }
+}

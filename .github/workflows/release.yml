@@ -1,0 +1,105 @@
+name: Semantic Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      bump_type:
+        description: 'Manual version bump (auto, patch, minor, major)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+  pull-requests: read
+  issues: read
+
+jobs:
+  release:
+    name: Generate Semantic Release & Publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Determine Next Semantic Version & Tag
+        id: semver
+        shell: bash
+        run: |
+          set -e
+          LATEST_TAG=$(git describe --tags --abbrev=0 --match "v[0-9]*" 2>/dev/null || echo "")
+
+          if [ -z "$LATEST_TAG" ]; then
+            echo "No existing semantic tag found. Initializing at v1.0.0."
+            NEXT_TAG="v1.0.0"
+            COMMIT_RANGE="HEAD"
+          else
+            echo "Latest semantic tag: $LATEST_TAG"
+            COMMIT_RANGE="$LATEST_TAG..HEAD"
+            
+            VERSION="${LATEST_TAG#v}"
+            MAJOR=$(echo "$VERSION" | cut -d. -f1)
+            MINOR=$(echo "$VERSION" | cut -d. -f2)
+            PATCH=$(echo "$VERSION" | cut -d. -f3)
+
+            MANUAL_BUMP="${{ inputs.bump_type }}"
+
+            if [ "$MANUAL_BUMP" = "major" ]; then
+              MAJOR=$((MAJOR + 1))
+              MINOR=0
+              PATCH=0
+            elif [ "$MANUAL_BUMP" = "minor" ]; then
+              MINOR=$((MINOR + 1))
+              PATCH=0
+            elif [ "$MANUAL_BUMP" = "patch" ]; then
+              PATCH=$((PATCH + 1))
+            else
+              COMMITS=$(git log "$COMMIT_RANGE" --pretty=format:"%s")
+              
+              if echo "$COMMITS" | grep -qE "BREAKING CHANGE|^[a-z]+(\([a-z0-9_-]+\))?!:"; then
+                MAJOR=$((MAJOR + 1))
+                MINOR=0
+                PATCH=0
+              elif echo "$COMMITS" | grep -qE "^feat(\([a-z0-9_-]+\))?:"; then
+                MINOR=$((MINOR + 1))
+                PATCH=0
+              else
+                PATCH=$((PATCH + 1))
+              fi
+            fi
+            NEXT_TAG="v$MAJOR.$MINOR.$PATCH"
+          fi
+
+          echo "Calculated release tag: $NEXT_TAG"
+          echo "tag=$NEXT_TAG" >> "$GITHUB_OUTPUT"
+          echo "commit_range=$COMMIT_RANGE" >> "$GITHUB_OUTPUT"
+
+      - name: Generate Release Notes & Publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ steps.semver.outputs.tag }}
+        shell: bash
+        run: |
+          set -e
+          echo "Publishing release $TAG_NAME..."
+
+          gh release create "$TAG_NAME" \
+            --target main \
+            --title "$TAG_NAME" \
+            --generate-notes

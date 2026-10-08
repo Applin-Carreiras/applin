@@ -1,0 +1,46 @@
+# Dependencies and build outputs
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*_vars.txt
+*.pem
+*.key
+*.cert
+
+# Local tooling and hosting
+.vercel/
+.cache/
+.eslintcache
+.npm/
+.pnpm-store/
+.pnp.*
+
+# Logs and temporary files
+logs/
+*.log
+tmp/
+temp/
+.tmp/
+.temp/
+*.pid
+*.pid.lock
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Blog article media assets (stored on S3 and served via Cloudflare CDN)
+public/images/blog/articles/*
+!public/images/blog/articles/.gitkeep
