@@ -1,9 +1,14 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import sitemap from "./sitemap";
+import * as articleService from "@/lib/editorial/articleService";
 
 describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
-  it("generates valid sitemap entries for static, blog, author and hub pages", () => {
-    const entries = sitemap();
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("generates valid sitemap entries for static, blog, author and hub pages", async () => {
+    const entries = await sitemap();
     expect(entries.length).toBeGreaterThan(30);
 
     // Static pages
@@ -17,8 +22,8 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     expect(blogHub?.priority).toBe(0.9);
   });
 
-  it("enriches all published blog posts with image metadata pointing to CDN", () => {
-    const entries = sitemap();
+  it("enriches all published blog posts with image metadata pointing to CDN", async () => {
+    const entries = await sitemap();
     const blogPosts = entries.filter((e) => e.url.startsWith("https://applin.com.br/blog/"));
 
     expect(blogPosts.length).toBeGreaterThan(0);
@@ -40,8 +45,8 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     }
   });
 
-  it("includes correct CDN cover images for tech internship resume article", () => {
-    const entries = sitemap();
+  it("includes correct CDN cover images for tech internship resume article", async () => {
+    const entries = await sitemap();
     const techPost = entries.find(
       (e) => e.url === "https://applin.com.br/blog/curriculo-estagio-tecnologia"
     );
@@ -54,5 +59,52 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     expect(techPost?.images).toContain(
       "https://cdn.applin.com.br/blog/articles/tech-internship-resume/cover-square.webp"
     );
+  });
+
+  it("merges remote published articles from VPS and deduplicates properly", async () => {
+    vi.spyOn(articleService, "fetchRemoteArticlesList").mockResolvedValueOnce([
+      {
+        id: "remote-1",
+        sourceUri: "https://api.genildoburgos.tech/articles/remote-1",
+        title: "Artigo Remoto de Teste",
+        status: "published",
+        type: "article",
+        cluster: "carreira",
+        category: "Dicas",
+        slug: "artigo-remoto-de-teste",
+        publishedAt: "2026-10-08T12:00:00.000Z",
+        media: {
+          coverHorizontal: "https://cdn.applin.com.br/blog/articles/artigo-remoto-de-teste/cover-horizontal.webp",
+        },
+      },
+      {
+        id: "remote-2",
+        sourceUri: "https://api.genildoburgos.tech/articles/remote-2",
+        title: "Notícia Remota de Teste",
+        status: "published",
+        type: "news",
+        cluster: "mercado",
+        category: "Notícias",
+        slug: "noticia-remota-de-teste",
+        publishedAt: "2026-10-08T13:00:00.000Z",
+      },
+    ]);
+
+    const entries = await sitemap();
+
+    const remoteArticle = entries.find(
+      (e) => e.url === "https://applin.com.br/blog/artigo-remoto-de-teste"
+    );
+    expect(remoteArticle).toBeDefined();
+    expect(remoteArticle?.priority).toBe(0.65);
+    expect(remoteArticle?.images).toContain(
+      "https://cdn.applin.com.br/blog/articles/artigo-remoto-de-teste/cover-horizontal.webp"
+    );
+
+    const remoteNews = entries.find(
+      (e) => e.url === "https://applin.com.br/noticias/noticia-remota-de-teste"
+    );
+    expect(remoteNews).toBeDefined();
+    expect(remoteNews?.priority).toBe(0.7);
   });
 });

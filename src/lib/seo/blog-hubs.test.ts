@@ -7,12 +7,13 @@ import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import { buildBlogEditorialHubMetadata, buildBlogHubStructuredData, getBlogHubPosts } from "@/app/(pt)/(editorial)/blog/HubRouteViews";
 
 describe("indexable blog hubs", () => {
-  it("has exactly five generated routes, indexable metadata and sitemap entries", () => {
+  it("has exactly five generated routes, indexable metadata and sitemap entries", async () => {
     expect(BLOG_HUBS).toHaveLength(5);
     const root = path.resolve(__dirname, "../../app/(pt)/(editorial)/blog");
     expect(BLOG_HUBS.filter((hub) => fs.existsSync(path.join(root, hub.id, "page.tsx")))).toHaveLength(5);
     for (const hub of BLOG_HUBS) expect(buildBlogEditorialHubMetadata(hub.id).robots).toMatchObject({ index: true, follow: true });
-    const urls = sitemap().map((entry) => String(entry.url));
+    const entries = await sitemap();
+    const urls = entries.map((entry) => String(entry.url));
     expect(BLOG_HUBS.every((hub) => urls.includes(`https://applin.com.br${hub.path}`))).toBe(true);
     expect(urls.some((url) => url.includes("/blog/topicos/"))).toBe(false);
   });

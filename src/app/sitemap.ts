@@ -8,6 +8,10 @@ import {
   type BlogPost,
 } from "@/lib/seo/blog";
 import { BLOG_HUBS } from "@/lib/editorial/hubs";
+import {
+  fetchRemoteArticlesList,
+  type RemoteArticleListItem,
+} from "@/lib/editorial/articleService";
 
 const siteUrl = "https://applin.com.br";
 const staticRoutes = [
@@ -29,7 +33,7 @@ function resolvePostSitemapImages(post: BlogPost): string[] {
     images.push(
       post.media.coverHorizontal.startsWith("http")
         ? post.media.coverHorizontal
-        : `${siteUrl}${post.media.coverHorizontal}`
+        : `${siteUrl}${post.media.coverHorizontal}`,
     );
   } else {
     images.push(getBlogArticleOgImageUrl(post));
@@ -39,43 +43,128 @@ function resolvePostSitemapImages(post: BlogPost): string[] {
     images.push(
       post.media.coverSquare.startsWith("http")
         ? post.media.coverSquare
-        : `${siteUrl}${post.media.coverSquare}`
+        : `${siteUrl}${post.media.coverSquare}`,
     );
   }
 
   return images;
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const pages: MetadataRoute.Sitemap = staticRoutes.map((path, index) => ({
-    url: `${siteUrl}${path}`,
-    changeFrequency: index <= 1 ? "weekly" : "monthly",
-    priority: index === 0 ? 1 : index === 1 ? 0.9 : 0.4,
-    ...(index <= 1 ? { images: [`${siteUrl}/opengraph-image`] } : {}),
-  }));
+function resolveRemoteItemSitemapImages(item: RemoteArticleListItem): string[] {
+  const images: string[] = [];
 
-  const blogPages: MetadataRoute.Sitemap = getPublishedBlogPosts().map((post) => {
-    const images = resolvePostSitemapImages(post);
+  if (item.media?.coverHorizontal) {
+    images.push(
+      item.media.coverHorizontal.startsWith("http")
+        ? item.media.coverHorizontal
+        : `${siteUrl}${item.media.coverHorizontal}`,
+    );
+  }
+
+  if (item.media?.coverSquare) {
+    images.push(
+      item.media.coverSquare.startsWith("http")
+        ? item.media.coverSquare
+        : `${siteUrl}${item.media.coverSquare}`,
+    );
+  }
+
+  return images;
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const seenUrls = new Set<string>();
+
+  const pages: MetadataRoute.Sitemap = staticRoutes.map((path, index) => {
+    const url = `${siteUrl}${path}`;
+    seenUrls.add(url);
     return {
-      url: `${siteUrl}${getBlogPostUrl(post)}`,
-      ...(post.updatedAt ? { lastModified: post.updatedAt } : {}),
-      changeFrequency: "monthly" as const,
-      priority: 0.65,
-      ...(images.length > 0 ? { images } : {}),
+      url,
+      changeFrequency: index <= 1 ? "weekly" : "monthly",
+      priority: index === 0 ? 1 : index === 1 ? 0.9 : 0.4,
+      ...(index <= 1 ? { images: [`${siteUrl}/opengraph-image`] } : {}),
     };
   });
 
-  const authorPages = getBlogAuthors().map((author) => ({
-    url: `${siteUrl}${getBlogAuthorUrl(author)}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  }));
+  // 1. Busca artigos e notícias publicados remotamente na VPS/API
+  const remoteEntries: MetadataRoute.Sitemap = [];
+  try {
+    const remoteItems = await fetchRemoteArticlesList({
+      limit: 100,
+      status: "published",
+    });
 
-  const hubPages = BLOG_HUBS.map((hub) => ({
-    url: `${siteUrl}${hub.path}`,
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
+    for (const item of remoteItems) {
+      if (!item.slug) continue;
+      const isNews =
+        item.type === "news" ||
+        item.slug.startsWith("noticia-") ||
+        Boolean(item.sourceUri && item.sourceUri.includes("/noticias/"));
+      const path = isNews ? `/noticias/${item.slug}` : `/blog/${item.slug}`;
+      const url = `${siteUrl}${path}`;
 
-  return pages.concat(blogPages, authorPages, hubPages);
+      if (seenUrls.has(url)) continue;
+      seenUrls.add(url);
+
+      const images = resolveRemoteItemSitemapImages(item);
+      const lastMod = item.updatedAt || item.publishedAt;
+
+      remoteEntries.push({
+        url,
+        ...(lastMod ? { lastModified: lastMod } : {}),
+        changeFrequency: isNews ? "weekly" : "monthly",
+        priority: isNews ? 0.7 : 0.65,
+        ...(images.length > 0 ? { images } : {}),
+      });
+    }
+  } catch (err) {
+    console.warn("[sitemap] Falha ao mesclar artigos remotos no sitemap:", err);
+  }
+
+  // 2. Artigos estáticos locais do monorepo (complemento/fallback com deduplicação)
+  const blogPages: MetadataRoute.Sitemap = [];
+  for (const post of getPublishedBlogPosts()) {
+    const url = `${siteUrl}${getBlogPostUrl(post)}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+
+    const images = resolvePostSitemapImages(post);
+    blogPages.push({
+      url,
+      ...(post.updatedAt ? { lastModified: post.updatedAt } : {}),
+      changeFrequency: "monthly",
+      priority: 0.65,
+      ...(images.length > 0 ? { images } : {}),
+    });
+  }
+
+  // 3. Páginas de autores
+  const authorPages: MetadataRoute.Sitemap = [];
+  for (const author of getBlogAuthors()) {
+    const url = `${siteUrl}${getBlogAuthorUrl(author)}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+
+    authorPages.push({
+      url,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    });
+  }
+
+  // 4. Páginas de hubs editoriais
+  const hubPages: MetadataRoute.Sitemap = [];
+  for (const hub of BLOG_HUBS) {
+    const url = `${siteUrl}${hub.path}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+
+    hubPages.push({
+      url,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+  }
+
+  return pages.concat(remoteEntries, blogPages, authorPages, hubPages);
 }
