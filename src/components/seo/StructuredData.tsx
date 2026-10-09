@@ -1,6 +1,6 @@
 import type { BlogPost } from "@/lib/seo/blog";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
-import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb, getBlogHubPath } from "@/lib/seo/blog";
+import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 
 const SITE_URL = "https://applin.com.br";
 const LOGO_URL = `${SITE_URL}/images/logo-full.png`;
@@ -332,47 +332,29 @@ export function buildBlogPostingStructuredData(
     {
       "@type": "BreadcrumbList",
       "@id": breadcrumbId,
-      itemListElement: post.type === "news"
-        ? [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Início",
-              item: SITE_URL,
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: breadcrumb.label,
-              item: breadcrumbCategoryUrl,
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: post.title,
-              item: pageUrl,
-            },
-          ]
-        : [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: labels.blogName,
-              item: `${SITE_URL}${getBlogHubPath(post.locale)}`,
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: breadcrumb.label,
-              item: breadcrumbCategoryUrl,
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: post.title,
-              item: pageUrl,
-            },
-          ],
+      // Trilha unificada (artigo e notícia): Início → categoria → título.
+      // Mesma sequência de labels+links renderizada pelo BlogBreadcrumb visual,
+      // garantindo paridade item a item entre JSON-LD e UI.
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: labels.home,
+          item: SITE_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: breadcrumb.label,
+          item: breadcrumbCategoryUrl,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: post.title,
+          item: pageUrl,
+        },
+      ],
     },
     articleNode,
   ];
