@@ -13,8 +13,49 @@ const socialProfiles = [
   "https://www.facebook.com/applin.ia/",
 ] as const;
 
+const SITE_NAME = "Applin — Portal de Carreira e Empregabilidade";
+const SITE_DESCRIPTION = "Conteúdo editorial sobre currículo, carreira, emprego e empregabilidade.";
+
 interface StructuredDataProps {
   data: unknown;
+}
+
+/**
+ * Fábrica canônica única da entidade Organization.
+ * Reutilizada em todas as páginas para que o mesmo `@id` (#organization)
+ * descreva sempre a mesma entidade (name, url, logo, sameAs idênticos).
+ */
+function buildApplinOrganization() {
+  return {
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: "Applin",
+    url: SITE_URL,
+    logo: { "@type": "ImageObject", url: LOGO_URL },
+    sameAs: socialProfiles,
+  };
+}
+
+/**
+ * Fábrica canônica única da entidade WebSite.
+ * Reutilizada em todas as páginas para que o mesmo `@id` (#website)
+ * descreva sempre a mesma entidade (name, description, url, publisher idênticos).
+ *
+ * NOTA: `potentialAction` (SearchAction) NÃO é incluído aqui porque ainda não
+ * existe rota de busca indexável. A SearchAction só deve ser adicionada quando a
+ * rota real `/busca?q=` existir (issue #8).
+ */
+function buildApplinWebSite() {
+  return {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    description: SITE_DESCRIPTION,
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  };
 }
 
 function cleanTextForSchema(raw: string): string {
@@ -162,33 +203,14 @@ export function buildEditorialHomeStructuredData(posts: readonly (Pick<BlogPost,
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: "Applin",
-        url: SITE_URL,
-        logo: { "@type": "ImageObject", url: LOGO_URL },
-        sameAs: socialProfiles,
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        name: "Applin — Portal de Carreira e Empregabilidade",
-        url: SITE_URL,
-        description: "Conteúdo editorial sobre currículo, carreira, emprego e empregabilidade.",
-        publisher: { "@id": `${SITE_URL}/#organization` },
-        potentialAction: {
-          "@type": "SearchAction",
-          target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/?q={search_term_string}` },
-          "query-input": "required name=search_term_string",
-        },
-      },
+      buildApplinOrganization(),
+      buildApplinWebSite(),
       {
         "@type": "CollectionPage",
         "@id": `${SITE_URL}/#collection`,
         url: `${SITE_URL}/`,
-        name: "Applin — Portal de Carreira e Empregabilidade",
-        description: "Conteúdo editorial sobre currículo, carreira, emprego e empregabilidade.",
+        name: SITE_NAME,
+        description: SITE_DESCRIPTION,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         hasPart: posts.map((post) => ({
           "@type": "BlogPosting",
@@ -198,29 +220,6 @@ export function buildEditorialHomeStructuredData(posts: readonly (Pick<BlogPost,
         })),
       },
     ],
-  };
-}
-
-function buildApplinOrganization() {
-  return {
-    "@type": "Organization",
-    "@id": `${SITE_URL}/#organization`,
-    name: "Applin",
-    url: SITE_URL,
-    logo: buildDefaultImageObject("Logo Applin"),
-    sameAs: socialProfiles,
-  };
-}
-
-function buildApplinWebSite() {
-  return {
-    "@type": "WebSite",
-    "@id": `${SITE_URL}/#website`,
-    name: "Applin",
-    url: SITE_URL,
-    publisher: {
-      "@id": `${SITE_URL}/#organization`,
-    },
   };
 }
 
