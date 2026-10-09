@@ -114,5 +114,10 @@ export function getBlogHubForCluster(cluster?: string | null): BlogHub {
   if (hubId && BLOG_HUB_BY_ID[hubId]) {
     return BLOG_HUB_BY_ID[hubId];
   }
+  if (process.env.NODE_ENV !== "production") {
+    console.warn(
+      `[editorial/hubs] Unknown cluster "${cluster}" (normalized "${key}") not found in CLUSTER_TO_HUB; falling back to "carreira" hub.`,
+    );
+  }
   return BLOG_HUB_BY_ID["carreira"];
 }
