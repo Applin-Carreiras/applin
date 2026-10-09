@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import {
   getPublishedBlogPosts,
   getBlogPostUrl,
-  getBlogAuthorUrl,
   getBlogAuthorSlug,
   getBlogAuthors,
   getBlogPostsByAuthor,

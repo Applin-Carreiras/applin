@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import BlogArchiveGrid from "@/components/blog/BlogArchiveGrid";
 import StructuredData from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
-import { BLOG_SITE_URL, buildIndexableRobots, getBlogAuthorSlug, getBlogAuthorUrl, getBlogAuthors, getBlogPostsByAuthor, getPublishedBlogPosts } from "@/lib/seo/blog";
+import { BLOG_SITE_URL, buildIndexableRobots, getBlogAuthorSlug, getBlogAuthors, getBlogPostsByAuthor, getPublishedBlogPosts } from "@/lib/seo/blog";
 import RootHeader from "@/components/layout/RootHeader";
 import Footer from "@/components/layout/Footer";
 import FloatingAction from "@/components/common/FloatingAction";
@@ -24,7 +24,6 @@ export async function generateMetadata({ params }: { params: Promise<{ author: s
   const isEditorialTeam = author === "equipe-editorial-applin";
   const entity = resolveAuthorEntity(author);
   const posts = getBlogPostsByAuthor(author);
-  const name = entity.name || posts[0]?.authorName;
   const canonical = `${BLOG_SITE_URL}/autor/${entity.slug}`;
   const title = isEditorialTeam
     ? "Equipe Editorial Applin | Autoria"
