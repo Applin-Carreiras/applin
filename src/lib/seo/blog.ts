@@ -11,6 +11,7 @@ import {
 } from "@/lib/editorial/config";
 import type { BlogArticleMedia } from "@/lib/editorial/types";
 import { getBlogHubForCluster } from "@/lib/editorial/hubs";
+import { normalizeAuthorSlug } from "@/lib/editorial/authors";
 
 export type { BlogCommercialTarget, BlogContentType, BlogLocale };
 export interface BlogSource {
@@ -207,14 +208,9 @@ export function normalizeInternalContentLink(
   }
   return href;
 }
+export { normalizeAuthorSlug };
 export function getBlogAuthorSlug(authorName: string): string {
-  return authorName
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+  return normalizeAuthorSlug(authorName);
 }
 export function getBlogAuthorUrl(authorName: string): string {
   return `/autor/${getBlogAuthorSlug(authorName)}`;
