@@ -3,11 +3,14 @@ import {
   getPublishedBlogPosts,
   getBlogPostUrl,
   getBlogAuthorUrl,
+  getBlogAuthorSlug,
   getBlogAuthors,
+  getBlogPostsByAuthor,
   getBlogArticleOgImageUrl,
   type BlogPost,
 } from "@/lib/seo/blog";
 import { BLOG_HUBS } from "@/lib/editorial/hubs";
+import { getBlogHubPosts } from "@/app/(pt)/(editorial)/blog/HubRouteViews";
 import {
   fetchRemoteArticlesList,
   type RemoteArticleListItem,
@@ -48,6 +51,16 @@ function resolvePostSitemapImages(post: BlogPost): string[] {
   }
 
   return images;
+}
+
+function resolveLatestUpdatedAt(posts: readonly BlogPost[]): string | undefined {
+  let latest: string | undefined;
+  for (const post of posts) {
+    if (post.updatedAt && (!latest || post.updatedAt > latest)) {
+      latest = post.updatedAt;
+    }
+  }
+  return latest;
 }
 
 function resolveRemoteItemSitemapImages(item: RemoteArticleListItem): string[] {
@@ -145,8 +158,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
 
+    const lastModified = resolveLatestUpdatedAt(
+      getBlogPostsByAuthor(getBlogAuthorSlug(author)),
+    );
+
     authorPages.push({
       url,
+      ...(lastModified ? { lastModified } : {}),
       changeFrequency: "monthly",
       priority: 0.5,
     });
@@ -159,8 +177,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
 
+    const lastModified = resolveLatestUpdatedAt(getBlogHubPosts(hub.id));
+
     hubPages.push({
       url,
+      ...(lastModified ? { lastModified } : {}),
       changeFrequency: "weekly",
       priority: 0.8,
     });

@@ -29,6 +29,13 @@ function parseArticleDate(article: BlogRegistryPost): number {
   return Date.parse(article.updatedAt || article.publishedAt || "") || 0;
 }
 
+// "Recentes" must reflect the publication date, so that minor edits (which bump
+// `updatedAt`) do not reorder the list. `updatedAt` stays reserved for the
+// "Atualizado em" label and for the other sections' ordering.
+function parseArticlePublishedDate(article: BlogRegistryPost): number {
+  return Date.parse(article.publishedAt || article.updatedAt || "") || 0;
+}
+
 export function buildHomeEditorialData(articles: readonly BlogRegistryPost[]): HomeEditorialData {
   const sorted = articles
     .filter((article) => article.status === "published" && article.locale === "pt-BR" && article.type !== "news")
@@ -46,10 +53,13 @@ export function buildHomeEditorialData(articles: readonly BlogRegistryPost[]): H
       (byTheme[section] ??= []).push(article);
     }
   }
+  const recent = sorted
+    .toSorted((first, second) => parseArticlePublishedDate(second) - parseArticlePublishedDate(first))
+    .slice(0, 8);
   return {
     featured,
     secondary,
-    recent: sorted.slice(0, 8),
+    recent,
     byTheme,
     editorPicks: sorted.filter((article) => selectionFields(article).editorial?.priority === "A").slice(0, 4),
   };
@@ -80,10 +90,13 @@ export function buildNewsEditorialData(articles: readonly BlogRegistryPost[]): H
       (byTheme[section] ??= []).push(article);
     }
   }
+  const recent = remaining
+    .toSorted((first, second) => parseArticlePublishedDate(second) - parseArticlePublishedDate(first))
+    .slice(0, 8);
   return {
     featured,
     secondary,
-    recent: remaining.slice(0, 8),
+    recent,
     byTheme,
     editorPicks: sorted.filter((article) => selectionFields(article).editorial?.priority === "A").slice(0, 4),
   };

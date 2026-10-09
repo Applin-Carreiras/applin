@@ -1,6 +1,6 @@
 import type { BlogPost } from "@/lib/seo/blog";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
-import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb, getBlogHubPath } from "@/lib/seo/blog";
+import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 
 const SITE_URL = "https://applin.com.br";
 const LOGO_URL = `${SITE_URL}/images/logo-full.png`;
@@ -13,8 +13,49 @@ const socialProfiles = [
   "https://www.facebook.com/applin.ia/",
 ] as const;
 
+const SITE_NAME = "Applin — Portal de Carreira e Empregabilidade";
+const SITE_DESCRIPTION = "Conteúdo editorial sobre currículo, carreira, emprego e empregabilidade.";
+
 interface StructuredDataProps {
   data: unknown;
+}
+
+/**
+ * Fábrica canônica única da entidade Organization.
+ * Reutilizada em todas as páginas para que o mesmo `@id` (#organization)
+ * descreva sempre a mesma entidade (name, url, logo, sameAs idênticos).
+ */
+function buildApplinOrganization() {
+  return {
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: "Applin",
+    url: SITE_URL,
+    logo: { "@type": "ImageObject", url: LOGO_URL },
+    sameAs: socialProfiles,
+  };
+}
+
+/**
+ * Fábrica canônica única da entidade WebSite.
+ * Reutilizada em todas as páginas para que o mesmo `@id` (#website)
+ * descreva sempre a mesma entidade (name, description, url, publisher idênticos).
+ *
+ * NOTA: `potentialAction` (SearchAction) NÃO é incluído aqui porque ainda não
+ * existe rota de busca indexável. A SearchAction só deve ser adicionada quando a
+ * rota real `/busca?q=` existir (issue #8).
+ */
+function buildApplinWebSite() {
+  return {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    description: SITE_DESCRIPTION,
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  };
 }
 
 function cleanTextForSchema(raw: string): string {
@@ -162,33 +203,14 @@ export function buildEditorialHomeStructuredData(posts: readonly (Pick<BlogPost,
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: "Applin",
-        url: SITE_URL,
-        logo: { "@type": "ImageObject", url: LOGO_URL },
-        sameAs: socialProfiles,
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        name: "Applin — Portal de Carreira e Empregabilidade",
-        url: SITE_URL,
-        description: "Conteúdo editorial sobre currículo, carreira, emprego e empregabilidade.",
-        publisher: { "@id": `${SITE_URL}/#organization` },
-        potentialAction: {
-          "@type": "SearchAction",
-          target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/?q={search_term_string}` },
-          "query-input": "required name=search_term_string",
-        },
-      },
+      buildApplinOrganization(),
+      buildApplinWebSite(),
       {
         "@type": "CollectionPage",
         "@id": `${SITE_URL}/#collection`,
         url: `${SITE_URL}/`,
-        name: "Applin — Portal de Carreira e Empregabilidade",
-        description: "Conteúdo editorial sobre currículo, carreira, emprego e empregabilidade.",
+        name: SITE_NAME,
+        description: SITE_DESCRIPTION,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         hasPart: posts.map((post) => ({
           "@type": "BlogPosting",
@@ -198,29 +220,6 @@ export function buildEditorialHomeStructuredData(posts: readonly (Pick<BlogPost,
         })),
       },
     ],
-  };
-}
-
-function buildApplinOrganization() {
-  return {
-    "@type": "Organization",
-    "@id": `${SITE_URL}/#organization`,
-    name: "Applin",
-    url: SITE_URL,
-    logo: buildDefaultImageObject("Logo Applin"),
-    sameAs: socialProfiles,
-  };
-}
-
-function buildApplinWebSite() {
-  return {
-    "@type": "WebSite",
-    "@id": `${SITE_URL}/#website`,
-    name: "Applin",
-    url: SITE_URL,
-    publisher: {
-      "@id": `${SITE_URL}/#organization`,
-    },
   };
 }
 
@@ -252,7 +251,7 @@ export function buildBlogPostingStructuredData(
     "@id": articleId,
     headline: post.title,
     description: post.description,
-    ...(post.status === "published" && post.publishedAt ? { datePublished: post.publishedAt } : {}),
+    ...(post.status === "published" ? { datePublished: post.publishedAt ?? post.updatedAt } : {}),
     dateModified: post.updatedAt,
     inLanguage: post.locale,
     mainEntityOfPage: {
@@ -268,10 +267,9 @@ export function buildBlogPostingStructuredData(
       cssSelector: ["h1", ".hero-answer", "article > p:first-of-type"],
     },
     image: isNews && post.media ? [
-      `${SITE_URL}${post.media.coverHorizontal}`,
-      `${SITE_URL}${post.media.coverSquare}`,
-      `${SITE_URL}${post.media.coverSquare}` // 1x1 fallback
-    ].filter(Boolean) : buildDefaultImageObject(`${post.title} | Blog Applin`, getBlogArticleOgImageUrl(post)),
+      post.media.coverHorizontal ? `${SITE_URL}${post.media.coverHorizontal}` : undefined, // 16:9
+      post.media.coverSquare ? `${SITE_URL}${post.media.coverSquare}` : undefined // 1:1
+    ].filter((url): url is string => Boolean(url)) : buildDefaultImageObject(`${post.title} | Blog Applin`, getBlogArticleOgImageUrl(post)),
     author: {
       "@type": "Person",
       name: post.authorName,
@@ -334,47 +332,29 @@ export function buildBlogPostingStructuredData(
     {
       "@type": "BreadcrumbList",
       "@id": breadcrumbId,
-      itemListElement: post.type === "news"
-        ? [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Início",
-              item: SITE_URL,
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: breadcrumb.label,
-              item: breadcrumbCategoryUrl,
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: post.title,
-              item: pageUrl,
-            },
-          ]
-        : [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: labels.blogName,
-              item: `${SITE_URL}${getBlogHubPath(post.locale)}`,
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: breadcrumb.label,
-              item: breadcrumbCategoryUrl,
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: post.title,
-              item: pageUrl,
-            },
-          ],
+      // Trilha unificada (artigo e notícia): Início → categoria → título.
+      // Mesma sequência de labels+links renderizada pelo BlogBreadcrumb visual,
+      // garantindo paridade item a item entre JSON-LD e UI.
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: labels.home,
+          item: SITE_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: breadcrumb.label,
+          item: breadcrumbCategoryUrl,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: post.title,
+          item: pageUrl,
+        },
+      ],
     },
     articleNode,
   ];
