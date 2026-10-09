@@ -3,7 +3,7 @@ import BlogArchiveGrid from "@/components/blog/BlogArchiveGrid";
 import BlogHubClusterSection from "@/components/blog/BlogHubClusterSection";
 import BlogHubFaq from "@/components/blog/BlogHubFaq";
 import StructuredData from "@/components/seo/StructuredData";
-import { BLOG_HUB_BY_ID, CLUSTER_TO_HUB, type BlogHubId } from "@/lib/editorial/hubs";
+import { BLOG_HUB_BY_ID, CLUSTER_TO_HUB, resolveArticleCluster, type BlogHubId } from "@/lib/editorial/hubs";
 import { BLOG_HUB_FAQ } from "@/lib/editorial/hubFaq";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
@@ -36,7 +36,8 @@ export function getBlogHubPosts(id: BlogHubId, sourcePosts: readonly BlogPost[] 
 }
 
 function getHubIdForPost(post: BlogPost): BlogHubId {
-  return CLUSTER_TO_HUB[post.cluster];
+  const effectiveCluster = resolveArticleCluster(post.articleId || post.slug, post.cluster);
+  return CLUSTER_TO_HUB[effectiveCluster] ?? CLUSTER_TO_HUB[post.cluster];
 }
 
 export function buildBlogHubStructuredData(id: BlogHubId, hubPosts: readonly BlogPost[]) {
@@ -80,7 +81,16 @@ export async function BlogEditorialHubPage({ id }: { id: BlogHubId }) {
   const hubPosts = getBlogHubPosts(id, livePosts);
   const featured = hubPosts.filter((post) => hub.shortcutArticleIds.includes(post.articleId)).slice(0, 3);
   const featuredIds = new Set(featured.map((post) => post.articleId));
-  const clusterPosts = new Map(hub.clusters.map((cluster) => [cluster.id, hubPosts.filter((post) => post.cluster === cluster.id && !featuredIds.has(post.articleId))]));
+  const clusterPosts = new Map(
+    hub.clusters.map((cluster) => [
+      cluster.id,
+      hubPosts.filter(
+        (post) =>
+          resolveArticleCluster(post.articleId || post.slug, post.cluster) === cluster.id &&
+          !featuredIds.has(post.articleId)
+      ),
+    ])
+  );
   const faqItems = [...hub.clusters.flatMap((cluster) => cluster.questions), ...BLOG_HUB_FAQ[id]];
   return <>
     <StructuredData data={buildBlogHubStructuredData(id, hubPosts)} />
