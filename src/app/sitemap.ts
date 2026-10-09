@@ -20,6 +20,7 @@ const siteUrl = "https://applin.com.br";
 const staticRoutes = [
   "",
   "/blog",
+  "/blog/recentes",
   "/servicos",
   "/noticias",
   "/busca",

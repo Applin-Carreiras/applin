@@ -74,6 +74,9 @@ function isRedirect(pathname, redirects) {
 
 function isKnownRoute(pathname, routes, blogSlugs) {
   if (routes.has(pathname)) return true;
+  if (/^\/blog\/(?:recentes|carreira|curriculo|emprego|profissoes|mercado-de-trabalho)\/page\/\d+$/.test(pathname)) {
+    return true;
+  }
   return pathname.startsWith("/blog/") && blogSlugs.has(pathname.slice("/blog/".length));
 }
 
