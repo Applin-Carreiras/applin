@@ -48,12 +48,20 @@ export async function POST(request: NextRequest) {
       revalidatePath(path);
       revalidated.path = path;
       if (path.startsWith("/noticias/")) {
+        revalidatePath("/noticias");
         revalidatePath("/sitemap-news.xml");
+      } else if (path.startsWith("/blog/")) {
+        revalidatePath("/blog");
       }
     }
 
     if (tags.includes("sitemap-news") || tags.includes("news-feed")) {
+      revalidatePath("/noticias");
       revalidatePath("/sitemap-news.xml");
+    }
+
+    if (tags.includes("blog-feed")) {
+      revalidatePath("/blog");
     }
 
     return NextResponse.json({

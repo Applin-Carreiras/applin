@@ -116,8 +116,12 @@ export async function fetchRemoteArticlesList(options?: {
         ? { cache: "no-store" as RequestCache }
         : {
             next: {
-              revalidate: 3600,
-              tags: ["blog-feed"],
+              revalidate: options?.type === "news" ? 300 : 3600,
+              tags: [
+                "blog-feed",
+                ...(options?.type === "news" ? ["news-feed", "sitemap-news"] : []),
+                ...(options?.cluster ? [`blog-cluster-${options.cluster}`] : []),
+              ],
             },
           }),
     };
@@ -388,8 +392,12 @@ export async function fetchRemoteArticleData(
         ? { cache: "no-store" as RequestCache }
         : {
             next: {
-              revalidate: 3600, // ISR cache de 1 hora
-              tags: [`blog-post-${slugOrId}`, "blog-feed"],
+              revalidate: 3600, // ISR cache padrão
+              tags: [
+                `blog-post-${slugOrId}`,
+                "blog-feed",
+                ...(slugOrId.startsWith("noticia-") ? ["news-feed", "sitemap-news"] : []),
+              ],
             },
           }),
     };
