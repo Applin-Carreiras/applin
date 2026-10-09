@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "src/content/blog/**"
+      - "src/lib/editorial/**"
       - "scripts/blog-rag-*.mjs"
       - ".github/workflows/rag-ingest.yml"
   workflow_dispatch:

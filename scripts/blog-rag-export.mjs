@@ -1,5 +1,5 @@
 import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -7,13 +7,15 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
 const blogDir = path.join(projectRoot, 'src', 'content', 'blog');
+const registryFile = path.join(projectRoot, 'src', 'lib', 'editorial', 'registry.generated.ts');
 const defaultOutputFile = path.join(projectRoot, 'dist', 'blog-rag', 'blog-articles.json');
+const envFile = path.join(projectRoot, '.env');
 
 const LOCALE = 'pt-BR';
 const CONTENT_FILE = 'pt.tsx';
 const MANIFEST_FILE = 'manifest.ts';
 
-function parseCliOptions(argv) {
+export function parseCliOptions(argv = []) {
   const options = { outputFile: defaultOutputFile, pretty: false };
   for (const arg of argv) {
     if (arg === '--pretty') {
@@ -30,7 +32,53 @@ function parseCliOptions(argv) {
   return options;
 }
 
-async function listArticleDirectories() {
+export function loadEnvConfig() {
+  const env = { ...process.env };
+  if (existsSync(envFile)) {
+    try {
+      const content = readFileSync(envFile, 'utf8');
+      for (const line of content.split('\n')) {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) continue;
+        const [k, ...v] = trimmed.split('=');
+        if (k && !env[k.trim()]) {
+          env[k.trim()] = v.join('=').trim();
+        }
+      }
+    } catch {
+      // Ignora erro de leitura do .env
+    }
+  }
+
+  const apiUrl = (
+    env.BLOG_RAG_INGEST_API_URL ||
+    env.INTERNAL_API_URL ||
+    env.NEXT_PUBLIC_API_URL ||
+    'https://api.genildoburgos.tech'
+  ).trim().replace(/\/$/, '');
+
+  const apiKey = (
+    env.BLOG_RAG_API_KEY ||
+    env.APPLIN_PROJECT_API_KEY ||
+    env.PROJECT_API_KEY ||
+    env.NEXT_PUBLIC_PROJECT_API_KEY ||
+    env.BLOG_RAG_ADMIN_TOKEN ||
+    ''
+  ).trim();
+
+  const workspaceId = (
+    env.BLOG_RAG_WORKSPACE_ID ||
+    env.APPLIN_WORKSPACE_ID ||
+    env.WORKSPACE_ID ||
+    env.NEXT_PUBLIC_WORKSPACE_ID ||
+    ''
+  ).trim();
+
+  return { apiUrl, apiKey, workspaceId };
+}
+
+export async function listArticleDirectories() {
+  if (!existsSync(blogDir)) return [];
   const entries = await readdir(blogDir, { withFileTypes: true });
   return entries
     .filter((entry) => entry.isDirectory() && existsSync(path.join(blogDir, entry.name, MANIFEST_FILE)))
@@ -38,7 +86,76 @@ async function listArticleDirectories() {
     .sort((left, right) => left.localeCompare(right, 'en'));
 }
 
-function decodeHtmlEntities(text) {
+export function buildSemanticBodyFromManifest(manifest = {}) {
+  const parts = [];
+  if (manifest.title) parts.push(manifest.title);
+  if (manifest.primaryQuestion) parts.push(`Pergunta Principal: ${manifest.primaryQuestion}`);
+  if (manifest.heroAnswer) parts.push(`Resposta Resumida: ${manifest.heroAnswer}`);
+  if (manifest.excerpt) parts.push(manifest.excerpt);
+  if (manifest.description) parts.push(manifest.description);
+  if (Array.isArray(manifest.keyTakeaways) && manifest.keyTakeaways.length > 0) {
+    parts.push(`Pontos-chave:\n- ${manifest.keyTakeaways.join('\n- ')}`);
+  }
+  if (Array.isArray(manifest.faq) && manifest.faq.length > 0) {
+    const faqLines = manifest.faq.map((item) => `P: ${item.question}\nR: ${item.answer}`);
+    parts.push(`Perguntas Frequentes:\n${faqLines.join('\n\n')}`);
+  }
+  return parts.join('\n\n').trim();
+}
+
+export async function loadArticlesFromRegistry(filePath = registryFile) {
+  if (!existsSync(filePath)) {
+    throw new Error(`Registro editorial não encontrado em: ${filePath}`);
+  }
+
+  const raw = await readFile(filePath, 'utf8');
+  const match = raw.match(/export const BLOG_ARTICLES =\s*([\s\S]*?)\s*as const satisfies/);
+  if (!match) {
+    throw new Error(`Falha ao extrair BLOG_ARTICLES de ${filePath}`);
+  }
+
+  const rawArticles = JSON.parse(match[1]);
+  if (!Array.isArray(rawArticles)) {
+    return [];
+  }
+
+  const articles = [];
+  for (const item of rawArticles) {
+    const translation = item.translations?.['pt-BR'] || Object.values(item.translations || {})[0] || {};
+    const editorial = translation.editorial || {};
+
+    articles.push({
+      articleId: item.articleId,
+      locale: translation.locale || LOCALE,
+      slug: translation.slug || item.articleId,
+      status: translation.status || 'draft',
+      title: translation.title || '',
+      type: translation.type || 'article',
+      description: translation.description || '',
+      excerpt: translation.excerpt || '',
+      heroAnswer: translation.heroAnswer || '',
+      primaryQuestion: translation.primaryQuestion || '',
+      category: translation.category || '',
+      cluster: translation.cluster || '',
+      searchIntent: translation.searchIntent || 'informational',
+      contentRole: editorial.contentRole || translation.contentRole || 'satellite',
+      primaryKeyword: editorial.primaryKeyword || translation.primaryKeyword || '',
+      secondaryKeywords: editorial.secondaryKeywords || translation.secondaryKeywords || [],
+      tags: translation.tags || [],
+      keyTakeaways: translation.keyTakeaways || [],
+      faq: translation.faq || [],
+      relatedArticleIds: translation.relatedArticleIds || [],
+      authorName: translation.authorName || 'Genildo Burgos',
+      publishedAt: translation.publishedAt || undefined,
+      updatedAt: translation.updatedAt || '',
+      body: buildSemanticBodyFromManifest(translation),
+    });
+  }
+
+  return articles.sort((a, b) => a.articleId.localeCompare(b.articleId, 'en'));
+}
+
+export function decodeHtmlEntities(text) {
   return text
     .replace(/&ldquo;|&rdquo;/g, '"')
     .replace(/&lsquo;|&rsquo;/g, "'")
@@ -50,7 +167,7 @@ function decodeHtmlEntities(text) {
     .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)));
 }
 
-function stripScaffolding(source) {
+export function stripScaffolding(source) {
   let text = source.replace(/^\s*import[^\n]*\n/gm, '');
   const returnMatch = text.match(/return\s*\(/);
   if (returnMatch) {
@@ -63,40 +180,30 @@ function stripScaffolding(source) {
   return text;
 }
 
-function extractPlainText(tsxSource) {
-  const source = stripScaffolding(tsxSource);
-  const output = [];
-  let index = 0;
+export function readStringLiteral(source, startIndex, quote) {
+  let index = startIndex + 1;
+  const chars = [];
   const length = source.length;
 
   while (index < length) {
     const char = source[index];
-
-    if (char === '<') {
-      index = source.indexOf('>', index);
-      if (index === -1) break;
+    if (char === '\\') {
+      chars.push(source[index + 1] ?? '');
+      index += 2;
+      continue;
+    }
+    if (char === quote) {
       index += 1;
-      output.push(' ');
-      continue;
+      break;
     }
-
-    if (char === '{') {
-      const { text, nextIndex } = readExpressionText(source, index);
-      if (text) output.push(` ${text} `);
-      else output.push(' ');
-      index = nextIndex;
-      continue;
-    }
-
-    output.push(char);
+    chars.push(char);
     index += 1;
   }
 
-  const decoded = decodeHtmlEntities(output.join(''));
-  return decoded.replace(/\s+/g, ' ').trim();
+  return { literal: chars.join(''), nextIndex: index };
 }
 
-function readExpressionText(source, startIndex) {
+export function readExpressionText(source, startIndex) {
   let depth = 0;
   let index = startIndex;
   const collected = [];
@@ -131,30 +238,40 @@ function readExpressionText(source, startIndex) {
   return { text: collected.join(' ').trim(), nextIndex: index };
 }
 
-function readStringLiteral(source, startIndex, quote) {
-  let index = startIndex + 1;
-  const chars = [];
+export function extractPlainText(tsxSource) {
+  const source = stripScaffolding(tsxSource);
+  const output = [];
+  let index = 0;
   const length = source.length;
 
   while (index < length) {
     const char = source[index];
-    if (char === '\\') {
-      chars.push(source[index + 1] ?? '');
-      index += 2;
+
+    if (char === '<') {
+      index = source.indexOf('>', index);
+      if (index === -1) break;
+      index += 1;
+      output.push(' ');
       continue;
     }
-    if (char === quote) {
-      index += 1;
-      break;
+
+    if (char === '{') {
+      const { text, nextIndex } = readExpressionText(source, index);
+      if (text) output.push(` ${text} `);
+      else output.push(' ');
+      index = nextIndex;
+      continue;
     }
-    chars.push(char);
+
+    output.push(char);
     index += 1;
   }
 
-  return { literal: chars.join(''), nextIndex: index };
+  const decoded = decodeHtmlEntities(output.join(''));
+  return decoded.replace(/\s+/g, ' ').trim();
 }
 
-function readManifestField(manifestSource, field) {
+export function readManifestField(manifestSource, field) {
   const pattern = new RegExp(`(?:^|[\\s{,])${field}\\s*:\\s*(?:"((?:[^"\\\\]|\\\\.)*)"|'((?:[^'\\\\]|\\\\.)*)')`, 'm');
   const match = manifestSource.match(pattern);
   if (!match) return undefined;
@@ -162,7 +279,7 @@ function readManifestField(manifestSource, field) {
   return raw.replace(/\\"/g, '"').replace(/\\'/g, "'").trim();
 }
 
-function readManifestStringArray(manifestSource, field) {
+export function readManifestStringArray(manifestSource, field) {
   const pattern = new RegExp(`(?:^|[\\s{,])${field}\\s*:\\s*\\[([\\s\\S]*?)\\]`, 'm');
   const match = manifestSource.match(pattern);
   if (!match) return [];
@@ -171,7 +288,7 @@ function readManifestStringArray(manifestSource, field) {
     .filter(Boolean);
 }
 
-function readFaqItems(manifestSource) {
+export function readFaqItems(manifestSource) {
   const faqBlockMatch = manifestSource.match(/faq\s*:\s*\[([\s\S]*?)\]\s*,\s*(?:sources|media|persona|status|\})/);
   if (!faqBlockMatch) return [];
   const items = [];
@@ -186,7 +303,7 @@ function readFaqItems(manifestSource) {
   return items;
 }
 
-function extractTextFromBlocks(blocks) {
+export function extractTextFromBlocks(blocks) {
   if (!Array.isArray(blocks)) return '';
   const lines = [];
 
@@ -230,7 +347,7 @@ function extractTextFromBlocks(blocks) {
     .trim();
 }
 
-async function buildArticleExport(articleDirName) {
+export async function buildArticleExport(articleDirName) {
   const astPath = path.join(blogDir, articleDirName, 'article.ast.json');
   if (existsSync(astPath)) {
     try {
@@ -315,14 +432,91 @@ async function buildArticleExport(articleDirName) {
   };
 }
 
-async function main() {
-  const options = parseCliOptions(process.argv.slice(2));
-  const articleDirectories = await listArticleDirectories();
-
-  const articles = [];
-  for (const articleDirName of articleDirectories) {
-    articles.push(await buildArticleExport(articleDirName));
+export async function enrichWithRemoteArticles(localArticles = []) {
+  const { apiUrl, apiKey, workspaceId } = loadEnvConfig();
+  if (!apiUrl || !apiKey || !workspaceId) {
+    return localArticles;
   }
+
+  try {
+    const listRes = await fetch(`${apiUrl}/v1/products/applin/blog/articles`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+        'x-workspace-id': workspaceId,
+      },
+      body: JSON.stringify({ limit: 200, status: 'published' }),
+      signal: AbortSignal.timeout(5000),
+    });
+
+    if (!listRes.ok) return localArticles;
+
+    const listData = await listRes.json();
+    const remoteList = listData.articles || [];
+    if (!Array.isArray(remoteList) || remoteList.length === 0) {
+      return localArticles;
+    }
+
+    const seenIds = new Set(localArticles.map((a) => a.articleId));
+    const combined = [...localArticles];
+
+    for (const item of remoteList) {
+      const articleId = item.id || item.slug;
+      if (!articleId || seenIds.has(articleId)) continue;
+
+      seenIds.add(articleId);
+      combined.push({
+        articleId,
+        locale: LOCALE,
+        slug: item.slug || articleId,
+        status: item.status || 'published',
+        title: item.title || '',
+        type: item.type || 'article',
+        description: item.description || '',
+        excerpt: item.excerpt || '',
+        heroAnswer: item.heroAnswer || item.excerpt || item.description || '',
+        primaryQuestion: item.primaryQuestion || item.title || '',
+        category: item.category || 'Carreira & Nichos',
+        cluster: item.cluster || 'carreira',
+        searchIntent: item.searchIntent || 'informational',
+        contentRole: item.contentRole || 'satellite',
+        primaryKeyword: item.primaryKeyword || item.title || '',
+        secondaryKeywords: item.secondaryKeywords || [],
+        tags: item.tags || [],
+        keyTakeaways: item.keyTakeaways || [],
+        faq: item.faq || [],
+        relatedArticleIds: item.relatedArticleIds || [],
+        authorName: item.authorName || 'Genildo Burgos',
+        publishedAt: item.publishedAt || undefined,
+        updatedAt: item.updatedAt || '',
+        body: item.plainTextCache || item.description || item.title || '',
+      });
+    }
+
+    return combined.sort((a, b) => a.articleId.localeCompare(b.articleId, 'en'));
+  } catch {
+    // Falha remota não bloqueia o pipeline
+    return localArticles;
+  }
+}
+
+export async function exportBlogArticles(customOptions = {}) {
+  const options = { ...parseCliOptions(process.argv.slice(2)), ...customOptions };
+  let articles = [];
+
+  if (existsSync(blogDir)) {
+    const articleDirectories = await listArticleDirectories();
+    for (const articleDirName of articleDirectories) {
+      articles.push(await buildArticleExport(articleDirName));
+    }
+  } else if (existsSync(registryFile)) {
+    articles = await loadArticlesFromRegistry(registryFile);
+  } else {
+    throw new Error(`Nenhuma fonte de artigos encontrada. Nem ${blogDir} nem ${registryFile} existem.`);
+  }
+
+  articles = await enrichWithRemoteArticles(articles);
 
   const publishedCount = articles.filter((article) => article.status === 'published').length;
 
@@ -337,9 +531,20 @@ async function main() {
   await mkdir(path.dirname(options.outputFile), { recursive: true });
   await writeFile(options.outputFile, JSON.stringify(payload, null, options.pretty ? 2 : 0), 'utf8');
 
+  return { articles, publishedCount, outputFile: options.outputFile };
+}
+
+export async function main() {
+  const { articles, publishedCount, outputFile } = await exportBlogArticles();
   process.stdout.write(
-    `Exported ${articles.length} articles (${publishedCount} published) to ${path.relative(projectRoot, options.outputFile)}.\n`,
+    `Exported ${articles.length} articles (${publishedCount} published) to ${path.relative(projectRoot, outputFile)}.\n`,
   );
 }
 
-await main();
+const isDirectExecution = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectExecution) {
+  await main().catch((error) => {
+    process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+    process.exitCode = 1;
+  });
+}
