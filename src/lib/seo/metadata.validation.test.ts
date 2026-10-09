@@ -28,8 +28,29 @@ describe("public metadata", () => {
     expectAbsoluteMetadata(buildBlogArticleMetadata(getPublishedBlogPosts()[0]) as unknown as Record<string, unknown>);
   });
 
-  it("preserves article and topic robots policies", () => {
+  it("preserves article and topic robots policies with large image preview", () => {
     const article = buildBlogArticleMetadata(getPublishedBlogPosts()[0]);
-    expect(article.robots).toMatchObject({ index: true, follow: true });
+    expect(article.robots).toMatchObject({
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    });
+
+    const hub = buildBlogHubMetadata("pt-BR");
+    expect(hub.robots).toMatchObject({
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    });
   });
 });

@@ -6,6 +6,7 @@ import ThemeSection from "@/components/editorial/ThemeSection";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { buildNewsEditorialData } from "@/lib/editorial/homeData";
+import { buildIndexableRobots } from "@/lib/seo/blog";
 
 export const revalidate = 300;
 
@@ -29,13 +30,7 @@ export const metadata: Metadata = {
     description: 'Acompanhe as últimas notícias sobre recrutamento, currículo e mercado de trabalho.',
     images: ['https://applin.com.br/opengraph-image'],
   },
-  robots: {
-    index: true,
-    follow: true,
-    'max-image-preview': 'large',
-    'max-snippet': -1,
-    'max-video-preview': -1,
-  },
+  robots: buildIndexableRobots(true),
 };
 
 const sectionTitles: Record<string, string> = {

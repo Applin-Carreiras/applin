@@ -8,6 +8,7 @@ import type { BlogLocale, BlogPostSlug } from "@/lib/seo/blog";
 import {
   BLOG_SITE_URL,
   buildBlogArticleMetadata,
+  buildIndexableRobots,
   getBlogHubPath,
   getBlogOpenGraphLocale,
   getBlogStaticParams,
@@ -46,7 +47,7 @@ export function buildBlogHubMetadata(locale: BlogLocale): Metadata {
     alternates: {
       canonical: `${BLOG_SITE_URL}${path}`,
     },
-    robots: { index: true, follow: true },
+    robots: buildIndexableRobots(true),
     openGraph: {
       title: content.title,
       description: content.description,

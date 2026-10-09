@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import BlogArchiveGrid from "@/components/blog/BlogArchiveGrid";
 import StructuredData from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
-import { BLOG_SITE_URL, getBlogAuthorSlug, getBlogAuthorUrl, getBlogAuthors, getBlogPostsByAuthor, getPublishedBlogPosts } from "@/lib/seo/blog";
+import { BLOG_SITE_URL, buildIndexableRobots, getBlogAuthorSlug, getBlogAuthorUrl, getBlogAuthors, getBlogPostsByAuthor, getPublishedBlogPosts } from "@/lib/seo/blog";
 import RootHeader from "@/components/layout/RootHeader";
 import Footer from "@/components/layout/Footer";
 import FloatingAction from "@/components/common/FloatingAction";
@@ -39,17 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ author: s
     title,
     description,
     alternates: { canonical },
-    robots: {
-      index: canIndex,
-      follow: true,
-      googleBot: {
-        index: canIndex,
-        follow: true,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-        "max-video-preview": -1,
-      },
-    },
+    robots: buildIndexableRobots(canIndex),
     openGraph: {
       title,
       description,
