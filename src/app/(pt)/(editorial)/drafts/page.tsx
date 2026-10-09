@@ -1,7 +1,18 @@
 import type { Metadata } from "next";
-import { fetchRemoteArticlesList } from "@/lib/editorial/articleService";
+import {
+  fetchRemoteArticlesList,
+  getBacklogStats,
+  listBacklogQueue,
+  listDraftArticles,
+  listPipelineRuns,
+  type BacklogQueueItem,
+  type BacklogStats,
+  type DraftArticleRecord,
+  type PipelineRun,
+  type RemoteArticleListItem,
+} from "@/lib/editorial/articleService";
 import { assertDraftAccess } from "@/lib/editorial/draftGuard";
-import DraftsListClient from "./DraftsListClient";
+import EditorialPanelClient, { type EditorialTab } from "./EditorialPanelClient";
 
 export const dynamic = "force-dynamic";
 
@@ -15,81 +26,102 @@ interface DraftsHubPageProps {
   searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
+const VALID_TABS: EditorialTab[] = ["kanban", "publicados", "calendario", "config"];
+
+function resolveInitialTab(value: string | string[] | undefined): EditorialTab {
+  const candidate = Array.isArray(value) ? value[0] : value;
+  if (candidate && (VALID_TABS as string[]).includes(candidate)) {
+    return candidate as EditorialTab;
+  }
+  return "kanban";
+}
+
+/**
+ * Converte um RemoteArticleListItem (lista de publicados) para o formato de
+ * card consumido pelo painel (DraftArticleRecord), preservando mídia/datas.
+ */
+function toDraftRecord(item: RemoteArticleListItem): DraftArticleRecord {
+  return {
+    id: item.id,
+    slug: item.slug,
+    title: item.title,
+    status: item.status || "published",
+    type: item.type,
+    cluster: item.cluster,
+    category: item.category,
+    authorName: item.authorName,
+    publishedAt: item.publishedAt,
+    updatedAt: item.updatedAt,
+    description: item.description,
+    excerpt: item.excerpt,
+    media: item.media,
+  };
+}
+
 export default async function DraftsHubPage({ searchParams }: DraftsHubPageProps) {
-  // Exige autorização estrita (cookie de sessão válido ou chave de acesso) -> caso contrário retorna 404
+  // Exige autorização estrita (cookie de sessão válido ou chave de acesso) -> caso contrário retorna 404.
+  // Mantém o gate como primeira ação do corpo (Next 16: searchParams é uma Promise, resolvida dentro do guard).
   await assertDraftAccess(searchParams);
 
-  // Busca rascunhos e itens em revisão com cache desabilitado (tempo real)
-  const [drafts, inReview] = await Promise.all([
-    fetchRemoteArticlesList({ status: "draft", limit: 50, skipCache: true }),
-    fetchRemoteArticlesList({ status: "review", limit: 50, skipCache: true }),
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const initialTab = resolveInitialTab(resolvedSearchParams?.tab);
+
+  // Busca em paralelo todos os dados dos tópicos (tempo real, skipCache/no-store).
+  const [
+    draftRecords,
+    reviewRecords,
+    readyRecords,
+    publishedList,
+    pendingQueue,
+    approvedQueue,
+    stats,
+    pipelineRuns,
+  ]: [
+    DraftArticleRecord[],
+    DraftArticleRecord[],
+    DraftArticleRecord[],
+    RemoteArticleListItem[],
+    { items: BacklogQueueItem[]; total: number },
+    { items: BacklogQueueItem[]; total: number },
+    BacklogStats | null,
+    PipelineRun[],
+  ] = await Promise.all([
+    listDraftArticles({ status: "draft", limit: 50 }),
+    listDraftArticles({ status: "review", limit: 50 }),
+    listDraftArticles({ status: "ready_to_publish", limit: 50 }),
+    fetchRemoteArticlesList({ status: "published", limit: 50, skipCache: true }),
+    listBacklogQueue({ status: "PENDING", limit: 50 }),
+    listBacklogQueue({ status: "APPROVED", limit: 50 }),
+    getBacklogStats(),
+    listPipelineRuns({ limit: 20 }),
   ]);
 
-  // Desduplica por id
-  const seenIds = new Set<string>();
-  const allDrafts = [...inReview, ...drafts].filter((item) => {
-    if (!item.id || seenIds.has(item.id)) return false;
-    seenIds.add(item.id);
-    return true;
-  });
+  // Coluna "Aprovados/Prontos" = ready_to_publish + published (publicados vêm da lista pública).
+  const publishedRecords = publishedList.map(toDraftRecord);
+  const ready: DraftArticleRecord[] = [...readyRecords, ...publishedRecords];
 
-  const newsCount = allDrafts.filter(
-    (d) => d.type === "news" || d.category === "noticias" || d.cluster === "noticias",
-  ).length;
-  const blogCount = allDrafts.length - newsCount;
+  // Pautas abertas = PENDING + APPROVED (desduplicado por id).
+  const seenPautaIds = new Set<string>();
+  const pautas: BacklogQueueItem[] = [...pendingQueue.items, ...approvedQueue.items].filter(
+    (item) => {
+      if (!item.id || seenPautaIds.has(item.id)) return false;
+      seenPautaIds.add(item.id);
+      return true;
+    },
+  );
 
   return (
-    <main className="min-h-screen bg-stone-50 px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        {/* Cabeçalho do Hub */}
-        <header className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900 border border-amber-200">
-                  <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
-                  Sandbox Editorial Protegido
-                </span>
-                <span className="inline-flex items-center rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-600 border border-stone-200">
-                  noindex, nofollow
-                </span>
-              </div>
-              <h1 className="mt-3 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
-                Rascunhos & Validação de Agentes
-              </h1>
-              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-stone-600">
-                Acompanhe e audite os artigos de blog e notícias gerados com autonomia pelos agentes de IA.
-                Conteúdos nesta área <strong>não são indexados pelo Google</strong> e <strong>não entram no RSS</strong> até serem revisados e publicados.
-              </p>
-            </div>
-
-            {/* Métricas rápidas */}
-            <div className="flex flex-wrap gap-4 border-l border-stone-200 pl-6">
-              <div className="text-center">
-                <span className="block text-2xl font-bold text-stone-900">{allDrafts.length}</span>
-                <span className="text-xs font-medium text-stone-500">Pendentes</span>
-              </div>
-              <div className="text-center">
-                <span className="block text-2xl font-bold text-indigo-600">{blogCount}</span>
-                <span className="text-xs font-medium text-stone-500">📚 Blog</span>
-              </div>
-              <div className="text-center">
-                <span className="block text-2xl font-bold text-sky-600">{newsCount}</span>
-                <span className="text-xs font-medium text-stone-500">📰 Notícias</span>
-              </div>
-              <div className="text-center">
-                <span className="block text-2xl font-bold text-amber-600">{inReview.length}</span>
-                <span className="text-xs font-medium text-stone-500">Em Revisão</span>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        {/* Listagem de Rascunhos com Filtros Interativos */}
-        <section aria-label="Lista de rascunhos" className="mt-8">
-          <DraftsListClient drafts={allDrafts} />
-        </section>
-      </div>
+    <main className="min-h-screen bg-stone-50">
+      <EditorialPanelClient
+        initialTab={initialTab}
+        drafts={draftRecords}
+        inReview={reviewRecords}
+        ready={ready}
+        published={publishedRecords}
+        pautas={pautas}
+        stats={stats}
+        pipelineRuns={pipelineRuns}
+      />
     </main>
   );
 }
