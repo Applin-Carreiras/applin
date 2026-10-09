@@ -59,7 +59,13 @@ export function buildBlogHubStructuredData(id: BlogHubId, hubPosts: readonly Blo
 
 export async function BlogEditorialHubPage({ id }: { id: BlogHubId }) {
   const hub = BLOG_HUB_BY_ID[id];
-  const livePosts = await fetchLiveEditorialPosts();
+  let livePosts: readonly BlogPost[];
+  try {
+    livePosts = (await fetchLiveEditorialPosts()) as readonly BlogPost[];
+  } catch (err) {
+    console.warn("[BlogEditorialHubPage] Fallback para registro local:", err);
+    livePosts = blogPostsFromRegistry as readonly BlogPost[];
+  }
   const hubPosts = getBlogHubPosts(id, livePosts);
   const featured = hubPosts.filter((post) => hub.shortcutArticleIds.includes(post.articleId)).slice(0, 3);
   const featuredIds = new Set(featured.map((post) => post.articleId));
