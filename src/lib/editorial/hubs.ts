@@ -91,13 +91,11 @@ export const CLUSTER_TO_HUB: Record<string, BlogHubId> = {
   "plataformas-recrutamento": "emprego",
   emprego: "emprego",
   carreira: "carreira",
-  tecnologia: "carreira",
   "profissoes-oficios": "profissoes",
   profissoes: "profissoes",
   "profissionais-50-plus": "mercado-de-trabalho",
   "experiencia-informal-autonomo": "mercado-de-trabalho",
   "retorno-mercado": "mercado-de-trabalho",
-  mercado: "mercado-de-trabalho",
   "mercado-de-trabalho": "mercado-de-trabalho",
 };
 
