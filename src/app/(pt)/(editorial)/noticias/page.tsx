@@ -67,7 +67,7 @@ export default async function NewsHubPage() {
         {
           '@type': 'ListItem',
           position: 1,
-          name: 'Home',
+          name: 'Início',
           item: 'https://applin.com.br',
         },
         {
