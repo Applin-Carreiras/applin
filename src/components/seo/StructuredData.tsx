@@ -252,7 +252,7 @@ export function buildBlogPostingStructuredData(
     "@id": articleId,
     headline: post.title,
     description: post.description,
-    ...(post.status === "published" && post.publishedAt ? { datePublished: post.publishedAt } : {}),
+    ...(post.status === "published" ? { datePublished: post.publishedAt ?? post.updatedAt } : {}),
     dateModified: post.updatedAt,
     inLanguage: post.locale,
     mainEntityOfPage: {
