@@ -61,6 +61,21 @@ export interface BlogPost {
 
 const SITE_URL = "https://applin.com.br";
 export const BLOG_SITE_URL = SITE_URL;
+
+export function buildIndexableRobots(index = true): NonNullable<Metadata["robots"]> {
+  return {
+    index,
+    follow: true,
+    googleBot: {
+      index,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  };
+}
+
 const blogPosts = blogPostsFromRegistry as readonly BlogPost[];
 export type BlogPostSlug = (typeof blogPosts)[number]["slug"];
 export type BlogStaticParam = { slug: string };
@@ -283,17 +298,7 @@ export function buildBlogArticleMetadata(post: BlogPost): Metadata {
     title: post.seoTitle || post.title,
     description: post.description,
     alternates: { canonical: getAbsoluteBlogPostUrl(post) },
-    robots: {
-      index: published,
-      follow: true,
-      googleBot: {
-        index: published,
-        follow: true,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-        "max-video-preview": -1,
-      },
-    },
+    robots: buildIndexableRobots(published),
     openGraph: {
       title: post.title,
       description: post.description,

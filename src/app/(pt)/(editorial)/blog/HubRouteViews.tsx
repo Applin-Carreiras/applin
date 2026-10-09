@@ -7,16 +7,27 @@ import { BLOG_HUB_BY_ID, CLUSTER_TO_HUB, type BlogHubId } from "@/lib/editorial/
 import { BLOG_HUB_FAQ } from "@/lib/editorial/hubFaq";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
-import { BLOG_SITE_URL, getBlogPostUrl, getPublishedBlogPosts, type BlogPost } from "@/lib/seo/blog";
+import { BLOG_SITE_URL, buildIndexableRobots, getBlogPostUrl, getPublishedBlogPosts, type BlogPost } from "@/lib/seo/blog";
 
 const posts = blogPostsFromRegistry as readonly BlogPost[];
 
 export function buildBlogEditorialHubMetadata(id: BlogHubId): Metadata {
   const hub = BLOG_HUB_BY_ID[id];
   return {
-    metadataBase: new URL(BLOG_SITE_URL), title: hub.title, description: hub.description,
-    alternates: { canonical: `${BLOG_SITE_URL}${hub.path}` }, robots: { index: true, follow: true },
-    openGraph: { title: hub.title, description: hub.description, url: `${BLOG_SITE_URL}${hub.path}`, type: "website", siteName: "Applin", locale: "pt_BR", images: [{ url: `${BLOG_SITE_URL}/opengraph-image`, width: 1200, height: 630, alt: hub.title }] },
+    metadataBase: new URL(BLOG_SITE_URL),
+    title: hub.title,
+    description: hub.description,
+    alternates: { canonical: `${BLOG_SITE_URL}${hub.path}` },
+    robots: buildIndexableRobots(true),
+    openGraph: {
+      title: hub.title,
+      description: hub.description,
+      url: `${BLOG_SITE_URL}${hub.path}`,
+      type: "website",
+      siteName: "Applin",
+      locale: "pt_BR",
+      images: [{ url: `${BLOG_SITE_URL}/opengraph-image`, width: 1200, height: 630, alt: hub.title }],
+    },
   };
 }
 
