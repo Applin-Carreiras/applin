@@ -175,7 +175,7 @@ export default function CalendarView({ published, pipelineRuns }: CalendarViewPr
                     ? new Intl.DateTimeFormat("pt-BR", {
                         dateStyle: "short",
                         timeStyle: "short",
-                      }).format(new Date(runItem.finishedAt || runItem.createdAt || Date.now()))
+                      }).format(new Date(runItem.finishedAt ?? runItem.createdAt ?? ""))
                     : ""}
                 </span>
               </li>
