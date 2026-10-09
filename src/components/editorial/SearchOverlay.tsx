@@ -24,7 +24,9 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
     <section role="dialog" aria-modal="true" aria-labelledby="search-title" className="mx-auto mt-12 max-w-2xl rounded-[var(--editorial-radius)] border border-[var(--editorial-border)] bg-[var(--editorial-surface)] p-5 text-[var(--editorial-body-text)] sm:p-7">
       <div className="mb-4 flex items-center justify-between"><h2 id="search-title" className="text-xl font-bold">Pesquisar no Applin</h2>
         <button type="button" onClick={onClose} aria-label="Fechar pesquisa" className="rounded-sm p-2"><X aria-hidden="true" /></button></div>
-      <SearchInput onQueryChange={updateQuery} onClose={onClose} />
+      <form action="/busca" method="get" role="search">
+        <SearchInput onQueryChange={updateQuery} onClose={onClose} />
+      </form>
       <SearchResults results={results} query={query} onSelect={onClose} />
     </section>
   </div>;

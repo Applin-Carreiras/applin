@@ -41,9 +41,9 @@ function buildApplinOrganization() {
  * Reutilizada em todas as páginas para que o mesmo `@id` (#website)
  * descreva sempre a mesma entidade (name, description, url, publisher idênticos).
  *
- * NOTA: `potentialAction` (SearchAction) NÃO é incluído aqui porque ainda não
- * existe rota de busca indexável. A SearchAction só deve ser adicionada quando a
- * rota real `/busca?q=` existir (issue #8).
+ * NOTA: `potentialAction` (SearchAction) aponta para a rota de busca real e
+ * indexável `/busca?q=` (issue #8). Como esta fábrica é compartilhada, a
+ * SearchAction é aplicada tanto ao grafo da home quanto ao grafo dos artigos.
  */
 function buildApplinWebSite() {
   return {
@@ -54,6 +54,14 @@ function buildApplinWebSite() {
     description: SITE_DESCRIPTION,
     publisher: {
       "@id": `${SITE_URL}/#organization`,
+    },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${SITE_URL}/busca?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
     },
   };
 }
