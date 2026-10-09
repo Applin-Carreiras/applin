@@ -1,5 +1,6 @@
 import type { BlogPost } from "@/lib/seo/blog";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
+import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 
 const SITE_URL = "https://applin.com.br";
@@ -253,6 +254,13 @@ export function buildBlogPostingStructuredData(
   const webPageId = `${pageUrl}#webpage`;
   const articleId = `${pageUrl}#article`;
   const isNews = post.type === "news";
+  const authorEntity = resolveAuthorEntity(post.authorName);
+  const authorUrl = `${SITE_URL}${getBlogAuthorUrl(authorEntity.name)}`;
+  const authorId = `${authorUrl}#author`;
+
+  const reviewerEntity = post.reviewerName ? resolveAuthorEntity(post.reviewerName) : null;
+  const reviewerUrl = reviewerEntity ? `${SITE_URL}${getBlogAuthorUrl(reviewerEntity.name)}` : undefined;
+  const reviewerId = reviewerUrl ? `${reviewerUrl}#author` : undefined;
 
   const articleNode: Record<string, unknown> = {
     "@type": isNews ? "NewsArticle" : "BlogPosting",
@@ -279,18 +287,23 @@ export function buildBlogPostingStructuredData(
       post.media.coverSquare ? `${SITE_URL}${post.media.coverSquare}` : undefined // 1:1
     ].filter((url): url is string => Boolean(url)) : buildDefaultImageObject(`${post.title} | Blog Applin`, getBlogArticleOgImageUrl(post)),
     author: {
-      "@type": "Person",
-      name: post.authorName,
-      jobTitle: labels.authorRole,
-      url: `${SITE_URL}${getBlogAuthorUrl(post.authorName)}`,
-      image: `${SITE_URL}/testimonials/prova-applin/Genildo-Burgos-Analista-De-Automacao.png`
+      "@type": authorEntity.type,
+      "@id": authorId,
+      name: authorEntity.name,
+      jobTitle: authorEntity.jobTitle,
+      url: authorUrl,
+      image: authorEntity.image,
+      sameAs: authorEntity.sameAs,
     },
-    ...(post.reviewerName ? {
+    ...(reviewerEntity ? {
       reviewedBy: {
-        "@type": "Person",
-        name: post.reviewerName,
-        jobTitle: "Editor e Auditor E-E-A-T",
-        url: `${SITE_URL}${getBlogAuthorUrl(post.reviewerName)}`,
+        "@type": reviewerEntity.type,
+        "@id": reviewerId,
+        name: post.reviewerName || reviewerEntity.name,
+        jobTitle: reviewerEntity.jobTitle,
+        url: reviewerUrl,
+        image: reviewerEntity.image,
+        sameAs: reviewerEntity.sameAs,
       },
       lastReviewed: post.reviewedAt || post.updatedAt,
     } : {}),

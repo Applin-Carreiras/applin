@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import {
   getPublishedBlogPosts,
   getBlogPostUrl,
-  getBlogAuthorUrl,
   getBlogAuthorSlug,
   getBlogAuthors,
   getBlogPostsByAuthor,
@@ -10,6 +9,7 @@ import {
   type BlogPost,
 } from "@/lib/seo/blog";
 import { BLOG_HUBS } from "@/lib/editorial/hubs";
+import { EDITORIAL_AUTHORS } from "@/lib/editorial/authors";
 import { getBlogHubPosts } from "@/app/(pt)/(editorial)/blog/HubRouteViews";
 import {
   fetchRemoteArticlesList,
@@ -154,13 +154,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 3. Páginas de autores
   const authorPages: MetadataRoute.Sitemap = [];
-  for (const author of getBlogAuthors()) {
-    const url = `${siteUrl}${getBlogAuthorUrl(author)}`;
+  const authorSlugsToInclude = [
+    ...new Set([
+      ...getBlogAuthors().map((a) => getBlogAuthorSlug(a)),
+      ...EDITORIAL_AUTHORS.map((a) => a.slug),
+    ]),
+  ];
+
+  for (const slug of authorSlugsToInclude) {
+    const url = `${siteUrl}/autor/${slug}`;
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
 
     const lastModified = resolveLatestUpdatedAt(
-      getBlogPostsByAuthor(getBlogAuthorSlug(author)),
+      getBlogPostsByAuthor(slug),
     );
 
     authorPages.push({

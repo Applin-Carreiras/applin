@@ -262,7 +262,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(blogPosting!.reviewedBy).toBeDefined();
       expect(blogPosting!.reviewedBy?.["@type"]).toBe("Person");
       expect(blogPosting!.reviewedBy?.name).toBe("Genildo Burgos (Editor-Chefe)");
-      expect(blogPosting!.reviewedBy?.jobTitle).toBe("Editor e Auditor E-E-A-T");
+      expect(blogPosting!.reviewedBy?.jobTitle).toBe("Editor Responsável e Desenvolvedor");
       expect(blogPosting!.lastReviewed).toBe("2026-09-28T10:30:00Z");
 
       // Check Speakable for Voice Search & AI Overviews
