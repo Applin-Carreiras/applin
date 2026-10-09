@@ -4,8 +4,17 @@ import type { BlogRegistryPost } from "@/lib/editorial/registry";
 import { getBlogPostUrl } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 
-export default function HeroFeatureSection({ featured }: { featured: BlogRegistryPost | null }) {
+type HeroHeadingLevel = "h1" | "h2";
+
+export default function HeroFeatureSection({
+  featured,
+  headingLevel = "h1",
+}: {
+  featured: BlogRegistryPost | null;
+  headingLevel?: HeroHeadingLevel;
+}) {
   if (!featured) return null;
+  const HeadingTag = headingLevel;
   return <article className="overflow-hidden rounded-[var(--editorial-radius)] border border-[var(--editorial-border)] bg-[var(--editorial-surface)]">
     {featured.media?.coverHorizontal && (
       <Image
@@ -21,6 +30,6 @@ export default function HeroFeatureSection({ featured }: { featured: BlogRegistr
         sizes="(min-width: 1024px) 66vw, 100vw"
       />
     )}
-    <div className="p-5 sm:p-7"><p className="font-bold text-neutral-700">{featured.category}</p><h1 className="mt-2 text-3xl font-black leading-tight sm:text-4xl"><Link href={getBlogPostUrl(featured)} className="hover:underline">{featured.title}</Link></h1><p className="mt-4 max-w-3xl leading-7 text-neutral-700">{featured.excerpt}</p></div>
+    <div className="p-5 sm:p-7"><p className="font-bold text-neutral-700">{featured.category}</p><HeadingTag className="mt-2 text-3xl font-black leading-tight sm:text-4xl"><Link href={getBlogPostUrl(featured)} className="hover:underline">{featured.title}</Link></HeadingTag><p className="mt-4 max-w-3xl leading-7 text-neutral-700">{featured.excerpt}</p></div>
   </article>;
 }
