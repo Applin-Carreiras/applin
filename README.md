@@ -113,7 +113,7 @@ O repositório possui esteiras automatizadas de alta confiabilidade via GitHub A
    - Avalia o histórico de commits (*Conventional Commits*) desde a tag anterior para calcular versionamento semântico (PATCH, MINOR, MAJOR) e publica a release no GitHub.
 
 3. **`rag-ingest.yml` (Ingestão Semântica RAG):**
-   - Dispara a cada alteração no conteúdo editorial (`src/content/blog/**`) ou sob demanda.
+   - Dispara a cada alteração no conteúdo editorial (`src/lib/editorial/**`) ou sob demanda.
    - Executa healthcheck preflight na API e vetoriza artigos no PostgreSQL/pgvector.
 
 ---
