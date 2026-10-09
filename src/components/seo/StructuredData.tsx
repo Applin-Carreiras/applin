@@ -267,10 +267,9 @@ export function buildBlogPostingStructuredData(
       cssSelector: ["h1", ".hero-answer", "article > p:first-of-type"],
     },
     image: isNews && post.media ? [
-      `${SITE_URL}${post.media.coverHorizontal}`,
-      `${SITE_URL}${post.media.coverSquare}`,
-      `${SITE_URL}${post.media.coverSquare}` // 1x1 fallback
-    ].filter(Boolean) : buildDefaultImageObject(`${post.title} | Blog Applin`, getBlogArticleOgImageUrl(post)),
+      post.media.coverHorizontal ? `${SITE_URL}${post.media.coverHorizontal}` : undefined, // 16:9
+      post.media.coverSquare ? `${SITE_URL}${post.media.coverSquare}` : undefined // 1:1
+    ].filter((url): url is string => Boolean(url)) : buildDefaultImageObject(`${post.title} | Blog Applin`, getBlogArticleOgImageUrl(post)),
     author: {
       "@type": "Person",
       name: post.authorName,
