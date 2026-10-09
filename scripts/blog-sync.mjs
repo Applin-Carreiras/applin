@@ -237,6 +237,26 @@ async function main() {
 
   await writeFile(outputFile, nextSource, 'utf8');
   process.stdout.write(`Updated ${path.relative(projectRoot, outputFile)} with ${articles.length} articles.\n`);
+
+  // Dispara revalidação no Next.js caso o app esteja rodando ou configurado via APPLIN_WEB_URL
+  const webUrl = (process.env.APPLIN_WEB_URL || process.env.NEXT_PUBLIC_APP_URL || '').trim().replace(/\/$/, '');
+  const secret = (process.env.REVALIDATION_SECRET || 'applin-editorial-revalidate-secret').trim();
+  if (webUrl) {
+    try {
+      const res = await fetch(`${webUrl}/api/revalidate?secret=${encodeURIComponent(secret)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tags: ['blog-feed', 'news-feed', 'sitemap-news'],
+        }),
+      });
+      if (res.ok) {
+        process.stdout.write('[blog:sync] Disparo de revalidação ISR concluído com sucesso.\n');
+      }
+    } catch {
+      // Ignora falha silenciosamente caso o server Next.js ainda não esteja online
+    }
+  }
 }
 
 await main();
