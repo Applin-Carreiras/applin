@@ -7,7 +7,7 @@ import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/re
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { buildNewsEditorialData } from "@/lib/editorial/homeData";
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://applin.com.br'),
