@@ -45,4 +45,17 @@ describe("indexable blog hubs", () => {
       expect(graph.find((node) => node["@type"] === "FAQPage")?.mainEntity?.length).toBeGreaterThan(hub.clusters.flatMap((cluster) => cluster.questions).length);
     }
   });
+
+  it("delivers at least two coherent clusters per hub with complete metadata", () => {
+    for (const hub of BLOG_HUBS) {
+      expect(hub.clusters.length).toBeGreaterThanOrEqual(2);
+      for (const cluster of hub.clusters) {
+        expect(cluster.id).toBeTruthy();
+        expect(cluster.title.trim().length).toBeGreaterThan(0);
+        expect(cluster.description.trim().length).toBeGreaterThan(0);
+        expect(cluster.questions.length).toBeGreaterThan(0);
+        expect(CLUSTER_TO_HUB[cluster.id]).toBe(hub.id);
+      }
+    }
+  });
 });
