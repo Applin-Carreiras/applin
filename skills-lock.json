@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "skills": {
+    "applin-frontend-portal": {
+      "source": "local/applin",
+      "sourceType": "local",
+      "skillPath": "skills/applin-frontend-portal/SKILL.md"
+    },
+    "nextjs-technical-seo": {
+      "source": "local/applin",
+      "sourceType": "local",
+      "skillPath": "skills/nextjs-technical-seo/SKILL.md"
+    },
+    "frontend-design": {
+      "source": "local/applin",
+      "sourceType": "local",
+      "skillPath": "skills/frontend-design/SKILL.md"
+    }
+  }
+}
