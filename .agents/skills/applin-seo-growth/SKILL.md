@@ -1,26 +1,28 @@
 ---
 name: applin-seo-growth
-description: Especificação proprietária de crescimento orgânico e SEO editorial do Applin. Implementa os 9 módulos essenciais de aquisição (intenção comercial, patterns escaláveis, 9 tipos de páginas, SERPs vencíveis, anti-canibalização estrita via GSC, top 3 + diferencial único, templates Next.js com Diff Gate, cadência editorial controlada e poda/reapontamento/silos) utilizando o ecossistema nativo MCP (gsc, gb) e os validadores de CI do portal.
+description: Especificação proprietária de crescimento orgânico e SEO editorial do Applin. Implementa os 9 módulos essenciais de aquisição (intenção comercial, patterns escaláveis, 9 tipos de páginas, SERPs vencíveis, anti-canibalização estrita via GSC, top 3 + diferencial único, templates Next.js com Diff Gate, cadência editorial controlada e poda/reapontamento/silos) utilizando a infraestrutura multi-MCP nativa (openseo, gsc, gb, playwright e db-vps) e os validadores de CI do portal.
 ---
 
-# Applin Editorial & SEO Growth Engine (Especificação Proprietária)
+# Applin Editorial & SEO Growth Engine (Multi-MCP Spec)
 
 Esta especificação define o padrão proprietário do **Applin** (`https://applin.com.br`) para governança, planejamento, criação, otimização e proteção contra regressões de SEO e aquisição orgânica de tráfego.
 
-Ela é 100% nativa do ecossistema Applin/GB, alimentada pelos servidores MCP internos (`gsc` e `gb`), integrada ao motor Next.js 16 (App Router), e validada pelos quality-gates de CI (`npm run blog:validate`, `npm run validate:links`).
+Ela opera de forma 100% autônoma e soberana através da união sinérgica de múltiplos servidores MCP nativos (`openseo`, `gsc`, `gb`, `playwright`, `db-vps`), integrada ao motor Next.js 16 (App Router) e aos validadores de CI do repositório.
 
 ---
 
-## 1. Topologia da Arquitetura de SEO
+## 1. Topologia da Arquitetura Multi-MCP
 
 A esteira opera sob um modelo de três camadas com segregação estrita de responsabilidades:
 
 ```mermaid
 flowchart LR
-    subgraph Brain["1. O Cérebro (Dados Primários Reais)"]
-        GSC["MCP 'gsc' (Search Console Oficial)"]
-        GB["MCP 'gb' (SERP Gaps, Clusters, Health)"]
-        DB["PostgreSQL / pgvector (Embeddings 768)"]
+    subgraph Brain["1. O Cérebro (Inteligência & Auditoria Multi-MCP)"]
+        OPENSEO["MCP 'openseo' (SERP ao Vivo, Volumes, Backlinks, GEO)"]
+        GSC["MCP 'gsc' (Search Console Oficial da Propriedade)"]
+        GB["MCP 'gb' (Clusters, Link Health, Pipeline Editorial)"]
+        BROWSER["MCP 'playwright' (Scraping Visual & DOM ao Vivo)"]
+        DB["MCP 'db-vps' (PostgreSQL / pgvector Embeddings 768)"]
     end
 
     subgraph Hands["2. As Mãos (Agente Autônomo)"]
@@ -40,10 +42,18 @@ flowchart LR
     Hands --> Approver
 ```
 
-* **Cérebro (MCPs Nativos):** Todos os números de volume, cliques, impressões, posições e concorrência vêm EXCLUSIVAMENTE do Search Console (`gsc`) e do backend da plataforma (`gb`).
-  * **Regra de Ouro:** É terminantemente proibido inventar ou estimar volumes de busca ou posições. Se o dado não foi retornado pelo MCP, preencher obrigatoriamente como `"n/a"`.
-* **Mãos (Agente AI):** Constrói em cima dos templates padronizados Next.js 16, preserva componentes interativos, evita clichês de IA barrados no linter e gera o Diff Gate.
-* **Aprovador (Humano):** Toda alteração em URLs ranqueadas, publicação em produção e exclusões dependem de aprovação humana explícita.
+### Matriz de Ferramentas por Servidor MCP:
+
+| Servidor MCP | Responsabilidade Primária | Ferramentas Chave Utilizadas |
+|---|---|---|
+| **`openseo`** | Inteligência Externa de Mercado, SERP, Volumes e IA | `research_keywords`, `get_keyword_metrics`, `get_serp_results`, `find_serp_competitors`, `get_backlinks_overview`, `get_backlinks_profile`, `get_ai_visibility_tracker`, `get_ai_visibility_sources`, `run_site_audit` |
+| **`gsc`** | Performance Primária da Propriedade Applin | `quick_wins`, `ctr_opportunities`, `cannibalization_check`, `traffic_drops`, `content_decay`, `site_snapshot`, `inspect_url` |
+| **`gb`** | Backend da Plataforma & Orquestração Editorial | `get_seo_opportunities`, `analyze_applin_serp_competitor_gap`, `get_applin_cluster_graph`, `audit_applin_link_health`, `publish_blog_article`, `revalidate_blog_cache` |
+| **`playwright`** | Inspeção DOM & Auditoria Visual em Tempo Real | `browser_navigate`, `browser_snapshot`, `browser_find` |
+| **`db-vps`** | Persistência Relacional e Vetorial | `execute_query` (pgvector 768, `platform.runtime_config`) |
+
+> [!NOTE]
+> **Governança de Créditos do OpenSEO:** Consultas e pesquisas focadas rodam normalmente. Caso um lote planejado exceda 2.000 créditos, o agente deve solicitar confirmação explícita ao usuário antes da execução.
 
 ---
 
@@ -56,7 +66,7 @@ flowchart LR
   - *"como formatar currículo para passar na gupy"*
   - *"gerador de currículo ats com inteligência artificial"*
   - *"alternativa ao canva para currículo compatível com ats"*
-- **Validação de Intenção:** Se o top 3 do Google for dominado por páginas de dicionário/Wikipédia, a pauta é descartada. Se contiver ferramentas interativas, modelos para download, simuladores ou serviços, é prioridade máxima.
+- **Validação de Intenção via `openseo`:** Executar `research_keywords` e `get_keyword_metrics`. Se o top 3 da SERP retornado por `get_serp_results` for dominado por páginas de dicionário/Wikipédia, a pauta é descartada. Se contiver ferramentas interativas, modelos para download, simuladores ou serviços, é prioridade máxima.
 
 ### Módulo 2: Padrões Escaláveis (Patterns) de Empregabilidade
 Não criar artigos soltos. Estruturar a aquisição em matrizes programáticas onde uma variável muda mantendo a mesma intenção comercial:
@@ -82,7 +92,7 @@ A produção deve seguir rigorosamente a ordem abaixo (da maior taxa de convers�
 
 ### Módulo 4: SERPs Vencíveis e Autoridade Realista
 - **Anti-Head-Term:** É proibido tentar disputar termos genéricos (*"currículo"*, *"empregos"*) enquanto o domínio consolida autoridade.
-- **Filtro de Viabilidade:** Identificar no GSC (`content_gaps`) termos de cauda longa onde a SERP atual possui concorrentes com conteúdo desatualizado, sem elementos interativos ou que não respondem à intenção em pt-BR.
+- **Filtro de Viabilidade via `openseo`:** Utilizar `find_serp_competitors` e `get_serp_results` para identificar termos de cauda longa onde os concorrentes atuais possuem autoridade compatível e conteúdo desatualizado.
 
 ### Módulo 5: 1 Keyword = 1 Página & Anti-Canibalização via GSC
 Antes de criar qualquer slug ou manifest:
@@ -96,7 +106,7 @@ Antes de criar qualquer slug ou manifest:
 
 ### Módulo 6: Top 3 + 1 Diferencial Único Proprietário (Spam Defense)
 Em conformidade com as diretrizes contra *Scaled Content Abuse* do Google:
-- Analisar a estrutura das páginas top 3 na SERP e cobrir todos os tópicos fundamentais.
+- Analisar as páginas top 3 na SERP via `openseo:get_serp_results` ou `gb:analyze_applin_serp_competitor_gap`.
 - **Exigência Inegociável no Applin:** Toda nova página DEVE conter **pelo menos 1 componente interativo ou dado exclusivo do produto**:
   - Simulador de pontuação de compatibilidade ATS (*widget de teste de currículo*).
   - Tabela ou calculadora de dados salariais reais do mercado brasileiro.
@@ -112,8 +122,7 @@ Todo conteúdo editorial segue os contratos do Applin (`src/lib/editorial/config
   `https://cdn.applin.com.br/blog/articles/<slug>/cover-horizontal.webp`
 * Slugs estritamente em português (Regra 14): minúsculos, separados por hífen.
 * No mínimo 5 links internos contextuais inseridos no corpo do texto de artigos correlatos já existentes.
-* Bloqueio rigoroso de jargões de IA proibidos no linter (`scripts/validate-blog-articles.mjs` - `BANNED_AI_PATTERNS`):
-  * Proibido: *"no mercado de trabalho cada vez mais concorrido"*, *"divisor de águas"*, *"em suma"*, *"vale ressaltar que"*.
+* Bloqueio rigoroso de jargões de IA proibidos no linter (`scripts/validate-blog-articles.mjs` - `BANNED_AI_PATTERNS`).
 * Schema.org padronizado (`StructuredData.tsx`): `Article`, `BreadcrumbList`, `FAQPage`.
 
 #### 2. O DIFF GATE (Proteção de Componentes):
@@ -131,36 +140,48 @@ Ao atualizar qualquer página existente, o agente deve gerar um relatório compa
 ### Módulo 9: Auditoria Contínua do Existente (Podar, Reapontar e Silos)
 Tráfego rápido reside na otimização da base já indexada:
 1. **Podar (Poda Cirúrgica):**
-   - Identificar páginas com 0 cliques e < 50 impressões nos últimos 90 dias (ignorando artigos criados nos últimos 90 dias).
+   - Identificar páginas com 0 cliques e < 50 impressões nos últimos 90 dias via `gsc:content_decay` ou `openseo:run_site_audit`.
    - *Veto por Código:* Páginas com mais de 600 palavras NUNCA podem ser excluídas automaticamente; encaminhar para consolidação ou redirecionamento 301.
 2. **Reapontar (Repointing via GSC):**
-   - Identificar páginas nas posições 8 a 15 ganhando impressões para consultas secundárias de alta relevância.
+   - Identificar páginas nas posições 8 a 15 ganhando impressões para consultas secundárias de alta relevância via `gsc:quick_wins`.
    - Ajustar `H1`, `title`, `meta description` e a resposta rápida nos primeiros 100 caracteres (`heroAnswer`) para bater exatamente na consulta premiada pelo Google.
 3. **Silos e Hierarquia de Hubs:**
    - Toda página deve ter papel definido (`manifest.editorial.contentRole`: `pillar` ou `satellite`).
-   - Artigos satélites devem obrigatoriamente apontar para o `parentPillarId` e para o Hub em `src/lib/editorial/hubs.ts` (`curriculo`, `carreira`, `emprego`, `profissoes`, `mercado-de-trabalho`).
+   - Mapear para o grafo de clusters em `gb:get_applin_cluster_graph` e garantir conexão bidirecional com os Hubs em `src/lib/editorial/hubs.ts`.
 
 ---
 
-## 3. Comandos e Sub-Rotinas Operacionais
+## 3. Módulos Avançados: Autoridade e IA Search (GEO)
+
+### Módulo 10: Rastreamento de Visibilidade em IA (GEO - Generative Engine Optimization)
+O tráfego de busca por IA (ChatGPT Search, Perplexity, Gemini) não depende de meta tags especiais, mas de ser citado pelas fontes que os modelos consultam.
+* Usar `openseo:get_ai_visibility_tracker`, `openseo:get_ai_visibility_sources` e `openseo:get_ai_visibility_trend` para monitorar se a marca Applin é citada para queries de carreira.
+* Identificar quais listicles e referências o ChatGPT cita e mapear oportunidades de inclusão ou parcerias editoriais.
+
+### Módulo 11: Auditoria de Autoridade e Perfil de Backlinks
+* Usar `openseo:get_backlinks_overview` e `openseo:get_backlinks_profile` para inspecionar novos links recebidos e identificar domínios com links quebrados ou menções sem link.
+
+---
+
+## 4. Comandos e Sub-Rotinas Operacionais
 
 ### 1. `money-keywords` (Mapeamento de Oportunidades Comerciais)
-1. Chamar `call_mcp_tool(ServerName="gsc", ToolName="quick_wins", ...)` e `content_gaps`.
-2. Chamar `call_mcp_tool(ServerName="gb", ToolName="get_seo_opportunities", ...)`.
+1. Chamar `openseo:research_keywords` e `openseo:get_keyword_metrics`.
+2. Cruzar com `gsc:quick_wins` e `gb:get_seo_opportunities`.
 3. Filtrar oportunidades que se encaixam nos 9 tipos de página comerciais do Applin.
 4. Mapear o padrão escalável (`[Pattern]`).
-5. Exportar para `docs/seo/oportunidades-comerciais.md` com volume real do GSC ou `n/a`.
+5. Exportar para `docs/seo/oportunidades-comerciais.md` com volume real do OpenSEO/GSC.
 
-### 2. `page-brief` (Briefing com Checagem de Canibalização)
-1. Rodar `cannibalization_check` para a keyword alvo.
+### 2. `page-brief` (Briefing com Checagem de Canibalização e SERP ao Vivo)
+1. Rodar `gsc:cannibalization_check` para a keyword alvo.
 2. Se já existir URL posicionada, travar criação e emitir plano de otimização da URL existente.
-3. Mapear concorrentes via `analyze_applin_serp_competitor_gap`.
+3. Chamar `openseo:get_serp_results` e `gb:analyze_applin_serp_competitor_gap` para analisar os 3 primeiros colocados.
 4. Definir o **diferencial único obrigatório** (widget, simulador, dados proprietários).
 5. Gerar o brief em `docs/seo/briefs/<slug-pt-br>.md`.
 
 ### 3. `ship-page` (Redação, Validação e Diff Gate)
 1. Criar manifesto e estrutura AST conforme o template do Applin.
-2. Verificar ausência de jargões de IA proibidos.
+2. Verificar ausência de jargões de IA proibidos (`BANNED_AI_PATTERNS`).
 3. Garantir imagens via CDN Cloudflare com `coverAlt` descritivo em pt-BR.
 4. Inserir 5+ links internos no corpo de artigos correlatos.
 5. Executar o **DIFF GATE**: comparar componentes anteriores vs novos.
@@ -173,21 +194,24 @@ Tráfego rápido reside na otimização da base já indexada:
 7. Abrir PR com status inicial `draft`.
 
 ### 4. `weekly-seo` (Rotina Semanal de Segunda-feira)
-1. Consultar GSC para comparar os últimos 28 dias com os 28 anteriores.
-2. Páginas com queda de cliques:
+1. Consultar `gsc` para comparar os últimos 28 dias com os 28 anteriores.
+2. Chamar `openseo:get_ai_visibility_trend` para verificar rotação de citações de IA.
+3. Páginas com queda de cliques:
    - Queda de posição: demanda enriquecimento de conteúdo / novo diferencial.
    - Posição estável e queda de CTR: demanda novo `<title>` magnético ou indica presença de AI Overview.
-3. Páginas que subiram impressões recentemente: priorizar para otimização de CTR imediata.
-4. Páginas alteradas há menos de 60 dias: rotular como "EM OBSERVAÇÃO" (não alterar antes de 60 dias).
-5. Gerar relatório resumido com 5 ações táticas de alto valor comercial.
+4. Páginas que subiram impressões recentemente: priorizar para otimização de CTR imediata.
+5. Páginas alteradas há menos de 60 dias: rotular como "EM OBSERVAÇÃO" (não alterar antes de 60 dias).
+6. Gerar relatório resumido com 5 ações táticas de alto valor comercial.
 
 ---
 
-## 4. Tabela de Políticas e Guardrails (Matriz de Governança)
+## 5. Tabela de Políticas e Guardrails (Matriz de Governança)
 
 | Ação | Nível de Acesso | Política |
 |---|---|---|
-| Consultar métricas GSC e gaps | **Livre (ALLOW)** | Execução contínua pelos agentes. |
+| Consultar métricas GSC, OpenSEO e gaps | **Livre (ALLOW)** | Execução contínua pelos agentes. |
+| Pesquisas no OpenSEO (< 2.000 créditos) | **Livre (ALLOW)** | Execução normal de research. |
+| Lotes no OpenSEO (> 2.000 créditos) | **Requer Confirmação** | Perguntar antes de disparar. |
 | Criar rascunhos em branch / draft | **Livre (ALLOW)** | Status sempre `draft`. |
 | Publicar ou atualizar página em produção | **Requer Aprovação** | Exige aprovação de PR por Genildo. |
 | Mudar URL/slug com tráfego existente | **Requer Aprovação** | Exige mapeamento de redirect 301. |
