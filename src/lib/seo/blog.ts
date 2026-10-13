@@ -12,6 +12,7 @@ import {
 import type { BlogArticleMedia } from "@/lib/editorial/types";
 import { getBlogHubForCluster } from "@/lib/editorial/hubs";
 import { normalizeAuthorSlug } from "@/lib/editorial/authors";
+import { isNoindexSlug } from "@/lib/seo/noindex";
 
 export type { BlogCommercialTarget, BlogContentType, BlogLocale };
 export interface BlogSource {
@@ -280,7 +281,9 @@ export function getBlogStaticParams(
     .map((post) => ({ slug: post.slug }));
 }
 export function buildBlogArticleMetadata(post: BlogPost): Metadata {
+  const isNoindex = isNoindexSlug(post.slug);
   const published = post.status === "published";
+  const canIndex = published && !isNoindex;
   const image = {
     url: published
       ? getBlogArticleOgImageUrl(post)
@@ -294,7 +297,7 @@ export function buildBlogArticleMetadata(post: BlogPost): Metadata {
     title: post.seoTitle || post.title,
     description: post.description,
     alternates: { canonical: getAbsoluteBlogPostUrl(post) },
-    robots: buildIndexableRobots(published),
+    robots: buildIndexableRobots(canIndex),
     openGraph: {
       title: post.title,
       description: post.description,

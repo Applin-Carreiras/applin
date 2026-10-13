@@ -10,6 +10,7 @@ import {
 } from "@/lib/seo/blog";
 import { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
 import { getSeoRedirects } from "@/lib/seo/redirects";
+import { isNoindexSlug } from "@/lib/seo/noindex";
 
 const published = blogPostsFromRegistry.filter(
   (post) => post.status === "published",
@@ -75,7 +76,11 @@ describe("blog editorial integrity", () => {
       expect(String(metadata.alternates?.canonical)).toBe(
         `https://applin.com.br${getBlogPostUrl(post)}`,
       );
-      expect(metadata.robots).toMatchObject({ index: true, follow: true });
+      if (isNoindexSlug(post.slug)) {
+        expect(metadata.robots).toMatchObject({ index: false, follow: true });
+      } else {
+        expect(metadata.robots).toMatchObject({ index: true, follow: true });
+      }
     }
     const withCover = published.find((post) => post.media?.coverHorizontal);
     if (withCover) {

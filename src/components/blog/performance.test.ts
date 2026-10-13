@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
+import { isNoindexSlug } from "@/lib/seo/noindex";
 
 describe("blog performance safeguards", () => {
   it("keeps the article TOC server-generated and avoids DOM heading discovery", () => {
@@ -28,7 +29,7 @@ describe("blog performance safeguards", () => {
     const entries = await sitemap();
     const urls = new Set(entries.map((entry) => entry.url));
     const missing = blogPostsFromRegistry
-      .filter((post) => post.status === "published")
+      .filter((post) => post.status === "published" && !isNoindexSlug(post.slug))
       .filter((post) => !urls.has(post.type === "news" ? `https://applin.com.br/noticias/${post.slug}` : `https://applin.com.br/blog/${post.slug}`));
     expect(missing).toEqual([]);
   });

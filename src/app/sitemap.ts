@@ -15,6 +15,7 @@ import {
   fetchRemoteArticlesList,
   type RemoteArticleListItem,
 } from "@/lib/editorial/articleService";
+import { isNoindexSlug } from "@/lib/seo/noindex";
 
 const siteUrl = "https://applin.com.br";
 const staticRoutes = [
@@ -110,7 +111,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
 
     for (const item of remoteItems) {
-      if (!item.slug) continue;
+      if (!item.slug || isNoindexSlug(item.slug)) continue;
       const isNews =
         item.type === "news" ||
         item.slug.startsWith("noticia-") ||
@@ -139,6 +140,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 2. Artigos estáticos locais do monorepo (complemento/fallback com deduplicação)
   const blogPages: MetadataRoute.Sitemap = [];
   for (const post of getPublishedBlogPosts()) {
+    if (isNoindexSlug(post.slug)) continue;
     const url = `${siteUrl}${getBlogPostUrl(post)}`;
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
