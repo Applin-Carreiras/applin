@@ -5,6 +5,7 @@ import {
 } from "./StructuredData";
 import type { BlogPost } from "@/lib/seo/blog";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
+import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 
 interface HowToStep {
   "@type": string;
@@ -58,7 +59,14 @@ interface BreadcrumbListNode {
 interface FaqPageNode {
   "@type": string;
   inLanguage?: string;
-  mainEntity?: unknown[];
+  mainEntity?: Array<{
+    "@type"?: string;
+    name: string;
+    acceptedAnswer?: {
+      "@type"?: string;
+      text: string;
+    };
+  }>;
 }
 
 interface HowToNode {
@@ -262,7 +270,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(blogPosting!.reviewedBy).toBeDefined();
       expect(blogPosting!.reviewedBy?.["@type"]).toBe("Person");
       expect(blogPosting!.reviewedBy?.name).toBe("Genildo Burgos (Editor-Chefe)");
-      expect(blogPosting!.reviewedBy?.jobTitle).toBe("Editor e Auditor E-E-A-T");
+      expect(blogPosting!.reviewedBy?.jobTitle).toBe("Editor Responsável e Desenvolvedor");
       expect(blogPosting!.lastReviewed).toBe("2026-09-28T10:30:00Z");
 
       // Check Speakable for Voice Search & AI Overviews
@@ -325,5 +333,46 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(breadcrumb!.itemListElement[1].name).toBe("Notícias");
       expect(breadcrumb!.itemListElement[1].item).toBe("https://applin.com.br/noticias");
     });
+
+    it("generates rich FAQPage structured data for curriculo-com-ia answering high-intent queries", () => {
+      const post = (blogPostsFromRegistry as readonly BlogPost[]).find((p) => p.slug === "curriculo-com-ia");
+      expect(post).toBeDefined();
+
+      const result = buildBlogPostingStructuredData(post!);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+      const faq = graph.find((n) => n["@type"] === "FAQPage") as FaqPageNode | undefined;
+
+      expect(faq).toBeDefined();
+      expect(faq!.inLanguage).toBe("pt-BR");
+      expect(faq!.mainEntity).toBeDefined();
+      expect(faq!.mainEntity!.length).toBeGreaterThanOrEqual(3);
+
+      const questions = faq!.mainEntity!.map((q) => q.name);
+      expect(questions).toContain("Como criar currículo com IA sem inventar dados?");
+      expect(questions).toContain("Qual é a melhor IA para criar currículo compatível com ATS?");
+    });
+
+    it("generates rich ImageObject with licensable metadata, dimensions and descriptive caption", () => {
+      const result = buildBlogPostingStructuredData(basePost);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+      const blogPosting = graph.find((n) => n["@type"] === "BlogPosting") as Record<string, unknown> | undefined;
+      expect(blogPosting).toBeDefined();
+
+      const image = blogPosting!.image as Record<string, unknown>;
+      expect(image).toBeDefined();
+      expect(image["@type"]).toBe("ImageObject");
+      expect(image.width).toBe(1200);
+      expect(image.height).toBe(630);
+      expect(image.creditText).toBe("Applin");
+      expect(image.creator).toEqual({
+        "@type": "Organization",
+        name: "Applin",
+        url: "https://applin.com.br",
+      });
+      expect(image.license).toBe("https://applin.com.br/termos");
+      expect(image.acquireLicensePage).toBe("https://applin.com.br/servicos");
+      expect(image.caption).toBeDefined();
+    });
   });
 });
+

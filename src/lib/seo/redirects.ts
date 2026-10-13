@@ -29,6 +29,21 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/lp/template-gratis-obrigado", destination: "/blog/curriculo-com-ia", statusCode: 301 },
   { source: "/blog/como-usar-ia-para-fazer-curriculo", destination: "/blog/curriculo-com-ia", statusCode: 301 },
   { source: "/blog/como-fazer-curriculo-simples-e-profissional", destination: "/blog/curriculo-simples-pronto", statusCode: 301 },
+  // Consolidação de canibalização (Issue #280)
+  { source: "/blog/como-passar-na-triagem-de-curriculo-por-inteligencia-artificial-gupy", destination: "/blog/como-passar-na-gupy-dicas-curriculo", statusCode: 301 },
+  { source: "/blog/curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho", destination: "/blog/curriculo-para-profissionais-acima-de-50-anos", statusCode: 301 },
+  { source: "/blog/como-explicar-periodo-de-desemprego-e-retorno-ao-mercado", destination: "/blog/como-explicar-lacuna-no-curriculo", statusCode: 301 },
+  { source: "/blog/curriculo-para-quem-quer-mudar-de-area-profissional", destination: "/blog/curriculo-para-transicao-de-carreira", statusCode: 301 },
+  { source: "/noticias/empregos-prova-ia-jovens-profissionais", destination: "/noticias/jovens-profissionais-carreiras-ia-prova", statusCode: 301 },
+  // Correção de slugs truncados e em inglês (Issue #281)
+  { source: "/blog/coach-de-ia-da-corporate-america-diz-a-ia-nao-tem-visao-lideres-tem-voce-esta-pr", destination: "/blog/habilidades-humanas-que-ia-nao-substitui", statusCode: 301 },
+  { source: "/blog/ilusao-de-competencia-como-a-ia-pode-esconder-que-suas-habilidades-estao-erodind", destination: "/blog/ilusao-de-competencia-ia-erosao-de-habilidades", statusCode: 301 },
+  { source: "/blog/perguntas-comportamentais-mais-dificeis-na-entrevista-e-como-responder-com-metod", destination: "/blog/perguntas-comportamentais-entrevista-metodo-star", statusCode: 301 },
+  { source: "/blog/voce-superou-a-sua-carreira-ou-so-precisa-de-uma-pequena-mudanca-5-passos-para-d", destination: "/blog/superou-a-carreira-ou-precisa-de-ajustes", statusCode: 301 },
+  { source: "/blog/responsible-ai-means-knowing-the-limits-of-agent-autonomy", destination: "/blog/ia-responsavel-limites-da-autonomia-dos-agentes", statusCode: 301 },
+  { source: "/noticias/ghost-jobs-fake-applicants-hiring-trust-gap", destination: "/noticias/vagas-fantasmas-candidatos-falsos-crise-confianca-recrutamento", statusCode: 301 },
+  { source: "/noticias/christian-worker-fired-religious-social-media-posts-20k", destination: "/noticias/trabalhador-demitido-posts-religiosos-acordo-indenizacao", statusCode: 301 },
+  { source: "/noticias/california-revamps-ai-protections-workers-bill-signings", destination: "/noticias/california-aprova-leis-protecao-trabalhadores-contra-ia", statusCode: 301 },
 ];
 
 export function getSeoRedirects(): SeoRedirect[] {

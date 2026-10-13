@@ -107,4 +107,40 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     expect(remoteNews).toBeDefined();
     expect(remoteNews?.priority).toBe(0.7);
   });
+
+  it("filters out any articles marked as noindex from the sitemap", async () => {
+    vi.spyOn(articleService, "fetchRemoteArticlesList").mockResolvedValueOnce([
+      {
+        id: "noindex-1",
+        sourceUri: "https://api.genildoburgos.tech/articles/noindex-1",
+        title: "Ghost Jobs Artigo Fora do ICP",
+        status: "published",
+        type: "news",
+        cluster: "mercado",
+        category: "Notícias",
+        slug: "ghost-jobs-fake-applicants-hiring-trust-gap",
+        publishedAt: "2026-10-08T12:00:00.000Z",
+      },
+      {
+        id: "noindex-2",
+        sourceUri: "https://api.genildoburgos.tech/articles/noindex-2",
+        title: "Artigo de Governança Fora do ICP",
+        status: "published",
+        type: "article",
+        cluster: "carreira",
+        category: "Carreira",
+        slug: "ceo-sap-empresa-autonoma-caminho-sem-volta",
+        publishedAt: "2026-10-08T12:00:00.000Z",
+      },
+    ]);
+
+    const entries = await sitemap();
+    const urls = entries.map((e) => e.url);
+
+    expect(urls).not.toContain("https://applin.com.br/noticias/ghost-jobs-fake-applicants-hiring-trust-gap");
+    expect(urls).not.toContain("https://applin.com.br/blog/ghost-jobs-fake-applicants-hiring-trust-gap");
+    expect(urls).not.toContain("https://applin.com.br/blog/ceo-sap-empresa-autonoma-caminho-sem-volta");
+    expect(urls).not.toContain("https://applin.com.br/noticias/ceo-sap-empresa-autonoma-caminho-sem-volta");
+  });
 });
+

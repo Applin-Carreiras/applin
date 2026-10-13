@@ -7,8 +7,16 @@ import { formatEditorialDate } from "@/lib/editorial/formatDate";
 
 interface ArticleCardProps { article: BlogRegistryPost; showImage?: boolean; }
 
+const CONTENT_TYPE_LABELS: Record<NonNullable<BlogRegistryPost["type"]>, string> = {
+  news: "Notícia",
+  guide: "Guia",
+  article: "Artigo",
+};
+
 export default function ArticleCard({ article, showImage = true }: ArticleCardProps) {
   const date = formatEditorialDate(article.updatedAt || article.publishedAt, "long");
+  const typeLabel = CONTENT_TYPE_LABELS[article.type ?? "article"];
+  const readingTime = article.readingTime?.trim();
   return <article className="h-full overflow-hidden rounded-[var(--editorial-radius)] border border-[var(--editorial-border)] bg-[var(--editorial-surface)]">
     {showImage && article.media?.coverHorizontal && (
       <Image
@@ -22,7 +30,12 @@ export default function ArticleCard({ article, showImage = true }: ArticleCardPr
         sizes="(min-width: 1024px) 33vw, 100vw"
       />
     )}
-    <div className="p-5"><p className="text-sm font-bold text-neutral-700">{article.category}</p>
+    <div className="p-5">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+        <span className="inline-flex items-center rounded-full bg-[var(--editorial-cta-bg)] px-2 py-0.5 font-bold uppercase tracking-wide text-[var(--editorial-cta-text)]">{typeLabel}</span>
+        {readingTime && <span className="text-neutral-700">{readingTime} de leitura</span>}
+      </div>
+      <p className="mt-3 text-sm font-bold text-neutral-700">{article.category}</p>
       <h3 className="mt-2 text-xl font-bold leading-tight"><Link href={getBlogPostUrl(article)} className="hover:underline focus-visible:outline-2">{article.title}</Link></h3>
       <p className="mt-3 line-clamp-3 text-sm leading-6 text-neutral-700">{article.excerpt}</p>
       <p className="mt-4 text-xs text-neutral-600">Por <Link href={getBlogAuthorUrl(article.authorName)} className="hover:text-primary hover:underline">{article.authorName}</Link>{date ? ` · ` : ""}{date && <time dateTime={article.updatedAt || article.publishedAt}>{date}</time>}</p></div>

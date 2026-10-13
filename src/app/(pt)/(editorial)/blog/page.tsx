@@ -43,7 +43,7 @@ export default async function BlogHubPage() {
           </p>
         </div>
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
-          <HeroFeatureSection featured={data.featured} />
+          <HeroFeatureSection featured={data.featured} headingLevel="h2" />
           <SecondaryArticlesGrid secondary={data.secondary} />
         </div>
         <RecentPublicationsSection recent={data.recent} />

@@ -16,6 +16,7 @@ export default function SearchInput({ onQueryChange, onClose }: SearchInputProps
   return <input
     autoFocus
     type="search"
+    name="q"
     value={value}
     onChange={(event) => setValue(event.target.value)}
     onKeyDown={(event) => {

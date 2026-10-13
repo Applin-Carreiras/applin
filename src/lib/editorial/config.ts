@@ -26,8 +26,13 @@ export type BlogCluster =
   | "formatacao-legibilidade"
   | "palavras-chave"
   | "plataformas-recrutamento"
+  | "processos-seletivos"
   | "carreira"
+  | "primeiro-emprego-estagio"
+  | "transicao-de-carreira"
   | "profissoes-oficios"
+  | "servicos-atendimento"
+  | "operacional-tecnico"
   | "profissionais-50-plus"
   | "experiencia-informal-autonomo"
   | "retorno-mercado";

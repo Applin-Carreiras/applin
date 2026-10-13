@@ -65,6 +65,8 @@ export function BlogChecklist({ items }: BlogChecklistProps) {
 }
 
 export function BlogComparisonTable({ rows }: BlogComparisonTableProps) {
+  if (!rows || rows.length === 0) return null;
+
   return (
     <div className="my-8 border-y border-border">
       {/* Desktop: traditional table */}

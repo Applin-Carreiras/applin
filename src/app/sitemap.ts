@@ -2,23 +2,29 @@ import type { MetadataRoute } from "next";
 import {
   getPublishedBlogPosts,
   getBlogPostUrl,
-  getBlogAuthorUrl,
+  getBlogAuthorSlug,
   getBlogAuthors,
+  getBlogPostsByAuthor,
   getBlogArticleOgImageUrl,
   type BlogPost,
 } from "@/lib/seo/blog";
 import { BLOG_HUBS } from "@/lib/editorial/hubs";
+import { EDITORIAL_AUTHORS } from "@/lib/editorial/authors";
+import { getBlogHubPosts } from "@/app/(pt)/(editorial)/blog/HubRouteViews";
 import {
   fetchRemoteArticlesList,
   type RemoteArticleListItem,
 } from "@/lib/editorial/articleService";
+import { isNoindexSlug } from "@/lib/seo/noindex";
 
 const siteUrl = "https://applin.com.br";
 const staticRoutes = [
   "",
   "/blog",
+  "/blog/recentes",
   "/servicos",
   "/noticias",
+  "/busca",
   "/politica-editorial",
   "/ajuda",
   "/termos",
@@ -48,6 +54,16 @@ function resolvePostSitemapImages(post: BlogPost): string[] {
   }
 
   return images;
+}
+
+function resolveLatestUpdatedAt(posts: readonly BlogPost[]): string | undefined {
+  let latest: string | undefined;
+  for (const post of posts) {
+    if (post.updatedAt && (!latest || post.updatedAt > latest)) {
+      latest = post.updatedAt;
+    }
+  }
+  return latest;
 }
 
 function resolveRemoteItemSitemapImages(item: RemoteArticleListItem): string[] {
@@ -95,7 +111,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
 
     for (const item of remoteItems) {
-      if (!item.slug) continue;
+      if (!item.slug || isNoindexSlug(item.slug)) continue;
       const isNews =
         item.type === "news" ||
         item.slug.startsWith("noticia-") ||
@@ -124,6 +140,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 2. Artigos estáticos locais do monorepo (complemento/fallback com deduplicação)
   const blogPages: MetadataRoute.Sitemap = [];
   for (const post of getPublishedBlogPosts()) {
+    if (isNoindexSlug(post.slug)) continue;
     const url = `${siteUrl}${getBlogPostUrl(post)}`;
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
@@ -140,13 +157,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 3. Páginas de autores
   const authorPages: MetadataRoute.Sitemap = [];
-  for (const author of getBlogAuthors()) {
-    const url = `${siteUrl}${getBlogAuthorUrl(author)}`;
+  const authorSlugsToInclude = [
+    ...new Set([
+      ...getBlogAuthors().map((a) => getBlogAuthorSlug(a)),
+      ...EDITORIAL_AUTHORS.map((a) => a.slug),
+    ]),
+  ];
+
+  for (const slug of authorSlugsToInclude) {
+    const url = `${siteUrl}/autor/${slug}`;
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
 
+    const lastModified = resolveLatestUpdatedAt(
+      getBlogPostsByAuthor(slug),
+    );
+
     authorPages.push({
       url,
+      ...(lastModified ? { lastModified } : {}),
       changeFrequency: "monthly",
       priority: 0.5,
     });
@@ -159,8 +188,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
 
+    const lastModified = resolveLatestUpdatedAt(getBlogHubPosts(hub.id));
+
     hubPages.push({
       url,
+      ...(lastModified ? { lastModified } : {}),
       changeFrequency: "weekly",
       priority: 0.8,
     });

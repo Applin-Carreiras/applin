@@ -39,6 +39,42 @@ describe("BlogBlockRenderer", () => {
     expect(html).toContain('<strong class="text-foreground font-semibold">palavra-chave</strong>');
   });
 
+  it("handles empty or malformed comparison tables by returning null without crashing or rendering empty headers", () => {
+    const emptyBlocks = [
+      {
+        type: "comparison_table" as const,
+        rows: [],
+      },
+      {
+        type: "comparison_table" as const,
+        rows: [{ label: "", recommended: "", avoid: "" }],
+      },
+    ];
+
+    const html = renderToStaticMarkup(<BlogBlockRenderer blocks={emptyBlocks as unknown as EditorialBlock[]} />);
+    expect(html).not.toContain("Critério");
+    expect(html).not.toContain("Recomendado");
+    expect(html).not.toContain("Evitar");
+  });
+
+  it("renders comparison table when rows are provided as array tuples [label, recommended, avoid]", () => {
+    const tupleBlocks = [
+      {
+        type: "comparison_table" as const,
+        rows: [
+          ["Aspecto", "Situação Atual (Sem Preparo)", "Situação Ideal (Com Preparo)"],
+          ["Cultura", "Acolhimento contínuo", "Foco apenas em cobrança"],
+        ],
+      },
+    ];
+
+    const html = renderToStaticMarkup(<BlogBlockRenderer blocks={tupleBlocks as unknown as EditorialBlock[]} />);
+    expect(html).toContain("Aspecto");
+    expect(html).toContain("Situação Atual (Sem Preparo)");
+    expect(html).toContain("Situação Ideal (Com Preparo)");
+    expect(html).toContain("Cultura");
+  });
+
   it("renders example box with title and paragraphs", () => {
     const blocks: EditorialBlock[] = [
       {

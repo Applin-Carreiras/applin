@@ -4,6 +4,7 @@ import path from "node:path";
 import { buildBlogHubMetadata } from "@/app/(pt)/(editorial)/blog/BlogRouteViews";
 import { buildBlogArticleMetadata, getPublishedBlogPosts } from "@/lib/seo/blog";
 import { buildInstitutionalMetadata } from "@/lib/seo/institutional-metadata";
+import { isNoindexSlug } from "@/lib/seo/noindex";
 
 function expectAbsoluteMetadata(metadata: Record<string, unknown>) {
   expect(String(metadata.metadataBase)).toBe("https://applin.com.br/");
@@ -25,11 +26,43 @@ describe("public metadata", () => {
     expect(rootLayout).toContain('url: "https://applin.com.br/opengraph-image"');
     expectAbsoluteMetadata(buildBlogHubMetadata("pt-BR") as unknown as Record<string, unknown>);
     expectAbsoluteMetadata(buildInstitutionalMetadata("ajuda", "pt") as unknown as Record<string, unknown>);
-    expectAbsoluteMetadata(buildBlogArticleMetadata(getPublishedBlogPosts()[0]) as unknown as Record<string, unknown>);
+    const samplePost = getPublishedBlogPosts().find((p) => !isNoindexSlug(p.slug))!;
+    expectAbsoluteMetadata(buildBlogArticleMetadata(samplePost) as unknown as Record<string, unknown>);
   });
 
-  it("preserves article and topic robots policies", () => {
-    const article = buildBlogArticleMetadata(getPublishedBlogPosts()[0]);
-    expect(article.robots).toMatchObject({ index: true, follow: true });
+  it("preserves article and topic robots policies with large image preview", () => {
+    const samplePost = getPublishedBlogPosts().find((p) => !isNoindexSlug(p.slug))!;
+    const article = buildBlogArticleMetadata(samplePost);
+    expect(article.robots).toMatchObject({
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    });
+
+    const noindexPost = getPublishedBlogPosts().find((p) => isNoindexSlug(p.slug));
+    if (noindexPost) {
+      const noindexMeta = buildBlogArticleMetadata(noindexPost);
+      expect(noindexMeta.robots).toMatchObject({
+        index: false,
+        follow: true,
+      });
+    }
+
+    const hub = buildBlogHubMetadata("pt-BR");
+    expect(hub.robots).toMatchObject({
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    });
   });
 });

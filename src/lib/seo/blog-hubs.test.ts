@@ -11,7 +11,18 @@ describe("indexable blog hubs", () => {
     expect(BLOG_HUBS).toHaveLength(5);
     const root = path.resolve(__dirname, "../../app/(pt)/(editorial)/blog");
     expect(BLOG_HUBS.filter((hub) => fs.existsSync(path.join(root, hub.id, "page.tsx")))).toHaveLength(5);
-    for (const hub of BLOG_HUBS) expect(buildBlogEditorialHubMetadata(hub.id).robots).toMatchObject({ index: true, follow: true });
+    for (const hub of BLOG_HUBS) {
+      expect(buildBlogEditorialHubMetadata(hub.id).robots).toMatchObject({
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      });
+    }
     const entries = await sitemap();
     const urls = entries.map((entry) => String(entry.url));
     expect(BLOG_HUBS.every((hub) => urls.includes(`https://applin.com.br${hub.path}`))).toBe(true);
@@ -32,6 +43,19 @@ describe("indexable blog hubs", () => {
       const graph = buildBlogHubStructuredData(hub.id, getBlogHubPosts(hub.id))["@graph"] as Array<{ "@type"?: string; mainEntity?: unknown[] }>;
       expect(graph.find((node) => node["@type"] === "CollectionPage")).toBeTruthy();
       expect(graph.find((node) => node["@type"] === "FAQPage")?.mainEntity?.length).toBeGreaterThan(hub.clusters.flatMap((cluster) => cluster.questions).length);
+    }
+  });
+
+  it("delivers at least two coherent clusters per hub with complete metadata", () => {
+    for (const hub of BLOG_HUBS) {
+      expect(hub.clusters.length).toBeGreaterThanOrEqual(2);
+      for (const cluster of hub.clusters) {
+        expect(cluster.id).toBeTruthy();
+        expect(cluster.title.trim().length).toBeGreaterThan(0);
+        expect(cluster.description.trim().length).toBeGreaterThan(0);
+        expect(cluster.questions.length).toBeGreaterThan(0);
+        expect(CLUSTER_TO_HUB[cluster.id]).toBe(hub.id);
+      }
     }
   });
 });

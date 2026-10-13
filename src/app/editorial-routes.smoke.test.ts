@@ -32,9 +32,10 @@ describe("editorial route integrity", () => {
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/blog/page.tsx"))).toBe(true);
   });
 
-  it("exports dynamic from news hub page", () => {
+  it("uses ISR revalidation on the news hub page", () => {
     const newsPage = read("(pt)/(editorial)/noticias/page.tsx");
-    expect(newsPage).toContain("export const dynamic = 'force-dynamic'");
+    expect(newsPage).toContain("export const revalidate = 300");
+    expect(newsPage).not.toContain("force-dynamic");
   });
 
   it("exports generateMetadata and generateStaticParams from news article page", () => {

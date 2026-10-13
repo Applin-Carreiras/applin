@@ -6,8 +6,9 @@ import ThemeSection from "@/components/editorial/ThemeSection";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { buildNewsEditorialData } from "@/lib/editorial/homeData";
+import { buildIndexableRobots } from "@/lib/seo/blog";
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://applin.com.br'),
@@ -29,13 +30,7 @@ export const metadata: Metadata = {
     description: 'Acompanhe as últimas notícias sobre recrutamento, currículo e mercado de trabalho.',
     images: ['https://applin.com.br/opengraph-image'],
   },
-  robots: {
-    index: true,
-    follow: true,
-    'max-image-preview': 'large',
-    'max-snippet': -1,
-    'max-video-preview': -1,
-  },
+  robots: buildIndexableRobots(true),
 };
 
 const sectionTitles: Record<string, string> = {
@@ -67,7 +62,7 @@ export default async function NewsHubPage() {
         {
           '@type': 'ListItem',
           position: 1,
-          name: 'Home',
+          name: 'Início',
           item: 'https://applin.com.br',
         },
         {
@@ -94,7 +89,7 @@ export default async function NewsHubPage() {
         
         {data.featured && (
           <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
-            <HeroFeatureSection featured={data.featured} />
+            <HeroFeatureSection featured={data.featured} headingLevel="h2" />
             <SecondaryArticlesGrid secondary={data.secondary} />
           </div>
         )}

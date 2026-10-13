@@ -75,4 +75,20 @@ describe("POST /api/revalidate", () => {
       "blog-category-carreira",
     ]);
   });
+
+  it("revalidates news tags and revalidates /noticias and /sitemap-news.xml", async () => {
+    const request = new NextRequest(
+      "http://localhost:3000/api/revalidate?secret=applin-editorial-revalidate-secret&tag=news-feed&path=/noticias/nova-vaga",
+      {
+        method: "POST",
+      },
+    );
+
+    const response = await POST(request);
+    expect(response.status).toBe(200);
+    const json = await response.json();
+    expect(json.revalidated).toBe(true);
+    expect(json.tag).toBe("news-feed");
+    expect(json.path).toBe("/noticias/nova-vaga");
+  });
 });

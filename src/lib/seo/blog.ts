@@ -11,6 +11,8 @@ import {
 } from "@/lib/editorial/config";
 import type { BlogArticleMedia } from "@/lib/editorial/types";
 import { getBlogHubForCluster } from "@/lib/editorial/hubs";
+import { normalizeAuthorSlug } from "@/lib/editorial/authors";
+import { isNoindexSlug } from "@/lib/seo/noindex";
 
 export type { BlogCommercialTarget, BlogContentType, BlogLocale };
 export interface BlogSource {
@@ -61,6 +63,24 @@ export interface BlogPost {
 
 const SITE_URL = "https://applin.com.br";
 export const BLOG_SITE_URL = SITE_URL;
+
+export function buildIndexableRobots(index = true): NonNullable<Metadata["robots"]> {
+  return {
+    index,
+    follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
+    googleBot: {
+      index,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  };
+}
+
 const blogPosts = blogPostsFromRegistry as readonly BlogPost[];
 export type BlogPostSlug = (typeof blogPosts)[number]["slug"];
 export type BlogStaticParam = { slug: string };
@@ -192,14 +212,9 @@ export function normalizeInternalContentLink(
   }
   return href;
 }
+export { normalizeAuthorSlug };
 export function getBlogAuthorSlug(authorName: string): string {
-  return authorName
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+  return normalizeAuthorSlug(authorName);
 }
 export function getBlogAuthorUrl(authorName: string): string {
   return `/autor/${getBlogAuthorSlug(authorName)}`;
@@ -269,31 +284,23 @@ export function getBlogStaticParams(
     .map((post) => ({ slug: post.slug }));
 }
 export function buildBlogArticleMetadata(post: BlogPost): Metadata {
+  const isNoindex = isNoindexSlug(post.slug);
   const published = post.status === "published";
+  const canIndex = published && !isNoindex;
   const image = {
     url: published
       ? getBlogArticleOgImageUrl(post)
       : `${SITE_URL}/opengraph-image`,
     width: 1200,
     height: 630,
-    alt: `${post.title} | Blog Applin`,
+    alt: post.media?.coverAlt || `${post.title} | Blog Applin`,
   };
   return {
     metadataBase: new URL(SITE_URL),
     title: post.seoTitle || post.title,
     description: post.description,
     alternates: { canonical: getAbsoluteBlogPostUrl(post) },
-    robots: {
-      index: published,
-      follow: true,
-      googleBot: {
-        index: published,
-        follow: true,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-        "max-video-preview": -1,
-      },
-    },
+    robots: buildIndexableRobots(canIndex),
     openGraph: {
       title: post.title,
       description: post.description,
