@@ -1606,7 +1606,7 @@ export const BLOG_ARTICLES = [
         "title": "Currículo para cuidador de idosos",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para cuidador de idosos",
+          "coverAlt": "Modelo pronto de currículo para cuidador de idosos com experiência e cursos",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/elderly-caregiver-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/elderly-caregiver-resume/cover-horizontal.webp"
         },
@@ -2327,7 +2327,7 @@ export const BLOG_ARTICLES = [
         "title": "Eletricista industrial ou predial: o que muda no currículo",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo de eletricista industrial ou predial",
+          "coverAlt": "Exemplo de currículo para eletricista industrial e predial pronto para download",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/industrial-building-electrician-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/industrial-building-electrician-resume/cover-horizontal.webp"
         },
@@ -2604,7 +2604,7 @@ export const BLOG_ARTICLES = [
         "title": "Currículo para Programador Júnior: como se destacar e conseguir entrevistas",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para Programador Júnior: como se destacar e conseguir entrevistas",
+          "coverAlt": "Modelo de currículo para programador júnior com projetos no GitHub e habilidades tech",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/junior-developer-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/junior-developer-resume/cover-horizontal.webp"
         },
@@ -4049,7 +4049,7 @@ export const BLOG_ARTICLES = [
         "title": "Como enviar currículo pelo WhatsApp",
         "type": "article",
         "media": {
-          "coverAlt": "Como enviar currículo pelo WhatsApp",
+          "coverAlt": "Exemplo visual de mensagem pronta para enviar currículo em PDF pelo WhatsApp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/send-resume-by-whatsapp/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/send-resume-by-whatsapp/cover-horizontal.webp"
         },
