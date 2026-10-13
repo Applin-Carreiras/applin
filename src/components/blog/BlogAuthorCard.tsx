@@ -16,7 +16,7 @@ export default function BlogAuthorCard({ authorName = "Genildo Burgos", locale, 
       <div>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h3 className="text-base font-semibold"><Link href={getBlogAuthorUrl(authorName)} className="blog-link">{authorName}</Link></h3>
+            <p className="text-base font-semibold"><Link href={getBlogAuthorUrl(authorName)} className="blog-link">{authorName}</Link></p>
           </div>
           {!compact && (
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

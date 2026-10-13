@@ -24,7 +24,16 @@ describe("editorial color contrast", () => {
     ["CTA text", "#FFFFFF", "#112640"],
     ["body text", "#171717", "#E5E7EB"],
     ["surface text", "#171717", "#FFFFFF"],
+    ["footer text", "#E5E5E5", "#48484A"],
+    ["footer muted text", "#D1D1D3", "#48484A"],
   ])("keeps the %s palette pair AA compliant", (_name: string, text: string, background: string) => {
     expect(meetsWCAG_AA(text, background)).toBe(true);
   });
+
+  it("ensures footer muted text meets WCAG AA contrast ratio (>= 4.5:1)", () => {
+    const ratio = contrastRatio("#D1D1D3", "#48484A");
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+    expect(meetsWCAG_AA("#D1D1D3", "#48484A")).toBe(true);
+  });
 });
+

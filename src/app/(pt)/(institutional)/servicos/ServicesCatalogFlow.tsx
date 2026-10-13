@@ -123,7 +123,7 @@ export default function ServicesCatalogFlow() {
                     <p className="mt-1 text-sm text-slate-700">A partir de <strong>{getServicePrice(service)}</strong></p>
                   </div>
                 </div>
-                <button type="button" onClick={() => selectService(service)} aria-pressed={isSelected} className={`inline-flex min-h-10 shrink-0 items-center justify-center rounded border px-5 py-2 text-xs font-semibold uppercase tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:w-44 ${isSelected ? "border-blue-700 bg-blue-700 text-white" : "border-blue-600 text-blue-700 hover:bg-blue-50"}`}>
+                <button type="button" onClick={() => selectService(service)} aria-pressed={isSelected} aria-label={`Selecionar serviço: ${service.title}`} className={`inline-flex min-h-10 shrink-0 items-center justify-center rounded border px-5 py-2 text-xs font-semibold uppercase tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:w-44 ${isSelected ? "border-blue-700 bg-blue-700 text-white" : "border-blue-600 text-blue-700 hover:bg-blue-50"}`}>
                   {isSelected ? "Selecionado" : "Selecionar"}
                 </button>
               </article>

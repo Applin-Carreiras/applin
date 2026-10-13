@@ -70,7 +70,7 @@ export default function EditorialPolicyPage() {
           publisher: { "@id": "https://applin.com.br/#organization" },
         }}
       />
-      <main className="flex-1 container mx-auto max-w-4xl px-4 pb-24 pt-32 sm:px-6 lg:px-8">
+      <main id="main-content" className="flex-1 container mx-auto max-w-4xl px-4 pb-24 pt-32 sm:px-6 lg:px-8">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Sobre nós</p>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[var(--editorial-body-text)] md:text-4xl">Política Editorial</h1>
         <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">

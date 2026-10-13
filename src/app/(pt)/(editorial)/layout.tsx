@@ -9,7 +9,7 @@ export default function EditorialLayout({ children }: { children: React.ReactNod
   return (
     <div className="editorial flex min-h-screen flex-col bg-[var(--editorial-bg)] text-[var(--editorial-body-text)]">
       <RootHeader variant="blog" />
-      <main className="flex-1">{children}</main>
+      <main id="main-content" className="flex-1">{children}</main>
       <Footer />
       <FloatingAction mode="top" />
     </div>
