@@ -351,6 +351,28 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(questions).toContain("Como criar currículo com IA sem inventar dados?");
       expect(questions).toContain("Qual é a melhor IA para criar currículo compatível com ATS?");
     });
+
+    it("generates rich ImageObject with licensable metadata, dimensions and descriptive caption", () => {
+      const result = buildBlogPostingStructuredData(basePost);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+      const blogPosting = graph.find((n) => n["@type"] === "BlogPosting") as Record<string, unknown> | undefined;
+      expect(blogPosting).toBeDefined();
+
+      const image = blogPosting!.image as Record<string, unknown>;
+      expect(image).toBeDefined();
+      expect(image["@type"]).toBe("ImageObject");
+      expect(image.width).toBe(1200);
+      expect(image.height).toBe(630);
+      expect(image.creditText).toBe("Applin");
+      expect(image.creator).toEqual({
+        "@type": "Organization",
+        name: "Applin",
+        url: "https://applin.com.br",
+      });
+      expect(image.license).toBe("https://applin.com.br/termos");
+      expect(image.acquireLicensePage).toBe("https://applin.com.br/servicos");
+      expect(image.caption).toBeDefined();
+    });
   });
 });
 

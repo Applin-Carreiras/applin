@@ -235,10 +235,23 @@ export function buildEditorialHomeStructuredData(posts: readonly (Pick<BlogPost,
 function buildDefaultImageObject(caption: string, url = `${SITE_URL}/opengraph-image`) {
   return {
     "@type": "ImageObject",
+    "@id": `${url}#image`,
     url,
+    contentUrl: url,
     width: 1200,
     height: 630,
     caption,
+    creditText: "Applin",
+    creator: {
+      "@type": "Organization",
+      name: "Applin",
+      url: SITE_URL,
+    },
+    copyrightHolder: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    license: `${SITE_URL}/termos`,
+    acquireLicensePage: `${SITE_URL}/servicos`,
   };
 }
 
@@ -283,9 +296,9 @@ export function buildBlogPostingStructuredData(
       cssSelector: ["h1", ".hero-answer", "article > p:first-of-type"],
     },
     image: isNews && post.media ? [
-      post.media.coverHorizontal ? `${SITE_URL}${post.media.coverHorizontal}` : undefined, // 16:9
-      post.media.coverSquare ? `${SITE_URL}${post.media.coverSquare}` : undefined // 1:1
-    ].filter((url): url is string => Boolean(url)) : buildDefaultImageObject(`${post.title} | Blog Applin`, getBlogArticleOgImageUrl(post)),
+      post.media.coverHorizontal ? (post.media.coverHorizontal.startsWith("http") ? post.media.coverHorizontal : `${SITE_URL}${post.media.coverHorizontal}`) : undefined, // 16:9
+      post.media.coverSquare ? (post.media.coverSquare.startsWith("http") ? post.media.coverSquare : `${SITE_URL}${post.media.coverSquare}`) : undefined // 1:1
+    ].filter((url): url is string => Boolean(url)) : buildDefaultImageObject(post.media?.coverAlt || `${post.title} | Blog Applin`, getBlogArticleOgImageUrl(post)),
     author: {
       "@type": authorEntity.type,
       "@id": authorId,

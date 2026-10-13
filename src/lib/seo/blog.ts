@@ -68,6 +68,9 @@ export function buildIndexableRobots(index = true): NonNullable<Metadata["robots
   return {
     index,
     follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
     googleBot: {
       index,
       follow: true,
@@ -290,7 +293,7 @@ export function buildBlogArticleMetadata(post: BlogPost): Metadata {
       : `${SITE_URL}/opengraph-image`,
     width: 1200,
     height: 630,
-    alt: `${post.title} | Blog Applin`,
+    alt: post.media?.coverAlt || `${post.title} | Blog Applin`,
   };
   return {
     metadataBase: new URL(SITE_URL),
