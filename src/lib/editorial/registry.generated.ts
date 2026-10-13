@@ -418,8 +418,7 @@ export const BLOG_ARTICLES = [
           "informal-work-resume",
           "simple-professional-resume",
           "return-to-work-resume",
-          "older-worker-resume",
-          "como-explicar-periodo-de-desemprego-e-retorno-ao-mercado"
+          "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00.000Z",
         "updatedAt": "2026-10-01T07:00:17.680Z",
@@ -620,12 +619,11 @@ export const BLOG_ARTICLES = [
           "first-job-resume",
           "junior-developer-resume",
           "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
-          "curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho",
+          "older-worker-resume",
           "como-preencher-perfil-na-gupy-para-passar-nos-testes",
           "como-formatar-curriculo-para-leitura-de-robo-ats",
           "palavras-chave-mais-buscadas-para-curriculo-administrativo",
-          "transicao-de-carreira-aos-40-anos-passo-a-passo",
-          "curriculo-para-quem-quer-mudar-de-area-profissional"
+          "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
         "publishedAt": "2026-10-01T03:00:00.115Z",
         "updatedAt": "2026-10-01T03:00:19.393Z",
@@ -698,120 +696,6 @@ export const BLOG_ARTICLES = [
     }
   },
   {
-    "articleId": "como-explicar-periodo-de-desemprego-e-retorno-ao-mercado",
-    "translations": {
-      "pt-BR": {
-        "slug": "como-explicar-periodo-de-desemprego-e-retorno-ao-mercado",
-        "primaryTopicId": "como-explicar-periodo-de-desemprego-e-retorno-ao-mercado",
-        "status": "published",
-        "title": "Período de Desemprego no Currículo: 3 Modelos Prontos e o Que Dizer na Entrevista",
-        "seoTitle": "Período de Desemprego: 3 Modelos Prontos para Currículo",
-        "type": "article",
-        "media": {
-          "coverAlt": "A young woman in a suit during a job interview, writing notes.",
-          "provider": "pexels",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-explicar-periodo-de-desemprego-e-retorno-ao-mercado/cover-horizontal.jpg",
-          "photographer": "Anna Shvets",
-          "sourcePageUrl": "https://www.pexels.com/photo/woman-sitting-by-a-table-taking-notes-at-a-meeting-4225927/",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-explicar-periodo-de-desemprego-e-retorno-ao-mercado/cover-horizontal.jpg"
-        },
-        "description": "Aprenda como explicar período de desemprego e retorno ao mercado com modelos prontos, tabelas comparativas e estratégias para ATS. Baixe o guia!",
-        "excerpt": "Guia completo com modelos prontos e estratégias para explicar lacunas no currículo e conquistar a recolocação.",
-        "category": "Carreira & Nichos",
-        "cluster": "retorno-mercado",
-        "searchIntent": "informational",
-        "primaryQuestion": "Como explicar período de desemprego e retorno ao mercado de trabalho?",
-        "editorial": {
-          "source": "internal",
-          "priority": "B",
-          "primaryKeyword": "como explicar periodo de desemprego e retorno ao mercado",
-          "secondaryKeywords": [
-            "lacuna no currículo",
-            "retorno ao mercado de trabalho",
-            "entrevista de emprego desemprego",
-            "ATS Gupy",
-            "currículo para voltar ao mercado"
-          ],
-          "contentRole": "satellite",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
-        "relatedArticleIds": [
-          "return-to-work-resume",
-          "career-gap-resume",
-          "curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho",
-          "como-organizar-cursos-certificados-e-qualificacoes-no-curriculo",
-          "palavras-chave-mais-buscadas-para-curriculo-administrativo",
-          "como-formatar-curriculo-para-leitura-de-robo-ats"
-        ],
-        "publishedAt": "2026-10-01T03:00:14.599Z",
-        "updatedAt": "2026-10-01T03:00:16.483Z",
-        "readingTime": "10 min",
-        "authorName": "Genildo Burgos",
-        "heroAnswer": "Explique o período de desemprego com transparência estratégica: foque no que você fez durante a lacuna (cursos, freelances, projetos) e conecte essas atividades às necessidades da vaga. Evite justificativas vagas e use dados concretos no currículo e na entrevista.",
-        "tags": [
-          "desemprego",
-          "currículo",
-          "entrevista",
-          "recolocação",
-          "ATS"
-        ],
-        "keyTakeaways": [
-          "Explique lacunas com foco em atividades produtivas: cursos, freelances, trabalho voluntário ou projetos pessoais.",
-          "Adapte o currículo para ATS usando palavras-chave da vaga e formatos compatíveis com Gupy, Kenoby e Catho.",
-          "Na entrevista, seja objetivo: mencione o motivo do desemprego, o que aprendeu e por que está pronto para retornar."
-        ],
-        "faq": [
-          {
-            "answer": "Sim, mas de forma estratégica. Em vez de deixar lacunas visíveis, inclua uma seção de 'Desenvolvimento Profissional' ou 'Projetos' com cursos, freelances ou trabalhos voluntários realizados no período. Isso mostra que você se manteve ativo e atualizado.",
-            "question": "Devo colocar o período de desemprego no currículo?"
-          },
-          {
-            "answer": "Seja honesto, mas breve. Diga que a empresa passou por reestruturação e seu cargo foi impactado, ou que houve um desalinhamento que já foi resolvido. Foque no aprendizado e no que você busca agora. Nunca fale mal do empregador anterior.",
-            "question": "Como explicar demissão por justa causa ou corte na entrevista?"
-          },
-          {
-            "answer": "Destaque atividades como cursos de extensão, certificações (ex: Excel avançado, Power BI, inglês), trabalhos autônomos (PJ) ou voluntariado. Mostre que o tempo foi usado para se atualizar e que você está pronto para contribuir.",
-            "question": "O que falar sobre desemprego de longo prazo (mais de 1 ano)?"
-          }
-        ],
-        "sources": [
-          {
-            "url": "https://www.gov.br/trabalho-e-emprego",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Estatísticas e Normas",
-            "isPrimary": true,
-            "publisher": "Governo Federal",
-            "accessedAt": "2026-09-27"
-          },
-          {
-            "url": "https://www.gupy.io",
-            "title": "Gupy - Como Funciona a Triagem de Currículos por ATS",
-            "isPrimary": false,
-            "publisher": "Gupy",
-            "accessedAt": "2026-09-27"
-          },
-          {
-            "url": "https://www.linkedin.com",
-            "title": "LinkedIn - Dicas para Explicar Lacunas na Carreira",
-            "isPrimary": false,
-            "publisher": "LinkedIn",
-            "accessedAt": "2026-09-27"
-          },
-          {
-            "url": "https://www.catho.com.br",
-            "title": "Catho - Orientações para Recolocação Profissional",
-            "isPrimary": false,
-            "publisher": "Catho",
-            "accessedAt": "2026-09-27"
-          }
-        ]
-      }
-    }
-  },
-  {
     "articleId": "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
     "translations": {
       "pt-BR": {
@@ -860,12 +744,11 @@ export const BLOG_ARTICLES = [
           "junior-developer-resume",
           "first-job-resume",
           "career-change-resume",
-          "curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho",
+          "older-worker-resume",
           "como-preencher-perfil-na-gupy-para-passar-nos-testes",
           "como-formatar-curriculo-para-leitura-de-robo-ats",
           "palavras-chave-mais-buscadas-para-curriculo-administrativo",
           "transicao-de-carreira-aos-40-anos-passo-a-passo",
-          "curriculo-para-quem-quer-mudar-de-area-profissional",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego"
         ],
         "publishedAt": "2026-10-01T03:00:02.960Z",
@@ -982,13 +865,13 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [
           "ats-resume-basics",
-          "curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho",
+          "older-worker-resume",
           "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
           "como-preencher-perfil-na-gupy-para-passar-nos-testes",
           "tech-internship-resume",
           "palavras-chave-mais-buscadas-para-curriculo-administrativo",
-          "como-explicar-periodo-de-desemprego-e-retorno-ao-mercado"
+          "career-gap-resume"
         ],
         "publishedAt": "2026-10-01T03:00:08.608Z",
         "updatedAt": "2026-10-01T03:00:16.443Z",
@@ -1109,7 +992,7 @@ export const BLOG_ARTICLES = [
           "write-strong-resume-bullets",
           "simple-professional-resume",
           "english-resume",
-          "como-explicar-periodo-de-desemprego-e-retorno-ao-mercado"
+          "career-gap-resume"
         ],
         "publishedAt": "2026-10-01T03:00:12.252Z",
         "updatedAt": "2026-10-01T03:00:16.368Z",
@@ -1227,7 +1110,7 @@ export const BLOG_ARTICLES = [
           "gupy-resume-screening",
           "noticia-guerra-algoritmos-ia-recrutamento",
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
-          "curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho",
+          "older-worker-resume",
           "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "noticia-entrevistas-video-ia-processos-seletivos",
           "como-formatar-curriculo-para-leitura-de-robo-ats",
@@ -1347,7 +1230,7 @@ export const BLOG_ARTICLES = [
           "noticia-entrevistas-video-ia-processos-seletivos",
           "first-job-resume",
           "junior-developer-resume",
-          "curriculo-para-quem-quer-mudar-de-area-profissional",
+          "career-change-resume",
           "transicao-de-carreira-aos-40-anos-passo-a-passo",
           "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia"
         ],
@@ -1412,247 +1295,6 @@ export const BLOG_ARTICLES = [
           {
             "url": "https://www.catho.com.br/carreira-sucesso/",
             "title": "Catho - Dicas e tendências de recrutamento",
-            "isPrimary": false,
-            "publisher": "Catho",
-            "accessedAt": "2026-09-27"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "articleId": "curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho",
-    "translations": {
-      "pt-BR": {
-        "slug": "curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho",
-        "primaryTopicId": "curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho",
-        "status": "published",
-        "title": "Currículo para profissional com mais de 50 anos: 3 modelos prontos e 7 ajustes que passam no ATS",
-        "seoTitle": "Currículo para profissional com mais de 50 anos mercado de trabalho",
-        "type": "article",
-        "media": {
-          "coverAlt": "Elderly woman in glasses reviewing documents on clipboard, sitting indoors with a focused expression.",
-          "provider": "pexels",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho/cover-horizontal.jpg",
-          "photographer": "cottonbro studio",
-          "sourcePageUrl": "https://www.pexels.com/photo/woman-in-white-dress-shirt-and-black-pants-wearing-black-framed-eyeglasses-sitting-on-gray-couch-5989942/",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho/cover-horizontal.jpg"
-        },
-        "description": "Aprenda a estruturar o currículo para profissional com mais de 50 anos, superar filtros ATS como Gupy e Kenoby e conquistar entrevistas em 2026.",
-        "excerpt": "Guia prático para currículo 50+: estrutura, palavras-chave, modelos prontos e ajustes que passam no ATS.",
-        "category": "Carreira & Nichos",
-        "cluster": "profissionais-50-plus",
-        "searchIntent": "informational",
-        "primaryQuestion": "Como montar um currículo para profissional com mais de 50 anos que passe no ATS e gere entrevistas?",
-        "editorial": {
-          "source": "internal",
-          "priority": "B",
-          "primaryKeyword": "curriculo para profissional com mais de 50 anos mercado de trabalho",
-          "secondaryKeywords": [
-            "currículo 50+",
-            "como fazer currículo para profissional experiente",
-            "ATS Gupy currículo",
-            "voltar ao mercado de trabalho depois dos 50",
-            "currículo para profissionais acima de 50 anos"
-          ],
-          "contentRole": "satellite",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
-        "relatedArticleIds": [
-          "older-worker-resume",
-          "long-experience-resume",
-          "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
-          "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
-          "tech-internship-resume",
-          "noticia-entrevistas-video-ia-processos-seletivos",
-          "como-preencher-perfil-na-gupy-para-passar-nos-testes",
-          "como-formatar-curriculo-para-leitura-de-robo-ats",
-          "palavras-chave-mais-buscadas-para-curriculo-administrativo",
-          "como-explicar-periodo-de-desemprego-e-retorno-ao-mercado"
-        ],
-        "publishedAt": "2026-10-01T03:00:04.939Z",
-        "updatedAt": "2026-10-01T03:00:15.657Z",
-        "readingTime": "9 min",
-        "authorName": "Genildo Burgos",
-        "heroAnswer": "Monte um currículo 50+ com no máximo duas páginas, título alinhado à vaga, palavras-chave exatas do anúncio, resultados quantificados nos últimos 10 anos e formação sem datas de conclusão antigas. Isso reduz o ruído para o ATS (Gupy, Kenoby, Catho) e destaca o que o recrutador precisa ver: entrega, não idade.",
-        "tags": [
-          "currículo 50+",
-          "ATS",
-          "Gupy",
-          "carreira sênior",
-          "mercado de trabalho"
-        ],
-        "keyTakeaways": [
-          "Limite o currículo 50+ a duas páginas e priorize os últimos 10 anos de experiência.",
-          "Use as palavras-chave exatas do anúncio para passar no ATS (Gupy, Kenoby, Catho, LinkedIn).",
-          "Substitua adjetivos por métricas: percentuais, volumes, prazos e ferramentas dominadas.",
-          "Oculte datas de formação antigas e foque em certificações recentes e tecnologias atuais.",
-          "Adapte o título profissional ao nome da vaga para aumentar o match automático."
-        ],
-        "faq": [
-          {
-            "answer": "Não. A legislação brasileira (Lei 9.029/95) proíbe discriminação por idade e o currículo não precisa de data de nascimento. Foque em competências, resultados e certificações recentes. Se a vaga exigir CNH ou disponibilidade para viagens, informe isso no topo, pois são dados operacionais relevantes.",
-            "question": "Devo colocar minha idade no currículo para profissional com mais de 50 anos?"
-          },
-          {
-            "answer": "Duas páginas no máximo. Recrutadores gastam em média 6 a 8 segundos na primeira triagem e sistemas ATS como Gupy e Kenoby pontuam por densidade de palavras-chave. Priorize os últimos 10 anos e resuma experiências anteriores em uma linha cada.",
-            "question": "Quantas páginas deve ter um currículo 50+?"
-          },
-          {
-            "answer": "Use o mesmo título da vaga, inclua as palavras-chave exatas do anúncio (ferramentas, certificações, metodologias), evite tabelas, colunas duplas e imagens, e salve em PDF com texto selecionável. Cadastre-se também diretamente no portal da empresa (Gupy, Kenoby, Greenhouse) para aumentar o match.",
-            "question": "Como passar no filtro ATS com um currículo de profissional experiente?"
-          },
-          {
-            "answer": "Sim. Adaptar o título, o resumo e as palavras-chave para cada vaga aumenta significativamente a taxa de match no ATS. Mantenha um arquivo-mestre e gere versões específicas em 10 a 15 minutos por candidatura.",
-            "question": "Vale a pena fazer um currículo diferente para cada vaga?"
-          }
-        ],
-        "sources": [
-          {
-            "url": "https://www.gov.br/trabalho-e-emprego",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Estatísticas e Normas Trabalhistas",
-            "isPrimary": true,
-            "publisher": "Governo Federal",
-            "accessedAt": "2026-09-27"
-          },
-          {
-            "url": "https://www.gupy.io",
-            "title": "Gupy - Como funciona a triagem de currículos por ATS",
-            "isPrimary": false,
-            "publisher": "Gupy",
-            "accessedAt": "2026-09-27"
-          },
-          {
-            "url": "https://www.linkedin.com",
-            "title": "LinkedIn - Tendências de contratação e diversidade etária",
-            "isPrimary": false,
-            "publisher": "LinkedIn",
-            "accessedAt": "2026-09-27"
-          },
-          {
-            "url": "https://www.catho.com.br",
-            "title": "Catho - Dicas de currículo e recolocação profissional",
-            "isPrimary": false,
-            "publisher": "Catho",
-            "accessedAt": "2026-09-27"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "articleId": "curriculo-para-quem-quer-mudar-de-area-profissional",
-    "translations": {
-      "pt-BR": {
-        "slug": "curriculo-para-quem-quer-mudar-de-area-profissional",
-        "primaryTopicId": "curriculo-para-quem-quer-mudar-de-area-profissional",
-        "status": "published",
-        "title": "Currículo para Mudar de Área: 3 Modelos Prontos e 12 Verbos que o ATS Aprova",
-        "seoTitle": "Currículo para quem quer mudar de área profissional: 3 Modelos Prontos",
-        "type": "article",
-        "media": {
-          "coverAlt": "A clipboard with a resume beside a pen and laptop on a marble desk, ideal for business and job application themes.",
-          "provider": "pexels",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-quem-quer-mudar-de-area-profissional/cover-horizontal.jpg",
-          "photographer": "Markus Winkler",
-          "sourcePageUrl": "https://www.pexels.com/photo/a-clipboard-near-pen-and-laptop-on-a-marble-surface-4101343/",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-quem-quer-mudar-de-area-profissional/cover-horizontal.jpg"
-        },
-        "description": "Aprenda a montar currículo para quem quer mudar de área profissional com modelos prontos, palavras-chave para ATS e exemplos antes e depois. Leia agora.",
-        "excerpt": "Guia prático para reescrever o currículo na transição de carreira e vencer a triagem automática.",
-        "category": "Carreira & Nichos",
-        "cluster": "carreira",
-        "searchIntent": "informational",
-        "primaryQuestion": "Como montar um currículo para quem quer mudar de área profissional e passar pela triagem automática?",
-        "editorial": {
-          "source": "internal",
-          "priority": "B",
-          "primaryKeyword": "curriculo para quem quer mudar de area profissional",
-          "secondaryKeywords": [
-            "currículo transição de carreira",
-            "como colocar trabalho autônomo no currículo",
-            "currículo sem experiência na área",
-            "palavras-chave ATS currículo",
-            "mudança de área profissional"
-          ],
-          "contentRole": "satellite",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
-        "relatedArticleIds": [
-          "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
-          "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
-          "transicao-de-carreira-aos-40-anos-passo-a-passo",
-          "tech-internship-resume",
-          "junior-developer-resume",
-          "first-job-resume",
-          "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego"
-        ],
-        "publishedAt": "2026-10-01T03:00:18.354Z",
-        "updatedAt": "2026-10-01T03:00:21.771Z",
-        "readingTime": "9 min",
-        "authorName": "Genildo Burgos",
-        "heroAnswer": "Monte um currículo funcional (focado em competências), não cronológico: destaque no topo um resumo com a nova área-alvo, converta experiências antigas em resultados transferíveis com métricas e insira as palavras-chave exatas da vaga para o ATS (Gupy, Kenoby, Catho) encontrar seu perfil.",
-        "tags": [
-          "currículo",
-          "transição de carreira",
-          "ATS",
-          "Gupy",
-          "recrutamento"
-        ],
-        "keyTakeaways": [
-          "Use o formato funcional (competências) em vez do cronológico para valorizar habilidades transferíveis na nova área.",
-          "Insira no currículo as palavras-chave exatas da descrição da vaga para aumentar a pontuação no ATS (Gupy, Kenoby, Catho).",
-          "Converta experiências antigas em resultados com métricas e verbos de ação, mesmo que a área seja diferente.",
-          "Inclua trabalho autônomo, freelancer e projetos pessoais como experiência válida, com CNPJ ou MEI quando houver.",
-          "Adapte o resumo do topo para a vaga-alvo e remova jargões que só fazem sentido na área que você está deixando."
-        ],
-        "faq": [
-          {
-            "answer": "Não. Em vez de inventar, reposicione o que você já fez. Um analista financeiro que quer migrar para dados pode descrever 'construção de relatórios em Excel com tabela dinâmica e Power Query para 12 gestores'. A competência é real, só foi reescrita com a linguagem da nova área. Mentir gera reprovação em entrevista técnica e pode configurar justa causa por falsidade ideológica se comprovada após a contratação CLT.",
-            "question": "Preciso mentir ou inventar experiência para mudar de área?"
-          },
-          {
-            "answer": "O ATS não 'julga' a transição, ele pontua aderência entre o texto do currículo e a descrição da vaga. Se a vaga pede 'Power BI', 'SQL' e 'storytelling de dados' e essas palavras não aparecem no seu currículo, a pontuação cai. A solução é incluir os termos exatos da vaga no resumo, nas competências e nas realizações, sem exagerar no keyword stuffing.",
-            "question": "O ATS elimina meu currículo por causa da mudança de área?"
-          },
-          {
-            "answer": "Trate o período autônomo como experiência profissional formal: coloque o nome do negócio ou 'Profissional Autônomo', o período, o regime (MEI ou PJ) e entregas com métricas. Exemplo: 'Prestação de serviços de social media para 6 pequenos negócios (MEI), crescimento médio de 38% em engajamento em 4 meses'. Veja mais em como colocar trabalho autônomo no currículo.",
-            "question": "Como colocar trabalho autônomo no currículo durante a transição?"
-          }
-        ],
-        "sources": [
-          {
-            "url": "https://www.gov.br/trabalho-e-emprego",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Estatísticas e Normas Trabalhistas",
-            "isPrimary": true,
-            "publisher": "Governo Federal",
-            "accessedAt": "2026-09-27"
-          },
-          {
-            "url": "https://www.gupy.io",
-            "title": "Gupy - Como Funciona a Triagem de Currículos por ATS",
-            "isPrimary": false,
-            "publisher": "Gupy",
-            "accessedAt": "2026-09-27"
-          },
-          {
-            "url": "https://www.linkedin.com",
-            "title": "LinkedIn - Tendências de Contratação e Transição de Carreira",
-            "isPrimary": false,
-            "publisher": "LinkedIn",
-            "accessedAt": "2026-09-27"
-          },
-          {
-            "url": "https://www.catho.com.br",
-            "title": "Catho - Dicas de Currículo e Comportamento em Processos Seletivos",
             "isPrimary": false,
             "publisher": "Catho",
             "accessedAt": "2026-09-27"
@@ -2412,7 +2054,7 @@ export const BLOG_ARTICLES = [
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
           "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "transicao-de-carreira-aos-40-anos-passo-a-passo",
-          "curriculo-para-quem-quer-mudar-de-area-profissional",
+          "career-change-resume",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego"
         ],
         "publishedAt": "2026-07-24T00:00:00.000Z",
@@ -2984,7 +2626,7 @@ export const BLOG_ARTICLES = [
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
           "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "transicao-de-carreira-aos-40-anos-passo-a-passo",
-          "curriculo-para-quem-quer-mudar-de-area-profissional",
+          "career-change-resume",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego"
         ],
         "publishedAt": "2026-07-24T00:00:00.000Z",
@@ -3073,8 +2715,7 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "simple-professional-resume",
           "older-worker-resume",
-          "ats-resume-basics",
-          "curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho"
+          "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00.000Z",
         "updatedAt": "2026-10-01T07:00:18.950Z",
@@ -3275,7 +2916,7 @@ export const BLOG_ARTICLES = [
           "describe-actual-job-duties",
           "write-strong-resume-bullets",
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
-          "curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho",
+          "older-worker-resume",
           "como-preencher-perfil-na-gupy-para-passar-nos-testes",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego"
         ],
@@ -3542,8 +3183,7 @@ export const BLOG_ARTICLES = [
           "simple-professional-resume",
           "long-experience-resume",
           "return-to-work-resume",
-          "career-gap-resume",
-          "curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho"
+          "career-gap-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00.000Z",
         "updatedAt": "2026-10-01T07:00:19.249Z",
@@ -3655,9 +3295,9 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing",
           "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "como-formatar-curriculo-para-leitura-de-robo-ats",
-          "curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho",
+          "older-worker-resume",
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
-          "como-explicar-periodo-de-desemprego-e-retorno-ao-mercado"
+          "career-gap-resume"
         ],
         "publishedAt": "2026-10-01T03:00:10.374Z",
         "updatedAt": "2026-10-01T03:00:16.405Z",
@@ -4125,8 +3765,7 @@ export const BLOG_ARTICLES = [
           "older-worker-resume",
           "career-gap-resume",
           "self-employed-resume",
-          "informal-work-resume",
-          "como-explicar-periodo-de-desemprego-e-retorno-ao-mercado"
+          "informal-work-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00.000Z",
         "updatedAt": "2026-10-01T07:00:17.999Z",
@@ -4653,10 +4292,10 @@ export const BLOG_ARTICLES = [
           "internship-resume",
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
           "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
-          "curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho",
+          "older-worker-resume",
           "como-formatar-curriculo-para-leitura-de-robo-ats",
           "transicao-de-carreira-aos-40-anos-passo-a-passo",
-          "curriculo-para-quem-quer-mudar-de-area-profissional"
+          "career-change-resume"
         ],
         "publishedAt": "2026-09-18T00:00:00.000Z",
         "updatedAt": "2026-10-01T03:00:20.109Z",
@@ -4760,7 +4399,6 @@ export const BLOG_ARTICLES = [
           "tech-internship-resume",
           "first-job-resume",
           "junior-developer-resume",
-          "curriculo-para-quem-quer-mudar-de-area-profissional",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego"
         ],
         "publishedAt": "2026-10-01T03:00:16.497Z",
