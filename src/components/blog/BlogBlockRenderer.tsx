@@ -87,17 +87,51 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
           }
           case "paragraph":
             return <p key={idx}>{renderInlineContent(block.content)}</p>;
-          case "comparison_table":
-            return (
-              <BlogComparisonTable
-                key={idx}
-                rows={block.rows.map((row) => ({
-                  label: row.label,
-                  recommended: renderInlineContent(row.recommended),
-                  avoid: renderInlineContent(row.avoid),
-                }))}
-              />
-            );
+          case "comparison_table": {
+            const rawRows = (block as unknown as { rows?: unknown[] }).rows;
+            if (!rawRows || !Array.isArray(rawRows) || rawRows.length === 0) {
+              return null;
+            }
+            const normalizedRows = rawRows
+              .map((row) => {
+                if (Array.isArray(row)) {
+                  const [col1, col2, col3] = row;
+                  const label = String(col1 ?? "").trim();
+                  const recommended = String(col2 ?? "").trim();
+                  const avoid = String(col3 ?? "").trim();
+                  return {
+                    label,
+                    recommended: renderInlineContent(recommended),
+                    avoid: renderInlineContent(avoid),
+                  };
+                }
+                if (row && typeof row === "object") {
+                  const r = row as { label?: string; recommended?: string; avoid?: string };
+                  const label = String(r.label ?? "").trim();
+                  const recommended = String(r.recommended ?? "").trim();
+                  const avoid = String(r.avoid ?? "").trim();
+                  return {
+                    label,
+                    recommended: renderInlineContent(recommended),
+                    avoid: renderInlineContent(avoid),
+                  };
+                }
+                return null;
+              })
+              .filter((row): row is { label: string; recommended: ReactNode; avoid: ReactNode } => {
+                if (!row) return false;
+                const hasLabel = Boolean(row.label);
+                const hasRec = Boolean(row.recommended);
+                const hasAvoid = Boolean(row.avoid);
+                return (hasLabel && (hasRec || hasAvoid)) || (hasRec && hasAvoid);
+              });
+
+            if (normalizedRows.length === 0) {
+              return null;
+            }
+
+            return <BlogComparisonTable key={idx} rows={normalizedRows} />;
+          }
           case "example_box":
             return (
               <BlogExampleBox key={idx} title={block.title}>
