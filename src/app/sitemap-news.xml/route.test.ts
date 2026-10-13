@@ -125,4 +125,38 @@ describe("Google News Sitemap (/sitemap-news.xml)", () => {
     expect(res.status).toBe(200);
     expect(xml).toContain("<loc>https://applin.com.br/noticias/noticia-antiga</loc>");
   });
+
+  it("filters out any news articles marked as noindex", async () => {
+    const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
+    vi.mocked(fetchRemoteArticlesList).mockResolvedValue([
+      {
+        id: "noindex-remote-news",
+        sourceUri: "https://applin.com.br/noticias/california-revamps-ai-protections-workers-bill-signings",
+        status: "published",
+        cluster: "carreira",
+        category: "noticias",
+        slug: "california-revamps-ai-protections-workers-bill-signings",
+        title: "Califórnia Assina Leis de IA",
+        type: "news",
+        publishedAt: twoHoursAgo,
+      },
+    ]);
+    vi.mocked(getPublishedNewsPosts).mockReturnValue([
+      {
+        slug: "enamed-candidatos-checar-reaplicacao-aprovada",
+        title: "Enamed Candidatos",
+        type: "news",
+        publishedAt: twoHoursAgo,
+      } as unknown as BlogPost,
+    ]);
+
+    const req = new Request("https://applin.com.br/sitemap-news.xml");
+    const res = await GET(req);
+    const xml = await res.text();
+
+    expect(res.status).toBe(200);
+    expect(xml).not.toContain("california-revamps-ai-protections-workers-bill-signings");
+    expect(xml).not.toContain("enamed-candidatos-checar-reaplicacao-aprovada");
+  });
 });
+

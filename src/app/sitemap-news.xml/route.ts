@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { getPublishedNewsPosts } from '@/lib/seo/blog';
 import { fetchRemoteArticlesList } from '@/lib/editorial/articleService';
+import { isNoindexSlug } from '@/lib/seo/noindex';
 
 function escapeXml(unsafe: string): string {
   return unsafe
@@ -20,9 +21,10 @@ export async function GET(request: Request) {
   const remoteNews = remoteItems
     .filter(
       (a) =>
-        a.type === 'news' ||
-        a.slug.startsWith('noticia-') ||
-        Boolean(a.sourceUri && a.sourceUri.includes('/noticias/')),
+        (a.type === 'news' ||
+          a.slug.startsWith('noticia-') ||
+          Boolean(a.sourceUri && a.sourceUri.includes('/noticias/'))) &&
+        !isNoindexSlug(a.slug),
     )
     .map((a) => ({
       slug: a.slug,
@@ -31,11 +33,13 @@ export async function GET(request: Request) {
     }));
 
   // 2. Busca notícias estáticas locais como fallback/complemento
-  const localNews = getPublishedNewsPosts('pt-BR').map((a) => ({
-    slug: a.slug,
-    title: a.title,
-    publishedAt: a.publishedAt,
-  }));
+  const localNews = getPublishedNewsPosts('pt-BR')
+    .filter((a) => !isNoindexSlug(a.slug))
+    .map((a) => ({
+      slug: a.slug,
+      title: a.title,
+      publishedAt: a.publishedAt,
+    }));
 
   // 3. Mescla com deduplicação por slug (remoto tem prioridade)
   const seenSlugs = new Set<string>();
