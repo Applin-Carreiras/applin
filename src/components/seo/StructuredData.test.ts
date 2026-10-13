@@ -5,6 +5,7 @@ import {
 } from "./StructuredData";
 import type { BlogPost } from "@/lib/seo/blog";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
+import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 
 interface HowToStep {
   "@type": string;
@@ -58,7 +59,14 @@ interface BreadcrumbListNode {
 interface FaqPageNode {
   "@type": string;
   inLanguage?: string;
-  mainEntity?: unknown[];
+  mainEntity?: Array<{
+    "@type"?: string;
+    name: string;
+    acceptedAnswer?: {
+      "@type"?: string;
+      text: string;
+    };
+  }>;
 }
 
 interface HowToNode {
@@ -325,5 +333,24 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(breadcrumb!.itemListElement[1].name).toBe("Notícias");
       expect(breadcrumb!.itemListElement[1].item).toBe("https://applin.com.br/noticias");
     });
+
+    it("generates rich FAQPage structured data for curriculo-com-ia answering high-intent queries", () => {
+      const post = (blogPostsFromRegistry as readonly BlogPost[]).find((p) => p.slug === "curriculo-com-ia");
+      expect(post).toBeDefined();
+
+      const result = buildBlogPostingStructuredData(post!);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+      const faq = graph.find((n) => n["@type"] === "FAQPage") as FaqPageNode | undefined;
+
+      expect(faq).toBeDefined();
+      expect(faq!.inLanguage).toBe("pt-BR");
+      expect(faq!.mainEntity).toBeDefined();
+      expect(faq!.mainEntity!.length).toBeGreaterThanOrEqual(3);
+
+      const questions = faq!.mainEntity!.map((q) => q.name);
+      expect(questions).toContain("Como criar currículo com IA sem inventar dados?");
+      expect(questions).toContain("Qual é a melhor IA para criar currículo compatível com ATS?");
+    });
   });
 });
+

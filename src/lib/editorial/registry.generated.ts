@@ -132,7 +132,8 @@ export const BLOG_ARTICLES = [
           "coverSquare": "https://cdn.applin.com.br/blog/articles/ai-resume-writing/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/ai-resume-writing/cover-horizontal.webp"
         },
-        "description": "Aprenda a usar IA para otimizar seu currículo com palavras-chave reais da vaga, sem inventar dados ou usar frases genéricas.",
+        "seoTitle": "Criar Currículo com IA: Como Fazer Grátis e Passar no ATS",
+        "description": "Saiba como criar currículo com IA de forma profissional e sem inventar dados. Dicas práticas de prompts, palavras-chave e adequação para filtros ATS.",
         "excerpt": "Guia prático para usar IA como assistente de redação, extração de palavras-chave e revisão, mantendo fatos, datas e experiências sob controle.",
         "category": "Otimização & IA",
         "cluster": "palavras-chave",
@@ -175,15 +176,19 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Se você usar IA para estruturar experiências reais com clareza, o recrutador verá um excelente currículo. O problema ocorre apenas quando IAs genéricas inventam dados ou usam jargões robóticos.",
+            "answer": "Para criar currículo com inteligência artificial com segurança, utilize a ferramenta para analisar a vaga e sugerir palavras-chave relevantes, sem permitir que a IA invente cargos ou realizações que você não vivenciou. No Applin, o currículo é gerado com base nas suas experiências reais e adaptado para pontuar nos sistemas ATS.",
+            "question": "Como criar currículo com IA sem inventar dados?"
+          },
+          {
+            "answer": "A melhor IA para criar currículo é aquela desenvolvida especificamente para recrutamento e triagem automatizada (ATS). Diferente de chatbots generalistas, o Applin analisa a compatibilidade do seu documento com a vaga, calcula o score ATS e formata o PDF com leitura garantida pelos recrutadores.",
+            "question": "Qual é a melhor IA para criar currículo compatível com ATS?"
+          },
+          {
+            "answer": "Recrutadores identificam currículos feitos com IA quando eles apresentam jargões genéricos, formatação confusa ou falta de resultados mensuráveis. Quando a IA é usada como assistente para estruturar suas conquistas reais e aplicar termos técnicos da vaga, o documento se destaca pela clareza e relevância.",
             "question": "Recrutadores descobrem se o currículo foi feito com IA?"
           },
           {
-            "answer": "Cole a vaga e o currículo, peça para comparar e listar lacunas sem inventar dados. Depois peça reescrita apenas dos trechos que precisam melhorar, preservando fatos reais.",
-            "question": "Qual o melhor prompt para adaptar currículo a uma vaga?"
-          },
-          {
-            "answer": "Não é recomendável. A IA funciona melhor como editora de conteúdo existente. Comece com seus dados reais, depois use IA para melhorar verbos, estrutura e alinhamento com a vaga.",
+            "answer": "Não é recomendável criar um currículo do zero puramente pela IA. A tecnologia funciona com máxima eficácia quando você fornece seu histórico profissional real e utiliza o gerador para refinar a linguagem, destacar conquistas e adequar o formato às vagas desejadas.",
             "question": "Posso usar IA para criar o currículo do zero?"
           }
         ],
@@ -1404,7 +1409,8 @@ export const BLOG_ARTICLES = [
           "coverSquare": "https://cdn.applin.com.br/blog/articles/doorman-access-controller-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/doorman-access-controller-resume/cover-horizontal.webp"
         },
-        "description": "Diferencie porteiro, controlador de acesso e vigilante no currículo, destacando cadastro, ocorrências, atendimento e escalas reais.",
+        "seoTitle": "Modelo de Currículo para Porteiro: Exemplos e Habilidades",
+        "description": "Guia completo com modelo de currículo para porteiro e controlador de acesso. Saiba o que colocar no objetivo, cursos e principais habilidades pedidas.",
         "excerpt": "Diferencie portaria e controle de acesso com tarefas reais de cadastro, atendimento e ocorrências.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -2130,7 +2136,8 @@ export const BLOG_ARTICLES = [
           "coverSquare": "https://cdn.applin.com.br/blog/articles/general-services-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/general-services-resume/cover-horizontal.webp"
         },
-        "description": "Aprenda o que colocar no currículo para serviços gerais: objetivo, habilidades e como descrever sua experiência. Veja modelos prontos.",
+        "seoTitle": "Currículo para Serviços Gerais: Modelo Pronto + O Que Colocar",
+        "description": "Veja modelo pronto de currículo para serviços gerais e limpeza. Dicas práticas de objetivo, habilidades e experiência para ser chamado para entrevistas.",
         "excerpt": "Um guia respeitoso e prático para profissionais de serviços gerais apresentarem ambientes, rotinas e cuidados reais no currículo.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -3925,7 +3932,8 @@ export const BLOG_ARTICLES = [
           "coverSquare": "https://cdn.applin.com.br/blog/articles/self-employed-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/self-employed-resume/cover-horizontal.webp"
         },
-        "description": "Descubra como destacar experiência autônoma no currículo. Veja exemplos práticos de como descrever serviços e sua transição para CLT.",
+        "seoTitle": "Como Colocar Trabalho Autônomo no Currículo (Exemplos)",
+        "description": "Aprenda a comprovar experiência autônoma e bicos no currículo sem carteira assinada. Modelos práticos com resultados para passar na triagem ATS.",
         "excerpt": "Um guia para transformar atuação por conta própria em experiência profissional clara, sem fingir vínculo CLT ou inventar dados.",
         "category": "Experiência profissional",
         "cluster": "experiencia-informal-autonomo",
@@ -4045,7 +4053,8 @@ export const BLOG_ARTICLES = [
           "coverSquare": "https://cdn.applin.com.br/blog/articles/send-resume-by-whatsapp/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/send-resume-by-whatsapp/cover-horizontal.webp"
         },
-        "description": "Veja como preparar a mensagem, o nome do arquivo, o horário e o anexo ao enviar currículo pelo WhatsApp.",
+        "seoTitle": "Como Enviar Currículo pelo WhatsApp: Mensagens Prontas",
+        "description": "Modelos de mensagens prontas para enviar currículo pelo WhatsApp para recrutadores. Veja como mandar em PDF com educação e sem parecer desesperado.",
         "excerpt": "Prepare mensagem, anexo, nome do arquivo e horário para enviar currículo pelo celular.",
         "category": "Formatação e legibilidade",
         "cluster": "formatacao-legibilidade",
