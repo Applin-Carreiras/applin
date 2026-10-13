@@ -29,6 +29,12 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/lp/template-gratis-obrigado", destination: "/blog/curriculo-com-ia", statusCode: 301 },
   { source: "/blog/como-usar-ia-para-fazer-curriculo", destination: "/blog/curriculo-com-ia", statusCode: 301 },
   { source: "/blog/como-fazer-curriculo-simples-e-profissional", destination: "/blog/curriculo-simples-pronto", statusCode: 301 },
+  // Consolidação de canibalização (Issue #280)
+  { source: "/blog/como-passar-na-triagem-de-curriculo-por-inteligencia-artificial-gupy", destination: "/blog/como-passar-na-gupy-dicas-curriculo", statusCode: 301 },
+  { source: "/blog/curriculo-para-profissional-com-mais-de-50-anos-mercado-de-trabalho", destination: "/blog/curriculo-para-profissionais-acima-de-50-anos", statusCode: 301 },
+  { source: "/blog/como-explicar-periodo-de-desemprego-e-retorno-ao-mercado", destination: "/blog/como-explicar-lacuna-no-curriculo", statusCode: 301 },
+  { source: "/blog/curriculo-para-quem-quer-mudar-de-area-profissional", destination: "/blog/curriculo-para-transicao-de-carreira", statusCode: 301 },
+  { source: "/noticias/empregos-prova-ia-jovens-profissionais", destination: "/noticias/jovens-profissionais-carreiras-ia-prova", statusCode: 301 },
 ];
 
 export function getSeoRedirects(): SeoRedirect[] {
