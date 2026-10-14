@@ -107,7 +107,6 @@ export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}
   /* Main horizontal nav (desktop) */
   const navLinks: NavLink[] = [
     { href: "/servicos#como-funciona", label: t("header.howItWorks") },
-    { href: "/servicos", label: "Ver serviços" },
   ];
 
   const blogNavigation = isBlog ? BLOG_NAVIGATION : [];
@@ -115,21 +114,18 @@ export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}
   const currentBlogPost = isBlog && normalizedPath.startsWith("/blog/")
     ? getBlogPostBySlug("pt-BR", normalizedPath.slice("/blog/".length))
     : undefined;
-  const isNewsRoute = normalizedPath === "/noticias" || normalizedPath.startsWith("/noticias/");
   const isBlogRoot = normalizedPath === "/blog";
   const isPortalHome = normalizedPath === "/";
   const activeBlogHref = isBlog
     ? isPortalHome
       ? "/"
-      : isNewsRoute
-        ? "/noticias"
-        : isBlogRoot
-          ? "/blog"
-          : normalizedPath.startsWith("/blog/")
-            ? currentBlogPost
-              ? getBlogBreadcrumb(currentBlogPost).href
-              : normalizedPath
+      : isBlogRoot
+        ? "/blog"
+        : normalizedPath.startsWith("/blog/")
+          ? currentBlogPost
+            ? getBlogBreadcrumb(currentBlogPost).href
             : normalizedPath
+          : normalizedPath
     : "";
 
   /* Drawer sections for mobile (InfoMoney-style sidebar) */
@@ -139,13 +135,11 @@ export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}
       links: isBlog
         ? [
             { href: "/", label: "Início" },
-            { href: "/noticias", label: "Notícias" },
             { href: "/blog", label: "Blog" },
             ...blogNavigation.map(({ href, label }) => ({ href, label })),
           ]
         : [
             { href: "/servicos#como-funciona", label: "Como funciona" },
-            { href: "/servicos", label: "Ver serviços" },
           ],
     },
     {

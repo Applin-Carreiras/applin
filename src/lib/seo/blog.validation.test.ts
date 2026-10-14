@@ -64,9 +64,7 @@ describe("blog editorial integrity", () => {
         ),
       );
       expect(breadcrumb.href).toBe(
-        post.type === "news"
-          ? "/noticias"
-          : BLOG_HUBS.find((hub) => hub.label === breadcrumb.label)?.path,
+        BLOG_HUBS.find((hub) => hub.label === breadcrumb.label)?.path,
       );
     }
   });
@@ -81,6 +79,8 @@ describe("blog editorial integrity", () => {
       } else {
         expect(metadata.robots).toMatchObject({ index: true, follow: true });
       }
+      const ogImages = metadata.openGraph?.images as Array<{ alt?: string }>;
+      expect(ogImages?.[0]?.alt).toBe(post.media?.coverAlt || post.title);
     }
     const withCover = published.find((post) => post.media?.coverHorizontal);
     if (withCover) {

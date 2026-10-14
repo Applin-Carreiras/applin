@@ -23,7 +23,6 @@ const staticRoutes = [
   "/blog",
   "/blog/recentes",
   "/servicos",
-  "/noticias",
   "/busca",
   "/politica-editorial",
   "/ajuda",
@@ -112,11 +111,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     for (const item of remoteItems) {
       if (!item.slug || isNoindexSlug(item.slug)) continue;
-      const isNews =
-        item.type === "news" ||
-        item.slug.startsWith("noticia-") ||
-        Boolean(item.sourceUri && item.sourceUri.includes("/noticias/"));
-      const path = isNews ? `/noticias/${item.slug}` : `/blog/${item.slug}`;
+      const path = `/blog/${item.slug}`;
       const url = `${siteUrl}${path}`;
 
       if (seenUrls.has(url)) continue;
@@ -128,8 +123,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       remoteEntries.push({
         url,
         ...(lastMod ? { lastModified: lastMod } : {}),
-        changeFrequency: isNews ? "weekly" : "monthly",
-        priority: isNews ? 0.7 : 0.65,
+        changeFrequency: "monthly",
+        priority: 0.65,
         ...(images.length > 0 ? { images } : {}),
       });
     }

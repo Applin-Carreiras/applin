@@ -180,9 +180,7 @@ export function getBlogPostUrlByArticleId(
 export function getBlogPostUrl(
   post: Pick<BlogPost, "locale" | "slug"> & Partial<Pick<BlogPost, "type">>,
 ): string {
-  return post.type === "news"
-    ? `/noticias/${post.slug}`
-    : `${getBlogHubPath(post.locale)}/${post.slug}`;
+  return `${getBlogHubPath(post.locale)}/${post.slug}`;
 }
 export function getAbsoluteBlogPostUrl(
   post: Pick<BlogPost, "locale" | "slug"> & Partial<Pick<BlogPost, "type">>,
@@ -192,23 +190,13 @@ export function getAbsoluteBlogPostUrl(
 export function normalizeInternalContentLink(
   href: string,
   locale: BlogLocale = "pt-BR",
-  posts: readonly BlogPost[] = blogPosts,
+  _posts: readonly BlogPost[] = blogPosts,
 ): string {
   if (!href || typeof href !== "string") return href;
-  if (href.startsWith("/blog/")) {
-    const slug = href.replace(/^\/blog\//, "").split(/[?#]/)[0];
-    const post = getBlogPostBySlug(locale, slug, posts);
-    if (post && post.type === "news") {
-      const rest = href.slice(`/blog/${slug}`.length);
-      return `/noticias/${slug}${rest}`;
-    }
-  } else if (href.startsWith("/noticias/")) {
+  if (href.startsWith("/noticias/")) {
     const slug = href.replace(/^\/noticias\//, "").split(/[?#]/)[0];
-    const post = getBlogPostBySlug(locale, slug, posts);
-    if (post && post.type !== "news") {
-      const rest = href.slice(`/noticias/${slug}`.length);
-      return `${getBlogHubPath(locale)}/${slug}${rest}`;
-    }
+    const rest = href.slice(`/noticias/${slug}`.length);
+    return `${getBlogHubPath(locale)}/${slug}${rest}`;
   }
   return href;
 }
@@ -223,7 +211,6 @@ export function getBlogBreadcrumbHref(cluster: BlogCluster): string {
   return getBlogHubForCluster(cluster).path;
 }
 export function getBlogBreadcrumb(post: Pick<BlogPost, "cluster" | "type">) {
-  if (post.type === "news") return { label: "Notícias", href: "/noticias" };
   const hub = getBlogHubForCluster(post.cluster);
   return { label: hub.label, href: hub.path };
 }

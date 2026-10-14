@@ -32,27 +32,17 @@ describe("editorial route integrity", () => {
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/blog/page.tsx"))).toBe(true);
   });
 
-  it("uses ISR revalidation on the news hub page", () => {
-    const newsPage = read("(pt)/(editorial)/noticias/page.tsx");
-    expect(newsPage).toContain("export const revalidate = 300");
-    expect(newsPage).not.toContain("force-dynamic");
-  });
-
-  it("exports generateMetadata and generateStaticParams from news article page", () => {
-    const articlePage = read("(pt)/(editorial)/noticias/[slug]/page.tsx");
-    expect(articlePage).toContain("export async function generateMetadata");
-    expect(articlePage).toContain("export async function generateStaticParams");
+  it("ensures news routes are permanently retired with 301 redirects to blog", () => {
+    const nextConfigContent = fs.readFileSync(path.resolve(__dirname, "../../next.config.ts"), "utf8");
+    expect(nextConfigContent).toContain('{ source: "/noticias", destination: "/blog", permanent: true }');
+    expect(nextConfigContent).toContain('{ source: "/noticias/:slug*", destination: "/blog/:slug*", permanent: true }');
+    expect(nextConfigContent).toContain('{ source: "/sitemap-news.xml", destination: "/sitemap.xml", permanent: true }');
+    expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/noticias"))).toBe(false);
   });
 
   it("defines canonical and openGraph for /contato-redacao", () => {
     const contatoPage = read("(pt)/(institutional)/contato-redacao/page.tsx");
     expect(contatoPage).toContain("canonical: 'https://applin.com.br/contato-redacao'");
     expect(contatoPage).toContain("url: 'https://applin.com.br/contato-redacao'");
-  });
-
-  it("defines canonical and openGraph for /noticias", () => {
-    const noticiasPage = read("(pt)/(editorial)/noticias/page.tsx");
-    expect(noticiasPage).toContain("canonical: 'https://applin.com.br/noticias'");
-    expect(noticiasPage).toContain("url: 'https://applin.com.br/noticias'");
   });
 });

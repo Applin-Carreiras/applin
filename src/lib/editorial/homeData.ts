@@ -46,35 +46,6 @@ export function buildHomeEditorialData(articles: readonly BlogRegistryPost[]): H
     ?? sorted[0]
     ?? null;
   const secondary = sorted.filter((article) => article !== featured).slice(0, 3);
-  const byTheme: Record<string, BlogRegistryPost[]> = {};
-  for (const article of sorted) {
-    const section = getBlogHubForCluster(article.cluster)?.id;
-    if (section && (byTheme[section]?.length ?? 0) < 6) {
-      (byTheme[section] ??= []).push(article);
-    }
-  }
-  const recent = sorted
-    .toSorted((first, second) => parseArticlePublishedDate(second) - parseArticlePublishedDate(first))
-    .slice(0, 8);
-  return {
-    featured,
-    secondary,
-    recent,
-    byTheme,
-    editorPicks: sorted.filter((article) => selectionFields(article).editorial?.priority === "A").slice(0, 4),
-  };
-}
-
-export function buildNewsEditorialData(articles: readonly BlogRegistryPost[]): HomeEditorialData {
-  const sorted = articles
-    .filter((article) => article.status === "published" && article.locale === "pt-BR" && article.type === "news")
-    .toSorted((first, second) => parseArticleDate(second) - parseArticleDate(first));
-  const selectionFields = (article: BlogRegistryPost) => article as BlogRegistryPost & EditorialSelectionFields;
-  const featured = sorted.find((article) => selectionFields(article).editorial?.priority === "A")
-    ?? sorted.find((article) => selectionFields(article).contentRole === "pillar")
-    ?? sorted[0]
-    ?? null;
-  const secondary = sorted.filter((article) => article !== featured).slice(0, 3);
 
   // Collect IDs already shown above the fold to avoid duplication in lower sections
   const shownIds = new Set([
@@ -98,6 +69,6 @@ export function buildNewsEditorialData(articles: readonly BlogRegistryPost[]): H
     secondary,
     recent,
     byTheme,
-    editorPicks: sorted.filter((article) => selectionFields(article).editorial?.priority === "A").slice(0, 4),
+    editorPicks: remaining.filter((article) => selectionFields(article).editorial?.priority === "A").slice(0, 4),
   };
 }

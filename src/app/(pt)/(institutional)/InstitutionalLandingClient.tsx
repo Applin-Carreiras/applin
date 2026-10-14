@@ -11,7 +11,6 @@ import TestimonialsSection from "@/components/landing/Testimonials";
 import CtaBreakSection from "@/components/landing/CtaBreakSection";
 import TrustSection from "@/components/landing/TrustSection";
 import BlogPreviewSection from "@/components/landing/BlogPreviewSection";
-import NewsPreviewSection from "@/components/landing/NewsPreviewSection";
 import FinalCtaSection from "@/components/landing/FinalCtaSection";
 import type { FaqItem } from "@/components/landing/FaqSection";
 import FloatingAction from "@/components/common/FloatingAction";
@@ -72,7 +71,7 @@ export default function InstitutionalLandingClient() {
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-background">
       <RootHeader />
 
-      <main>
+      <main id="main-content">
         <HeroSection
           variant="A"
           landingVersion="institutional_phase_1"
@@ -105,7 +104,6 @@ export default function InstitutionalLandingClient() {
         />
         <TrustSection />
         <BlogPreviewSection />
-        <NewsPreviewSection />
         <FaqSection questions={INSTITUTIONAL_FAQ} />
         <FinalCtaSection />
       </main>

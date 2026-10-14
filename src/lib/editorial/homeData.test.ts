@@ -1,6 +1,6 @@
 import fc from "fast-check";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
-import { buildHomeEditorialData, buildNewsEditorialData, CLUSTER_TO_HUB_MAP, getBlogSectionHref } from "./homeData";
+import { buildHomeEditorialData, CLUSTER_TO_HUB_MAP, getBlogSectionHref } from "./homeData";
 
 describe("buildHomeEditorialData", () => {
   // Feature: seo-media-portal-foundation, Property 4: Home Section Data Transformation Preserves Articles
@@ -63,43 +63,111 @@ describe("buildHomeEditorialData", () => {
         category: "Geral",
         title: "Artigo Desconhecido",
       },
+      {
+        articleId: "art-5",
+        slug: "art-5",
+        status: "published",
+        locale: "pt-BR",
+        type: "article",
+        cluster: "MERCADO",
+        category: "Mercado de Trabalho",
+        title: "Artigo Mercado 2",
+        updatedAt: "2026-10-04T02:00:00.000Z",
+      },
+      {
+        articleId: "art-6",
+        slug: "art-6",
+        status: "published",
+        locale: "pt-BR",
+        type: "article",
+        cluster: "CARREIRA",
+        category: "Carreira",
+        title: "Artigo Carreira 2",
+        updatedAt: "2026-10-03T02:00:00.000Z",
+      },
+      {
+        articleId: "art-7",
+        slug: "art-7",
+        status: "published",
+        locale: "pt-BR",
+        type: "article",
+        cluster: "TECNOLOGIA",
+        category: "Tecnologia",
+        title: "Artigo Tech 2",
+        updatedAt: "2026-10-02T02:00:00.000Z",
+      },
+      {
+        articleId: "art-8",
+        slug: "art-8",
+        status: "published",
+        locale: "pt-BR",
+        type: "article",
+        cluster: "unknown-cluster-xyz",
+        category: "Geral",
+        title: "Artigo Desconhecido 2",
+        updatedAt: "2026-10-01T02:00:00.000Z",
+      },
     ] as unknown as typeof blogPostsFromRegistry;
 
     expect(() => buildHomeEditorialData(mockArticles)).not.toThrow();
     const data = buildHomeEditorialData(mockArticles);
     expect(data.featured).toBeDefined();
+    expect(data.secondary.length).toBe(3);
     expect(data.recent.length).toBe(4);
+    const heroIds = new Set([data.featured?.articleId, ...data.secondary.map((s) => s.articleId)]);
+    for (const r of data.recent) {
+      expect(heroIds.has(r.articleId)).toBe(false);
+    }
   });
 
-  it("buildNewsEditorialData processes news articles safely with all clusters", () => {
-    const mockNews = [
-      {
-        articleId: "news-1",
-        slug: "news-1",
-        status: "published",
-        locale: "pt-BR",
-        type: "news",
-        cluster: "MERCADO",
-        category: "Mercado",
-        title: "Notícia Mercado",
-        updatedAt: "2026-10-07T02:00:00.000Z",
-      },
-      {
-        articleId: "news-2",
-        slug: "news-2",
-        status: "published",
-        locale: "pt-BR",
-        type: "news",
-        cluster: "TECNOLOGIA",
-        category: "Tecnologia",
-        title: "Notícia Tech",
-        updatedAt: "2026-10-06T12:00:00.000Z",
-      },
-    ] as unknown as typeof blogPostsFromRegistry;
+  it("never duplicates hero (featured and secondary) articles in recent, byTheme, or editorPicks", () => {
+    fc.assert(
+      fc.property(fc.subarray(blogPostsFromRegistry, { minLength: 5 }), (articles) => {
+        const data = buildHomeEditorialData(articles);
+        const heroIds = new Set([
+          ...(data.featured ? [data.featured.articleId] : []),
+          ...data.secondary.map((a) => a.articleId),
+        ]);
 
-    expect(() => buildNewsEditorialData(mockNews)).not.toThrow();
-    const data = buildNewsEditorialData(mockNews);
-    expect(data.featured?.slug).toBe("news-1");
+        for (const recentArticle of data.recent) {
+          expect(heroIds.has(recentArticle.articleId)).toBe(false);
+        }
+
+        for (const themeArticles of Object.values(data.byTheme)) {
+          for (const themeArticle of themeArticles) {
+            expect(heroIds.has(themeArticle.articleId)).toBe(false);
+          }
+        }
+
+        for (const pick of data.editorPicks) {
+          expect(heroIds.has(pick.articleId)).toBe(false);
+        }
+      }),
+      { numRuns: 100 },
+    );
+  });
+
+  it("strictly ensures zero ID overlap between hero and all lower sections with registry articles", () => {
+    const data = buildHomeEditorialData(blogPostsFromRegistry);
+    const heroIds = new Set([
+      ...(data.featured ? [data.featured.articleId] : []),
+      ...data.secondary.map((a) => a.articleId),
+    ]);
+
+    expect(data.featured).not.toBeNull();
+    expect(data.secondary.length).toBeGreaterThan(0);
+
+    for (const r of data.recent) {
+      expect(heroIds.has(r.articleId)).toBe(false);
+    }
+    for (const themeArticles of Object.values(data.byTheme)) {
+      for (const t of themeArticles) {
+        expect(heroIds.has(t.articleId)).toBe(false);
+      }
+    }
+    for (const p of data.editorPicks) {
+      expect(heroIds.has(p.articleId)).toBe(false);
+    }
   });
 });
 
