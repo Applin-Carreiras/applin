@@ -232,6 +232,44 @@ export function buildEditorialHomeStructuredData(posts: readonly (Pick<BlogPost,
   };
 }
 
+export function buildInstitutionalHomeStructuredData() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildApplinOrganization(),
+      buildApplinWebSite(),
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${SITE_URL}/#software`,
+        name: "Applin — Criação e Otimização de Currículos Profissionais com IA",
+        url: SITE_URL,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: "BRL",
+          lowPrice: "15.00",
+          highPrice: "29.00",
+          offerCount: "2",
+        },
+        description:
+          "Crie e otimize seu currículo profissional com IA para passar na triagem do ATS e conseguir mais entrevistas de emprego.",
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/#webpage`,
+        url: `${SITE_URL}/`,
+        name: "Applin — Criação e Otimização de Currículos Profissionais com IA",
+        description:
+          "Envie seu currículo ou informações de trabalho e receba uma versão clara, organizada e pronta para a vaga. Entrega rápida em PDF e Word.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#software` },
+      },
+    ],
+  };
+}
+
 function buildDefaultImageObject(caption: string, url = `${SITE_URL}/opengraph-image`) {
   return {
     "@type": "ImageObject",
@@ -251,7 +289,7 @@ function buildDefaultImageObject(caption: string, url = `${SITE_URL}/opengraph-i
       "@id": `${SITE_URL}/#organization`,
     },
     license: `${SITE_URL}/termos`,
-    acquireLicensePage: `${SITE_URL}/servicos`,
+    acquireLicensePage: `${SITE_URL}/#catalogo`,
   };
 }
 

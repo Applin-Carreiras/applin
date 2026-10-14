@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Slider, { type Settings } from "react-slick";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight, MessageCircle, Star } from "lucide-react";
 import { SERVICES } from "./services-catalog";
 import { getWhatsAppUrl } from "@/lib/constants";
@@ -60,8 +61,8 @@ export default function ServicesSection() {
             <Slider key={mounted ? "client" : "server"} {...sliderSettings}>
               {SERVICES.map((service, index) => (
                 <div key={service.id} className="px-1.5 py-1 md:px-2">
-                  <a
-                    href="/servicos"
+                  <Link
+                    href="/#catalogo"
                     aria-label={`Conheça o serviço ${service.title}`}
                     className="block h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   >
@@ -93,7 +94,7 @@ export default function ServicesSection() {
                       <span className="flex size-8 shrink-0 items-center justify-center text-foreground" aria-hidden="true"><ArrowRight className="size-5" /></span>
                     </div>
                   </article>
-                  </a>
+                  </Link>
                 </div>
               ))}
             </Slider>

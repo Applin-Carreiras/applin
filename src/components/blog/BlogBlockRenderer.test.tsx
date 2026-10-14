@@ -92,13 +92,13 @@ describe("BlogBlockRenderer", () => {
   it("parses inline links properly", () => {
     const html = renderToStaticMarkup(
       <div>
-        {renderInlineContent("Consulte o [guia profissional](article:simple-professional-resume) ou [nossos serviços](/servicos).")}
+        {renderInlineContent("Consulte o [guia profissional](article:simple-professional-resume) ou [nossos serviços](/#catalogo).")}
       </div>
     );
 
     expect(html).toContain('href="/blog/curriculo-simples-pronto"');
     expect(html).toContain("guia profissional");
-    expect(html).toContain('href="/servicos"');
+    expect(html).toContain('href="/#catalogo"');
     expect(html).toContain("nossos serviços");
   });
 

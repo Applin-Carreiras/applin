@@ -34,6 +34,7 @@ const nextConfig: NextConfig = {
       { source: "/noticias", destination: "/blog", permanent: true },
       { source: "/noticias/:slug*", destination: "/blog/:slug*", permanent: true },
       { source: "/sitemap-news.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/servicos", destination: "/", permanent: true },
     ];
   },
 };

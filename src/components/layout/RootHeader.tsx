@@ -54,12 +54,12 @@ function HeaderCTA({ className, onClick }: { className?: string; onClick?: () =>
 
 function ServicesHeaderCTA({ className, onClick }: { className?: string; onClick?: () => void }) {
   const pathname = usePathname();
-  if (pathname === "/servicos" || pathname.startsWith("/servicos/")) {
+  if (pathname === "/" || pathname === "/servicos" || pathname.startsWith("/servicos/")) {
     return null;
   }
   return (
     <Link
-      href="/servicos"
+      href="/#catalogo"
       onClick={onClick}
       className={`inline-flex items-center justify-center rounded-md border border-white/35 px-3 py-1.5 text-center text-xs font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${className ?? ""}`}
     >
@@ -71,7 +71,7 @@ function ServicesHeaderCTA({ className, onClick }: { className?: string; onClick
 function EditorialServicesCTA({ className, onClick }: { className?: string; onClick?: () => void }) {
   return (
     <Link
-      href="/servicos"
+      href="/#catalogo"
       onClick={() => {
         trackEvent("services_cta_clicked", { source: "editorial_header" });
         onClick?.();
@@ -106,7 +106,9 @@ export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}
 
   /* Main horizontal nav (desktop) */
   const navLinks: NavLink[] = [
-    { href: "/servicos#como-funciona", label: t("header.howItWorks") },
+    { href: "/#como-funciona", label: t("header.howItWorks") },
+    { href: "/#catalogo", label: "Serviços" },
+    { href: "/blog", label: "Blog" },
   ];
 
   const blogNavigation = isBlog ? BLOG_NAVIGATION : [];
@@ -139,13 +141,15 @@ export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}
             ...blogNavigation.map(({ href, label }) => ({ href, label })),
           ]
         : [
-            { href: "/servicos#como-funciona", label: "Como funciona" },
+            { href: "/#como-funciona", label: "Como funciona" },
+            { href: "/#catalogo", label: "Serviços" },
+            { href: "/blog", label: "Blog" },
           ],
     },
     {
       title: "Institucional",
       links: [
-        { href: "/servicos", label: "Serviços de Currículo" },
+        { href: "/#catalogo", label: "Serviços de Currículo" },
         { href: getInstitutionalRoutePath("ajuda", routeLocale), label: "Ajuda" },
         { href: getInstitutionalRoutePath("termos", routeLocale), label: "Termos de Uso" },
         { href: getInstitutionalRoutePath("privacidade", routeLocale), label: "Privacidade" },
