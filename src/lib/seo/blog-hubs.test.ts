@@ -29,11 +29,12 @@ describe("indexable blog hubs", () => {
     expect(urls.some((url) => url.includes("/blog/topicos/"))).toBe(false);
   }, 15000);
 
-  it("covers every published cluster and keeps tags non-navigational", () => {
+  it("covers every published cluster and points tags to semantic topic routes", () => {
     const ids = new Set(BLOG_HUBS.map((hub) => hub.id));
     for (const post of blogPostsFromRegistry.filter((post) => post.status === "published")) expect(ids.has(CLUSTER_TO_HUB[post.cluster])).toBe(true);
     const tagsSource = fs.readFileSync(path.resolve(__dirname, "../../components/blog/BlogTopicTags.tsx"), "utf8");
-    expect(tagsSource).not.toContain("<Link");
+    expect(tagsSource).toContain("<Link");
+    expect(tagsSource).toContain("getTopicUrl");
     expect(tagsSource).not.toContain("/blog/topicos/");
   });
 

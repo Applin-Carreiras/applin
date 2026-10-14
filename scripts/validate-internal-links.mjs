@@ -77,6 +77,12 @@ function isKnownRoute(pathname, routes, blogSlugs) {
   if (/^\/blog\/(?:recentes|carreira|curriculo|emprego|profissoes|mercado-de-trabalho)\/page\/\d+$/.test(pathname)) {
     return true;
   }
+  if (pathname.startsWith("/autor/")) {
+    return true;
+  }
+  if (pathname.startsWith("/topico/")) {
+    return true;
+  }
   return pathname.startsWith("/blog/") && blogSlugs.has(pathname.slice("/blog/".length));
 }
 
