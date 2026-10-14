@@ -3,6 +3,7 @@ import { BLOG_SITE_URL, buildIndexableRobots } from "@/lib/seo/blog";
 
 export const POSTS_PER_PAGE_RECENTES = 12;
 export const POSTS_PER_PAGE_HUB = 8;
+export const POSTS_PER_PAGE_AUTHOR = 12;
 
 export interface PaginatedResult<T> {
   items: T[];
