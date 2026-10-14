@@ -82,7 +82,7 @@ export default async function BlogAuthorPage({ params }: { params: Promise<{ aut
     <div className="editorial flex min-h-screen flex-col bg-[var(--editorial-bg)] text-[var(--editorial-body-text)]">
       <RootHeader variant="blog" />
       <StructuredData data={{ "@context": "https://schema.org", "@type": "ProfilePage", url: pageUrl, mainEntity: entitySchema, inLanguage: "pt-BR" }} />
-      <main className="flex-1 mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
+      <main id="main-content" className="flex-1 mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Autoria</p>
         <h1 className="mt-4 text-4xl font-bold tracking-tight text-[var(--editorial-body-text)] md:text-5xl">{pageName}</h1>
         {entity.jobTitle && (

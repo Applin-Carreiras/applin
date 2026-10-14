@@ -20,6 +20,12 @@ export default function AppRootLayout({ children, htmlLang }: { children: React.
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   return <html lang={htmlLang} data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
     <body className="relative flex min-h-full flex-col selection:bg-primary/35 selection:text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-primary focus:text-primary-foreground focus:shadow-md"
+      >
+        Pular para o conteúdo principal
+      </a>
       {gaId && <><Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" /><Script id="google-analytics" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${gaId}',{send_page_view:false});`}</Script></>}
       <GoogleAnalyticsTracker />
       {children}

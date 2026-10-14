@@ -81,6 +81,8 @@ describe("blog editorial integrity", () => {
       } else {
         expect(metadata.robots).toMatchObject({ index: true, follow: true });
       }
+      const ogImages = metadata.openGraph?.images as Array<{ alt?: string }>;
+      expect(ogImages?.[0]?.alt).toBe(post.media?.coverAlt || post.title);
     }
     const withCover = published.find((post) => post.media?.coverHorizontal);
     if (withCover) {

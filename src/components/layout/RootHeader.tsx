@@ -107,7 +107,6 @@ export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}
   /* Main horizontal nav (desktop) */
   const navLinks: NavLink[] = [
     { href: "/servicos#como-funciona", label: t("header.howItWorks") },
-    { href: "/servicos", label: "Ver serviços" },
   ];
 
   const blogNavigation = isBlog ? BLOG_NAVIGATION : [];
@@ -145,7 +144,6 @@ export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}
           ]
         : [
             { href: "/servicos#como-funciona", label: "Como funciona" },
-            { href: "/servicos", label: "Ver serviços" },
           ],
     },
     {

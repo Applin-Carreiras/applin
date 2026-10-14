@@ -72,7 +72,7 @@ export default function InstitutionalLandingClient() {
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-background">
       <RootHeader />
 
-      <main>
+      <main id="main-content">
         <HeroSection
           variant="A"
           landingVersion="institutional_phase_1"

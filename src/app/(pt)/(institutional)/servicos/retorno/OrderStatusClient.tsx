@@ -94,7 +94,7 @@ function StatusCard({ title, message, tone }: { title: string; message: string; 
       : "border-blue-200 bg-blue-50 text-blue-900";
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
+    <main id="main-content" className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
       <section className={`rounded-md border p-7 shadow-sm ${toneClass}`}>
         <p className="text-sm font-semibold uppercase tracking-wide">Applin</p>
         <h1 className="mt-3 text-2xl font-bold">{title}</h1>
