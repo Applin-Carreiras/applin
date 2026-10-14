@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import StructuredData from "@/components/seo/StructuredData";
 import RootHeader from "@/components/layout/RootHeader";
 import Footer from "@/components/layout/Footer";
@@ -84,6 +85,19 @@ export default function EditorialPolicyPage() {
               <p>{section.text}</p>
             </section>
           ))}
+          <section>
+            <h2 className="mb-2 text-lg font-semibold text-[var(--editorial-body-text)]">Correções, erratas e canal com a redação</h2>
+            <p>
+              Prezamos pelo rigor factual e pela transparência em todas as publicações. Se você identificou alguma informação imprecisa, desatualizada ou deseja sugerir correções, consulte nossa{" "}
+              <Link href="/politica-de-correcoes" className="font-semibold text-primary underline underline-offset-2">
+                Política de Correções
+              </Link>{" "}
+              ou entre em contato diretamente através do canal oficial de{" "}
+              <Link href="/contato-redacao" className="font-semibold text-primary underline underline-offset-2">
+                Contato da Redação
+              </Link>.
+            </p>
+          </section>
           <p>
             <strong className="font-semibold text-[var(--editorial-body-text)]">Última atualização desta política:</strong> 24 de setembro de 2026.
           </p>
