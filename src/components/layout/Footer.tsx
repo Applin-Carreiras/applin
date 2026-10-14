@@ -85,7 +85,6 @@ export default function Footer({ hideEditorialLinks = false }: FooterProps) {
         { label: "Início", href: "/" },
         ...(!shouldHideEditorialLinks
           ? [
-              { label: "Notícias", href: "/noticias" },
               { label: "Blog", href: blogHref },
               { label: "Política editorial", href: "/politica-editorial" },
             ]

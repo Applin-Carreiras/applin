@@ -10,7 +10,7 @@ interface ThemeSectionProps {
 
 export default function ThemeSection({ title, anchorId, articles }: ThemeSectionProps) {
   if (!articles.length) return null;
-  const hubHref = anchorId === "noticias-recentes" ? "/noticias" : `/blog/${anchorId}`;
+  const hubHref = `/blog/${anchorId}`;
 
   return (
     <section id={anchorId} aria-labelledby={`${anchorId}-heading`} className="scroll-mt-24">

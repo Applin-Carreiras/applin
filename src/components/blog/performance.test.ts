@@ -30,7 +30,7 @@ describe("blog performance safeguards", () => {
     const urls = new Set(entries.map((entry) => entry.url));
     const missing = blogPostsFromRegistry
       .filter((post) => post.status === "published" && !isNoindexSlug(post.slug))
-      .filter((post) => !urls.has(post.type === "news" ? `https://applin.com.br/noticias/${post.slug}` : `https://applin.com.br/blog/${post.slug}`));
+      .filter((post) => !urls.has(`https://applin.com.br/blog/${post.slug}`));
     expect(missing).toEqual([]);
   });
 });

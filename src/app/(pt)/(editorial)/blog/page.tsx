@@ -7,7 +7,7 @@ import ThemeSection from "@/components/editorial/ThemeSection";
 import StructuredData, { buildEditorialHomeStructuredData } from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
-import { buildHomeEditorialData, buildNewsEditorialData } from "@/lib/editorial/homeData";
+import { buildHomeEditorialData } from "@/lib/editorial/homeData";
 import { buildBlogHubMetadata } from "./BlogRouteViews";
 
 export const revalidate = 3600;
@@ -31,7 +31,6 @@ export default async function BlogHubPage() {
     livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
   }
   const data = buildHomeEditorialData(livePosts);
-  const newsData = buildNewsEditorialData(livePosts);
   return (
     <>
       <StructuredData data={buildEditorialHomeStructuredData(data.recent)} />
@@ -55,11 +54,6 @@ export default async function BlogHubPage() {
             articles={data.byTheme[section] ?? []}
           />
         ))}
-        <ThemeSection
-          title="Notícias"
-          anchorId="noticias-recentes"
-          articles={newsData.recent.slice(0, 3)}
-        />
         <EditorPicksSection editorPicks={data.editorPicks} />
       </div>
     </>

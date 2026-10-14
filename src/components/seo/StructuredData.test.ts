@@ -328,10 +328,10 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(newsArticle!.citation?.[0].name).toBe("Ministério do Trabalho e Emprego");
       expect(newsArticle!.citation?.[0].publisher).toBe("Governo Federal");
 
-      // Verify breadcrumb points to /noticias
+      // Verify breadcrumb points to cluster hub
       const breadcrumb = graph.find((n) => n["@type"] === "BreadcrumbList") as BreadcrumbListNode | undefined;
-      expect(breadcrumb!.itemListElement[1].name).toBe("Notícias");
-      expect(breadcrumb!.itemListElement[1].item).toBe("https://applin.com.br/noticias");
+      expect(breadcrumb!.itemListElement[1].name).toBe("Carreira");
+      expect(breadcrumb!.itemListElement[1].item).toBe("https://applin.com.br/blog/carreira");
     });
 
     it("generates rich FAQPage structured data for curriculo-com-ia answering high-intent queries", () => {

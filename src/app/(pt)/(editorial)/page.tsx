@@ -7,13 +7,13 @@ import ThemeSection from "@/components/editorial/ThemeSection";
 import StructuredData, { buildEditorialHomeStructuredData } from "@/components/seo/StructuredData";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
-import { buildHomeEditorialData, buildNewsEditorialData } from "@/lib/editorial/homeData";
+import { buildHomeEditorialData } from "@/lib/editorial/homeData";
 
 export const revalidate = 3600;
 
-const title = "Applin — Portal Editorial | Notícias, Guias de Currículo e Mercado de Trabalho";
+const title = "Applin — Portal Editorial | Guias de Currículo, Carreira e Mercado de Trabalho";
 const description =
-  "O portal editorial completo com as últimas notícias sobre contratações, tendências de mercado, guias práticos de currículo ATS e orientação profissional.";
+  "O portal editorial completo com tendências de mercado, guias práticos de currículo ATS e orientação profissional.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://applin.com.br"),
@@ -56,7 +56,6 @@ export default async function EditorialHomePage() {
     livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
   }
   const data = buildHomeEditorialData(livePosts);
-  const newsData = buildNewsEditorialData(livePosts);
 
   return (
     <>
@@ -67,15 +66,6 @@ export default async function EditorialHomePage() {
           <HeroFeatureSection featured={data.featured} />
           <SecondaryArticlesGrid secondary={data.secondary} />
         </div>
-
-        {/* Notícias em destaque do portal */}
-        {newsData.recent.length > 0 && (
-          <ThemeSection
-            title="Últimas Notícias"
-            anchorId="ultimas-noticias"
-            articles={newsData.recent.slice(0, 3)}
-          />
-        )}
 
         {/* Publicações recentes de todos os temas */}
         <RecentPublicationsSection recent={data.recent} />

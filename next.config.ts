@@ -31,6 +31,9 @@ const nextConfig: NextConfig = {
       { source: "/curriculo-primeiro-emprego", destination: "/blog/curriculo-primeiro-emprego-sem-experiencia", permanent: true },
       { source: "/curriculo-transicao-de-carreira", destination: "/blog/curriculo-para-transicao-de-carreira", permanent: true },
       { source: "/curriculo-em-ingles", destination: "/blog/como-fazer-curriculo-em-ingles", permanent: true },
+      { source: "/noticias", destination: "/blog", permanent: true },
+      { source: "/noticias/:slug*", destination: "/blog/:slug*", permanent: true },
+      { source: "/sitemap-news.xml", destination: "/sitemap.xml", permanent: true },
     ];
   },
 };

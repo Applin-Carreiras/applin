@@ -1,6 +1,6 @@
 import fc from "fast-check";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
-import { buildHomeEditorialData, buildNewsEditorialData, CLUSTER_TO_HUB_MAP, getBlogSectionHref } from "./homeData";
+import { buildHomeEditorialData, CLUSTER_TO_HUB_MAP, getBlogSectionHref } from "./homeData";
 
 describe("buildHomeEditorialData", () => {
   // Feature: seo-media-portal-foundation, Property 4: Home Section Data Transformation Preserves Articles
@@ -168,72 +168,6 @@ describe("buildHomeEditorialData", () => {
     for (const p of data.editorPicks) {
       expect(heroIds.has(p.articleId)).toBe(false);
     }
-  });
-
-  it("buildNewsEditorialData processes news articles safely with all clusters and avoids duplicates", () => {
-    const mockNews = [
-      {
-        articleId: "news-1",
-        slug: "news-1",
-        status: "published",
-        locale: "pt-BR",
-        type: "news",
-        cluster: "MERCADO",
-        category: "Mercado",
-        title: "Notícia Mercado",
-        updatedAt: "2026-10-07T02:00:00.000Z",
-      },
-      {
-        articleId: "news-2",
-        slug: "news-2",
-        status: "published",
-        locale: "pt-BR",
-        type: "news",
-        cluster: "TECNOLOGIA",
-        category: "Tecnologia",
-        title: "Notícia Tech",
-        updatedAt: "2026-10-06T12:00:00.000Z",
-      },
-      {
-        articleId: "news-3",
-        slug: "news-3",
-        status: "published",
-        locale: "pt-BR",
-        type: "news",
-        cluster: "CARREIRA",
-        category: "Carreira",
-        title: "Notícia Carreira",
-        updatedAt: "2026-10-05T12:00:00.000Z",
-      },
-      {
-        articleId: "news-4",
-        slug: "news-4",
-        status: "published",
-        locale: "pt-BR",
-        type: "news",
-        cluster: "MERCADO",
-        category: "Mercado",
-        title: "Notícia Mercado 2",
-        updatedAt: "2026-10-04T12:00:00.000Z",
-      },
-      {
-        articleId: "news-5",
-        slug: "news-5",
-        status: "published",
-        locale: "pt-BR",
-        type: "news",
-        cluster: "TECNOLOGIA",
-        category: "Tecnologia",
-        title: "Notícia Tech 2",
-        updatedAt: "2026-10-03T12:00:00.000Z",
-      },
-    ] as unknown as typeof blogPostsFromRegistry;
-
-    expect(() => buildNewsEditorialData(mockNews)).not.toThrow();
-    const data = buildNewsEditorialData(mockNews);
-    expect(data.featured?.slug).toBe("news-1");
-    expect(data.recent.length).toBe(1);
-    expect(data.recent[0].slug).toBe("news-5");
   });
 });
 

@@ -102,10 +102,10 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     );
 
     const remoteNews = entries.find(
-      (e) => e.url === "https://applin.com.br/noticias/noticia-remota-de-teste"
+      (e) => e.url === "https://applin.com.br/blog/noticia-remota-de-teste"
     );
     expect(remoteNews).toBeDefined();
-    expect(remoteNews?.priority).toBe(0.7);
+    expect(remoteNews?.priority).toBe(0.65);
   });
 
   it("filters out any articles marked as noindex from the sitemap", async () => {

@@ -64,9 +64,7 @@ describe("blog editorial integrity", () => {
         ),
       );
       expect(breadcrumb.href).toBe(
-        post.type === "news"
-          ? "/noticias"
-          : BLOG_HUBS.find((hub) => hub.label === breadcrumb.label)?.path,
+        BLOG_HUBS.find((hub) => hub.label === breadcrumb.label)?.path,
       );
     }
   });
