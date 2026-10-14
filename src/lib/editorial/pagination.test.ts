@@ -4,6 +4,7 @@ import {
   buildPaginatedMetadata,
   POSTS_PER_PAGE_RECENTES,
   POSTS_PER_PAGE_HUB,
+  POSTS_PER_PAGE_AUTHOR,
 } from "./pagination";
 
 describe("editorial pagination helpers", () => {
@@ -23,6 +24,19 @@ describe("editorial pagination helpers", () => {
     expect(page4.items).toHaveLength(9);
     expect(page4.items[0]).toEqual({ id: 37 });
     expect(page4.items[8]).toEqual({ id: 45 });
+  });
+
+  it("correctly calculates pagination for author articles", () => {
+    const dummyAuthorPosts = Array.from({ length: 28 }, (_, i) => ({ slug: `artigo-${i + 1}` }));
+    const page1 = paginateItems(dummyAuthorPosts, 1, POSTS_PER_PAGE_AUTHOR);
+    expect(page1.totalPages).toBe(3);
+    expect(page1.items).toHaveLength(12);
+
+    const page2 = paginateItems(dummyAuthorPosts, 2, POSTS_PER_PAGE_AUTHOR);
+    expect(page2.items).toHaveLength(12);
+
+    const page3 = paginateItems(dummyAuthorPosts, 3, POSTS_PER_PAGE_AUTHOR);
+    expect(page3.items).toHaveLength(4);
   });
 
   it("handles boundary pages and empty lists gracefully", () => {
@@ -77,5 +91,6 @@ describe("editorial pagination helpers", () => {
   it("defines appropriate page size constants", () => {
     expect(POSTS_PER_PAGE_RECENTES).toBe(12);
     expect(POSTS_PER_PAGE_HUB).toBe(8);
+    expect(POSTS_PER_PAGE_AUTHOR).toBe(12);
   });
 });

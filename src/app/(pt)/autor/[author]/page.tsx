@@ -7,6 +7,8 @@ import { BLOG_SITE_URL, buildIndexableRobots, getBlogAuthorSlug, getBlogAuthors,
 import RootHeader from "@/components/layout/RootHeader";
 import Footer from "@/components/layout/Footer";
 import FloatingAction from "@/components/common/FloatingAction";
+import BlogPaginationNav from "@/components/blog/BlogPaginationNav";
+import { paginateItems, POSTS_PER_PAGE_AUTHOR } from "@/lib/editorial/pagination";
 
 import { resolveAuthorEntity, EDITORIAL_AUTHORS } from "@/lib/editorial/authors";
 
@@ -63,6 +65,8 @@ export default async function BlogAuthorPage({ params }: { params: Promise<{ aut
     notFound();
   }
 
+  const paginated = paginateItems(posts, 1, POSTS_PER_PAGE_AUTHOR);
+
   const pageName = entity.name;
   const pageUrl = `${BLOG_SITE_URL}/autor/${entity.slug}`;
   const authorId = `${pageUrl}#author`;
@@ -112,8 +116,17 @@ export default async function BlogAuthorPage({ params }: { params: Promise<{ aut
           <h3 className="text-2xl font-bold tracking-tight text-[var(--editorial-body-text)]">
             {isEditorialTeam ? "Publicações da equipe editorial" : `Artigos de ${pageName}`}
           </h3>
-          <p className="mt-2 text-sm text-muted-foreground">{posts.length} {posts.length === 1 ? "publicação" : "publicações"}</p>
-          <div className="mt-8"><BlogArchiveGrid posts={posts} /></div>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {posts.length} {posts.length === 1 ? "publicação" : "publicações"}
+            {paginated.totalPages > 1 ? ` (página 1 de ${paginated.totalPages})` : ""}
+          </p>
+          <div className="mt-8"><BlogArchiveGrid posts={paginated.items} /></div>
+          <BlogPaginationNav
+            currentPage={1}
+            totalPages={paginated.totalPages}
+            basePath={`/autor/${entity.slug}`}
+            ariaLabel="Navegação entre páginas de artigos do autor"
+          />
         </div>
       </main>
       <Footer />
