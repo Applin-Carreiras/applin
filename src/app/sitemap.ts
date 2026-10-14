@@ -22,7 +22,6 @@ const staticRoutes = [
   "",
   "/blog",
   "/blog/recentes",
-  "/servicos",
   "/busca",
   "/politica-editorial",
   "/ajuda",
