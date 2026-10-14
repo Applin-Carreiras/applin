@@ -12,7 +12,6 @@ export default function BlogMegaMenu({
 }) {
   const links = [
     { label: "Início", href: "/" },
-    { label: "Notícias", href: "/noticias" },
     { label: "Blog", href: "/blog" },
     ...sections,
   ];
