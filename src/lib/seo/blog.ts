@@ -293,7 +293,7 @@ export function buildBlogArticleMetadata(post: BlogPost): Metadata {
       : `${SITE_URL}/opengraph-image`,
     width: 1200,
     height: 630,
-    alt: post.media?.coverAlt || post.title,
+    alt: post.media?.coverAlt || `${post.title} | Blog Applin`,
   };
   return {
     metadataBase: new URL(SITE_URL),

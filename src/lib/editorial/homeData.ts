@@ -61,7 +61,7 @@ export function buildHomeEditorialData(articles: readonly BlogRegistryPost[]): H
       (byTheme[section] ??= []).push(article);
     }
   }
-  const recent = remaining
+  const recent = sorted
     .toSorted((first, second) => parseArticlePublishedDate(second) - parseArticlePublishedDate(first))
     .slice(0, 8);
   return {
