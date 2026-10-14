@@ -17,6 +17,11 @@ import {
 } from "@/lib/editorial/articleService";
 import { isNoindexSlug } from "@/lib/seo/noindex";
 
+import {
+  getPublishedTopics,
+  getBlogPostsByTopic,
+} from "@/lib/editorial/topics";
+
 const siteUrl = "https://applin.com.br";
 const staticRoutes = [
   "",
@@ -192,5 +197,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  return pages.concat(remoteEntries, blogPages, authorPages, hubPages);
+  // 5. Páginas de tópicos editoriais
+  const topicPages: MetadataRoute.Sitemap = [];
+  const publishedTopics = getPublishedTopics();
+  for (const topic of publishedTopics) {
+    const url = `${siteUrl}/topico/${topic.slug}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+
+    const lastModified = resolveLatestUpdatedAt(getBlogPostsByTopic(topic.slug));
+
+    topicPages.push({
+      url,
+      ...(lastModified ? { lastModified } : {}),
+      changeFrequency: "weekly",
+      priority: 0.6,
+    });
+  }
+
+  return pages.concat(remoteEntries, blogPages, authorPages, hubPages, topicPages);
 }
