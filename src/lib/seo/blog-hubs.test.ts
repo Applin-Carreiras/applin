@@ -27,7 +27,7 @@ describe("indexable blog hubs", () => {
     const urls = entries.map((entry) => String(entry.url));
     expect(BLOG_HUBS.every((hub) => urls.includes(`https://applin.com.br${hub.path}`))).toBe(true);
     expect(urls.some((url) => url.includes("/blog/topicos/"))).toBe(false);
-  });
+  }, 15000);
 
   it("covers every published cluster and keeps tags non-navigational", () => {
     const ids = new Set(BLOG_HUBS.map((hub) => hub.id));

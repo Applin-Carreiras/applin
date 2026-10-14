@@ -26,17 +26,18 @@ describe("editorial route integrity", () => {
   it("preserves legacy commercial routes through redirects", () => {
     const redirectSources = new Set(getSeoRedirects().map((redirect) => redirect.source));
     expect([...redirectSources]).toEqual(
-      expect.arrayContaining(["/precos", "/modelos", "/curriculo-com-ia"]),
+      expect.arrayContaining(["/precos", "/modelos", "/curriculo-com-ia", "/servicos"]),
     );
-    expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/page.tsx"))).toBe(true);
+    expect(fs.existsSync(path.resolve(__dirname, "(pt)/(institutional)/page.tsx"))).toBe(true);
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/blog/page.tsx"))).toBe(true);
   });
 
-  it("ensures news routes are permanently retired with 301 redirects to blog", () => {
+  it("ensures news routes and legacy services route are permanently retired with 301 redirects", () => {
     const nextConfigContent = fs.readFileSync(path.resolve(__dirname, "../../next.config.ts"), "utf8");
     expect(nextConfigContent).toContain('{ source: "/noticias", destination: "/blog", permanent: true }');
     expect(nextConfigContent).toContain('{ source: "/noticias/:slug*", destination: "/blog/:slug*", permanent: true }');
     expect(nextConfigContent).toContain('{ source: "/sitemap-news.xml", destination: "/sitemap.xml", permanent: true }');
+    expect(nextConfigContent).toContain('{ source: "/servicos", destination: "/", permanent: true }');
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/noticias"))).toBe(false);
   });
 

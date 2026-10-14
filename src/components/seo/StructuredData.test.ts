@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   buildBlogPostingStructuredData,
   buildHowToNode,
+  buildInstitutionalHomeStructuredData,
 } from "./StructuredData";
 import type { BlogPost } from "@/lib/seo/blog";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
@@ -370,8 +371,30 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
         url: "https://applin.com.br",
       });
       expect(image.license).toBe("https://applin.com.br/termos");
-      expect(image.acquireLicensePage).toBe("https://applin.com.br/servicos");
+      expect(image.acquireLicensePage).toBe("https://applin.com.br/#catalogo");
       expect(image.caption).toBeDefined();
+    });
+
+    it("generates institutional home structured data with SoftwareApplication and Organization", () => {
+      const result = buildInstitutionalHomeStructuredData();
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+
+      const org = graph.find((n) => n["@type"] === "Organization");
+      expect(org).toBeDefined();
+      expect(org?.name).toBe("Applin");
+      expect(org?.url).toBe("https://applin.com.br");
+
+      const website = graph.find((n) => n["@type"] === "WebSite");
+      expect(website).toBeDefined();
+
+      const app = graph.find((n) => n["@type"] === "SoftwareApplication");
+      expect(app).toBeDefined();
+      expect(app?.name).toContain("Applin");
+      expect(app?.applicationCategory).toBe("BusinessApplication");
+
+      const webpage = graph.find((n) => n["@type"] === "WebPage");
+      expect(webpage).toBeDefined();
+      expect(webpage?.url).toBe("https://applin.com.br/");
     });
   });
 });

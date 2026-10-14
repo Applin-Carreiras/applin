@@ -76,7 +76,7 @@ export default function Footer({ hideEditorialLinks = false }: FooterProps) {
   const refundHref = getInstitutionalRoutePath("reembolso", routeLocale);
 
 
-  const isServicesPage = pathname === "/servicos" || pathname.startsWith("/servicos/");
+  const isServicesPage = pathname === "/" || pathname === "/servicos" || pathname.startsWith("/servicos/");
 
   const columns: FooterColumn[] = [
     {
@@ -94,9 +94,9 @@ export default function Footer({ hideEditorialLinks = false }: FooterProps) {
     {
       title: "Serviços",
       links: [
-        { label: "Criar Currículo", href: "/servicos" },
-        { label: "Preços e Serviços", href: "/servicos#catalogo" },
-        { label: "Como funciona", href: "/servicos#como-funciona" },
+        { label: "Criar Currículo", href: "/#catalogo" },
+        { label: "Preços e Serviços", href: "/#catalogo" },
+        { label: "Como funciona", href: "/#como-funciona" },
       ],
     },
     {

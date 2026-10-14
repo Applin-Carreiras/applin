@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { getPublicOrderStatus, type PublicOrderStatus } from "@/lib/public-api";
 import { getWhatsAppUrl } from "@/lib/constants";
@@ -100,7 +101,7 @@ function StatusCard({ title, message, tone }: { title: string; message: string; 
         <h1 className="mt-3 text-2xl font-bold">{title}</h1>
         <p className="mt-3 text-base leading-7">{message}</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <a href="/servicos" className="inline-flex min-h-11 items-center justify-center rounded bg-blue-700 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2">Voltar para serviços</a>
+          <Link href="/#catalogo" className="inline-flex min-h-11 items-center justify-center rounded bg-blue-700 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2">Voltar para serviços</Link>
           <a href={getWhatsAppUrl("checkout", "Ola! Estou com uma duvida sobre meu pedido e preciso de ajuda.")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded border border-[#168c4a] px-5 py-2 text-sm font-semibold text-[#168c4a] hover:bg-emerald-50">Falar sobre meu pedido no WhatsApp</a>
         </div>
       </section>

@@ -48,7 +48,7 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     );
 
     expect(html).toContain('id="blog-article-cta-title"');
-    expect(html).toContain('href="/servicos"');
+    expect(html).toContain(`href="${basePost.commercialTarget}"`);
   });
 
   it("renders contextual support card instead of commercial CTA for sensitive mental health or harassment articles", () => {

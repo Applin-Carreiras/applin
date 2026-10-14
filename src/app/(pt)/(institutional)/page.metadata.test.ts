@@ -1,12 +1,13 @@
-import { metadata } from "../(editorial)/page";
+import { metadata } from "./page";
 
 describe("home metadata", () => {
   // Canonical Domain Invariant — home institucional
-  it("uses the canonical public domain", () => {
+  it("uses the canonical public domain and institutional title", () => {
     const canonical = metadata.alternates?.canonical;
     expect(String(canonical)).toMatch(/^https:\/\/applin\.com\.br(?:\/|$)/);
     const metadataBase = metadata.metadataBase;
     const origin = metadataBase instanceof URL ? metadataBase.origin : String(metadataBase);
     expect(origin).toBe("https://applin.com.br");
+    expect(metadata.title).toBe("Applin — Criação e Otimização de Currículos Profissionais com IA");
   });
 });
