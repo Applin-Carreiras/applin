@@ -4,12 +4,14 @@ interface BlogPaginationNavProps {
   currentPage: number;
   totalPages: number;
   basePath: string;
+  ariaLabel?: string;
 }
 
 export default function BlogPaginationNav({
   currentPage,
   totalPages,
   basePath,
+  ariaLabel = "Navegação de páginas do arquivo",
 }: BlogPaginationNavProps) {
   if (totalPages <= 1) return null;
 
@@ -25,7 +27,7 @@ export default function BlogPaginationNav({
 
   return (
     <nav
-      aria-label="Navegação de páginas do arquivo"
+      aria-label={ariaLabel}
       className="mt-12 flex items-center justify-center gap-2 border-t border-border pt-8"
     >
       {currentPage > 1 ? (

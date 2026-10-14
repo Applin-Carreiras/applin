@@ -104,7 +104,6 @@ export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}
   const isUnsubscribePage = pathname === "/unsubscribe" || pathname.startsWith("/unsubscribe/");
   const hideCTA = isAdminPage || isFeedbackPage || isUnsubscribePage;
 
-  /* Main horizontal nav (desktop) */
   const navLinks: NavLink[] = [
     { href: "/#como-funciona", label: t("header.howItWorks") },
     { href: "/#catalogo", label: "Serviços" },

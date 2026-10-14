@@ -12,8 +12,17 @@ export default function BlogArticleCover({ media, title }: BlogArticleCoverProps
     return null;
   }
 
+  const hasPhotoCredit = Boolean(media.photographer || media.provider);
+  const creditText = hasPhotoCredit
+    ? media.photographer && media.provider
+      ? `Foto: ${media.photographer} (${media.provider})`
+      : media.photographer
+        ? `Foto: ${media.photographer}`
+        : `Foto: ${media.provider}`
+    : "Imagem ilustrativa gerada por inteligência artificial";
+
   return (
-    <div className="w-full">
+    <figure className="w-full">
       <Image
         src={media.coverHorizontal}
         alt={media.coverAlt || title}
@@ -26,6 +35,20 @@ export default function BlogArticleCover({ media, title }: BlogArticleCoverProps
         blurDataURL={getBlurPlaceholder(media.blurDataURL)}
         className="w-full rounded-xl object-cover aspect-[1200/630] border border-border shadow-sm"
       />
-    </div>
+      <figcaption className="mt-2 text-xs text-muted-foreground">
+        {media.sourcePageUrl ? (
+          <a
+            href={media.sourcePageUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline hover:text-foreground transition-colors"
+          >
+            {creditText}
+          </a>
+        ) : (
+          <span>{creditText}</span>
+        )}
+      </figcaption>
+    </figure>
   );
 }

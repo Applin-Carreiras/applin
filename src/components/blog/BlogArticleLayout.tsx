@@ -20,11 +20,43 @@ interface BlogArticleLayoutProps {
   tocItems?: TocItem[];
 }
 
+function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly string[] }): boolean {
+  const textToSearch = [
+    post.slug,
+    post.title,
+    ...(post.tags ?? []),
+  ].join(" ").toLowerCase();
+
+  const sensitiveKeywords = [
+    "saude-mental",
+    "saúde mental",
+    "assedio",
+    "assédio",
+    "luto",
+    "nr-1",
+    "nr 1",
+    "nr1",
+    "burnout",
+    "depressao",
+    "depressão",
+    "ansiedade",
+    "violencia",
+    "violência",
+    "demissao em massa",
+    "demissão em massa",
+    "crise emocional",
+    "abuso no trabalho",
+  ];
+
+  return sensitiveKeywords.some((keyword) => textToSearch.includes(keyword));
+}
+
 export default function BlogArticleLayout({ post, Content, tocItems: customTocItems }: BlogArticleLayoutProps) {
   const hasReviewedDate = Boolean(post.reviewedAt && post.reviewedAt !== post.updatedAt);
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);
   const tocItems = customTocItems ?? getBlogArticleToc(post.articleId);
+  const isSensitive = isSensitiveTopic(post);
 
   return (
     <article className="blog-layout mx-auto my-6 max-w-6xl px-6 pb-12 pt-8 md:my-10 md:pb-20 md:pt-14">
@@ -57,13 +89,22 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             <BlogShareBar title={post.title} locale={post.locale} compact />
           </div>
         </div>
-        <div className="text-sm text-muted-foreground">
-          {hasReviewedDate && post.reviewedAt && (
-            <>
-              <span>{labels.reviewedAt} <time dateTime={post.reviewedAt}>{formatBlogDate(post.reviewedAt, post.locale)}</time></span>
-            </>
-          )}
-        </div>
+        {(post.reviewerName || (hasReviewedDate && post.reviewedAt)) && (
+          <div className="flex flex-wrap items-center gap-x-2 text-xs sm:text-sm text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 font-medium text-foreground/80">
+              <svg className="size-3.5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              {post.reviewerName ? `Revisado por ${post.reviewerName}` : "Conteúdo revisado"}
+            </span>
+            {post.reviewedAt && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{labels.reviewedAt} <time dateTime={post.reviewedAt}>{formatBlogDate(post.reviewedAt, post.locale)}</time></span>
+              </>
+            )}
+          </div>
+        )}
       </header>
 
       {/* ARTICLE LAYOUT GRID */}
@@ -118,20 +159,48 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             <RelatedBlogPosts currentPost={post} />
           </div>
 
-          <section className="rounded-xl border border-primary/20 bg-primary/5 p-6" aria-labelledby="blog-article-cta-title">
-            <h2 id="blog-article-cta-title" className="text-xl font-semibold text-foreground">
-              {labels.ctaTitle}
-            </h2>
-            <p className="mt-2 text-base leading-7 text-muted-foreground">
-              {labels.ctaDescription}
-            </p>
-            <Link
-              href={post.commercialTarget}
-              className="mt-4 inline-flex rounded-md bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
-            >
-              {labels.ctaLabel}
-            </Link>
-          </section>
+          {isSensitive ? (
+            <section className="rounded-xl border border-border/80 bg-muted/30 p-6" aria-labelledby="blog-article-support-title">
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 rounded-full bg-primary/10 p-2 text-primary shrink-0">
+                  <svg className="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 id="blog-article-support-title" className="text-xl font-semibold text-foreground">
+                    Cuidado e bem-estar no ambiente de trabalho
+                  </h2>
+                  <p className="mt-2 text-base leading-7 text-muted-foreground">
+                    Situações delicadas no ambiente profissional exigem respeito, escuta e suporte especializado. Se você estiver enfrentando sobrecarga extrema, sofrimento psicológico ou violações de direitos, priorize sua saúde e procure auxílio médico, canais de apoio emocional (como o CVV pelo telefone 188) ou orientação especializada.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    <Link
+                      href="/blog/carreira"
+                      className="inline-flex rounded-md border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-muted"
+                    >
+                      Explorar artigos sobre carreira e bem-estar
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </section>
+          ) : (
+            <section className="rounded-xl border border-primary/20 bg-primary/5 p-6" aria-labelledby="blog-article-cta-title">
+              <h2 id="blog-article-cta-title" className="text-xl font-semibold text-foreground">
+                {labels.ctaTitle}
+              </h2>
+              <p className="mt-2 text-base leading-7 text-muted-foreground">
+                {labels.ctaDescription}
+              </p>
+              <Link
+                href={post.commercialTarget}
+                className="mt-4 inline-flex rounded-md bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
+              >
+                {labels.ctaLabel}
+              </Link>
+            </section>
+          )}
 
           <aside aria-label="Transparência editorial" className="rounded-lg border border-border/70 bg-muted/40 p-5 text-sm leading-relaxed text-muted-foreground">
             <p className="font-semibold text-foreground mb-1">Nota de transparência editorial</p>
@@ -139,6 +208,13 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               O portal editorial da Applin publica notícias e guias práticos sobre mercado de trabalho e processos seletivos. A <strong>Applin</strong> é uma empresa de tecnologia que comercializa serviços para elaboração e otimização de currículos. Nossos conteúdos editoriais utilizam inteligência artificial como apoio à pesquisa e síntese, sendo rigorosamente apurados e revisados por humanos antes da publicação. Conheça nossa{" "}
               <Link href="/politica-editorial" className="underline hover:text-foreground">
                 Política Editorial
+              </Link>, consulte nossa{" "}
+              <Link href="/politica-de-correcoes" className="underline hover:text-foreground">
+                Política de Correções
+              </Link>{" "}
+              ou entre em contato pelo canal de{" "}
+              <Link href="/contato-redacao" className="underline hover:text-foreground">
+                Contato da Redação
               </Link>.
             </p>
           </aside>
