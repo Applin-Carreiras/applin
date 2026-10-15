@@ -8,6 +8,7 @@ describe("home metadata", () => {
     const metadataBase = metadata.metadataBase;
     const origin = metadataBase instanceof URL ? metadataBase.origin : String(metadataBase);
     expect(origin).toBe("https://applin.com.br");
-    expect(metadata.title).toBe("Applin — Criação e Otimização de Currículos Profissionais com IA");
+    expect(metadata.title).toBe("Applin — Currículo Profissional com IA Aprovado em ATS");
+    expect((metadata.title as string).length).toBeLessThanOrEqual(60);
   });
 });

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import InstitutionalLandingClient from "./InstitutionalLandingClient";
 import StructuredData, { buildInstitutionalHomeStructuredData } from "@/components/seo/StructuredData";
 
-const title = "Applin — Criação e Otimização de Currículos Profissionais com IA";
+const title = "Applin — Currículo Profissional com IA Aprovado em ATS";
 const description =
   "Crie ou otimize seu currículo profissional com inteligência artificial e aprovação em sistemas ATS. Entrega rápida em PDF e Word sem mensalidade.";
 

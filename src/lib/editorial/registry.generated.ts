@@ -114,7 +114,8 @@ export const BLOG_ARTICLES = [
             "publisher": "Harvard FAS Career Services",
             "accessedAt": "2026-07-24"
           }
-        ]
+        ],
+        "seoTitle": "Currículo Auxiliar Administrativo: Exemplos e Habilidades"
       }
     }
   },
@@ -217,7 +218,7 @@ export const BLOG_ARTICLES = [
           "coverSquare": "https://cdn.applin.com.br/blog/articles/ats-resume-basics/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/ats-resume-basics/cover-horizontal.webp"
         },
-        "description": "Entenda o que é currículo ATS, como sistemas de recrutamento leem documentos e como estruturar seu currículo com palavras-chave reais, layout limpo e conteúdo verificável.",
+        "description": "Entenda o que é currículo ATS, como sistemas de recrutamento leem seu arquivo e como estruturá-lo com palavras-chave reais e layout limpo.",
         "excerpt": "Um guia introdutório para candidatos que precisam passar por filtros ATS sem exageros, promessas falsas ou otimização artificial.",
         "category": "Currículo ATS",
         "cluster": "ats-fundamentos",
@@ -290,7 +291,8 @@ export const BLOG_ARTICLES = [
             "publisher": "Harvard FAS Mignone Center for Career Success",
             "accessedAt": "2026-07-24"
           }
-        ]
+        ],
+        "seoTitle": "Currículo ATS: O Que É e Como Passar nos Filtros de Vagas"
       }
     }
   },
@@ -375,7 +377,8 @@ export const BLOG_ARTICLES = [
             "publisher": "LinkedIn",
             "accessedAt": "2026-08-04"
           }
-        ]
+        ],
+        "seoTitle": "Currículo para Transição de Carreira: Destaque Habilidades"
       }
     }
   },
@@ -708,7 +711,7 @@ export const BLOG_ARTICLES = [
         "primaryTopicId": "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
         "status": "published",
         "title": "Currículo Jovem Aprendiz: 5 Modelos Prontos e 12 Palavras-Chave para ATS",
-        "seoTitle": "Como Fazer Currículo para Jovem Aprendiz sem Experiência: Guia 2026",
+        "seoTitle": "Currículo Jovem Aprendiz sem Experiência: Guia ATS 2026",
         "type": "article",
         "media": {
           "coverAlt": "A young woman with dyed hair takes notes during a job interview.",
@@ -718,7 +721,7 @@ export const BLOG_ARTICLES = [
           "sourcePageUrl": "https://www.pexels.com/photo/a-woman-with-dyed-hair-writing-on-a-notebook-4225921/",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia/cover-horizontal.jpg"
         },
-        "description": "Aprenda como fazer currículo para jovem aprendiz sem experiência com modelos prontos, palavras-chave para ATS e erros que eliminam candidatos na triagem.",
+        "description": "Aprenda como fazer currículo para jovem aprendiz sem experiência com modelos prontos, palavras-chave para ATS e erros que eliminam candidatos.",
         "excerpt": "Guia prático com modelos prontos, palavras-chave para ATS e estrutura correta para o primeiro currículo de jovem aprendiz.",
         "category": "Carreira & Nichos",
         "cluster": "carreira",
@@ -956,7 +959,7 @@ export const BLOG_ARTICLES = [
         "primaryTopicId": "como-organizar-cursos-certificados-e-qualificacoes-no-curriculo",
         "status": "published",
         "title": "Cursos no currículo: 3 modelos prontos e a ordem que o recrutador espera ver",
-        "seoTitle": "Como organizar cursos certificados e qualificações no currículo",
+        "seoTitle": "Como Organizar Cursos e Certificados no Currículo (Exemplos)",
         "type": "article",
         "media": {
           "coverAlt": "A framed legal certificate and Lady Justice figurine on a desk in a law office setting.",
@@ -966,7 +969,7 @@ export const BLOG_ARTICLES = [
           "sourcePageUrl": "https://www.pexels.com/photo/a-certificate-and-lady-justice-figurine-on-table-8112198/",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-organizar-cursos-certificados-e-qualificacoes-no-curriculo/cover-horizontal.jpg"
         },
-        "description": "Aprenda como organizar cursos certificados e qualificações no currículo com ordem estratégica, palavras-chave para ATS e 3 modelos prontos para copiar.",
+        "description": "Aprenda como organizar cursos certificados e qualificações no currículo com ordem estratégica, palavras-chave para ATS e modelos prontos.",
         "excerpt": "Ordem, nomenclatura e relevância: o que define se seus cursos somam pontos ou poluem o currículo.",
         "category": "Carreira & Nichos",
         "cluster": "formatacao-legibilidade",
@@ -1199,7 +1202,7 @@ export const BLOG_ARTICLES = [
         "primaryTopicId": "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
         "status": "published",
         "title": "Treino de entrevista com IA: 5 prompts prontos e 3 modelos de resposta STAR",
-        "seoTitle": "Como usar inteligência artificial para treinar entrevistas de emprego: guia com prompts",
+        "seoTitle": "Como Usar IA para Treinar Entrevistas de Emprego (Guia)",
         "type": "article",
         "media": {
           "coverAlt": "Profissional treinando entrevista de emprego com auxílio de inteligência artificial em notebook no home office",
@@ -1207,7 +1210,7 @@ export const BLOG_ARTICLES = [
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego/cover-horizontal.jpg",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego/cover-horizontal.jpg"
         },
-        "description": "Aprenda como usar inteligência artificial para treinar entrevistas de emprego com prompts prontos, método STAR e simulações realistas. Guia prático com exemplos.",
+        "description": "Aprenda como usar inteligência artificial para treinar entrevistas de emprego com prompts prontos, método STAR e simulações. Guia prático com exemplos.",
         "excerpt": "Método prático para usar IA na preparação de entrevistas, com prompts, exemplos antes e depois e limites da ferramenta.",
         "category": "Carreira & Nichos",
         "cluster": "carreira",
@@ -1818,7 +1821,7 @@ export const BLOG_ARTICLES = [
           "coverSquare": "https://cdn.applin.com.br/blog/articles/english-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/english-resume/cover-horizontal.webp"
         },
-        "description": "Guia completo para elaborar um Resume em inglês no padrão internacional. Saiba quais dados pessoais geralmente são omitidos em vagas nos EUA e Canadá e veja lista de Action Verbs.",
+        "description": "Guia completo para elaborar um Resume em inglês. Veja quais dados omitir em vagas no exterior, lista de Action Verbs e modelo formatado.",
         "excerpt": "Regras de formatação, adaptação de termos e lista de verbos de ação para criar um currículo em inglês de alto impacto.",
         "category": "Formatação e legibilidade",
         "cluster": "formatacao-legibilidade",
@@ -1894,7 +1897,8 @@ export const BLOG_ARTICLES = [
             "publisher": "Harvard FAS Mignone Center for Career Success",
             "accessedAt": "2026-07-24"
           }
-        ]
+        ],
+        "seoTitle": "Como Fazer Currículo em Inglês (Resume): Modelo e Dicas"
       }
     }
   },
@@ -2136,8 +2140,8 @@ export const BLOG_ARTICLES = [
           "coverSquare": "https://cdn.applin.com.br/blog/articles/general-services-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/general-services-resume/cover-horizontal.webp"
         },
-        "seoTitle": "Currículo para Serviços Gerais: Modelo Pronto + O Que Colocar",
-        "description": "Veja modelo pronto de currículo para serviços gerais e limpeza. Dicas práticas de objetivo, habilidades e experiência para ser chamado para entrevistas.",
+        "seoTitle": "Currículo para Serviços Gerais: Modelo Pronto e Dicas",
+        "description": "Veja modelo pronto de currículo para serviços gerais e limpeza. Dicas práticas de objetivo, habilidades e experiência para entrevistas.",
         "excerpt": "Um guia respeitoso e prático para profissionais de serviços gerais apresentarem ambientes, rotinas e cuidados reais no currículo.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -2249,7 +2253,7 @@ export const BLOG_ARTICLES = [
           "coverSquare": "https://cdn.applin.com.br/blog/articles/gupy-resume-screening/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/gupy-resume-screening/cover-horizontal.webp"
         },
-        "description": "Entenda como a Gupy ordena perfis, como melhorar aderência sem burlar o sistema e como preparar currículo e cadastro com palavras-chave reais da vaga.",
+        "description": "Entenda como a Gupy ordena perfis, como melhorar aderência sem burlar o sistema e como preparar currículo e cadastro com palavras-chave reais.",
         "excerpt": "Dicas práticas para melhorar a leitura do currículo e o preenchimento do perfil na Gupy sem promessas falsas de aprovação automática.",
         "category": "Gupy & Plataformas",
         "cluster": "plataformas-recrutamento",
@@ -2313,7 +2317,8 @@ export const BLOG_ARTICLES = [
             "publisher": "Gupy",
             "accessedAt": "2026-07-24"
           }
-        ]
+        ],
+        "seoTitle": "Como Passar na Gupy: Dicas para Aderência na Triagem"
       }
     }
   },
@@ -2590,7 +2595,8 @@ export const BLOG_ARTICLES = [
             "publisher": "Gupy",
             "accessedAt": "2026-07-24"
           }
-        ]
+        ],
+        "seoTitle": "Currículo para Estágio: Como Fazer sem Experiência (Guia)"
       }
     }
   },
@@ -2677,7 +2683,8 @@ export const BLOG_ARTICLES = [
             "publisher": "GitHub",
             "accessedAt": "2026-08-04"
           }
-        ]
+        ],
+        "seoTitle": "Currículo para Programador Júnior: Modelos e Como Destacar"
       }
     }
   },
@@ -2895,7 +2902,7 @@ export const BLOG_ARTICLES = [
           "coverSquare": "https://cdn.applin.com.br/blog/articles/noticia-entrevistas-video-ia-processos-seletivos/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/noticia-entrevistas-video-ia-processos-seletivos/cover-horizontal.webp"
         },
-        "description": "Descubra como os motores de transcrição e análise por IA avaliam entrevistas gravadas no Brasil e veja técnicas práticas para ter mais aprovações.",
+        "description": "Descubra como os motores de transcrição e análise por IA avaliam entrevistas gravadas no Brasil e veja técnicas práticas para ter aprovação.",
         "excerpt": "Plataformas de recrutamento expandem o uso de pitch em vídeo gravado com análise algorítmica de fala. Veja como estruturar respostas no método STAR e pontuar alto.",
         "category": "Carreira & Nichos",
         "cluster": "carreira",
@@ -2968,7 +2975,8 @@ export const BLOG_ARTICLES = [
             "publisher": "G1 Economia - Concursos e Emprego",
             "accessedAt": "2026-09-22"
           }
-        ]
+        ],
+        "seoTitle": "Entrevistas em Vídeo por IA: Dicas para Etapas Gravadas"
       }
     }
   },
@@ -3057,7 +3065,8 @@ export const BLOG_ARTICLES = [
             "publisher": "Exame Inteligência Artificial",
             "accessedAt": "2026-09-22"
           }
-        ]
+        ],
+        "seoTitle": "Guerra dos Algoritmos: Como a IA Muda a Seleção na Gupy"
       }
     }
   },
@@ -3144,7 +3153,8 @@ export const BLOG_ARTICLES = [
             "publisher": "Exame Carreira",
             "accessedAt": "2026-09-22"
           }
-        ]
+        ],
+        "seoTitle": "Mais Habilidade, Menos Diploma: Skills-First no Brasil"
       }
     }
   },
@@ -3263,7 +3273,7 @@ export const BLOG_ARTICLES = [
         "primaryTopicId": "palavras-chave-mais-buscadas-para-curriculo-administrativo",
         "status": "published",
         "title": "7 Grupos de Palavras-chave para Currículo Administrativo com Modelos Prontos",
-        "seoTitle": "Palavras Chave Mais Buscadas para Currículo Administrativo: Guia ATS 2026",
+        "seoTitle": "Palavras-Chave para Currículo Administrativo: Guia ATS 2026",
         "type": "article",
         "media": {
           "coverAlt": "Crop anonymous female filling questionnaire when applying for job sitting in employer office",
@@ -3742,7 +3752,7 @@ export const BLOG_ARTICLES = [
           "coverSquare": "https://cdn.applin.com.br/blog/articles/return-to-work-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/return-to-work-resume/cover-horizontal.webp"
         },
-        "description": "Veja como montar um currículo para voltar ao mercado de trabalho depois de anos parado, com exemplos para pausa, cursos, trabalho informal e resumo profissional.",
+        "description": "Veja como montar um currículo para voltar ao mercado de trabalho após anos parado. Dicas para justificar pausas, cursos e resumo profissional.",
         "excerpt": "Um guia respeitoso para organizar experiência anterior, atualização recente e lacunas no currículo sem expor detalhes íntimos nem inventar histórico.",
         "category": "Retorno ao mercado",
         "cluster": "retorno-mercado",
@@ -3833,7 +3843,8 @@ export const BLOG_ARTICLES = [
             "publisher": "Harvard Business Review",
             "accessedAt": "2026-07-24"
           }
-        ]
+        ],
+        "seoTitle": "Currículo para Voltar ao Mercado de Trabalho (Exemplos)"
       }
     }
   },
@@ -4254,7 +4265,8 @@ export const BLOG_ARTICLES = [
             "publisher": "Blog Caju",
             "accessedAt": "2026-08-04"
           }
-        ]
+        ],
+        "seoTitle": "Como Fazer Currículo Simples e Profissional: Passo a Passo"
       }
     }
   },
@@ -4272,7 +4284,7 @@ export const BLOG_ARTICLES = [
           "coverSquare": "https://cdn.applin.com.br/blog/articles/tech-internship-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/tech-internship-resume/cover-horizontal.webp"
         },
-        "description": "Aprenda a montar um currículo para estágio em tecnologia sem experiência formal. Veja como estruturar projetos práticos, GitHub e passar nos filtros ATS.",
+        "description": "Aprenda a montar um currículo para estágio em tecnologia sem experiência formal. Veja como estruturar projetos práticos e passar no ATS.",
         "excerpt": "Guia prático para estudantes de tecnologia criarem um currículo de estágio atraente para recrutadores e sistemas ATS.",
         "category": "Carreira & Nichos",
         "cluster": "carreira",
@@ -4355,7 +4367,8 @@ export const BLOG_ARTICLES = [
             "publisher": "Gupy",
             "accessedAt": "2026-09-18"
           }
-        ]
+        ],
+        "seoTitle": "Currículo para Estágio em Tecnologia: Modelos e Projetos"
       }
     }
   },
@@ -4367,7 +4380,7 @@ export const BLOG_ARTICLES = [
         "primaryTopicId": "transicao-de-carreira-aos-40-anos-passo-a-passo",
         "status": "published",
         "title": "Transição de carreira aos 40 anos: 7 passos, 3 modelos de currículo e prazos reais",
-        "seoTitle": "Transição de carreira aos 40 anos passo a passo: guia completo",
+        "seoTitle": "Transição de Carreira aos 40 Anos: Passo a Passo e Guia",
         "type": "article",
         "media": {
           "coverAlt": "A man packing up his desk in an office setting with papers and a phone.",
@@ -4377,7 +4390,7 @@ export const BLOG_ARTICLES = [
           "sourcePageUrl": "https://www.pexels.com/photo/man-packing-up-his-desk-7581042/",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-horizontal.jpg"
         },
-        "description": "Passo a passo para transição de carreira aos 40 anos: diagnóstico, currículo para ATS, prazos e modelos prontos. Baixe o guia e comece hoje.",
+        "description": "Passo a passo para transição de carreira aos 40 anos: diagnóstico, currículo para ATS, prazos e modelos prontos. Comece sua transição hoje.",
         "excerpt": "Método em 7 passos para mudar de área aos 40 anos com currículo otimizado para ATS e prazos reais.",
         "category": "Carreira & Nichos",
         "cluster": "carreira",
