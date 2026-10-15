@@ -27,10 +27,9 @@ Architecture and development standard for the Applin career and employability po
 ## 2. Directory Structure & Key Files
 
 ```
-src/app/(pt)/(editorial)/        # Editorial routes (blog, noticias, hubs)
+src/app/(pt)/(editorial)/        # Editorial routes (blog, hubs; /noticias has 301 permanent redirect)
   blog/page.tsx                  # Blog home (ISR with fallback)
   blog/HubRouteViews.tsx         # Hub route views + metadata builder
-  noticias/page.tsx              # News home
 src/app/(pt)/autor/[author]/     # Author pages
 src/app/api/revalidate/route.ts  # On-demand revalidation ISR endpoint
 src/app/sitemap.ts               # Sitemap generation
