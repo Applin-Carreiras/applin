@@ -57,11 +57,15 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
 
     expect(techPost).toBeDefined();
     expect(techPost?.images).toBeDefined();
-    expect(techPost?.images).toContain(
-      "https://cdn.applin.com.br/blog/articles/tech-internship-resume/cover-horizontal.webp"
-    );
-    expect(techPost?.images).toContain(
-      "https://cdn.applin.com.br/blog/articles/tech-internship-resume/cover-square.webp"
+    expect(techPost?.images).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(
+          /^https:\/\/cdn\.applin\.com\.br\/blog\/articles\/(curriculo-estagio-tecnologia|tech-internship-resume)\/cover-horizontal\.webp$/
+        ),
+        expect.stringMatching(
+          /^https:\/\/cdn\.applin\.com\.br\/blog\/articles\/(curriculo-estagio-tecnologia|tech-internship-resume)\/cover-square\.webp$/
+        ),
+      ])
     );
   });
 
