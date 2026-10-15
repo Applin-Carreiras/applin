@@ -31,26 +31,28 @@ const INSTITUTIONAL_METADATA_MAP: Record<string, Record<string, InstitutionalCon
     pt: {
       title: "Central de Ajuda e Dúvidas Frequentes | Applin",
       description:
-        "Tire suas dúvidas sobre como funciona o Applin, formatos de download PDF/DOCX e segurança.",
+        "Central de Ajuda da Applin: tire dúvidas sobre o gerador de currículo com IA, cálculo do score ATS, download em PDF/DOCX e segurança dos seus dados.",
     },
   },
   termos: {
     pt: {
       title: "Termos de Uso | Applin",
-      description: "Termos e condições para uso da plataforma Applin.",
+      description:
+        "Consulte os Termos de Uso da Applin. Conheça as condições gerais, direitos, responsabilidades e diretrizes de uso do gerador de currículos com IA.",
     },
   },
   privacidade: {
     pt: {
       title: "Política de Privacidade | Applin",
-      description: "Saiba como o Applin coleta, usa e protege seus dados.",
+      description:
+        "Conheça a Política de Privacidade da Applin. Saiba como tratamos seus dados pessoais, respeitamos a LGPD e protegemos suas informações de currículo.",
     },
   },
   reembolso: {
     pt: {
       title: "Política de Reembolso | Applin",
       description:
-        "Conheça a política de reembolso do Applin. Garantia incondicional de 7 dias.",
+        "Conheça a Política de Reembolso da Applin. Entenda os prazos, critérios e a garantia incondicional de 7 dias para assinaturas e serviços do portal.",
     },
   },
 };
