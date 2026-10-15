@@ -38,7 +38,7 @@ All structured data must be rendered through `src/components/seo/StructuredData.
 
 ---
 
-## 3. Blog & News Media CDN Protocol (Mandatory)
+## 3. Blog Media CDN Protocol (Mandatory)
 
 1. **Zero Binary Commits in Git:**
    * NEVER commit `.webp`, `.png`, `.jpg` binaries into the git repository.

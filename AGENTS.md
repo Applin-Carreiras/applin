@@ -1,6 +1,6 @@
 # AGENTS.md — Context primer for dev agents
 
-Applin is an editorial career/employability portal built with **Next.js 16 (App Router) + React 19 + Tailwind v4 + shadcn/ui**, tested with **Vitest**. Node `>= 20.9.0` (see `.nvmrc`). Package manager is **npm** (`npm ci`). The editorial surface (blog + news hubs, article pages, author pages, structured data, sitemap) is the active area of work. This file is the single source of truth for conventions; trust it and the actual code over any other doc.
+Applin is an editorial career/employability portal built with **Next.js 16 (App Router) + React 19 + Tailwind v4 + shadcn/ui**, tested with **Vitest**. Node `>= 20.9.0` (see `.nvmrc`). Package manager is **npm** (`npm ci`). The editorial surface (blog hubs, article pages, author pages, structured data, sitemap) is the active area of work. This file is the single source of truth for conventions; trust it and the actual code over any other doc.
 
 ## Quality-gate commands (run from repo root)
 
@@ -38,10 +38,9 @@ npm run blog:sync
 ## Editorial directory map (only the relevant paths)
 
 ```
-src/app/(pt)/(editorial)/        editorial routes (blog, noticias, hubs)
+src/app/(pt)/(editorial)/        editorial routes (blog, hubs; /noticias has 301 permanent redirect)
   blog/page.tsx                  blog home (ISR, has try/catch fallback)
   blog/HubRouteViews.tsx         hub route views + hub metadata builder
-  noticias/page.tsx              news home
 src/app/(pt)/autor/[author]/     author pages
 src/app/api/revalidate/route.ts  on-demand revalidation endpoint
 src/app/sitemap.ts               sitemap generation
