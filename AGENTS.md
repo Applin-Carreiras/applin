@@ -25,6 +25,7 @@ Applin operates on a **Remote-First Headless CMS** architecture:
 - Content creation, SEO optimization, media uploading, revisions and rollbacks are performed via the **GB MCP** tools in the `gb` ecosystem (`submit_hybrid_editorial_draft`, `update_blog_article`, `upload_article_media`, `publish_blog_article`, etc.).
 - `src/lib/editorial/registry.generated.ts` is a build-time and offline fallback snapshot for when the remote API is unreachable.
 - Never write SQL migrations or manual JSON files in the frontend repository for editorial publications.
+- Para o runbook detalhado e regras de cada tool, consulte a skill `.agents/skills/seo-mcp-orchestration/SKILL.md` e o guia `docs/editorial-headless-cms-mcp-guide.md` no repositório `gb`.
 
 ## Generated files — DO NOT hand-edit
 

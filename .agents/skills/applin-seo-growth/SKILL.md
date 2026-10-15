@@ -48,7 +48,7 @@ flowchart LR
 |---|---|---|
 | **`openseo`** | Inteligência Externa de Mercado, SERP, Volumes e IA | `research_keywords`, `get_keyword_metrics`, `get_serp_results`, `find_serp_competitors`, `get_backlinks_overview`, `get_backlinks_profile`, `get_ai_visibility_tracker`, `get_ai_visibility_sources`, `run_site_audit` |
 | **`gsc`** | Performance Primária da Propriedade Applin | `quick_wins`, `ctr_opportunities`, `cannibalization_check`, `traffic_drops`, `content_decay`, `site_snapshot`, `inspect_url` |
-| **`gb`** | Backend da Plataforma & Orquestração Editorial | `get_seo_opportunities`, `analyze_applin_serp_competitor_gap`, `get_applin_cluster_graph`, `audit_applin_link_health`, `publish_blog_article`, `revalidate_blog_cache` |
+| **`gb`** | Backend da Plataforma & Headless CMS Editorial | `create_editorial_seed`, `submit_hybrid_editorial_draft`, `update_blog_article`, `rollback_blog_article`, `get_article_revisions`, `upload_article_media`, `publish_blog_article`, `publish_indexing_url`, `revalidate_blog_cache`, `audit_applin_link_health`, `get_applin_cluster_graph`, `analyze_applin_serp_competitor_gap` |
 | **`playwright`** | Inspeção DOM & Auditoria Visual em Tempo Real | `browser_navigate`, `browser_snapshot`, `browser_find` |
 | **`db-vps`** | Persistência Relacional e Vetorial | `execute_query` (pgvector 768, `platform.runtime_config`) |
 
@@ -179,19 +179,14 @@ O tráfego de busca por IA (ChatGPT Search, Perplexity, Gemini) não depende de 
 4. Definir o **diferencial único obrigatório** (widget, simulador, dados proprietários).
 5. Gerar o brief em `docs/seo/briefs/<slug-pt-br>.md`.
 
-### 3. `ship-page` (Redação, Validação e Diff Gate)
-1. Criar manifesto e estrutura AST conforme o template do Applin.
-2. Verificar ausência de jargões de IA proibidos (`BANNED_AI_PATTERNS`).
-3. Garantir imagens via CDN Cloudflare com `coverAlt` descritivo em pt-BR.
-4. Inserir 5+ links internos no corpo de artigos correlatos.
-5. Executar o **DIFF GATE**: comparar componentes anteriores vs novos.
-6. Rodar os validadores obrigatórios:
-   ```bash
-   npm run blog:sync
-   npm run blog:validate
-   npm run validate:links
-   ```
-7. Abrir PR com status inicial `draft`.
+### 3. `ship-page` (Redação, Mídia CDN e Publicação via Headless CMS)
+1. Reservar a pauta via `gb:create_editorial_seed` (ativa trava anti-canibalização de 72h).
+2. Subir capas WebP via `gb:upload_article_media` (1200x675 e 800x800 no S3 CDN, Regra 12) com `coverAlt` descritivo em pt-BR.
+3. Submeter rascunho com blocos AST e 5+ links internos contextuais via `gb:submit_hybrid_editorial_draft`.
+4. Otimizar meta tags, FAQs estruturadas e H2s de alto CTR via `gb:update_blog_article`.
+5. Promover para publicado chamando `gb:publish_blog_article(articleId, reviewerName)` (dispara purga On-Demand ISR imediata no Next.js).
+6. Notificar o Googlebot para indexação expressa via `gb:publish_indexing_url`.
+7. *Nota estrita*: NUNCA crie migrations SQL nem PRs de conteúdo manual no frontend para artigos do blog.
 
 ### 4. `weekly-seo` (Rotina Semanal de Segunda-feira)
 1. Consultar `gsc` para comparar os últimos 28 dias com os 28 anteriores.
