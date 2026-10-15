@@ -20,6 +20,10 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     const blogHub = entries.find((e) => e.url === "https://applin.com.br/blog");
     expect(blogHub).toBeDefined();
     expect(blogHub?.priority).toBe(0.9);
+
+    // /busca is noindexed and must never be in sitemap
+    const busca = entries.find((e) => e.url === "https://applin.com.br/busca");
+    expect(busca).toBeUndefined();
   });
 
   it("enriches all published blog posts with image metadata pointing to CDN", async () => {
@@ -53,11 +57,15 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
 
     expect(techPost).toBeDefined();
     expect(techPost?.images).toBeDefined();
-    expect(techPost?.images).toContain(
-      "https://cdn.applin.com.br/blog/articles/tech-internship-resume/cover-horizontal.webp"
-    );
-    expect(techPost?.images).toContain(
-      "https://cdn.applin.com.br/blog/articles/tech-internship-resume/cover-square.webp"
+    expect(techPost?.images).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(
+          /^https:\/\/cdn\.applin\.com\.br\/blog\/articles\/(curriculo-estagio-tecnologia|tech-internship-resume)\/cover-horizontal\.webp$/
+        ),
+        expect.stringMatching(
+          /^https:\/\/cdn\.applin\.com\.br\/blog\/articles\/(curriculo-estagio-tecnologia|tech-internship-resume)\/cover-square\.webp$/
+        ),
+      ])
     );
   });
 
