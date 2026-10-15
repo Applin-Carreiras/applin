@@ -5,7 +5,11 @@ import { getBlogAuthorUrl, getBlogPostUrl } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 import { formatEditorialDate } from "@/lib/editorial/formatDate";
 
-interface ArticleCardProps { article: BlogRegistryPost; showImage?: boolean; }
+interface ArticleCardProps {
+  article: BlogRegistryPost;
+  showImage?: boolean;
+  headingLevel?: "h2" | "h3";
+}
 
 const CONTENT_TYPE_LABELS: Record<NonNullable<BlogRegistryPost["type"]>, string> = {
   news: "Notícia",
@@ -13,7 +17,12 @@ const CONTENT_TYPE_LABELS: Record<NonNullable<BlogRegistryPost["type"]>, string>
   article: "Artigo",
 };
 
-export default function ArticleCard({ article, showImage = true }: ArticleCardProps) {
+export default function ArticleCard({
+  article,
+  showImage = true,
+  headingLevel = "h3",
+}: ArticleCardProps) {
+  const HeadingTag = headingLevel;
   const date = formatEditorialDate(article.updatedAt || article.publishedAt, "long");
   const typeLabel = CONTENT_TYPE_LABELS[article.type ?? "article"];
   const readingTime = article.readingTime?.trim();
@@ -36,7 +45,7 @@ export default function ArticleCard({ article, showImage = true }: ArticleCardPr
         {readingTime && <span className="text-neutral-700">{readingTime} de leitura</span>}
       </div>
       <p className="mt-3 text-sm font-bold text-neutral-700">{article.category}</p>
-      <h3 className="mt-2 text-xl font-bold leading-tight"><Link href={getBlogPostUrl(article)} className="hover:underline focus-visible:outline-2">{article.title}</Link></h3>
+      <HeadingTag className="mt-2 text-xl font-bold leading-tight"><Link href={getBlogPostUrl(article)} className="hover:underline focus-visible:outline-2">{article.title}</Link></HeadingTag>
       <p className="mt-3 line-clamp-3 text-sm leading-6 text-neutral-700">{article.excerpt}</p>
       <p className="mt-4 text-xs text-neutral-600">Por <Link href={getBlogAuthorUrl(article.authorName)} className="hover:text-primary hover:underline">{article.authorName}</Link>{date ? ` · ` : ""}{date && <time dateTime={article.updatedAt || article.publishedAt}>{date}</time>}</p></div>
   </article>;

@@ -147,7 +147,7 @@ export default async function RecentesPage() {
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {paginated.items.map((article) => (
-            <ArticleCard key={article.articleId} article={article} />
+            <ArticleCard key={article.articleId} article={article} headingLevel="h2" />
           ))}
         </div>
 
