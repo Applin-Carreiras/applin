@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import { searchArticles } from "@/lib/editorial/searchArticles";
-import { buildIndexableRobots, getBlogPostUrl } from "@/lib/seo/blog";
+import { getBlogPostUrl } from "@/lib/seo/blog";
 
 const SITE_URL = "https://applin.com.br";
 
@@ -32,7 +32,7 @@ export async function generateMetadata({
       description:
         "Busque artigos, notícias e guias sobre currículo, carreira, emprego e empregabilidade no Applin.",
       alternates: { canonical: `${SITE_URL}/busca` },
-      robots: buildIndexableRobots(true),
+      robots: { index: false, follow: true },
     };
   }
 

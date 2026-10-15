@@ -20,6 +20,10 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     const blogHub = entries.find((e) => e.url === "https://applin.com.br/blog");
     expect(blogHub).toBeDefined();
     expect(blogHub?.priority).toBe(0.9);
+
+    // /busca is noindexed and must never be in sitemap
+    const busca = entries.find((e) => e.url === "https://applin.com.br/busca");
+    expect(busca).toBeUndefined();
   });
 
   it("enriches all published blog posts with image metadata pointing to CDN", async () => {
