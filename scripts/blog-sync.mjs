@@ -54,6 +54,20 @@ function loadEnvConfig() {
   return { apiUrl, apiKey, workspaceId };
 }
 
+function normalizeCluster(rawCluster) {
+  if (!rawCluster) return 'carreira';
+  const c = String(rawCluster).trim().toLowerCase();
+  const CLUSTER_MAP = {
+    'mercado-de-trabalho': 'retorno-mercado',
+    'mercado': 'carreira',
+    'tecnologia': 'carreira',
+    'legislacao': 'processos-seletivos',
+    'entrevistas-processos': 'processos-seletivos',
+    'otimizacao-perfis': 'plataformas-recrutamento',
+  };
+  return CLUSTER_MAP[c] || c;
+}
+
 async function listArticlesFromApi() {
   const { apiUrl, apiKey, workspaceId } = loadEnvConfig();
   if (!apiKey || !workspaceId) {
@@ -111,7 +125,7 @@ async function listArticlesFromApi() {
         description: a.description || a.title,
         excerpt: a.excerpt || a.description || a.title,
         category: a.category || 'Carreira & Nichos',
-        cluster: a.cluster || 'carreira',
+        cluster: normalizeCluster(a.cluster),
         searchIntent: a.searchIntent || 'informational',
         primaryQuestion: a.primaryQuestion || a.title,
         editorial: {
