@@ -47,4 +47,10 @@ describe("WCAG 2.2 AA Accessibility & Structural Integrity", () => {
     const header = fs.readFileSync(path.resolve(__dirname, "../components/layout/RootHeader.tsx"), "utf8");
     expect(header).not.toMatch(/navLinks:\s*NavLink\[\]\s*=\s*\[[^\]]*href:\s*"\/servicos",\s*label:\s*"Ver serviços"/);
   });
+
+  it("enforces single H1 on Home Page (ServicesCatalogFlow uses h2)", () => {
+    const catalog = fs.readFileSync(path.resolve(__dirname, "../app/(pt)/(institutional)/servicos/ServicesCatalogFlow.tsx"), "utf8");
+    expect(catalog).not.toContain("<h1");
+    expect(catalog).toContain("<h2");
+  });
 });

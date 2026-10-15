@@ -101,7 +101,7 @@ export default function ServicesCatalogFlow() {
   return (
     <div id="catalogo" className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 scroll-mt-24">
       <header className="mb-6 sm:mb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-800 sm:text-4xl">Serviços</h1>
+        <h2 className="text-3xl font-bold tracking-tight text-slate-800 sm:text-4xl">Serviços</h2>
         <p className="mt-2 max-w-2xl text-base leading-7 text-slate-600">Escolha o serviço que mais combina com o que você precisa para melhorar sua candidatura.</p>
         <a href={getWhatsAppUrl("services", "Ola! Estou na pagina de servicos e gostaria de receber ajuda para escolher a melhor opcao.")} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("whatsapp_cta_clicked", { source: "services" })} className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#168c4a] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#11743d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#168c4a] focus-visible:ring-offset-2"><MessageCircle className="size-4" aria-hidden="true" />Falar com um especialista no WhatsApp</a>
       </header>
