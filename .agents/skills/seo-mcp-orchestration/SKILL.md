@@ -46,6 +46,8 @@ flowchart TD
 | *"Como atualizar o conteúdo, meta tags e registrar no log de auditoria?"* | **`gb`** | `update_blog_article` | Persiste alterações, registra snapshot em `applin.blog_article_revisions` e purga ISR. |
 | *"Como subir uma nova capa WebP sem comitar binários no Git?"* | **`gb`** | `upload_article_media` | Converte via Sharp (1200x675 e 800x800), salva no S3 público, entrega via CDN e injeta `coverAlt`. |
 | *"Existem links internos ou externos quebrados em um artigo?"* | **`gb`** | `audit_applin_link_health` | Valida HTTP HEAD e auto-repara links via RAG semântico. |
+| *"Quem editou o artigo e quais versões anteriores existem?"* | **`gb`** | `get_article_revisions` | Consulta o histórico auditado de versões (`applin.blog_article_revisions`). |
+| *"Como desfazer uma alteração com alucinação ou erro de SEO?"* | **`gb`** | `rollback_blog_article` | Reverte o estado dos blocos AST para uma revisão passada e purga o cache ISR. |
 
 ---
 
@@ -54,15 +56,19 @@ flowchart TD
 > [!CAUTION]
 > **O que NUNCA fazer em futuras execuções de agentes:**
 
-1. **NUNCA tente descobrir volume de busca de novas palavras usando o GSC:**
+1. **NUNCA crie SQL migrations para criar, atualizar ou publicar artigos (Regra 3):**
+   - Todo o ciclo editorial é gerenciado exclusivamente via MCP `gb`. Migrations SQL em `platform/database/migrations/` são estritamente reservadas para **DDL/Schema** (tabelas, colunas, índices).
+2. **NUNCA abra Pull Requests de conteúdo editorial no repositório `applin`:**
+   - O portal opera em arquitetura **Remote-First Headless CMS**. Artigos são persistidos via `gb:submit_hybrid_editorial_draft`, editados via `gb:update_blog_article` e publicados via `gb:publish_blog_article` com purga ISR imediata.
+3. **NUNCA tente descobrir volume de busca de novas palavras usando o GSC:**
    - O GSC retorna **0 impressões** para consultas que o Applin ainda não ranqueou. Isso gera a falsa impressão de que a palavra "não tem busca". Para palavras novas, **sempre use o `openseo`**.
-2. **NUNCA use ferramentas de 3ª parte para atestar indexação real do Google:**
+4. **NUNCA use ferramentas de 3ª parte para atestar indexação real do Google:**
    - Softwares como Semrush ou OpenSEO apenas inferem indexação se virem a URL na SERP coletada. O único veredito fático de indexação é `gsc:inspect_url` (`coverageState: INDEXED`).
-3. **NUNCA comite binários de imagens no repositório Git (Regra 12):**
+5. **NUNCA comite binários de imagens no repositório Git (Regra 12):**
    - Imagens devem sempre transitar pelo S3 e Cloudflare CDN via `gb:upload_article_media`.
-4. **NUNCA crie artigos duplicados para a mesma intenção de busca:**
+6. **NUNCA crie artigos duplicados para a mesma intenção de busca:**
    - Se `gsc:cannibalization_check` ou `gb:list_blog_articles` encontrar um artigo correlato na janela de 72h ou posicionado no Top 30, **não crie uma nova página**. Enriqueça a página existente via `gb:update_blog_article`.
-5. **NUNCA dispare lotes no OpenSEO acima de 2.000 créditos sem autorização:**
+7. **NUNCA dispare lotes no OpenSEO acima de 2.000 créditos sem autorização:**
    - Respeite o orçamento de créditos indicado em `instructions.md` do OpenSEO.
 
 ---
@@ -73,7 +79,7 @@ flowchart TD
 1. **Passo 1 (GSC):** Chamar `gsc:quick_wins` para listar consultas entre as posições 8 e 20 com mais de 500 impressões.
 2. **Passo 2 (OpenSEO):** Hidratar as queries com `openseo:get_keyword_metrics` para confirmar intenção comercial e volume de mercado.
 3. **Passo 3 (GB):** Usar `gb:get_blog_article` para analisar a estrutura atual da página.
-4. **Passo 4 (GB):** Disparar `gb:update_blog_article` ajustando o `seoTitle` (inserindo o termo exato no início), refinando a `meta description` para foco em clique e adicionando uma resposta direta nos primeiros 100 caracteres (`heroAnswer`).
+4. **Passo 4 (GB):** Disparar `gb:update_blog_article` ajustando o `seoTitle` (termo exato no início), `meta description` (foco em clique) e `heroAnswer` (primeiros 100 caracteres).
 5. **Passo 5 (GB):** Disparar `gb:revalidate_blog_cache` para aplicar a mudança imediatamente no Next.js.
 
 ---
@@ -83,17 +89,25 @@ flowchart TD
 2. **Passo 2 (GB):** Consultar os dados do artigo via `gb:get_blog_article` (inspecionar `updatedAt` e `latestRevision`).
 3. **Passo 3 (GB):** Rodar `gb:analyze_applin_serp_competitor_gap` para comparar o artigo com quem tomou a posição no Top 3 do Google.
 4. **Passo 4 (GB):** Gerar novo corpo atualizado com dados frescos e disparar `gb:update_blog_article` com `changeSummary: "Atualização de Content Decay com novas seções e tabela comparativa"`.
-5. **Passo 5 (GSC):** Validar a integridade técnica com `gsc:inspect_url` e notificar via `gb:publish_indexing_url`.
+5. **Passo 5 (GSC/GB):** Validar a integridade técnica com `gsc:inspect_url` e notificar via `gb:publish_indexing_url`.
 
 ---
 
-### Receita 3: "Planejamento e Lançamento de Nova Pauta Comercial"
+### Receita 3: "Planejamento e Lançamento de Nova Pauta Comercial (Headless CMS)"
 1. **Passo 1 (OpenSEO):** Descobrir oportunidade comercial via `openseo:research_keywords` com foco nos padrões escaláveis do Applin (ex: `Modelo de Currículo para [Cargo]`).
 2. **Passo 2 (GSC):** Rodar `gsc:cannibalization_check` para garantir que nenhuma URL existente já cobre o tema.
 3. **Passo 3 (GB):** Cadastrar a pauta preliminar no status `draft` via `gb:create_editorial_seed` (garantindo trava temporal de 72h).
 4. **Passo 4 (GB):** Fazer upload da capa em WebP com `coverAlt` em pt-BR via `gb:upload_article_media`.
 5. **Passo 5 (GB):** Redigir e submeter o rascunho com links internos contextuais via `gb:submit_hybrid_editorial_draft`.
-6. **Passo 6 (Governança):** Abrir Pull Request no repositório `applin` para aprovação humana final antes de promover a `published`.
+6. **Passo 6 (GB):** Publicar oficialmente via `gb:publish_blog_article(articleId, reviewerName)` (purga o cache ISR do Next.js instantaneamente).
+7. **Passo 7 (GB):** Notificar o Googlebot para indexação rápida via `gb:publish_indexing_url`.
+
+---
+
+### Receita 4: "Auditoria de Versões & Rollback de Emergência"
+1. **Passo 1 (GB):** Chamar `gb:get_article_revisions(slugOrId: "<slug>")` para obter a linha do tempo com ID, autor, data e número de blocos.
+2. **Passo 2 (GB):** Identificar a revisão estável prévia e chamar `gb:rollback_blog_article(slugOrId: "<slug>", revisionId: "<uuid>", reason: "Motivo")`.
+3. **Passo 3 (GB/Next.js):** O rollback grava uma nova revisão linear e purga o cache ISR automaticamente.
 
 ---
 
