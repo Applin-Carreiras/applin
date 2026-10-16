@@ -30,7 +30,9 @@ export async function generateMetadata({ params }: { params: Promise<{ author: s
   const title = isEditorialTeam
     ? "Equipe Editorial Applin | Autoria"
     : `${entity.name} | Autoria | Blog Applin`;
-  const description = entity.bio || `Artigos de ${entity.name} sobre currículo, carreira e empregabilidade.`;
+  const description =
+    entity.metaDescription ||
+    `Confira todos os artigos e guias práticos publicados por ${entity.name} no Blog Applin sobre currículo, carreira e empregabilidade.`;
   const canIndex = isEditorialTeam || posts.length > 0 || entity.slug === "genildo-burgos";
 
   return {

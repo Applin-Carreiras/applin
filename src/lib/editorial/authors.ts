@@ -5,6 +5,7 @@ export interface EditorialAuthorEntity {
   type: "Person" | "Organization";
   jobTitle: string;
   bio: string;
+  metaDescription?: string;
   shortBio?: string;
   image: string;
   sameAs: readonly string[];
@@ -22,6 +23,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
     type: "Person",
     jobTitle: "Editor Responsável e Desenvolvedor",
     bio: "Genildo Burgos é desenvolvedor de software, pesquisador de produto e especialista em tecnologia de recrutamento. Com forte atuação em engenharia de software e análise de sistemas ATS, busca democratizar o acesso à informação sobre o mercado de trabalho e concursos públicos.",
+    metaDescription: "Artigos e guias de Genildo Burgos sobre tecnologia de recrutamento, sistemas ATS e estratégias comprovadas para criar currículos aprovados no mercado.",
     shortBio: "Criador do Applin e especialista em tecnologia de recrutamento e sistemas ATS.",
     image: `${SITE_URL}/testimonials/prova-applin/Genildo-Burgos-Analista-De-Automacao.png`,
     sameAs: [
@@ -46,6 +48,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
     type: "Organization",
     jobTitle: "Redação e Curadoria Editorial",
     bio: "A Equipe Editorial Applin produz e revisa conteúdos com foco em currículo, carreira e empregabilidade para o público do Brasil. Os materiais seguem critérios editoriais, linguagem clara e atualização contínua.",
+    metaDescription: "Guias práticos, análises de empregabilidade e tutoriais da Equipe Editorial Applin para ajudar você a conquistar sua vaga ideal no mercado de trabalho.",
     shortBio: "Equipe responsável por guias, tutoriais e notícias sobre empregabilidade no Applin.",
     image: `${SITE_URL}/images/logo-full.png`,
     sameAs: [
@@ -111,6 +114,7 @@ export function resolveAuthorEntity(authorNameOrSlug?: string | null): Editorial
     type: "Person",
     jobTitle: "Autor Convidado / Redação Applin",
     bio: `Conteúdos práticos preparados por ${safeName} para orientar candidatos e profissionais no Blog Applin.`,
+    metaDescription: `Confira todos os artigos e guias práticos publicados por ${safeName} no Blog Applin sobre currículo, carreira e empregabilidade no mercado.`,
     shortBio: `Conteúdos práticos preparados por ${safeName}.`,
     image: `${SITE_URL}/images/logo-full.png`,
     sameAs: [`${SITE_URL}/autor/${normalized}`],

@@ -77,7 +77,10 @@ export async function generateMetadata({
 
   const title = `${baseTitle} — Página ${pageNum} de ${totalPages}`;
   const canonical = `${BLOG_SITE_URL}/autor/${entity.slug}/page/${pageNum}`;
-  const description = `${entity.bio || `Artigos de ${entity.name} sobre currículo, carreira e empregabilidade.`} (Página ${pageNum} de ${totalPages})`;
+  const baseDescription =
+    entity.metaDescription ||
+    `Confira todos os artigos e guias práticos publicados por ${entity.name} no Blog Applin sobre currículo, carreira e empregabilidade.`;
+  const description = `${baseDescription} (Página ${pageNum} de ${totalPages})`;
   const canIndex =
     isEditorialTeam || posts.length > 0 || entity.slug === "genildo-burgos";
 
