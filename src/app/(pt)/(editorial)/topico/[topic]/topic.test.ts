@@ -40,4 +40,52 @@ describe("Topic dynamic route (/topico/[topic])", () => {
 
     expect(metadata).toEqual({});
   });
+
+  it("sanitizes title length to <= 60 chars and description to 110-155 chars for representative topics", async () => {
+    const publishedTopics = getPublishedTopics("pt-BR");
+    const longTopic = publishedTopics.find((t) => t.slug.length > 35) ?? publishedTopics[0];
+    const shortTopic = publishedTopics.find((t) => t.slug.length < 15) ?? publishedTopics[0];
+    const sampleTopics = [publishedTopics[0], longTopic, shortTopic];
+
+    for (const t of sampleTopics) {
+      const metadata = await generateMetadata({
+        params: Promise.resolve({ topic: t.slug }),
+      });
+
+      expect(typeof metadata.title).toBe("string");
+      expect((metadata.title as string).length).toBeLessThanOrEqual(60);
+      expect((metadata.title as string).length).toBeGreaterThan(10);
+
+      expect(typeof metadata.description).toBe("string");
+      expect((metadata.description as string).length).toBeLessThanOrEqual(155);
+      expect((metadata.description as string).length).toBeGreaterThanOrEqual(110);
+    }
+  });
+
+  it("applies noindex for thin tags with < 3 posts and index for tags with >= 3 posts", async () => {
+    const publishedTopics = getPublishedTopics("pt-BR");
+    const thinTopic = publishedTopics.find((t) => t.count < 3);
+    const richTopic = publishedTopics.find((t) => t.count >= 3);
+
+    expect(thinTopic).toBeDefined();
+    expect(richTopic).toBeDefined();
+
+    if (thinTopic) {
+      const thinMetadata = await generateMetadata({
+        params: Promise.resolve({ topic: thinTopic.slug }),
+      });
+      const thinRobots = thinMetadata.robots as { index?: boolean; follow?: boolean };
+      expect(thinRobots.follow).toBe(true);
+      expect(thinRobots.index).toBe(false);
+    }
+
+    if (richTopic) {
+      const richMetadata = await generateMetadata({
+        params: Promise.resolve({ topic: richTopic.slug }),
+      });
+      const richRobots = richMetadata.robots as { index?: boolean; follow?: boolean };
+      expect(richRobots.follow).toBe(true);
+      expect(richRobots.index).toBe(true);
+    }
+  });
 });
