@@ -28,7 +28,6 @@ export const NOINDEX_SLUGS: ReadonlySet<string> = new Set([
   "executivos-usam-mais-ia-que-funcionarios",
   "por-que-voce-nao-deve-usar-ia-na-avaliacao-de-um-colaborador",
   "coach-de-ia-da-corporate-america-diz-a-ia-nao-tem-visao-lideres-tem-voce-esta-pr",
-  "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir",
   "nr-1-capacitacao-liderancas-maior-desafio-aplicacao-norma",
   "40-pcds-neurodivergentes-relacao-lideranca-regular-ruim",
 
