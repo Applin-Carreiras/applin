@@ -59,4 +59,11 @@ describe("indexable blog hubs", () => {
       }
     }
   });
+
+  it("ensures all blog hubs have meta descriptions standardized between 140 and 160 characters", () => {
+    for (const hub of BLOG_HUBS) {
+      expect(hub.description.length).toBeGreaterThanOrEqual(140);
+      expect(hub.description.length).toBeLessThanOrEqual(160);
+    }
+  });
 });

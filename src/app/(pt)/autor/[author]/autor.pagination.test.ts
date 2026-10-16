@@ -29,6 +29,8 @@ describe("Author pagination and static routes", () => {
 
     expect(meta.title).toContain("Genildo Burgos");
     expect(meta.alternates?.canonical).toBe("https://applin.com.br/autor/genildo-burgos");
+    expect(meta.description?.length).toBeGreaterThanOrEqual(140);
+    expect(meta.description?.length).toBeLessThanOrEqual(160);
     expect(meta.robots).toMatchObject({
       index: true,
       follow: true,
