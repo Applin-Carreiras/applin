@@ -45,6 +45,8 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/noticias/ghost-jobs-fake-applicants-hiring-trust-gap", destination: "/blog/vagas-fantasmas-candidatos-falsos-crise-confianca-recrutamento", statusCode: 301 },
   { source: "/noticias/christian-worker-fired-religious-social-media-posts-20k", destination: "/blog/trabalhador-demitido-posts-religiosos-acordo-indenizacao", statusCode: 301 },
   { source: "/noticias/california-revamps-ai-protections-workers-bill-signings", destination: "/blog/california-aprova-leis-protecao-trabalhadores-contra-ia", statusCode: 301 },
+  // Limpeza de 404s identificados na auditoria OpenSEO (Issue #76)
+  { source: "/topico/cnh-no-curriculo", destination: "/blog/como-colocar-cnh-no-curriculo", statusCode: 301 },
 ];
 
 export function getSeoRedirects(): SeoRedirect[] {
