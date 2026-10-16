@@ -70,6 +70,8 @@ flowchart TD
    - Se `gsc:cannibalization_check` ou `gb:list_blog_articles` encontrar um artigo correlato na janela de 72h ou posicionado no Top 30, **não crie uma nova página**. Enriqueça a página existente via `gb:update_blog_article`.
 7. **NUNCA dispare lotes no OpenSEO acima de 2.000 créditos sem autorização:**
    - Respeite o orçamento de créditos indicado em `instructions.md` do OpenSEO.
+8. **NUNCA use IDs de projetos Cloud no OpenSEO (Regra de Instância Self-Hosted):**
+   - A plataforma OpenSEO de produção é self-hosted em `https://openseo.genildoburgos.tech`. O ÚNICO Project ID válido e real do Applin é **`450d700c-93d2-4661-9943-eeff948d559e`**. NUNCA utilize IDs obsoletos de nuvem (como `fc74ea11-6be9-42ad-9a51-22f0b13b54b6`).
 
 ---
 
