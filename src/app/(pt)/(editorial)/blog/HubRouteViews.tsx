@@ -37,12 +37,12 @@ export function buildBlogEditorialHubMetadata(id: BlogHubId): Metadata {
 
 export function buildBlogEditorialHubPaginatedMetadata(id: BlogHubId, page: number): Metadata {
   const hub = BLOG_HUB_BY_ID[id];
-  const pageTitle = `${hub.title} — Página ${page} | Blog Applin`;
+  const pageTitle = `${hub.label} — Página ${page} | Blog Applin`;
   const canonicalUrl = `${BLOG_SITE_URL}${hub.path}/page/${page}`;
   return {
     metadataBase: new URL(BLOG_SITE_URL),
     title: pageTitle,
-    description: `Página ${page} do arquivo temático de artigos e tutoriais de ${hub.label} no Blog Applin.`,
+    description: `Confira todos os artigos, guias práticos e análises sobre ${hub.label} publicados no Blog Applin (Página ${page}).`,
     alternates: { canonical: canonicalUrl },
     robots: buildIndexableRobots(true),
     openGraph: {

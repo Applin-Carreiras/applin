@@ -58,17 +58,25 @@ export async function generateMetadata({
     return {};
   }
 
-  const posts = blogPostsFromRegistry as readonly BlogRegistryPost[];
+  let posts: readonly BlogRegistryPost[];
+  try {
+    posts = (await fetchLiveEditorialPosts()) as readonly BlogRegistryPost[];
+  } catch {
+    posts = blogPostsFromRegistry as readonly BlogRegistryPost[];
+  }
+
   const sorted = getSortedPublishedArticles(posts);
   const { totalPages } = paginateItems(sorted, 1, POSTS_PER_PAGE_RECENTES);
 
   if (pageNum > totalPages) {
-    return {};
+    return {
+      robots: { index: false, follow: true },
+    };
   }
 
   return buildPaginatedMetadata({
     title: "Publicações recentes",
-    description: `Página ${pageNum} do arquivo de publicações e guias práticos do Blog Applin.`,
+    description: `Confira a página ${pageNum} de ${totalPages} do arquivo completo de artigos, tutoriais de currículo ATS e carreira do Blog Applin.`,
     canonicalPath: `/blog/recentes/page/${pageNum}`,
     page: pageNum,
     totalPages,
@@ -201,6 +209,9 @@ export default async function RecentesPaginatedPage({
           <p className="mt-3 max-w-3xl text-base text-muted-foreground sm:text-lg">
             Guias práticos, tutoriais e análises de empregabilidade (página{" "}
             {pageNum} de {paginated.totalPages}).
+          </p>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            Explore os artigos e materiais educativos do Blog Applin com foco em aprovação em sistemas ATS (Applicant Tracking Systems), formatação de currículo profissional, dicas para processos seletivos e transição de carreira no mercado brasileiro.
           </p>
         </header>
 
