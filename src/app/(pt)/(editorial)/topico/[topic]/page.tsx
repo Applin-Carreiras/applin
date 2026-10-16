@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import BlogArchiveGrid from "@/components/blog/BlogArchiveGrid";
 import StructuredData from "@/components/seo/StructuredData";
 import FloatingAction from "@/components/common/FloatingAction";
@@ -32,14 +32,20 @@ export async function generateMetadata({
   params: Promise<{ topic: string }>;
 }): Promise<Metadata> {
   const { topic } = await params;
-  const posts = getBlogPostsByTopic(topic, "pt-BR");
+  let livePosts: readonly BlogPost[] | undefined;
+  try {
+    livePosts = (await fetchLiveEditorialPosts()) as readonly BlogPost[];
+  } catch {
+    livePosts = undefined;
+  }
+  const posts = getBlogPostsByTopic(topic, "pt-BR", livePosts);
   if (posts.length === 0) {
     return {};
   }
 
-  const topicName = resolveTopicDisplayName(topic);
+  const topicName = resolveTopicDisplayName(topic, livePosts);
   const title = `${topicName} | Tópicos | Blog Applin`;
-  const description = `Artigos, guias e publicações sobre ${topicName.toLowerCase()} no Blog Applin.`;
+  const description = `Confira todos os artigos, tutoriais práticos e análises aprofundadas sobre ${topicName.toLowerCase()} publicados pelos especialistas do Blog Applin.`;
   const canonical = `${BLOG_SITE_URL}/topico/${topic}`;
 
   return {
@@ -91,7 +97,7 @@ export default async function TopicPage({
   const posts = getBlogPostsByTopic(topic, "pt-BR", livePosts);
 
   if (posts.length === 0) {
-    notFound();
+    redirect("/blog");
   }
 
   const topicName = resolveTopicDisplayName(topic, livePosts);

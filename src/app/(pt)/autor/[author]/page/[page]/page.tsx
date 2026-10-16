@@ -15,6 +15,7 @@ import {
   getBlogAuthors,
   getBlogPostsByAuthor,
   getPublishedBlogPosts,
+  type BlogPost,
 } from "@/lib/seo/blog";
 import { resolveAuthorEntity, EDITORIAL_AUTHORS } from "@/lib/editorial/authors";
 import { paginateItems, POSTS_PER_PAGE_AUTHOR } from "@/lib/editorial/pagination";
@@ -60,11 +61,18 @@ export async function generateMetadata({
     return {};
   }
 
+  let livePosts: readonly BlogPost[] | undefined;
+  try {
+    livePosts = (await fetchLiveEditorialPosts()) as readonly BlogPost[];
+  } catch {
+    livePosts = undefined;
+  }
+
   const isEditorialTeam = author === "equipe-editorial-applin";
   const entity = resolveAuthorEntity(author);
   const posts = isEditorialTeam
-    ? getPublishedBlogPosts("pt-BR")
-    : getBlogPostsByAuthor(author, "pt-BR");
+    ? getPublishedBlogPosts("pt-BR", livePosts)
+    : getBlogPostsByAuthor(author, "pt-BR", livePosts);
 
   const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE_AUTHOR));
   if (pageNum > totalPages) {
@@ -77,7 +85,7 @@ export async function generateMetadata({
 
   const title = `${baseTitle} — Página ${pageNum} de ${totalPages}`;
   const canonical = `${BLOG_SITE_URL}/autor/${entity.slug}/page/${pageNum}`;
-  const description = `${entity.bio || `Artigos de ${entity.name} sobre currículo, carreira e empregabilidade.`} (Página ${pageNum} de ${totalPages})`;
+  const description = `Artigos e guias práticos de ${entity.name} no Blog Applin sobre currículo, ATS e carreira (Pág. ${pageNum} de ${totalPages}).`;
   const canIndex =
     isEditorialTeam || posts.length > 0 || entity.slug === "genildo-burgos";
 

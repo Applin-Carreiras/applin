@@ -45,6 +45,28 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/noticias/ghost-jobs-fake-applicants-hiring-trust-gap", destination: "/blog/vagas-fantasmas-candidatos-falsos-crise-confianca-recrutamento", statusCode: 301 },
   { source: "/noticias/christian-worker-fired-religious-social-media-posts-20k", destination: "/blog/trabalhador-demitido-posts-religiosos-acordo-indenizacao", statusCode: 301 },
   { source: "/noticias/california-revamps-ai-protections-workers-bill-signings", destination: "/blog/california-aprova-leis-protecao-trabalhadores-contra-ia", statusCode: 301 },
+  // Limpeza de 404s identificados na auditoria OpenSEO (Issue #76 e novas descobertas)
+  { source: "/topico/cnh-no-curriculo", destination: "/blog/como-colocar-cnh-no-curriculo", statusCode: 301 },
+  { source: "/topico/categoria-cnh", destination: "/blog/como-colocar-cnh-no-curriculo", statusCode: 301 },
+  { source: "/topico/ear-no-curriculo", destination: "/blog/como-colocar-cnh-no-curriculo", statusCode: 301 },
+  { source: "/topico/curriculo-motorista", destination: "/blog/como-colocar-cnh-no-curriculo", statusCode: 301 },
+  { source: "/topico/habilitacao-curriculo", destination: "/blog/como-colocar-cnh-no-curriculo", statusCode: 301 },
+  { source: "/topico/curriculo-canva-passa-no-ats", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
+  { source: "/topico/canva-curriculo-reprova-gupy", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
+  { source: "/topico/canva-vs-applin-ats", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
+  { source: "/topico/modelo-de-curriculo-compativel-com-ats", destination: "/blog/curriculo-simples-pronto", statusCode: 301 },
+  { source: "/topico/ats-fundamentos", destination: "/blog/como-formatar-curriculo-para-leitura-de-robo-ats", statusCode: 301 },
+  { source: "/topico/afastamento-do-trabalho", destination: "/blog/nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa", statusCode: 301 },
+  { source: "/topico/legislacao-trabalhista", destination: "/blog/nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa", statusCode: 301 },
+  { source: "/topico/esocial", destination: "/blog/nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa", statusCode: 301 },
+  { source: "/topico/saude-ocupacional", destination: "/blog/nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa", statusCode: 301 },
+  { source: "/topico/tema-125-tst", destination: "/blog/nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa", statusCode: 301 },
+  { source: "/topico/gestao-de-pessoas", destination: "/blog/gestores-saude-mental-equipe-52-por-cento", statusCode: 301 },
+  { source: "/topico/inss", destination: "/blog/inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir", statusCode: 301 },
+  { source: "/topico/afastamento", destination: "/blog/nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa", statusCode: 301 },
+  { source: "/topico/direitos-trabalhistas", destination: "/blog/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt", statusCode: 301 },
+  { source: "/topico/lei-maria-da-penha", destination: "/blog/inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir", statusCode: 301 },
+  { source: "/topico/violencia-domestica", destination: "/blog/inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir", statusCode: 301 },
 ];
 
 export function getSeoRedirects(): SeoRedirect[] {
