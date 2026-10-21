@@ -1,16 +1,70 @@
-# SEO Tecnico — Applin
+# SEO Técnico — Applin (Portal Editorial)
 
-Use [`docs/seo-tecnico.md`](../docs/seo-tecnico.md) como referencia operacional antes de alterar metadata, sitemap, robots, JSON-LD, Open Graph ou links internos SEO.
+Diretrizes obrigatórias de SEO técnico para o portal editorial Applin (`https://applin.com.br`). Este documento reflete a arquitetura real do repositório em `src/...`.
 
-Resumo obrigatorio:
+---
 
-- dominio canonico publico: `https://applin.com.br`;
-- nunca usar `https://app.applin.com.br` em metadata publica;
-- `metadataBase` centralizado em `apps/front/src/app/layout.tsx`;
-- paginas organicas precisam de title, description, canonical, Open Graph URL e `robots: { index: true, follow: true }`;
-- `/canvas`, `/pedido/*`, `/admin/*`, fluxos com token/ID/login e paginas de obrigado sao `noindex, follow`;
-- LPs de campanha em `/lp/*` sao `noindex, follow`, exceto `/lp/template-gratis`;
-- sitemap inclui somente paginas publicas, canonicas e indexaveis, sem `new Date()` artificial;
-- dados estruturados nao podem conter avaliacoes ficticias;
-- preco em JSON-LD vem de `MICRO_SAAS_PRICE`/`MICRO_SAAS_PRICE_LABEL`;
-- links internos SEO usam `RelatedResumeGuides` com `next/link`, sem self-link e sem inserir navegacao em LPs pagas.
+## 1. Domínio Canônico e Metadados Globais
+
+* **Domínio Canônico Público:** estritamente `https://applin.com.br` (com barra final na raiz: `https://applin.com.br/`).
+* **Domínios Proibidos em Metadados:** NUNCA usar `app.applin.com.br`, subdomínios legados ou URLs com protocolo HTTP.
+* **`metadataBase`:** Centralizado exclusivamente em `src/app/AppRootLayout.tsx`. Nunca duplicar `metadataBase` em `src/app/layout.tsx` ou em layouts de rotas filhas.
+* **Open Graph e Twitter Cards:** Todas as páginas indexáveis emitem `openGraph` completo (`title`, `description`, `url`, `type`, `images`) e `twitter:card: "summary_large_image"`.
+* **Titles e Meta Descriptions:**
+  * Title: manter abaixo de 60 caracteres com a palavra-chave primária à esquerda.
+  * Description: entre 130 e 155 caracteres com gatilho claro de clique (CTR).
+
+---
+
+## 2. Governança de Rastreamento e Indexação (Robots)
+
+* **Páginas Indexáveis (`robots: { index: true, follow: true }`):**
+  * Home institucional/editorial (`/`)
+  * Home do blog (`/blog`) e hubs temáticos (`/blog/curriculo`, `/blog/carreira`, `/blog/emprego`, `/blog/profissoes`, `/blog/mercado-de-trabalho`)
+  * Artigos e notícias publicados (`/blog/[slug]`)
+  * Páginas de autor (`/autor/[author]`) e sua paginação canônica
+  * Páginas de tópicos com densidade suficiente (>= 3 artigos publicados)
+  * Páginas institucionais de transparência (`/politica-editorial`, `/politica-de-correcoes`, `/contato-redacao`, `/termos`, `/privacidade`, `/ajuda`)
+* **Páginas com Noindex Permanente (`robots: { index: false, follow: true }`):**
+  * Rota de busca interna (`/busca?q=...`) para prevenir conteúdo ralo (thin content) e loops de crawl.
+  * Tópicos com menos de 3 artigos (governança de densidade textual em `src/lib/seo/noindex.ts`).
+  * Rotas administrativas ou rascunhos (`/drafts/*`, `/admin/*`).
+
+---
+
+## 3. Dados Estruturados Schema.org (JSON-LD)
+
+Centralizados em `src/components/seo/StructuredData.tsx`. O Applin opera estritamente sob entidades editoriais:
+
+1. **`WebSite` e `Organization`:**
+   * Grafo canônico com IDs estáveis (`#website` e `#organization`).
+   * `SearchAction` apontando para a rota de busca indexável `/busca?q={search_term_string}`.
+2. **`WebPage` / `CollectionPage`:**
+   * Home e hubs utilizam grafos de entidades editoriais (`WebPage`, `CollectionPage`).
+   * **PROIBIDO:** Nós de `SoftwareApplication` e `AggregateOffer` (descontinuados no pivot editorial).
+3. **`BlogPosting` e `NewsArticle`:**
+   * Inclusão de `author` (`Person`), `reviewedBy` (E-E-A-T), `publisher` (`Organization`), `image` (array de capas WebP CDN), `isAccessibleForFree: true`.
+   * Nós complementares automáticos: `HowTo` (quando o artigo possui passos sequenciais ou checklist) e `FAQPage` (quando possui FAQ estruturada).
+4. **`BreadcrumbList`:**
+   * Trilha unificada com paridade 1:1 com o breadcrumb visual: Início &rarr; Hub temático &rarr; Título do Artigo.
+
+---
+
+## 4. Protocolo CDN de Mídia (Regra 12)
+
+* **Zero binários no repositório git:** Nunca comitar imagens (`.webp`, `.png`, `.jpg`) em pastas do repositório.
+* **Entrega via Cloudflare CDN:** Capas e ilustrações são servidas a partir de:
+  `https://cdn.applin.com.br/blog/articles/<slug>/<imagem>.webp`
+* **Google Images SEO:** Todo artigo no catálogo DEVE ter `coverAlt` rico e descritivo em português.
+
+---
+
+## 5. Redirecionamentos 301 e Silos Internos
+
+* **Redirects Permanentes (em `src/lib/seo/redirects.ts` e `next.config.ts`):**
+  * `/servicos` e `/servicos/:path*` &rarr; `/` (pivot editorial)
+  * `/reembolso` &rarr; `/termos`
+  * `/noticias` e `/noticias/:slug*` &rarr; `/blog` e `/blog/:slug*`
+* **Links Internos e Silos:**
+  * No mínimo 5 links internos contextuais em cada artigo apontando para guias correlatos.
+  * Ao final dos artigos, a caixa de recomendação temática direciona o leitor para o Hub do respectivo cluster para reter o usuário e circular PageRank.
