@@ -371,11 +371,11 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
         url: "https://applin.com.br",
       });
       expect(image.license).toBe("https://applin.com.br/termos");
-      expect(image.acquireLicensePage).toBe("https://applin.com.br/#catalogo");
+      expect(image.acquireLicensePage).toBe("https://applin.com.br/termos");
       expect(image.caption).toBeDefined();
     });
 
-    it("generates institutional home structured data with SoftwareApplication and Organization", () => {
+    it("generates institutional home structured data with WebPage, WebSite, and Organization", () => {
       const result = buildInstitutionalHomeStructuredData();
       const graph = result["@graph"] as Array<Record<string, unknown>>;
 
@@ -388,14 +388,12 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(website).toBeDefined();
 
       const app = graph.find((n) => n["@type"] === "SoftwareApplication");
-      expect(app).toBeDefined();
-      expect(app?.name).toContain("Applin");
-      expect(app?.applicationCategory).toBe("BusinessApplication");
+      expect(app).toBeUndefined();
 
       const webpage = graph.find((n) => n["@type"] === "WebPage");
       expect(webpage).toBeDefined();
       expect(webpage?.url).toBe("https://applin.com.br/");
+      expect(webpage?.name).toBe("Applin — Guias Práticos de Currículo e Emprego");
     });
   });
 });
-

@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { BlogPost, BlogPostSlug } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS, getBlogBreadcrumb } from "@/lib/seo/blog";
 import { formatBlogDate } from "@/lib/seo/date";
@@ -13,6 +14,7 @@ import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOf
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
+import { getBlogHubForCluster } from "@/lib/editorial/hubs";
 
 interface BlogArticleLayoutProps {
   post: BlogPost & { slug: BlogPostSlug };
@@ -57,6 +59,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const breadcrumb = getBlogBreadcrumb(post);
   const tocItems = customTocItems ?? getBlogArticleToc(post.articleId);
   const isSensitive = isSensitiveTopic(post);
+  const targetHub = getBlogHubForCluster(post.cluster);
 
   return (
     <article className="blog-layout mx-auto my-6 max-w-6xl px-6 pb-12 pt-8 md:my-10 md:pb-20 md:pt-14">
@@ -188,16 +191,17 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           ) : (
             <section className="rounded-xl border border-primary/20 bg-primary/5 p-6" aria-labelledby="blog-article-cta-title">
               <h2 id="blog-article-cta-title" className="text-xl font-semibold text-foreground">
-                {labels.ctaTitle}
+                Quer aprofundar seus conhecimentos em {targetHub.label}?
               </h2>
               <p className="mt-2 text-base leading-7 text-muted-foreground">
-                {labels.ctaDescription}
+                Confira nossa central temática com modelos práticos, análises de mercado e tutoriais passo a passo preparados pela equipe editorial do Applin.
               </p>
               <Link
-                href={post.commercialTarget}
-                className="mt-4 inline-flex rounded-md bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
+                href={targetHub.path}
+                className="mt-4 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
               >
-                {labels.ctaLabel}
+                Explorar guias de {targetHub.label}
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </section>
           )}
@@ -205,7 +209,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           <aside aria-label="Transparência editorial" className="rounded-lg border border-border/70 bg-muted/40 p-5 text-sm leading-relaxed text-muted-foreground">
             <p className="font-semibold text-foreground mb-1">Nota de transparência editorial</p>
             <p>
-              O portal editorial da Applin publica notícias e guias práticos sobre mercado de trabalho e processos seletivos. A <strong>Applin</strong> é uma empresa de tecnologia que comercializa serviços para elaboração e otimização de currículos. Nossos conteúdos editoriais utilizam inteligência artificial como apoio à pesquisa e síntese, sendo rigorosamente apurados e revisados por humanos antes da publicação. Conheça nossa{" "}
+              O portal editorial da Applin publica notícias, análises e guias práticos sobre mercado de trabalho e processos seletivos. Nossos conteúdos utilizam inteligência artificial como apoio à pesquisa e síntese de dados, sendo rigorosamente apurados e revisados por humanos antes da publicação. Conheça nossa{" "}
               <Link href="/politica-editorial" className="underline hover:text-foreground">
                 Política Editorial
               </Link>, consulte nossa{" "}
