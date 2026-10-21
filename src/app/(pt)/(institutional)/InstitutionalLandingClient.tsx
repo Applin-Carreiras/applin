@@ -5,67 +5,46 @@ import RootHeader from "@/components/layout/RootHeader";
 import BeforeAfterComparison from "@/components/landing/BeforeAfterComparison";
 import FaqSection from "@/components/landing/FaqSection";
 import HeroSection from "@/components/landing/HeroSection";
-import ComoFuncionaSection from "@/components/landing/ComoFuncionaSection";
-import ServicesCatalogFlow from "./servicos/ServicesCatalogFlow";
+import EditorialHubsSection from "@/components/landing/EditorialHubsSection";
 import TestimonialsSection from "@/components/landing/Testimonials";
-import CtaBreakSection from "@/components/landing/CtaBreakSection";
 import TrustSection from "@/components/landing/TrustSection";
 import BlogPreviewSection from "@/components/landing/BlogPreviewSection";
 import FinalCtaSection from "@/components/landing/FinalCtaSection";
 import type { FaqItem } from "@/components/landing/FaqSection";
-import FloatingAction from "@/components/common/FloatingAction";
-import { getWhatsAppUrl } from "@/lib/constants";
 
-const INSTITUTIONAL_FAQ: FaqItem[] = [
+const EDITORIAL_PORTAL_FAQ: FaqItem[] = [
   {
-    question: "Como o Applin ajuda a conseguir mais entrevistas?",
+    question: "O que é o Applin e qual é a sua missão?",
     answer:
-      "A maioria das vagas recebe dezenas de currículos e os recrutadores fazem uma triagem rápida. O Applin organiza suas experiências com clareza, destacando suas principais competências e adequando o currículo aos requisitos que as empresas procuram.",
+      "O Applin é um portal editorial de empregabilidade e carreira que produz guias práticos, análises sobre processos seletivos e tutoriais de formatação de currículo para sistemas de inteligência artificial e triagem automatizada (ATS). Nossa missão é democratizar a informação técnica de alta qualidade para que todo profissional consiga demonstrar seu valor real aos recrutadores.",
   },
   {
-    question: "Preciso entender de tecnologia ou saber formatar no Word?",
+    question: "Como os sistemas de triagem ATS (como a Gupy) avaliam um currículo?",
     answer:
-      "Não. Você não precisa mexer em modelos difíceis ou quebrar a cabeça com formatação. Você apenas envia seus dados ou currículo atual e nós entregamos o material pronto e formatado em PDF e Word.",
+      "Os sistemas ATS (Applicant Tracking Systems) utilizam algoritmos de correspondência semântica e palavras-chave para cruzar as exigências da vaga com as experiências descritas pelo candidato. Elementos como formatação em coluna única, títulos de seção padronizados e métricas quantificáveis de resultados aumentam consideravelmente a compatibilidade e a pontuação do currículo.",
   },
   {
-    question: "Funciona se eu tiver pouca experiência ou trabalho autônomo?",
+    question: "Qual é a metodologia editorial e o processo de apuração dos guias do Applin?",
     answer:
-      "Sim. Se você trabalhou por conta própria, prestou serviços, fez bicos ou está buscando o primeiro emprego, nós estruturamos seu histórico de forma profissional e verdadeira, valorizando tudo o que você já realizou.",
+      "Nossa redação combina pesquisa aprofundada de mercado, fontes oficiais (como CBO, Ministério do Trabalho e IBGE), análise de diretrizes técnicas de ATS e síntese de dados. Todo conteúdo passa por checagem factual e revisão técnica humana antes da publicação, seguindo as diretrizes da nossa Política Editorial.",
   },
   {
-    question: "Como e quando recebo meu currículo pronto?",
+    question: "Como utilizar os modelos e tutoriais do portal na minha candidatura?",
     answer:
-      "A entrega é rápida e digital. Assim que o pagamento for confirmado, os arquivos em PDF e Word (DOCX) chegam direto no seu e-mail e você recebe uma notificação no WhatsApp para baixar e usar na hora.",
+      "Recomendamos explorar os guias da categoria de Currículo para entender a estrutura recomendada para sua área, adaptar suas conquistas com verbos de ação e palavras-chave específicas da vaga desejada, e organizar seu histórico em formatos universais e legíveis por máquina (como PDF padrão ou Word/DOCX).",
   },
   {
-    question: "É uma assinatura mensal com cobrança recorrente?",
+    question: "Como o Applin analisa o impacto da Inteligência Artificial no mercado de trabalho?",
     answer:
-      "Não. O Applin funciona com pagamento único por serviço contratado. Você não paga mensalidade, não fica preso a assinaturas e não tem cobranças automáticas no cartão.",
+      "Monitoramos tendências de contratação, novas exigências de competências técnicas e comportamentais, e as mudanças na dinâmica de seleção entre candidatos e empresas. Nossos artigos na categoria de Mercado de Trabalho trazem análises fundamentadas em dados reais sobre as transformações no emprego.",
   },
   {
-    question: "Meus dados e informações pessoais ficam seguros?",
+    question: "Como entrar em contato com a equipe de redação ou propor pautas?",
     answer:
-      "Sim. Suas informações são tratadas com total sigilo e utilizadas exclusivamente para gerar seus materiais profissionais. Não compartilhamos nem vendemos seus dados para terceiros.",
-  },
-  {
-    question: "E se eu precisar de ajustes no resultado?",
-    answer:
-      "Você recebe o currículo também em formato Word (DOCX), o que permite fazer edições sempre que quiser, além de contar com o suporte da nossa equipe para tirar dúvidas.",
-  },
-  {
-    question: "Posso falar com uma pessoa se tiver dúvidas antes de contratar?",
-    answer:
-      "Sim. Nossa equipe de suporte está disponível pelo WhatsApp para ajudar você a escolher o serviço ideal para o seu momento profissional.",
-  },
-  {
-    question: "Posso solicitar um serviço diretamente pelo WhatsApp?",
-    answer: (
-      <>Sim. Você pode conversar com a Applin, tirar dúvidas, enviar suas informações e receber orientação sobre o serviço mais indicado. <a href={getWhatsAppUrl("services", "Ola! Gostaria de solicitar orientacao sobre um servico.")} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#168c4a] underline underline-offset-2">Falar pelo WhatsApp.</a></>
-    ),
+      "Disponibilizamos canais diretos para envio de sugestões, relatos profissionais e solicitações de checagem através da nossa página de Contato da Redação e da Política de Correções.",
   },
 ];
 
-/** Composição da página de serviços com foco em apresentação, clareza e conversão direta. */
 export default function InstitutionalLandingClient() {
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-background">
@@ -74,42 +53,33 @@ export default function InstitutionalLandingClient() {
       <main id="main-content">
         <HeroSection
           variant="A"
-          landingVersion="institutional_phase_1"
+          landingVersion="editorial_pivot_v1"
           title={
             <>
-              <span className="block">Seu currículo profissional</span>
-              <span className="block">pronto para a vaga que você quer</span>
+              <span className="block">Guias práticos de currículo</span>
+              <span className="block">e aprovação em vagas reais</span>
             </>
           }
-          subtitle="Envie seu currículo ou informações de trabalho e receba uma versão clara, elegante e direcionada para a vaga — sem perder tempo brigando com Word ou Canva."
-          ctaLabel="Escolher serviço e criar currículo"
-          ctaHref="#catalogo"
-          subCta="Entrega rápida por e-mail e WhatsApp • Pagamento único a partir de R$ 15 • Sem assinatura"
-          secondaryLink={{ label: "Como funciona", href: "#como-funciona" }}
+          subtitle="Aprenda a estruturar seu currículo para sistemas de triagem ATS, destacar suas melhores experiências e avançar nos processos seletivos mais disputados do mercado."
+          ctaLabel="Explorar guias e tutoriais"
+          ctaHref="/blog"
+          subCta="Conteúdo editorial independente • Foco em triagem ATS e Gupy • 100% gratuito"
+          secondaryLink={{ label: "Guias para ATS", href: "/blog/curriculo" }}
           showBadge={false}
           backgroundImage="/images/landing/candidates/hero-grupo-profissoes-01.webp"
           centered
         />
 
-        <ServicesCatalogFlow />
-        <ComoFuncionaSection />
+        <EditorialHubsSection />
+        <BlogPreviewSection />
         <BeforeAfterComparison />
         <TestimonialsSection audienceMode="worker-first" />
-        <CtaBreakSection
-          landingVersion="institutional_phase_1"
-          headline="As melhores vagas fecham rápido. Destaque-se na triagem."
-          subline="Tenha um currículo profissional organizado para a vaga que você quer. Pagamento único, sem assinatura."
-          ctaLabel="Quero meu currículo profissional"
-          ctaHref="#catalogo"
-        />
         <TrustSection />
-        <BlogPreviewSection />
-        <FaqSection questions={INSTITUTIONAL_FAQ} />
+        <FaqSection questions={EDITORIAL_PORTAL_FAQ} />
         <FinalCtaSection />
       </main>
 
       <Footer />
-      <FloatingAction />
     </div>
   );
 }

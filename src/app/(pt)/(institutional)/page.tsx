@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import InstitutionalLandingClient from "./InstitutionalLandingClient";
 import StructuredData, { buildInstitutionalHomeStructuredData } from "@/components/seo/StructuredData";
 
-const title = "Applin — Currículo Profissional com IA Aprovado em ATS";
+const title = "Applin — Guias Práticos de Currículo e Emprego";
 const description =
-  "Crie ou otimize seu currículo profissional com inteligência artificial e aprovação em sistemas ATS. Entrega rápida em PDF e Word sem mensalidade.";
+  "Guias práticos, tutoriais de currículo para ATS, análises de mercado de trabalho e dicas reais para você conquistar seu próximo emprego.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://applin.com.br"),

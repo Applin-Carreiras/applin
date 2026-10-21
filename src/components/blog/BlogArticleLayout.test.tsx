@@ -42,13 +42,13 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain("Nota de transparência editorial");
   });
 
-  it("renders standard commercial CTA for normal career and resume articles", () => {
+  it("renders editorial hub recommendation CTA for normal career and resume articles", () => {
     const html = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
 
     expect(html).toContain('id="blog-article-cta-title"');
-    expect(html).toContain(`href="${basePost.commercialTarget}"`);
+    expect(html).toContain('href="/blog/curriculo"');
   });
 
   it("renders contextual support card instead of commercial CTA for sensitive mental health or harassment articles", () => {
