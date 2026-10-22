@@ -26,6 +26,20 @@ describe("leadService", () => {
     });
   });
 
+  describe("getApiUrl and getLeadsApiEndpoint", () => {
+    it("returns api.genildoburgos.tech by default instead of nonexistent api.applin.com.br", async () => {
+      const { getApiUrl } = await import("./leadService");
+      expect(getApiUrl()).toBe("https://api.genildoburgos.tech");
+    });
+
+    it("resolves relative proxy endpoint /api/leads in browser environment", async () => {
+      const { getLeadsApiEndpoint } = await import("./leadService");
+      expect(getLeadsApiEndpoint()).toBe("/api/leads");
+      expect(getLeadsApiEndpoint("/123/enrich")).toBe("/api/leads/123/enrich");
+      expect(getLeadsApiEndpoint("123/whatsapp-click")).toBe("/api/leads/123/whatsapp-click");
+    });
+  });
+
   describe("buildDefaultWhatsAppLink", () => {
     it("generates wa.me link with encoded greeting and name", () => {
       const link = buildDefaultWhatsAppLink({ name: "Carlos Silva" });
@@ -82,7 +96,7 @@ describe("leadService", () => {
       });
 
       expect(global.fetch).toHaveBeenCalledWith(
-        expect.stringContaining("/v1/products/applin/leads"),
+        expect.stringContaining("/api/leads"),
         expect.objectContaining({
           method: "POST",
           headers: expect.objectContaining({
@@ -192,7 +206,7 @@ describe("leadService", () => {
       await syncOfflineLeads();
 
       expect(global.fetch).toHaveBeenCalledWith(
-        expect.stringContaining("/v1/products/applin/leads"),
+        expect.stringContaining("/api/leads"),
         expect.any(Object)
       );
       expect(localStorage.getItem("applin_offline_leads_v1")).toBeNull();

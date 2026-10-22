@@ -10,6 +10,7 @@ import {
   type HasCurrentResume,
   type LeadIntent,
   type LeadSubmissionResult,
+  type SourcePageType,
 } from "@/lib/funnel/leadService";
 
 export interface LeadCaptureCardProps {
@@ -17,6 +18,7 @@ export interface LeadCaptureCardProps {
   layout?: "card" | "inline" | "compact";
   sourceSlug?: string;
   sourceCategory?: string;
+  sourcePageType?: SourcePageType;
   title?: string;
   description?: string;
   className?: string;
@@ -149,6 +151,7 @@ export default function LeadCaptureCard({
   layout = "card",
   sourceSlug,
   sourceCategory,
+  sourcePageType = "blog_article",
   title,
   description,
   className = "",
@@ -211,7 +214,7 @@ export default function LeadCaptureCard({
         phone: payloadPhone,
         leadIntent: "newsletter_alerts",
         sourceSlug,
-        sourcePageType: "blog_article",
+        sourcePageType,
       });
 
       setSubmissionResult(result);
@@ -256,7 +259,7 @@ export default function LeadCaptureCard({
         leadIntent: "resume_kit" as LeadIntent,
         careerMoment,
         sourceSlug,
-        sourcePageType: "blog_article",
+        sourcePageType,
         whatsappOptIn: true,
       });
 

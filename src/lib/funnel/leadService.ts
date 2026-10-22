@@ -93,9 +93,31 @@ interface OfflineQueueItem {
   queuedAt: number;
 }
 
-function getApiUrl(): string {
+export function getApiUrl(): string {
   const url = (process.env.NEXT_PUBLIC_API_URL ?? "").trim().replace(/\/$/, "");
-  return url || "https://api.applin.com.br";
+  return url || "https://api.genildoburgos.tech";
+}
+
+export function getLeadsApiEndpoint(subPath: string = ""): string {
+  const normalized = subPath ? (subPath.startsWith("/") ? subPath : `/${subPath}`) : "";
+
+  // 1. No navegador, utiliza sempre o Route Handler proxy local para eliminar CORS e bloqueios de adblockers
+  if (typeof window !== "undefined") {
+    return `/api/leads${normalized}`;
+  }
+
+  // 2. Em contextos isolados sem navegador (ex: SSR, scripts), recorre à URL configurada ou fallback seguro
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_APP_URL ||
+    process.env.SITE_URL ||
+    ""
+  ).trim().replace(/\/$/, "");
+
+  if (baseUrl) {
+    return `${baseUrl}/api/leads${normalized}`;
+  }
+
+  return `/api/leads${normalized}`;
 }
 
 function getHeaders(): Record<string, string> {
@@ -229,7 +251,7 @@ export async function syncOfflineLeads(): Promise<void> {
       try {
         if (item.type === "capture") {
           const payload = item.data as LeadPayload;
-          const res = await fetch(`${getApiUrl()}/v1/products/applin/leads`, {
+          const res = await fetch(getLeadsApiEndpoint(), {
             method: "POST",
             headers: getHeaders(),
             body: JSON.stringify(payload),
@@ -247,7 +269,7 @@ export async function syncOfflineLeads(): Promise<void> {
             continue;
           }
           const res = await fetch(
-            `${getApiUrl()}/v1/products/applin/leads/${encodeURIComponent(effectiveId)}/enrich`,
+            getLeadsApiEndpoint(`/${encodeURIComponent(effectiveId)}/enrich`),
             {
               method: "PATCH",
               headers: getHeaders(),
@@ -324,7 +346,7 @@ export async function submitLead(
   }
 
   try {
-    const response = await fetch(`${getApiUrl()}/v1/products/applin/leads`, {
+    const response = await fetch(getLeadsApiEndpoint(), {
       method: "POST",
       headers: getHeaders(),
       body: JSON.stringify(mergedPayload),
@@ -411,7 +433,7 @@ export async function enrichLead(
 
   try {
     const response = await fetch(
-      `${getApiUrl()}/v1/products/applin/leads/${encodeURIComponent(leadId)}/enrich`,
+      getLeadsApiEndpoint(`/${encodeURIComponent(leadId)}/enrich`),
       {
         method: "PATCH",
         headers: getHeaders(),
@@ -461,7 +483,7 @@ export async function trackWhatsAppClick(
 
   try {
     const response = await fetch(
-      `${getApiUrl()}/v1/products/applin/leads/${encodeURIComponent(leadId)}/whatsapp-click`,
+      getLeadsApiEndpoint(`/${encodeURIComponent(leadId)}/whatsapp-click`),
       {
         method: "POST",
         headers: getHeaders(),
