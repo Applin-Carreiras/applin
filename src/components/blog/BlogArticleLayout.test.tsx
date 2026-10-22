@@ -80,4 +80,36 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
       html.indexOf("Nota de transparência editorial")
     );
   });
+
+  it("prioritizes HeroAnswer and KeyTakeaways above cover on mobile with order classes (Issue #99)", () => {
+    const postWithTakeaways: BlogPost & { slug: BlogPostSlug } = {
+      ...basePost,
+      heroAnswer: "Resposta rápida utilitária no topo.",
+      keyTakeaways: [
+        "Ponto 1: Formato ATS limpo",
+        "Ponto 2: Dados quantitativos",
+      ],
+    };
+
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout post={postWithTakeaways} Content={DummyContent} />
+    );
+
+    // HeroAnswer visível no topo
+    expect(html).toContain("Resposta rápida utilitária no topo.");
+
+    // KeyTakeaways configurado com prioridade mobile (order-1 sm:order-2)
+    expect(html).toContain("order-1 sm:order-2");
+    expect(html).toContain("Ponto 1: Formato ATS limpo");
+    expect(html).toContain("Ponto 2: Dados quantitativos");
+
+    // Imagem de capa posicionada em order-2 no mobile (order-2 sm:order-1)
+    expect(html).toContain("order-2 sm:order-1");
+
+    // TOC mobile discreto posicionado em order-3
+    expect(html).toContain("order-3 block lg:hidden");
+
+    // Grid desktop preservando TOC lateral
+    expect(html).toContain("hidden lg:block");
+  });
 });

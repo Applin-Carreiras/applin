@@ -1,0 +1,88 @@
+import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createRoot } from "react-dom/client";
+import { act } from "react";
+import BlogTableOfContents from "./BlogTableOfContents";
+
+(globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+const sampleItems = [
+  { id: "secao-1", text: "1. Introdução ao Modelo", level: 2 },
+  { id: "secao-2", text: "2. Formatação para ATS", level: 2 },
+  { id: "subsecao-1", text: "2.1 Dicas Especiais", level: 3 },
+];
+
+describe("BlogTableOfContents (A11y & Mobile Above-The-Fold)", () => {
+  let container: HTMLDivElement | null = null;
+
+  beforeEach(() => {
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    vi.restoreAllMocks();
+  });
+
+  afterEach(() => {
+    if (container && container.parentNode) {
+      container.parentNode.removeChild(container);
+    }
+    container = null;
+  });
+
+  it("returns null when no headings are provided", () => {
+    const html = renderToStaticMarkup(<BlogTableOfContents items={[]} />);
+    expect(html).toBe("");
+  });
+
+  it("renders desktop standard TOC without collapsible button", () => {
+    const html = renderToStaticMarkup(
+      <BlogTableOfContents items={sampleItems} collapsible={false} />
+    );
+
+    expect(html).toContain('aria-label="Índice do artigo"');
+    expect(html).toContain("Neste artigo");
+    expect(html).toContain('href="#secao-1"');
+    expect(html).toContain("1. Introdução ao Modelo");
+    expect(html).toContain("2. Formatação para ATS");
+    expect(html).not.toContain("aria-expanded");
+  });
+
+  it("renders mobile collapsible TOC collapsed by default with discreet footprint", () => {
+    const html = renderToStaticMarkup(
+      <BlogTableOfContents items={sampleItems} collapsible />
+    );
+
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain("Neste artigo");
+    expect(html).not.toContain('href="#secao-1"');
+  });
+
+  it("expands mobile collapsible TOC when clicked and displays heading links", async () => {
+    const root = createRoot(container!);
+    await act(async () => {
+      root.render(<BlogTableOfContents items={sampleItems} collapsible />);
+    });
+
+    const button = container!.querySelector("button") as HTMLButtonElement;
+    expect(button).not.toBeNull();
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    expect(container!.querySelector("ul")).toBeNull();
+
+    act(() => {
+      button.click();
+    });
+
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    expect(container!.querySelector("ul")).not.toBeNull();
+    expect(container!.textContent).toContain("1. Introdução ao Modelo");
+    expect(container!.textContent).toContain("2.1 Dicas Especiais");
+
+    // Fecha novamente no segundo clique
+    act(() => {
+      button.click();
+    });
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    expect(container!.querySelector("ul")).toBeNull();
+
+    root.unmount();
+  });
+});
