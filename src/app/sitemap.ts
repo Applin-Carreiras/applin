@@ -24,6 +24,7 @@ import {
 const siteUrl = "https://applin.com.br";
 
 export const STATIC_PAGE_LAST_MODIFIED: Record<string, string> = {
+  "/recursos-gratuitos": "2026-10-22T00:00:00.000Z",
   "/politica-editorial": "2026-10-21T00:00:00.000Z",
   "/politica-de-correcoes": "2026-09-24T00:00:00.000Z",
   "/quem-somos": "2026-10-15T00:00:00.000Z",
@@ -37,6 +38,7 @@ export const staticRoutes = [
   "",
   "/blog",
   "/blog/recentes",
+  "/recursos-gratuitos",
   "/politica-editorial",
   "/politica-de-correcoes",
   "/contato-redacao",

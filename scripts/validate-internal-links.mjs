@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const root = process.cwd();
@@ -74,6 +74,7 @@ function isRedirect(pathname, redirects) {
 
 function isKnownRoute(pathname, routes, blogSlugs) {
   if (routes.has(pathname)) return true;
+  if (existsSync(join(root, "public", pathname.replace(/^\//, "")))) return true;
   if (/^\/blog\/(?:recentes|carreira|curriculo|emprego|profissoes|mercado-de-trabalho)\/page\/\d+$/.test(pathname)) {
     return true;
   }

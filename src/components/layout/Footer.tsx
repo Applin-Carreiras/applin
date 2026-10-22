@@ -85,6 +85,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
         { label: "Início", href: "/" },
         { label: "Blog", href: "/blog" },
         { label: "Guia de Currículo ATS", href: "/blog/curriculo-ats-o-que-e" },
+        { label: "Modelos e Recursos Gratuitos", href: "/recursos-gratuitos" },
         { label: "Política Editorial", href: "/politica-editorial" },
       ],
     },
