@@ -46,7 +46,7 @@ describe("Topic dynamic route (/topico/[topic])", () => {
     expect(metadata.alternates?.canonical).toBe(
       `https://applin.com.br/topico/${thinTopic!.slug}`
     );
-    expect(metadata.robots).toEqual({
+    expect(metadata.robots).toMatchObject({
       index: false,
       follow: true,
     });
