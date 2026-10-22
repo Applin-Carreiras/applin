@@ -75,7 +75,7 @@ const PILLAR_GUIDES: readonly PillarGuide[] = [
       "Prompts estruturados e simulações para responder com clareza sobre situações desafiadoras, ações e resultados quantificáveis.",
     slug: "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
     coverHorizontal:
-      "https://cdn.applin.com.br/blog/articles/como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego/cover-horizontal.webp",
+      "https://cdn.applin.com.br/blog/articles/como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego/cover-horizontal.jpg",
     coverAlt: "Preparação para entrevistas de emprego com inteligência artificial e método STAR",
     readingTime: "9 min",
   },

@@ -32,7 +32,7 @@ const HUBS_DATA: readonly HubCardData[] = [
     badge: "Desenvolvimento",
     description: "Transição profissional, primeiro emprego, estágio e estratégias para crescer na sua área de atuação.",
     topics: ["Primeiro emprego", "Transição", "Plano de carreira"],
-    coverImage: "https://cdn.applin.com.br/blog/articles/career-transition-guide/cover-horizontal.webp",
+    coverImage: "https://cdn.applin.com.br/blog/articles/career-change-resume/cover-horizontal.webp",
     coverAlt: "Estratégias de planejamento de carreira e transição profissional",
   },
   {
@@ -62,7 +62,7 @@ const HUBS_DATA: readonly HubCardData[] = [
     badge: "Tendências",
     description: "Análises de contratação, impacto da inteligência artificial, dados de vagas e direitos trabalhistas.",
     topics: ["Impacto da IA", "Direitos CLT", "Tendências"],
-    coverImage: "https://cdn.applin.com.br/blog/articles/ai-labor-market-impact-2026/cover-horizontal.webp",
+    coverImage: "https://cdn.applin.com.br/blog/articles/ai-resume-writing/cover-horizontal.webp",
     coverAlt: "Tendências e transformações no mercado de trabalho brasileiro",
   },
 ];
