@@ -223,7 +223,7 @@ export default function Footer({ hideEditorialLinks = false }: FooterProps) {
         {/* Editorial transparency disclosure — shown only on blog/noticias routes */}
         {!shouldHideEditorialLinks && (
           <p className="mx-auto max-w-7xl px-4 pb-4 text-center text-xs leading-relaxed sm:px-6 lg:px-8" style={{ color: COLORS.footerMuted }}>
-            O Applin Notícias &amp; Blog é um portal editorial mantido pela <strong>Applin</strong>, que comercializa serviços de currículo. Nossos conteúdos utilizam IA como ferramenta de apoio e passam por revisão humana. Conheça nossa{" "}
+            O portal editorial e blog da Applin é mantido pela <strong>Applin</strong>, empresa de tecnologia que comercializa serviços de elaboração e otimização de currículo com inteligência artificial. Nossos conteúdos utilizam IA exclusivamente como ferramenta auxiliar e passam por rigorosa apuração e revisão humana. Conheça nossa{" "}
             <Link href="/politica-editorial" className="underline hover:text-foreground" style={{ color: COLORS.footerText }}>
               Política Editorial
             </Link>.

@@ -22,7 +22,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
     name: "Genildo Burgos",
     type: "Person",
     jobTitle: "Editor Responsável e Desenvolvedor",
-    bio: "Genildo Burgos é desenvolvedor de software, pesquisador de produto e especialista em tecnologia de recrutamento. Com forte atuação em engenharia de software e análise de sistemas ATS, busca democratizar o acesso à informação sobre o mercado de trabalho e concursos públicos.",
+    bio: "Genildo Burgos é desenvolvedor de software, pesquisador de produto e especialista em tecnologia de recrutamento. Com forte atuação em engenharia de software e análise de sistemas ATS, busca democratizar o acesso à informação sobre o mercado de trabalho e processos seletivos.",
     metaDescription: "Artigos e guias de Genildo Burgos sobre tecnologia de recrutamento, sistemas ATS e estratégias comprovadas para criar currículos aprovados no mercado.",
     shortBio: "Criador do Applin e especialista em tecnologia de recrutamento e sistemas ATS.",
     image: `${SITE_URL}/testimonials/prova-applin/Genildo-Burgos-Analista-De-Automacao.png`,
@@ -32,7 +32,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
     ],
     knowsAbout: [
       "Recrutamento e Seleção",
-      "Concursos Públicos",
+      "Processos Seletivos",
       "Triagem de Currículos e ATS",
       "Tecnologia e Engenharia de Software",
     ],
@@ -59,7 +59,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
       "Currículo",
       "Empregabilidade",
       "Mercado de trabalho",
-      "Concursos públicos",
+      "Processos seletivos",
     ],
     socialLinks: [
       { label: "Site", href: "https://applin.com.br" },
