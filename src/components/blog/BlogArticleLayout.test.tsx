@@ -27,7 +27,26 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
       <BlogArticleLayout post={postWithReviewer} Content={DummyContent} />
     );
 
-    expect(html).toContain("Revisado por Genildo Burgos");
+    expect(html).toContain("Revisado por");
+    expect(html).toContain("Genildo Burgos");
+    expect(html).toContain("22 de setembro de 2026");
+  });
+
+  it("displays the sober and prominent human technical review seal with reviewer, specialty and date", () => {
+    const postWithReviewer = {
+      ...basePost,
+      reviewerName: "Genildo Burgos",
+      reviewedAt: "2026-09-22T14:00:00Z",
+    };
+
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout post={postWithReviewer} Content={DummyContent} />
+    );
+
+    expect(html).toContain("✓");
+    expect(html).toContain("Revisado por");
+    expect(html).toContain("Genildo Burgos");
+    expect(html).toContain("Especialista em Sistemas ATS e Recrutamento Corporativo");
     expect(html).toContain("22 de setembro de 2026");
   });
 

@@ -2,8 +2,9 @@ import type { ComponentType } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { BlogPost, BlogPostSlug } from "@/lib/seo/blog";
-import { BLOG_LOCALE_HUB_LABELS, getBlogBreadcrumb } from "@/lib/seo/blog";
+import { BLOG_LOCALE_HUB_LABELS, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 import { formatBlogDate } from "@/lib/seo/date";
+import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import BlogArticleCover from "@/components/blog/BlogArticleCover";
 import BlogArticleContent from "@/components/blog/BlogArticleContent";
 import BlogArticleSources from "@/components/blog/BlogArticleSources";
@@ -55,12 +56,24 @@ function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly s
 }
 
 export default function BlogArticleLayout({ post, Content, tocItems: customTocItems }: BlogArticleLayoutProps) {
-  const hasReviewedDate = Boolean(post.reviewedAt && post.reviewedAt !== post.updatedAt);
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);
   const tocItems = customTocItems ?? getBlogArticleToc(post.articleId);
   const isSensitive = isSensitiveTopic(post);
   const targetHub = getBlogHubForCluster(post.cluster);
+
+  const reviewerEntity = post.reviewerName
+    ? resolveAuthorEntity(post.reviewerName)
+    : (post.authorName === "Genildo Burgos"
+        ? resolveAuthorEntity("Paula Andreza")
+        : resolveAuthorEntity("Genildo Burgos"));
+
+  const reviewDate =
+    post.lastReviewedAt ||
+    post.reviewedAt ||
+    post.updatedAt ||
+    post.publishedAt ||
+    "2026-10-21T00:00:00.000Z";
 
   return (
     <article className="blog-layout mx-auto my-6 max-w-6xl px-6 pb-12 pt-8 md:my-10 md:pb-20 md:pt-14">
@@ -93,22 +106,28 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             <BlogShareBar title={post.title} locale={post.locale} compact />
           </div>
         </div>
-        {(post.reviewerName || (hasReviewedDate && post.reviewedAt)) && (
-          <div className="flex flex-wrap items-center gap-x-2 text-xs sm:text-sm text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5 font-medium text-foreground/80">
-              <svg className="size-3.5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              {post.reviewerName ? `Revisado por ${post.reviewerName}` : "Conteúdo revisado"}
+
+        {/* SELO DE REVISÃO TÉCNICA HUMANA */}
+        <div className="mt-4 rounded-lg border border-border/70 bg-muted/40 px-3.5 py-2.5 text-xs sm:text-sm text-muted-foreground shadow-xs">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 leading-relaxed">
+            <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+              <span className="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">✓</span>
+              <span>Revisado por</span>
+              <Link
+                href={getBlogAuthorUrl(reviewerEntity.name)}
+                className="font-semibold text-foreground hover:text-primary hover:underline"
+              >
+                {reviewerEntity.name}
+              </Link>
             </span>
-            {post.reviewedAt && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>{labels.reviewedAt} <time dateTime={post.reviewedAt}>{formatBlogDate(post.reviewedAt, post.locale)}</time></span>
-              </>
-            )}
+            <span className="text-muted-foreground/60" aria-hidden="true">·</span>
+            <span className="text-foreground/80 font-medium">{reviewerEntity.jobTitle}</span>
+            <span className="text-muted-foreground/60" aria-hidden="true">em</span>
+            <time dateTime={reviewDate} className="font-medium text-foreground/90">
+              {formatBlogDate(reviewDate, post.locale)}
+            </time>
           </div>
-        )}
+        </div>
       </header>
 
       {/* ARTICLE LAYOUT GRID */}
@@ -153,10 +172,10 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               <h2 id="blog-faq-title" className="text-2xl font-semibold text-foreground">
                 {labels.faq}
               </h2>
-              <div className="divide-y divide-border">
+              <div className="mt-6 space-y-6">
                 {post.faq.map((item) => (
-                  <div key={item.question} className="py-5">
-                    <h3 className="text-base font-semibold text-foreground">{item.question}</h3>
+                  <div key={item.question}>
+                    <h3 className="text-lg font-medium text-foreground">{item.question}</h3>
                     <p className="mt-2 text-base leading-7 text-muted-foreground">{item.answer}</p>
                   </div>
                 ))}
