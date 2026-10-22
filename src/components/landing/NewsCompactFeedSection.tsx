@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Newspaper } from "lucide-react";
 import type { BlogRegistryPost } from "@/lib/editorial/registry";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import { formatEditorialDate } from "@/lib/editorial/formatDate";
 import { getBlogPostUrl, getBlogAuthorUrl } from "@/lib/seo/blog";
+import { getBlurPlaceholder } from "@/lib/editorial/media";
 
 interface NewsCompactFeedProps {
   articles?: readonly BlogRegistryPost[];
@@ -42,7 +44,7 @@ export default function NewsCompactFeedSection({ articles }: NewsCompactFeedProp
             >
               Últimas notícias e análises de mercado
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+            <p className="mt-2 text-sm text-muted-foreground sm:text-base max-w-2xl">
               Apurações sobre IA em processos seletivos, tendências salariais e transformações no recrutamento.
             </p>
           </div>
@@ -60,49 +62,76 @@ export default function NewsCompactFeedSection({ articles }: NewsCompactFeedProp
           {combined.map((article) => {
             const isNews = article.type === "news";
             const dateStr = formatEditorialDate(article.publishedAt || article.updatedAt, "short");
+            const altText =
+              article.media?.coverAlt ||
+              (article.title ? `Capa de: ${article.title}` : "Capa do artigo");
+
             return (
               <article
                 key={article.articleId}
-                className="group flex flex-col justify-between rounded-xl border border-border bg-card p-6 shadow-xs transition-all hover:border-primary/40 hover:shadow-sm"
+                className="group flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-card shadow-xs transition-all hover:border-primary/40 hover:shadow-sm"
               >
                 <div>
-                  <div className="mb-3 flex flex-wrap items-center gap-2">
-                    <span
-                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
-                        isNews
-                          ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
-                          : "bg-primary/10 text-primary"
-                      }`}
-                    >
-                      {isNews ? "Notícia" : article.category || "Análise"}
-                    </span>
-                    {article.readingTime && (
-                      <span className="text-xs text-muted-foreground">
-                        {article.readingTime} de leitura
-                      </span>
-                    )}
-                    {dateStr && (
-                      <span className="text-xs text-muted-foreground">
-                        • {dateStr}
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="text-lg font-bold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
+                  {/* Capa Obrigatória em Proporção 16:9 / 40:21 */}
+                  {article.media?.coverHorizontal && (
                     <Link
                       href={getBlogPostUrl(article)}
-                      className="focus-visible:outline-none focus-visible:underline"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                      className="block overflow-hidden bg-muted/40"
                     >
-                      {article.title}
+                      <Image
+                        src={article.media.coverHorizontal}
+                        alt={altText}
+                        width={640}
+                        height={336}
+                        placeholder="blur"
+                        blurDataURL={getBlurPlaceholder(article.media.blurDataURL)}
+                        className="aspect-[40/21] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        sizes="(min-width: 768px) 50vw, 100vw"
+                      />
                     </Link>
-                  </h3>
+                  )}
 
-                  <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-                    {article.excerpt}
-                  </p>
+                  <div className="p-6">
+                    <div className="mb-3 flex flex-wrap items-center gap-2">
+                      <span
+                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
+                          isNews
+                            ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
+                            : "bg-primary/10 text-primary"
+                        }`}
+                      >
+                        {isNews ? "Notícia" : article.category || "Análise"}
+                      </span>
+                      {article.readingTime && (
+                        <span className="text-xs text-muted-foreground">
+                          {article.readingTime} de leitura
+                        </span>
+                      )}
+                      {dateStr && (
+                        <span className="text-xs text-muted-foreground">
+                          • {dateStr}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="text-lg font-bold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors sm:text-xl">
+                      <Link
+                        href={getBlogPostUrl(article)}
+                        className="focus-visible:outline-none focus-visible:underline"
+                      >
+                        {article.title}
+                      </Link>
+                    </h3>
+
+                    <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                      {article.excerpt}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-border/60 pt-4 text-xs text-muted-foreground">
+                <div className="flex items-center justify-between border-t border-border/60 p-6 pt-4 text-xs text-muted-foreground">
                   <span>
                     Por{" "}
                     <Link

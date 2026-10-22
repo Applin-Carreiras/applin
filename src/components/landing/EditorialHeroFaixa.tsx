@@ -46,7 +46,7 @@ export default function EditorialHeroFaixa({
           </p>
         </div>
 
-        {/* 1 Destaque Principal + 2 Secundárias */}
+        {/* 1 Destaque Principal + 2 Secundárias com Capas Obrigatórias */}
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(320px,1.2fr)]">
           {/* Matéria Principal */}
           <article className="overflow-hidden rounded-xl border border-border bg-card shadow-xs transition-all hover:border-primary/40 hover:shadow-sm">
@@ -113,7 +113,7 @@ export default function EditorialHeroFaixa({
             </div>
           </article>
 
-          {/* 2 Matérias Secundárias */}
+          {/* 2 Matérias Secundárias com Capa Obrigatória */}
           <div className="flex flex-col gap-6">
             <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
               Leituras Recomendadas
@@ -126,30 +126,52 @@ export default function EditorialHeroFaixa({
               return (
                 <article
                   key={article.articleId}
-                  className="group flex flex-col justify-between rounded-xl border border-border bg-card p-6 shadow-xs transition-all hover:border-primary/40 hover:shadow-sm"
+                  className="group flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-card shadow-xs transition-all hover:border-primary/40 hover:shadow-sm"
                 >
                   <div>
-                    <div className="mb-2 flex items-center gap-2">
-                      <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                        {article.category}
-                      </span>
-                      {article.readingTime && (
-                        <span className="text-xs text-muted-foreground">
-                          • {article.readingTime}
+                    {article.media?.coverHorizontal && (
+                      <Link
+                        href={getBlogPostUrl(article)}
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        className="block overflow-hidden"
+                      >
+                        <Image
+                          src={article.media.coverHorizontal}
+                          alt={article.media.coverAlt || article.title}
+                          width={640}
+                          height={336}
+                          placeholder="blur"
+                          blurDataURL={getBlurPlaceholder(article.media.blurDataURL)}
+                          className="aspect-[40/21] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                          sizes="(min-width: 1024px) 30vw, 100vw"
+                        />
+                      </Link>
+                    )}
+
+                    <div className="p-5 sm:p-6">
+                      <div className="mb-2 flex items-center gap-2">
+                        <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary">
+                          {article.category}
                         </span>
-                      )}
+                        {article.readingTime && (
+                          <span className="text-xs text-muted-foreground">
+                            • {article.readingTime}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="text-lg font-bold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
+                        <Link href={getBlogPostUrl(article)}>{article.title}</Link>
+                      </h3>
+
+                      <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                        {article.excerpt}
+                      </p>
                     </div>
-
-                    <h3 className="text-lg font-bold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
-                      <Link href={getBlogPostUrl(article)}>{article.title}</Link>
-                    </h3>
-
-                    <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-                      {article.excerpt}
-                    </p>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-border/60 pt-4 text-xs text-muted-foreground">
+                  <div className="flex items-center justify-between border-t border-border/60 p-5 pt-4 text-xs text-muted-foreground sm:px-6">
                     <span>
                       Por{" "}
                       <Link

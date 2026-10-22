@@ -117,6 +117,21 @@ function main() {
           console.error(`[ERROR] Artigo publicado '${articleId}' não possui editorial.primaryKeyword no manifest.`);
           hasError = true;
         }
+
+        if (!manifest.media?.coverHorizontal || typeof manifest.media.coverHorizontal !== 'string' || !manifest.media.coverHorizontal.trim()) {
+          console.error(`[ERROR] Artigo publicado '${articleId}' não possui capa horizontal obrigatória ('media.coverHorizontal').`);
+          hasError = true;
+        }
+
+        if (!manifest.media?.coverSquare || typeof manifest.media.coverSquare !== 'string' || !manifest.media.coverSquare.trim()) {
+          console.error(`[ERROR] Artigo publicado '${articleId}' não possui capa quadrada obrigatória ('media.coverSquare').`);
+          hasError = true;
+        }
+
+        if (!manifest.media?.coverAlt || typeof manifest.media.coverAlt !== 'string' || !manifest.media.coverAlt.trim()) {
+          console.error(`[ERROR] Artigo publicado '${articleId}' não possui texto alternativo de capa obrigatório ('media.coverAlt').`);
+          hasError = true;
+        }
       }
 
       if (contentRole === 'satellite' && parentPillarId && !allArticleIds.has(parentPillarId)) {
