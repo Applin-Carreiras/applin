@@ -5,6 +5,7 @@ import BlogArchiveGrid from "@/components/blog/BlogArchiveGrid";
 import BlogHubClusterSection from "@/components/blog/BlogHubClusterSection";
 import BlogHubFaq from "@/components/blog/BlogHubFaq";
 import BlogPaginationNav from "@/components/blog/BlogPaginationNav";
+import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import StructuredData from "@/components/seo/StructuredData";
 import { BLOG_HUB_BY_ID, CLUSTER_TO_HUB, resolveArticleCluster, type BlogHubId } from "@/lib/editorial/hubs";
 import { BLOG_HUB_FAQ } from "@/lib/editorial/hubFaq";
@@ -148,6 +149,14 @@ export async function BlogEditorialHubPage({ id }: { id: BlogHubId }) {
           basePath={hub.path}
         />
       )}
+      <div className="my-8">
+        <LeadCaptureCard
+          variant="resume_kit"
+          sourcePageType="blog_hub"
+          sourceCategory={hub.title}
+          sourceSlug={`hub-${id}`}
+        />
+      </div>
       <BlogHubFaq items={faqItems} />
     </div>
   </>;

@@ -7,6 +7,7 @@ import NewsCompactFeedSection from "@/components/landing/NewsCompactFeedSection"
 import HowWeReportSection from "@/components/landing/HowWeReportSection";
 import EditorialHubsSection from "@/components/landing/EditorialHubsSection";
 import EditorialClosingSection from "@/components/landing/EditorialClosingSection";
+import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import type { FaqItem } from "@/components/landing/FaqSection";
 
@@ -94,6 +95,19 @@ export default function InstitutionalLandingClient({
 
       {/* Faixa 6: Vitrines temáticas dos 5 Hubs (Currículo, Carreira, Emprego, Profissões, Mercado) */}
       <EditorialHubsSection />
+
+      {/* Captura de Leads / Modelo Harvard */}
+      <section
+        id="captura-modelo-harvard"
+        aria-label="Modelo de Currículo Profissional Padrão Harvard"
+        className="container mx-auto max-w-screen-xl px-4 py-8 sm:px-8"
+      >
+        <LeadCaptureCard
+          variant="resume_kit"
+          sourcePageType="blog_home"
+          sourceSlug="home-editorial"
+        />
+      </section>
 
       {/* Faixa 7: Bloco de encerramento sóbrio com link para Central de Ajuda e Contato da Redação */}
       <EditorialClosingSection faqQuestions={EDITORIAL_PORTAL_FAQ} />
