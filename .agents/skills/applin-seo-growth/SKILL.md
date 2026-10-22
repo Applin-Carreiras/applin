@@ -1,6 +1,6 @@
 ---
 name: applin-seo-growth
-description: Especificação proprietária de crescimento orgânico e SEO editorial do Applin. Implementa os 9 módulos essenciais de aquisição (intenção comercial, patterns escaláveis, 9 tipos de páginas, SERPs vencíveis, anti-canibalização estrita via GSC, top 3 + diferencial único, templates Next.js com Diff Gate, cadência editorial controlada e poda/reapontamento/silos) utilizando a infraestrutura multi-MCP nativa (openseo, gsc, gb, playwright e db-vps) e os validadores de CI do portal.
+description: Especificação proprietária de crescimento orgânico e SEO editorial do Applin. Implementa os 9 módulos essenciais de aquisição (intenção prática, patterns escaláveis, 9 tipos de páginas, SERPs vencíveis, anti-canibalização estrita via GSC, top 3 + diferencial único, templates Next.js com Diff Gate, cadência editorial controlada e poda/reapontamento/silos) utilizando a infraestrutura multi-MCP nativa (openseo, gsc, gb, playwright e db-vps) e os validadores de CI do portal.
 ---
 
 # Applin Editorial & SEO Growth Engine (Multi-MCP Spec)
@@ -59,36 +59,36 @@ flowchart LR
 
 ## 2. A Especificação dos 9 Módulos do Applin
 
-### Módulo 1: Intenção Comercial com Cartão na Mão (Anti-Ego Traffic)
-- **O que rejeitar:** Tráfego puramente informacional e acadêmico (*"o que é RH"*, *"origem do recrutamento"*). Traz impressões vazias no Search Console, eleva custo de crawl e converte zero usuários nos produtos de carreira.
-- **O que priorizar:** Consultas com forte intenção de ação imediata ou contratação de serviço:
+### Módulo 1: Intenção Alta de Ação e Solução Real (Anti-Ego Traffic)
+- **O que rejeitar:** Tráfego puramente informacional enciclopédico (*"o que é RH"*, *"origem do recrutamento"*). Traz impressões vazias no Search Console, eleva custo de crawl e gera alta taxa de rejeição.
+- **O que priorizar:** Consultas com forte intenção prática, solução de problemas reais e alta retenção:
   - *"modelo de currículo para primeiro emprego pronto"*
   - *"como formatar currículo para passar na gupy"*
-  - *"gerador de currículo ats com inteligência artificial"*
-  - *"alternativa ao canva para currículo compatível com ats"*
-- **Validação de Intenção via `openseo`:** Executar `research_keywords` e `get_keyword_metrics`. Se o top 3 da SERP retornado por `get_serp_results` for dominado por páginas de dicionário/Wikipédia, a pauta é descartada. Se contiver ferramentas interativas, modelos para download, simuladores ou serviços, é prioridade máxima.
+  - *"estrutura de currículo compatível com ats"*
+  - *"alternativa ao canva para currículo sem erro de parsing"*
+- **Validação de Intenção via `openseo`:** Executar `research_keywords` e `get_keyword_metrics`. Se o top 3 da SERP retornado por `get_serp_results` for dominado por páginas de dicionário/Wikipédia, a pauta é descartada. Se contiver tutoriais práticos, templates, checklists ou guias aprofundados, é prioridade máxima.
 
 ### Módulo 2: Padrões Escaláveis (Patterns) de Empregabilidade
-Não criar artigos soltos. Estruturar a aquisição em matrizes programáticas onde uma variável muda mantendo a mesma intenção comercial:
+Não criar artigos soltos. Estruturar a aquisição em matrizes programáticas onde uma variável muda mantendo a mesma intenção prática:
 1. `[Modelo de Currículo] para [Profissão / Cargo]` *(ex: Desenvolvedor Júnior, Advogado, Enfermeiro, Jovem Aprendiz)*.
-2. `[Concorrente] vs Applin` ou `Alternativa ao [Zety / Canva / Vagas.com]`.
+2. `[Ferramenta Legada] vs ATS` ou `Alternativa ao [Zety / Canva / Word] para ATS`.
 3. `Como passar na entrevista da [Empresa / Plataforma ATS: Gupy / Kenoby / Workable]`.
 4. `Habilidades e palavras-chave para currículo de [Área de Atuação]`.
 
 ### Módulo 3: Matriz dos 9 Tipos de Página do Applin (Ordem Estrita de Produção)
-A produção deve seguir rigorosamente a ordem abaixo (da maior taxa de conversão comercial para a menor):
+A produção deve priorizar páginas com maior potencial de retenção e resolução de dores do usuário:
 
 | Ordem | Tipo de Página | Exemplo no Applin | Justificativa de Prioridade |
 |:---:|---|---|---|
-| **1** | **Páginas de Alternativa** | *Alternativa ao Zety*, *Alternativa ao Canva para ATS* | Máxima intenção de troca. O incumbente não cria páginas para ajudar o usuário a sair dele. |
-| **2** | **Páginas de Comparação** | *Applin vs Zety*, *PDF vs Word para leitura em ATS* | Decisão de compra imediata. Transparência nos pontos fortes e fracos constrói credibilidade. |
-| **3** | **Páginas de Compatibilidade / Integração** | *Currículo formatado para Gupy*, *Como exportar para LinkedIn* | Empresta o volume de busca das maiores plataformas de vagas do país. |
-| **4** | **Páginas de Restrição** | *Gerador de currículo sem cadastro de cartão*, *Modelo ATS leve* | Filtros binários que atraem usuários frustrados com paywalls abusivos. |
-| **5** | **Páginas de Preço** | *Quanto custa revisão profissional de currículo*, *Preço de kit ATS* | O usuário já decidiu comprar e está cotando valores. |
-| **6** | **Páginas de Caso de Uso** | *Currículo para transição de carreira*, *Currículo para retorno 50+* | Atende momentos de vida específicos e gera forte conexão emocional. |
-| **7** | **Páginas de Problema** | *Meu currículo é rejeitado na Gupy*, *Objetivo para quem não tem experiência* | Resolve o bloqueio imediato do candidato antes dele conhecer a plataforma. |
-| **8** | **Páginas de Funcionalidade** | *Pontuação de compatibilidade com a vaga por IA*, *Otimizador de cartas* | Atrai usuários que já buscam a tecnologia específica que oferecemos. |
-| **9** | **Páginas por Nível de Experiência** | *Currículo Estágio*, *Currículo Executivo / Diretoria* | Segmentação por senioridade. |
+| **1** | **Páginas de Alternativa** | *Alternativa ao Zety*, *Alternativa ao Canva para ATS* | Alta intenção de busca. Usuários procurando formatos livres de erro de parsing. |
+| **2** | **Páginas de Comparação** | *Applin vs Modelos Tradicionais*, *PDF vs Word para leitura em ATS* | Decisão informada. Transparência técnica constrói autoridade de marca. |
+| **3** | **Páginas de Compatibilidade / ATS** | *Currículo formatado para Gupy*, *Como exportar para LinkedIn* | Empresta o volume de busca das maiores plataformas de recrutamento. |
+| **4** | **Páginas de Restrição / Acesso Livre** | *Modelos de currículo sem cadastro*, *Templates ATS limpos* | Atrai usuários frustrados com paywalls abusivos da concorrência. |
+| **5** | **Páginas de Salário e Mercado** | *Quanto ganha desenvolvedor júnior*, *Faixa salarial operador de caixa CBO* | Alta demanda por dados reais de remuneração e atrai tráfego qualificado de contratação. |
+| **6** | **Páginas de Caso de Uso** | *Currículo para transição de carreira*, *Currículo para retorno 50+* | Atende momentos de vida específicos e gera forte conexão editorial. |
+| **7** | **Páginas de Problema** | *Meu currículo é rejeitado na Gupy*, *Objetivo para quem não tem experiência* | Resolve o bloqueio imediato do candidato antes dele desanimar na busca. |
+| **8** | **Páginas de Métricas e ATS** | *Como sistemas ATS calculam score de aderência*, *Taxa de aprovação na Gupy* | Atrai usuários que buscam decifrar o funcionamento técnico dos robôs de RH. |
+| **9** | **Páginas por Nível de Experiência** | *Currículo Estágio*, *Currículo Executivo / Diretoria* | Segmentação por senioridade e momento profissional. |
 
 ### Módulo 4: SERPs Vencíveis e Autoridade Realista
 - **Anti-Head-Term:** É proibido tentar disputar termos genéricos (*"currículo"*, *"empregos"*) enquanto o domínio consolida autoridade.
@@ -107,10 +107,9 @@ Antes de criar qualquer slug ou manifest:
 ### Módulo 6: Top 3 + 1 Diferencial Único Proprietário (Spam Defense)
 Em conformidade com as diretrizes contra *Scaled Content Abuse* do Google:
 - Analisar as páginas top 3 na SERP via `openseo:get_serp_results` ou `gb:analyze_applin_serp_competitor_gap`.
-- **Exigência Inegociável no Applin:** Toda nova página DEVE conter **pelo menos 1 componente interativo ou dado exclusivo do produto**:
-  - Simulador de pontuação de compatibilidade ATS (*widget de teste de currículo*).
-  - Tabela ou calculadora de dados salariais reais do mercado brasileiro.
-  - Checklist interativo de checagem pré-candidatura.
+- **Exigência Inegociável no Applin:** Toda nova página DEVE conter **pelo menos 1 componente interativo ou dado exclusivo**:
+  - Tabela comparativa ou dados salariais reais do mercado brasileiro (CBO/MTE/IBGE).
+  - Checklist estruturado de checagem pré-candidatura para ATS.
   - Exemplos práticos reais de antes/depois de currículos com aprovação comprovada.
 - **Se a página for puramente texto opinativo/reescrita de concorrentes, o build deve ser barrado.**
 
@@ -123,7 +122,7 @@ Todo conteúdo editorial segue os contratos do Applin (`src/lib/editorial/config
 * Slugs estritamente em português (Regra 14): minúsculos, separados por hífen.
 * No mínimo 5 links internos contextuais inseridos no corpo do texto de artigos correlatos já existentes.
 * Bloqueio rigoroso de jargões de IA proibidos no linter (`scripts/validate-blog-articles.mjs` - `BANNED_AI_PATTERNS`).
-* Schema.org padronizado (`StructuredData.tsx`): `Article`, `BreadcrumbList`, `FAQPage`.
+* Schema.org padronizado (`StructuredData.tsx`): `Article`, `BreadcrumbList`, `FAQPage`, `HowTo`.
 
 #### 2. O DIFF GATE (Proteção de Componentes):
 Ao atualizar qualquer página existente, o agente deve gerar um relatório comparativo listando:
@@ -165,18 +164,18 @@ O tráfego de busca por IA (ChatGPT Search, Perplexity, Gemini) não depende de 
 
 ## 4. Comandos e Sub-Rotinas Operacionais
 
-### 1. `money-keywords` (Mapeamento de Oportunidades Comerciais)
+### 1. `high-intent-keywords` (Mapeamento de Oportunidades Editoriais)
 1. Chamar `openseo:research_keywords` e `openseo:get_keyword_metrics`.
 2. Cruzar com `gsc:quick_wins` e `gb:get_seo_opportunities`.
-3. Filtrar oportunidades que se encaixam nos 9 tipos de página comerciais do Applin.
+3. Filtrar oportunidades que se encaixam nos 9 tipos de página do Applin.
 4. Mapear o padrão escalável (`[Pattern]`).
-5. Exportar para `docs/seo/oportunidades-comerciais.md` com volume real do OpenSEO/GSC.
+5. Exportar para `docs/seo/oportunidades-editoriais.md` com volume real do OpenSEO/GSC.
 
 ### 2. `page-brief` (Briefing com Checagem de Canibalização e SERP ao Vivo)
 1. Rodar `gsc:cannibalization_check` para a keyword alvo.
 2. Se já existir URL posicionada, travar criação e emitir plano de otimização da URL existente.
 3. Chamar `openseo:get_serp_results` e `gb:analyze_applin_serp_competitor_gap` para analisar os 3 primeiros colocados.
-4. Definir o **diferencial único obrigatório** (widget, simulador, dados proprietários).
+4. Definir o **diferencial único obrigatório** (dados CBO/MTE, comparativos práticos, checklist).
 5. Gerar o brief em `docs/seo/briefs/<slug-pt-br>.md`.
 
 ### 3. `ship-page` (Redação, Mídia CDN e Publicação via Headless CMS)
@@ -196,7 +195,7 @@ O tráfego de busca por IA (ChatGPT Search, Perplexity, Gemini) não depende de 
    - Posição estável e queda de CTR: demanda novo `<title>` magnético ou indica presença de AI Overview.
 4. Páginas que subiram impressões recentemente: priorizar para otimização de CTR imediata.
 5. Páginas alteradas há menos de 60 dias: rotular como "EM OBSERVAÇÃO" (não alterar antes de 60 dias).
-6. Gerar relatório resumido com 5 ações táticas de alto valor comercial.
+6. Gerar relatório resumido com 5 ações táticas de alto valor editorial.
 
 ---
 

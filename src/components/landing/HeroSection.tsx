@@ -6,7 +6,6 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 import { useSafeTranslation } from "@/hooks/useSafeTranslation";
-import { getWhatsAppUrl } from "@/lib/constants";
 
 interface HeroSectionProps {
   variant: "A" | "B";
@@ -28,8 +27,8 @@ export default function HeroSection({
   landingVersion,
   title = "Adapte seu currículo para cada vaga.",
   subtitle = "Cole a vaga, envie seu currículo e receba uma versão com as experiências mais relevantes priorizadas.",
-  ctaLabel,
-  ctaHref,
+  ctaLabel = "Explorar guias gratuitos",
+  ctaHref = "/blog",
   subCta,
   secondaryLink,
   backgroundImage,
@@ -83,32 +82,24 @@ export default function HeroSection({
               size="lg"
               className="h-12 min-w-56 bg-[#fbbd08] px-6 text-sm font-bold text-[#071427] transition-all hover:bg-[#f6b600] hover:brightness-100"
             >
-              <a href={ctaHref || "/servicos"} onClick={handlePrimaryCtaClick}>
-                {ctaLabel || "Criar meu currículo grátis"}
+              <Link href={ctaHref} onClick={handlePrimaryCtaClick}>
+                {ctaLabel}
                 <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
+              </Link>
             </Button>
-
-            <a href={getWhatsAppUrl("hero", "Ola! Vi o site da Applin e gostaria de entender qual servico e mais indicado para mim.")} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("whatsapp_cta_clicked", { source: "hero" })} className={`inline-flex items-center gap-1 text-base font-normal transition-colors ${hasBackgroundImage ? "text-white/90 hover:text-white" : "text-muted-foreground hover:text-foreground"}`}>
-              Conversar pelo WhatsApp
-              <ArrowRight className="h-3.5 w-3.5" />
-            </a>
 
             {secondaryLink && (
               <Link
                 href={secondaryLink.href}
                 onClick={() => {
-                  if (secondaryLink.href === "#antes-depois") {
-                    trackEvent("landing_cta_clicked", { click_location: "ver_exemplo", landingVersion });
-                  }
+                  trackEvent("landing_cta_clicked", { click_location: "secondary_hero", landingVersion });
                 }}
-                className={`inline-flex items-center gap-1 text-base font-normal transition-colors ${hasBackgroundImage ? "text-white/90 hover:text-white" : "text-muted-foreground hover:text-foreground"}`}
+                className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-colors ${hasBackgroundImage ? "text-white/90 hover:text-white" : "text-foreground/80 hover:text-foreground"}`}
               >
                 {secondaryLink.label}
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-4 w-4" />
               </Link>
             )}
-
           </div>
 
           {subCta && (
@@ -116,7 +107,6 @@ export default function HeroSection({
               {subCta}
             </p>
           )}
-
         </motion.div>
       </div>
     </section>

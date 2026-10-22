@@ -1,24 +1,27 @@
-# Applin — Modern Career Platform & AI Frontend
+# Applin — Portal Editorial de Carreira, ATS e Empregabilidade
 
 [![Front SEO CI](https://github.com/genildoburgos/applin/actions/workflows/applin-ci.yml/badge.svg)](https://github.com/genildoburgos/applin/actions/workflows/applin-ci.yml)
 [![Semantic Release](https://github.com/genildoburgos/applin/actions/workflows/release.yml/badge.svg)](https://github.com/genildoburgos/applin/actions/workflows/release.yml)
 [![RAG Ingest](https://github.com/genildoburgos/applin/actions/workflows/rag-ingest.yml/badge.svg)](https://github.com/genildoburgos/applin/actions/workflows/rag-ingest.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-O **Applin** é a plataforma front-end moderna de aceleração de carreira, otimização curricular e orientação profissional potencializada por Inteligência Artificial. Desenvolvido com foco obsessivo em performance, SEO técnico (Core Web Vitals), acessibilidade e integração com esteiras RAG (Retrieval-Augmented Generation).
+O **Applin** ([`https://applin.com.br`](https://applin.com.br)) é o portal editorial de alta performance e autoridade técnica focado em carreira, processos seletivos, formatação de currículo para sistemas de triagem automatizada (ATS como Gupy, Kenoby e Workable) e análise de tendências de contratação no mercado de trabalho.
+
+Construído sob uma arquitetura **Remote-First Headless CMS**, o portal consome conteúdos em tempo real via ISR (Incremental Static Regeneration) do ecossistema de APIs GB, com foco rigoroso em Core Web Vitals, acessibilidade WCAG 2.2 AA e SEO técnico On-Page.
 
 ---
 
 ## 🚀 Tecnologias
 
 - **Framework:** [Next.js 16](https://nextjs.org/) (App Router, Server Components & ISR)
-- **Biblioteca:** [React 19](https://react.dev/)
+- **Biblioteca de UI:** [React 19](https://react.dev/)
 - **Estilização:** [Tailwind CSS v4](https://tailwindcss.com/) & Radix UI
 - **Animações:** [Framer Motion](https://www.framer.com/motion/)
+- **Ícones:** [Lucide React](https://lucide.dev/)
 - **Testes:** [Vitest](https://vitest.dev/) & React Testing Library
-- **Linter & Formatter:** ESLint 9 & TypeScript 5 (Strict Mode)
-- **Containerização:** Docker (Multi-stage build otimizado com Next.js Standalone)
-- **CDN de Imagens:** Cloudflare CDN integrado com Amazon S3
+- **Linter & Formatter:** ESLint 9 & TypeScript 5 (Strict Mode, Zero `any`)
+- **Containerização:** Docker (Build multi-stage otimizado com Next.js Standalone)
+- **CDN de Mídia:** Cloudflare CDN com cache edge e imagens WebP no Amazon S3
 
 ---
 
@@ -26,21 +29,28 @@ O **Applin** é a plataforma front-end moderna de aceleração de carreira, otim
 
 ```text
 applin/
+├── .agents/                  # Skills, playbooks e diretrizes técnicas para agentes de IA
 ├── .github/
 │   └── workflows/
-│       ├── ci.yml            # Lint, Typecheck, Testes, Validações de SEO e links
-│       ├── release.yml       # Release Semântico automatizado (SemVer + GitHub Releases)
-│       ├── deploy.yml        # Docker Hub Build/Push + Deploy atômico SSH na VPS
-│       └── rag-ingest.yml    # Pipeline de vetorização e ingestão RAG no banco vetorial
+│       ├── applin-ci.yml     # Typecheck, Lint, Testes Vitest, Validações SEO, Docker e Deploy VPS
+│       ├── release.yml       # Release Semântico automatizado (Conventional Commits)
+│       └── rag-ingest.yml    # Pipeline de vetorização e ingestão no banco vetorial pgvector
 ├── public/                   # Favicons, manifest e assets estáticos institucionais
 ├── scripts/                  # Scripts operacionais (SEO matrix, RAG export/ingest, validações)
 ├── src/
-│   ├── app/                  # App Router (rotas institucionais, blog, checkout, sitemaps)
-│   ├── components/           # Componentes atômicos, blocos de landing e layouts
+│   ├── app/
+│   │   ├── (pt)/
+│   │   │   ├── (editorial)/  # Rotas do blog (/blog, /blog/[slug], /topico/[topic], /busca)
+│   │   │   ├── (institutional)/ # Home editorial (/), ajuda, termos, políticas de transparência
+│   │   │   └── autor/        # Páginas de perfil de autor e paginação (E-E-A-T)
+│   │   ├── api/revalidate/   # Webhook para purga On-Demand de cache ISR
+│   │   ├── feed.xml/         # RSS Feed 2.0 canônico
+│   │   └── sitemap.ts        # Sitemap XML com enriquecimento de imagens para o Googlebot
+│   ├── components/           # Componentes modulares (layout, editorial, landing, seo)
 │   ├── hooks/                # Custom React Hooks
 │   ├── i18n/                 # Dicionários de internacionalização (pt-BR)
-│   ├── lib/                  # Utilitários, SDK do cliente da API, analytics e editorial
-│   └── test/                 # Testes de arquitetura e setup do Vitest
+│   ├── lib/                  # Utilitários, serviços de artigos, hubs, SEO e metadados
+│   └── test/                 # Testes de arquitetura e acessibilidade WCAG
 ├── Dockerfile                # Build multi-stage para ambiente de produção
 └── package.json
 ```
@@ -60,7 +70,7 @@ applin/
 git clone https://github.com/genildoburgos/applin.git
 cd applin
 
-# 2. Instale as dependências
+# 2. Instale as dependências com lockfile estrito
 npm ci
 
 # 3. Configure as variáveis de ambiente
@@ -76,64 +86,46 @@ Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
 
 ## 🧪 Qualidade & Testes
 
-Para garantir a estabilidade antes de qualquer commit ou pull request:
+Para garantir a estabilidade e conformidade com o CI antes de qualquer commit ou pull request:
 
 ```bash
-# Verificação completa de tipos
-npm run typecheck
+# Validador guarda-chuva rápido (Typecheck + Lint + Links + Redirects + Testes)
+npm run verify
 
-# Execução dos testes unitários e de integração
-npm test
-
-# Validação estrita de lint
-npm run lint
-
-# Validação da integridade dos artigos do blog
+# Validação do catálogo e integridade de artigos editoriais
+npm run blog:sync -- --check
 npm run blog:validate
-
-# Validação de links internos e redirecionamentos
-npm run validate:links
-npm run validate:redirects
 ```
 
 ---
 
-## 🔄 Pipelines e Automação CI/CD
+## 🔄 Hubs Temáticos & Cobertura Editorial
 
-O repositório possui esteiras automatizadas de alta confiabilidade via GitHub Actions:
+O portal é organizado em 5 centros de conhecimento indexáveis que concentram a autoridade tópica do Applin:
 
-1. **`applin-ci.yml` (Front SEO CI — Validação, Docker Push & Deploy VPS):**
-   - Dispara em push ou pull request nas branches `main` e `developer`, ou via `workflow_dispatch`.
-   - Executa instalação limpa (`npm ci`), verificação de tipos (`tsc`), checagem do registro editorial, validações de SEO, links, redirects e suíte de testes Vitest.
-   - Ao comitar na `main` (ou via dispatch com `deploy: true`), executa o build da imagem Docker otimizada multi-stage e envia para o Docker Hub (`latest` e `sha-<hash>`).
-   - Conecta via SSH na VPS (suportando tanto autenticação por senha `VPS_PASSWORD` quanto por chave `VPS_SSH_KEY`) e atualiza o serviço do Docker Compose de forma atômica e resiliente.
-
-2. **`release.yml` (Controle de Release Semântico):**
-   - Dispara a cada merge na branch `main` ou via `workflow_dispatch`.
-   - Avalia o histórico de commits (*Conventional Commits*) desde a tag anterior para calcular versionamento semântico (PATCH, MINOR, MAJOR) e publica a release no GitHub.
-
-3. **`rag-ingest.yml` (Ingestão Semântica RAG):**
-   - Dispara a cada alteração no conteúdo editorial (`src/lib/editorial/**`) ou sob demanda.
-   - Executa healthcheck preflight na API e vetoriza artigos no PostgreSQL/pgvector.
+1. **Currículo & ATS** (`/blog/curriculo`): Modelos aprovados em ATS, estrutura de seções e palavras-chave.
+2. **Carreira & Evolução** (`/blog/carreira`): Primeiro emprego, estágio, transição de área e plano de carreira.
+3. **Processos Seletivos** (`/blog/emprego`): Entrevistas comportamentais, método STAR e dinâmicas de RH.
+4. **Guias de Profissões** (`/blog/profissoes`): Atribuições reais, faixas salariais CBO e exigências de mercado.
+5. **Mercado & Dados** (`/blog/mercado-de-trabalho`): Impacto da IA, direitos trabalhistas CLT e índices de contratação.
 
 ---
 
 ## 🔐 Configuração de Secrets do Repositório
 
-Para a operação completa das pipelines no GitHub Actions, os seguintes segredos devem estar configurados no repositório (`Settings > Secrets and variables > Actions`):
+Para a operação completa das esteiras no GitHub Actions, os seguintes segredos devem estar configurados (`Settings > Secrets and variables > Actions`):
 
 | Secret | Obrigatório | Finalidade |
 |---|---|---|
 | `DOCKER_USERNAME` | Sim | Usuário para login no Docker Hub |
-| `DOCKER_PASSWORD` | Sim | Token de acesso para push da imagem no Docker Hub |
+| `DOCKER_PASSWORD` | Sim | Token de acesso para push da imagem Docker |
 | `VPS_HOST` ou `VPS_IP` | Sim | IP ou domínio da máquina VPS |
 | `VPS_USERNAME` | Sim | Usuário SSH da VPS |
 | `VPS_PASSWORD` | Sim* | Senha de autenticação SSH na VPS (*usado caso não possua `VPS_SSH_KEY`) |
-| `VPS_SSH_KEY` | Opcional | Chave privada SSH autorizada para deploy |
-| `BLOG_RAG_API_KEY` | Sim | Chave de autenticação no backend GB / Applin |
+| `VPS_SSH_KEY` | Opcional | Chave privada SSH autorizada para deploy atômico |
+| `BLOG_RAG_API_KEY` | Sim | Chave de autenticação no backend GB para ingestão RAG |
 | `BLOG_RAG_WORKSPACE_ID` | Sim | UUID do workspace no tenant para isolamento RAG |
-| `BLOG_RAG_INGEST_API_URL` | Sim | URL pública/interna da API GB para ingestão RAG |
-| `NEXT_PUBLIC_API_URL` | Opcional | URL da API pública para o frontend (fallback para https://api.genildoburgos.tech) |
+| `BLOG_RAG_INGEST_API_URL` | Sim | URL da API GB para ingestão vetorial |
 
 ---
 

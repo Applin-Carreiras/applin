@@ -1,4 +1,5 @@
 "use client";
+
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useSafeTranslation } from "@/hooks/useSafeTranslation";
@@ -28,9 +29,15 @@ export default function BeforeAfterComparison() {
     <section id="antes-depois" className="py-20 md:py-28 bg-muted/40">
       <div className="container mx-auto max-w-screen-2xl px-4 sm:px-8 lg:px-12">
         <div className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
-          <h2 className="text-3xl font-extrabold tracking-tighter text-foreground md:text-5xl">
-            Antes e depois
+          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-primary">
+            Educação prática
+          </p>
+          <h2 className="text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
+            A diferença de um currículo estruturado para ATS
           </h2>
+          <p className="mt-3 text-base text-muted-foreground sm:text-lg">
+            Veja na prática como nossos guias ensinam a transformar descrições vagas em realizações com impacto real que os recrutadores e robôs valorizam.
+          </p>
         </div>
         <motion.div
           variants={containerVariants}
@@ -49,10 +56,10 @@ export default function BeforeAfterComparison() {
               loading="lazy"
             />
             <div className="p-6 md:p-8">
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.05em] text-muted-foreground">Antes</p>
-            <p className="text-base leading-relaxed text-foreground/80 md:text-lg">
-              “{t('beforeAfter.beforeBullet1')}”
-            </p>
+              <p className="mb-5 text-xs font-bold uppercase tracking-[0.05em] text-muted-foreground">Antes</p>
+              <p className="text-base leading-relaxed text-foreground/80 md:text-lg">
+                &ldquo;{t("beforeAfter.beforeBullet1")}&rdquo;
+              </p>
             </div>
           </motion.div>
 
@@ -68,10 +75,10 @@ export default function BeforeAfterComparison() {
               loading="lazy"
             />
             <div className="p-6 md:p-8">
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.05em] text-muted-foreground">Depois</p>
-            <p className="text-base font-semibold leading-relaxed text-foreground md:text-lg">
-              “{t('beforeAfter.afterBullet1')}”
-            </p>
+              <p className="mb-5 text-xs font-bold uppercase tracking-[0.05em] text-muted-foreground">Depois</p>
+              <p className="text-base font-semibold leading-relaxed text-foreground md:text-lg">
+                &ldquo;{t("beforeAfter.afterBullet1")}&rdquo;
+              </p>
             </div>
           </motion.div>
         </motion.div>

@@ -38,19 +38,16 @@ describe("WCAG 2.2 AA Accessibility & Structural Integrity", () => {
     expect(authorCard).toContain('<p className="text-base font-semibold">');
   });
 
-  it("provides accessible name on service select buttons in ServicesCatalogFlow", () => {
-    const catalog = fs.readFileSync(path.resolve(__dirname, "../app/(pt)/(institutional)/servicos/ServicesCatalogFlow.tsx"), "utf8");
-    expect(catalog).toContain("aria-label={`Selecionar serviço: ${service.title}`}");
+  it("enforces proper heading hierarchy in EditorialHubsSection (h2 for section, h3 for hub cards)", () => {
+    const hubsSection = fs.readFileSync(path.resolve(__dirname, "../components/landing/EditorialHubsSection.tsx"), "utf8");
+    expect(hubsSection).not.toContain("<h1");
+    expect(hubsSection).toContain("<h2");
+    expect(hubsSection).toContain("<h3");
   });
 
-  it("does not duplicate 'Ver serviços' in central navigation list of RootHeader", () => {
+  it("does not contain commercial 'Ver serviços' CTA buttons in RootHeader", () => {
     const header = fs.readFileSync(path.resolve(__dirname, "../components/layout/RootHeader.tsx"), "utf8");
-    expect(header).not.toMatch(/navLinks:\s*NavLink\[\]\s*=\s*\[[^\]]*href:\s*"\/servicos",\s*label:\s*"Ver serviços"/);
-  });
-
-  it("enforces single H1 on Home Page (ServicesCatalogFlow uses h2)", () => {
-    const catalog = fs.readFileSync(path.resolve(__dirname, "../app/(pt)/(institutional)/servicos/ServicesCatalogFlow.tsx"), "utf8");
-    expect(catalog).not.toContain("<h1");
-    expect(catalog).toContain("<h2");
+    expect(header).not.toContain("Ver serviços");
+    expect(header).not.toContain("Falar no WhatsApp");
   });
 });

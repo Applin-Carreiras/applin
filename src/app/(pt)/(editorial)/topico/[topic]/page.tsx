@@ -26,6 +26,40 @@ export async function generateStaticParams(): Promise<
   return topics.map((t) => ({ topic: t.slug }));
 }
 
+function buildTopicSeoTitle(topicName: string): string {
+  const fullTitle = `${topicName} | Tópicos | Blog Applin`;
+  if (fullTitle.length <= 60) {
+    return fullTitle;
+  }
+  const compactTitle = `${topicName} | Blog Applin`;
+  if (compactTitle.length <= 60) {
+    return compactTitle;
+  }
+  const applinSuffix = " | Applin";
+  const maxNameLength = 60 - applinSuffix.length;
+  const truncated = topicName.slice(0, maxNameLength - 3).trim();
+  const lastSpace = truncated.lastIndexOf(" ");
+  const cleanName = lastSpace > 25 ? truncated.slice(0, lastSpace) : truncated;
+  return `${cleanName}...${applinSuffix}`;
+}
+
+function buildTopicSeoDescription(topicName: string): string {
+  const fullDesc = `Confira artigos práticos, tutoriais e análises sobre ${topicName.toLowerCase()} publicados pelos especialistas do Blog Applin.`;
+  if (fullDesc.length >= 110 && fullDesc.length <= 155) {
+    return fullDesc;
+  }
+  if (fullDesc.length > 155) {
+    const compactDesc = `Guias práticos, tutoriais e análises sobre ${topicName.toLowerCase()} publicados no Blog Applin.`;
+    if (compactDesc.length <= 155) {
+      return compactDesc;
+    }
+    const truncated = compactDesc.slice(0, 152).trim();
+    const lastSpace = truncated.lastIndexOf(" ");
+    return `${lastSpace > 100 ? truncated.slice(0, lastSpace) : truncated}...`;
+  }
+  return `Confira todos os artigos, tutoriais práticos e análises aprofundadas sobre ${topicName.toLowerCase()} publicados pelos especialistas do Blog Applin.`;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -44,8 +78,8 @@ export async function generateMetadata({
   }
 
   const topicName = resolveTopicDisplayName(topic, livePosts);
-  const title = `${topicName} | Tópicos | Blog Applin`;
-  const description = `Confira todos os artigos, tutoriais práticos e análises aprofundadas sobre ${topicName.toLowerCase()} publicados pelos especialistas do Blog Applin.`;
+  const title = buildTopicSeoTitle(topicName);
+  const description = buildTopicSeoDescription(topicName);
   const canonical = `${BLOG_SITE_URL}/topico/${topic}`;
   const isIndexable = posts.length >= 3;
 
@@ -54,9 +88,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical },
-    robots: isIndexable
-      ? buildIndexableRobots(true)
-      : { index: false, follow: true },
+    robots: buildIndexableRobots(isIndexable),
     openGraph: {
       title,
       description,
@@ -188,6 +220,17 @@ export default async function TopicPage({
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
             Guias práticos, tutoriais e análises sobre {topicName.toLowerCase()} ({posts.length} {posts.length === 1 ? "publicação" : "publicações"}).
           </p>
+          <div className="mt-6 max-w-3xl rounded-[var(--editorial-radius)] border border-[var(--editorial-border)] bg-[var(--editorial-surface)] p-6 text-sm leading-relaxed text-neutral-700 shadow-xs">
+            <h2 className="text-base font-bold text-foreground mb-2">
+              Sobre este tópico de carreira
+            </h2>
+            <p>
+              Nesta seção você encontra conteúdos preparados por especialistas em recrutamento, tecnologia ATS e desenvolvimento de carreira. Nosso objetivo é fornecer direcionamentos claros, modelos aplicáveis e estratégias validadas sobre <strong>{topicName.toLowerCase()}</strong> para que sua candidatura se destaque nas triagens automatizadas e avance para as entrevistas com os gestores da vaga.
+            </p>
+            <p className="mt-3 text-xs text-muted-foreground">
+              Explore as publicações abaixo para aprofundar seu conhecimento e otimizar sua trajetória profissional.
+            </p>
+          </div>
         </header>
 
         <div className="mt-8">

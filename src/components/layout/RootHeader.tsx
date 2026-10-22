@@ -9,15 +9,13 @@ import { useSafeTranslation } from "@/hooks/useSafeTranslation";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
 import type { RouteUiLanguage } from "@/lib/seo/route-locale";
 import dynamic from "next/dynamic";
-import { getWhatsAppUrl } from "@/lib/constants";
-import { trackEvent } from "@/lib/analytics";
 import BlogMegaMenu from "@/components/layout/BlogMegaMenu";
 import { BLOG_NAVIGATION } from "@/lib/editorial/navigation";
 import { getBlogBreadcrumb, getBlogPostBySlug } from "@/lib/seo/blog";
 
 const SearchOverlay = dynamic(() => import("@/components/editorial/SearchOverlay"), { ssr: false });
 
-/* ─── Color Tokens (InfoMoney-style palette for Applin) ─── */
+/* ─── Color Tokens (Editorial palette for Applin) ─── */
 const COLORS = {
   headerBg: "var(--header-bg)",
   headerText: "var(--header-text)",
@@ -33,127 +31,61 @@ interface NavLink {
   label: string;
 }
 
-function HeaderCTA({ className, onClick }: { className?: string; onClick?: () => void }) {
-  return (
-    <a
-      href={getWhatsAppUrl("header", "Ola! Gostaria de falar com a Applin pelo WhatsApp.")}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Falar com a Applin no WhatsApp"
-      onClick={() => {
-        trackEvent("whatsapp_cta_clicked", { source: "header" });
-        onClick?.();
-      }}
-      className={`inline-flex items-center justify-center rounded-md font-bold transition-all hover:brightness-110 active:scale-[0.97] ${className ?? ""}`}
-      style={{ backgroundColor: COLORS.ctaBg, color: COLORS.ctaText }}
-    >
-      Falar no WhatsApp
-    </a>
-  );
-}
-
-function ServicesHeaderCTA({ className, onClick }: { className?: string; onClick?: () => void }) {
-  const pathname = usePathname();
-  if (pathname === "/" || pathname === "/servicos" || pathname.startsWith("/servicos/")) {
-    return null;
-  }
-  return (
-    <Link
-      href="/#catalogo"
-      onClick={onClick}
-      className={`inline-flex items-center justify-center rounded-md border border-white/35 px-3 py-1.5 text-center text-xs font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${className ?? ""}`}
-    >
-      Ver serviços
-    </Link>
-  );
-}
-
-function EditorialServicesCTA({ className, onClick }: { className?: string; onClick?: () => void }) {
-  return (
-    <Link
-      href="/#catalogo"
-      onClick={() => {
-        trackEvent("services_cta_clicked", { source: "editorial_header" });
-        onClick?.();
-      }}
-      className={`inline-flex items-center justify-center rounded-md font-bold transition-all hover:brightness-110 active:scale-[0.97] ${className ?? ""}`}
-      style={{ backgroundColor: COLORS.ctaBg, color: COLORS.ctaText }}
-    >
-      Ver serviços
-    </Link>
-  );
-}
-
-interface RootHeaderProps {
-  /** Selects the navigation/features that belong to the page context. */
+export interface RootHeaderProps {
+  /** Optional variant preserved for API compatibility across routes. */
   variant?: "landing" | "blog";
 }
 
-export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}) {
+export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const { t } = useSafeTranslation();
   const pathname = usePathname();
   const routeLocale: RouteUiLanguage = "pt";
-  const isBlog = variant === "blog";
 
   const homeHref = getInstitutionalRoutePath("home", routeLocale);
-
-  const isAdminPage = pathname === "/admin" || pathname.startsWith("/admin/");
-  const isFeedbackPage = pathname === "/feedback" || pathname.startsWith("/feedback/");
-  const isUnsubscribePage = pathname === "/unsubscribe" || pathname.startsWith("/unsubscribe/");
-  const hideCTA = isAdminPage || isFeedbackPage || isUnsubscribePage;
-
-  const navLinks: NavLink[] = [
-    { href: "/#como-funciona", label: t("header.howItWorks") },
-    { href: "/#catalogo", label: "Serviços" },
-    { href: "/blog", label: "Blog" },
-  ];
-
-  const blogNavigation = isBlog ? BLOG_NAVIGATION : [];
   const normalizedPath = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
-  const currentBlogPost = isBlog && normalizedPath.startsWith("/blog/")
+  const currentBlogPost = normalizedPath.startsWith("/blog/")
     ? getBlogPostBySlug("pt-BR", normalizedPath.slice("/blog/".length))
     : undefined;
   const isBlogRoot = normalizedPath === "/blog";
   const isPortalHome = normalizedPath === "/";
-  const activeBlogHref = isBlog
-    ? isPortalHome
-      ? "/"
-      : isBlogRoot
-        ? "/blog"
-        : normalizedPath.startsWith("/blog/")
-          ? currentBlogPost
-            ? getBlogBreadcrumb(currentBlogPost).href
-            : normalizedPath
-          : normalizedPath
-    : "";
 
-  /* Drawer sections for mobile (InfoMoney-style sidebar) */
+  const activeBlogHref = isPortalHome
+    ? "/"
+    : isBlogRoot
+      ? "/blog"
+      : normalizedPath.startsWith("/blog/")
+        ? currentBlogPost
+          ? getBlogBreadcrumb(currentBlogPost).href
+          : normalizedPath
+        : normalizedPath;
+
+  const quickLinks: NavLink[] = [
+    { href: "/blog", label: "Blog" },
+    { href: getInstitutionalRoutePath("ajuda", routeLocale), label: "Ajuda" },
+    { href: "/contato-redacao", label: "Contato" },
+  ];
+
+  /* Drawer sections for mobile (Editorial sidebar) */
   const drawerSections: { title?: string; links: NavLink[] }[] = [
     {
-      title: isBlog ? "Editorial" : undefined,
-      links: isBlog
-        ? [
-            { href: "/", label: "Início" },
-            { href: "/blog", label: "Blog" },
-            ...blogNavigation.map(({ href, label }) => ({ href, label })),
-          ]
-        : [
-            { href: "/#como-funciona", label: "Como funciona" },
-            { href: "/#catalogo", label: "Serviços" },
-            { href: "/blog", label: "Blog" },
-          ],
+      title: "Categorias Editoriais",
+      links: [
+        { href: "/", label: "Início" },
+        { href: "/blog", label: "Blog" },
+        ...BLOG_NAVIGATION.map(({ href, label }) => ({ href, label })),
+      ],
     },
     {
-      title: "Institucional",
+      title: "Institucional & Redação",
       links: [
-        { href: "/#catalogo", label: "Serviços de Currículo" },
         { href: getInstitutionalRoutePath("ajuda", routeLocale), label: "Ajuda" },
+        { href: "/contato-redacao", label: "Contato da Redação" },
+        { href: "/politica-editorial", label: "Política Editorial" },
+        { href: "/politica-de-correcoes", label: "Política de Correções" },
         { href: getInstitutionalRoutePath("termos", routeLocale), label: "Termos de Uso" },
         { href: getInstitutionalRoutePath("privacidade", routeLocale), label: "Privacidade" },
-        { href: getInstitutionalRoutePath("reembolso", routeLocale), label: "Reembolso" },
-        ...(isBlog ? [{ href: "/politica-editorial", label: "Política editorial" }] : []),
       ],
     },
   ];
@@ -162,7 +94,9 @@ export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}
 
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [drawerOpen]);
 
   return (
@@ -173,11 +107,11 @@ export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}
         style={{ backgroundColor: COLORS.headerBg }}
       >
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Left: Mobile Drawer Trigger + Search ("Buscar artigos, notícias e outros" on far left for editorial) */}
+          {/* Left: Mobile Drawer Trigger + Brand Logo */}
           <div className="flex items-center gap-3">
             <button
               onClick={() => setDrawerOpen(!drawerOpen)}
-              className="p-1.5 transition-colors hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded md:hidden"
+              className="rounded p-1.5 transition-colors hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 md:hidden"
               aria-label={drawerOpen ? t("header.closeMenu") : t("header.openMenu")}
               aria-expanded={drawerOpen}
               style={{ color: COLORS.headerText }}
@@ -185,88 +119,68 @@ export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}
               {drawerOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
 
-            {!isBlog && (
-              <Link href={homeHref} aria-label={t("header.homeLabel")} className="flex items-center shrink-0">
-                <Logo
-                  variant="applin"
-                  locale={routeLocale}
-                  className="h-8 sm:h-9 w-auto"
-                  style={{ color: COLORS.headerText }}
-                />
-              </Link>
-            )}
-
-            {isBlog && (
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                className="hidden sm:flex h-9 w-52 sm:w-64 md:w-72 lg:w-80 cursor-pointer items-center justify-between rounded-full border border-white/20 bg-white/10 px-4 text-left text-xs sm:text-[13px] text-white/70 transition-all hover:border-white/35 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+            <Link href={homeHref} aria-label={t("header.homeLabel")} className="flex shrink-0 items-center">
+              <Logo
+                variant="applin"
+                locale={routeLocale}
+                className="h-8 w-auto sm:h-9"
                 style={{ color: COLORS.headerText }}
-                aria-label="Buscar artigos, notícias e outros"
+              />
+            </Link>
+          </div>
+
+          {/* Center / Right-Center: Search trigger */}
+          <div className="flex flex-1 items-center justify-end md:justify-center px-4">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="flex h-9 w-40 sm:w-60 md:w-80 cursor-pointer items-center justify-between rounded-full border border-white/20 bg-white/10 px-3.5 text-left text-xs sm:text-[13px] text-white/80 transition-all hover:border-white/35 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              style={{ color: COLORS.headerText }}
+              aria-label="Buscar artigos, guias e tópicos"
+            >
+              <span className="truncate opacity-80">Buscar artigos e guias...</span>
+              <Search className="h-4 w-4 shrink-0 opacity-70" aria-hidden="true" />
+            </button>
+          </div>
+
+          {/* Right: Quick Links */}
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Navegação rápida">
+            {quickLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="rounded px-3 py-1.5 text-[13px] font-medium transition-colors hover:bg-white/10"
+                style={{ color: COLORS.headerText }}
               >
-                <span className="truncate opacity-80">Buscar artigos, notícias e outros</span>
-                <Search className="h-4 w-4 shrink-0 opacity-70" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-
-          {/* Center: Exactly centered Logo (Editorial) or Desktop Nav (Non-blog only) */}
-          {isBlog ? (
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-              <Link href={homeHref} aria-label={t("header.homeLabel")} className="flex items-center shrink-0">
-                <Logo
-                  variant="applin"
-                  locale={routeLocale}
-                  className="h-8 sm:h-9 w-auto"
-                  style={{ color: COLORS.headerText }}
-                />
+                {link.label}
               </Link>
-            </div>
-          ) : (
-            <nav className="hidden items-center gap-1 md:flex" aria-label={t("header.accountActions")}>
-              {navLinks.map((link, index) => (
-                <Link key={`${link.href}-${index}`} href={link.href} className="rounded px-3 py-1.5 text-[13px] font-medium transition-colors hover:bg-white/10" style={{ color: COLORS.headerText }} suppressHydrationWarning>{link.label}</Link>
-              ))}
-            </nav>
-          )}
-
-          {/* Right: CTA (Highlighted yellow button in editorial) */}
-          <div className="flex items-center gap-3">
-            {!hideCTA && (
-              isBlog ? (
-                <EditorialServicesCTA className="px-4 py-2 text-xs sm:text-[13px] shadow-sm" />
-              ) : (
-                <>
-                  <ServicesHeaderCTA />
-                  <HeaderCTA className="px-3 py-1.5 text-center text-xs sm:px-4 sm:py-1.5 sm:text-[13px]" />
-                </>
-              )
-            )}
-          </div>
+            ))}
+          </nav>
         </div>
-        {isBlog && <BlogMegaMenu sections={blogNavigation} activeHref={activeBlogHref} />}
 
+        {/* Categories Bar (Ubiquitous 5 Hubs) */}
+        <BlogMegaMenu sections={BLOG_NAVIGATION} activeHref={activeBlogHref} />
       </header>
 
       {/* ─── Mobile Drawer Overlay ─── */}
       <div
-        className={`fixed inset-0 z-60 bg-black/60 transition-opacity duration-200 md:hidden ${drawerOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
+        className={`fixed inset-0 z-60 bg-black/60 transition-opacity duration-200 md:hidden ${drawerOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
         aria-hidden="true"
         onClick={closeDrawer}
       />
 
-      {/* ─── Mobile Drawer (Left side, InfoMoney-style) ─── */}
+      {/* ─── Mobile Drawer ─── */}
       <aside
-        className={`fixed left-0 top-0 z-70 flex h-full w-[80%] max-w-xs flex-col overflow-y-auto transition-transform duration-300 ease-out md:hidden ${drawerOpen ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed left-0 top-0 z-70 flex h-full w-[82%] max-w-xs flex-col overflow-y-auto transition-transform duration-300 ease-out md:hidden ${drawerOpen ? "translate-x-0" : "-translate-x-full"}`}
         style={{ backgroundColor: COLORS.headerBg }}
         aria-label="Menu lateral"
       >
         {/* Drawer Header */}
-        <div className="flex h-16 items-center justify-between px-4 border-b border-white/10">
+        <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
           <Logo variant="applin" locale={routeLocale} className="h-7 w-auto" style={{ color: COLORS.headerText }} />
           <button
             onClick={closeDrawer}
-            className="p-1.5 rounded hover:bg-white/10 transition-colors"
+            className="rounded p-1.5 transition-colors hover:bg-white/10"
             aria-label={t("header.closeMenu")}
             style={{ color: COLORS.headerText }}
           >
@@ -274,22 +188,24 @@ export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}
           </button>
         </div>
 
-        {isBlog && (
-          <div className="px-4 py-3 border-b border-white/10">
-            <button
-              type="button"
-              onClick={() => { closeDrawer(); setSearchOpen(true); }}
-              className="flex w-full items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-left transition-colors hover:bg-white/15"
-              style={{ color: COLORS.headerText }}
-            >
-              <Search className="h-4 w-4 opacity-70" aria-hidden="true" />
-              <span className="text-sm opacity-70">Buscar artigos, notícias e outros</span>
-            </button>
-          </div>
-        )}
+        {/* Drawer Search */}
+        <div className="border-b border-white/10 px-4 py-3">
+          <button
+            type="button"
+            onClick={() => {
+              closeDrawer();
+              setSearchOpen(true);
+            }}
+            className="flex w-full items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-left transition-colors hover:bg-white/15"
+            style={{ color: COLORS.headerText }}
+          >
+            <Search className="h-4 w-4 opacity-70" aria-hidden="true" />
+            <span className="text-sm opacity-80">Buscar artigos e guias...</span>
+          </button>
+        </div>
 
         {/* Drawer Sections */}
-        <nav className="flex-1 px-4 py-4 space-y-6">
+        <nav className="flex-1 space-y-6 px-4 py-4">
           {drawerSections.map((section, i) => (
             <div key={i}>
               {section.title && (
@@ -303,8 +219,8 @@ export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}
                     <Link
                       href={link.href}
                       onClick={closeDrawer}
-                      aria-current={isBlog && activeBlogHref === link.href ? "page" : undefined}
-                      className={`flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors hover:bg-white/10 ${isBlog && activeBlogHref === link.href ? "bg-white/10" : ""}`}
+                      aria-current={activeBlogHref === link.href ? "page" : undefined}
+                      className={`flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors hover:bg-white/10 ${activeBlogHref === link.href ? "bg-white/10" : ""}`}
                       style={{ color: COLORS.headerText }}
                     >
                       {link.label}
@@ -316,22 +232,9 @@ export default function RootHeader({ variant = "landing" }: RootHeaderProps = {}
             </div>
           ))}
         </nav>
-
-        {/* Drawer CTA */}
-        {!hideCTA && (
-          <div className="px-4 pb-6 pt-2 border-t border-white/10">
-            {isBlog ? (
-              <EditorialServicesCTA className="w-full justify-center px-4 py-3 text-[14px]" onClick={closeDrawer} />
-            ) : (
-              <>
-                <ServicesHeaderCTA className="mb-2 w-full py-3 text-[14px]" onClick={closeDrawer} />
-                <HeaderCTA className="w-full justify-center px-4 py-3 text-[14px]" onClick={closeDrawer} />
-              </>
-            )}
-          </div>
-        )}
       </aside>
-      {isBlog && <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />}
+
+      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }

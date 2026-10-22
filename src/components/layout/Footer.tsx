@@ -1,11 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { useSafeTranslation } from "@/hooks/useSafeTranslation";
-import { getWhatsAppUrl } from "@/lib/constants";
-import { shouldHideEditorialLinksForPath } from "@/lib/seo/editorialRoutes";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
 
 /* ─── Color Tokens ─── */
@@ -63,49 +60,40 @@ export interface FooterProps {
   hideEditorialLinks?: boolean;
 }
 
-export default function Footer({ hideEditorialLinks = false }: FooterProps) {
+export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: FooterProps = {}) {
   const { t } = useSafeTranslation();
-  const pathname = usePathname();
-  const shouldHideEditorialLinks = hideEditorialLinks || shouldHideEditorialLinksForPath(pathname);
   const routeLocale = "pt" as const;
 
-  const blogHref = "/blog";
   const helpHref = getInstitutionalRoutePath("ajuda", routeLocale);
   const termsHref = getInstitutionalRoutePath("termos", routeLocale);
   const privacyHref = getInstitutionalRoutePath("privacidade", routeLocale);
-  const refundHref = getInstitutionalRoutePath("reembolso", routeLocale);
-
-
-  const isServicesPage = pathname === "/" || pathname === "/servicos" || pathname.startsWith("/servicos/");
 
   const columns: FooterColumn[] = [
+    {
+      title: "Categorias",
+      links: [
+        { label: "Currículo", href: "/blog/curriculo" },
+        { label: "Carreira", href: "/blog/carreira" },
+        { label: "Emprego", href: "/blog/emprego" },
+        { label: "Profissões", href: "/blog/profissoes" },
+        { label: "Mercado de Trabalho", href: "/blog/mercado-de-trabalho" },
+      ],
+    },
     {
       title: "Editorial",
       links: [
         { label: "Início", href: "/" },
-        ...(!shouldHideEditorialLinks
-          ? [
-              { label: "Blog", href: blogHref },
-              { label: "Política editorial", href: "/politica-editorial" },
-            ]
-          : []),
+        { label: "Blog", href: "/blog" },
+        { label: "Guia de Currículo ATS", href: "/blog/curriculo-ats-o-que-e" },
+        { label: "Política Editorial", href: "/politica-editorial" },
       ],
     },
     {
-      title: "Serviços",
-      links: [
-        { label: "Criar Currículo", href: "/#catalogo" },
-        { label: "Preços e Serviços", href: "/#catalogo" },
-        { label: "Como funciona", href: "/#como-funciona" },
-      ],
-    },
-    {
-      title: "Suporte",
+      title: "Redação & Suporte",
       links: [
         { label: "Central de Ajuda", href: helpHref },
-        ...(isServicesPage
-          ? [{ label: "Falar pelo WhatsApp", href: getWhatsAppUrl("footer"), external: true }]
-          : [{ label: "Contato da Redação", href: "/contato-redacao" }]),
+        { label: "Contato da Redação", href: "/contato-redacao" },
+        { label: "Política de Correções", href: "/politica-de-correcoes" },
       ],
     },
     {
@@ -113,17 +101,6 @@ export default function Footer({ hideEditorialLinks = false }: FooterProps) {
       links: [
         { label: "Termos de Uso", href: termsHref },
         { label: "Política de Privacidade", href: privacyHref },
-        { label: "Política de Reembolso", href: refundHref },
-      ],
-    },
-    {
-      title: "Redes Sociais",
-      links: [
-        { label: "LinkedIn", href: "https://www.linkedin.com/company/applin-ia", external: true },
-        { label: "Instagram", href: "https://www.instagram.com/applin.ia/", external: true },
-        { label: "TikTok", href: "https://www.tiktok.com/@applin.ia", external: true },
-        { label: "YouTube", href: "https://www.youtube.com/@applin_ia", external: true },
-        { label: "Facebook", href: "https://www.facebook.com/applin.ia/", external: true },
       ],
     },
   ];
@@ -138,7 +115,7 @@ export default function Footer({ hideEditorialLinks = false }: FooterProps) {
 
   return (
     <footer style={{ backgroundColor: COLORS.footerBg, color: COLORS.footerText }}>
-      {/* ─── Columns Grid (InfoMoney-style) ─── */}
+      {/* ─── Columns Grid ─── */}
       <div className="mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4">
           {columns.map((col) => (
@@ -220,15 +197,17 @@ export default function Footer({ hideEditorialLinks = false }: FooterProps) {
           </p>
         </div>
 
-        {/* Editorial transparency disclosure — shown only on blog/noticias routes */}
-        {!shouldHideEditorialLinks && (
-          <p className="mx-auto max-w-7xl px-4 pb-4 text-center text-xs leading-relaxed sm:px-6 lg:px-8" style={{ color: COLORS.footerMuted }}>
-            O portal editorial e blog da Applin é mantido pela <strong>Applin</strong>, empresa de tecnologia que comercializa serviços de elaboração e otimização de currículo com inteligência artificial. Nossos conteúdos utilizam IA exclusivamente como ferramenta auxiliar e passam por rigorosa apuração e revisão humana. Conheça nossa{" "}
-            <Link href="/politica-editorial" className="underline hover:text-foreground" style={{ color: COLORS.footerText }}>
-              Política Editorial
-            </Link>.
-          </p>
-        )}
+        {/* Editorial transparency disclosure */}
+        <p className="mx-auto max-w-7xl px-4 pb-4 text-center text-xs leading-relaxed sm:px-6 lg:px-8" style={{ color: COLORS.footerMuted }}>
+          O portal editorial e blog da Applin é mantido pela <strong>Applin</strong>, empresa de tecnologia que comercializa serviços de elaboração e otimização de currículo com inteligência artificial. Nossos conteúdos utilizam IA exclusivamente como ferramenta auxiliar e passam por rigorosa apuração e revisão humana. Conheça nossa{" "}
+          <Link href="/politica-editorial" className="underline hover:text-foreground" style={{ color: COLORS.footerText }}>
+            Política Editorial
+          </Link>{" "}
+          e nossa{" "}
+          <Link href="/politica-de-correcoes" className="underline hover:text-foreground" style={{ color: COLORS.footerText }}>
+            Política de Correções
+          </Link>.
+        </p>
       </div>
     </footer>
   );
