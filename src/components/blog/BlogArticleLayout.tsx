@@ -113,16 +113,14 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
       {/* ARTICLE LAYOUT GRID */}
       <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-16">
-        <div className="max-w-3xl space-y-10">
-          <BlogArticleCover media={post.media} title={post.title} />
-
-          <div className="block lg:hidden">
-            <BlogTableOfContents items={tocItems} collapsible />
-          </div>
-
+        <div className="flex flex-col gap-8 sm:gap-10 max-w-3xl">
+          {/* KeyTakeaways: order-1 on mobile (< sm), order-2 on desktop (>= sm) */}
           {post.keyTakeaways && post.keyTakeaways.length > 0 && (
-            <section className="border-y border-border py-6" aria-labelledby="key-takeaways-title">
-              <h2 id="key-takeaways-title" className="text-lg font-semibold text-foreground">
+            <section
+              className="order-1 sm:order-2 rounded-xl border border-border/80 bg-muted/30 p-5 sm:p-6"
+              aria-labelledby="key-takeaways-title"
+            >
+              <h2 id="key-takeaways-title" className="text-base sm:text-lg font-semibold text-foreground">
                 {labels.keyTakeaways}
               </h2>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-7 text-muted-foreground">
@@ -133,12 +131,25 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             </section>
           )}
 
-          <div className="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-semibold prose-h2:mt-14 prose-h2:border-t prose-h2:border-border prose-h2:pt-10 prose-p:leading-8 prose-li:leading-8">
+          {/* Cover Image: order-2 on mobile (< sm), order-1 on desktop (>= sm) */}
+          <BlogArticleCover
+            media={post.media}
+            title={post.title}
+            className="order-2 sm:order-1"
+          />
+
+          {/* Mobile TOC: order-3 on mobile (< sm), hidden on desktop (>= lg) */}
+          <div className="order-3 block lg:hidden">
+            <BlogTableOfContents items={tocItems} collapsible />
+          </div>
+
+          {/* Article Main Prose Content */}
+          <div className="order-4 prose prose-neutral dark:prose-invert max-w-none prose-headings:font-semibold prose-h2:mt-14 prose-h2:border-t prose-h2:border-border prose-h2:pt-10 prose-p:leading-8 prose-li:leading-8">
             <BlogArticleContent Content={Content} />
           </div>
 
           {post.faq && post.faq.length > 0 && (
-            <section className="space-y-5 border-t border-border pt-10" aria-labelledby="blog-faq-title">
+            <section className="order-5 space-y-5 border-t border-border pt-10" aria-labelledby="blog-faq-title">
               <h2 id="blog-faq-title" className="text-2xl font-semibold text-foreground">
                 {labels.faq}
               </h2>
@@ -153,83 +164,84 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             </section>
           )}
 
-          <BlogArticleSources sources={post.sources} locale={post.locale} />
+          <div className="order-6 space-y-8 sm:space-y-10">
+            <BlogArticleSources sources={post.sources} locale={post.locale} />
 
-          <BlogAuthorCard authorName={post.authorName} locale={post.locale} />
+            <BlogAuthorCard authorName={post.authorName} locale={post.locale} />
 
-          <BlogTopicTags tags={post.tags} />
+            <BlogTopicTags tags={post.tags} />
 
-          <div className="pt-4">
-            <RelatedBlogPosts currentPost={post} />
-          </div>
+            <div className="pt-4">
+              <RelatedBlogPosts currentPost={post} />
+            </div>
 
-          {isSensitive ? (
-            <section className="rounded-xl border border-border/80 bg-muted/30 p-6" aria-labelledby="blog-article-support-title">
-              <div className="flex items-start gap-3">
-                <div className="mt-0.5 rounded-full bg-primary/10 p-2 text-primary shrink-0">
-                  <svg className="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <div>
-                  <h2 id="blog-article-support-title" className="text-xl font-semibold text-foreground">
-                    Cuidado e bem-estar no ambiente de trabalho
-                  </h2>
-                  <p className="mt-2 text-base leading-7 text-muted-foreground">
-                    Situações delicadas no ambiente profissional exigem respeito, escuta e suporte especializado. Se você estiver enfrentando sobrecarga extrema, sofrimento psicológico ou violações de direitos, priorize sua saúde e procure auxílio médico, canais de apoio emocional (como o CVV pelo telefone 188) ou orientação especializada.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-3">
-                    <Link
-                      href="/blog/carreira"
-                      className="inline-flex rounded-md border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-muted"
-                    >
-                      Explorar artigos sobre carreira e bem-estar
-                    </Link>
+            {isSensitive ? (
+              <section className="rounded-xl border border-border/80 bg-muted/30 p-6" aria-labelledby="blog-article-support-title">
+                <div className="flex items-start gap-3">
+                  <div className="mt-0.5 rounded-full bg-primary/10 p-2 text-primary shrink-0">
+                    <svg className="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 id="blog-article-support-title" className="text-xl font-semibold text-foreground">
+                      Cuidado e bem-estar no ambiente de trabalho
+                    </h2>
+                    <p className="mt-2 text-base leading-7 text-muted-foreground">
+                      Situações delicadas no ambiente profissional exigem respeito, escuta e suporte especializado. Se você estiver enfrentando sobrecarga extrema, sofrimento psicológico ou violações de direitos, priorize sua saúde e procure auxílio médico, canais de apoio emocional (como o CVV pelo telefone 188) ou orientação especializada.
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      <Link
+                        href="/blog/carreira"
+                        className="inline-flex rounded-md border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-muted"
+                      >
+                        Explorar artigos sobre carreira e bem-estar
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </section>
-          ) : (
-            <section className="rounded-xl border border-primary/20 bg-primary/5 p-6" aria-labelledby="blog-article-cta-title">
-              <h2 id="blog-article-cta-title" className="text-xl font-semibold text-foreground">
-                Quer aprofundar seus conhecimentos em {targetHub.label}?
-              </h2>
-              <p className="mt-2 text-base leading-7 text-muted-foreground">
-                Confira nossa central temática com modelos práticos, análises de mercado e tutoriais passo a passo preparados pela equipe editorial do Applin.
+              </section>
+            ) : (
+              <section className="rounded-xl border border-primary/20 bg-primary/5 p-6" aria-labelledby="blog-article-cta-title">
+                <h2 id="blog-article-cta-title" className="text-xl font-semibold text-foreground">
+                  Quer aprofundar seus conhecimentos em {targetHub.label}?
+                </h2>
+                <p className="mt-2 text-base leading-7 text-muted-foreground">
+                  Confira nossa central temática com modelos práticos, análises de mercado e tutoriais passo a passo preparados pela equipe editorial do Applin.
+                </p>
+                <Link
+                  href={targetHub.path}
+                  className="mt-4 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
+                >
+                  Explorar guias de {targetHub.label}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </section>
+            )}
+
+            <LeadCaptureCard
+              variant={post.type === "news" ? "quick_alert" : "resume_kit"}
+              sourceSlug={post.slug}
+              sourceCategory={breadcrumb.label}
+            />
+
+            <aside aria-label="Transparência editorial" className="rounded-lg border border-border/70 bg-muted/40 p-5 text-sm leading-relaxed text-muted-foreground">
+              <p className="font-semibold text-foreground mb-1">Nota de transparência editorial</p>
+              <p>
+                O portal editorial da Applin publica notícias, análises e guias práticos sobre mercado de trabalho e processos seletivos. Nossos conteúdos utilizam inteligência artificial como apoio à pesquisa e síntese de dados, sendo rigorosamente apurados e revisados por humanos antes da publicação. Conheça nossa{" "}
+                <Link href="/politica-editorial" className="underline hover:text-foreground">
+                  Política Editorial
+                </Link>, consulte nossa{" "}
+                <Link href="/politica-de-correcoes" className="underline hover:text-foreground">
+                  Política de Correções
+                </Link>{" "}
+                ou entre em contato pelo canal de{" "}
+                <Link href="/contato-redacao" className="underline hover:text-foreground">
+                  Contato da Redação
+                </Link>.
               </p>
-              <Link
-                href={targetHub.path}
-                className="mt-4 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
-              >
-                Explorar guias de {targetHub.label}
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </section>
-          )}
-
-          <LeadCaptureCard
-            variant={post.type === "news" ? "quick_alert" : "resume_kit"}
-            sourceSlug={post.slug}
-            sourceCategory={breadcrumb.label}
-          />
-
-          <aside aria-label="Transparência editorial" className="rounded-lg border border-border/70 bg-muted/40 p-5 text-sm leading-relaxed text-muted-foreground">
-            <p className="font-semibold text-foreground mb-1">Nota de transparência editorial</p>
-            <p>
-              O portal editorial da Applin publica notícias, análises e guias práticos sobre mercado de trabalho e processos seletivos. Nossos conteúdos utilizam inteligência artificial como apoio à pesquisa e síntese de dados, sendo rigorosamente apurados e revisados por humanos antes da publicação. Conheça nossa{" "}
-              <Link href="/politica-editorial" className="underline hover:text-foreground">
-                Política Editorial
-              </Link>, consulte nossa{" "}
-              <Link href="/politica-de-correcoes" className="underline hover:text-foreground">
-                Política de Correções
-              </Link>{" "}
-              ou entre em contato pelo canal de{" "}
-              <Link href="/contato-redacao" className="underline hover:text-foreground">
-                Contato da Redação
-              </Link>.
-            </p>
-          </aside>
-
+            </aside>
+          </div>
         </div>
 
         <aside className="hidden lg:block">
