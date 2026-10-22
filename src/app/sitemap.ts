@@ -16,22 +16,34 @@ import {
   type RemoteArticleListItem,
 } from "@/lib/editorial/articleService";
 import { isNoindexSlug } from "@/lib/seo/noindex";
-
 import {
   getPublishedTopics,
   getBlogPostsByTopic,
 } from "@/lib/editorial/topics";
 
 const siteUrl = "https://applin.com.br";
-const staticRoutes = [
+
+export const STATIC_PAGE_LAST_MODIFIED: Record<string, string> = {
+  "/politica-editorial": "2026-10-21T00:00:00.000Z",
+  "/politica-de-correcoes": "2026-09-24T00:00:00.000Z",
+  "/quem-somos": "2026-10-15T00:00:00.000Z",
+  "/contato-redacao": "2026-10-15T00:00:00.000Z",
+  "/ajuda": "2026-10-01T00:00:00.000Z",
+  "/termos": "2026-04-28T00:00:00.000Z",
+  "/privacidade": "2026-04-28T00:00:00.000Z",
+};
+
+export const staticRoutes = [
   "",
   "/blog",
   "/blog/recentes",
   "/politica-editorial",
+  "/politica-de-correcoes",
+  "/contato-redacao",
+  "/quem-somos",
   "/ajuda",
   "/termos",
   "/privacidade",
-  "/reembolso",
 ] as const;
 
 function resolvePostSitemapImages(post: BlogPost): string[] {
@@ -58,16 +70,6 @@ function resolvePostSitemapImages(post: BlogPost): string[] {
   return images;
 }
 
-function resolveLatestUpdatedAt(posts: readonly BlogPost[]): string | undefined {
-  let latest: string | undefined;
-  for (const post of posts) {
-    if (post.updatedAt && (!latest || post.updatedAt > latest)) {
-      latest = post.updatedAt;
-    }
-  }
-  return latest;
-}
-
 function resolveRemoteItemSitemapImages(item: RemoteArticleListItem): string[] {
   const images: string[] = [];
 
@@ -90,22 +92,77 @@ function resolveRemoteItemSitemapImages(item: RemoteArticleListItem): string[] {
   return images;
 }
 
+/**
+ * Determina o lastModified autêntico de um artigo para o sitemap.
+ *
+ * Prioridades:
+ * 1. Campo explícito de revisão humana: `lastReviewedAt` ou `reviewedAt`.
+ * 2. Se não houver revisão humana explícita:
+ *    - Se updatedAt for um artefato de lote com segundos de diferença (< 60s)
+ *      ou fizer parte do lote sintético inicial de 01/10/2026, mantém a data
+ *      original de publicação (`publishedAt`) para evitar datas falsas em lote.
+ *    - Se updatedAt for posterior com edição humana comprovada, utiliza `updatedAt`.
+ * 3. Fallbacks diretos para `publishedAt` ou `updatedAt`.
+ */
+export function resolveArticleLastModified(item: {
+  lastReviewedAt?: string;
+  reviewedAt?: string;
+  updatedAt?: string;
+  publishedAt?: string;
+}): string | undefined {
+  if (item.lastReviewedAt) return item.lastReviewedAt;
+  if (item.reviewedAt) return item.reviewedAt;
+
+  const { publishedAt, updatedAt } = item;
+
+  if (publishedAt && updatedAt) {
+    const pubTime = new Date(publishedAt).getTime();
+    const updTime = new Date(updatedAt).getTime();
+    const diffMs = updTime - pubTime;
+
+    // Diferença menor que 60 segundos indica automação no momento do seed/insert
+    if (diffMs >= 0 && diffMs < 60_000) {
+      return publishedAt;
+    }
+
+    // Lote sintético de inicialização em 01/10/2026 (03:00 ou 07:00 UTC)
+    const isInitialBatchTimestamp =
+      updatedAt.startsWith("2026-10-01T07:00:") ||
+      (updatedAt.startsWith("2026-10-01T03:00:") && diffMs < 120_000);
+
+    if (isInitialBatchTimestamp) {
+      return publishedAt;
+    }
+
+    if (updTime > pubTime) {
+      return updatedAt;
+    }
+
+    return publishedAt;
+  }
+
+  return publishedAt || updatedAt;
+}
+
+export function resolveLatestArticleDate(
+  posts: readonly (BlogPost | RemoteArticleListItem)[],
+): string | undefined {
+  let latest: string | undefined;
+  for (const post of posts) {
+    const mod = resolveArticleLastModified(post);
+    if (mod && (!latest || mod > latest)) {
+      latest = mod;
+    }
+  }
+  return latest;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const seenUrls = new Set<string>();
 
-  const pages: MetadataRoute.Sitemap = staticRoutes.map((path, index) => {
-    const url = `${siteUrl}${path}`;
-    seenUrls.add(url);
-    return {
-      url,
-      changeFrequency: index <= 1 ? "weekly" : "monthly",
-      priority: index === 0 ? 1 : index === 1 ? 0.9 : 0.4,
-      ...(index <= 1 ? { images: [`${siteUrl}/opengraph-image`] } : {}),
-    };
-  });
-
   // 1. Busca artigos e notícias publicados remotamente na VPS/API
   const remoteEntries: MetadataRoute.Sitemap = [];
+  const remoteItemsList: RemoteArticleListItem[] = [];
   try {
     const remoteItems = await fetchRemoteArticlesList({
       limit: 100,
@@ -119,15 +176,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
       if (seenUrls.has(url)) continue;
       seenUrls.add(url);
+      remoteItemsList.push(item);
 
       const images = resolveRemoteItemSitemapImages(item);
-      const lastMod = item.updatedAt || item.publishedAt;
+      const lastMod = resolveArticleLastModified(item);
 
       remoteEntries.push({
         url,
         ...(lastMod ? { lastModified: lastMod } : {}),
-        changeFrequency: "monthly",
-        priority: 0.65,
         ...(images.length > 0 ? { images } : {}),
       });
     }
@@ -137,21 +193,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 2. Artigos estáticos locais do monorepo (complemento/fallback com deduplicação)
   const blogPages: MetadataRoute.Sitemap = [];
-  for (const post of getPublishedBlogPosts()) {
+  const localPosts = getPublishedBlogPosts();
+  for (const post of localPosts) {
     if (isNoindexSlug(post.slug)) continue;
     const url = `${siteUrl}${getBlogPostUrl(post)}`;
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
 
     const images = resolvePostSitemapImages(post);
+    const lastMod = resolveArticleLastModified(post);
+
     blogPages.push({
       url,
-      ...(post.updatedAt ? { lastModified: post.updatedAt } : {}),
-      changeFrequency: "monthly",
-      priority: 0.65,
+      ...(lastMod ? { lastModified: lastMod } : {}),
       ...(images.length > 0 ? { images } : {}),
     });
   }
+
+  // Data global mais recente para fallback de páginas agregadoras/coletivas
+  const latestGlobalArticleDate =
+    resolveLatestArticleDate([...remoteItemsList, ...localPosts]) ||
+    "2026-10-21T00:00:00.000Z";
 
   // 3. Páginas de autores
   const authorPages: MetadataRoute.Sitemap = [];
@@ -167,15 +229,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
 
-    const lastModified = resolveLatestUpdatedAt(
-      getBlogPostsByAuthor(slug),
-    );
+    const authorPosts = getBlogPostsByAuthor(slug);
+    const lastModified =
+      resolveLatestArticleDate(authorPosts) || latestGlobalArticleDate;
 
     authorPages.push({
       url,
       ...(lastModified ? { lastModified } : {}),
-      changeFrequency: "monthly",
-      priority: 0.5,
     });
   }
 
@@ -186,13 +246,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
 
-    const lastModified = resolveLatestUpdatedAt(getBlogHubPosts(hub.id));
+    const hubPosts = getBlogHubPosts(hub.id);
+    const lastModified =
+      resolveLatestArticleDate(hubPosts) || latestGlobalArticleDate;
 
     hubPages.push({
       url,
       ...(lastModified ? { lastModified } : {}),
-      changeFrequency: "weekly",
-      priority: 0.8,
     });
   }
 
@@ -204,15 +264,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
 
-    const lastModified = resolveLatestUpdatedAt(getBlogPostsByTopic(topic.slug));
+    const topicPosts = getBlogPostsByTopic(topic.slug);
+    const lastModified =
+      resolveLatestArticleDate(topicPosts) || latestGlobalArticleDate;
 
     topicPages.push({
       url,
       ...(lastModified ? { lastModified } : {}),
-      changeFrequency: "weekly",
-      priority: 0.6,
     });
   }
 
-  return pages.concat(remoteEntries, blogPages, authorPages, hubPages, topicPages);
+  // 6. Páginas institucionais e páginas estáticas raiz
+  const staticPages: MetadataRoute.Sitemap = [];
+  for (const path of staticRoutes) {
+    const url = `${siteUrl}${path}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+
+    const lastModified =
+      STATIC_PAGE_LAST_MODIFIED[path] || latestGlobalArticleDate;
+
+    staticPages.push({
+      url,
+      ...(lastModified ? { lastModified } : {}),
+      ...(path === "" || path === "/blog"
+        ? { images: [`${siteUrl}/opengraph-image`] }
+        : {}),
+    });
+  }
+
+  return staticPages.concat(remoteEntries, blogPages, authorPages, hubPages, topicPages);
 }

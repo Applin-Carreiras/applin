@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import sitemap from "./sitemap";
+import sitemap, { resolveArticleLastModified } from "./sitemap";
 import * as articleService from "@/lib/editorial/articleService";
 import { getPublishedTopics } from "@/lib/editorial/topics";
 
@@ -15,16 +15,143 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     // Static pages
     const home = entries.find((e) => e.url === "https://applin.com.br");
     expect(home).toBeDefined();
-    expect(home?.priority).toBe(1);
+    expect("priority" in (home ?? {})).toBe(false);
+    expect("changeFrequency" in (home ?? {})).toBe(false);
+    expect(home?.lastModified).toBeDefined();
     expect(home?.images).toContain("https://applin.com.br/opengraph-image");
 
     const blogHub = entries.find((e) => e.url === "https://applin.com.br/blog");
     expect(blogHub).toBeDefined();
-    expect(blogHub?.priority).toBe(0.9);
+    expect("priority" in (blogHub ?? {})).toBe(false);
+    expect("changeFrequency" in (blogHub ?? {})).toBe(false);
+    expect(blogHub?.lastModified).toBeDefined();
 
     // /busca is noindexed and must never be in sitemap
     const busca = entries.find((e) => e.url === "https://applin.com.br/busca");
     expect(busca).toBeUndefined();
+  });
+
+  it("never includes priority or changeFrequency on any sitemap entry", async () => {
+    const entries = await sitemap();
+    expect(entries.length).toBeGreaterThan(0);
+
+    for (const entry of entries) {
+      expect("priority" in entry).toBe(false);
+      expect("changeFrequency" in entry).toBe(false);
+    }
+  });
+
+  it("does not include 301 redirects such as /reembolso", async () => {
+    const entries = await sitemap();
+    const urls = entries.map((e) => e.url);
+    expect(urls).not.toContain("https://applin.com.br/reembolso");
+  });
+
+  it("ensures 100% of sitemap entries have a coherent ISO 8601 lastModified", async () => {
+    const entries = await sitemap();
+    const iso8601Regex = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})?)?$/;
+
+    for (const entry of entries) {
+      expect(entry.lastModified).toBeDefined();
+      const lastModStr =
+        entry.lastModified instanceof Date
+          ? entry.lastModified.toISOString()
+          : String(entry.lastModified);
+      expect(lastModStr).toMatch(iso8601Regex);
+      expect(Number.isNaN(new Date(lastModStr).getTime())).toBe(false);
+    }
+  });
+
+  it("resolves lastModified prioritizing lastReviewedAt/reviewedAt and prevents false batch updatedAt", async () => {
+    vi.spyOn(articleService, "fetchRemoteArticlesList").mockResolvedValueOnce([
+      {
+        id: "reviewed-article",
+        sourceUri: "https://api.genildoburgos.tech/articles/reviewed-article",
+        title: "Artigo com Revisao Humana",
+        status: "published",
+        cluster: "carreira",
+        category: "Carreira",
+        slug: "artigo-com-revisao-humana",
+        publishedAt: "2026-07-24T00:00:00.000Z",
+        updatedAt: "2026-10-01T07:00:22.000Z",
+        lastReviewedAt: "2026-10-20T14:30:00.000Z",
+      },
+      {
+        id: "batch-article",
+        sourceUri: "https://api.genildoburgos.tech/articles/batch-article",
+        title: "Artigo com Timestamp de Lote Sintetico",
+        status: "published",
+        cluster: "carreira",
+        category: "Carreira",
+        slug: "artigo-com-timestamp-de-lote-sintetico",
+        publishedAt: "2026-10-01T03:00:00.000Z",
+        updatedAt: "2026-10-01T03:00:15.000Z",
+      },
+    ]);
+
+    const entries = await sitemap();
+
+    const reviewed = entries.find(
+      (e) => e.url === "https://applin.com.br/blog/artigo-com-revisao-humana"
+    );
+    expect(reviewed).toBeDefined();
+    expect(reviewed?.lastModified).toBe("2026-10-20T14:30:00.000Z");
+
+    const batch = entries.find(
+      (e) => e.url === "https://applin.com.br/blog/artigo-com-timestamp-de-lote-sintetico"
+    );
+    expect(batch).toBeDefined();
+    expect(batch?.lastModified).toBe("2026-10-01T03:00:00.000Z");
+  });
+
+  it("resolveArticleLastModified correctly handles all priority tiers and edge cases", () => {
+    // 1. Prioridade a lastReviewedAt
+    expect(
+      resolveArticleLastModified({
+        publishedAt: "2026-07-01T00:00:00.000Z",
+        updatedAt: "2026-08-01T00:00:00.000Z",
+        lastReviewedAt: "2026-10-22T10:00:00.000Z",
+      })
+    ).toBe("2026-10-22T10:00:00.000Z");
+
+    // 2. Prioridade a reviewedAt se lastReviewedAt ausente
+    expect(
+      resolveArticleLastModified({
+        publishedAt: "2026-07-01T00:00:00.000Z",
+        updatedAt: "2026-08-01T00:00:00.000Z",
+        reviewedAt: "2026-10-21T09:00:00.000Z",
+      })
+    ).toBe("2026-10-21T09:00:00.000Z");
+
+    // 3. Diferença de segundos entre pub e upd (artefato de lote) -> mantém publishedAt
+    expect(
+      resolveArticleLastModified({
+        publishedAt: "2026-10-01T03:00:00.115Z",
+        updatedAt: "2026-10-01T03:00:19.393Z",
+      })
+    ).toBe("2026-10-01T03:00:00.115Z");
+
+    // 4. Edição posterior genuína (dias/semanas depois sem lote) -> utiliza updatedAt
+    expect(
+      resolveArticleLastModified({
+        publishedAt: "2026-09-22T00:00:00.000Z",
+        updatedAt: "2026-09-25T00:47:22.291Z",
+      })
+    ).toBe("2026-09-25T00:47:22.291Z");
+
+    // 5. Fallback para publishedAt quando updatedAt ausente
+    expect(
+      resolveArticleLastModified({
+        publishedAt: "2026-09-20T12:00:00.000Z",
+      })
+    ).toBe("2026-09-20T12:00:00.000Z");
+
+    // 6. Fallback para updatedAt quando publishedAt ausente
+    expect(
+      resolveArticleLastModified({
+        updatedAt: "2026-09-20T12:00:00.000Z",
+      })
+    ).toBe("2026-09-20T12:00:00.000Z");
   });
 
   it("enriches all published blog posts with image metadata pointing to CDN", async () => {
@@ -105,7 +232,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
       (e) => e.url === "https://applin.com.br/blog/artigo-remoto-de-teste"
     );
     expect(remoteArticle).toBeDefined();
-    expect(remoteArticle?.priority).toBe(0.65);
+    expect("priority" in (remoteArticle ?? {})).toBe(false);
     expect(remoteArticle?.images).toContain(
       "https://cdn.applin.com.br/blog/articles/artigo-remoto-de-teste/cover-horizontal.webp"
     );
@@ -114,7 +241,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
       (e) => e.url === "https://applin.com.br/blog/noticia-remota-de-teste"
     );
     expect(remoteNews).toBeDefined();
-    expect(remoteNews?.priority).toBe(0.65);
+    expect("priority" in (remoteNews ?? {})).toBe(false);
   });
 
   it("filters out any articles marked as noindex from the sitemap", async () => {
@@ -178,5 +305,3 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     }
   });
 });
-
-

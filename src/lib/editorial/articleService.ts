@@ -72,6 +72,8 @@ export interface RemoteArticleListItem {
   slug: string;
   publishedAt?: string;
   updatedAt?: string;
+  reviewedAt?: string;
+  lastReviewedAt?: string;
   description?: string;
   excerpt?: string;
   authorName?: string;
