@@ -199,7 +199,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
 
         {/* Editorial transparency disclosure */}
         <p className="mx-auto max-w-7xl px-4 pb-4 text-center text-xs leading-relaxed sm:px-6 lg:px-8" style={{ color: COLORS.footerMuted }}>
-          O portal editorial e blog da Applin é mantido pela <strong>Applin</strong>, empresa de tecnologia que comercializa serviços de elaboração e otimização de currículo com inteligência artificial. Nossos conteúdos utilizam IA exclusivamente como ferramenta auxiliar e passam por rigorosa apuração e revisão humana. Conheça nossa{" "}
+          O portal editorial e blog da Applin é mantido pela <strong>Applin</strong>, publicação independente dedicada à análise de carreira, empregabilidade e formatação de currículo para sistemas de triagem automatizada (ATS). Nossos conteúdos utilizam inteligência artificial exclusivamente como ferramenta auxiliar de pesquisa e passam por rigorosa apuração e revisão humana. Conheça nossa{" "}
           <Link href="/politica-editorial" className="underline hover:text-foreground" style={{ color: COLORS.footerText }}>
             Política Editorial
           </Link>{" "}

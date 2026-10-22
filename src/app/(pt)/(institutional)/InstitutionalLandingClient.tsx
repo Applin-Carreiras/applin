@@ -1,7 +1,7 @@
 "use client";
 
-import Footer from "@/components/layout/Footer";
-import RootHeader from "@/components/layout/RootHeader";
+
+
 import BeforeAfterComparison from "@/components/landing/BeforeAfterComparison";
 import FaqSection from "@/components/landing/FaqSection";
 import HeroSection from "@/components/landing/HeroSection";
@@ -47,10 +47,10 @@ const EDITORIAL_PORTAL_FAQ: FaqItem[] = [
 
 export default function InstitutionalLandingClient() {
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-background">
-      <RootHeader />
+    <div className="relative flex flex-col overflow-hidden bg-background">
 
-      <main id="main-content">
+
+
         <HeroSection
           variant="A"
           landingVersion="editorial_pivot_v1"
@@ -77,9 +77,9 @@ export default function InstitutionalLandingClient() {
         <TrustSection />
         <FaqSection questions={EDITORIAL_PORTAL_FAQ} />
         <FinalCtaSection />
-      </main>
 
-      <Footer />
+
+
     </div>
   );
 }
