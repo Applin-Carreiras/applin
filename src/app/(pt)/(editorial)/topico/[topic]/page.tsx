@@ -47,13 +47,16 @@ export async function generateMetadata({
   const title = `${topicName} | Tópicos | Blog Applin`;
   const description = `Confira todos os artigos, tutoriais práticos e análises aprofundadas sobre ${topicName.toLowerCase()} publicados pelos especialistas do Blog Applin.`;
   const canonical = `${BLOG_SITE_URL}/topico/${topic}`;
+  const isIndexable = posts.length >= 3;
 
   return {
     metadataBase: new URL(BLOG_SITE_URL),
     title,
     description,
     alternates: { canonical },
-    robots: buildIndexableRobots(true),
+    robots: isIndexable
+      ? buildIndexableRobots(true)
+      : { index: false, follow: true },
     openGraph: {
       title,
       description,
