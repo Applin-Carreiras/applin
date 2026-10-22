@@ -1,5 +1,5 @@
 import fc from "fast-check";
-import { contrastRatio, meetsWCAG_AA, relativeLuminance } from "./contrast";
+import { contrastRatio, meetsWCAG_AA, meetsWCAG_AAA, relativeLuminance } from "./contrast";
 
 const hexColor = fc.integer({ min: 0, max: 0xffffff }).map((value) => `#${value.toString(16).padStart(6, "0")}`);
 
@@ -35,5 +35,26 @@ describe("editorial color contrast", () => {
     expect(ratio).toBeGreaterThanOrEqual(4.5);
     expect(meetsWCAG_AA("#D1D1D3", "#48484A")).toBe(true);
   });
-});
 
+  it("ensures secondary text, metadata and dates meet WCAG AAA contrast ratio (>= 7:1) in light mode (Issue #101)", () => {
+    // #1F2937 on white
+    const darkGrayRatio = contrastRatio("#1F2937", "#FFFFFF");
+    expect(darkGrayRatio).toBeGreaterThanOrEqual(7);
+    expect(meetsWCAG_AAA("#1F2937", "#FFFFFF")).toBe(true);
+
+    // #374151 on white
+    const midGrayRatio = contrastRatio("#374151", "#FFFFFF");
+    expect(midGrayRatio).toBeGreaterThanOrEqual(7);
+    expect(meetsWCAG_AAA("#374151", "#FFFFFF")).toBe(true);
+
+    // #1F2937 on muted surface (#f9fafb)
+    const mutedBgRatio = contrastRatio("#1F2937", "#F9FAFB");
+    expect(mutedBgRatio).toBeGreaterThanOrEqual(7);
+    expect(meetsWCAG_AAA("#1F2937", "#F9FAFB")).toBe(true);
+
+    // Dark mode: #CBD5E1 on #071427
+    const darkModeRatio = contrastRatio("#CBD5E1", "#071427");
+    expect(darkModeRatio).toBeGreaterThanOrEqual(7);
+    expect(meetsWCAG_AAA("#CBD5E1", "#071427")).toBe(true);
+  });
+});

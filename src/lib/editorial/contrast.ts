@@ -27,3 +27,7 @@ export function contrastRatio(color1: string, color2: string): number {
 export function meetsWCAG_AA(textColor: string, bgColor: string, isLargeText = false): boolean {
   return contrastRatio(textColor, bgColor) >= (isLargeText ? 3 : 4.5);
 }
+
+export function meetsWCAG_AAA(textColor: string, bgColor: string, isLargeText = false): boolean {
+  return contrastRatio(textColor, bgColor) >= (isLargeText ? 4.5 : 7);
+}

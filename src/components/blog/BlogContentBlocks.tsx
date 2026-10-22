@@ -167,7 +167,7 @@ export function BlogExampleBox({
           )}
         </button>
       </div>
-      <div ref={contentRef} className="mt-3.5 space-y-3 text-base leading-8 text-muted-foreground">
+      <div ref={contentRef} className="mt-3.5 space-y-3 text-base sm:text-lg leading-[1.75] text-gray-800 dark:text-gray-200">
         {children}
       </div>
       <span className="sr-only" role="status" aria-live="polite">
@@ -179,7 +179,7 @@ export function BlogExampleBox({
 
 export function BlogChecklist({ items }: BlogChecklistProps) {
   return (
-    <ul className="my-6 list-disc space-y-2 pl-6 text-base leading-8 text-muted-foreground">
+    <ul className="my-6 list-disc space-y-2 pl-6 text-base sm:text-lg leading-[1.75] text-gray-800 dark:text-gray-200">
       {items.map((item, index) => (
         <li key={index}>{item}</li>
       ))}
@@ -202,7 +202,7 @@ export function BlogComparisonTable({ rows }: BlogComparisonTableProps) {
               <th className="py-3 pl-5 font-semibold">Evitar</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-border/70 text-muted-foreground">
+          <tbody className="divide-y divide-border/70 text-gray-800 dark:text-gray-200">
             {rows.map((row) => (
               <tr key={row.label} className="align-top">
                 <td className="py-4 pr-5 font-medium text-foreground">{row.label}</td>
@@ -219,7 +219,7 @@ export function BlogComparisonTable({ rows }: BlogComparisonTableProps) {
         {rows.map((row) => (
           <div key={row.label} className="py-4 space-y-2">
             <div className="text-sm font-semibold text-foreground">{row.label}</div>
-            <dl className="space-y-1.5 text-sm leading-6 text-muted-foreground">
+            <dl className="space-y-1.5 text-sm leading-6 text-gray-800 dark:text-gray-200">
               <div>
                 <dt className="inline font-medium text-foreground">Recomendado: </dt>
                 <dd className="inline">{row.recommended}</dd>
