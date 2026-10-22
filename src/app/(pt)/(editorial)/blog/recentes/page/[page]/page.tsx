@@ -177,7 +177,7 @@ export default async function RecentesPaginatedPage({
   return (
     <>
       <StructuredData data={structuredData} />
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
         <nav
           className="mb-6 text-sm text-muted-foreground"
           aria-label="Breadcrumb"
@@ -226,7 +226,7 @@ export default async function RecentesPaginatedPage({
           totalPages={paginated.totalPages}
           basePath="/blog/recentes"
         />
-      </main>
+      </div>
     </>
   );
 }

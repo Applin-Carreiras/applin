@@ -4,9 +4,6 @@ import BlogArchiveGrid from "@/components/blog/BlogArchiveGrid";
 import StructuredData from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { BLOG_SITE_URL, buildIndexableRobots, getBlogAuthorSlug, getBlogAuthors, getBlogPostsByAuthor, getPublishedBlogPosts } from "@/lib/seo/blog";
-import RootHeader from "@/components/layout/RootHeader";
-import Footer from "@/components/layout/Footer";
-import FloatingAction from "@/components/common/FloatingAction";
 import BlogPaginationNav from "@/components/blog/BlogPaginationNav";
 import { paginateItems, POSTS_PER_PAGE_AUTHOR } from "@/lib/editorial/pagination";
 
@@ -85,10 +82,9 @@ export default async function BlogAuthorPage({ params }: { params: Promise<{ aut
   };
 
   return (
-    <div className="editorial flex min-h-screen flex-col bg-[var(--editorial-bg)] text-[var(--editorial-body-text)]">
-      <RootHeader variant="blog" />
+    <>
       <StructuredData data={{ "@context": "https://schema.org", "@type": "ProfilePage", url: pageUrl, mainEntity: entitySchema, inLanguage: "pt-BR" }} />
-      <main id="main-content" className="flex-1 mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
+      <div className="mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Autoria</p>
         <h1 className="mt-4 text-4xl font-bold tracking-tight text-[var(--editorial-body-text)] md:text-5xl">{pageName}</h1>
         {entity.jobTitle && (
@@ -130,9 +126,7 @@ export default async function BlogAuthorPage({ params }: { params: Promise<{ aut
             ariaLabel="Navegação entre páginas de artigos do autor"
           />
         </div>
-      </main>
-      <Footer />
-      <FloatingAction mode="top" />
-    </div>
+      </div>
+    </>
   );
 }

@@ -11,15 +11,9 @@ describe("WCAG 2.2 AA Accessibility & Structural Integrity", () => {
     expect(layout).toContain("Pular para o conteúdo principal");
   });
 
-  it("enforces id='main-content' on editorial and landing page main tags", () => {
-    const editorialLayout = fs.readFileSync(path.resolve(__dirname, "../app/(pt)/(editorial)/layout.tsx"), "utf8");
-    expect(editorialLayout).toContain('<main id="main-content"');
-
-    const landing = fs.readFileSync(path.resolve(__dirname, "../app/(pt)/(institutional)/InstitutionalLandingClient.tsx"), "utf8");
-    expect(landing).toContain('<main id="main-content">');
-
-    const authorPage = fs.readFileSync(path.resolve(__dirname, "../app/(pt)/autor/[author]/page.tsx"), "utf8");
-    expect(authorPage).toContain('<main id="main-content"');
+  it("enforces id='main-content' on unified pt root layout main tag", () => {
+    const rootLayout = fs.readFileSync(path.resolve(__dirname, "../app/(pt)/layout.tsx"), "utf8");
+    expect(rootLayout).toContain('<main id="main-content"');
   });
 
   it("guarantees footer muted contrast ratio meets WCAG AA (>= 4.5:1)", () => {
@@ -49,5 +43,16 @@ describe("WCAG 2.2 AA Accessibility & Structural Integrity", () => {
     const header = fs.readFileSync(path.resolve(__dirname, "../components/layout/RootHeader.tsx"), "utf8");
     expect(header).not.toContain("Ver serviços");
     expect(header).not.toContain("Falar no WhatsApp");
+  });
+
+  it("ensures mobile drawer interactive elements meet 44px touch target guidelines", () => {
+    const header = fs.readFileSync(path.resolve(__dirname, "../components/layout/RootHeader.tsx"), "utf8");
+    expect(header).toContain("min-h-[44px]");
+  });
+
+  it("ensures footer transparency note does not contain commercial resume services references", () => {
+    const footer = fs.readFileSync(path.resolve(__dirname, "../components/layout/Footer.tsx"), "utf8");
+    expect(footer).not.toContain("comercializa serviços de elaboração e otimização de currículo");
+    expect(footer).toContain("publicação independente dedicada");
   });
 });

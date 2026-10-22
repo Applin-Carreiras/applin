@@ -111,7 +111,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           <div className="flex items-center gap-3">
             <button
               onClick={() => setDrawerOpen(!drawerOpen)}
-              className="rounded p-1.5 transition-colors hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 md:hidden"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded p-2 transition-colors hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 md:hidden"
               aria-label={drawerOpen ? t("header.closeMenu") : t("header.openMenu")}
               aria-expanded={drawerOpen}
               style={{ color: COLORS.headerText }}
@@ -180,7 +180,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           <Logo variant="applin" locale={routeLocale} className="h-7 w-auto" style={{ color: COLORS.headerText }} />
           <button
             onClick={closeDrawer}
-            className="rounded p-1.5 transition-colors hover:bg-white/10"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded p-2 transition-colors hover:bg-white/10"
             aria-label={t("header.closeMenu")}
             style={{ color: COLORS.headerText }}
           >
@@ -196,7 +196,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
               closeDrawer();
               setSearchOpen(true);
             }}
-            className="flex w-full items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-left transition-colors hover:bg-white/15"
+            className="flex min-h-[44px] w-full items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-left transition-colors hover:bg-white/15"
             style={{ color: COLORS.headerText }}
           >
             <Search className="h-4 w-4 opacity-70" aria-hidden="true" />
@@ -220,7 +220,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                       href={link.href}
                       onClick={closeDrawer}
                       aria-current={activeBlogHref === link.href ? "page" : undefined}
-                      className={`flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors hover:bg-white/10 ${activeBlogHref === link.href ? "bg-white/10" : ""}`}
+                      className={`flex min-h-[44px] items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors hover:bg-white/10 ${activeBlogHref === link.href ? "bg-white/10" : ""}`}
                       style={{ color: COLORS.headerText }}
                     >
                       {link.label}

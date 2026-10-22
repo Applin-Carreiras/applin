@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import StructuredData from "@/components/seo/StructuredData";
-import RootHeader from "@/components/layout/RootHeader";
-import Footer from "@/components/layout/Footer";
-import FloatingAction from "@/components/common/FloatingAction";
 
 const pageUrl = "https://applin.com.br/politica-editorial";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://applin.com.br"),
   title: "Política Editorial | Applin",
-  description: "Diretrizes de apuração, critérios editoriais, uso ético de inteligência artificial e transparência comercial da Applin.",
+  description: "Diretrizes de apuração, critérios editoriais, uso ético de inteligência artificial e transparência da Applin.",
   alternates: { canonical: pageUrl },
   openGraph: {
     title: "Política Editorial | Applin",
-    description: "Diretrizes de apuração, critérios editoriais, uso ético de inteligência artificial e transparência comercial da Applin.",
+    description: "Diretrizes de apuração, critérios editoriais, uso ético de inteligência artificial e transparência da Applin.",
     url: pageUrl,
     type: "website",
     siteName: "Applin",
@@ -23,7 +20,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Política Editorial | Applin",
-    description: "Diretrizes de apuração, critérios editoriais, uso ético de IA e transparência comercial.",
+    description: "Diretrizes de apuração, critérios editoriais, uso ético de IA e transparência.",
     images: ["https://applin.com.br/opengraph-image"],
   },
   robots: { index: true, follow: true },
@@ -31,8 +28,7 @@ export const metadata: Metadata = {
 
 export default function EditorialPolicyPage() {
   return (
-    <div className="editorial flex min-h-screen flex-col bg-[var(--editorial-bg)] text-[var(--editorial-body-text)]">
-      <RootHeader variant="blog" />
+    <>
       <StructuredData
         data={{
           "@context": "https://schema.org",
@@ -40,12 +36,12 @@ export default function EditorialPolicyPage() {
           "@id": `${pageUrl}#webpage`,
           url: pageUrl,
           name: "Política Editorial | Applin",
-          description: "Diretrizes de apuração, critérios editoriais, uso ético de inteligência artificial e transparência comercial da Applin.",
+          description: "Diretrizes de apuração, critérios editoriais, uso ético de inteligência artificial e transparência da Applin.",
           isPartOf: { "@id": "https://applin.com.br/#website" },
           publisher: { "@id": "https://applin.com.br/#organization" },
         }}
       />
-      <main id="main-content" className="flex-1 container mx-auto max-w-4xl px-4 pb-24 pt-32 sm:px-6 lg:px-8">
+      <div className="container mx-auto max-w-4xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Transparência e Governança</p>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[var(--editorial-body-text)] md:text-4xl">
           Política Editorial
@@ -132,13 +128,13 @@ export default function EditorialPolicyPage() {
           {/* Seção 6 */}
           <section>
             <h2 className="mb-2 text-xl font-semibold text-[var(--editorial-body-text)]">
-              6. Transparência comercial e relação com os serviços pagos da Applin
+              6. Transparência institucional e independência editorial
             </h2>
             <p>
-              O portal editorial e blog é de titularidade e mantido pela <strong>Applin</strong>, uma empresa de tecnologia que desenvolve e comercializa soluções de software para diagnóstico, elaboração e otimização profissional de currículos com suporte de inteligência artificial.
+              O portal editorial e blog é de titularidade e mantido pela <strong>Applin</strong>, iniciativa independente dedicada à educação profissional, análises do mercado e guias práticos sobre tecnologia de recrutamento e formatação de currículo para sistemas ATS.
             </p>
             <p className="mt-2">
-              A equipe de produção editorial atua com total independência nas análises e orientações de carreira: nossas recomendações sobre mercado de trabalho visam exclusivamente capacitar o candidato de forma isenta. Sempre que um artigo apresentar ou sugerir a utilização de um produto ou serviço pago da Applin, essa relação comercial é informada de maneira explícita, destacada e contextualizada ao leitor.
+              A equipe de produção editorial atua com total independência nas análises e orientações de carreira: nossas recomendações sobre mercado de trabalho visam exclusivamente capacitar o candidato de forma isenta e fundamentada em dados técnicos verificáveis.
             </p>
           </section>
 
@@ -153,9 +149,7 @@ export default function EditorialPolicyPage() {
             <strong className="font-semibold text-[var(--editorial-body-text)]">Última atualização desta política:</strong> 21 de outubro de 2026.
           </p>
         </div>
-      </main>
-      <Footer />
-      <FloatingAction mode="top" />
-    </div>
+      </div>
+    </>
   );
 }
