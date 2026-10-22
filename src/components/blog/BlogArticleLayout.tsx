@@ -72,14 +72,14 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           {post.title}
         </h1>
 
-        <p className="w-full text-lg leading-relaxed text-muted-foreground md:text-xl">
+        <p className="w-full text-lg leading-[1.75] text-gray-800 dark:text-gray-200 md:text-xl font-normal max-w-[68ch]">
           {post.heroAnswer}
         </p>
 
         <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <BlogAuthorCard authorName={post.authorName} locale={post.locale} compact />
-            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-gray-700 dark:text-gray-300">
               {post.publishedAt && (
                 <span>{labels.publishedAt} <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt, post.locale)}</time></span>
               )}
@@ -94,7 +94,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           </div>
         </div>
         {(post.reviewerName || (hasReviewedDate && post.reviewedAt)) && (
-          <div className="flex flex-wrap items-center gap-x-2 text-xs sm:text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-2 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
             <span className="inline-flex items-center gap-1.5 font-medium text-foreground/80">
               <svg className="size-3.5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -117,13 +117,13 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           {/* KeyTakeaways: order-1 on mobile (< sm), order-2 on desktop (>= sm) */}
           {post.keyTakeaways && post.keyTakeaways.length > 0 && (
             <section
-              className="order-1 sm:order-2 rounded-xl border border-border/80 bg-muted/30 p-5 sm:p-6"
+              className="order-1 sm:order-2 rounded-xl border border-border/80 bg-muted/30 p-5 sm:p-6 max-w-[68ch]"
               aria-labelledby="key-takeaways-title"
             >
               <h2 id="key-takeaways-title" className="text-base sm:text-lg font-semibold text-foreground">
                 {labels.keyTakeaways}
               </h2>
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-7 text-muted-foreground">
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-base sm:text-lg leading-[1.75] text-gray-800 dark:text-gray-200">
                 {post.keyTakeaways.map((takeaway) => (
                   <li key={takeaway}>{takeaway}</li>
                 ))}
@@ -143,13 +143,13 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             <BlogTableOfContents items={tocItems} collapsible />
           </div>
 
-          {/* Article Main Prose Content */}
-          <div className="order-4 prose prose-neutral dark:prose-invert max-w-none prose-headings:font-semibold prose-h2:mt-14 prose-h2:border-t prose-h2:border-border prose-h2:pt-10 prose-p:leading-8 prose-li:leading-8">
+          {/* Article Main Prose Content: 18px base (text-lg), leading 1.75, measure < 68ch */}
+          <div className="order-4 prose prose-neutral dark:prose-invert max-w-[68ch] text-lg leading-[1.75] text-gray-800 dark:text-gray-200 prose-headings:font-semibold prose-h2:mt-14 prose-h2:border-t prose-h2:border-border prose-h2:pt-10 prose-p:text-lg prose-p:leading-[1.75] prose-p:text-gray-800 dark:prose-p:text-gray-200 prose-li:text-lg prose-li:leading-[1.75] prose-li:text-gray-800 dark:prose-li:text-gray-200">
             <BlogArticleContent Content={Content} />
           </div>
 
           {post.faq && post.faq.length > 0 && (
-            <section className="order-5 space-y-5 border-t border-border pt-10" aria-labelledby="blog-faq-title">
+            <section className="order-5 space-y-5 border-t border-border pt-10 max-w-[68ch]" aria-labelledby="blog-faq-title">
               <h2 id="blog-faq-title" className="text-2xl font-semibold text-foreground">
                 {labels.faq}
               </h2>
@@ -157,7 +157,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                 {post.faq.map((item) => (
                   <div key={item.question} className="py-5">
                     <h3 className="text-base font-semibold text-foreground">{item.question}</h3>
-                    <p className="mt-2 text-base leading-7 text-muted-foreground">{item.answer}</p>
+                    <p className="mt-2 text-base sm:text-lg leading-[1.75] text-gray-800 dark:text-gray-200">{item.answer}</p>
                   </div>
                 ))}
               </div>
@@ -187,7 +187,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                     <h2 id="blog-article-support-title" className="text-xl font-semibold text-foreground">
                       Cuidado e bem-estar no ambiente de trabalho
                     </h2>
-                    <p className="mt-2 text-base leading-7 text-muted-foreground">
+                    <p className="mt-2 text-base sm:text-lg leading-[1.75] text-gray-800 dark:text-gray-200">
                       Situações delicadas no ambiente profissional exigem respeito, escuta e suporte especializado. Se você estiver enfrentando sobrecarga extrema, sofrimento psicológico ou violações de direitos, priorize sua saúde e procure auxílio médico, canais de apoio emocional (como o CVV pelo telefone 188) ou orientação especializada.
                     </p>
                     <div className="mt-4 flex flex-wrap gap-3">
@@ -206,7 +206,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                 <h2 id="blog-article-cta-title" className="text-xl font-semibold text-foreground">
                   Quer aprofundar seus conhecimentos em {targetHub.label}?
                 </h2>
-                <p className="mt-2 text-base leading-7 text-muted-foreground">
+                <p className="mt-2 text-base sm:text-lg leading-[1.75] text-gray-800 dark:text-gray-200">
                   Confira nossa central temática com modelos práticos, análises de mercado e tutoriais passo a passo preparados pela equipe editorial do Applin.
                 </p>
                 <Link
@@ -225,7 +225,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               sourceCategory={breadcrumb.label}
             />
 
-            <aside aria-label="Transparência editorial" className="rounded-lg border border-border/70 bg-muted/40 p-5 text-sm leading-relaxed text-muted-foreground">
+            <aside aria-label="Transparência editorial" className="rounded-lg border border-border/70 bg-muted/40 p-5 text-sm sm:text-base leading-[1.75] text-gray-800 dark:text-gray-200 max-w-[68ch]">
               <p className="font-semibold text-foreground mb-1">Nota de transparência editorial</p>
               <p>
                 O portal editorial da Applin publica notícias, análises e guias práticos sobre mercado de trabalho e processos seletivos. Nossos conteúdos utilizam inteligência artificial como apoio à pesquisa e síntese de dados, sendo rigorosamente apurados e revisados por humanos antes da publicação. Conheça nossa{" "}
