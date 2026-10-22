@@ -69,4 +69,15 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain('href="/blog/carreira"');
     expect(html).not.toContain('id="blog-article-cta-title"');
   });
+
+  it("renders LeadCaptureCard before the editorial transparency note", () => {
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout post={basePost} Content={DummyContent} />
+    );
+
+    expect(html).toContain("Receba o Modelo de Currículo Profissional Padrão Harvard");
+    expect(html.indexOf("Receba o Modelo de Currículo Profissional Padrão Harvard")).toBeLessThan(
+      html.indexOf("Nota de transparência editorial")
+    );
+  });
 });
