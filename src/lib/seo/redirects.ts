@@ -67,6 +67,10 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/topico/direitos-trabalhistas", destination: "/blog/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt", statusCode: 301 },
   { source: "/topico/lei-maria-da-penha", destination: "/blog/inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir", statusCode: 301 },
   { source: "/topico/violencia-domestica", destination: "/blog/inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir", statusCode: 301 },
+  // Consolidação de tópicos sinônimos/duplicados para seus pilares (Issue #93)
+  { source: "/topico/curriculo-pdf-ats", destination: "/blog/curriculo-pdf-ou-word", statusCode: 301 },
+  { source: "/topico/ia-curriculo", destination: "/blog/curriculo-com-ia", statusCode: 301 },
+  { source: "/topico/fcs", destination: "/blog/fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir", statusCode: 301 },
 ];
 
 export function getSeoRedirects(): SeoRedirect[] {

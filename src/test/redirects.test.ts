@@ -71,4 +71,22 @@ describe("eliminação do loop de redirecionamento /noticias e /blog (Issue #94)
       expect(meta.alternates?.canonical).not.toContain("/noticias/");
     }
   });
+
+  it("consolida redirecionamentos de tópicos sinônimos/duplicados para seus pilares (Issue #93)", async () => {
+    const redirectsFn = nextConfig.redirects;
+    const redirects = await redirectsFn!();
+
+    const expectedTopicRedirects = [
+      { source: "/topico/curriculo-pdf-ats", destination: "/blog/curriculo-pdf-ou-word" },
+      { source: "/topico/ia-curriculo", destination: "/blog/curriculo-com-ia" },
+      { source: "/topico/fcs", destination: "/blog/fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir" },
+    ];
+
+    for (const expected of expectedTopicRedirects) {
+      const match = redirects.find((r) => r.source === expected.source);
+      expect(match).toBeDefined();
+      expect(match?.destination).toBe(expected.destination);
+      expect(match?.statusCode === 301 || match?.permanent === true).toBe(true);
+    }
+  });
 });

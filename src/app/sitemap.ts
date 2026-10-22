@@ -196,9 +196,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // 5. Páginas de tópicos editoriais
+  // 5. Páginas de tópicos editoriais consolidados (mínimo de 3 artigos para evitar thin content)
   const topicPages: MetadataRoute.Sitemap = [];
-  const publishedTopics = getPublishedTopics();
+  const publishedTopics = getPublishedTopics().filter((topic) => topic.count >= 3);
   for (const topic of publishedTopics) {
     const url = `${siteUrl}/topico/${topic.slug}`;
     if (seenUrls.has(url)) continue;

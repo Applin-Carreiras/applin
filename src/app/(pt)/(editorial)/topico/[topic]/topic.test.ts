@@ -14,21 +14,40 @@ describe("Topic dynamic route (/topico/[topic])", () => {
     }
   });
 
-  it("builds consistent canonical metadata for valid topics", async () => {
+  it("builds consistent canonical metadata for valid topics with >= 3 articles", async () => {
     const publishedTopics = getPublishedTopics("pt-BR");
-    expect(publishedTopics.length).toBeGreaterThan(0);
-    const sampleTopic = publishedTopics[0].slug;
+    const popularTopic = publishedTopics.find((t) => t.count >= 3);
+    expect(popularTopic).toBeDefined();
 
     const metadata = await generateMetadata({
-      params: Promise.resolve({ topic: sampleTopic }),
+      params: Promise.resolve({ topic: popularTopic!.slug }),
     });
 
     expect(metadata.title).toContain("Tópicos | Blog Applin");
     expect(metadata.alternates?.canonical).toBe(
-      `https://applin.com.br/topico/${sampleTopic}`
+      `https://applin.com.br/topico/${popularTopic!.slug}`
     );
     expect(metadata.robots).toMatchObject({
       index: true,
+      follow: true,
+    });
+  });
+
+  it("applies noindex, follow to thin topics with fewer than 3 articles", async () => {
+    const publishedTopics = getPublishedTopics("pt-BR");
+    const thinTopic = publishedTopics.find((t) => t.count < 3);
+    expect(thinTopic).toBeDefined();
+
+    const metadata = await generateMetadata({
+      params: Promise.resolve({ topic: thinTopic!.slug }),
+    });
+
+    expect(metadata.title).toContain("Tópicos | Blog Applin");
+    expect(metadata.alternates?.canonical).toBe(
+      `https://applin.com.br/topico/${thinTopic!.slug}`
+    );
+    expect(metadata.robots).toEqual({
+      index: false,
       follow: true,
     });
   });
