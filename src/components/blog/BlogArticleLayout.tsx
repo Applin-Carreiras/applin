@@ -98,34 +98,31 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               )}
               {post.publishedAt && <span aria-hidden="true">·</span>}
               <span>{labels.updatedAt} <time dateTime={post.updatedAt}>{formatBlogDate(post.updatedAt, post.locale)}</time></span>
+              {reviewerEntity?.name && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    Revisado por{" "}
+                    <Link
+                      href={getBlogAuthorUrl(reviewerEntity.name)}
+                      className="font-medium text-foreground hover:underline"
+                    >
+                      {reviewerEntity.name}
+                    </Link>
+                    {reviewDate && (
+                      <span className="text-gray-600 dark:text-gray-400">
+                        {" "}(em <time dateTime={reviewDate}>{formatBlogDate(reviewDate, post.locale)}</time>)
+                      </span>
+                    )}
+                  </span>
+                </>
+              )}
               <span aria-hidden="true">·</span>
               <span>{post.readingTime} de leitura</span>
             </div>
           </div>
           <div className="sm:pr-3">
             <BlogShareBar title={post.title} locale={post.locale} compact />
-          </div>
-        </div>
-
-        {/* SELO DE REVISÃO TÉCNICA HUMANA */}
-        <div className="mt-4 rounded-lg border border-border/70 bg-muted/40 px-3.5 py-2.5 text-xs sm:text-sm text-muted-foreground shadow-xs">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 leading-relaxed">
-            <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-              <span className="text-emerald-600 dark:text-emerald-400 font-bold" aria-hidden="true">✓</span>
-              <span>Revisado por</span>
-              <Link
-                href={getBlogAuthorUrl(reviewerEntity.name)}
-                className="font-semibold text-foreground hover:text-primary hover:underline"
-              >
-                {reviewerEntity.name}
-              </Link>
-            </span>
-            <span className="text-muted-foreground/60" aria-hidden="true">·</span>
-            <span className="text-foreground/80 font-medium">{reviewerEntity.jobTitle}</span>
-            <span className="text-muted-foreground/60" aria-hidden="true">em</span>
-            <time dateTime={reviewDate} className="font-medium text-foreground/90">
-              {formatBlogDate(reviewDate, post.locale)}
-            </time>
           </div>
         </div>
       </header>
@@ -244,22 +241,22 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               sourceCategory={breadcrumb.label}
             />
 
-            <aside aria-label="Transparência editorial" className="rounded-lg border border-border/70 bg-muted/40 p-5 text-sm sm:text-base leading-[1.75] text-gray-800 dark:text-gray-200 max-w-[68ch]">
+            <footer aria-label="Transparência editorial" className="mt-8 border-t border-border/60 pt-6 text-xs leading-relaxed text-muted-foreground max-w-[68ch]">
               <p className="font-semibold text-foreground mb-1">Nota de transparência editorial</p>
               <p>
-                O portal editorial da Applin publica notícias, análises e guias práticos sobre mercado de trabalho e processos seletivos. Nossos conteúdos utilizam inteligência artificial como apoio à pesquisa e síntese de dados, sendo rigorosamente apurados e revisados por humanos antes da publicação. Conheça nossa{" "}
-                <Link href="/politica-editorial" className="underline hover:text-foreground">
+                O Applin publica guias práticos, tutoriais e análises sobre processos seletivos, currículos ATS e mercado de trabalho com base em fontes oficiais e apuração técnica. Conheça nossa{" "}
+                <Link href="/politica-editorial" className="underline underline-offset-2 hover:text-foreground">
                   Política Editorial
                 </Link>, consulte nossa{" "}
-                <Link href="/politica-de-correcoes" className="underline hover:text-foreground">
+                <Link href="/politica-de-correcoes" className="underline underline-offset-2 hover:text-foreground">
                   Política de Correções
                 </Link>{" "}
-                ou entre em contato pelo canal de{" "}
-                <Link href="/contato-redacao" className="underline hover:text-foreground">
+                ou entre em contato com a equipe pelo canal de{" "}
+                <Link href="/contato-redacao" className="underline underline-offset-2 hover:text-foreground">
                   Contato da Redação
                 </Link>.
               </p>
-            </aside>
+            </footer>
           </div>
         </div>
 

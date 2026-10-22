@@ -32,7 +32,7 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain("22 de setembro de 2026");
   });
 
-  it("displays the sober and prominent human technical review seal with reviewer, specialty and date", () => {
+  it("renders reviewer inline in metadata line without generic badge or checkmark box", () => {
     const postWithReviewer = {
       ...basePost,
       reviewerName: "Genildo Burgos",
@@ -43,11 +43,10 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
       <BlogArticleLayout post={postWithReviewer} Content={DummyContent} />
     );
 
-    expect(html).toContain("✓");
     expect(html).toContain("Revisado por");
     expect(html).toContain("Genildo Burgos");
-    expect(html).toContain("Especialista em Sistemas ATS e Recrutamento Corporativo");
-    expect(html).toContain("22 de setembro de 2026");
+    expect(html).not.toContain("✓");
+    expect(html).not.toContain("bg-muted/40 px-3.5");
   });
 
   it("renders transparency note with links to editorial, corrections and contact pages", () => {
