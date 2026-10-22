@@ -15,6 +15,7 @@ import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
 import { getBlogHubForCluster } from "@/lib/editorial/hubs";
+import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 
 interface BlogArticleLayoutProps {
   post: BlogPost & { slug: BlogPostSlug };
@@ -205,6 +206,12 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               </Link>
             </section>
           )}
+
+          <LeadCaptureCard
+            variant={post.type === "news" ? "quick_alert" : "resume_kit"}
+            sourceSlug={post.slug}
+            sourceCategory={breadcrumb.label}
+          />
 
           <aside aria-label="Transparência editorial" className="rounded-lg border border-border/70 bg-muted/40 p-5 text-sm leading-relaxed text-muted-foreground">
             <p className="font-semibold text-foreground mb-1">Nota de transparência editorial</p>
