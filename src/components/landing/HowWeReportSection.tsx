@@ -17,7 +17,7 @@ const PILLARS: readonly MethodologyPillar[] = [
   {
     title: "Supervisão Humana e Autoria Nominal",
     description:
-      "Toda publicação é assinada nominalmente por especialistas e passa por checagem factual. Ferramentas de IA são utilizadas estritamente como suporte técnico de pesquisa, nunca sem curadoria.",
+      "Toda publicação é assinada nominalmente por especialistas e submetida a checagem factual rigorosa, validação de diretrizes de RH e curadoria técnica contínua.",
     icon: UserCheck,
   },
   {
@@ -53,7 +53,7 @@ export default function HowWeReportSection() {
             Como apuramos e produzimos nossos guias
           </h2>
           <p className="mt-3 text-base text-muted-foreground sm:text-lg">
-            Conheça nossos compromissos de governança jornalística, integridade de dados e conformidade com diretrizes E-E-A-T.
+            Conheça nossos compromissos de governança editorial, integridade de dados e padrões rigorosos de apuração.
           </p>
         </div>
 
