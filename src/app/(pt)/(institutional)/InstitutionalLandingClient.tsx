@@ -1,18 +1,16 @@
 "use client";
 
-
-
-import BeforeAfterComparison from "@/components/landing/BeforeAfterComparison";
-import FaqSection from "@/components/landing/FaqSection";
-import HeroSection from "@/components/landing/HeroSection";
+import EditorialHeroFaixa from "@/components/landing/EditorialHeroFaixa";
+import QuickShortcutsBar from "@/components/landing/QuickShortcutsBar";
+import StartHereSection from "@/components/landing/StartHereSection";
+import NewsCompactFeedSection from "@/components/landing/NewsCompactFeedSection";
+import HowWeReportSection from "@/components/landing/HowWeReportSection";
 import EditorialHubsSection from "@/components/landing/EditorialHubsSection";
-import TestimonialsSection from "@/components/landing/Testimonials";
-import TrustSection from "@/components/landing/TrustSection";
-import BlogPreviewSection from "@/components/landing/BlogPreviewSection";
-import FinalCtaSection from "@/components/landing/FinalCtaSection";
+import EditorialClosingSection from "@/components/landing/EditorialClosingSection";
+import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import type { FaqItem } from "@/components/landing/FaqSection";
 
-const EDITORIAL_PORTAL_FAQ: FaqItem[] = [
+export const EDITORIAL_PORTAL_FAQ: FaqItem[] = [
   {
     question: "O que é o Applin e qual é a sua missão?",
     answer:
@@ -45,41 +43,60 @@ const EDITORIAL_PORTAL_FAQ: FaqItem[] = [
   },
 ];
 
-export default function InstitutionalLandingClient() {
+interface InstitutionalLandingClientProps {
+  posts?: readonly BlogRegistryPost[];
+}
+
+export default function InstitutionalLandingClient({
+  posts,
+}: InstitutionalLandingClientProps = {}) {
+  const allPosts = posts ?? (blogPostsFromRegistry as readonly BlogRegistryPost[]);
+  const publishedPtPosts = allPosts.filter(
+    (p) => p.status === "published" && p.locale === "pt-BR"
+  );
+
+  // Faixa 1: Destaque Principal (curriculo-ats-o-que-e) + 2 Secundárias
+  const featured =
+    publishedPtPosts.find((p) => p.slug === "curriculo-ats-o-que-e") ??
+    publishedPtPosts[0] ??
+    null;
+
+  const secondaryCandidates = [
+    publishedPtPosts.find((p) => p.slug === "como-passar-na-gupy-dicas-curriculo"),
+    publishedPtPosts.find((p) => p.slug === "curriculo-simples-pronto"),
+  ].filter((p): p is BlogRegistryPost => Boolean(p && p !== featured));
+
+  if (secondaryCandidates.length < 2) {
+    const fallbacks = publishedPtPosts.filter(
+      (p) => p !== featured && !secondaryCandidates.includes(p) && p.type !== "news"
+    );
+    while (secondaryCandidates.length < 2 && fallbacks.length > 0) {
+      secondaryCandidates.push(fallbacks.shift()!);
+    }
+  }
+
   return (
     <div className="relative flex flex-col overflow-hidden bg-background">
+      {/* Faixa 1: Destaque Principal + 2 Matérias Secundárias de carreira/currículo */}
+      <EditorialHeroFaixa featured={featured} secondary={secondaryCandidates} />
 
+      {/* Faixa 2: Barra de atalhos rápidos com chips de alto contraste por ocupação */}
+      <QuickShortcutsBar />
 
+      {/* Faixa 3: Bloco "Comece por Aqui" com os 5 guias-pilar */}
+      <StartHereSection />
 
-        <HeroSection
-          variant="A"
-          landingVersion="editorial_pivot_v1"
-          title={
-            <>
-              <span className="block">Guias práticos de currículo</span>
-              <span className="block">e aprovação em vagas reais</span>
-            </>
-          }
-          subtitle="Aprenda a estruturar seu currículo para sistemas de triagem ATS, destacar suas melhores experiências e avançar nos processos seletivos mais disputados do mercado."
-          ctaLabel="Explorar guias e tutoriais"
-          ctaHref="/blog"
-          subCta="Conteúdo editorial independente • Foco em triagem ATS e Gupy • 100% gratuito"
-          secondaryLink={{ label: "Guias para ATS", href: "/blog/curriculo" }}
-          showBadge={false}
-          backgroundImage="/images/landing/candidates/hero-grupo-profissoes-01.webp"
-          centered
-        />
+      {/* Faixa 4: Últimas Notícias e Análises em feed compacto e limpo */}
+      <NewsCompactFeedSection articles={publishedPtPosts} />
 
-        <EditorialHubsSection />
-        <BlogPreviewSection />
-        <BeforeAfterComparison />
-        <TestimonialsSection audienceMode="worker-first" />
-        <TrustSection />
-        <FaqSection questions={EDITORIAL_PORTAL_FAQ} />
-        <FinalCtaSection />
+      {/* Faixa 5: Box institucional "Como Apuramos" (E-E-A-T, transparência e link para /politica-editorial) */}
+      <HowWeReportSection />
 
+      {/* Faixa 6: Vitrines temáticas dos 5 Hubs (Currículo, Carreira, Emprego, Profissões, Mercado) */}
+      <EditorialHubsSection />
 
-
+      {/* Faixa 7: Bloco de encerramento sóbrio com link para Central de Ajuda e Contato da Redação */}
+      <EditorialClosingSection faqQuestions={EDITORIAL_PORTAL_FAQ} />
     </div>
   );
 }
