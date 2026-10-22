@@ -1405,15 +1405,15 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-porteiro",
         "primaryTopicId": "curriculo-para-porteiro",
         "status": "published",
-        "title": "Currículo para porteiro ou controlador de acesso",
+        "title": "Currículo para Porteiro: Modelo Completo, Funções e Habilidades",
         "type": "article",
         "media": {
           "coverAlt": "Currículo para porteiro e controlador de acesso",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/doorman-access-controller-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/doorman-access-controller-resume/cover-horizontal.webp"
         },
-        "seoTitle": "Modelo de Currículo para Porteiro: Exemplos e Habilidades",
-        "description": "Guia completo com modelo de currículo para porteiro e controlador de acesso. Saiba o que colocar no objetivo, cursos e principais habilidades pedidas.",
+        "seoTitle": "Currículo para Porteiro: Modelo Completo, Funções e Habilidades",
+        "description": "Modelo pronto de currículo para porteiro e controlador de acesso. Saiba quais cursos, rotinas de portaria e habilidades destacar para ser chamado para entrevistas.",
         "excerpt": "Diferencie portaria e controle de acesso com tarefas reais de cadastro, atendimento e ocorrências.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -2133,15 +2133,15 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-servicos-gerais",
         "primaryTopicId": "curriculo-para-servicos-gerais",
         "status": "published",
-        "title": "Currículo para Serviços Gerais: Guia e Exemplos (2026)",
+        "title": "Currículo para Serviços Gerais: Modelos Prontos e O Que Colocar (Com Exemplos)",
         "type": "article",
         "media": {
           "coverAlt": "Currículo para serviços gerais: exemplos prontos",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/general-services-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/general-services-resume/cover-horizontal.webp"
         },
-        "seoTitle": "Currículo para Serviços Gerais: Modelo Pronto e Dicas",
-        "description": "Veja modelo pronto de currículo para serviços gerais e limpeza. Dicas práticas de objetivo, habilidades e experiência para entrevistas.",
+        "seoTitle": "Currículo para Serviços Gerais: Modelos Prontos e O Que Colocar (Com Exemplos)",
+        "description": "Veja modelos prontos de currículo para serviços gerais, limpeza e conservação. Aprenda o que colocar no objetivo, experiências e copie exemplos práticos.",
         "excerpt": "Um guia respeitoso e prático para profissionais de serviços gerais apresentarem ambientes, rotinas e cuidados reais no currículo.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -2329,14 +2329,14 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-eletricista-industrial-predial",
         "primaryTopicId": "manutencao-eletrica",
         "status": "published",
-        "title": "Eletricista industrial ou predial: o que muda no currículo",
+        "title": "Currículo para Eletricista Predial e Industrial: Modelos e Normas NR",
         "type": "article",
         "media": {
           "coverAlt": "Exemplo de currículo para eletricista industrial e predial pronto para download",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/industrial-building-electrician-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/industrial-building-electrician-resume/cover-horizontal.webp"
         },
-        "description": "Compare como apresentar experiência, equipamentos, rotinas e certificações de eletricistas industriais e prediais sem criar informações.",
+        "description": "Guia completo de currículo para eletricista predial e industrial. Veja modelos prontos, como destacar normas NR-10 e certificações para se destacar nas vagas.",
         "excerpt": "Compare ambientes prediais e industriais para destacar experiência elétrica verdadeira.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -2404,7 +2404,8 @@ export const BLOG_ARTICLES = [
             "publisher": "Zety Brasil",
             "accessedAt": "2026-09-07"
           }
-        ]
+        ],
+        "seoTitle": "Currículo para Eletricista Predial e Industrial: Modelos e Normas NR"
       }
     }
   },
@@ -2415,14 +2416,14 @@ export const BLOG_ARTICLES = [
         "slug": "como-colocar-trabalho-informal-no-curriculo",
         "primaryTopicId": "trabalho-informal",
         "status": "published",
-        "title": "Como Colocar Trabalho Informal (Bicos) no Currículo (2026)",
+        "title": "Como Colocar Trabalho Informal no Currículo: Guia Passo a Passo",
         "type": "article",
         "media": {
           "coverAlt": "Trabalho informal no currículo: bicos e exemplos",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/informal-work-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/informal-work-resume/cover-horizontal.webp"
         },
-        "description": "Veja exemplos práticos de como colocar bicos e trabalho informal no currículo. Valorize sua experiência sem carteira assinada da forma correta.",
+        "description": "Saiba como comprovar experiência informal e trabalhos sem carteira assinada no currículo. Dicas para organizar funções, projetos e conquistar entrevistas formais.",
         "excerpt": "Um guia para apresentar experiências reais sem registro no currículo com clareza, contexto e cuidado para não simular emprego formal.",
         "category": "Experiência profissional",
         "cluster": "experiencia-informal-autonomo",
@@ -2506,7 +2507,8 @@ export const BLOG_ARTICLES = [
             "publisher": "Indeed Brasil",
             "accessedAt": "2026-07-24"
           }
-        ]
+        ],
+        "seoTitle": "Como Colocar Trabalho Informal no Currículo: Guia Passo a Passo"
       }
     }
   },
@@ -3165,14 +3167,14 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-profissionais-acima-de-50-anos",
         "primaryTopicId": "curriculo-profissional",
         "status": "published",
-        "title": "Currículo para Profissionais Acima de 50 Anos (Guia 2026)",
+        "title": "Currículo para Profissionais Acima de 50 Anos: Como Valorizar sua Trajetória",
         "type": "article",
         "media": {
           "coverAlt": "Currículo para profissionais acima de 50 anos",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/older-worker-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/older-worker-resume/cover-horizontal.webp"
         },
-        "description": "Veja como atualizar o currículo para profissionais 50+. Dicas de como valorizar sua experiência e mostrar atualização para o mercado atual.",
+        "description": "Dicas práticas de currículo para profissionais seniores e 50+. Aprenda a destacar maturidade, atualização contínua e sintetizar trajetórias longas com relevância.",
         "excerpt": "Um guia prático para profissionais 50+ organizarem experiência, atualização e trajetória sem apagar a carreira nem transformar idade em problema.",
         "category": "Profissionais 50+",
         "cluster": "profissionais-50-plus",
@@ -3261,7 +3263,8 @@ export const BLOG_ARTICLES = [
             "publisher": "Agência IBGE Notícias",
             "accessedAt": "2026-07-24"
           }
-        ]
+        ],
+        "seoTitle": "Currículo para Profissionais Acima de 50 Anos: Como Valorizar sua Trajetória"
       }
     }
   },
@@ -3936,15 +3939,15 @@ export const BLOG_ARTICLES = [
         "slug": "como-colocar-trabalho-autonomo-no-curriculo",
         "primaryTopicId": "trabalho-autonomo",
         "status": "published",
-        "title": "Currículo para Autônomo: Como Colocar Experiência (2026)",
+        "title": "Como Colocar Trabalho Autônomo e Bicos no Currículo Sem Erro",
         "type": "article",
         "media": {
           "coverAlt": "Como colocar trabalho autônomo no currículo: exemplos práticos",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/self-employed-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/self-employed-resume/cover-horizontal.webp"
         },
-        "seoTitle": "Como Colocar Trabalho Autônomo no Currículo (Exemplos)",
-        "description": "Aprenda a comprovar experiência autônoma e bicos no currículo sem carteira assinada. Modelos práticos com resultados para passar na triagem ATS.",
+        "seoTitle": "Como Colocar Trabalho Autônomo e Bicos no Currículo Sem Erro",
+        "description": "Aprenda a valorizar trabalhos autônomos, projetos freelancers e bicos no currículo. Dicas práticas para transformar informalidade em experiência profissional comprovada.",
         "excerpt": "Um guia para transformar atuação por conta própria em experiência profissional clara, sem fingir vínculo CLT ou inventar dados.",
         "category": "Experiência profissional",
         "cluster": "experiencia-informal-autonomo",
@@ -4057,15 +4060,15 @@ export const BLOG_ARTICLES = [
         "slug": "como-enviar-curriculo-pelo-whatsapp",
         "primaryTopicId": "como-enviar-curriculo-pelo-whatsapp",
         "status": "published",
-        "title": "Como enviar currículo pelo WhatsApp",
+        "title": "Como Enviar Currículo pelo WhatsApp: Textos Prontos para Copiar e Enviar",
         "type": "article",
         "media": {
           "coverAlt": "Exemplo visual de mensagem pronta para enviar currículo em PDF pelo WhatsApp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/send-resume-by-whatsapp/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/send-resume-by-whatsapp/cover-horizontal.webp"
         },
-        "seoTitle": "Como Enviar Currículo pelo WhatsApp: Mensagens Prontas",
-        "description": "Modelos de mensagens prontas para enviar currículo pelo WhatsApp para recrutadores. Veja como mandar em PDF com educação e sem parecer desesperado.",
+        "seoTitle": "Como Enviar Currículo pelo WhatsApp: Textos Prontos para Copiar e Enviar",
+        "description": "Copie mensagens prontas para enviar seu currículo pelo WhatsApp com educação e profissionalismo. Modelos para vagas anunciadas, indicação e primeiro contato.",
         "excerpt": "Prepare mensagem, anexo, nome do arquivo e horário para enviar currículo pelo celular.",
         "category": "Formatação e legibilidade",
         "cluster": "formatacao-legibilidade",
@@ -4145,14 +4148,14 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-simples-pronto",
         "primaryTopicId": "modelo-de-curriculo",
         "status": "published",
-        "title": "Como fazer um currículo simples e profissional: passo a passo com exemplos",
+        "title": "Currículo Simples Pronto: Modelo para Preencher e Baixar em PDF",
         "type": "article",
         "media": {
           "coverAlt": "Como fazer um currículo simples e profissional: passo a passo com exemplos",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/simple-professional-resume/cover-square.webp",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/simple-professional-resume/cover-horizontal.webp"
         },
-        "description": "Aprenda como estruturar um currículo simples, limpo e profissional sem complicações. Veja o que colocar, erros a evitar e como enviar em PDF.",
+        "description": "Modelo de currículo simples e direto ao ponto pronto para preencher e baixar. Ideal para primeiro emprego, vagas operacionais e triagem em sistemas ATS.",
         "excerpt": "Um guia prático para candidatos que desejam organizar seu currículo de forma clara, direta e atraente para recrutadores.",
         "category": "Formatação e legibilidade",
         "cluster": "formatacao-legibilidade",
@@ -4266,7 +4269,7 @@ export const BLOG_ARTICLES = [
             "accessedAt": "2026-08-04"
           }
         ],
-        "seoTitle": "Como Fazer Currículo Simples e Profissional: Passo a Passo"
+        "seoTitle": "Currículo Simples Pronto: Modelo para Preencher e Baixar em PDF"
       }
     }
   },

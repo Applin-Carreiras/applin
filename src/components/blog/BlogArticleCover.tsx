@@ -5,9 +5,10 @@ import { getBlurPlaceholder } from "@/lib/editorial/media";
 interface BlogArticleCoverProps {
   media?: BlogArticleMedia;
   title: string;
+  className?: string;
 }
 
-export default function BlogArticleCover({ media, title }: BlogArticleCoverProps) {
+export default function BlogArticleCover({ media, title, className }: BlogArticleCoverProps) {
   if (!media?.coverHorizontal) {
     return null;
   }
@@ -22,7 +23,7 @@ export default function BlogArticleCover({ media, title }: BlogArticleCoverProps
     : "Imagem ilustrativa gerada por inteligência artificial";
 
   return (
-    <figure className="w-full">
+    <figure className={className ? `w-full ${className}` : "w-full"}>
       <Image
         src={media.coverHorizontal}
         alt={media.coverAlt || title}
@@ -33,7 +34,7 @@ export default function BlogArticleCover({ media, title }: BlogArticleCoverProps
         loading="eager"
         placeholder="blur"
         blurDataURL={getBlurPlaceholder(media.blurDataURL)}
-        className="w-full rounded-xl object-cover aspect-[1200/630] border border-border shadow-sm"
+        className="w-full rounded-xl object-cover aspect-[1200/630] border border-border shadow-sm max-h-[260px] sm:max-h-none"
       />
       <figcaption className="mt-2 text-xs text-muted-foreground">
         {media.sourcePageUrl ? (

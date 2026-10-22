@@ -3,7 +3,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import BlogArchiveGrid from "@/components/blog/BlogArchiveGrid";
 import StructuredData from "@/components/seo/StructuredData";
-import FloatingAction from "@/components/common/FloatingAction";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import {
   BLOG_SITE_URL,
@@ -187,12 +186,9 @@ export default async function TopicPage({
   };
 
   return (
-    <div className="editorial flex min-h-screen flex-col bg-[var(--editorial-bg)] text-[var(--editorial-body-text)]">
+    <>
       <StructuredData data={structuredData} />
-      <main
-        id="main-content"
-        className="flex-1 mx-auto w-full max-w-6xl px-6 py-12 md:py-16"
-      >
+      <div className="mx-auto w-full max-w-6xl px-6 py-12 md:py-16">
         <nav
           className="mb-6 text-sm text-muted-foreground"
           aria-label="Breadcrumb"
@@ -251,8 +247,7 @@ export default async function TopicPage({
             Ver publicações recentes →
           </Link>
         </div>
-      </main>
-      <FloatingAction mode="top" />
-    </div>
+      </div>
+    </>
   );
 }

@@ -5,6 +5,7 @@ import BlogArchiveGrid from "@/components/blog/BlogArchiveGrid";
 import BlogHubClusterSection from "@/components/blog/BlogHubClusterSection";
 import BlogHubFaq from "@/components/blog/BlogHubFaq";
 import BlogPaginationNav from "@/components/blog/BlogPaginationNav";
+import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import StructuredData from "@/components/seo/StructuredData";
 import { BLOG_HUB_BY_ID, CLUSTER_TO_HUB, resolveArticleCluster, type BlogHubId } from "@/lib/editorial/hubs";
 import { BLOG_HUB_FAQ } from "@/lib/editorial/hubFaq";
@@ -122,7 +123,7 @@ export async function BlogEditorialHubPage({ id }: { id: BlogHubId }) {
 
   return <>
     <StructuredData data={buildBlogHubStructuredData(id, hubPosts)} />
-    <main className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 md:py-16">
+    <div className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 md:py-16">
       <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Hub editorial</p>
       <div>
         <h1 className="mt-4 text-4xl font-bold tracking-tight text-foreground md:text-5xl">{hub.title}</h1>
@@ -148,8 +149,16 @@ export async function BlogEditorialHubPage({ id }: { id: BlogHubId }) {
           basePath={hub.path}
         />
       )}
+      <div className="my-8">
+        <LeadCaptureCard
+          variant="resume_kit"
+          sourcePageType="blog_hub"
+          sourceCategory={hub.title}
+          sourceSlug={`hub-${id}`}
+        />
+      </div>
       <BlogHubFaq items={faqItems} />
-    </main>
+    </div>
   </>;
 }
 
@@ -253,7 +262,7 @@ export async function BlogHubPaginatedPage({
   return (
     <>
       <StructuredData data={structuredData} />
-      <main className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 md:py-16">
+      <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 md:py-16">
         <nav
           className="text-sm text-muted-foreground"
           aria-label="Breadcrumb"
@@ -299,7 +308,7 @@ export async function BlogHubPaginatedPage({
         />
 
         <BlogHubFaq items={faqItems} />
-      </main>
+      </div>
     </>
   );
 }

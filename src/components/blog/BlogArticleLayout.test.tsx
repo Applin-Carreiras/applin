@@ -27,8 +27,26 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
       <BlogArticleLayout post={postWithReviewer} Content={DummyContent} />
     );
 
-    expect(html).toContain("Revisado por Genildo Burgos");
+    expect(html).toContain("Revisado por");
+    expect(html).toContain("Genildo Burgos");
     expect(html).toContain("22 de setembro de 2026");
+  });
+
+  it("renders reviewer inline in metadata line without generic badge or checkmark box", () => {
+    const postWithReviewer = {
+      ...basePost,
+      reviewerName: "Genildo Burgos",
+      reviewedAt: "2026-09-22T14:00:00Z",
+    };
+
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout post={postWithReviewer} Content={DummyContent} />
+    );
+
+    expect(html).toContain("Revisado por");
+    expect(html).toContain("Genildo Burgos");
+    expect(html).not.toContain("✓");
+    expect(html).not.toContain("bg-muted/40 px-3.5");
   });
 
   it("renders transparency note with links to editorial, corrections and contact pages", () => {
@@ -68,5 +86,48 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain("CVV pelo telefone 188");
     expect(html).toContain('href="/blog/carreira"');
     expect(html).not.toContain('id="blog-article-cta-title"');
+  });
+
+  it("renders LeadCaptureCard before the editorial transparency note", () => {
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout post={basePost} Content={DummyContent} />
+    );
+
+    expect(html).toContain("Receba o Modelo de Currículo Profissional Padrão Harvard");
+    expect(html.indexOf("Receba o Modelo de Currículo Profissional Padrão Harvard")).toBeLessThan(
+      html.indexOf("Nota de transparência editorial")
+    );
+  });
+
+  it("prioritizes HeroAnswer and KeyTakeaways above cover on mobile with order classes (Issue #99)", () => {
+    const postWithTakeaways: BlogPost & { slug: BlogPostSlug } = {
+      ...basePost,
+      heroAnswer: "Resposta rápida utilitária no topo.",
+      keyTakeaways: [
+        "Ponto 1: Formato ATS limpo",
+        "Ponto 2: Dados quantitativos",
+      ],
+    };
+
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout post={postWithTakeaways} Content={DummyContent} />
+    );
+
+    // HeroAnswer visível no topo
+    expect(html).toContain("Resposta rápida utilitária no topo.");
+
+    // KeyTakeaways configurado com prioridade mobile (order-1 sm:order-2)
+    expect(html).toContain("order-1 sm:order-2");
+    expect(html).toContain("Ponto 1: Formato ATS limpo");
+    expect(html).toContain("Ponto 2: Dados quantitativos");
+
+    // Imagem de capa posicionada em order-2 no mobile (order-2 sm:order-1)
+    expect(html).toContain("order-2 sm:order-1");
+
+    // TOC mobile discreto posicionado em order-3
+    expect(html).toContain("order-3 block lg:hidden");
+
+    // Grid desktop preservando TOC lateral
+    expect(html).toContain("hidden lg:block");
   });
 });

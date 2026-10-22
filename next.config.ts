@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
         hostname: "cdn.applin.com.br",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "applin.com.br",
+        pathname: "/**",
+      },
     ],
   },
   async redirects() {

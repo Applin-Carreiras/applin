@@ -60,7 +60,7 @@ export interface BlogBlockRendererProps {
 
 export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
   return (
-    <div className="space-y-10 text-lg leading-8 text-muted-foreground">
+    <div className="space-y-10 text-lg leading-[1.75] text-gray-800 dark:text-gray-200 max-w-[68ch]">
       {blocks.map((block, idx) => {
         switch (block.type) {
           case "heading": {
@@ -86,7 +86,11 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
             );
           }
           case "paragraph":
-            return <p key={idx}>{renderInlineContent(block.content)}</p>;
+            return (
+              <p key={idx} className="text-lg leading-[1.75] text-gray-800 dark:text-gray-200">
+                {renderInlineContent(block.content)}
+              </p>
+            );
           case "comparison_table": {
             const rawRows = (block as unknown as { rows?: unknown[] }).rows;
             if (!rawRows || !Array.isArray(rawRows) || rawRows.length === 0) {
@@ -134,7 +138,7 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
           }
           case "example_box":
             return (
-              <BlogExampleBox key={idx} title={block.title}>
+              <BlogExampleBox key={idx} title={block.title} copyText={block.paragraphs.map((p) => p.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*]+)\*/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")).join("\n\n")}>
                 {block.paragraphs.map((para, pIdx) => (
                   <p key={pIdx}>{renderInlineContent(para)}</p>
                 ))}
@@ -152,7 +156,7 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
               return (
                 <ol
                   key={idx}
-                  className="my-6 list-decimal space-y-2 pl-6 text-base leading-8 text-muted-foreground"
+                  className="my-6 list-decimal space-y-2 pl-6 text-base sm:text-lg leading-[1.75] text-gray-800 dark:text-gray-200"
                 >
                   {block.items.map((item, lIdx) => (
                     <li key={lIdx}>{renderInlineContent(item)}</li>
@@ -163,7 +167,7 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
             return (
               <ul
                 key={idx}
-                className="my-6 list-disc space-y-2 pl-6 text-base leading-8 text-muted-foreground"
+                className="my-6 list-disc space-y-2 pl-6 text-base sm:text-lg leading-[1.75] text-gray-800 dark:text-gray-200"
               >
                 {block.items.map((item, lIdx) => (
                   <li key={lIdx}>{renderInlineContent(item)}</li>
@@ -200,7 +204,7 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
                   className="mx-auto h-auto max-w-full rounded-xl border border-border/40 object-cover shadow-sm aspect-[1200/630]"
                 />
                 {block.caption && (
-                  <figcaption className="text-center text-sm text-muted-foreground">
+                  <figcaption className="text-center text-sm text-gray-700 dark:text-gray-300">
                     {renderInlineContent(block.caption)}
                   </figcaption>
                 )}
@@ -219,7 +223,7 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
                 <h4 className="text-xl font-semibold text-foreground">
                   {block.title}
                 </h4>
-                <p className="mt-2 text-base text-muted-foreground">
+                <p className="mt-2 text-base text-gray-800 dark:text-gray-200">
                   {block.description}
                 </p>
                 <Link
@@ -237,4 +241,3 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
     </div>
   );
 }
-

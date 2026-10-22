@@ -67,6 +67,7 @@ interface BlogArticleTranslationBase {
   relatedArticleIds: readonly string[];
   updatedAt: string;
   reviewedAt?: string;
+  lastReviewedAt?: string;
   factDate?: string;
   reviewerName?: string;
   readingTime: string;

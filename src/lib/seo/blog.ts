@@ -48,6 +48,7 @@ export interface BlogPost {
   publishedAt?: string;
   updatedAt: string;
   reviewedAt?: string;
+  lastReviewedAt?: string;
   factDate?: string;
   reviewerName?: string;
   readingTime: string;
@@ -107,14 +108,14 @@ export const BLOG_LOCALE_HUB_LABELS = {
     by: "Por",
     ctaTitle: "Quer testar seu currículo contra uma vaga real?",
     ctaDescription:
-      "Escolha o serviço da Applin mais adequado para preparar seu currículo.",
-    ctaLabel: "Conhecer os serviços",
+      "Acesse nossos guias práticos e modelos gratuitos para preparar sua candidatura com clareza e autoridade.",
+    ctaLabel: "Explorar guias e modelos",
     hubToolEyebrow: "Ferramenta gratuita de análise",
     hubToolTitle:
       "Quer testar a compatibilidade do seu currículo contra uma vaga real?",
     hubToolDescription:
-      "Conheça os serviços da Applin para organizar seu currículo e preparar sua candidatura.",
-    hubToolLabel: "Conhecer os serviços",
+      "Consulte nossos checklists práticos e tutoriais passo a passo para formatar seu documento.",
+    hubToolLabel: "Ver checklists gratuitos",
     clearSearchAria: "Limpar busca",
     share: "Compartilhar",
     shareText: "Confira este artigo",

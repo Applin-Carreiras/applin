@@ -1,0 +1,651 @@
+"use client";
+
+import { useId, useState, type ChangeEvent, type FormEvent } from "react";
+import Link from "next/link";
+import {
+  submitLead,
+  enrichLead,
+  type CareerMoment,
+  type LeadSubmissionResult,
+  type SourcePageType,
+} from "@/lib/funnel/leadService";
+
+export interface LeadCaptureCardProps {
+  variant?: "resume_kit" | "quick_alert";
+  layout?: "card" | "inline" | "compact";
+  sourceSlug?: string;
+  sourceCategory?: string;
+  sourcePageType?: SourcePageType;
+  title?: string;
+  description?: string;
+  className?: string;
+}
+
+const CAREER_MOMENT_OPTIONS: Array<{
+  value: CareerMoment;
+  label: string;
+}> = [
+  {
+    value: "unemployed_seeking",
+    label: "Buscando recolocação rápida no mercado",
+  },
+  {
+    value: "employed_seeking_better",
+    label: "Empregado(a), mas avaliando oportunidades melhores",
+  },
+  {
+    value: "first_job",
+    label: "Em busca do primeiro emprego ou estágio",
+  },
+  {
+    value: "autonomous_to_clt",
+    label: "Trabalho autônomo e busco vaga com carteira (CLT)",
+  },
+  {
+    value: "experienced_50_plus",
+    label: "Profissional experiente (50+) valorizando trajetória",
+  },
+  {
+    value: "other",
+    label: "Outro momento profissional",
+  },
+];
+
+const LEADING_ROLES = [
+  "Administrativo e Recepção",
+  "Atendimento e Vendas",
+  "Logística e Estoque",
+  "Portaria e Controle de Acesso",
+  "Serviços Gerais e Limpeza",
+  "Motorista e Entregas",
+  "Tecnologia e Operações",
+  "Outro cargo",
+] as const;
+
+const TOPIC_OPTIONS = [
+  { id: "ats", label: "Currículo Formatado para ATS" },
+  { id: "gupy", label: "Dicas para Gupy e Entrevistas" },
+  { id: "transicao", label: "Transição de Carreira" },
+  { id: "primeiro_emprego", label: "Primeiro Emprego e Estágio" },
+] as const;
+
+function getSuggestedRole(sourceCategory?: string, sourceSlug?: string): string {
+  const combined = `${sourceCategory ?? ""} ${sourceSlug ?? ""}`.toLowerCase();
+  if (
+    combined.includes("porteir") ||
+    combined.includes("portaria") ||
+    combined.includes("vigia") ||
+    combined.includes("controlador")
+  ) {
+    return "Portaria e Controle de Acesso";
+  }
+  if (
+    combined.includes("servicos-gerais") ||
+    combined.includes("serviços gerais") ||
+    combined.includes("limpeza") ||
+    combined.includes("zelador") ||
+    combined.includes("faxin")
+  ) {
+    return "Serviços Gerais e Limpeza";
+  }
+  if (
+    combined.includes("motorista") ||
+    combined.includes("entreg") ||
+    combined.includes("transporte") ||
+    combined.includes("motoboy")
+  ) {
+    return "Motorista e Entregas";
+  }
+  if (
+    combined.includes("logistica") ||
+    combined.includes("estoqu") ||
+    combined.includes("almoxarif")
+  ) {
+    return "Logística e Estoque";
+  }
+  if (
+    combined.includes("atend") ||
+    combined.includes("venda") ||
+    combined.includes("balcao") ||
+    combined.includes("caixa")
+  ) {
+    return "Atendimento e Vendas";
+  }
+  if (
+    combined.includes("admin") ||
+    combined.includes("recepc") ||
+    combined.includes("escritor") ||
+    combined.includes("auxiliar")
+  ) {
+    return "Administrativo e Recepção";
+  }
+  return "";
+}
+
+function getEmailProviderUrl(email: string): string {
+  const domain = email.split("@")[1]?.toLowerCase() ?? "";
+  if (domain === "gmail.com" || domain === "googlemail.com") {
+    return "https://mail.google.com/mail/u/0/#search/applin";
+  }
+  if (
+    domain === "outlook.com" ||
+    domain === "hotmail.com" ||
+    domain === "live.com" ||
+    domain === "msn.com"
+  ) {
+    return "https://outlook.live.com/mail/0/";
+  }
+  if (domain === "yahoo.com" || domain === "yahoo.com.br") {
+    return "https://mail.yahoo.com/";
+  }
+  return "mailto:";
+}
+
+function getEmailProviderLabel(email: string): string {
+  const domain = email.split("@")[1]?.toLowerCase() ?? "";
+  if (domain === "gmail.com" || domain === "googlemail.com") {
+    return "Abrir Gmail →";
+  }
+  if (
+    domain === "outlook.com" ||
+    domain === "hotmail.com" ||
+    domain === "live.com" ||
+    domain === "msn.com"
+  ) {
+    return "Abrir Outlook →";
+  }
+  if (domain === "yahoo.com" || domain === "yahoo.com.br") {
+    return "Abrir Yahoo Mail →";
+  }
+  return "Abrir Caixa de Entrada →";
+}
+
+export default function LeadCaptureCard({
+  variant = "resume_kit",
+  layout = "card",
+  sourceSlug,
+  sourceCategory,
+  sourcePageType = "blog_article",
+  title,
+  description,
+  className = "",
+}: LeadCaptureCardProps) {
+  const componentId = useId();
+
+  // Máquina de estados: 1 = Formulário progressivo, 2 = Perfilamento, 3 = Sucesso orientado a e-mail
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  // Dados Step 1
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [selectedTopics, setSelectedTopics] = useState<string[]>([
+    "ats",
+    "gupy",
+  ]);
+
+  // Dados Step 2 (Perfilamento)
+  const suggestedRole = getSuggestedRole(sourceCategory, sourceSlug);
+  const [selectedRole, setSelectedRole] = useState<string>(
+    suggestedRole || LEADING_ROLES[0]
+  );
+  const [customRole, setCustomRole] = useState("");
+  const [careerMoment, setCareerMoment] = useState<CareerMoment>(
+    "unemployed_seeking"
+  );
+
+  // Dados do lead gravado
+  const [submissionResult, setSubmissionResult] =
+    useState<LeadSubmissionResult | null>(null);
+
+  const toggleTopic = (id: string) => {
+    setSelectedTopics((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  // Submissão do Step 1 (Entrada de baixo atrito)
+  const handleStep1Submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setErrorMessage(null);
+
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail || !cleanEmail.includes("@")) {
+      setErrorMessage("Por favor, informe um endereço de e-mail válido.");
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const result = await submitLead({
+        email: cleanEmail,
+        name: name.trim() || undefined,
+        leadIntent:
+          variant === "quick_alert" ? "newsletter_alerts" : "resume_kit",
+        careerMoment,
+        sourceSlug,
+        sourcePageType,
+      });
+
+      setSubmissionResult(result);
+      // Avança para o Step 2 (perfilamento progressivo)
+      setStep(2);
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "Não foi possível enviar seus dados. Tente novamente."
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Submissão do Step 2 (Perfilamento progressivo)
+  const handleStep2Submit = async (e?: FormEvent) => {
+    if (e) e.preventDefault();
+    setErrorMessage(null);
+
+    const targetRole =
+      selectedRole === "Outro cargo" && customRole.trim()
+        ? customRole.trim()
+        : selectedRole;
+
+    setIsLoading(true);
+    try {
+      if (submissionResult?.leadId) {
+        await enrichLead(submissionResult.leadId, {
+          targetRole: targetRole || undefined,
+          careerMoment,
+        });
+      }
+      setStep(3);
+    } catch {
+      // Avança para o Step 3 para nunca travar a experiência do usuário
+      setStep(3);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSkipStep2 = () => {
+    setStep(3);
+  };
+
+  const containerBaseClasses =
+    layout === "inline"
+      ? "w-full my-8 border-y border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-950/20 py-8 px-4 sm:px-8"
+      : layout === "compact"
+      ? "w-full my-6 rounded-2xl border border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/60 dark:bg-emerald-950/25 p-5 sm:p-6 shadow-xs"
+      : "w-full my-10 rounded-2xl border border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/60 dark:bg-emerald-950/25 p-6 sm:p-8 md:p-10 shadow-xs";
+
+  const defaultTitle =
+    variant === "quick_alert"
+      ? "Receba novos artigos e avisos de vagas no seu E-mail"
+      : "Receba o Modelo de Currículo Profissional Padrão Harvard no seu E-mail";
+
+  const defaultDescription =
+    variant === "quick_alert"
+      ? "Resumos objetivos e orientações práticas de recolocação profissional direto na sua caixa de entrada. Sem propagandas."
+      : "O formato mais aceito por recrutadores e sistemas ATS no Brasil. Enviamos o arquivo editável e o checklist direto para sua caixa de entrada.";
+
+  return (
+    <section
+      aria-label={
+        variant === "quick_alert"
+          ? "Acompanhe novidades e vagas"
+          : "Modelo de Currículo Profissional Padrão Harvard"
+      }
+      className={`${containerBaseClasses} ${className}`}
+    >
+      {/* ─────────────────────────────────────────────────────────────
+          ETAPA 1: ENTRADA DE BAIXO ATRITO (ESTILO SEJ)
+          ───────────────────────────────────────────────────────────── */}
+      {step === 1 && (
+        <div className="max-w-xl">
+          {/* Ícone de Envelope com linhas de velocidade estilo SEJ */}
+          <div
+            className="mb-4 inline-flex items-center text-foreground"
+            aria-hidden="true"
+          >
+            <svg
+              className="size-8"
+              viewBox="0 0 38 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M2 7H7M4 14H8M2 21H7"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+              <rect
+                x="10"
+                y="3"
+                width="26"
+                height="22"
+                rx="2.5"
+                stroke="currentColor"
+                strokeWidth="2.2"
+              />
+              <path
+                d="M11 4.5L23 15L35 4.5"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinejoin="round"
+              />
+              <polygon
+                points="12,5 23,14 34,5"
+                className="fill-emerald-500/30 dark:fill-emerald-400/40"
+              />
+            </svg>
+          </div>
+
+          <div className="mb-6 space-y-2">
+            <h2 className="text-2xl font-serif font-bold tracking-tight text-foreground sm:text-3xl leading-snug">
+              {title ?? defaultTitle}
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+              {description ?? defaultDescription}
+            </p>
+          </div>
+
+          <form onSubmit={handleStep1Submit} className="space-y-4">
+            {/* Campo Único Inicial: E-mail */}
+            <div>
+              <label htmlFor={`${componentId}-email`} className="sr-only">
+                Seu melhor e-mail
+              </label>
+              <input
+                id={`${componentId}-email`}
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onFocus={() => setIsExpanded(true)}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                  setEmail(e.target.value);
+                  if (!isExpanded) setIsExpanded(true);
+                }}
+                placeholder="Seu melhor e-mail*"
+                className="w-full rounded-md border border-border/80 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition"
+              />
+            </div>
+
+            {/* Micro-expansão fluida de dados complementares */}
+            {isExpanded && (
+              <div className="space-y-4 pt-1 transition-all">
+                <div>
+                  <label htmlFor={`${componentId}-name`} className="sr-only">
+                    Seu nome completo (opcional)
+                  </label>
+                  <input
+                    id={`${componentId}-name`}
+                    type="text"
+                    autoComplete="name"
+                    value={name}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                      setName(e.target.value)
+                    }
+                    placeholder="Seu nome completo (opcional)"
+                    className="w-full rounded-md border border-border/80 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition"
+                  />
+                </div>
+
+                {/* Tópicos de Interesse */}
+                <div className="space-y-2 pt-1">
+                  <span className="block text-xs font-semibold text-foreground uppercase tracking-wider">
+                    Tópicos de Interesse (opcional)
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {TOPIC_OPTIONS.map((topic) => {
+                      const isChecked = selectedTopics.includes(topic.id);
+                      return (
+                        <label
+                          key={topic.id}
+                          className="flex items-center gap-2.5 text-sm text-foreground cursor-pointer select-none"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => toggleTopic(topic.id)}
+                            className="size-4 rounded border-border text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                          />
+                          <span>{topic.label}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {errorMessage && (
+              <p role="alert" className="text-sm font-semibold text-destructive">
+                {errorMessage}
+              </p>
+            )}
+
+            <div className="pt-2">
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-full bg-foreground text-background px-8 py-3.5 text-base font-bold shadow-xs transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              >
+                {isLoading
+                  ? "Enviando..."
+                  : variant === "quick_alert"
+                  ? "Quero Acompanhar →"
+                  : "Receber no meu E-mail →"}
+              </button>
+            </div>
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Ao se cadastrar, você concorda com nossos{" "}
+              <Link
+                href="/termos"
+                className="underline underline-offset-2 hover:text-foreground"
+              >
+                Termos de Uso
+              </Link>{" "}
+              e{" "}
+              <Link
+                href="/privacidade"
+                className="underline underline-offset-2 hover:text-foreground"
+              >
+                Política de Privacidade
+              </Link>
+              . Zero spam: cancele quando quiser com um clique.
+            </p>
+          </form>
+        </div>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          ETAPA 2: PERFILAMENTO PROGRESSIVO (ESTILO SEJ)
+          ───────────────────────────────────────────────────────────── */}
+      {step === 2 && (
+        <div className="max-w-xl space-y-6">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
+              Inscrição confirmada
+            </span>
+            <h2 className="mt-1 text-2xl font-serif font-bold tracking-tight text-foreground sm:text-3xl">
+              Você já está cadastrado e seja bem-vindo!
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">
+              Para enviarmos os modelos e dicas mais adequados ao seu objetivo,
+              responda rapidinho em 10 segundos:
+            </p>
+          </div>
+
+          <form onSubmit={handleStep2Submit} className="space-y-4">
+            {/* Cargo ou Área pretendida */}
+            <div>
+              <label
+                htmlFor={`${componentId}-target-role`}
+                className="mb-1.5 block text-sm font-semibold text-foreground"
+              >
+                Qual é a sua área ou cargo pretendido?
+              </label>
+              <select
+                id={`${componentId}-target-role`}
+                value={selectedRole}
+                onChange={(e: ChangeEvent<HTMLSelectElement>) =>
+                  setSelectedRole(e.target.value)
+                }
+                className="w-full rounded-md border border-border/80 bg-background px-4 py-3 text-base text-foreground focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition"
+              >
+                {LEADING_ROLES.map((role) => (
+                  <option key={role} value={role}>
+                    {role}
+                  </option>
+                ))}
+              </select>
+
+              {selectedRole === "Outro cargo" && (
+                <div className="mt-2.5">
+                  <label
+                    htmlFor={`${componentId}-custom-role`}
+                    className="sr-only"
+                  >
+                    Digite o nome do seu cargo pretendido
+                  </label>
+                  <input
+                    id={`${componentId}-custom-role`}
+                    type="text"
+                    value={customRole}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                      setCustomRole(e.target.value)
+                    }
+                    placeholder="Ex: Eletricista, Garçom, Vendedora..."
+                    className="w-full rounded-md border border-border/80 bg-background px-4 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+                  />
+                </div>
+              )}
+            </div>
+
+            {/* Momento profissional */}
+            <div>
+              <label
+                htmlFor={`${componentId}-step2-career-moment`}
+                className="mb-1.5 block text-sm font-semibold text-foreground"
+              >
+                Qual é o seu momento profissional atual?
+              </label>
+              <select
+                id={`${componentId}-step2-career-moment`}
+                value={careerMoment}
+                onChange={(e: ChangeEvent<HTMLSelectElement>) =>
+                  setCareerMoment(e.target.value as CareerMoment)
+                }
+                className="w-full rounded-md border border-border/80 bg-background px-4 py-3 text-base text-foreground focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition"
+              >
+                {CAREER_MOMENT_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-full bg-foreground text-background px-8 py-3.5 text-base font-bold shadow-xs transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              >
+                {isLoading ? "Salvando..." : "Salvar Preferências"}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleSkipStep2}
+                className="text-sm font-medium text-muted-foreground hover:text-foreground underline underline-offset-4"
+              >
+                Pular e conferir meu e-mail →
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          ETAPA 3: CONFIRMAÇÃO ORIENTADA A E-MAIL (ZERO DOWNLOADS NA TELA)
+          ───────────────────────────────────────────────────────────── */}
+      {step === 3 && (
+        <div
+          className="max-w-xl space-y-5"
+          role="status"
+          aria-live="polite"
+        >
+          <div className="inline-flex size-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+            <svg
+              className="size-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2.5}
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+          </div>
+
+          <div className="space-y-2">
+            <h2 className="text-2xl font-serif font-bold tracking-tight text-foreground sm:text-3xl leading-snug">
+              Tudo pronto! Verifique seu e-mail
+            </h2>
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Enviamos os materiais e instruções diretamente para:
+            </p>
+            <p className="text-lg font-semibold text-foreground">
+              {email || "seu endereço de e-mail"}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-emerald-900/10 dark:border-emerald-500/20 bg-background/80 p-4 text-sm text-muted-foreground leading-relaxed space-y-2">
+            <p>
+              <strong>Dica prática:</strong> caso não encontre nossa mensagem na
+              caixa de entrada em até 2 minutos, dê uma olhada na pasta de{" "}
+              <strong>Spam</strong> ou <strong>Promoções</strong>.
+            </p>
+            <p>
+              Adicione nosso e-mail aos seus contatos confiáveis para receber os
+              próximos alertas e guias sem bloqueios.
+            </p>
+          </div>
+
+          <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
+            <a
+              href={getEmailProviderUrl(email)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-full bg-foreground text-background px-8 py-3.5 text-base font-bold shadow-xs transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {getEmailProviderLabel(email)}
+            </a>
+
+            <button
+              type="button"
+              onClick={() => {
+                setStep(1);
+                setIsExpanded(false);
+              }}
+              className="text-sm font-medium text-muted-foreground hover:text-foreground underline underline-offset-4"
+            >
+              Cadastrar outro e-mail
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

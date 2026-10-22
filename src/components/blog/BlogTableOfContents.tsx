@@ -22,6 +22,7 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
 
   useEffect(() => {
     if (headings.length === 0) return;
+    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -45,7 +46,7 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
   if (headings.length === 0) return null;
 
   const tocList = (
-    <ul className="mt-3 space-y-1 text-sm">
+    <ul className="mt-2 space-y-1 text-sm">
       {headings.map((item) => (
         <li
           key={item.id}
@@ -79,23 +80,24 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
 
   if (collapsible) {
     return (
-      <nav className="border border-border rounded-lg bg-muted/30" aria-label="Índice do artigo">
+      <nav className="rounded-lg border border-border/80 bg-muted/20" aria-label="Índice do artigo">
         <button
           type="button"
           onClick={() => setIsExpanded((prev) => !prev)}
-          className="flex w-full items-center justify-between gap-2 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+          className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
           aria-expanded={isExpanded}
         >
           <span className="flex items-center gap-2">
-            <List className="h-4 w-4" />
-            <span>Neste artigo</span>
+            <List className="h-3.5 w-3.5 text-muted-foreground/80" aria-hidden="true" />
+            <span className="tracking-wide">Neste artigo</span>
           </span>
           <ChevronDown
-            className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`}
+            className={`h-3.5 w-3.5 text-muted-foreground/80 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`}
+            aria-hidden="true"
           />
         </button>
         {isExpanded && (
-          <div className="px-4 pb-4 max-h-[50vh] overflow-y-auto">
+          <div className="border-t border-border/50 px-3.5 py-3 max-h-[50vh] overflow-y-auto">
             {tocList}
           </div>
         )}

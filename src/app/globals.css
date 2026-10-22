@@ -89,7 +89,7 @@
   --elevated: #fff6e6;
   --surface-hover: #f9efd9;
   --text-primary: #112640;
-  --text-secondary: #51657e;
+  --text-secondary: #1f2937;
   --card: var(--surface);
   --card-foreground: var(--text-primary);
   --popover: var(--surface);
@@ -101,7 +101,7 @@
   --secondary: #f3ebd7;
   --secondary-foreground: var(--text-primary);
   --muted: #f8f1df;
-  --muted-foreground: #5f728a;
+  --muted-foreground: #1f2937;
   --accent: #b77900;
   --accent-cyan: #0f9ea6;
   --accent-foreground: #111827;
@@ -175,7 +175,7 @@
   --elevated: #122947;
   --surface-hover: #173456;
   --text-primary: #ebf5ff;
-  --text-secondary: #b7c8dd;
+  --text-secondary: #cbd5e1;
   --card: #0f233c;
   --card-foreground: var(--text-primary);
   --popover: #0a203d;
@@ -187,7 +187,7 @@
   --secondary: #162e4c;
   --secondary-foreground: var(--text-primary);
   --muted: #11263f;
-  --muted-foreground: #a8b9cc;
+  --muted-foreground: #cbd5e1;
   --accent: #facc15;
   --accent-cyan: #33d0d6;
   --accent-foreground: #111827;
@@ -239,6 +239,8 @@
   --background: #ffffff;
   --surface: #ffffff;
   --muted: #f9fafb;
+  --muted-foreground: #1f2937;
+  --text-secondary: #1f2937;
   --surface-hover: #f3f4f6;
 }
 .dark .blog-layout,
@@ -246,6 +248,8 @@
   --background: #071427;
   --surface: #0f233c;
   --muted: #11263f;
+  --muted-foreground: #cbd5e1;
+  --text-secondary: #cbd5e1;
   --surface-hover: #173456;
 }
 
@@ -399,6 +403,34 @@
 .scrollbar-subtle {
   scrollbar-width: thin !important;
   scrollbar-color: rgba(120, 120, 120, 0.25) transparent !important;
+}
+
+/* ─── Article Body Typography WCAG AAA: 18px base (text-lg), leading 1.75, measure < 68ch ─── */
+.blog-layout .prose {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  max-width: 68ch;
+  color: #1f2937;
+}
+
+.dark .blog-layout .prose,
+[data-theme="obsidian"] .blog-layout .prose {
+  color: #e2e8f0;
+}
+
+.blog-layout .prose p,
+.blog-layout .prose li {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  max-width: 68ch;
+  color: #1f2937;
+}
+
+.dark .blog-layout .prose p,
+.dark .blog-layout .prose li,
+[data-theme="obsidian"] .blog-layout .prose p,
+[data-theme="obsidian"] .blog-layout .prose li {
+  color: #e2e8f0;
 }
 
 /* Blog prose table mobile responsiveness */

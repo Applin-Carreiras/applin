@@ -4,6 +4,7 @@ import HeroFeatureSection from "@/components/editorial/HeroFeatureSection";
 import RecentPublicationsSection from "@/components/editorial/RecentPublicationsSection";
 import SecondaryArticlesGrid from "@/components/editorial/SecondaryArticlesGrid";
 import ThemeSection from "@/components/editorial/ThemeSection";
+import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import StructuredData, { buildEditorialHomeStructuredData } from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
@@ -54,6 +55,13 @@ export default async function BlogHubPage() {
             articles={data.byTheme[section] ?? []}
           />
         ))}
+        <div className="py-2">
+          <LeadCaptureCard
+            variant="resume_kit"
+            sourcePageType="blog_home"
+            sourceSlug="blog-home"
+          />
+        </div>
         <EditorPicksSection editorPicks={data.editorPicks} />
       </div>
     </>

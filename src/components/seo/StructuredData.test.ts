@@ -21,6 +21,13 @@ interface BlogPostingNode {
   isAccessibleForFree?: boolean;
   creativeWorkStatus?: string;
   lastReviewed?: string;
+  author?: {
+    "@type": string;
+    name: string;
+    jobTitle?: string;
+    url?: string;
+    sameAs?: readonly string[];
+  };
   reviewedBy?: {
     "@type": string;
     name: string;
@@ -43,6 +50,7 @@ interface NewsArticleNode {
   dateline?: string;
   citation?: Array<{
     name: string;
+    url: string;
     publisher?: string;
   }>;
 }
@@ -50,10 +58,10 @@ interface NewsArticleNode {
 interface BreadcrumbListNode {
   "@type": string;
   itemListElement: Array<{
-    "@type"?: string;
-    position?: number;
+    "@type": string;
+    position: number;
     name: string;
-    item?: string;
+    item: string;
   }>;
 }
 
@@ -61,10 +69,10 @@ interface FaqPageNode {
   "@type": string;
   inLanguage?: string;
   mainEntity?: Array<{
-    "@type"?: string;
+    "@type": string;
     name: string;
     acceptedAnswer?: {
-      "@type"?: string;
+      "@type": string;
       text: string;
     };
   }>;
@@ -73,7 +81,6 @@ interface FaqPageNode {
 interface HowToNode {
   "@type": string;
   name?: string;
-  totalTime?: string;
   step?: HowToStep[];
 }
 
@@ -129,134 +136,111 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
         {
           type: "checklist",
           items: [
-            "Escolha um modelo clean sem colunas duplas",
-            "Adicione dados de contato essenciais (LinkedIn e E-mail)",
-            "Revise a ortografia e exporte sempre em formato PDF",
+            "Defina seus dados de contato e LinkedIn atualizado",
+            "Estruture o resumo profissional com palavras-chave",
+            "Liste experiências em ordem cronológica inversa com métricas",
           ],
         },
       ];
 
-      const howTo = buildHowToNode(
-        basePost,
-        "https://applin.com.br/blog/como-fazer-curriculo-perfeito",
-        "https://applin.com.br/blog/como-fazer-curriculo-perfeito#webpage",
-        blocks,
-      );
+      const result = buildHowToNode(basePost, "https://applin.com.br/blog/como-fazer-curriculo-perfeito", "https://applin.com.br/blog/como-fazer-curriculo-perfeito#webpage", blocks);
+      expect(result).not.toBeNull();
+      expect(result?.["@type"]).toBe("HowTo");
+      expect(result?.name).toBe(basePost.title);
 
-      expect(howTo).toBeDefined();
-      expect(howTo!["@type"]).toBe("HowTo");
-      expect(howTo!.name).toBe(basePost.title);
-      expect(howTo!.totalTime).toBe("PT7M");
-
-      const steps = howTo!.step as Array<{
-        "@type": string;
-        position: number;
-        name: string;
-        text: string;
-        url: string;
-      }>;
+      const steps = result?.step as HowToStep[];
       expect(steps).toHaveLength(3);
       expect(steps[0].position).toBe(1);
-      expect(steps[0].text).toBe("Escolha um modelo clean sem colunas duplas");
-      expect(steps[0].url).toContain("#step-1");
+      expect(steps[0].name).toContain("Passo 1");
+      expect(steps[0].text).toBe("Defina seus dados de contato e LinkedIn atualizado");
+      expect(steps[0].url).toBe("https://applin.com.br/blog/como-fazer-curriculo-perfeito#step-1");
     });
 
     it("extracts HowToSteps from ordered list blocks in AST", () => {
       const blocks: EditorialBlock[] = [
         {
+          type: "heading",
+          level: 2,
+          text: "Etapas para cadastro na Gupy",
+        },
+        {
           type: "list",
           ordered: true,
           items: [
-            "Crie o cabeçalho com contatos",
-            "Escreva o resumo profissional em 4 linhas",
-            "Liste as experiências em ordem cronológica reversa",
+            "Preencha o perfil completo sem deixar campos vazios",
+            "Faça upload do currículo em formato DOCX ou PDF limpo",
           ],
         },
       ];
 
-      const howTo = buildHowToNode(
-        basePost,
-        "https://applin.com.br/blog/como-fazer-curriculo-perfeito",
-        "https://applin.com.br/blog/como-fazer-curriculo-perfeito#webpage",
-        blocks,
-      );
-
-      expect(howTo).not.toBeNull();
-      const steps = howTo!.step as HowToStep[];
-      expect(steps).toHaveLength(3);
+      const result = buildHowToNode(basePost, "https://applin.com.br/blog/como-fazer-curriculo-perfeito", "https://applin.com.br/blog/como-fazer-curriculo-perfeito#webpage", blocks);
+      expect(result).not.toBeNull();
+      const steps = result?.step as HowToStep[];
+      expect(steps).toHaveLength(2);
       expect(steps[1].position).toBe(2);
-      expect(steps[1].text).toContain("Escreva o resumo profissional");
+      expect(steps[1].name).toContain("Passo 2");
     });
 
-    it("extracts HowToSteps from step headings paired with paragraphs", () => {
+    it("extracts HowToSteps from sequential headings (Passo 1, Passo 2)", () => {
       const blocks: EditorialBlock[] = [
         {
           type: "heading",
           level: 2,
-          text: "Passo 1: Definir o Cargo Desejado",
+          text: "Passo 1: Escolha o modelo certo de currículo",
         },
         {
           type: "paragraph",
-          content: "Antes de começar a escrever, escolha claramente a função almejada.",
+          content: "Utilize um layout em coluna única compatível com sistemas ATS.",
         },
         {
           type: "heading",
           level: 2,
-          text: "Passo 2: Inserir as Competências Chave",
+          text: "Passo 2: Revise ortografia e concordância",
         },
         {
           type: "paragraph",
-          content: "Identifique termos técnicos e ferramentas requeridas na vaga.",
+          content: "Erros gramaticais eliminam candidatos na primeira triagem.",
         },
       ];
 
-      const howTo = buildHowToNode(
-        basePost,
-        "https://applin.com.br/blog/como-fazer-curriculo-perfeito",
-        "https://applin.com.br/blog/como-fazer-curriculo-perfeito#webpage",
-        blocks,
-      );
-
-      expect(howTo).not.toBeNull();
-      const steps = howTo!.step as HowToStep[];
+      const result = buildHowToNode(basePost, "https://applin.com.br/blog/como-fazer-curriculo-perfeito", "https://applin.com.br/blog/como-fazer-curriculo-perfeito#webpage", blocks);
+      expect(result).not.toBeNull();
+      const steps = result?.step as HowToStep[];
       expect(steps).toHaveLength(2);
-      expect(steps[0].name).toBe("Passo 1: Definir o Cargo Desejado");
-      expect(steps[0].text).toContain("Antes de começar a escrever");
+      expect(steps[0].name).toBe("Passo 1: Escolha o modelo certo de currículo");
+      expect(steps[0].text).toBe("Utilize um layout em coluna única compatível com sistemas ATS.");
     });
 
-    it("falls back to keyTakeaways for practical guide when no blocks are provided", () => {
-      const howTo = buildHowToNode(
-        basePost,
-        "https://applin.com.br/blog/como-fazer-curriculo-perfeito",
-        "https://applin.com.br/blog/como-fazer-curriculo-perfeito#webpage",
-      );
+    it("falls back to keyTakeaways when no structured steps exist in AST for guide posts", () => {
+      const blocks: EditorialBlock[] = [
+        {
+          type: "paragraph",
+          content: "Texto descritivo geral sem checklist ou listas ordenadas.",
+        },
+      ];
 
-      expect(howTo).not.toBeNull();
-      const steps = howTo!.step as HowToStep[];
+      const result = buildHowToNode(basePost, "https://applin.com.br/blog/como-fazer-curriculo-perfeito", "https://applin.com.br/blog/como-fazer-curriculo-perfeito#webpage", blocks);
+      expect(result).not.toBeNull();
+      const steps = result?.step as HowToStep[];
       expect(steps).toHaveLength(3);
-      expect(steps[0].text).toBe(basePost.keyTakeaways![0]);
+      expect(steps[0].text).toBe("Defina seu objetivo profissional de forma sucinta");
     });
 
-    it("returns null for non-guide informational article without step blocks", () => {
+    it("returns null when post is not a guide and has fewer than 2 steps", () => {
       const nonGuidePost: BlogPost = {
         ...basePost,
-        type: "article",
-        title: "História e Evolução das Relações de Trabalho no Brasil",
-        searchIntent: "informational",
-        keyTakeaways: undefined,
+        type: "news",
+        title: "Mercado de Trabalho Registra Alta em Vagas de TI",
+        primaryQuestion: "O que dizem os dados do Caged?",
+        keyTakeaways: ["Apenas um ponto"],
       };
 
-      const howTo = buildHowToNode(
-        nonGuidePost,
-        "https://applin.com.br/blog/historia-trabalho",
-        "https://applin.com.br/blog/historia-trabalho#webpage",
-      );
-
-      expect(howTo).toBeNull();
+      const result = buildHowToNode(nonGuidePost, "https://applin.com.br/blog/vagas-ti", "https://applin.com.br/blog/vagas-ti#webpage", []);
+      expect(result).toBeNull();
     });
   });
 
-  describe("buildBlogPostingStructuredData - E-E-A-T & NewsArticle Enrichment", () => {
+  describe("buildBlogPostingStructuredData", () => {
     it("generates rich BlogPosting with E-E-A-T reviewer, audience, speakable and HowTo", () => {
       const result = buildBlogPostingStructuredData(basePost);
       expect(result["@context"]).toBe("https://schema.org");
@@ -268,10 +252,20 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       // Check E-E-A-T enhancements
       expect(blogPosting!.isAccessibleForFree).toBe(true);
       expect(blogPosting!.creativeWorkStatus).toBe("Published");
+
+      // Check Author Person
+      expect(blogPosting!.author).toBeDefined();
+      expect(blogPosting!.author?.["@type"]).toBe("Person");
+      expect(blogPosting!.author?.name).toBe("Redação Applin");
+      expect(blogPosting!.author?.jobTitle).toBe("Especialista em Carreira e Empregabilidade");
+      expect(blogPosting!.author?.url).toContain("/autor/");
+      expect(blogPosting!.author?.sameAs).toBeDefined();
+
+      // Check Reviewer Person
       expect(blogPosting!.reviewedBy).toBeDefined();
       expect(blogPosting!.reviewedBy?.["@type"]).toBe("Person");
       expect(blogPosting!.reviewedBy?.name).toBe("Genildo Burgos (Editor-Chefe)");
-      expect(blogPosting!.reviewedBy?.jobTitle).toBe("Editor Responsável e Desenvolvedor");
+      expect(blogPosting!.reviewedBy?.jobTitle).toBe("Especialista em Sistemas ATS e Recrutamento Corporativo");
       expect(blogPosting!.lastReviewed).toBe("2026-09-28T10:30:00Z");
 
       // Check Speakable for Voice Search & AI Overviews

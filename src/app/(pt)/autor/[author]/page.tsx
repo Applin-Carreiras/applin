@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import BlogArchiveGrid from "@/components/blog/BlogArchiveGrid";
 import StructuredData from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { BLOG_SITE_URL, buildIndexableRobots, getBlogAuthorSlug, getBlogAuthors, getBlogPostsByAuthor, getPublishedBlogPosts } from "@/lib/seo/blog";
-import RootHeader from "@/components/layout/RootHeader";
-import Footer from "@/components/layout/Footer";
-import FloatingAction from "@/components/common/FloatingAction";
 import BlogPaginationNav from "@/components/blog/BlogPaginationNav";
 import { paginateItems, POSTS_PER_PAGE_AUTHOR } from "@/lib/editorial/pagination";
 
-import { resolveAuthorEntity, EDITORIAL_AUTHORS } from "@/lib/editorial/authors";
+import { resolveAuthorEntity, EDITORIAL_AUTHORS, getAuthorAbsoluteImageUrl } from "@/lib/editorial/authors";
 
 export const dynamicParams = false;
 
@@ -33,7 +31,8 @@ export async function generateMetadata({ params }: { params: Promise<{ author: s
   const description =
     entity.metaDescription ||
     `Confira todos os artigos e guias práticos publicados por ${entity.name} no Blog Applin sobre currículo, carreira e empregabilidade.`;
-  const canIndex = isEditorialTeam || posts.length > 0 || entity.slug === "genildo-burgos";
+  const isRegisteredAuthor = EDITORIAL_AUTHORS.some((a) => a.slug === entity.slug);
+  const canIndex = isEditorialTeam || posts.length > 0 || isRegisteredAuthor;
 
   return {
     metadataBase: new URL(BLOG_SITE_URL),
@@ -63,7 +62,8 @@ export default async function BlogAuthorPage({ params }: { params: Promise<{ aut
     ? getPublishedBlogPosts("pt-BR", livePosts)
     : getBlogPostsByAuthor(author, "pt-BR", livePosts);
 
-  if (!isEditorialTeam && posts.length === 0 && entity.slug !== "genildo-burgos") {
+  const isRegisteredAuthor = EDITORIAL_AUTHORS.some((a) => a.slug === entity.slug);
+  if (!isEditorialTeam && posts.length === 0 && !isRegisteredAuthor) {
     notFound();
   }
 
@@ -79,34 +79,47 @@ export default async function BlogAuthorPage({ params }: { params: Promise<{ aut
     name: entity.name,
     jobTitle: entity.jobTitle,
     url: pageUrl,
-    image: entity.image,
+    image: getAuthorAbsoluteImageUrl(entity.image),
     sameAs: entity.sameAs,
     knowsAbout: entity.knowsAbout,
   };
 
   return (
-    <div className="editorial flex min-h-screen flex-col bg-[var(--editorial-bg)] text-[var(--editorial-body-text)]">
-      <RootHeader variant="blog" />
+    <>
       <StructuredData data={{ "@context": "https://schema.org", "@type": "ProfilePage", url: pageUrl, mainEntity: entitySchema, inLanguage: "pt-BR" }} />
-      <main id="main-content" className="flex-1 mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Autoria</p>
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-[var(--editorial-body-text)] md:text-5xl">{pageName}</h1>
-        {entity.jobTitle && (
-          <h2 className="mt-2 text-xl text-muted-foreground">{entity.jobTitle}</h2>
-        )}
-        <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
+      <div className="mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+          {entity.image && (
+            <Image
+              src={entity.image}
+              alt={entity.name}
+              width={112}
+              height={112}
+              className="size-24 sm:size-28 rounded-full object-cover border-2 border-primary/20 shadow-sm shrink-0"
+            />
+          )}
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Autoria & Curadoria</p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-[var(--editorial-body-text)] md:text-5xl">{pageName}</h1>
+            {entity.jobTitle && (
+              <h2 className="mt-1 text-lg sm:text-xl text-muted-foreground">{entity.jobTitle}</h2>
+            )}
+          </div>
+        </div>
+
+        <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">
           {entity.bio}
         </p>
-        
+
         {entity.socialLinks && entity.socialLinks.length > 0 && (
-          <div className="mt-6 flex gap-4 text-sm font-semibold">
+          <div className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
             {entity.socialLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:underline"
+                className="inline-flex items-center rounded-md border border-border/80 bg-muted/40 px-3 py-1 text-sm font-medium text-primary hover:bg-muted transition-colors"
               >
                 {link.label}
               </a>
@@ -122,17 +135,24 @@ export default async function BlogAuthorPage({ params }: { params: Promise<{ aut
             {posts.length} {posts.length === 1 ? "publicação" : "publicações"}
             {paginated.totalPages > 1 ? ` (página 1 de ${paginated.totalPages})` : ""}
           </p>
-          <div className="mt-8"><BlogArchiveGrid posts={paginated.items} /></div>
-          <BlogPaginationNav
-            currentPage={1}
-            totalPages={paginated.totalPages}
-            basePath={`/autor/${entity.slug}`}
-            ariaLabel="Navegação entre páginas de artigos do autor"
-          />
+
+          {posts.length > 0 ? (
+            <>
+              <div className="mt-8"><BlogArchiveGrid posts={paginated.items} /></div>
+              <BlogPaginationNav
+                currentPage={1}
+                totalPages={paginated.totalPages}
+                basePath={`/autor/${entity.slug}`}
+                ariaLabel="Navegação entre páginas de artigos do autor"
+              />
+            </>
+          ) : (
+            <p className="mt-6 text-sm text-muted-foreground">
+              {entity.name} atua na curadoria especializada, checagem factual e revisão técnica humana de conteúdos e guias do Applin.
+            </p>
+          )}
         </div>
-      </main>
-      <Footer />
-      <FloatingAction mode="top" />
-    </div>
+      </div>
+    </>
   );
 }

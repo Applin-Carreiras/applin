@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import StructuredData from "@/components/seo/StructuredData";
-import RootHeader from "@/components/layout/RootHeader";
-import Footer from "@/components/layout/Footer";
-import FloatingAction from "@/components/common/FloatingAction";
 
 const pageUrl = "https://applin.com.br/politica-de-correcoes";
 
@@ -37,8 +34,7 @@ export const metadata: Metadata = {
 
 export default function PoliticaCorrecoesPage() {
   return (
-    <div className="editorial flex min-h-screen flex-col bg-[var(--editorial-bg)] text-[var(--editorial-body-text)]">
-      <RootHeader variant="blog" />
+    <>
       <StructuredData
         data={{
           "@context": "https://schema.org",
@@ -51,7 +47,7 @@ export default function PoliticaCorrecoesPage() {
           publisher: { "@id": "https://applin.com.br/#organization" },
         }}
       />
-      <main id="main-content" className="flex-1 container mx-auto max-w-4xl px-4 pb-24 pt-32 sm:px-6 lg:px-8">
+      <div className="container mx-auto max-w-4xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Transparência e Rigor</p>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[var(--editorial-body-text)] md:text-4xl">
           Política de Correções e Erratas
@@ -114,9 +110,7 @@ export default function PoliticaCorrecoesPage() {
             <strong className="font-semibold text-[var(--editorial-body-text)]">Última atualização desta política:</strong> 24 de setembro de 2026.
           </p>
         </div>
-      </main>
-      <Footer />
-      <FloatingAction mode="top" />
-    </div>
+      </div>
+    </>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 import BlogBlockRenderer from "@/components/blog/BlogBlockRenderer";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
@@ -34,7 +34,7 @@ const hubMetadata = {
 } as const satisfies Record<BlogLocale, { title: string; description: string; h1: string; intro: string; notFoundTitle: string }>;
 
 export function getBlogArticleStaticParams(locale: BlogLocale) {
-  return getBlogStaticParams(locale, undefined, ["article", "guide"]);
+  return getBlogStaticParams(locale, undefined, ["article", "guide", "news"]);
 }
 export function buildBlogHubMetadata(locale: BlogLocale): Metadata {
   const content = hubMetadata[locale];
@@ -69,16 +69,6 @@ export function buildBlogHubMetadata(locale: BlogLocale): Metadata {
 export async function buildBlogArticleRouteMetadata(locale: BlogLocale, slug: string): Promise<Metadata> {
   const resolved = await resolveArticleBySlug(locale, slug);
 
-  if (resolved && resolved.post.status === "published" && resolved.post.type === "news") {
-    return {
-      metadataBase: new URL("https://applin.com.br"),
-      title: resolved.post.title,
-      alternates: {
-        canonical: `https://applin.com.br/noticias/${slug}`,
-      },
-    };
-  }
-
   if (!resolved || resolved.post.status !== "published") {
     return {
       metadataBase: new URL("https://applin.com.br"),
@@ -92,10 +82,6 @@ export async function buildBlogArticleRouteMetadata(locale: BlogLocale, slug: st
 
 export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; slug: BlogPostSlug }) {
   const resolved = await resolveArticleBySlug(locale, slug);
-
-  if (resolved && resolved.post.status === "published" && resolved.post.type === "news") {
-    permanentRedirect(`/noticias/${slug}`);
-  }
 
   if (!resolved || resolved.post.status !== "published") {
     notFound();

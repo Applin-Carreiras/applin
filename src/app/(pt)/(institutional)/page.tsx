@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import InstitutionalLandingClient from "./InstitutionalLandingClient";
 import StructuredData, { buildInstitutionalHomeStructuredData } from "@/components/seo/StructuredData";
+import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
+import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
+
+export const revalidate = 3600;
 
 const title = "Applin — Guias Práticos de Currículo e Emprego";
 const description =
@@ -29,11 +33,18 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  let livePosts: readonly BlogRegistryPost[];
+  try {
+    livePosts = (await fetchLiveEditorialPosts()) as readonly BlogRegistryPost[];
+  } catch {
+    livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
+  }
+
   return (
     <>
       <StructuredData data={buildInstitutionalHomeStructuredData()} />
-      <InstitutionalLandingClient />
+      <InstitutionalLandingClient posts={livePosts} />
     </>
   );
 }

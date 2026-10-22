@@ -4,9 +4,6 @@ import { notFound, redirect } from "next/navigation";
 import BlogArchiveGrid from "@/components/blog/BlogArchiveGrid";
 import BlogPaginationNav from "@/components/blog/BlogPaginationNav";
 import StructuredData from "@/components/seo/StructuredData";
-import RootHeader from "@/components/layout/RootHeader";
-import Footer from "@/components/layout/Footer";
-import FloatingAction from "@/components/common/FloatingAction";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import {
   BLOG_SITE_URL,
@@ -17,7 +14,7 @@ import {
   getPublishedBlogPosts,
   type BlogPost,
 } from "@/lib/seo/blog";
-import { resolveAuthorEntity, EDITORIAL_AUTHORS } from "@/lib/editorial/authors";
+import { resolveAuthorEntity, EDITORIAL_AUTHORS, getAuthorAbsoluteImageUrl } from "@/lib/editorial/authors";
 import { paginateItems, POSTS_PER_PAGE_AUTHOR } from "@/lib/editorial/pagination";
 
 export const revalidate = 3600;
@@ -172,7 +169,7 @@ export default async function BlogAuthorPaginatedPage({
     name: entity.name,
     jobTitle: entity.jobTitle,
     url: `${BLOG_SITE_URL}/autor/${entity.slug}`,
-    image: entity.image,
+    image: getAuthorAbsoluteImageUrl(entity.image),
     sameAs: entity.sameAs,
     knowsAbout: entity.knowsAbout,
   };
@@ -222,13 +219,9 @@ export default async function BlogAuthorPaginatedPage({
   };
 
   return (
-    <div className="editorial flex min-h-screen flex-col bg-[var(--editorial-bg)] text-[var(--editorial-body-text)]">
-      <RootHeader variant="blog" />
+    <>
       <StructuredData data={structuredData} />
-      <main
-        id="main-content"
-        className="flex-1 mx-auto w-full max-w-6xl px-6 py-16 md:py-24"
-      >
+      <div className="mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
         <nav
           className="mb-6 text-sm text-muted-foreground"
           aria-label="Breadcrumb"
@@ -304,9 +297,7 @@ export default async function BlogAuthorPaginatedPage({
             ariaLabel="Navegação entre páginas de artigos do autor"
           />
         </div>
-      </main>
-      <Footer />
-      <FloatingAction mode="top" />
-    </div>
+      </div>
+    </>
   );
 }

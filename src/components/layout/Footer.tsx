@@ -85,6 +85,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
         { label: "Início", href: "/" },
         { label: "Blog", href: "/blog" },
         { label: "Guia de Currículo ATS", href: "/blog/curriculo-ats-o-que-e" },
+        { label: "Modelos e Recursos Gratuitos", href: "/recursos-gratuitos" },
         { label: "Política Editorial", href: "/politica-editorial" },
       ],
     },
@@ -199,7 +200,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
 
         {/* Editorial transparency disclosure */}
         <p className="mx-auto max-w-7xl px-4 pb-4 text-center text-xs leading-relaxed sm:px-6 lg:px-8" style={{ color: COLORS.footerMuted }}>
-          O Applin é um portal editorial independente que publica guias práticos, tutoriais de currículo para ATS e análises do mercado de trabalho. Nossos conteúdos utilizam inteligência artificial como apoio à pesquisa e passam por rigorosa revisão humana. Conheça nossa{" "}
+          O portal editorial e blog da Applin é mantido pela <strong>Applin</strong>, publicação independente dedicada à análise de carreira, empregabilidade e formatação de currículo para sistemas de triagem automatizada (ATS). Nossos conteúdos utilizam inteligência artificial exclusivamente como ferramenta auxiliar de pesquisa e passam por rigorosa apuração e revisão humana. Conheça nossa{" "}
           <Link href="/politica-editorial" className="underline hover:text-foreground" style={{ color: COLORS.footerText }}>
             Política Editorial
           </Link>{" "}

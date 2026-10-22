@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import StructuredData from "@/components/seo/StructuredData";
-import RootHeader from "@/components/layout/RootHeader";
-import Footer from "@/components/layout/Footer";
-import FloatingAction from "@/components/common/FloatingAction";
 
 const pageUrl = "https://applin.com.br/contato-redacao";
 
@@ -38,8 +35,7 @@ export const metadata: Metadata = {
 
 export default function ContatoRedacaoPage() {
   return (
-    <div className="editorial flex min-h-screen flex-col bg-[var(--editorial-bg)] text-[var(--editorial-body-text)]">
-      <RootHeader variant="blog" />
+    <>
       <StructuredData
         data={{
           "@context": "https://schema.org",
@@ -52,7 +48,7 @@ export default function ContatoRedacaoPage() {
           publisher: { "@id": "https://applin.com.br/#organization" },
         }}
       />
-      <main id="main-content" className="flex-1 container mx-auto max-w-4xl px-4 pb-24 pt-32 sm:px-6 lg:px-8">
+      <div className="container mx-auto max-w-4xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Atendimento Editorial</p>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[var(--editorial-body-text)] md:text-4xl">
           Contato da Redação
@@ -126,9 +122,7 @@ export default function ContatoRedacaoPage() {
             <strong className="font-semibold text-[var(--editorial-body-text)]">Horário de atendimento:</strong> Segunda a sexta-feira, das 09h às 18h (horário de Brasília).
           </p>
         </div>
-      </main>
-      <Footer />
-      <FloatingAction mode="top" />
-    </div>
+      </div>
+    </>
   );
 }

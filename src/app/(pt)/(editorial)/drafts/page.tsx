@@ -111,7 +111,7 @@ export default async function DraftsHubPage({ searchParams }: DraftsHubPageProps
   );
 
   return (
-    <main className="min-h-screen bg-stone-50">
+    <div className="min-h-screen bg-stone-50">
       <EditorialPanelClient
         initialTab={initialTab}
         drafts={draftRecords}
@@ -122,6 +122,6 @@ export default async function DraftsHubPage({ searchParams }: DraftsHubPageProps
         stats={stats}
         pipelineRuns={pipelineRuns}
       />
-    </main>
+    </div>
   );
 }
