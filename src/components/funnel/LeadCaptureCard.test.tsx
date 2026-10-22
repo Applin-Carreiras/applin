@@ -8,18 +8,20 @@ import * as leadService from "@/lib/funnel/leadService";
 // Habilita suporte a act(...) no ambiente jsdom
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-function setInputValue(input: HTMLInputElement, value: string) {
-  const nativeSetter = Object.getOwnPropertyDescriptor(
-    window.HTMLInputElement.prototype,
-    "value"
-  )?.set;
-  if (nativeSetter) {
-    nativeSetter.call(input, value);
-  } else {
-    input.value = value;
-  }
-  input.dispatchEvent(new Event("input", { bubbles: true }));
-  input.dispatchEvent(new Event("change", { bubbles: true }));
+async function setInputValue(input: HTMLInputElement, value: string) {
+  await act(async () => {
+    const nativeSetter = Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      "value"
+    )?.set;
+    if (nativeSetter) {
+      nativeSetter.call(input, value);
+    } else {
+      input.value = value;
+    }
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
 }
 
 describe("LeadCaptureCard", () => {
@@ -39,7 +41,7 @@ describe("LeadCaptureCard", () => {
   });
 
   describe("variant='resume_kit' (Static Markup & A11y)", () => {
-    it("renders headline, inputs, privacy seal and CTA for standard career guide", () => {
+    it("renders headline, single email input initially, privacy notice and pill CTA", () => {
       const html = renderToStaticMarkup(
         <LeadCaptureCard
           variant="resume_kit"
@@ -48,14 +50,17 @@ describe("LeadCaptureCard", () => {
         />
       );
 
-      expect(html).toContain("Receba o Modelo de Currículo Profissional Padrão Harvard no seu WhatsApp");
-      expect(html).toContain("Seu nome completo");
-      expect(html).toContain("WhatsApp com DDD");
-      expect(html).toContain("Seu melhor e-mail");
-      expect(html).toContain("Seu momento profissional atual");
-      expect(html).toContain("Quero Receber o Modelo Grátis →");
-      expect(html).toContain("Seus dados estão protegidos. Não enviamos propagandas chatas.");
+      expect(html).toContain("Receba o Modelo de Currículo Profissional Padrão Harvard no seu E-mail");
+      expect(html).toContain("Seu melhor e-mail*");
+      expect(html).toContain("Receber no meu E-mail →");
+      expect(html).toContain("Zero spam: cancele quando quiser com um clique.");
       expect(html).toContain('aria-label="Modelo de Currículo Profissional Padrão Harvard"');
+
+      // Não deve conter botões de download direto na tela
+      expect(html).not.toContain("Baixar no Word");
+      expect(html).not.toContain("Visualizar em PDF");
+      expect(html).not.toContain(".docx");
+      expect(html).not.toContain(".pdf");
     });
 
     it("respects custom title and description props", () => {
@@ -73,7 +78,7 @@ describe("LeadCaptureCard", () => {
   });
 
   describe("variant='quick_alert'", () => {
-    it("renders compact single-input form for alerts and news", () => {
+    it("renders compact form for alerts and news without direct downloads", () => {
       const html = renderToStaticMarkup(
         <LeadCaptureCard
           variant="quick_alert"
@@ -81,41 +86,52 @@ describe("LeadCaptureCard", () => {
         />
       );
 
-      expect(html).toContain("Receba os novos artigos e avisos de vagas no seu WhatsApp ou E-mail");
-      expect(html).toContain("Seu e-mail ou WhatsApp com DDD");
+      expect(html).toContain("Receba novos artigos e avisos de vagas no seu E-mail");
+      expect(html).toContain("Seu melhor e-mail*");
       expect(html).toContain("Quero Acompanhar →");
       expect(html).toContain('aria-label="Acompanhe novidades e vagas"');
+
+      expect(html).not.toContain("Baixar no Word");
+      expect(html).not.toContain(".docx");
     });
   });
 
   describe("Interactive Flow (Step 1 -> Step 2 -> Step 3)", () => {
-    it("masks telephone input automatically as user types", async () => {
+    it("expands optional name and topic checkboxes on input focus/typing", async () => {
       const root = createRoot(container!);
       await act(async () => {
         root.render(<LeadCaptureCard variant="resume_kit" />);
       });
 
-      const phoneInput = container!.querySelector('input[type="tel"]') as HTMLInputElement;
-      expect(phoneInput).not.toBeNull();
+      const emailInput = container!.querySelector('input[type="email"]') as HTMLInputElement;
+      expect(emailInput).not.toBeNull();
+
+      // Antes do foco/digitação, nome não está visível
+      expect(container!.querySelector('input[autoComplete="name"]')).toBeNull();
+
+      // Foca e digita no e-mail
+      await act(async () => {
+        emailInput.focus();
+      });
+      await setInputValue(emailInput, "candidato@gmail.com");
+
+      // Agora campos expandidos aparecem
+      expect(container!.querySelector('input[autoComplete="name"]')).not.toBeNull();
+      expect(container!.textContent).toContain("Tópicos de Interesse");
+      expect(container!.textContent).toContain("Currículo Formatado para ATS");
 
       await act(async () => {
-        setInputValue(phoneInput, "11987654321");
+        root.unmount();
       });
-
-      expect(phoneInput.value).toBe("(11) 98765-4321");
-      root.unmount();
     });
 
-    it("submits step 1 and transitions to progressive step 2", async () => {
+    it("submits step 1 and transitions to progressive profiling step 2", async () => {
       const submitSpy = vi.spyOn(leadService, "submitLead").mockResolvedValue({
         success: true,
         leadId: "lead-abc-123",
         leadIntent: "resume_kit",
         status: "new",
         isExisting: false,
-        whatsappDirectLink: "https://wa.me/558796561296?text=test",
-        downloadUrlDocx: leadService.APPLIN_LEAD_ASSETS.harvardModelDocx,
-        downloadUrlPdf: leadService.APPLIN_LEAD_ASSETS.harvardModelPdf,
       });
 
       const root = createRoot(container!);
@@ -129,47 +145,57 @@ describe("LeadCaptureCard", () => {
         );
       });
 
-      const nameInput = container!.querySelector('input[autoComplete="name"]') as HTMLInputElement;
       const emailInput = container!.querySelector('input[type="email"]') as HTMLInputElement;
-      const phoneInput = container!.querySelector('input[type="tel"]') as HTMLInputElement;
+
+      await act(async () => {
+        emailInput.focus();
+      });
+      await setInputValue(emailInput, "severino@gmail.com");
+
+      const nameInput = container!.querySelector('input[autoComplete="name"]') as HTMLInputElement;
+      expect(nameInput).not.toBeNull();
+
+      await setInputValue(nameInput, "Severino José");
+
       const submitBtn = container!.querySelector('button[type="submit"]') as HTMLButtonElement;
 
       await act(async () => {
-        setInputValue(nameInput, "Severino José");
-        setInputValue(emailInput, "severino@exemplo.com");
-        setInputValue(phoneInput, "11987654321");
-      });
-
-      await act(async () => {
         submitBtn.click();
-        await new Promise((r) => setTimeout(r, 0));
       });
 
       expect(submitSpy).toHaveBeenCalledWith(
         expect.objectContaining({
           name: "Severino José",
-          email: "severino@exemplo.com",
-          phone: "(11) 98765-4321",
+          email: "severino@gmail.com",
           sourceSlug: "curriculo-para-porteiro",
         })
       );
 
-      // Etapa 2 deve ser renderizada
-      expect(container!.textContent).toContain("Etapa 2 de 2 · Personalização");
-      expect(container!.textContent).toContain("Portaria e Controle de Acesso");
-      expect(container!.textContent).toContain("Pular esta etapa");
+      // Etapa 2 de perfilamento deve ser exibida
+      expect(container!.textContent).toContain("Você já está cadastrado e seja bem-vindo!");
+      expect(container!.textContent).toContain("Qual é a sua área ou cargo pretendido?");
+      expect(container!.textContent).toContain("Salvar Preferências");
+      expect(container!.textContent).toContain("Pular e conferir meu e-mail →");
 
-      root.unmount();
+      await act(async () => {
+        root.unmount();
+      });
     });
 
-    it("transitions to step 3 when skipping step 2 and displays WhatsApp 24h CTA", async () => {
+    it("transitions to step 3 when saving preferences in step 2 with ZERO direct download links", async () => {
       vi.spyOn(leadService, "submitLead").mockResolvedValue({
         success: true,
         leadId: "lead-xyz-789",
         leadIntent: "resume_kit",
         status: "new",
         isExisting: false,
-        whatsappDirectLink: "https://wa.me/558796561296?text=Ola",
+      });
+
+      const enrichSpy = vi.spyOn(leadService, "enrichLead").mockResolvedValue({
+        success: true,
+        leadId: "lead-xyz-789",
+        status: "enriched",
+        enriched: true,
       });
 
       const root = createRoot(container!);
@@ -178,141 +204,94 @@ describe("LeadCaptureCard", () => {
       });
 
       const emailInput = container!.querySelector('input[type="email"]') as HTMLInputElement;
-      const phoneInput = container!.querySelector('input[type="tel"]') as HTMLInputElement;
+
+      await setInputValue(emailInput, "maria@gmail.com");
+
       const submitBtn = container!.querySelector('button[type="submit"]') as HTMLButtonElement;
 
       await act(async () => {
-        setInputValue(emailInput, "joao@exemplo.com");
-        setInputValue(phoneInput, "11988887777");
+        submitBtn.click();
       });
+
+      // No Step 2, submete preferências
+      const saveBtn = Array.from(container!.querySelectorAll("button")).find((b) =>
+        b.textContent?.includes("Salvar Preferências")
+      );
+      expect(saveBtn).toBeDefined();
+
+      await act(async () => {
+        saveBtn!.click();
+      });
+
+      expect(enrichSpy).toHaveBeenCalledWith(
+        "lead-xyz-789",
+        expect.objectContaining({
+          careerMoment: "unemployed_seeking",
+        })
+      );
+
+      // Step 3 renderizado
+      expect(container!.textContent).toContain("Tudo pronto! Verifique seu e-mail");
+      expect(container!.textContent).toContain("maria@gmail.com");
+      expect(container!.textContent).toContain("Abrir Gmail →");
+
+      // Invariante estrita: ZERO links de download direto no site
+      const docxLinks = container!.querySelectorAll('a[href*=".docx"], a[href*=".pdf"], a[download]');
+      expect(docxLinks.length).toBe(0);
+      expect(container!.innerHTML).not.toContain("Baixar no Word");
+      expect(container!.innerHTML).not.toContain("Visualizar em PDF");
+
+      await act(async () => {
+        root.unmount();
+      });
+    });
+
+    it("transitions to step 3 when skipping step 2 and displays webmail shortcut", async () => {
+      vi.spyOn(leadService, "submitLead").mockResolvedValue({
+        success: true,
+        leadId: "lead-skip-456",
+        leadIntent: "resume_kit",
+        status: "new",
+        isExisting: false,
+      });
+
+      const root = createRoot(container!);
+      await act(async () => {
+        root.render(<LeadCaptureCard variant="resume_kit" />);
+      });
+
+      const emailInput = container!.querySelector('input[type="email"]') as HTMLInputElement;
+
+      await setInputValue(emailInput, "carlos@outlook.com");
+
+      const submitBtn = container!.querySelector('button[type="submit"]') as HTMLButtonElement;
 
       await act(async () => {
         submitBtn.click();
-        await new Promise((r) => setTimeout(r, 0));
       });
 
-      // No Step 2, clica em "Pular esta etapa"
+      // Clica em pular etapa 2
       const skipButton = Array.from(container!.querySelectorAll("button")).find((b) =>
-        b.textContent?.includes("Pular esta etapa")
+        b.textContent?.includes("Pular e conferir meu e-mail")
       );
       expect(skipButton).toBeDefined();
 
       await act(async () => {
         skipButton!.click();
-        await new Promise((r) => setTimeout(r, 0));
       });
 
-      // Step 3 renderizado
-      expect(container!.textContent).toContain("Tudo pronto! Seu Modelo Harvard está liberado");
-      expect(container!.textContent).toContain("Conversar no WhatsApp e Receber Modelo");
-      expect(container!.textContent).toContain("Baixar no Word (.docx)");
-      expect(container!.textContent).toContain("Visualizar em PDF (.pdf)");
+      expect(container!.textContent).toContain("Tudo pronto! Verifique seu e-mail");
+      expect(container!.textContent).toContain("carlos@outlook.com");
+      expect(container!.textContent).toContain("Abrir Outlook →");
 
-      root.unmount();
-    });
-
-    it("tracks WhatsApp click when clicking WhatsApp CTA button", async () => {
-      const trackSpy = vi.spyOn(leadService, "trackWhatsAppClick").mockResolvedValue({
-        success: true,
-        leadId: "lead-whatsapp-test",
-        windowStarted: true,
-        recordedAt: new Date().toISOString(),
-      });
-
-      vi.spyOn(leadService, "submitLead").mockResolvedValue({
-        success: true,
-        leadId: "lead-whatsapp-test",
-        leadIntent: "resume_kit",
-        status: "new",
-        isExisting: false,
-        whatsappDirectLink: "https://wa.me/558796561296?text=Ola",
-      });
-
-      const root = createRoot(container!);
-      await act(async () => {
-        root.render(<LeadCaptureCard variant="resume_kit" />);
-      });
-
-      const emailInput = container!.querySelector('input[type="email"]') as HTMLInputElement;
-      const phoneInput = container!.querySelector('input[type="tel"]') as HTMLInputElement;
-      const submitBtn = container!.querySelector('button[type="submit"]') as HTMLButtonElement;
+      // Zero downloads no DOM
+      expect(container!.innerHTML).not.toContain("downloadUrlDocx");
+      expect(container!.innerHTML).not.toContain("downloadUrlPdf");
+      expect(container!.innerHTML).not.toContain("Baixar no Word");
 
       await act(async () => {
-        setInputValue(emailInput, "maria@exemplo.com");
-        setInputValue(phoneInput, "11988887777");
+        root.unmount();
       });
-
-      await act(async () => {
-        submitBtn.click();
-        await new Promise((r) => setTimeout(r, 0));
-      });
-
-      const skipButton = Array.from(container!.querySelectorAll("button")).find((b) =>
-        b.textContent?.includes("Pular esta etapa")
-      );
-
-      await act(async () => {
-        skipButton!.click();
-        await new Promise((r) => setTimeout(r, 0));
-      });
-
-      const waLink = container!.querySelector('a[href*="wa.me"]') as HTMLAnchorElement;
-      expect(waLink).not.toBeNull();
-
-      await act(async () => {
-        waLink.click();
-        await new Promise((r) => setTimeout(r, 0));
-      });
-
-      expect(trackSpy).toHaveBeenCalledWith("lead-whatsapp-test");
-      root.unmount();
-    });
-
-    it("submits quick_alert and allows transitioning to harvard kit", async () => {
-      vi.spyOn(leadService, "submitLead").mockResolvedValue({
-        success: true,
-        leadId: "alert-123",
-        leadIntent: "newsletter_alerts",
-        status: "new",
-        isExisting: false,
-      });
-
-      const root = createRoot(container!);
-      await act(async () => {
-        root.render(<LeadCaptureCard variant="quick_alert" />);
-      });
-
-      const contactInput = container!.querySelector('input[placeholder*="WhatsApp"]') as HTMLInputElement;
-      const submitBtn = container!.querySelector('button[type="submit"]') as HTMLButtonElement;
-
-      await act(async () => {
-        setInputValue(contactInput, "candidato@teste.com");
-      });
-
-      await act(async () => {
-        submitBtn.click();
-        await new Promise((r) => setTimeout(r, 0));
-      });
-
-      expect(container!.textContent).toContain("Inscrição confirmada com sucesso!");
-      expect(container!.textContent).toContain("Sim, quero receber o Modelo Harvard");
-
-      // Clica para expandir e acessar o modelo
-      const acceptBtn = Array.from(container!.querySelectorAll("button")).find((b) =>
-        b.textContent?.includes("Sim, quero receber o Modelo Harvard")
-      );
-      expect(acceptBtn).toBeDefined();
-
-      await act(async () => {
-        acceptBtn!.click();
-        await new Promise((r) => setTimeout(r, 0));
-      });
-
-      expect(container!.textContent).toContain("Acesso Liberado ao Modelo Harvard");
-      expect(container!.textContent).toContain("Baixar Modelo Word (.docx)");
-      expect(container!.textContent).toContain("Visualizar Modelo em PDF (.pdf)");
-
-      root.unmount();
     });
   });
 });
