@@ -8,7 +8,7 @@ import { BLOG_SITE_URL, buildIndexableRobots, getBlogAuthorSlug, getBlogAuthors,
 import BlogPaginationNav from "@/components/blog/BlogPaginationNav";
 import { paginateItems, POSTS_PER_PAGE_AUTHOR } from "@/lib/editorial/pagination";
 
-import { resolveAuthorEntity, EDITORIAL_AUTHORS } from "@/lib/editorial/authors";
+import { resolveAuthorEntity, EDITORIAL_AUTHORS, getAuthorAbsoluteImageUrl } from "@/lib/editorial/authors";
 
 export const dynamicParams = false;
 
@@ -79,7 +79,7 @@ export default async function BlogAuthorPage({ params }: { params: Promise<{ aut
     name: entity.name,
     jobTitle: entity.jobTitle,
     url: pageUrl,
-    image: entity.image,
+    image: getAuthorAbsoluteImageUrl(entity.image),
     sameAs: entity.sameAs,
     knowsAbout: entity.knowsAbout,
   };

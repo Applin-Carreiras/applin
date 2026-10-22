@@ -17,6 +17,9 @@ export default function BlogAuthorCard({
 }: BlogAuthorCardProps) {
   const labels = BLOG_LOCALE_HUB_LABELS[locale];
   const author = resolveAuthorEntity(authorName);
+  const authorImage = author.image?.startsWith("https://applin.com.br/")
+    ? author.image.replace("https://applin.com.br", "")
+    : author.image;
 
   if (compact) {
     return (
@@ -24,7 +27,7 @@ export default function BlogAuthorCard({
         <div className="flex items-center gap-3">
           {author.image && (
             <Image
-              src={author.image}
+              src={authorImage}
               alt={author.name}
               width={40}
               height={40}
@@ -56,7 +59,7 @@ export default function BlogAuthorCard({
       <div className="flex flex-col sm:flex-row gap-4 items-start">
         {author.image && (
           <Image
-            src={author.image}
+            src={authorImage}
             alt={author.name}
             width={80}
             height={80}

@@ -14,7 +14,7 @@ import {
   getPublishedBlogPosts,
   type BlogPost,
 } from "@/lib/seo/blog";
-import { resolveAuthorEntity, EDITORIAL_AUTHORS } from "@/lib/editorial/authors";
+import { resolveAuthorEntity, EDITORIAL_AUTHORS, getAuthorAbsoluteImageUrl } from "@/lib/editorial/authors";
 import { paginateItems, POSTS_PER_PAGE_AUTHOR } from "@/lib/editorial/pagination";
 
 export const revalidate = 3600;
@@ -169,7 +169,7 @@ export default async function BlogAuthorPaginatedPage({
     name: entity.name,
     jobTitle: entity.jobTitle,
     url: `${BLOG_SITE_URL}/autor/${entity.slug}`,
-    image: entity.image,
+    image: getAuthorAbsoluteImageUrl(entity.image),
     sameAs: entity.sameAs,
     knowsAbout: entity.knowsAbout,
   };

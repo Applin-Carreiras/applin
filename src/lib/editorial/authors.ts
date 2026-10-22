@@ -25,7 +25,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
     bio: "Especialista em tecnologia de recrutamento, análise de algoritmos ATS (Gupy, Kenoby, Workable) e fundador do Applin. Com mais de 8 anos de experiência em engenharia de software e processos de triagem automatizada, lidera a pesquisa editorial e a formulação de guias práticos para aprovação de candidatos no mercado formal.",
     metaDescription: "Artigos e guias de Genildo Burgos sobre tecnologia de recrutamento, sistemas ATS e estratégias comprovadas para criar currículos aprovados no mercado.",
     shortBio: "Criador do Applin e especialista em tecnologia de recrutamento e sistemas ATS.",
-    image: `${SITE_URL}/testimonials/prova-applin/Genildo-Burgos-Analista-De-Automacao.png`,
+    image: "/testimonials/prova-applin/Genildo-Burgos-Analista-De-Automacao.png",
     sameAs: [
       "https://www.linkedin.com/in/genildoburgos",
       "https://github.com/genildoburgos",
@@ -50,7 +50,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
     bio: "Consultora de carreira e recrutadora corporativa com mais de 7 anos de experiência em atração de talentos, dinâmicas de seleção e mentoria profissional. Especialista em técnicas de recolocação, estruturação de entrevistas por competências e transição estratégica de carreira.",
     metaDescription: "Artigos e análises de Camila Rocha sobre recrutamento corporativo, preparação para entrevistas e recolocação no mercado de trabalho.",
     shortBio: "Consultora de carreira e recrutadora especialista em transição e recolocação.",
-    image: `${SITE_URL}/testimonials/camila-r.webp`,
+    image: "/testimonials/camila-r.webp",
     sameAs: [
       "https://www.linkedin.com/in/camila-rocha-carreira",
     ],
@@ -73,7 +73,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
     bio: "Especialista em Recursos Humanos e departamento pessoal com mais de 6 anos de experiência em relações trabalhistas e conformidade com a CLT. Atua na apuração de direitos trabalhistas, rescisões contratuais, benefícios e boas práticas de gestão no ambiente corporativo.",
     metaDescription: "Guias práticos de Marina Vieira sobre direitos trabalhistas CLT, rescisão, departamento pessoal e rotinas corporativas no Applin.",
     shortBio: "Especialista em RH, rotinas de departamento pessoal e direitos sob a CLT.",
-    image: `${SITE_URL}/testimonials/marina-v.jpg`,
+    image: "/testimonials/marina-v.jpg",
     sameAs: [
       "https://www.linkedin.com/in/marina-vieira-rh",
     ],
@@ -96,7 +96,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
     bio: "Engenheira e especialista em processos industriais e operacionais. Atua na validação técnica e checagem factual de guias voltados a áreas técnicas, normas regulamentadoras (NRs) e conformidade de funções operacionais no mercado formal.",
     metaDescription: "Artigos e validações técnicas de Paula Andreza para carreiras industriais, funções operacionais e normas regulamentadoras.",
     shortBio: "Revisora técnica e especialista em carreiras técnicas e normas regulamentadoras.",
-    image: `${SITE_URL}/testimonials/prova-applin/Paula-Andreza-Engenheira-de-Alimentos.jpeg`,
+    image: "/testimonials/prova-applin/Paula-Andreza-Engenheira-de-Alimentos.jpeg",
     sameAs: [
       "https://www.linkedin.com/in/paula-andreza-carreiras",
     ],
@@ -119,7 +119,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
     bio: "O Núcleo Editorial do Applin é composto por pesquisadores, revisores e analistas dedicados à apuração factual e produção independente de guias práticos sobre empregabilidade, tecnologia ATS e mercado de trabalho no Brasil. Nossos materiais são fundamentados em dados públicos e normas do Ministério do Trabalho e Emprego (MTE) e passam por revisão humana obrigatória.",
     metaDescription: "Guias práticos, tutoriais de formatação de currículo e análises de mercado elaborados pelo Núcleo Editorial do Applin.",
     shortBio: "Núcleo editorial especializado em carreira, sistemas ATS e diretrizes de empregabilidade.",
-    image: `${SITE_URL}/images/logo-full.png`,
+    image: "/images/logo-full.png",
     sameAs: [
       "https://applin.com.br",
       "https://applin.com.br/politica-editorial",
@@ -192,4 +192,13 @@ export function resolveAuthorEntity(authorNameOrSlug?: string | null): Editorial
     sameAs: [`${SITE_URL}/autor/${normalized}`],
     knowsAbout: ["Currículo", "Carreira", "Empregabilidade"],
   };
+}
+
+/**
+ * Retorna a URL absoluta de uma imagem de autor para JSON-LD e OpenGraph
+ */
+export function getAuthorAbsoluteImageUrl(imagePathOrUrl?: string): string | undefined {
+  if (!imagePathOrUrl) return undefined;
+  if (imagePathOrUrl.startsWith("http://") || imagePathOrUrl.startsWith("https://")) return imagePathOrUrl;
+  return `${SITE_URL}${imagePathOrUrl.startsWith("/") ? "" : "/"}${imagePathOrUrl}`;
 }
