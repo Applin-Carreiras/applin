@@ -1,0 +1,245 @@
+import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createRoot } from "react-dom/client";
+import { act } from "react";
+import {
+  BlogExampleBox,
+  BlogInlineLink,
+  BlogChecklist,
+  BlogComparisonTable,
+  copyToClipboard,
+  extractTextFromElement,
+} from "./BlogContentBlocks";
+
+(globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+describe("BlogContentBlocks", () => {
+  let container: HTMLDivElement | null = null;
+
+  beforeEach(() => {
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  afterEach(() => {
+    if (container && container.parentNode) {
+      container.parentNode.removeChild(container);
+    }
+    container = null;
+    vi.useRealTimers();
+  });
+
+  describe("BlogExampleBox — Static Rendering & A11y", () => {
+    it("renders title, content, copy button and accessible attributes", () => {
+      const html = renderToStaticMarkup(
+        <BlogExampleBox title="Modelo de Mensagem para WhatsApp">
+          <p>Olá, tudo bem? Gostaria de enviar meu currículo para a vaga aberta.</p>
+        </BlogExampleBox>
+      );
+
+      expect(html).toContain("Modelo de Mensagem para WhatsApp");
+      expect(html).toContain("Olá, tudo bem? Gostaria de enviar meu currículo para a vaga aberta.");
+      expect(html).toContain("Copiar Modelo");
+      expect(html).toContain('aria-label="Copiar exemplo para a área de transferência"');
+      expect(html).toContain('aria-live="polite"');
+    });
+
+    it("supports custom copyLabel prop", () => {
+      const html = renderToStaticMarkup(
+        <BlogExampleBox
+          title="Exemplo com label customizado"
+          copyLabel="Copiar Texto Pronto"
+        >
+          <p>Conteúdo do modelo customizado.</p>
+        </BlogExampleBox>
+      );
+
+      expect(html).toContain("Copiar Texto Pronto");
+    });
+  });
+
+  describe("BlogExampleBox — Interactive Click & Clipboard", () => {
+    it("copies copyText to navigator.clipboard and displays temporary feedback for 2s", async () => {
+      vi.useFakeTimers();
+
+      const writeTextMock = vi.fn().mockResolvedValue(undefined);
+      Object.assign(navigator, {
+        clipboard: {
+          writeText: writeTextMock,
+        },
+      });
+
+      const root = createRoot(container!);
+      await act(async () => {
+        root.render(
+          <BlogExampleBox
+            title="Modelo de Apresentação"
+            copyText="Texto limpo e formatado para a área de transferência"
+          >
+            <p>Texto visual renderizado no browser</p>
+          </BlogExampleBox>
+        );
+      });
+
+      const copyButton = container!.querySelector("button") as HTMLButtonElement;
+      expect(copyButton).not.toBeNull();
+      expect(copyButton.textContent).toContain("Copiar Modelo");
+
+      // Clica no botão de cópia
+      await act(async () => {
+        copyButton.click();
+        await Promise.resolve();
+      });
+
+      expect(writeTextMock).toHaveBeenCalledWith(
+        "Texto limpo e formatado para a área de transferência"
+      );
+
+      // Feedback imediato "✓ Copiado!" e aria-label atualizada
+      expect(copyButton.textContent).toContain("✓ Copiado!");
+      expect(copyButton.getAttribute("aria-label")).toBe(
+        "Exemplo copiado para a área de transferência"
+      );
+      expect(container!.textContent).toContain("Exemplo copiado para a área de transferência");
+
+      // Avança 1.9s (ainda deve estar no estado copiado)
+      act(() => {
+        vi.advanceTimersByTime(1900);
+      });
+      expect(copyButton.textContent).toContain("✓ Copiado!");
+
+      // Avança mais 200ms (totalizando > 2s): volta ao estado padrão
+      act(() => {
+        vi.advanceTimersByTime(200);
+      });
+      expect(copyButton.textContent).toContain("Copiar Modelo");
+      expect(copyButton.getAttribute("aria-label")).toBe(
+        "Copiar exemplo para a área de transferência"
+      );
+
+      root.unmount();
+    });
+
+    it("falls back to extracting DOM paragraphs when copyText is omitted", async () => {
+      const writeTextMock = vi.fn().mockResolvedValue(undefined);
+      Object.assign(navigator, {
+        clipboard: {
+          writeText: writeTextMock,
+        },
+      });
+
+      const root = createRoot(container!);
+      await act(async () => {
+        root.render(
+          <BlogExampleBox title="Exemplo sem prop copyText">
+            <p>Primeiro parágrafo do exemplo.</p>
+            <p>Segundo parágrafo com mais detalhes.</p>
+          </BlogExampleBox>
+        );
+      });
+
+      const copyButton = container!.querySelector("button") as HTMLButtonElement;
+      await act(async () => {
+        copyButton.click();
+        await Promise.resolve();
+      });
+
+      expect(writeTextMock).toHaveBeenCalledWith(
+        "Primeiro parágrafo do exemplo.\n\nSegundo parágrafo com mais detalhes."
+      );
+      expect(copyButton.textContent).toContain("✓ Copiado!");
+
+      root.unmount();
+    });
+
+    it("uses execCommand fallback when navigator.clipboard is unavailable", async () => {
+      // Remove navigator.clipboard para simular navegadores legados ou contextos restritos
+      const originalClipboard = navigator.clipboard;
+      delete (navigator as unknown as { clipboard?: unknown }).clipboard;
+
+      const execCommandMock = vi.fn().mockReturnValue(true);
+      document.execCommand = execCommandMock;
+
+      const root = createRoot(container!);
+      await act(async () => {
+        root.render(
+          <BlogExampleBox title="Exemplo Legado" copyText="Texto copiado via execCommand">
+            <p>Texto</p>
+          </BlogExampleBox>
+        );
+      });
+
+      const copyButton = container!.querySelector("button") as HTMLButtonElement;
+      await act(async () => {
+        copyButton.click();
+        await Promise.resolve();
+      });
+
+      expect(execCommandMock).toHaveBeenCalledWith("copy");
+      expect(copyButton.textContent).toContain("✓ Copiado!");
+
+      root.unmount();
+      Object.assign(navigator, { clipboard: originalClipboard });
+    });
+  });
+
+  describe("Utility functions: extractTextFromElement & copyToClipboard", () => {
+    it("extracts clean text joining multiple paragraphs", () => {
+      const div = document.createElement("div");
+      div.innerHTML = "<p>Linha 1</p><p>Linha 2</p>";
+      const result = extractTextFromElement(div);
+      expect(result).toBe("Linha 1\n\nLinha 2");
+    });
+
+    it("returns false from copyToClipboard when text is empty", async () => {
+      const result = await copyToClipboard("");
+      expect(result).toBe(false);
+    });
+  });
+
+  describe("Regression: Other BlogContentBlocks components", () => {
+    it("renders BlogInlineLink with internal article reference and normal path", () => {
+      const articleHtml = renderToStaticMarkup(
+        <BlogInlineLink articleId="simple-professional-resume">
+          Ver Modelo Simples
+        </BlogInlineLink>
+      );
+      expect(articleHtml).toContain('href="/blog/curriculo-simples-pronto"');
+      expect(articleHtml).toContain("Ver Modelo Simples");
+
+      const pathHtml = renderToStaticMarkup(
+        <BlogInlineLink href="/blog">Ir para Blog</BlogInlineLink>
+      );
+      expect(pathHtml).toContain('href="/blog"');
+      expect(pathHtml).toContain("Ir para Blog");
+    });
+
+    it("renders BlogChecklist with list items", () => {
+      const html = renderToStaticMarkup(
+        <BlogChecklist items={["Item 1", "Item 2"]} />
+      );
+      expect(html).toContain("Item 1");
+      expect(html).toContain("Item 2");
+      expect(html).toContain("<ul");
+    });
+
+    it("renders BlogComparisonTable with recommended and avoid columns", () => {
+      const html = renderToStaticMarkup(
+        <BlogComparisonTable
+          rows={[
+            {
+              label: "Formato do Arquivo",
+              recommended: "PDF padrão",
+              avoid: "DOCX sem formatação",
+            },
+          ]}
+        />
+      );
+      expect(html).toContain("Formato do Arquivo");
+      expect(html).toContain("PDF padrão");
+      expect(html).toContain("DOCX sem formatação");
+    });
+  });
+});
