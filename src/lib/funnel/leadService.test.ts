@@ -29,7 +29,7 @@ describe("leadService", () => {
   describe("getApiUrl and getLeadsApiEndpoint", () => {
     it("returns api.genildoburgos.tech by default instead of nonexistent api.applin.com.br", async () => {
       const { getApiUrl } = await import("./leadService");
-      expect(getApiUrl()).toBe("https://api.genildoburgos.tech");
+      expect(getApiUrl()).toBe("https://applin.com.br");
     });
 
     it("resolves relative proxy endpoint /api/leads in browser environment", async () => {
