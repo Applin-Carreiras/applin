@@ -135,39 +135,39 @@ describe("articleService - Local Fast-Path & Remote Fallback", () => {
     ]);
   });
 
-  it("should fallback to remote RAG document format and convert chunks to blocks", async () => {
-    const mockRagArticle = {
+  it("should fallback to remote chunked document format and convert chunks to blocks", async () => {
+    const mockChunkedArticle = {
       found: true,
       article: {
         id: "rag-uuid",
-        sourceUri: "/blog/artigo-rag",
-        title: "Artigo Indexado no RAG",
+        sourceUri: "/blog/artigo-legado",
+        title: "Artigo em Formato Bruto",
         metadata: {
           articleId: "rag-article",
-          slug: "artigo-rag",
+          slug: "artigo-legado",
           status: "published",
           type: "article",
           category: "Tecnologia",
           cluster: "carreira",
-          description: "Descrição via RAG",
+          description: "Descrição remota",
         },
         chunks: [
           { index: 0, content: "Header chunk metadata" },
-          { index: 1, content: "Primeiro parágrafo do RAG.\n\nSegundo parágrafo detalhado." },
+          { index: 1, content: "Primeiro parágrafo remoto.\n\nSegundo parágrafo detalhado." },
         ],
       },
     };
 
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => mockRagArticle,
+      json: async () => mockChunkedArticle,
     } as Response);
 
-    const resolved = await resolveArticleBySlug("pt-BR", "artigo-rag");
+    const resolved = await resolveArticleBySlug("pt-BR", "artigo-legado");
 
     expect(resolved).not.toBeNull();
     expect(resolved?.source).toBe("remote");
-    expect(resolved?.post.title).toBe("Artigo Indexado no RAG");
+    expect(resolved?.post.title).toBe("Artigo em Formato Bruto");
     expect(resolved?.blocks.length).toBeGreaterThanOrEqual(1);
   });
 

@@ -292,7 +292,7 @@ export async function fetchLiveEditorialPosts(options?: {
 }
 
 /**
- * Converte chunks ou texto puro do RAG para blocos AST estruturados
+ * Converte texto bruto para blocos AST estruturados
  * caso o artigo ainda não tenha AST nativo salvo no banco.
  */
 function convertTextOrChunksToBlocks(
@@ -486,7 +486,7 @@ export const fetchRemoteArticleData = cache(
 );
 
 /**
- * Mapeia o payload retornado da API (banco nativo ou RAG) para o modelo BlogPost.
+ * Mapeia o payload retornado da API (banco nativo ou DynamoDB) para o modelo BlogPost.
  */
 function mapRemotePayloadToBlogPost(
   remote: RemoteArticlePayload,
