@@ -44,3 +44,6 @@ Thumbs.db
 # Blog article media assets (stored on S3 and served via Cloudflare CDN)
 public/images/blog/articles/*
 !public/images/blog/articles/.gitkeep
+.vercel
+.env*
+!.env.example
