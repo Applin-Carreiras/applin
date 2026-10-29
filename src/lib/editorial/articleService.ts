@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { TocItem } from "@/components/blog/BlogTableOfContents";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import {
@@ -106,6 +107,7 @@ export async function fetchRemoteArticlesList(options?: {
     const fetchOptions: RequestInit = {
       method: "POST",
       headers,
+      signal: AbortSignal.timeout(3500),
       body: JSON.stringify({
         limit: options?.limit ?? 200,
         offset: options?.offset ?? 0,
@@ -376,7 +378,8 @@ interface RemoteArticlePayload {
   metadata?: Record<string, unknown>;
 }
 
-export async function fetchRemoteArticleData(
+export const fetchRemoteArticleData = cache(
+  async function fetchRemoteArticleData(
   slugOrId: string,
   options?: { skipCache?: boolean }
 ): Promise<RemoteArticlePayload | null> {
@@ -389,6 +392,7 @@ export async function fetchRemoteArticleData(
     const fetchOptions: RequestInit = {
       method: "POST",
       headers,
+      signal: AbortSignal.timeout(3500),
       body: JSON.stringify({ slugOrId }),
       ...(options?.skipCache
         ? { cache: "no-store" as RequestCache }
@@ -422,7 +426,8 @@ export async function fetchRemoteArticleData(
   }
 
   return null;
-}
+  }
+);
 
 /**
  * Mapeia o payload retornado da API (banco nativo ou RAG) para o modelo BlogPost.
@@ -513,7 +518,8 @@ function mapRemotePayloadToBlogPost(
  * 1. Primeiro tenta na API remota (PostgreSQL / VPS) com cache ISR (Remote-First).
  * 2. Se a API estiver offline ou indisponível, recorre ao registro local como fallback resiliente.
  */
-export async function resolveArticleBySlug(
+export const resolveArticleBySlug = cache(
+  async function resolveArticleBySlug(
   locale: BlogLocale = "pt-BR",
   slug: string,
   options?: { skipCache?: boolean }
@@ -543,7 +549,8 @@ export async function resolveArticleBySlug(
   }
 
   return null;
-}
+  }
+);
 
 /**
  * Publica um artigo ou rascunho através da API de produção.
