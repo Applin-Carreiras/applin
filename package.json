@@ -16,8 +16,6 @@
     "test": "vitest run",
     "blog:sync": "node ./scripts/blog-sync.mjs",
     "blog:validate": "node ./scripts/validate-blog-articles.mjs",
-    "blog:rag-export": "node ./scripts/blog-rag-export.mjs",
-    "blog:rag-ingest": "node ./scripts/blog-rag-ingest.mjs",
     "cache:warm": "node ./scripts/warm-cache.mjs",
     "prebuild": "node scripts/validate-redirect-targets.mjs",
     "seo:matrix": "node scripts/generate-url-matrix.mjs",
