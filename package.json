@@ -26,6 +26,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1159.0",
+    "@aws-sdk/client-ses": "^3.1159.0",
     "@aws-sdk/lib-dynamodb": "^3.1159.0",
     "@radix-ui/react-accordion": "^1.2.12",
     "class-variance-authority": "^0.7.1",
