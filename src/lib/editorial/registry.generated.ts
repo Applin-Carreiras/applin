@@ -41,11 +41,8 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [
           "e685940c-5ff3-4ca8-ab5b-e434f6cad5bd",
-          "57b2e0eb-0b66-4478-b3fc-4b69186eba83",
           "198df7fa-5291-4d94-8dbb-0e7e173f0709",
-          "hacks-escritorio-trabalhadores-improvisam",
           "79ff4552-bd30-4be6-847a-b78ad4c17890",
-          "93882f0d-428e-494d-939d-2b5ff6503387",
           "d3497204-7f9b-4aaf-8910-5ae365108a3c",
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
@@ -54,7 +51,12 @@ export const BLOG_ARTICLES = [
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "O cálculo da rescisão CLT em 2026 soma saldo de salário, aviso prévio, férias vencidas e proporcionais, 13º proporcional, FGTS e multa de 40% (ou 20% no acordo). O pagamento deve ocorrer em até 10 dias corridos após o desligamento, com homologação eSocial e multa por atraso.",
-        "tags": [],
+        "tags": [
+          "processos-seletivos",
+          "guia de calculo de rescisao trabalhista direitos e prazos clt",
+          "carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://www.gov.br/trabalho-e-emprego",
@@ -105,9 +107,6 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics",
           "como-formatar-curriculo-para-leitura-de-robo-ats",
           "74dcd6bd-a94a-490d-9d66-ebe9924ba890",
-          "f156acc3-75df-4fe5-8ea7-59395b74e4c8",
-          "53cf8783-057d-4442-b87e-bb0ffbb82cb3",
-          "7df22cd9-2a1f-4d12-83e9-fa26d3bddbeb",
           "alternativa-ao-canva-para-curriculo-ats"
         ],
         "publishedAt": "2026-10-08T14:35:08.913Z",
@@ -115,7 +114,12 @@ export const BLOG_ARTICLES = [
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para se proteger do golpe do falso recrutador, nunca pague por vagas, desconfie de ofertas com salários irreais, verifique o CNPJ da empresa, use senhas fortes e ative a verificação em duas etapas. Denuncie imediatamente às plataformas e à polícia.",
-        "tags": [],
+        "tags": [
+          "ats-fundamentos",
+          "Golpe do falso recrutador: fraudes caras envolvendo currículo miram profissionais — aprenda a se proteger",
+          "carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://www.fastcompany.com/91611875/these-costly-recruiter-and-resume-writer-scams-are-targeting-executives-technology-recruting-resume-scams?partner=rss&amp;amp;utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=rss+fastcompany&amp;amp;utm_content=rss",
@@ -164,23 +168,22 @@ export const BLOG_ARTICLES = [
           "/servicos"
         ],
         "relatedArticleIds": [
-          "65913063-6afa-4553-b677-3bfb0167aad7",
           "79ff4552-bd30-4be6-847a-b78ad4c17890",
-          "93882f0d-428e-494d-939d-2b5ff6503387",
-          "1303b2ec-7830-4c8b-b3ea-7970a76d808d",
           "f2d73ced-224a-4d8e-a778-10b465961c53",
-          "3e9c5a60-d1ad-468d-bead-6d5c55e77c6b",
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
-          "cf65bbbe-2fbc-4043-acdf-feb7f695cbb2",
-          "4fc23dfb-07d3-4197-b5e3-adf303009785",
           "ai-resume-writing"
         ],
         "publishedAt": "2026-10-07T02:00:02.864Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Segundo reportagem da Exame, a profissão que mais cresceu com a IA é a de eletricista, impulsionada pela construção acelerada de data centers e pela demanda recorde por energia elétrica.",
-        "tags": [],
+        "heroAnswer": "Segundo dados recentes e levantamento da Exame, a profissão que mais cresceu com o avanço da IA é a de eletricista, impulsionada diretamente pela construção acelerada de data centers e pela demanda recorde por infraestrutura de energia elétrica.",
+        "tags": [
+          "retorno-mercado",
+          "A profissão que mais cresceu com a IA é justamente a que ninguém previa",
+          "carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://exame.com/inteligencia-artificial/a-profissao-que-mais-cresceu-com-a-ia-e-justamente-a-que-ninguem-previa/",
@@ -228,9 +231,7 @@ export const BLOG_ARTICLES = [
           "/servicos"
         ],
         "relatedArticleIds": [
-          "e5fb2dfd-24d1-44ec-bf73-b6f1d658ee65",
           "96ad3193-8211-4141-9687-1669c24e7821",
-          "f156acc3-75df-4fe5-8ea7-59395b74e4c8",
           "b6b8a08f-7673-4630-9f5d-b76059bce56a",
           "a147d5be-de87-4b42-a2b5-5e42de5c971e",
           "ad22d0ce-088d-49c5-ab87-1eb6c4647951"
@@ -240,7 +241,12 @@ export const BLOG_ARTICLES = [
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "A confiança entre colaboradores e lideranças atingiu o menor nível histórico, impactando a produtividade e as oportunidades de promoção. Este artigo explora as causas, consequências e, mais importante, como construir relações de confiança para impulsionar sua carreira.",
-        "tags": [],
+        "tags": [
+          "retorno-mercado",
+          "Confiança no trabalho atinge o menor nível da história: o que a desconfiança entre colegas e chefes significa para a sua carreira",
+          "carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://www.fastcompany.com/91619105/coworkers-distrust-each-other-now-more-than-ever-survey-suggests?partner=rss&amp;amp;utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=rss+fastcompany&amp;amp;utm_content=rss",
@@ -290,18 +296,20 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [
           "d3497204-7f9b-4aaf-8910-5ae365108a3c",
-          "82969d6f-5f6b-4f0b-ab9f-0a9f60c774d9",
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d",
-          "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
-          "00ebd596-18de-4f04-b80f-65d294516719",
-          "4fc23dfb-07d3-4197-b5e3-adf303009785"
+          "0c98b98e-4b08-4e90-b491-4b4e99a7da77"
         ],
         "publishedAt": "2026-10-07T18:00:15.791Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "As perguntas comportamentais mais difíceis envolvem fracassos, conflitos e liderança sob pressão. Responda com o método STAR (Situação, Tarefa, Ação, Resultado), usando métricas e verbos de ação para demonstrar competência.",
-        "tags": [],
+        "heroAnswer": "As perguntas comportamentais mais difíceis em processos seletivos envolvem fracassos, resolução de conflitos e liderança sob pressão. Responda estruturando com o método STAR (Situação, Tarefa, Ação, Resultado), aplicando métricas claras e verbos de ação para evidenciar suas competências.",
+        "tags": [
+          "processos-seletivos",
+          "perguntas comportamentais mais dificeis na entrevista e como responder com metodo star",
+          "carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://www.gov.br/trabalho-e-emprego",
@@ -350,21 +358,8 @@ export const BLOG_ARTICLES = [
           "/servicos"
         ],
         "relatedArticleIds": [
-          "001c254d-983c-4cf2-bab2-73725cacef4a",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
-          "46f458d7-849e-4a2e-bdf2-ec87ddd5ce25",
-          "624c1356-131e-4da8-acc3-2036c070fd98",
-          "de3c64c3-a099-4f66-a3bd-917c9827e60b",
           "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
-          "c1448415-9cda-4fe6-b12f-88cbb470224f",
-          "3e9c5a60-d1ad-468d-bead-6d5c55e77c6b",
-          "dd811531-8340-4817-ab66-dff2487132f5",
-          "bf7e246f-d76b-4d6e-aebc-67bdd3e46878",
-          "9adfc022-cddf-4d57-9bc9-89671337dba3",
-          "00ebd596-18de-4f04-b80f-65d294516719",
-          "cb7e647e-1726-421f-9876-c33942a1f08a",
-          "54bdf567-f862-402e-a853-43e1a1f82287",
-          "983231ea-239d-4fb8-9399-7e475a5a2304",
           "ai-resume-writing"
         ],
         "publishedAt": "2026-10-02T23:45:50.569Z",
@@ -372,7 +367,12 @@ export const BLOG_ARTICLES = [
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "O LinkedIn atualizou seu assistente de contratação com inteligência artificial para tornar o processo seletivo mais transparente e eficiente, em resposta ao crescente gap de confiança entre candidatos e empregadores, buscando mitigar problemas como 'ghost jobs'.",
-        "tags": [],
+        "tags": [
+          "plataformas-recrutamento",
+          "Sociable: LinkedIn updates its AI-powered hiring bot",
+          "carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://www.hrdive.com/news/sociable-linkedin-updates-its-ai-powered-hiring-bot/831873/",
@@ -420,22 +420,22 @@ export const BLOG_ARTICLES = [
           "/servicos"
         ],
         "relatedArticleIds": [
-          "e9041ede-c9b0-453d-a499-0d1d228d9d99",
           "9f1b92bf-51ae-43a7-9f8a-293149ddab99",
           "74dcd6bd-a94a-490d-9d66-ebe9924ba890",
           "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
-          "7df22cd9-2a1f-4d12-83e9-fa26d3bddbeb",
-          "hacks-escritorio-trabalhadores-improvisam",
           "e096166f-48ec-402d-94a3-2e3a9e71b0d9",
-          "61430bdc-5015-4d33-b9ee-20d54e33ec7e",
-          "c8f51118-83d8-4d26-959d-01a6823cac85"
+          "61430bdc-5015-4d33-b9ee-20d54e33ec7e"
         ],
         "publishedAt": "2026-10-08T14:35:15.349Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "A felicidade no trabalho é uma responsabilidade compartilhada: a empresa deve oferecer condições dignas, gestão saudável e cumprir a NR-1, enquanto o profissional desenvolve autonomia, limites e escolhas alinhadas. A ciência mostra que bem-estar eleva engajamento, produtividade e retenção.",
-        "tags": [],
+        "tags": [
+          "carreira",
+          "Felicidade no trabalho não é prêmio, é combustível: o que a ciência diz sobre bem-estar, gestores e desempenho na sua carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://www.fastcompany.com/91610109/does-your-workforce-have-a-happiness-problem-it-may-be-costing-you-more-than-you-think-workplace-happiness?partner=rss&amp;amp;utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=rss+fastcompany&amp;amp;utm_content=rss",
@@ -484,19 +484,20 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [
           "e096166f-48ec-402d-94a3-2e3a9e71b0d9",
-          "7df22cd9-2a1f-4d12-83e9-fa26d3bddbeb",
-          "hacks-escritorio-trabalhadores-improvisam",
           "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
           "58174d41-29e0-4f51-975f-7e237b2a8607",
-          "74dcd6bd-a94a-490d-9d66-ebe9924ba890",
-          "c8f51118-83d8-4d26-959d-01a6823cac85"
+          "74dcd6bd-a94a-490d-9d66-ebe9924ba890"
         ],
         "publishedAt": "2026-10-12T22:48:17.002Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Apenas 52% dos gestores sabem como agir diante de um problema de saúde mental na equipe, segundo levantamento da Exame. Isso significa que quase metade dos líderes não está preparada para oferecer o suporte adequado, o que agrava o adoecimento e exige capacitação urgente para garantir um ambiente de trabalho mais seguro e produtivo.",
-        "tags": [],
+        "tags": [
+          "carreira",
+          "Só 52% dos gestores sabem o que fazer diante de um problema de saúde mental na equipe",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://exame.com/carreira/so-52-dos-gestores-sabem-o-que-fazer-diante-de-um-problema-de-saude-mental-na-equipe/",
@@ -550,7 +551,6 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo",
           "18ad99a6-47ff-4e85-af67-98f9036d00c3",
           "9f1b92bf-51ae-43a7-9f8a-293149ddab99",
-          "e9041ede-c9b0-453d-a499-0d1d228d9d99",
           "58174d41-29e0-4f51-975f-7e237b2a8607",
           "61430bdc-5015-4d33-b9ee-20d54e33ec7e"
         ],
@@ -559,7 +559,11 @@ export const BLOG_ARTICLES = [
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para saber se você superou sua carreira ou precisa de ajustes, avalie sua satisfação, alinhamento de valores, oportunidades de crescimento, impacto e propósito, e o ambiente de trabalho, seguindo um framework estruturado de autoavaliação antes de tomar decisões precipitadas.",
-        "tags": [],
+        "tags": [
+          "carreira",
+          "Você superou a sua carreira ou só precisa de uma pequena mudança? 5 passos para descobrir antes de trocar de emprego",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://www.gov.br/trabalho-e-emprego",
@@ -607,16 +611,9 @@ export const BLOG_ARTICLES = [
           "/servicos"
         ],
         "relatedArticleIds": [
-          "93882f0d-428e-494d-939d-2b5ff6503387",
-          "65913063-6afa-4553-b677-3bfb0167aad7",
-          "1303b2ec-7830-4c8b-b3ea-7970a76d808d",
           "f2d73ced-224a-4d8e-a778-10b465961c53",
-          "3e9c5a60-d1ad-468d-bead-6d5c55e77c6b",
-          "c1448415-9cda-4fe6-b12f-88cbb470224f",
           "198df7fa-5291-4d94-8dbb-0e7e173f0709",
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
-          "cf65bbbe-2fbc-4043-acdf-feb7f695cbb2",
-          "4fc23dfb-07d3-4197-b5e3-adf303009785",
           "career-change-resume"
         ],
         "publishedAt": "2026-10-07T01:00:08.200Z",
@@ -624,7 +621,12 @@ export const BLOG_ARTICLES = [
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "O presidente do Senado, Davi Alcolumbre, iniciou nesta terça-feira (6) a discussão da PEC que extingue a escala 6x1 e propõe jornada semanal de 36 horas. A proposta ainda precisa passar por comissões e pelo plenário antes de alterar a rotina de trabalho de milhões de profissionais.",
-        "tags": [],
+        "tags": [
+          "retorno-mercado",
+          "Alcolumbre inicia discussão da PEC do fim da escala 6x1 no Senado",
+          "carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://exame.com/brasil/alcolumbre-inicia-discussao-da-pec-do-fim-da-escala-6x1-no-senado/",
@@ -684,7 +686,11 @@ export const BLOG_ARTICLES = [
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Os dados indicam que a IA não substitui empregos em massa, mas transforma funções: tarefas repetitivas são automatizadas enquanto cresce a demanda por habilidades digitais, socioemocionais e de supervisão de sistemas. A preparação exige requalificação contínua, domínio de ferramentas como ATS e Gupy e adaptação às exigências da CLT e do MTE.",
-        "tags": [],
+        "tags": [
+          "carreira",
+          "IA vai substituir empregos? O que os dados mostram (e como se preparar para o futuro do trabalho)",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://www.catho.com.br/carreira-sucesso/ia-vai-substituir-empregos-o-que-os-dados-mostram/",
@@ -733,12 +739,7 @@ export const BLOG_ARTICLES = [
           "/servicos"
         ],
         "relatedArticleIds": [
-          "f156acc3-75df-4fe5-8ea7-59395b74e4c8",
-          "b24f6d1c-7ea3-4b26-88eb-b6f7dfc5f728",
-          "e5fb2dfd-24d1-44ec-bf73-b6f1d658ee65",
-          "83e45f66-e88b-4824-8913-8e6d59981232",
           "ad22d0ce-088d-49c5-ab87-1eb6c4647951",
-          "53cf8783-057d-4442-b87e-bb0ffbb82cb3",
           "a147d5be-de87-4b42-a2b5-5e42de5c971e",
           "career-change-resume",
           "b6b8a08f-7673-4630-9f5d-b76059bce56a",
@@ -748,8 +749,13 @@ export const BLOG_ARTICLES = [
         "updatedAt": "2026-10-22T16:05:44.941Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Jovens profissionais estão migrando para carreiras que demandam habilidades humanas complexas, como negociação cultural, compreensão de nuances sociais e pensamento crítico, fugindo de funções que a inteligência artificial pode automatizar com facilidade.",
-        "tags": [],
+        "heroAnswer": "Jovens profissionais em início de carreira estão migrando para profissões que demandam habilidades humanas complexas, como negociação intercultural, compreensão de nuances sociais e pensamento crítico, distanciando-se de atividades operacionais que a inteligência artificial generativa automatiza com extrema facilidade.",
+        "tags": [
+          "retorno-mercado",
+          "Jovens profissionais estão fugindo para carreiras 'à prova de IA' — o que isso significa para o seu futuro no mercado de trabalho",
+          "carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://www.fastcompany.com/91620150/young-workers-are-turning-toward-ai-proof-jobs?partner=rss&amp;amp;utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=rss+fastcompany&amp;amp;utm_content=rss",
@@ -798,13 +804,10 @@ export const BLOG_ARTICLES = [
           "/servicos"
         ],
         "relatedArticleIds": [
-          "7df22cd9-2a1f-4d12-83e9-fa26d3bddbeb",
           "74dcd6bd-a94a-490d-9d66-ebe9924ba890",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
-          "hacks-escritorio-trabalhadores-improvisam",
           "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
           "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
-          "e9041ede-c9b0-453d-a499-0d1d228d9d99",
           "58174d41-29e0-4f51-975f-7e237b2a8607"
         ],
         "publishedAt": "2026-10-08T14:35:11.177Z",
@@ -812,7 +815,11 @@ export const BLOG_ARTICLES = [
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "A ilusão de competência ocorre quando a IA entrega resultados que você não conseguiria reproduzir sozinho. O sinal mais claro é a queda de desempenho em testes práticos, entrevistas técnicas e tarefas sem assistência. Para proteger a carreira, é preciso medir a competência real periodicamente, manter prática deliberada sem IA e documentar entregas verificáveis.",
-        "tags": [],
+        "tags": [
+          "carreira",
+          "Ilusão de competência: como a IA pode esconder que suas habilidades estão erodindo — e o que fazer para proteger sua carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://sloanreview.mit.edu/article/how-ai-creates-a-capability-mirage/",
@@ -862,11 +869,6 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [
           "96ad3193-8211-4141-9687-1669c24e7821",
-          "f156acc3-75df-4fe5-8ea7-59395b74e4c8",
-          "b24f6d1c-7ea3-4b26-88eb-b6f7dfc5f728",
-          "83e45f66-e88b-4824-8913-8e6d59981232",
-          "53cf8783-057d-4442-b87e-bb0ffbb82cb3",
-          "e5fb2dfd-24d1-44ec-bf73-b6f1d658ee65",
           "ai-resume-writing",
           "b6b8a08f-7673-4630-9f5d-b76059bce56a",
           "2277b646-ad20-42ee-8161-e54017f194df"
@@ -876,7 +878,12 @@ export const BLOG_ARTICLES = [
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "A demanda por profissionais com habilidades em Inteligência Artificial disparou, tornando o domínio de ferramentas de IA um fator decisivo em processos de contratação em todas as áreas. Plataformas como Gupy e sistemas ATS já incorporam IA, e o LinkedIn se tornou um canal fundamental para identificar e candidatar-se a essas vagas.",
-        "tags": [],
+        "tags": [
+          "retorno-mercado",
+          "Vagas que pedem IA disparam, e saber usar as ferramentas já pesa na contratação em todas as áreas",
+          "carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://exame.com/inteligencia-artificial/vagas-que-pedem-ia-disparam-e-saber-usar-as-ferramentas-ja-pesa-na-contratacao-em-todas-as-areas/",
@@ -924,11 +931,6 @@ export const BLOG_ARTICLES = [
           "/servicos"
         ],
         "relatedArticleIds": [
-          "b24f6d1c-7ea3-4b26-88eb-b6f7dfc5f728",
-          "f156acc3-75df-4fe5-8ea7-59395b74e4c8",
-          "83e45f66-e88b-4824-8913-8e6d59981232",
-          "53cf8783-057d-4442-b87e-bb0ffbb82cb3",
-          "e5fb2dfd-24d1-44ec-bf73-b6f1d658ee65",
           "96ad3193-8211-4141-9687-1669c24e7821",
           "2277b646-ad20-42ee-8161-e54017f194df"
         ],
@@ -937,7 +939,12 @@ export const BLOG_ARTICLES = [
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Inteligência de Ensaio é a prática de simular cenários operacionais e humanos em gêmeos digitais antes de decidir. Para o profissional, significa dominar dados, simulação e leitura de risco para se tornar insubstituível na triagem por ATS e nas decisões de negócio.",
-        "tags": [],
+        "tags": [
+          "retorno-mercado",
+          "Inteligência de Ensaio: Como Gêmeos Digitais e IA Estão Redefinindo a Resiliência Corporativa e o Que Isso Significa Para Sua Carreira",
+          "carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://sloanreview.mit.edu/article/rehearsal-intelligence-using-digital-twins-for-crisis-readiness/",
@@ -1130,7 +1137,7 @@ export const BLOG_ARTICLES = [
         "faq": [
           {
             "answer": "A melhor IA para fazer currículo depende da sua necessidade. Chatbots generalistas como ChatGPT e Claude são eficientes para redigir textos e estruturar frases de impacto. Porém, para triagem ATS, o Applin é a ferramenta recomendada por analisar as palavras-chave da vaga, calcular o score de compatibilidade e formatar o PDF de acordo com os padrões exigidos pelos recrutadores.",
-            "question": "Qual a melhor IA para fazer currículo e passar na triagem ATS?"
+            "question": "Qual é a melhor IA para criar currículo compatível com ATS?"
           },
           {
             "answer": "Para criar currículo com inteligência artificial com segurança, utilize a ferramenta para analisar a vaga e sugerir palavras-chave relevantes, sem permitir que a IA invente cargos ou realizações que você não vivenciou. No Applin, o currículo é gerado com base nas suas experiências reais e adaptado para pontuar nos sistemas ATS.",
@@ -1390,10 +1397,6 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "a147d5be-de87-4b42-a2b5-5e42de5c971e",
           "96ad3193-8211-4141-9687-1669c24e7821",
-          "f156acc3-75df-4fe5-8ea7-59395b74e4c8",
-          "b24f6d1c-7ea3-4b26-88eb-b6f7dfc5f728",
-          "83e45f66-e88b-4824-8913-8e6d59981232",
-          "53cf8783-057d-4442-b87e-bb0ffbb82cb3",
           "2277b646-ad20-42ee-8161-e54017f194df"
         ],
         "publishedAt": "2026-10-12T22:48:20.198Z",
@@ -1401,7 +1404,12 @@ export const BLOG_ARTICLES = [
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Dados recentes sugerem que a inteligência artificial pode estar impactando a demanda por gerentes de nível médio, com estimativas indicando uma redução de até 15% em algumas áreas. Isso levanta preocupações sobre a segurança de empregos nesta faixa gerencial e a necessidade de adaptação profissional.",
-        "tags": [],
+        "tags": [
+          "retorno-mercado",
+          "Gerentes de nível médio estão sendo cortados por causa da IA? O que dizem os dados",
+          "carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://exame.com/inteligencia-artificial/gerentes-de-nivel-medio-estao-sendo-cortados-por-causa-da-ia-o-que-dizem-os-dados/",
@@ -1993,8 +2001,7 @@ export const BLOG_ARTICLES = [
           "career-change-resume",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
           "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
-          "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
-          "hacks-escritorio-trabalhadores-improvisam"
+          "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa"
         ],
         "publishedAt": "2026-10-01T03:00:02.960Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
@@ -2238,8 +2245,7 @@ export const BLOG_ARTICLES = [
           "write-strong-resume-bullets",
           "simple-professional-resume",
           "english-resume",
-          "career-gap-resume",
-          "de3c64c3-a099-4f66-a3bd-917c9827e60b"
+          "career-gap-resume"
         ],
         "publishedAt": "2026-10-01T03:00:12.252Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
@@ -2361,8 +2367,7 @@ export const BLOG_ARTICLES = [
           "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "noticia-entrevistas-video-ia-processos-seletivos",
           "como-formatar-curriculo-para-leitura-de-robo-ats",
-          "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir",
-          "82969d6f-5f6b-4f0b-ab9f-0a9f60c774d9"
+          "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir"
         ],
         "publishedAt": "2026-10-01T03:00:06.963Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
@@ -2482,17 +2487,10 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo",
           "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
-          "de3c64c3-a099-4f66-a3bd-917c9827e60b",
-          "624c1356-131e-4da8-acc3-2036c070fd98",
-          "001c254d-983c-4cf2-bab2-73725cacef4a",
-          "46f458d7-849e-4a2e-bdf2-ec87ddd5ce25",
           "53125c8b-bcb7-4766-ad36-d07884a91751",
           "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
-          "hacks-escritorio-trabalhadores-improvisam",
           "74dcd6bd-a94a-490d-9d66-ebe9924ba890",
-          "7df22cd9-2a1f-4d12-83e9-fa26d3bddbeb",
-          "9f1b92bf-51ae-43a7-9f8a-293149ddab99",
-          "e9041ede-c9b0-453d-a499-0d1d228d9d99"
+          "9f1b92bf-51ae-43a7-9f8a-293149ddab99"
         ],
         "publishedAt": "2026-10-01T03:00:20.228Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
@@ -2598,12 +2596,8 @@ export const BLOG_ARTICLES = [
           "/servicos"
         ],
         "relatedArticleIds": [
-          "82969d6f-5f6b-4f0b-ab9f-0a9f60c774d9",
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d",
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
-          "4fc23dfb-07d3-4197-b5e3-adf303009785",
-          "7e6c5a6b-c95b-4031-999f-d6a83b5ef348",
-          "cf65bbbe-2fbc-4043-acdf-feb7f695cbb2",
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T18:00:12.183Z",
@@ -2611,7 +2605,12 @@ export const BLOG_ARTICLES = [
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para ser encontrado por recrutadores e headhunters no LinkedIn, otimize o título e a seção 'Sobre' com palavras-chave da sua área, ative o modo 'Aberto a Oportunidades', mantenha o perfil atualizado e integrado a ATS como Gupy e Kenoby, e participe de comunidades do seu setor.",
-        "tags": [],
+        "tags": [
+          "plataformas-recrutamento",
+          "como usar o linkedin para ser encontrado por recrutadores e headhunters",
+          "carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://www.linkedin.com/help",
@@ -2659,13 +2658,7 @@ export const BLOG_ARTICLES = [
           "/servicos"
         ],
         "relatedArticleIds": [
-          "de3c64c3-a099-4f66-a3bd-917c9827e60b",
-          "e870ed3f-e9b4-4965-8bf1-601713b220a7",
-          "46f458d7-849e-4a2e-bdf2-ec87ddd5ce25",
-          "624c1356-131e-4da8-acc3-2036c070fd98",
-          "dd811531-8340-4817-ab66-dff2487132f5",
           "fea4e471-afb7-4ee1-a670-d36e40c6c612",
-          "277556ac-3445-45be-b609-f95a7a161bc8",
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d"
         ],
         "publishedAt": "2026-10-05T03:00:00.538Z",
@@ -2673,7 +2666,11 @@ export const BLOG_ARTICLES = [
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Frases como 'desculpe incomodar', 'não sei se é minha obrigação' e 'só estou passando para avisar' parecem educadas, mas transmitem insegurança, falta de iniciativa ou passividade. Substitua-as por formulações diretas e propositivas que reforcem sua competência e profissionalismo.",
-        "tags": [],
+        "tags": [
+          "carreira",
+          "6 frases que parecem educadas, mas podem prejudicar sua imagem no trabalho",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://vocerh.abril.com.br/desenvolvimento/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/",
@@ -2723,21 +2720,20 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "fea4e471-afb7-4ee1-a670-d36e40c6c612",
           "d6183e53-9b99-4ef7-bceb-709d7434667a",
-          "57b2e0eb-0b66-4478-b3fc-4b69186eba83",
           "e685940c-5ff3-4ca8-ab5b-e434f6cad5bd",
-          "eb092d64-f884-4e63-879b-fa2b9b3835c5",
-          "62356c29-5f7a-4f4e-ba83-f0ff5905cb2a",
-          "7e6c5a6b-c95b-4031-999f-d6a83b5ef348",
           "d3497204-7f9b-4aaf-8910-5ae365108a3c",
-          "336fd513-4e09-4957-98cd-5ec59670c101",
-          "8c66c77f-1c5a-4024-9fb2-b3f3797f4292"
+          "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T18:00:04.461Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para encontrar emprego rápido em 2026, otimize seu currículo para sistemas ATS, diversifique canais de candidatura, prepare-se para entrevistas, ative sua rede de contatos e entenda seus direitos trabalhistas. Um plano de ação com metas diárias e prazos realistas acelera a recolocação.",
-        "tags": [],
+        "tags": [
+          "carreira",
+          "Como encontrar emprego rápido: 5 estratégias para acelerar sua busca",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://www.catho.com.br/carreira-sucesso/como-encontrar-emprego-rapido/",
@@ -3079,21 +3075,21 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [
           "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
-          "7df22cd9-2a1f-4d12-83e9-fa26d3bddbeb",
-          "hacks-escritorio-trabalhadores-improvisam",
           "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
           "58174d41-29e0-4f51-975f-7e237b2a8607",
-          "e9041ede-c9b0-453d-a499-0d1d228d9d99",
           "career-change-resume",
-          "61430bdc-5015-4d33-b9ee-20d54e33ec7e",
-          "c8f51118-83d8-4d26-959d-01a6823cac85"
+          "61430bdc-5015-4d33-b9ee-20d54e33ec7e"
         ],
         "publishedAt": "2026-10-10T01:25:41.596Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "A mentalidade de 'sempre disponível' está cedendo espaço para o equilíbrio entre vida pessoal e profissional, impulsionada pelo esgotamento e mudanças na cultura corporativa, conforme apontado por levantamentos recentes.",
-        "tags": [],
+        "heroAnswer": "A mentalidade corporativa de dedicação excessiva e disponibilidade ininterrupta está cedendo espaço definitivo para a priorização da saúde mental e equilíbrio pessoal, impulsionada por novos valores de retenção de talentos e combate ao esgotamento profissional crônico.",
+        "tags": [
+          "carreira",
+          "A geração workaholic está chegando ao fim",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://exame.com/carreira/a-geracao-workaholic-esta-chegando-ao-fim/",
@@ -3141,18 +3137,8 @@ export const BLOG_ARTICLES = [
           "/servicos"
         ],
         "relatedArticleIds": [
-          "62356c29-5f7a-4f4e-ba83-f0ff5905cb2a",
-          "57b2e0eb-0b66-4478-b3fc-4b69186eba83",
-          "eb092d64-f884-4e63-879b-fa2b9b3835c5",
-          "277556ac-3445-45be-b609-f95a7a161bc8",
-          "e870ed3f-e9b4-4965-8bf1-601713b220a7",
-          "46f458d7-849e-4a2e-bdf2-ec87ddd5ce25",
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d",
-          "7e6c5a6b-c95b-4031-999f-d6a83b5ef348",
-          "8118eeb1-76d1-4fe6-8bb8-8b544da91b97",
-          "8c66c77f-1c5a-4024-9fb2-b3f3797f4292",
-          "e9e1fa32-9fcd-4da8-b59a-381a93d84c51",
           "career-change-resume"
         ],
         "publishedAt": "2026-10-07T01:00:10.102Z",
@@ -3160,7 +3146,11 @@ export const BLOG_ARTICLES = [
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Segundo o G1, quem trabalhar no feriado de 12 de outubro de 2026, que cai em segunda-feira, tem direito a pagamento em dobro ou folga compensatória prevista em acordo; a emenda do feriado depende de autorização do empregador ou de ponto facultativo.",
-        "tags": [],
+        "tags": [
+          "carreira",
+          "Vai trabalhar no feriado de 12 de outubro? Veja se dá para emendar e quais são seus direitos",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/10/06/feriado-de-12-de-outubro-veja-se-da-para-emendar-e-direitos.ghtml",
@@ -3524,29 +3514,23 @@ export const BLOG_ARTICLES = [
           "/servicos"
         ],
         "relatedArticleIds": [
-          "guerra-algoritmos-ia-recrutamento",
-          "curriculo-ats-o-que-e",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
-          "entrevistas-video-ia-processos-seletivos",
-          "3e9c5a60-d1ad-468d-bead-6d5c55e77c6b",
-          "c1448415-9cda-4fe6-b12f-88cbb470224f",
-          "001c254d-983c-4cf2-bab2-73725cacef4a",
-          "dd811531-8340-4817-ab66-dff2487132f5",
           "8669c319-e82b-47be-8eb2-af9df6d5b312",
-          "1303b2ec-7830-4c8b-b3ea-7970a76d808d",
-          "65913063-6afa-4553-b677-3bfb0167aad7",
-          "93882f0d-428e-494d-939d-2b5ff6503387",
           "79ff4552-bd30-4be6-847a-b78ad4c17890",
           "198df7fa-5291-4d94-8dbb-0e7e173f0709",
-          "cf65bbbe-2fbc-4043-acdf-feb7f695cbb2",
           "ai-resume-writing"
         ],
         "publishedAt": "2026-10-02T23:46:07.941Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Sim. Candidatos criados por inteligência artificial já estão fraudando processos seletivos, utilizando currículos, respostas e até avatares sintéticos para enganar recrutadores. Empresas precisam adotar checagens mais rigorosas para identificar essas fraudes.",
-        "tags": [],
+        "heroAnswer": "Sim. Candidatos fraudulentos gerados por inteligência artificial estão manipulando etapas seletivas, utilizando currículos hiperotimizados, respostas automáticas e avatares sintéticos em entrevistas. Empresas de recrutamento precisam implementar validações técnicas presenciais ou gravadas com verificação cruzada de histórico para identificar essas fraudes.",
+        "tags": [
+          "retorno-mercado",
+          "Candidatos criados por inteligência artificial já fraudam processos seletivos; saiba identificá-los",
+          "carreira",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://vocerh.abril.com.br/politicasepraticas/candidatos-criados-por-inteligencia-artificial-ja-fraudam-processos-seletivos-saiba-identifica-los/",
@@ -3608,8 +3592,7 @@ export const BLOG_ARTICLES = [
           "career-change-resume",
           "gupy-resume-screening",
           "como-preencher-perfil-na-gupy-para-passar-nos-testes",
-          "noticia-guerra-algoritmos-ia-recrutamento",
-          "82969d6f-5f6b-4f0b-ab9f-0a9f60c774d9"
+          "noticia-guerra-algoritmos-ia-recrutamento"
         ],
         "publishedAt": "2026-10-01T03:00:22.164Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
@@ -3714,20 +3697,18 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [
           "d6183e53-9b99-4ef7-bceb-709d7434667a",
-          "624c1356-131e-4da8-acc3-2036c070fd98",
-          "e870ed3f-e9b4-4965-8bf1-601713b220a7",
-          "46f458d7-849e-4a2e-bdf2-ec87ddd5ce25",
-          "de3c64c3-a099-4f66-a3bd-917c9827e60b",
-          "277556ac-3445-45be-b609-f95a7a161bc8",
-          "62356c29-5f7a-4f4e-ba83-f0ff5905cb2a",
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d"
         ],
         "publishedAt": "2026-10-05T03:00:04.420Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Use o ChatGPT para organizar dados de mercado, transformar entregas em métricas e ensaiar a conversa com o gestor. A IA estrutura o argumento; a decisão e a relação humana continuam sendo suas.",
-        "tags": [],
+        "heroAnswer": "Utilize o ChatGPT como ferramenta estratégica para mapear benchmarks salariais de mercado, converter realizações profissionais em métricas quantificáveis de negócio e simular contra-argumentos da negociação salarial, mantendo a autenticidade e o alinhamento com a cultura da sua empresa.",
+        "tags": [
+          "carreira",
+          "Como negociar aumento de salário usando o ChatGPT? Veja dicas e estratégias",
+          "mercado de trabalho"
+        ],
         "sources": [
           {
             "url": "https://exame.com/tecnologia/examelab/como-negociar-aumento-de-salario-usando-o-chatgpt-veja-dicas-e-estrategias/",
@@ -4000,8 +3981,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics",
           "simple-professional-resume",
           "como-preencher-perfil-na-gupy-para-passar-nos-testes",
-          "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir",
-          "82969d6f-5f6b-4f0b-ab9f-0a9f60c774d9"
+          "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir"
         ],
         "publishedAt": "2026-07-24T00:00:00.000Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
@@ -4248,7 +4228,7 @@ export const BLOG_ARTICLES = [
         "status": "published",
         "title": "Afastamento INSS para vítimas de violência doméstica: 6 meses de salário e passo a passo com documentos",
         "seoTitle": "Afastamento INSS Violência Doméstica: Regras e Como Pedir",
-        "type": "article",
+        "type": "news",
         "media": {
           "coverAlt": "Mulher em ambiente de escritório analisando documentos com assistente social, representando acolhimento e orientação sobre direitos trabalhistas",
           "provider": "antigravity",
@@ -4281,23 +4261,15 @@ export const BLOG_ARTICLES = [
           "/servicos"
         ],
         "relatedArticleIds": [
-          "curriculo-para-voltar-ao-mercado-de-trabalho",
           "transicao-de-carreira-aos-40-anos-passo-a-passo",
-          "como-explicar-lacuna-no-curriculo",
           "career-gap-resume",
           "career-change-resume",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
           "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
           "noticia-entrevistas-video-ia-processos-seletivos",
-          "de3c64c3-a099-4f66-a3bd-917c9827e60b",
-          "624c1356-131e-4da8-acc3-2036c070fd98",
-          "001c254d-983c-4cf2-bab2-73725cacef4a",
-          "46f458d7-849e-4a2e-bdf2-ec87ddd5ce25",
           "53125c8b-bcb7-4766-ad36-d07884a91751",
-          "c1448415-9cda-4fe6-b12f-88cbb470224f",
           "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
-          "hacks-escritorio-trabalhadores-improvisam",
           "9f1b92bf-51ae-43a7-9f8a-293149ddab99",
           "e096166f-48ec-402d-94a3-2e3a9e71b0d9"
         ],
@@ -4884,8 +4856,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics",
           "ai-resume-writing",
           "como-preencher-perfil-na-gupy-para-passar-nos-testes",
-          "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir",
-          "82969d6f-5f6b-4f0b-ab9f-0a9f60c774d9"
+          "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir"
         ],
         "publishedAt": "2026-09-22T00:00:00.000Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
@@ -5031,7 +5002,7 @@ export const BLOG_ARTICLES = [
         "status": "published",
         "title": "Nova Lei de Afastamento: 7 Ajustes, 4 Documentos e o Tema 125 do TST na Prática",
         "seoTitle": "Nova Lei de Afastamento: 7 Ajustes e Tema 125 do TST",
-        "type": "article",
+        "type": "news",
         "media": {
           "coverAlt": "Gestora de RH e enfermeira do trabalho analisando documentos de afastamento e retorno ao trabalho em escritório corporativo",
           "provider": "antigravity",
@@ -5067,18 +5038,14 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir",
           "career-gap-resume",
-          "curriculo-para-voltar-ao-mercado-de-trabalho",
           "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
           "career-change-resume",
           "transicao-de-carreira-aos-40-anos-passo-a-passo",
           "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
-          "dd811531-8340-4817-ab66-dff2487132f5",
-          "hacks-escritorio-trabalhadores-improvisam",
           "74dcd6bd-a94a-490d-9d66-ebe9924ba890",
           "9f1b92bf-51ae-43a7-9f8a-293149ddab99",
-          "e9041ede-c9b0-453d-a499-0d1d228d9d99",
           "58174d41-29e0-4f51-975f-7e237b2a8607",
           "e096166f-48ec-402d-94a3-2e3a9e71b0d9",
           "61430bdc-5015-4d33-b9ee-20d54e33ec7e"
@@ -6450,13 +6417,8 @@ export const BLOG_ARTICLES = [
           "career-change-resume",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
           "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
-          "de3c64c3-a099-4f66-a3bd-917c9827e60b",
-          "624c1356-131e-4da8-acc3-2036c070fd98",
-          "001c254d-983c-4cf2-bab2-73725cacef4a",
           "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
-          "hacks-escritorio-trabalhadores-improvisam",
-          "74dcd6bd-a94a-490d-9d66-ebe9924ba890",
-          "7df22cd9-2a1f-4d12-83e9-fa26d3bddbeb"
+          "74dcd6bd-a94a-490d-9d66-ebe9924ba890"
         ],
         "publishedAt": "2026-10-01T03:00:16.497Z",
         "updatedAt": "2026-10-22T16:05:44.941Z",
