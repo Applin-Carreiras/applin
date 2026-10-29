@@ -2,6 +2,8 @@ import { type NextRequest, NextResponse } from "next/server";
 import { isDynamoConfigured, saveLeadToDynamo } from "@/lib/db/dynamo";
 import { randomUUID } from "node:crypto";
 import { buildLeadBackendHeaders, getLeadBackendUrl } from "@/lib/funnel/leadBackend";
+import { dispatchLeadWelcomeEmail } from "@/lib/mail/sendLeadWelcome";
+import { isSesConfigured } from "@/lib/mail/sesClient";
 
 export const dynamic = "force-dynamic";
 
@@ -23,24 +25,47 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const name = typeof body.name === "string" ? body.name.trim() : undefined;
+    const source = typeof body.source === "string" ? body.source.trim() : "editorial_footer";
+
     if (isDynamoConfigured()) {
       const leadId = randomUUID();
       const now = new Date().toISOString();
+      const metadata: Record<string, unknown> =
+        typeof body.metadata === "object" && body.metadata ? { ...body.metadata } : {};
+
+      // Disparo de e-mail de boas-vindas via Amazon SES
+      if (isSesConfigured()) {
+        const mailResult = await dispatchLeadWelcomeEmail({
+          leadId,
+          email,
+          name,
+          source,
+        });
+        if (mailResult.success) {
+          metadata.welcome_dispatched_at = new Date().toISOString();
+          metadata.welcome_message_id = mailResult.messageId;
+        } else {
+          metadata.welcome_dispatch_error = mailResult.error;
+        }
+      }
+
       await saveLeadToDynamo({
         id: leadId,
         email,
-        name: typeof body.name === "string" ? body.name.trim() : undefined,
-        source: typeof body.source === "string" ? body.source.trim() : "editorial_footer",
+        name,
+        source,
         status: "active",
-        metadata: typeof body.metadata === "object" && body.metadata ? body.metadata : {},
+        metadata,
         createdAt: now,
         updatedAt: now,
       });
+
       return NextResponse.json(
         {
           success: true,
           leadId,
-          leadIntent: typeof body.source === "string" ? body.source : "editorial",
+          leadIntent: source,
           status: "active",
           isExisting: false,
         },
