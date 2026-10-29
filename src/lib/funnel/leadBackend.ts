@@ -8,7 +8,7 @@ export function getLeadBackendUrl(): string {
     process.env.INTERNAL_API_URL ??
     process.env.API_URL ??
     process.env.NEXT_PUBLIC_API_URL ??
-    "https://api.genildoburgos.tech"
+    "https://applin.com.br"
   )
     .trim()
     .replace(/\/$/, "");

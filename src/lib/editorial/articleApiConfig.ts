@@ -2,7 +2,7 @@ export function getApiBaseUrl(): string {
   return (
     process.env.INTERNAL_API_URL ??
     process.env.NEXT_PUBLIC_API_URL ??
-    "https://api.genildoburgos.tech"
+    "https://applin.com.br"
   )
     .trim()
     .replace(/\/$/, "");

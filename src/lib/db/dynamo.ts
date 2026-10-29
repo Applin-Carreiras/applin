@@ -411,4 +411,109 @@ export async function saveLeadToDynamo(
       Item: item,
     })
   );
+
+  if (lead.id) {
+    await doc.send(
+      new PutCommand({
+        TableName: DYNAMO_TABLE_NAME,
+        Item: {
+          PK: `LOOKUP#LEAD_ID#${lead.id}`,
+          SK: "EMAIL",
+          email: cleanEmail,
+        },
+      })
+    );
+  }
+}
+
+/**
+ * Busca um lead no DynamoDB por e-mail ou UUID.
+ */
+export async function getLeadFromDynamo(
+  idOrEmail: string
+): Promise<DynamoLeadRecord | null> {
+  const doc = getDynamoDocClient();
+  const query = idOrEmail.trim().toLowerCase();
+
+  let targetEmail = query;
+  if (!query.includes("@")) {
+    const lookupRes = await doc.send(
+      new GetCommand({
+        TableName: DYNAMO_TABLE_NAME,
+        Key: {
+          PK: `LOOKUP#LEAD_ID#${idOrEmail.trim()}`,
+          SK: "EMAIL",
+        },
+      })
+    );
+    if (lookupRes.Item?.email) {
+      targetEmail = String(lookupRes.Item.email).trim().toLowerCase();
+    } else {
+      return null;
+    }
+  }
+
+  const res = await doc.send(
+    new GetCommand({
+      TableName: DYNAMO_TABLE_NAME,
+      Key: {
+        PK: `LEAD#${targetEmail}`,
+        SK: "METADATA",
+      },
+    })
+  );
+
+  return (res.Item as DynamoLeadRecord) || null;
+}
+
+/**
+ * Enriquece os dados de um lead no DynamoDB com cargo, perfil e contexto.
+ */
+export async function enrichLeadInDynamo(
+  idOrEmail: string,
+  enrichmentData: Record<string, unknown>
+): Promise<DynamoLeadRecord | null> {
+  const lead = await getLeadFromDynamo(idOrEmail);
+  if (!lead) return null;
+
+  const now = new Date().toISOString();
+  const updatedMetadata = {
+    ...(lead.metadata || {}),
+    ...enrichmentData,
+    enriched_at: now,
+  };
+
+  const updatedLead: DynamoLeadRecord = {
+    ...lead,
+    status: "enriched",
+    metadata: updatedMetadata,
+    updatedAt: now,
+  };
+
+  await saveLeadToDynamo(updatedLead);
+  return updatedLead;
+}
+
+/**
+ * Registra clique/telemetria no WhatsApp para o lead no DynamoDB.
+ */
+export async function recordLeadWhatsAppClickInDynamo(
+  idOrEmail: string
+): Promise<boolean> {
+  const lead = await getLeadFromDynamo(idOrEmail);
+  if (!lead) return false;
+
+  const now = new Date().toISOString();
+  const updatedMetadata = {
+    ...(lead.metadata || {}),
+    whatsapp_clicked_at: now,
+  };
+
+  await saveLeadToDynamo({
+    ...lead,
+    metadata: updatedMetadata,
+    updatedAt: now,
+  });
+
+  return true;
 }

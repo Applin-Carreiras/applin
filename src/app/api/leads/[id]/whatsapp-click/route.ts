@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { isDynamoConfigured, recordLeadWhatsAppClickInDynamo } from "@/lib/db/dynamo";
 import { buildLeadBackendHeaders, getLeadBackendUrl } from "@/lib/funnel/leadBackend";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +16,13 @@ export async function POST(request: NextRequest, context: RouteContext) {
         { message: "Identificador de lead ausente ou inválido." },
         { status: 400 }
       );
+    }
+
+    if (isDynamoConfigured()) {
+      const ok = await recordLeadWhatsAppClickInDynamo(id);
+      if (ok) {
+        return NextResponse.json({ success: true, windowStarted: true });
+      }
     }
 
     const backendUrl = `${getLeadBackendUrl()}/v1/products/applin/leads/${encodeURIComponent(id)}/whatsapp-click`;

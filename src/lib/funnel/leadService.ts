@@ -95,7 +95,7 @@ interface OfflineQueueItem {
 
 export function getApiUrl(): string {
   const url = (process.env.NEXT_PUBLIC_API_URL ?? "").trim().replace(/\/$/, "");
-  return url || "https://api.genildoburgos.tech";
+  return url || "https://applin.com.br";
 }
 
 export function getLeadsApiEndpoint(subPath: string = ""): string {
