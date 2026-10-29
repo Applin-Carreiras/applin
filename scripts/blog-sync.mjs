@@ -32,7 +32,7 @@ function loadEnvConfig() {
   const apiUrl = (
     env.INTERNAL_API_URL ||
     env.NEXT_PUBLIC_API_URL ||
-    'https://api.genildoburgos.tech'
+    'https://applin.com.br'
   ).trim().replace(/\/$/, '');
 
   const apiKey = (
