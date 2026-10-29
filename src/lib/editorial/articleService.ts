@@ -1,3 +1,10 @@
+import { cache } from "react";
+import {
+  isDynamoConfigured,
+  getArticleFromDynamo,
+  listArticlesFromDynamo,
+  saveArticleToDynamo,
+} from "@/lib/db/dynamo";
 import type { TocItem } from "@/components/blog/BlogTableOfContents";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import {
@@ -20,45 +27,20 @@ export interface ResolvedArticle {
   source: "local" | "remote";
 }
 
-export function getApiBaseUrl(): string {
-  return (
-    process.env.INTERNAL_API_URL ??
-    process.env.NEXT_PUBLIC_API_URL ??
-    "https://api.genildoburgos.tech"
-  )
-    .trim()
-    .replace(/\/$/, "");
-}
+import {
+  getApiBaseUrl,
+  getProjectApiKey,
+  getWorkspaceId,
+  buildApiHeaders,
+} from "./articleApiConfig";
 
-export function getProjectApiKey(): string {
-  return (
-    process.env.APPLIN_PROJECT_API_KEY ??
-    process.env.PROJECT_API_KEY ??
-    process.env.NEXT_PUBLIC_PROJECT_API_KEY ??
-    process.env.NEXT_PUBLIC_APPLIN_API_KEY ??
-    ""
-  ).trim();
-}
-
-export function getWorkspaceId(): string {
-  return (
-    process.env.APPLIN_WORKSPACE_ID ??
-    process.env.WORKSPACE_ID ??
-    process.env.NEXT_PUBLIC_WORKSPACE_ID ??
-    process.env.NEXT_PUBLIC_APPLIN_WORKSPACE_ID ??
-    ""
-  ).trim();
-}
-
-function buildApiHeaders(): Record<string, string> {
-  const apiKey = getProjectApiKey();
-  const workspaceId = getWorkspaceId();
-  return {
-    "Content-Type": "application/json",
-    ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
-    ...(workspaceId ? { "x-workspace-id": workspaceId } : {}),
-  };
-}
+export {
+  getApiBaseUrl,
+  getProjectApiKey,
+  getWorkspaceId,
+  buildApiHeaders,
+};
+export * from "./editorialControlService";
 
 export interface RemoteArticleListItem {
   id: string;
@@ -97,6 +79,40 @@ export async function fetchRemoteArticlesList(options?: {
   type?: string;
   skipCache?: boolean;
 }): Promise<RemoteArticleListItem[]> {
+  if (isDynamoConfigured()) {
+    try {
+      const dynamoItems = await listArticlesFromDynamo({
+        limit: options?.limit,
+        status: options?.status,
+        cluster: options?.cluster,
+        category: options?.category,
+        type: options?.type,
+      });
+
+      if (dynamoItems && dynamoItems.length > 0) {
+        return dynamoItems.map((item) => ({
+          id: item.id,
+          sourceUri: `applin/blog/${item.slug}`,
+          title: item.title,
+          seoTitle: item.seoTitle,
+          status: item.status,
+          type: item.type,
+          cluster: item.cluster,
+          category: item.category ?? "Carreira & Nichos",
+          slug: item.slug,
+          publishedAt: item.publishedAt,
+          updatedAt: item.updatedAt,
+          reviewedAt: item.reviewedAt,
+          description: item.description,
+          excerpt: item.excerpt,
+          authorName: item.authorName,
+          media: item.media,
+        }));
+      }
+    } catch (err) {
+      console.warn("[articleService] Falha ao consultar DynamoDB para listar artigos:", err);
+    }
+  }
   const apiBaseUrl = getApiBaseUrl();
   if (!apiBaseUrl) return [];
 
@@ -106,6 +122,7 @@ export async function fetchRemoteArticlesList(options?: {
     const fetchOptions: RequestInit = {
       method: "POST",
       headers,
+      signal: AbortSignal.timeout(3500),
       body: JSON.stringify({
         limit: options?.limit ?? 200,
         offset: options?.offset ?? 0,
@@ -376,10 +393,52 @@ interface RemoteArticlePayload {
   metadata?: Record<string, unknown>;
 }
 
-export async function fetchRemoteArticleData(
+export const fetchRemoteArticleData = cache(
+  async function fetchRemoteArticleData(
   slugOrId: string,
   options?: { skipCache?: boolean }
 ): Promise<RemoteArticlePayload | null> {
+  if (isDynamoConfigured()) {
+    try {
+      const item = await getArticleFromDynamo(slugOrId);
+      if (item) {
+        return {
+          articleId: item.articleId ?? item.id,
+          slug: item.slug,
+          title: item.title,
+          seoTitle: item.seoTitle,
+          locale: item.locale ?? "pt-BR",
+          status: item.status,
+          type: item.type ?? "article",
+          category: item.category ?? "Carreira & Nichos",
+          cluster: item.cluster,
+          description: item.description,
+          excerpt: item.excerpt,
+          heroAnswer: item.heroAnswer,
+          primaryQuestion: item.primaryQuestion,
+          primaryTopicId: item.primaryTopicId,
+          primaryKeyword: item.primaryKeyword,
+          authorName: item.authorName ?? "Genildo Burgos",
+          publishedAt: item.publishedAt,
+          updatedAt: item.updatedAt,
+          readingTime: item.readingTime ?? "6 min",
+          tags: item.tags,
+          relatedArticleIds: item.relatedArticleIds,
+          keyTakeaways: item.keyTakeaways,
+          sources: item.sources,
+          faq: item.faq,
+          media: item.media,
+          commercialTarget: item.commercialTarget,
+          recommendedOn: item.recommendedOn,
+          searchIntent: item.searchIntent,
+          persona: item.persona,
+          contentBlocks: item.contentBlocks,
+        };
+      }
+    } catch (err) {
+      console.warn(`[articleService] Falha ao consultar DynamoDB para '${slugOrId}':`, err);
+    }
+  }
   const apiBaseUrl = getApiBaseUrl();
   if (!apiBaseUrl) return null;
 
@@ -389,6 +448,7 @@ export async function fetchRemoteArticleData(
     const fetchOptions: RequestInit = {
       method: "POST",
       headers,
+      signal: AbortSignal.timeout(3500),
       body: JSON.stringify({ slugOrId }),
       ...(options?.skipCache
         ? { cache: "no-store" as RequestCache }
@@ -422,7 +482,8 @@ export async function fetchRemoteArticleData(
   }
 
   return null;
-}
+  }
+);
 
 /**
  * Mapeia o payload retornado da API (banco nativo ou RAG) para o modelo BlogPost.
@@ -513,7 +574,8 @@ function mapRemotePayloadToBlogPost(
  * 1. Primeiro tenta na API remota (PostgreSQL / VPS) com cache ISR (Remote-First).
  * 2. Se a API estiver offline ou indisponível, recorre ao registro local como fallback resiliente.
  */
-export async function resolveArticleBySlug(
+export const resolveArticleBySlug = cache(
+  async function resolveArticleBySlug(
   locale: BlogLocale = "pt-BR",
   slug: string,
   options?: { skipCache?: boolean }
@@ -543,7 +605,8 @@ export async function resolveArticleBySlug(
   }
 
   return null;
-}
+  }
+);
 
 /**
  * Publica um artigo ou rascunho através da API de produção.
@@ -552,6 +615,34 @@ export async function publishRemoteArticle(
   articleId: string,
   reviewerName = "Genildo Burgos"
 ): Promise<{ success: boolean; article?: RemoteArticlePayload; error?: string }> {
+  if (isDynamoConfigured()) {
+    try {
+      const existing = await getArticleFromDynamo(articleId);
+      if (existing) {
+        const now = new Date().toISOString();
+        existing.status = "published";
+        existing.reviewedAt = now;
+        existing.reviewerName = reviewerName;
+        if (!existing.publishedAt) {
+          existing.publishedAt = now;
+        }
+        await saveArticleToDynamo(existing);
+        return {
+          success: true,
+          article: {
+            articleId: existing.articleId ?? existing.id,
+            slug: existing.slug,
+            title: existing.title,
+            status: "published",
+            publishedAt: existing.publishedAt,
+          },
+        };
+      }
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Erro ao publicar no DynamoDB.";
+      return { success: false, error: message };
+    }
+  }
   const apiBaseUrl = getApiBaseUrl();
   if (!apiBaseUrl) {
     return { success: false, error: "API base URL não configurada." };
@@ -586,478 +677,5 @@ export async function publishRemoteArticle(
       success: false,
       error: message,
     };
-  }
-}
-
-/* -------------------------------------------------------------------------- */
-/* Editorial control panel (drafts / queue / pipeline) HTTP wrappers          */
-/* -------------------------------------------------------------------------- */
-
-/**
- * Registro completo de um rascunho editorial retornado pelo endpoint
- * `editorial/drafts`. Diferente de `RemoteArticleListItem`, este inclui o
- * `eeatScore` (checagem de IA) usado pelos badges do Kanban.
- */
-export interface DraftArticleRecord {
-  id: string;
-  slug?: string;
-  title: string;
-  status: string;
-  type?: string;
-  cluster?: string;
-  category?: string;
-  authorName?: string;
-  eeatScore?: number;
-  publishedAt?: string;
-  updatedAt?: string;
-  createdAt?: string;
-  description?: string;
-  excerpt?: string;
-  media?: {
-    coverHorizontal?: string;
-    coverSquare?: string;
-    coverAlt?: string;
-    blurDataURL?: string;
-  };
-}
-
-/** Item do backlog (pauta) no endpoint `editorial/queue`. */
-export interface BacklogQueueItem {
-  id: string;
-  title: string;
-  contentType: "NEWS" | "EVERGREEN" | "DECAY";
-  status:
-    | "PENDING"
-    | "APPROVED"
-    | "REJECTED"
-    | "PROCESSING"
-    | "DRAFTED"
-    | "COMPLETED"
-    | "PUBLISHED"
-    | "FAILED";
-  cluster?: string;
-  summary?: string;
-  relevanceScore: number;
-  sourceUrl?: string;
-  approvedBy?: string;
-  articleId?: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
-/** Métricas consolidadas do backlog (`editorial/queue/stats`). */
-export interface BacklogStats {
-  total: number;
-  pending: number;
-  approved: number;
-  rejected: number;
-  processing: number;
-  drafted: number;
-  completed: number;
-  published: number;
-  failed: number;
-  byType: {
-    news: number;
-    evergreen: number;
-    decay: number;
-  };
-}
-
-/** Execução do pipeline editorial (`editorial/pipeline/runs`). */
-export interface PipelineRun {
-  id?: string;
-  pipelineType?: string;
-  status?: string;
-  createdAt?: string;
-  finishedAt?: string;
-  itemsProcessed?: number;
-}
-
-/**
- * Resultado tipado para as mutações do painel editorial. Nunca lança: em caso
- * de falha resolve para `{ success: false, error }`.
- */
-export interface EditorialMutationResult {
-  success: boolean;
-  error?: string;
-  published?: boolean;
-  status?: string;
-  slug?: string;
-  type?: string;
-}
-
-async function extractApiErrorMessage(res: Response, fallback: string): Promise<string> {
-  const errData = (await res.json().catch(() => ({}))) as { message?: string };
-  return errData.message || fallback;
-}
-
-/**
- * Lista rascunhos/pautas em redação via `editorial/drafts`.
- * Retorna os registros completos (incluindo `eeatScore`). Resiliente: `[]` em falha.
- */
-export async function listDraftArticles(options?: {
-  status?: string;
-  limit?: number;
-  offset?: number;
-}): Promise<DraftArticleRecord[]> {
-  const apiBaseUrl = getApiBaseUrl();
-  if (!apiBaseUrl) return [];
-
-  try {
-    const params = new URLSearchParams();
-    if (options?.status) params.set("status", options.status);
-    if (typeof options?.limit === "number") params.set("limit", String(options.limit));
-    if (typeof options?.offset === "number") params.set("offset", String(options.offset));
-    const query = params.toString();
-
-    const res = await fetch(
-      `${apiBaseUrl}/v1/products/applin/editorial/drafts${query ? `?${query}` : ""}`,
-      {
-        method: "GET",
-        headers: buildApiHeaders(),
-        cache: "no-store",
-      }
-    );
-
-    if (!res.ok) return [];
-
-    const data = (await res.json()) as { articles?: DraftArticleRecord[] };
-    return data.articles ?? [];
-  } catch (err) {
-    console.warn("[articleService] Falha ao listar rascunhos editoriais:", err);
-    return [];
-  }
-}
-
-/**
- * Aprova um rascunho via `editorial/drafts/:id/approve`.
- * Com `publishImmediately: true` o gb publica na hora e retorna
- * `{ published: true, status: 'published', article }`, cujo slug/type são repassados.
- */
-export async function approveDraft(
-  id: string,
-  opts?: { reviewerName?: string; publishImmediately?: boolean }
-): Promise<EditorialMutationResult> {
-  const apiBaseUrl = getApiBaseUrl();
-  if (!apiBaseUrl) return { success: false, error: "API base URL não configurada." };
-
-  try {
-    const res = await fetch(
-      `${apiBaseUrl}/v1/products/applin/editorial/drafts/${encodeURIComponent(id)}/approve`,
-      {
-        method: "POST",
-        headers: buildApiHeaders(),
-        body: JSON.stringify({
-          reviewerName: opts?.reviewerName,
-          publishImmediately: opts?.publishImmediately,
-        }),
-        cache: "no-store",
-      }
-    );
-
-    if (!res.ok) {
-      return {
-        success: false,
-        error: await extractApiErrorMessage(res, `Erro HTTP ${res.status} ao aprovar rascunho.`),
-      };
-    }
-
-    const data = (await res.json()) as {
-      published?: boolean;
-      status?: string;
-      article?: { slug?: string; type?: string };
-    };
-    return {
-      success: true,
-      published: data.published,
-      status: data.status,
-      slug: data.article?.slug,
-      type: data.article?.type,
-    };
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Falha na comunicação com a API remota.";
-    return { success: false, error: message };
-  }
-}
-
-/** Rejeita um rascunho via `editorial/drafts/:id/reject`. */
-export async function rejectDraft(id: string, reason?: string): Promise<EditorialMutationResult> {
-  const apiBaseUrl = getApiBaseUrl();
-  if (!apiBaseUrl) return { success: false, error: "API base URL não configurada." };
-
-  try {
-    const res = await fetch(
-      `${apiBaseUrl}/v1/products/applin/editorial/drafts/${encodeURIComponent(id)}/reject`,
-      {
-        method: "POST",
-        headers: buildApiHeaders(),
-        body: JSON.stringify({ reason }),
-        cache: "no-store",
-      }
-    );
-
-    if (!res.ok) {
-      return {
-        success: false,
-        error: await extractApiErrorMessage(res, `Erro HTTP ${res.status} ao rejeitar rascunho.`),
-      };
-    }
-
-    const data = (await res.json()) as { status?: string };
-    return { success: true, status: data.status };
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Falha na comunicação com a API remota.";
-    return { success: false, error: message };
-  }
-}
-
-/**
- * Dispara um upgrade de rascunho via `editorial/drafts/:id/upgrade`.
- * O `EditorialUpgradeDraftDto` é opcional-pesado, então aceitamos um objeto
- * genérico (passthrough) com default `{}`.
- */
-export async function upgradeDraft(
-  id: string,
-  body?: Record<string, unknown>
-): Promise<EditorialMutationResult> {
-  const apiBaseUrl = getApiBaseUrl();
-  if (!apiBaseUrl) return { success: false, error: "API base URL não configurada." };
-
-  try {
-    const res = await fetch(
-      `${apiBaseUrl}/v1/products/applin/editorial/drafts/${encodeURIComponent(id)}/upgrade`,
-      {
-        method: "POST",
-        headers: buildApiHeaders(),
-        body: JSON.stringify(body ?? {}),
-        cache: "no-store",
-      }
-    );
-
-    if (!res.ok) {
-      return {
-        success: false,
-        error: await extractApiErrorMessage(res, `Erro HTTP ${res.status} ao atualizar rascunho.`),
-      };
-    }
-
-    const data = (await res.json()) as { status?: string };
-    return { success: true, status: data.status };
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Falha na comunicação com a API remota.";
-    return { success: false, error: message };
-  }
-}
-
-/**
- * Lista o backlog de pautas via `editorial/queue`.
- * Resiliente: `{ items: [], total: 0 }` em falha.
- */
-export async function listBacklogQueue(options?: {
-  status?: string;
-  contentType?: string;
-  limit?: number;
-  offset?: number;
-}): Promise<{ items: BacklogQueueItem[]; total: number }> {
-  const apiBaseUrl = getApiBaseUrl();
-  if (!apiBaseUrl) return { items: [], total: 0 };
-
-  try {
-    const params = new URLSearchParams();
-    if (options?.status) params.set("status", options.status);
-    if (options?.contentType) params.set("contentType", options.contentType);
-    if (typeof options?.limit === "number") params.set("limit", String(options.limit));
-    if (typeof options?.offset === "number") params.set("offset", String(options.offset));
-    const query = params.toString();
-
-    const res = await fetch(
-      `${apiBaseUrl}/v1/products/applin/editorial/queue${query ? `?${query}` : ""}`,
-      {
-        method: "GET",
-        headers: buildApiHeaders(),
-        cache: "no-store",
-      }
-    );
-
-    if (!res.ok) return { items: [], total: 0 };
-
-    const data = (await res.json()) as { items?: BacklogQueueItem[]; total?: number };
-    return { items: data.items ?? [], total: data.total ?? 0 };
-  } catch (err) {
-    console.warn("[articleService] Falha ao listar backlog editorial:", err);
-    return { items: [], total: 0 };
-  }
-}
-
-/** Métricas consolidadas do backlog via `editorial/queue/stats`. `null` em falha. */
-export async function getBacklogStats(): Promise<BacklogStats | null> {
-  const apiBaseUrl = getApiBaseUrl();
-  if (!apiBaseUrl) return null;
-
-  try {
-    const res = await fetch(`${apiBaseUrl}/v1/products/applin/editorial/queue/stats`, {
-      method: "GET",
-      headers: buildApiHeaders(),
-      cache: "no-store",
-    });
-
-    if (!res.ok) return null;
-
-    return (await res.json()) as BacklogStats;
-  } catch (err) {
-    console.warn("[articleService] Falha ao consultar estatísticas do backlog:", err);
-    return null;
-  }
-}
-
-/**
- * Aprova uma pauta do backlog via `editorial/queue/:id/approve`.
- *
- * IMPORTANTE: esta ação é EVENT-DRIVEN — ao aprovar, o EditorialQueueService do
- * gb enfileira IMEDIATAMENTE o agente Writer na fila do BullMQ (zero delay). Não
- * é necessário esperar nenhuma cron; as crons são apenas rede de segurança.
- */
-export async function approveBacklogItem(
-  id: string,
-  reviewerName?: string
-): Promise<EditorialMutationResult> {
-  const apiBaseUrl = getApiBaseUrl();
-  if (!apiBaseUrl) return { success: false, error: "API base URL não configurada." };
-
-  try {
-    const res = await fetch(
-      `${apiBaseUrl}/v1/products/applin/editorial/queue/${encodeURIComponent(id)}/approve`,
-      {
-        method: "POST",
-        headers: buildApiHeaders(),
-        body: JSON.stringify({ reviewerName }),
-        cache: "no-store",
-      }
-    );
-
-    if (!res.ok) {
-      return {
-        success: false,
-        error: await extractApiErrorMessage(res, `Erro HTTP ${res.status} ao aprovar pauta.`),
-      };
-    }
-
-    const data = (await res.json()) as { status?: string };
-    return { success: true, status: data.status };
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Falha na comunicação com a API remota.";
-    return { success: false, error: message };
-  }
-}
-
-/** Rejeita uma pauta do backlog via `editorial/queue/:id/reject`. */
-export async function rejectBacklogItem(
-  id: string,
-  reason?: string
-): Promise<EditorialMutationResult> {
-  const apiBaseUrl = getApiBaseUrl();
-  if (!apiBaseUrl) return { success: false, error: "API base URL não configurada." };
-
-  try {
-    const res = await fetch(
-      `${apiBaseUrl}/v1/products/applin/editorial/queue/${encodeURIComponent(id)}/reject`,
-      {
-        method: "POST",
-        headers: buildApiHeaders(),
-        body: JSON.stringify({ reason }),
-        cache: "no-store",
-      }
-    );
-
-    if (!res.ok) {
-      return {
-        success: false,
-        error: await extractApiErrorMessage(res, `Erro HTTP ${res.status} ao rejeitar pauta.`),
-      };
-    }
-
-    const data = (await res.json()) as { status?: string };
-    return { success: true, status: data.status };
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Falha na comunicação com a API remota.";
-    return { success: false, error: message };
-  }
-}
-
-/**
- * Lista execuções do pipeline via `editorial/pipeline/runs`.
- * O gb retorna `{ total, runs }`; devolve `runs`. Resiliente: `[]` em falha.
- */
-export async function listPipelineRuns(options?: {
-  limit?: number;
-  offset?: number;
-  pipelineType?: string;
-  status?: string;
-}): Promise<PipelineRun[]> {
-  const apiBaseUrl = getApiBaseUrl();
-  if (!apiBaseUrl) return [];
-
-  try {
-    const params = new URLSearchParams();
-    if (typeof options?.limit === "number") params.set("limit", String(options.limit));
-    if (typeof options?.offset === "number") params.set("offset", String(options.offset));
-    if (options?.pipelineType) params.set("pipelineType", options.pipelineType);
-    if (options?.status) params.set("status", options.status);
-    const query = params.toString();
-
-    const res = await fetch(
-      `${apiBaseUrl}/v1/products/applin/editorial/pipeline/runs${query ? `?${query}` : ""}`,
-      {
-        method: "GET",
-        headers: buildApiHeaders(),
-        cache: "no-store",
-      }
-    );
-
-    if (!res.ok) return [];
-
-    const data = (await res.json()) as { runs?: PipelineRun[] };
-    return data.runs ?? [];
-  } catch (err) {
-    console.warn("[articleService] Falha ao listar execuções do pipeline:", err);
-    return [];
-  }
-}
-
-/**
- * Dispara manualmente um lote de geração via `editorial/pipeline/cron/trigger`
- * (alias `/pipeline/batch`). Alimenta o botão de trigger manual da aba Configurações.
- */
-export async function triggerDraftBatch(body?: {
-  batchSize?: number;
-  type?: "article" | "news";
-  forceSeed?: boolean;
-}): Promise<{ success: boolean; error?: string; report?: unknown }> {
-  const apiBaseUrl = getApiBaseUrl();
-  if (!apiBaseUrl) return { success: false, error: "API base URL não configurada." };
-
-  try {
-    const res = await fetch(
-      `${apiBaseUrl}/v1/products/applin/editorial/pipeline/cron/trigger`,
-      {
-        method: "POST",
-        headers: buildApiHeaders(),
-        body: JSON.stringify(body ?? {}),
-        cache: "no-store",
-      }
-    );
-
-    if (!res.ok) {
-      return {
-        success: false,
-        error: await extractApiErrorMessage(res, `Erro HTTP ${res.status} ao disparar lote.`),
-      };
-    }
-
-    const report = (await res.json()) as unknown;
-    return { success: true, report };
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Falha na comunicação com a API remota.";
-    return { success: false, error: message };
   }
 }

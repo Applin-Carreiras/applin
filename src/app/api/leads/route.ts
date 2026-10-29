@@ -1,4 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { isDynamoConfigured, saveLeadToDynamo } from "@/lib/db/dynamo";
+import { randomUUID } from "node:crypto";
 import { buildLeadBackendHeaders, getLeadBackendUrl } from "@/lib/funnel/leadBackend";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +20,31 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { message: "O campo e-mail é obrigatório e deve ser válido." },
         { status: 400 }
+      );
+    }
+
+    if (isDynamoConfigured()) {
+      const leadId = randomUUID();
+      const now = new Date().toISOString();
+      await saveLeadToDynamo({
+        id: leadId,
+        email,
+        name: typeof body.name === "string" ? body.name.trim() : undefined,
+        source: typeof body.source === "string" ? body.source.trim() : "editorial_footer",
+        status: "active",
+        metadata: typeof body.metadata === "object" && body.metadata ? body.metadata : {},
+        createdAt: now,
+        updatedAt: now,
+      });
+      return NextResponse.json(
+        {
+          success: true,
+          leadId,
+          leadIntent: typeof body.source === "string" ? body.source : "editorial",
+          status: "active",
+          isExisting: false,
+        },
+        { status: 201 }
       );
     }
 
