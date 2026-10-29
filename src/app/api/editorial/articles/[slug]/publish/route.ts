@@ -5,6 +5,7 @@ import {
   saveArticleToDynamo,
 } from "@/lib/db/dynamo";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { notifyIndexNow } from "@/lib/seo/indexnow";
 
 export const dynamic = "force-dynamic";
 
@@ -81,6 +82,17 @@ export async function POST(
       console.warn("[publishRoute] Falha ao revalidar cache:", cacheErr);
     }
 
+    // Notificação instantânea IndexNow (Bing, Yandex, Seznam, Naver)
+    const indexNowResult = await notifyIndexNow([
+      `/blog/${article.slug}`,
+      "/blog",
+    ]).catch((err) => ({
+      success: false,
+      status: 0,
+      urls: [`https://applin.com.br/blog/${article.slug}`],
+      error: err instanceof Error ? err.message : String(err),
+    }));
+
     return NextResponse.json({
       success: true,
       published: true,
@@ -91,6 +103,7 @@ export async function POST(
         status: article.status,
         publishedAt: article.publishedAt,
       },
+      indexNow: indexNowResult,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Erro interno";
