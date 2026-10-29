@@ -138,8 +138,8 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
           }
           case "example_box":
             return (
-              <BlogExampleBox key={idx} title={block.title} copyText={block.paragraphs.map((p) => p.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*]+)\*/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")).join("\n\n")}>
-                {block.paragraphs.map((para, pIdx) => (
+              <BlogExampleBox key={idx} title={block.title} copyText={(block.paragraphs || []).filter((p): p is string => typeof p === "string").map((p) => p.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*]+)\*/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")).join("\n\n")}>
+                {(block.paragraphs || []).filter((p): p is string => typeof p === "string").map((para, pIdx) => (
                   <p key={pIdx}>{renderInlineContent(para)}</p>
                 ))}
               </BlogExampleBox>
