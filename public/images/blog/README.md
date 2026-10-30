@@ -29,63 +29,49 @@ Este documento define a arquitetura e os padrões para todos os ativos visuais (
 
 - **Origem S3:** `s3://gb-core-blog-images-public-prod-genildoburgos/blog/articles/<slug>/`
 - **Domínio Público CDN:** `https://cdn.applin.com.br/blog/articles/<slug>/<arquivo>.webp`
-- **Cache-Control:** `public, max-age=31536000` (1 ano no Edge e no navegador)
+- **Cache-Control:** `public, max-age=31536000, immutable` (1 ano no Edge e no navegador)
 - **Modo Next.js:** O domínio `cdn.applin.com.br` está autorizado em `next.config.ts` (`images.remotePatterns`).
 
 ---
 
 ## 2. Padrões de Mídia por Artigo
 
-Cada artigo deve possuir no mínimo duas versões de capa em formato **WebP**:
+Cada artigo deve possuir duas versões de capa em formato **WebP**:
 
-| Tipo | Dimensões | Proporção | Uso Principal | Nome Recomendado |
+| Tipo | Dimensões | Proporção | Uso Principal | Nome Canônico |
 |---|---|---|---|---|
-| **Capa Horizontal** | `1200×630` px | 1.91:1 (40:21) | Open Graph, Twitter Card, topo do artigo | `cover-horizontal.webp` ou `<slug>-capa-horizontal.webp` |
-| **Capa Quadrada** | `1080×1080` ou `600×600` px | 1:1 | Feeds mobile, WhatsApp share, cards compactos | `cover-square.webp` ou `<slug>-capa-quadrada.webp` |
+| **Capa Horizontal** | `1200×675` px | 16:9 | Open Graph, Twitter Card, topo do artigo | `cover-horizontal.webp` |
+| **Capa Quadrada** | `800×800` px | 1:1 | Feeds mobile, WhatsApp share, cards compactos | `cover-square.webp` |
 
 ### Especificações Técnicas:
 - **Formato obrigatório:** `image/webp`
-- **Qualidade recomendada:** 80-85% (peso ideal < 200 KB)
+- **Qualidade recomendada:** 85% (esforço 6 via sharp)
 - **Espaço de cores:** sRGB
 
 ---
 
 ## 3. SEO e Convenção de Nomenclatura (Google Imagens)
 
-Para novos artigos, para otimizar o ranqueamento orgânico no **Google Imagens**:
+Para otimizar o ranqueamento orgânico no **Google Imagens**:
 
-1. **Nome da Pasta / Slug:** Prefira usar o mesmo slug do artigo em português (ou o `articleId`).
-   - Exemplo: `curriculo-para-estagio-em-tecnologia`
+1. **Nome da Pasta / Slug:** Sempre utilizar o slug canônico do artigo em português.
+   - Exemplo: `blog/articles/curriculo-para-estagio-em-tecnologia/`
 2. **Atributo `coverAlt` (Obrigatório e Crítico):**
-   - No `manifest.ts`, o campo `media.coverAlt` **deve ser sempre preenchido** com uma descrição acessível e rica em palavras-chave em português.
+   - O campo `media.coverAlt` **deve ser sempre preenchido** com uma descrição acessível e rica em palavras-chave em português.
    - *Exemplo:* `"Currículo para estágio em tecnologia: como estruturar projetos práticos no GitHub e ser chamado para entrevistas"`.
 
 ---
 
-## 4. Exemplo de Registro no `manifest.ts`
+## 4. Como Subir Novas Imagens (Esteira Automatizada)
 
-```typescript
-media: {
-  coverHorizontal: "https://cdn.applin.com.br/blog/articles/curriculo-para-estagio-em-tecnologia/cover-horizontal.webp",
-  coverSquare: "https://cdn.applin.com.br/blog/articles/curriculo-para-estagio-em-tecnologia/cover-square.webp",
-  coverAlt: "Currículo para estágio em tecnologia: guia completo com exemplos práticos",
-},
+O repositório possui uma ferramenta CLI que processa a imagem original, gera os WebPs horizontal e quadrado com `sharp` e faz o upload direto para o S3:
+
+```bash
+# Sintaxe:
+npm run blog:upload-cover -- --slug <slug-do-artigo> --file <caminho-da-imagem> --alt "Descrição acessível SEO"
+
+# Exemplo:
+npm run blog:upload-cover -- --slug curriculo-estagio-ti --file ./capa-original.png --alt "Modelo de currículo para estágio em tecnologia"
 ```
 
----
-
-## 5. Como Subir Novas Imagens
-
-Ao redigir um novo artigo ou gerar uma nova imagem via IA:
-
-1. Gere os arquivos `cover-horizontal.webp` e `cover-square.webp`.
-2. Faça o upload para o S3:
-   ```bash
-   aws s3 cp cover-horizontal.webp \
-     s3://gb-core-blog-images-public-prod-genildoburgos/blog/articles/<slug>/cover-horizontal.webp \
-     --cache-control "public, max-age=31536000" \
-     --content-type "image/webp"
-   ```
-3. Aponte o `manifest.ts` para `https://cdn.applin.com.br/blog/articles/<slug>/...`.
-4. Não comite os arquivos binários locais.
-
+O script retornará os links canônicos da CDN e atualizará os metadados do artigo no DynamoDB automaticamente.

@@ -4,7 +4,7 @@ import "@testing-library/jest-dom/vitest";
 const originalFetch = global.fetch;
 global.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-  if (url.includes("api.genildoburgos.tech")) {
+  if (url.includes("api.genildoburgos.tech") || (url.includes("applin.com.br/api") && !url.includes("localhost"))) {
     return {
       ok: false,
       status: 503,

@@ -275,8 +275,25 @@ export async function listArticlesFromDynamo(options?: {
     };
   }
 
-  const res = await doc.send(new QueryCommand(queryInput));
-  return (res.Items ?? []) as DynamoArticleRecord[];
+  const items: DynamoArticleRecord[] = [];
+  let lastEvaluatedKey: Record<string, unknown> | undefined = undefined;
+
+  do {
+    const currentInput: QueryCommandInput = {
+      ...queryInput,
+      ExclusiveStartKey: lastEvaluatedKey,
+      Limit: limit > 0 ? Math.min(limit - items.length, 100) : 100,
+    };
+
+    const res = await doc.send(new QueryCommand(currentInput));
+    if (res.Items && res.Items.length > 0) {
+      items.push(...(res.Items as DynamoArticleRecord[]));
+    }
+
+    lastEvaluatedKey = res.LastEvaluatedKey;
+  } while (lastEvaluatedKey && items.length < limit);
+
+  return items;
 }
 
 /**

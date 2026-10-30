@@ -66,7 +66,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     vi.spyOn(articleService, "fetchRemoteArticlesList").mockResolvedValueOnce([
       {
         id: "reviewed-article",
-        sourceUri: "https://api.genildoburgos.tech/articles/reviewed-article",
+        sourceUri: "https://applin.com.br/articles/reviewed-article",
         title: "Artigo com Revisao Humana",
         status: "published",
         cluster: "carreira",
@@ -78,7 +78,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
       },
       {
         id: "batch-article",
-        sourceUri: "https://api.genildoburgos.tech/articles/batch-article",
+        sourceUri: "https://applin.com.br/articles/batch-article",
         title: "Artigo com Timestamp de Lote Sintetico",
         status: "published",
         cluster: "carreira",
@@ -201,7 +201,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     vi.spyOn(articleService, "fetchRemoteArticlesList").mockResolvedValueOnce([
       {
         id: "remote-1",
-        sourceUri: "https://api.genildoburgos.tech/articles/remote-1",
+        sourceUri: "https://applin.com.br/articles/remote-1",
         title: "Artigo Remoto de Teste",
         status: "published",
         type: "article",
@@ -215,7 +215,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
       },
       {
         id: "remote-2",
-        sourceUri: "https://api.genildoburgos.tech/articles/remote-2",
+        sourceUri: "https://applin.com.br/articles/remote-2",
         title: "Notícia Remota de Teste",
         status: "published",
         type: "news",
@@ -248,7 +248,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     vi.spyOn(articleService, "fetchRemoteArticlesList").mockResolvedValueOnce([
       {
         id: "noindex-1",
-        sourceUri: "https://api.genildoburgos.tech/articles/noindex-1",
+        sourceUri: "https://applin.com.br/articles/noindex-1",
         title: "Ghost Jobs Artigo Fora do ICP",
         status: "published",
         type: "news",
@@ -259,7 +259,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
       },
       {
         id: "noindex-2",
-        sourceUri: "https://api.genildoburgos.tech/articles/noindex-2",
+        sourceUri: "https://applin.com.br/articles/noindex-2",
         title: "Artigo de Governança Fora do ICP",
         status: "published",
         type: "article",

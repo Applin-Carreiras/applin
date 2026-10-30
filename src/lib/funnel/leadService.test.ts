@@ -27,7 +27,7 @@ describe("leadService", () => {
   });
 
   describe("getApiUrl and getLeadsApiEndpoint", () => {
-    it("returns api.genildoburgos.tech by default instead of nonexistent api.applin.com.br", async () => {
+    it("returns https://applin.com.br by default instead of nonexistent api.applin.com.br", async () => {
       const { getApiUrl } = await import("./leadService");
       expect(getApiUrl()).toBe("https://applin.com.br");
     });

@@ -29,14 +29,17 @@ npm run validate:redirects
 
 Umbrella shortcut: `npm run verify` runs `typecheck + lint + validate:links + validate:redirects + test` (it does NOT run `blog:sync --check` or `blog:validate`, so run those separately when you touch editorial data).
 
-## Editorial Architecture — Remote-First Headless CMS
+## Editorial Architecture — AWS Serverless & Headless CMS
 
-Applin operates on a **Remote-First Headless CMS** architecture:
-- In production, Next.js dynamically fetches published articles directly from the GB backend via ISR (`fetchLiveEditorialPosts` in `src/lib/editorial/articleService.ts`) with on-demand cache revalidation via `/api/revalidate`.
-- Content creation, SEO optimization, media uploading, revisions and rollbacks are performed via the **GB MCP** tools in the `gb` ecosystem (`submit_hybrid_editorial_draft`, `update_blog_article`, `upload_article_media`, `publish_blog_article`, etc.).
-- `src/lib/editorial/registry.generated.ts` is a build-time and offline fallback snapshot for when the remote API is unreachable.
+Applin operates on a **Serverless Headless CMS** architecture:
+- In production, Next.js dynamically fetches published articles directly from AWS DynamoDB via ISR (`fetchLiveEditorialPosts` in `src/lib/editorial/articleService.ts` and `src/lib/aws/dynamo.ts`) with on-demand cache revalidation via `/api/revalidate`.
+- Content creation, SEO optimization, media uploading, revisions, and publishing are executed directly via the **AWS SDK** and dedicated CLI scripts:
+  - `npm run blog:list`: Consultar e filtrar artigos do acervo no terminal.
+  - `npm run blog:upload-cover`: Processamento de capa com `sharp` para WebP 16:9 e 1:1, upload para o bucket S3 público (`gb-core-blog-images-public-prod-genildoburgos`) e distribuição via Cloudflare CDN (`https://cdn.applin.com.br`).
+  - `npm run blog:publish`: Promoção para `published` no DynamoDB, snapshot de auditoria em `REVISION#slug`, purga On-Demand ISR na Vercel e notificação instantânea ao IndexNow.
+- `src/lib/editorial/registry.generated.ts` is a build-time and offline fallback snapshot for when DynamoDB or remote APIs are unreachable.
 - Never write SQL migrations or manual JSON files in the frontend repository for editorial publications.
-- Para o runbook detalhado e regras de cada tool, consulte a skill `.agents/skills/seo-mcp-orchestration/SKILL.md` e o guia `docs/editorial-headless-cms-mcp-guide.md` no repositório `gb`.
+- Para o runbook detalhado e regras editoriais, consulte a skill `.agents/skills/applin-seo-growth/SKILL.md`.
 
 ## Generated files — DO NOT hand-edit
 

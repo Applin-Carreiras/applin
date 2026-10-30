@@ -2,12 +2,11 @@
 
 [![Front SEO CI](https://github.com/genildoburgos/applin/actions/workflows/applin-ci.yml/badge.svg)](https://github.com/genildoburgos/applin/actions/workflows/applin-ci.yml)
 [![Semantic Release](https://github.com/genildoburgos/applin/actions/workflows/release.yml/badge.svg)](https://github.com/genildoburgos/applin/actions/workflows/release.yml)
-[![RAG Ingest](https://github.com/genildoburgos/applin/actions/workflows/rag-ingest.yml/badge.svg)](https://github.com/genildoburgos/applin/actions/workflows/rag-ingest.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 O **Applin** ([`https://applin.com.br`](https://applin.com.br)) é o portal editorial de alta performance e autoridade técnica focado em carreira, processos seletivos, formatação de currículo para sistemas de triagem automatizada (ATS como Gupy, Kenoby e Workable) e análise de tendências de contratação no mercado de trabalho.
 
-Construído sob uma arquitetura **Remote-First Headless CMS**, o portal consome conteúdos em tempo real via ISR (Incremental Static Regeneration) do ecossistema de APIs GB, com foco rigoroso em Core Web Vitals, acessibilidade WCAG 2.2 AA e SEO técnico On-Page.
+Construído sob uma arquitetura **Serverless Headless CMS**, o portal consome conteúdos em tempo real via ISR (Incremental Static Regeneration) diretamente do **Amazon DynamoDB**, com mídia otimizada em **Amazon S3 + Cloudflare CDN**, foco rigoroso em Core Web Vitals, acessibilidade WCAG 2.2 AA e SEO técnico On-Page.
 
 ---
 
@@ -20,8 +19,9 @@ Construído sob uma arquitetura **Remote-First Headless CMS**, o portal consome 
 - **Ícones:** [Lucide React](https://lucide.dev/)
 - **Testes:** [Vitest](https://vitest.dev/) & React Testing Library
 - **Linter & Formatter:** ESLint 9 & TypeScript 5 (Strict Mode, Zero `any`)
-- **Containerização:** Docker (Build multi-stage otimizado com Next.js Standalone)
+- **Infraestrutura Serverless:** AWS DynamoDB, Amazon S3, Amazon SES e IndexNow
 - **CDN de Mídia:** Cloudflare CDN com cache edge e imagens WebP no Amazon S3
+- **Deploy:** Vercel (Edge & Serverless Functions com revalidação On-Demand)
 
 ---
 
@@ -32,26 +32,28 @@ applin/
 ├── .agents/                  # Skills, playbooks e diretrizes técnicas para agentes de IA
 ├── .github/
 │   └── workflows/
-│       ├── applin-ci.yml     # Typecheck, Lint, Testes Vitest, Validações SEO, Docker e Deploy VPS
-│       ├── release.yml       # Release Semântico automatizado (Conventional Commits)
-│       └── rag-ingest.yml    # Pipeline de vetorização e ingestão no banco vetorial pgvector
+│       ├── applin-ci.yml     # Typecheck, Lint, Testes Vitest, Validações SEO e Links
+│       └── release.yml       # Release Semântico automatizado (Conventional Commits)
 ├── public/                   # Favicons, manifest e assets estáticos institucionais
-├── scripts/                  # Scripts operacionais (SEO matrix, RAG export/ingest, validações)
+├── scripts/                  # Esteira CLI operacional (upload de capa, publicação, validações)
 ├── src/
 │   ├── app/
 │   │   ├── (pt)/
 │   │   │   ├── (editorial)/  # Rotas do blog (/blog, /blog/[slug], /topico/[topic], /busca)
 │   │   │   ├── (institutional)/ # Home editorial (/), ajuda, termos, políticas de transparência
 │   │   │   └── autor/        # Páginas de perfil de autor e paginação (E-E-A-T)
-│   │   ├── api/revalidate/   # Webhook para purga On-Demand de cache ISR
+│   │   ├── api/              # Endpoints Serverless (/api/editorial, /api/leads, /api/revalidate)
 │   │   ├── feed.xml/         # RSS Feed 2.0 canônico
 │   │   └── sitemap.ts        # Sitemap XML com enriquecimento de imagens para o Googlebot
 │   ├── components/           # Componentes modulares (layout, editorial, landing, seo)
 │   ├── hooks/                # Custom React Hooks
 │   ├── i18n/                 # Dicionários de internacionalização (pt-BR)
-│   ├── lib/                  # Utilitários, serviços de artigos, hubs, SEO e metadados
+│   ├── lib/
+│   │   ├── aws/              # Camada unificada AWS SDK (DynamoDB, S3 Media e SES)
+│   │   ├── editorial/        # Serviços editoriais, hubs, navegação e artigos
+│   │   ├── funnel/           # Captura e enriquecimento progressivo de leads
+│   │   └── seo/              # Construtores de metadados, Schema.org e IndexNow
 │   └── test/                 # Testes de arquitetura e acessibilidade WCAG
-├── Dockerfile                # Build multi-stage para ambiente de produção
 └── package.json
 ```
 
@@ -84,6 +86,24 @@ Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
 
 ---
 
+## ✍️ Esteira Editorial (AWS SDK & CLI)
+
+A gestão de artigos e mídias opera diretamente via scripts CLI integrados ao AWS SDK:
+
+```bash
+# Listar artigos com filtros de status e cluster
+npm run blog:list -- --limit 10
+npm run blog:list -- --status published --cluster mercado-de-trabalho
+
+# Otimizar e fazer upload de imagem de capa (S3 + Cloudflare CDN)
+npm run blog:upload-cover -- --slug <slug-do-artigo> --file ./capa.png --alt "Descrição SEO da imagem"
+
+# Publicar artigo (DynamoDB + Purga ISR na Vercel + IndexNow)
+npm run blog:publish -- <slug-do-artigo> --reviewer "Genildo Burgos"
+```
+
+---
+
 ## 🧪 Qualidade & Testes
 
 Para garantir a estabilidade e conformidade com o CI antes de qualquer commit ou pull request:
@@ -111,21 +131,22 @@ O portal é organizado em 5 centros de conhecimento indexáveis que concentram a
 
 ---
 
-## 🔐 Configuração de Secrets do Repositório
+## 🔐 Configuração de Variáveis de Ambiente
 
-Para a operação completa das esteiras no GitHub Actions, os seguintes segredos devem estar configurados (`Settings > Secrets and variables > Actions`):
+As seguintes variáveis devem estar configuradas no ambiente de produção (Vercel) e no arquivo `.env` local:
 
-| Secret | Obrigatório | Finalidade |
+| Variável | Obrigatório | Finalidade |
 |---|---|---|
-| `DOCKER_USERNAME` | Sim | Usuário para login no Docker Hub |
-| `DOCKER_PASSWORD` | Sim | Token de acesso para push da imagem Docker |
-| `VPS_HOST` ou `VPS_IP` | Sim | IP ou domínio da máquina VPS |
-| `VPS_USERNAME` | Sim | Usuário SSH da VPS |
-| `VPS_PASSWORD` | Sim* | Senha de autenticação SSH na VPS (*usado caso não possua `VPS_SSH_KEY`) |
-| `VPS_SSH_KEY` | Opcional | Chave privada SSH autorizada para deploy atômico |
-| `BLOG_RAG_API_KEY` | Sim | Chave de autenticação no backend GB para ingestão RAG |
-| `BLOG_RAG_WORKSPACE_ID` | Sim | UUID do workspace no tenant para isolamento RAG |
-| `BLOG_RAG_INGEST_API_URL` | Sim | URL da API GB para ingestão vetorial |
+| `NEXT_PUBLIC_SITE_URL` | Sim | Domínio canônico público (`https://applin.com.br`) |
+| `AWS_REGION` | Sim | Região AWS dos serviços (`us-east-2`) |
+| `AWS_ACCESS_KEY_ID` | Sim | Credencial de acesso IAM da AWS |
+| `AWS_SECRET_ACCESS_KEY` | Sim | Chave secreta IAM da AWS |
+| `DYNAMODB_TABLE_NAME` | Sim | Nome da tabela do DynamoDB (`applin_editorial`) |
+| `BLOG_IMAGES_BUCKET` | Opcional | Bucket S3 de mídia (`gb-core-blog-images-public-prod-genildoburgos`) |
+| `BLOG_CDN_BASE_URL` | Opcional | URL canônica da CDN (`https://cdn.applin.com.br`) |
+| `INDEXNOW_KEY` | Sim | Chave de notificação instantânea do protocolo IndexNow |
+| `APPLIN_PROJECT_API_KEY`| Sim | Chave de autenticação dos endpoints internos do BFF |
+| `REVALIDATION_SECRET` | Sim | Token de proteção do webhook de revalidação On-Demand ISR |
 
 ---
 
