@@ -20,10 +20,14 @@
     "prebuild": "node scripts/validate-redirect-targets.mjs",
     "seo:matrix": "node scripts/generate-url-matrix.mjs",
     "validate:redirects": "node scripts/validate-redirects.mjs",
-    "validate:links": "node scripts/validate-internal-links.mjs"
+    "validate:links": "node scripts/validate-internal-links.mjs",
+    "blog:list": "node ./scripts/editorial-list.mjs",
+    "blog:upload-cover": "node ./scripts/editorial-upload-cover.mjs",
+    "blog:publish": "node ./scripts/editorial-publish.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1159.0",
+    "@aws-sdk/client-s3": "^3.1160.0",
     "@aws-sdk/client-ses": "^3.1159.0",
     "@aws-sdk/lib-dynamodb": "^3.1159.0",
     "@radix-ui/react-accordion": "^1.2.12",
