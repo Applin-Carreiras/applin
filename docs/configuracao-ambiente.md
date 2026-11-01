@@ -24,6 +24,8 @@ O Applin opera em uma arquitetura serverless de alta performance (Next.js 16 + D
 | `APPLIN_PROJECT_API_KEY` | Servidor | ✅ Sim | Autenticação das rotas editoriais internas |
 | `REVALIDATION_SECRET` | Servidor | ✅ Sim | Secret para On-Demand ISR (`/api/revalidate`) |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Público | ℹ️ Opcional | ID do Google Analytics 4 |
+| `NEXT_PUBLIC_POSTHOG_KEY` | Público | ℹ️ Opcional | Chave do projeto PostHog |
+| `NEXT_PUBLIC_POSTHOG_HOST` | Público | ℹ️ Opcional | Host da API PostHog (`https://us.i.posthog.com`) |
 
 ---
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { GoogleAnalyticsTracker } from "@/components/providers/GoogleAnalyticsTracker";
+import { PostHogTracker } from "@/components/providers/PostHogTracker";
 import type { RouteHtmlLang } from "@/lib/seo/route-locale";
 
 const geistSans = Geist({ variable: "--font-sans", subsets: ["latin"] });
@@ -18,6 +19,9 @@ export const defaultMetadata: Metadata = {
 
 export default function AppRootLayout({ children, htmlLang }: { children: React.ReactNode; htmlLang: RouteHtmlLang }) {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+  const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
+
   return <html lang={htmlLang} data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
     <body className="relative flex min-h-full flex-col selection:bg-primary/35 selection:text-foreground">
       <a
@@ -27,7 +31,13 @@ export default function AppRootLayout({ children, htmlLang }: { children: React.
         Pular para o conteúdo principal
       </a>
       {gaId && <><Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" /><Script id="google-analytics" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${gaId}',{send_page_view:false});`}</Script></>}
+      {posthogKey && (
+        <Script id="posthog-init" strategy="afterInteractive">
+          {`!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify setPersonProperties reset get_distinct_id alias set_config captureException".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('${posthogKey}',{api_host:'${posthogHost}',autocapture:false,capture_pageview:false,disable_session_recording:true});`}
+        </Script>
+      )}
       <GoogleAnalyticsTracker />
+      <PostHogTracker />
       {children}
     </body>
   </html>;
