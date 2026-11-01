@@ -40,7 +40,6 @@ export {
   getWorkspaceId,
   buildApiHeaders,
 };
-export * from "./editorialControlService";
 
 export interface RemoteArticleListItem {
   id: string;
