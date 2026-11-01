@@ -25,9 +25,10 @@ const RECOMMENDED_VARS = [
   'BLOG_CDN_BASE_URL',
   'REVALIDATION_SECRET',
   'APPLIN_PROJECT_API_KEY',
-  'APPLIN_WORKSPACE_ID',
   'INDEXNOW_KEY',
   'INDEXNOW_HOST',
+  'MAIL_FROM',
+  'MAIL_REPLY_TO',
 ];
 
 /**
@@ -180,16 +181,6 @@ function validateEnvironment() {
           : value;
       console.log(`✅ ${varName}: ${displayValue}`);
     }
-  }
-
-  // Valida fallbacks e aliases
-  console.log('\n🔗 Informações Adicionais:\n');
-  
-  // Nota sobre backend externo
-  if (process.env.APPLIN_WORKSPACE_ID) {
-    console.log(`ℹ️  APPLIN_WORKSPACE_ID configurado — Sistema de leads com fallback para backend externo habilitado`);
-  } else {
-    console.log(`ℹ️  APPLIN_WORKSPACE_ID não configurado — Sistema de leads opera apenas com DynamoDB local`);
   }
 
   // Summary

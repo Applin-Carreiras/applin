@@ -12,13 +12,12 @@ import { randomUUID } from "node:crypto";
 export const dynamic = "force-dynamic";
 
 function isAuthorized(request: NextRequest): boolean {
+  const projectApiKey = process.env.APPLIN_PROJECT_API_KEY?.trim();
+  if (!projectApiKey) return false;
+
   const authHeader = request.headers.get("authorization") || "";
   const token = authHeader.replace(/^Bearer\s+/i, "").trim();
   const apiKey = request.headers.get("x-api-key") || token;
-  
-  const projectApiKey =
-    process.env.APPLIN_PROJECT_API_KEY?.trim() ||
-    "pk_applin_live_8f3d91a27b4e";
 
   return apiKey === projectApiKey;
 }
