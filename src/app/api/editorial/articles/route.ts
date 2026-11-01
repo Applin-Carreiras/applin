@@ -15,15 +15,12 @@ function isAuthorized(request: NextRequest): boolean {
   const authHeader = request.headers.get("authorization") || "";
   const token = authHeader.replace(/^Bearer\s+/i, "").trim();
   const apiKey = request.headers.get("x-api-key") || token;
-  const draftSecret = process.env.EDITORIAL_DRAFTS_SECRET?.trim();
+  
   const projectApiKey =
     process.env.APPLIN_PROJECT_API_KEY?.trim() ||
-    process.env.PROJECT_API_KEY?.trim() ||
     "pk_applin_live_8f3d91a27b4e";
 
-  if (draftSecret && (token === draftSecret || apiKey === draftSecret)) return true;
-  if (projectApiKey && (token === projectApiKey || apiKey === projectApiKey)) return true;
-  return false;
+  return apiKey === projectApiKey;
 }
 
 export async function GET(request: NextRequest) {

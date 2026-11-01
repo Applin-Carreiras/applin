@@ -94,24 +94,23 @@ interface OfflineQueueItem {
 }
 
 export function getApiUrl(): string {
-  const url = (process.env.NEXT_PUBLIC_API_URL ?? "").trim().replace(/\/$/, "");
-  return url || "https://applin.com.br";
+  return (process.env.NEXT_PUBLIC_SITE_URL ?? "https://applin.com.br")
+    .trim()
+    .replace(/\/$/, "");
 }
 
 export function getLeadsApiEndpoint(subPath: string = ""): string {
   const normalized = subPath ? (subPath.startsWith("/") ? subPath : `/${subPath}`) : "";
 
-  // 1. No navegador, utiliza sempre o Route Handler proxy local para eliminar CORS e bloqueios de adblockers
+  // No navegador, utiliza sempre o Route Handler proxy local para eliminar CORS
   if (typeof window !== "undefined") {
     return `/api/leads${normalized}`;
   }
 
-  // 2. Em contextos isolados sem navegador (ex: SSR, scripts), recorre à URL configurada ou fallback seguro
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_APP_URL ||
-    process.env.SITE_URL ||
-    ""
-  ).trim().replace(/\/$/, "");
+  // Em SSR, usa a URL base do site
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "")
+    .trim()
+    .replace(/\/$/, "");
 
   if (baseUrl) {
     return `${baseUrl}/api/leads${normalized}`;
@@ -121,27 +120,9 @@ export function getLeadsApiEndpoint(subPath: string = ""): string {
 }
 
 function getHeaders(): Record<string, string> {
-  const headers: Record<string, string> = {
+  return {
     "Content-Type": "application/json",
   };
-  const projectApiKey = (
-    process.env.NEXT_PUBLIC_PROJECT_API_KEY ??
-    process.env.NEXT_PUBLIC_APPLIN_API_KEY ??
-    ""
-  ).trim();
-  const workspaceId = (
-    process.env.NEXT_PUBLIC_WORKSPACE_ID ??
-    process.env.NEXT_PUBLIC_APPLIN_WORKSPACE_ID ??
-    ""
-  ).trim();
-
-  if (projectApiKey) {
-    headers["Authorization"] = `Bearer ${projectApiKey}`;
-  }
-  if (workspaceId) {
-    headers["x-workspace-id"] = workspaceId;
-  }
-  return headers;
 }
 
 /**

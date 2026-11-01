@@ -14,7 +14,7 @@ import {
 describe("Cache Warmer - CLI & Parsing (Issue #71)", () => {
   it("uses default values when no CLI arguments are supplied", () => {
     const args = parseCliArgs([]);
-    expect(args.baseUrl).toBe(process.env.SITE_URL || "https://applin.com.br");
+    expect(args.baseUrl).toBe(process.env.NEXT_PUBLIC_SITE_URL || "https://applin.com.br");
     expect(args.concurrency).toBe(4);
     expect(args.dryRun).toBe(false);
   });

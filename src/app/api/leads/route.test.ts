@@ -9,14 +9,14 @@ describe("Leads Proxy Route Handlers", () => {
 
   beforeEach(() => {
     vi.restoreAllMocks();
-    process.env.INTERNAL_API_URL = "https://api.test.tech";
+    process.env.NEXT_PUBLIC_SITE_URL = "https://api.test.tech";
     process.env.APPLIN_PROJECT_API_KEY = "pk_test_123";
     process.env.APPLIN_WORKSPACE_ID = "ws_test_456";
   });
 
   afterEach(() => {
     global.fetch = originalFetch;
-    delete process.env.INTERNAL_API_URL;
+    delete process.env.NEXT_PUBLIC_SITE_URL;
     delete process.env.APPLIN_PROJECT_API_KEY;
     delete process.env.APPLIN_WORKSPACE_ID;
   });

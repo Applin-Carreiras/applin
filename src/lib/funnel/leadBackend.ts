@@ -4,34 +4,17 @@
  */
 
 export function getLeadBackendUrl(): string {
-  return (
-    process.env.INTERNAL_API_URL ??
-    process.env.API_URL ??
-    process.env.NEXT_PUBLIC_API_URL ??
-    "https://applin.com.br"
-  )
+  return (process.env.NEXT_PUBLIC_SITE_URL ?? "https://applin.com.br")
     .trim()
     .replace(/\/$/, "");
 }
 
 export function getLeadProjectApiKey(): string {
-  return (
-    process.env.APPLIN_PROJECT_API_KEY ??
-    process.env.PROJECT_API_KEY ??
-    process.env.NEXT_PUBLIC_PROJECT_API_KEY ??
-    process.env.NEXT_PUBLIC_APPLIN_API_KEY ??
-    ""
-  ).trim();
+  return (process.env.APPLIN_PROJECT_API_KEY ?? "").trim();
 }
 
 export function getLeadWorkspaceId(): string {
-  return (
-    process.env.APPLIN_WORKSPACE_ID ??
-    process.env.WORKSPACE_ID ??
-    process.env.NEXT_PUBLIC_WORKSPACE_ID ??
-    process.env.NEXT_PUBLIC_APPLIN_WORKSPACE_ID ??
-    ""
-  ).trim();
+  return (process.env.APPLIN_WORKSPACE_ID ?? "").trim();
 }
 
 export function buildLeadBackendHeaders(incomingHeaders?: Headers): Record<string, string> {

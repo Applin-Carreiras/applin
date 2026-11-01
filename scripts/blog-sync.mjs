@@ -29,27 +29,15 @@ function loadEnvConfig() {
     }
   }
 
-  const apiUrl = (
-    env.INTERNAL_API_URL ||
-    env.NEXT_PUBLIC_API_URL ||
-    'https://applin.com.br'
-  ).trim().replace(/\/$/, '');
+  const apiUrl = (env.NEXT_PUBLIC_SITE_URL || "https://applin.com.br")
+    .trim()
+    .replace(/\/$/, "");
 
-  const apiKey = (
-    env.APPLIN_PROJECT_API_KEY ||
-    env.PROJECT_API_KEY ||
-    env.NEXT_PUBLIC_PROJECT_API_KEY ||
-    env.NEXT_PUBLIC_APPLIN_API_KEY ||
-    ''
-  ).trim();
+  const apiKey = (env.APPLIN_PROJECT_API_KEY || "")
+    .trim();
 
-  const workspaceId = (
-    env.APPLIN_WORKSPACE_ID ||
-    env.WORKSPACE_ID ||
-    env.NEXT_PUBLIC_WORKSPACE_ID ||
-    env.NEXT_PUBLIC_APPLIN_WORKSPACE_ID ||
-    ''
-  ).trim();
+  const workspaceId = (env.APPLIN_WORKSPACE_ID || "")
+    .trim();
 
   return { apiUrl, apiKey, workspaceId };
 }
@@ -252,8 +240,8 @@ async function main() {
   await writeFile(outputFile, nextSource, 'utf8');
   process.stdout.write(`Updated ${path.relative(projectRoot, outputFile)} with ${articles.length} articles.\n`);
 
-  // Dispara revalidação no Next.js caso o app esteja rodando ou configurado via APPLIN_WEB_URL
-  const webUrl = (process.env.APPLIN_WEB_URL || process.env.NEXT_PUBLIC_APP_URL || '').trim().replace(/\/$/, '');
+  // Dispara revalidação no Next.js caso o app esteja rodando
+  const webUrl = (process.env.NEXT_PUBLIC_SITE_URL || '').trim().replace(/\/$/, '');
   const secret = (process.env.REVALIDATION_SECRET || 'applin-editorial-revalidate-secret').trim();
   if (webUrl) {
     try {

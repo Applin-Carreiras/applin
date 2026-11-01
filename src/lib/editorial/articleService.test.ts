@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
-  getApiBaseUrl,
   getProjectApiKey,
   getWorkspaceId,
   resolveArticleBySlug,
@@ -17,19 +16,12 @@ describe("articleService - Dynamic Runtime Configuration", () => {
     process.env = originalEnv;
   });
 
-  it("should prioritize INTERNAL_API_URL over public API URL", () => {
-    process.env.INTERNAL_API_URL = "http://internal:3000";
-    process.env.NEXT_PUBLIC_API_URL = "https://applin.com.br";
-    expect(getApiBaseUrl()).toBe("http://internal:3000");
-  });
-
-  it("should prioritize server-only APPLIN_PROJECT_API_KEY over NEXT_PUBLIC_PROJECT_API_KEY", () => {
+  it("should use APPLIN_PROJECT_API_KEY", () => {
     process.env.APPLIN_PROJECT_API_KEY = "pk_server_secret";
-    process.env.NEXT_PUBLIC_PROJECT_API_KEY = "pk_public_fallback";
     expect(getProjectApiKey()).toBe("pk_server_secret");
   });
 
-  it("should prioritize server-only APPLIN_WORKSPACE_ID over NEXT_PUBLIC_WORKSPACE_ID", () => {
+  it("should use APPLIN_WORKSPACE_ID", () => {
     process.env.APPLIN_WORKSPACE_ID = "workspace-server-uuid";
     process.env.NEXT_PUBLIC_WORKSPACE_ID = "workspace-public-uuid";
     expect(getWorkspaceId()).toBe("workspace-server-uuid");

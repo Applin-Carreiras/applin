@@ -50,8 +50,8 @@ function parseArgs() {
 }
 
 async function listViaHttp(options) {
-  const baseUrl = (process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL || 'https://applin.com.br').replace(/\/+$/, '');
-  const apiKey = (process.env.APPLIN_PROJECT_API_KEY || process.env.PROJECT_API_KEY || 'pk_applin_live_8f3d91a27b4e').trim();
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://applin.com.br').replace(/\/+$/, '');
+  const apiKey = (process.env.APPLIN_PROJECT_API_KEY || 'pk_applin_live_8f3d91a27b4e').trim();
 
   const url = new URL(`${baseUrl}/api/editorial/articles`);
   url.searchParams.set('limit', String(options.limit));

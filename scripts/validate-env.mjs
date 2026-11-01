@@ -24,8 +24,8 @@ const RECOMMENDED_VARS = [
   'BLOG_IMAGES_BUCKET',
   'BLOG_CDN_BASE_URL',
   'REVALIDATION_SECRET',
-  'EDITORIAL_DRAFTS_SECRET',
   'APPLIN_PROJECT_API_KEY',
+  'APPLIN_WORKSPACE_ID',
   'INDEXNOW_KEY',
   'INDEXNOW_HOST',
 ];
@@ -84,9 +84,7 @@ function validateValue(varName, value) {
 
   switch (varName) {
     case 'NEXT_PUBLIC_SITE_URL':
-    case 'NEXT_PUBLIC_APP_URL':
     case 'BLOG_CDN_BASE_URL':
-    case 'INTERNAL_API_URL':
       if (!isValidUrl(value)) {
         return { valid: false, message: `URL inválida: ${value}` };
       }
@@ -111,7 +109,6 @@ function validateValue(varName, value) {
       break;
 
     case 'REVALIDATION_SECRET':
-    case 'EDITORIAL_DRAFTS_SECRET':
       if (!isValidSecret(value)) {
         return {
           valid: false,
@@ -186,21 +183,13 @@ function validateEnvironment() {
   }
 
   // Valida fallbacks e aliases
-  console.log('\n🔗 Fallbacks e Aliases:\n');
+  console.log('\n🔗 Informações Adicionais:\n');
   
-  // AWS_DEFAULT_REGION como fallback
-  if (!process.env.AWS_REGION && process.env.AWS_DEFAULT_REGION) {
-    console.log(`✅ AWS_DEFAULT_REGION → ${process.env.AWS_DEFAULT_REGION} (fallback ativo)`);
-  }
-
-  // BLOG_IMAGES_BUCKET fallback
-  if (!process.env.BLOG_IMAGES_BUCKET && process.env.AWS_S3_BUCKET) {
-    console.log(`✅ AWS_S3_BUCKET → ${process.env.AWS_S3_BUCKET} (fallback ativo)`);
-  }
-
-  // CDN fallback
-  if (!process.env.BLOG_CDN_BASE_URL && process.env.NEXT_PUBLIC_CDN_URL) {
-    console.log(`✅ NEXT_PUBLIC_CDN_URL → ${process.env.NEXT_PUBLIC_CDN_URL} (fallback ativo)`);
+  // Nota sobre backend externo
+  if (process.env.APPLIN_WORKSPACE_ID) {
+    console.log(`ℹ️  APPLIN_WORKSPACE_ID configurado — Sistema de leads com fallback para backend externo habilitado`);
+  } else {
+    console.log(`ℹ️  APPLIN_WORKSPACE_ID não configurado — Sistema de leads opera apenas com DynamoDB local`);
   }
 
   // Summary

@@ -27,7 +27,7 @@ export const STATIC_FALLBACK_ROUTES = [
  * @returns {{ baseUrl: string, concurrency: number, dryRun: boolean }}
  */
 export function parseCliArgs(argv = process.argv.slice(2)) {
-  let baseUrl = process.env.SITE_URL || "https://applin.com.br";
+  let baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://applin.com.br";
   let concurrency = 4;
   let dryRun = false;
 

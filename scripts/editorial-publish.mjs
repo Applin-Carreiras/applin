@@ -53,8 +53,8 @@ function parseArgs() {
 }
 
 async function publishViaHttp(slug, reviewerName) {
-  const baseUrl = (process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL || 'https://applin.com.br').replace(/\/+$/, '');
-  const apiKey = (process.env.APPLIN_PROJECT_API_KEY || process.env.PROJECT_API_KEY || 'pk_applin_live_8f3d91a27b4e').trim();
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://applin.com.br').replace(/\/+$/, '');
+  const apiKey = (process.env.APPLIN_PROJECT_API_KEY || 'pk_applin_live_8f3d91a27b4e').trim();
 
   console.log(`🌐 Disparando publicação via endpoint BFF: ${baseUrl}/api/editorial/articles/${slug}/publish`);
 
@@ -100,7 +100,7 @@ async function publishViaAwsSdk(slug, reviewerName) {
   console.log(`   ✅ Artigo '${slug}' marcado como 'published' no DynamoDB.`);
 
   // Dispara purga ISR na Vercel
-  const baseUrl = (process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL || 'https://applin.com.br').replace(/\/+$/, '');
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://applin.com.br').replace(/\/+$/, '');
   const revalSecret = process.env.REVALIDATION_SECRET || 'applin-editorial-revalidate-secret';
 
   try {
