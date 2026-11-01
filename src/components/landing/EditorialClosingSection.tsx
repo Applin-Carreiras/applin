@@ -1,6 +1,42 @@
 import Link from "next/link";
-import { HelpCircle, Mail } from "lucide-react";
-import FaqSection, { type FaqItem } from "./FaqSection";
+import { ChevronDown, HelpCircle, Mail } from "lucide-react";
+import type { ReactNode } from "react";
+
+export interface FaqItem {
+  question: string;
+  answer: ReactNode;
+}
+
+export function FaqSection({ questions = [] }: { questions?: FaqItem[] }) {
+  if (!questions || questions.length === 0) return null;
+
+  return (
+    <section id="faq" className="py-20 md:py-28 bg-background" aria-labelledby="faq-main-title">
+      <div className="mx-auto max-w-5xl px-4 sm:px-8 lg:px-12">
+        <h2 id="faq-main-title" className="mb-12 text-center text-3xl font-extrabold tracking-tighter text-foreground md:text-5xl">
+          Dúvidas frequentes
+        </h2>
+
+        <div className="w-full divide-y divide-border/60 border-y border-border/60">
+          {questions.map((item, index) => (
+            <details key={index} className="group py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3 text-left text-base font-semibold tracking-tight text-foreground transition-colors group-open:text-primary md:text-lg marker:hidden">
+                <span>{item.question}</span>
+                <ChevronDown
+                  className="h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180 group-open:text-primary"
+                  aria-hidden="true"
+                />
+              </summary>
+              <div className="pb-4 pt-1 text-sm font-medium leading-relaxed text-muted-foreground md:text-base">
+                {item.answer}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 interface EditorialClosingSectionProps {
   faqQuestions: FaqItem[];

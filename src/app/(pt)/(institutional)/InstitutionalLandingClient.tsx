@@ -6,10 +6,9 @@ import StartHereSection from "@/components/landing/StartHereSection";
 import NewsCompactFeedSection from "@/components/landing/NewsCompactFeedSection";
 import HowWeReportSection from "@/components/landing/HowWeReportSection";
 import EditorialHubsSection from "@/components/landing/EditorialHubsSection";
-import EditorialClosingSection from "@/components/landing/EditorialClosingSection";
+import EditorialClosingSection, { type FaqItem } from "@/components/landing/EditorialClosingSection";
 import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
-import type { FaqItem } from "@/components/landing/FaqSection";
 
 export const EDITORIAL_PORTAL_FAQ: FaqItem[] = [
   {
