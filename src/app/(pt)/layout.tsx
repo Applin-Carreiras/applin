@@ -4,8 +4,6 @@ import Footer from "@/components/layout/Footer";
 import FloatingAction from "@/components/common/FloatingAction";
 import { defaultMetadata } from "../AppRootLayout";
 import "../globals.css";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 
 export const metadata: Metadata = {
   ...defaultMetadata,
