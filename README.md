@@ -77,12 +77,33 @@ npm ci
 
 # 3. Configure as variáveis de ambiente
 cp .env.example .env
+# Edite o arquivo .env e preencha as credenciais AWS e secrets
 
-# 4. Inicie o servidor de desenvolvimento
+# 4. Valide a configuração do ambiente (opcional, mas recomendado)
+npm run validate:env
+
+# 5. Inicie o servidor de desenvolvimento
 npm run dev
 ```
 
 Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
+
+### Configuração de Ambiente para Desenvolvimento
+
+Para desenvolvimento local, crie um arquivo `.env.local` com as credenciais de desenvolvimento:
+
+```bash
+# Copie o template de desenvolvimento
+cp .env.local.example .env.local
+
+# Edite .env.local com suas credenciais de DEV/STAGING
+nano .env.local
+```
+
+**⚠️ IMPORTANTE:** Nunca use credenciais de produção no ambiente de desenvolvimento!
+
+Para mais detalhes sobre todas as variáveis de ambiente, consulte:
+📖 **[`docs/configuracao-ambiente.md`](docs/configuracao-ambiente.md)** — Guia completo de configuração
 
 ---
 

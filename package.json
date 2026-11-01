@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "verify": "npm run typecheck && npm run lint && npm run validate:links && npm run validate:redirects && npm run test",
     "test": "vitest run",
+    "validate:env": "node ./scripts/validate-env.mjs",
     "blog:sync": "node ./scripts/blog-sync.mjs",
     "blog:validate": "node ./scripts/validate-blog-articles.mjs",
     "cache:warm": "node ./scripts/warm-cache.mjs",
