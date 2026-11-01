@@ -1,13 +1,18 @@
-import type { ComponentType } from "react";
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  type ComponentType,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { BlogPost, BlogPostSlug } from "@/lib/seo/blog";
+import type { BlogPost, BlogPostSlug, BlogLocale, BlogSource } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 import { formatBlogDate } from "@/lib/seo/date";
 import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import BlogArticleCover from "@/components/blog/BlogArticleCover";
-import BlogArticleContent from "@/components/blog/BlogArticleContent";
-import BlogArticleSources from "@/components/blog/BlogArticleSources";
 import BlogAuthorCard from "@/components/blog/BlogAuthorCard";
 import BlogBreadcrumb from "@/components/blog/BlogBreadcrumb";
 import BlogShareBar from "@/components/blog/BlogShareBar";
@@ -17,6 +22,92 @@ import BlogTopicTags from "@/components/blog/BlogTopicTags";
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
 import { getBlogHubForCluster } from "@/lib/editorial/hubs";
 import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
+
+function textContent(node: ReactNode): string {
+  return Children.toArray(node)
+    .map((child) =>
+      isValidElement<{ children?: ReactNode }>(child)
+        ? textContent(child.props.children)
+        : typeof child === "string" || typeof child === "number"
+          ? String(child)
+          : ""
+    )
+    .join("")
+    .trim();
+}
+
+function transformHeadings(node: ReactNode, usedIds: Set<string>): ReactNode {
+  return Children.map(node, (child) => {
+    if (!isValidElement<{ children?: ReactNode }>(child)) return child;
+    const children = transformHeadings(child.props.children, usedIds);
+    if (child.type !== "h2" && child.type !== "h3") return cloneElement(child, undefined, children);
+
+    const baseId =
+      textContent(child.props.children)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "secao";
+    let id = baseId;
+    let suffix = 2;
+    while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
+    usedIds.add(id);
+    return cloneElement(child as ReactElement<Record<string, unknown>>, { id }, children);
+  });
+}
+
+export function BlogArticleContent({ Content }: { Content: ComponentType }) {
+  return <>{transformHeadings(<Content />, new Set<string>())}</>;
+}
+
+export function BlogArticleSources({
+  sources,
+  locale,
+}: {
+  sources?: readonly BlogSource[];
+  locale: BlogLocale;
+}) {
+  if (!sources || sources.length === 0) return null;
+  const labels = BLOG_LOCALE_HUB_LABELS[locale];
+  const validSources = sources.filter((s) => Boolean(s && (s.url || s.title || s.name)));
+  if (validSources.length === 0) return null;
+
+  return (
+    <section className="border-t border-border pt-8" aria-labelledby="blog-sources-title">
+      <h2 id="blog-sources-title" className="text-2xl font-semibold text-foreground">
+        {labels.sources}
+      </h2>
+      <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-muted-foreground">
+        {validSources.map((source, idx) => {
+          const displayTitle =
+            source.title ||
+            source.name ||
+            source.publisher ||
+            (source.url ? source.url.replace(/^https?:\/\/(www\.)?/, "") : "Fonte de referência");
+          const displayPublisher =
+            source.publisher ||
+            (source.name && source.name !== displayTitle ? source.name : undefined);
+          const href = source.url || "#";
+
+          return (
+            <li key={`${href}-${idx}`}>
+              <a href={href} target="_blank" rel="noopener noreferrer" className="blog-link font-medium">
+                {displayTitle}
+              </a>
+              {displayPublisher && <span> — {displayPublisher}</span>}
+              {source.accessedAt && (
+                <span>
+                  {" "}(acesso em <time dateTime={source.accessedAt}>{source.accessedAt}</time>)
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
 
 interface BlogArticleLayoutProps {
   post: BlogPost & { slug: BlogPostSlug };
