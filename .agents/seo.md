@@ -28,7 +28,7 @@ Diretrizes obrigatórias de SEO técnico para o portal editorial Applin (`https:
 * **Páginas com Noindex Permanente (`robots: { index: false, follow: true }`):**
   * Rota de busca interna (`/busca?q=...`) para prevenir conteúdo ralo (thin content) e loops de crawl.
   * Tópicos com menos de 3 artigos (governança de densidade textual em `src/lib/seo/noindex.ts`).
-  * Rotas administrativas ou rascunhos (`/drafts/*`, `/admin/*`).
+  * Rotas privadas ou endpoints de API (`/api/*`, `/v1/*`). Rotas legadas `/drafts/*` foram eliminadas e constam apenas como `disallow` preventivo no `robots.txt`.
 
 ---
 

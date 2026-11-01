@@ -9,7 +9,9 @@ O Applin passou por um pivot estratégico definitivo de consolidação como **Po
 - **O que o Applin NÃO É (Estritamente Proibido Reintroduzir):**
   - **Zero Checkout & Pagamentos:** O portal NÃO comercializa serviços de revisão ou elaboração de currículos. É terminantemente proibido reintroduzir integrações com Mercado Pago, Stripe, PIX, webhooks de pedidos ou telas de checkout/retorno.
   - **Zero Formulários de Upload:** Não existem formulários de envio ou upload de currículos para IA de extração (`createPublicResume`, `ServicesCatalogFlow`, etc.).
+  - **Zero Painel de Drafts & Zero Middleware:** A rota de rascunhos `/drafts` e o `middleware.ts` foram permanentemente descontinuados. A esteira editorial opera 100% via AWS SDK e scripts CLI (`npm run blog:publish`, `npm run blog:upload-cover`, `npm run blog:list`). Proibido reintroduzir rotas de UI interna para drafts.
   - **Zero Botões Comerciais de WhatsApp:** Proibido reintroduzir botões flutuantes ou links de cabeçalho do tipo "Falar no WhatsApp" ou "Contratar pelo WhatsApp". O botão flutuante (`FloatingAction.tsx`) opera exclusivamente como rolagem suave "Voltar ao topo".
+  - **Zero Dependências Pesadas de UI:** O portal não utiliza `react-slick`, `slick-carousel` ou `@radix-ui/react-accordion`. Carrosséis usam CSS Tailwind nativo (`overflow-x-auto snap-x`) e FAQs usam `<details>` e `<summary>` HTML nativos (Server Components puros).
   - **Zero Preços em Schema.org:** Proibido reintroduzir nós de `SoftwareApplication` com `AggregateOffer` ou campos de preços. Toda a marcação estruturada reflete entidades editoriais (`WebPage`, `WebSite`, `Organization`, `BlogPosting`, `NewsArticle`).
   - **Rotas Legadas Aposentadas com 301 Permanente:** `/servicos`, `/servicos/:path*`, `/reembolso`, `/noticias` e `/noticias/:slug*` possuem redirecionamento permanente 301 em `next.config.ts` e `src/lib/seo/redirects.ts`.
 
@@ -77,10 +79,11 @@ src/app/api/revalidate/route.ts  on-demand revalidation endpoint
 src/app/sitemap.ts               sitemap generation (Google Images enriched)
 src/components/
   blog/BlogBreadcrumb.tsx        visual breadcrumb
-  blog/BlogArticleLayout.tsx     article layout with contextual thematic hub CTA
-  editorial/                     ArticleCard, HeroFeatureSection, ThemeSection,
+  blog/BlogArticleLayout.tsx     article layout (consolidates Content and Sources)
+  editorial/                     ArticleCard, MinimalistArticleCarousel, ThemeSection,
                                  RecentPublicationsSection, SearchOverlay, ...
-  landing/                       EditorialHubsSection, BeforeAfterComparison, TrustSection, FinalCtaSection
+  landing/                       EditorialClosingSection (with native HTML FAQ),
+                                 EditorialHeroFaixa, EditorialHubsSection, StartHereSection
   seo/StructuredData.tsx         ALL JSON-LD builders (WebSite, WebPage, Organization, Article)
   layout/RootHeader.tsx          unified editorial header with search and BlogMegaMenu
   layout/Footer.tsx              editorial footer with categories and transparency note

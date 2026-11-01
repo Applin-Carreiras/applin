@@ -14,7 +14,7 @@ Construído sob uma arquitetura **Serverless Headless CMS**, o portal consome co
 
 - **Framework:** [Next.js 16](https://nextjs.org/) (App Router, Server Components & ISR)
 - **Biblioteca de UI:** [React 19](https://react.dev/)
-- **Estilização:** [Tailwind CSS v4](https://tailwindcss.com/) & Radix UI
+- **Estilização:** [Tailwind CSS v4](https://tailwindcss.com/) & shadcn/ui (primitivas nativas e Server Components)
 - **Animações:** [Framer Motion](https://www.framer.com/motion/)
 - **Ícones:** [Lucide React](https://lucide.dev/)
 - **Testes:** [Vitest](https://vitest.dev/) & React Testing Library
