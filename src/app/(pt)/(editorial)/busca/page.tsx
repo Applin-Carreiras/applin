@@ -53,7 +53,8 @@ export default async function BuscaPage({
   const { q } = await searchParams;
   const query = normalizeQuery(q);
   const hasQuery = query.length >= 2;
-  const results = searchArticles(blogPostsFromRegistry, query);
+  const publishedArticles = blogPostsFromRegistry.filter((p) => p.status === "published");
+  const results = searchArticles(publishedArticles, query);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">

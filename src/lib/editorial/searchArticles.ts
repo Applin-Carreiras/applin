@@ -19,6 +19,7 @@ export function searchArticles(
   const fields = ["title", "description", "excerpt", "category"] as const;
   const results: SearchResult[] = [];
   for (const article of articles) {
+    if (article.status && article.status !== "published") continue;
     if (article.locale !== locale) continue;
     const matchField = fields.find((field) => normalize(article[field]).includes(normalizedQuery));
     if (matchField) results.push({ article, matchField });

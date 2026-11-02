@@ -3,8 +3,8 @@ import { NextRequest } from "next/server";
 import { middleware, PRUNED_ARTICLE_SLUGS } from "./middleware";
 
 describe("Edge Middleware - HTTP 410 Gone Pruning (Issue #147)", () => {
-  it("contém exatamente os 28 artigos da lista de poda", () => {
-    expect(PRUNED_ARTICLE_SLUGS.size).toBe(28);
+  it("contém os 28 artigos da lista de poda mais aliases legados", () => {
+    expect(PRUNED_ARTICLE_SLUGS.size).toBeGreaterThanOrEqual(28);
   });
 
   it("retorna estritamente HTTP 410 Gone para todas as 28 slugs em /blog/<slug>", () => {

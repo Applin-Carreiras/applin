@@ -4,11 +4,15 @@ import type { NextRequest } from "next/server";
 export const PRUNED_ARTICLE_SLUGS: ReadonlySet<string> = new Set([
   // 1. Anti-Persona Jovens Tech / Devs / Estágios
   "curriculo-para-programador-junior",
+  "curriculo-programador-junior",
   "curriculo-estagio-tecnologia",
   "curriculo-para-estagio-como-fazer",
+  "curriculo-para-estagio",
   "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
   "curriculo-primeiro-emprego-sem-experiencia",
+  "curriculo-primeiro-emprego",
   "como-fazer-curriculo-em-ingles",
+  "curriculo-em-ingles",
   "jovens-profissionais-carreiras-ia-prova",
 
   // 2. Notícias Frias & Ensaios Corporativos Abstratos

@@ -16,4 +16,12 @@ describe("searchArticles", () => {
       }
     }), { numRuns: 100 });
   });
+
+  it("never returns archived articles in search results", () => {
+    const results = searchArticles(blogPostsFromRegistry, "programador");
+    for (const { article } of results) {
+      expect(article.status).toBe("published");
+    }
+    expect(results.some((r) => r.article.slug === "curriculo-para-programador-junior")).toBe(false);
+  });
 });

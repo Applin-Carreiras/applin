@@ -31,11 +31,7 @@ const nextConfig: NextConfig = {
       { source: "/curriculos/login", destination: "/", permanent: true },
       { source: "/curriculos/cadastro", destination: "/", permanent: true },
       { source: "/curriculo-ats-gupy", destination: "/blog/como-passar-na-gupy-dicas-curriculo", permanent: true },
-      { source: "/curriculo-programador-junior", destination: "/blog/curriculo-ats-o-que-e", permanent: true },
-      { source: "/curriculo-para-estagio", destination: "/blog/curriculo-simples-pronto", permanent: true },
-      { source: "/curriculo-primeiro-emprego", destination: "/blog/curriculo-simples-pronto", permanent: true },
       { source: "/curriculo-transicao-de-carreira", destination: "/blog/curriculo-para-transicao-de-carreira", permanent: true },
-      { source: "/curriculo-em-ingles", destination: "/blog/curriculo-simples-pronto", permanent: true },
       { source: "/noticias", destination: "/blog", permanent: true },
       { source: "/noticias/:slug*", destination: "/blog/:slug*", permanent: true },
       // Hubs legados unificados para /blog?categoria=... (Issues #137 e #140)
