@@ -1,0 +1,119 @@
+import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createRoot } from "react-dom/client";
+import { act } from "react";
+import WhatsAppMessageCopyBox from "./WhatsAppMessageCopyBox";
+
+(globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+const sampleMessage =
+  "Olá! Me chamo [Seu Nome] e envio meu currículo para a vaga de [Função].";
+
+describe("WhatsAppMessageCopyBox (WCAG 2.2 AAA & Senior Usability)", () => {
+  let container: HTMLDivElement | null = null;
+
+  beforeEach(() => {
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    vi.restoreAllMocks();
+  });
+
+  afterEach(() => {
+    if (container && container.parentNode) {
+      container.parentNode.removeChild(container);
+    }
+    container = null;
+  });
+
+  it("renders message preview with 18px text and accessible elements", () => {
+    const html = renderToStaticMarkup(
+      <WhatsAppMessageCopyBox
+        title="Modelo para WhatsApp"
+        roleContext="Vaga de Porteiro"
+        messageText={sampleMessage}
+        instructions="Copie e envie ao contratante."
+      />
+    );
+
+    expect(html).toContain("Modelo para WhatsApp");
+    expect(html).toContain("Vaga de Porteiro");
+    expect(html).toContain(sampleMessage);
+    expect(html).toContain("Copie e envie ao contratante.");
+    expect(html).toContain("text-lg");
+    expect(html).toContain("min-h-[48px]");
+    expect(html).toContain('aria-live="polite"');
+    // Non-commercial guard: must not contain wa.me or commercial chat
+    expect(html).not.toContain("https://wa.me");
+    expect(html).not.toContain("api.whatsapp.com");
+  });
+
+  it("handles copy action via navigator.clipboard and updates feedback state", async () => {
+    const writeTextMock = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, {
+      clipboard: {
+        writeText: writeTextMock,
+      },
+    });
+
+    const root = createRoot(container!);
+    await act(async () => {
+      root.render(
+        <WhatsAppMessageCopyBox
+          title="Modelo Teste"
+          messageText={sampleMessage}
+        />
+      );
+    });
+
+    const button = container!.querySelector("button") as HTMLButtonElement;
+    expect(button).not.toBeNull();
+    expect(button.textContent).toContain("Copiar Mensagem Pronta");
+
+    await act(async () => {
+      button.click();
+    });
+
+    expect(writeTextMock).toHaveBeenCalledWith(sampleMessage);
+    expect(button.textContent).toContain("Mensagem Copiada!");
+
+    const statusRegion = container!.querySelector('[role="status"]');
+    expect(statusRegion?.textContent).toContain("Mensagem copiada para o seu celular!");
+
+    root.unmount();
+  });
+
+  it("falls back gracefully when navigator.clipboard is not available", async () => {
+    // Simula ambiente sem clipboard API moderna
+    const originalClipboard = navigator.clipboard;
+    // @ts-expect-error simulação de ausência
+    delete navigator.clipboard;
+
+    const execCommandMock = vi.fn().mockReturnValue(true);
+    document.execCommand = execCommandMock;
+
+    const root = createRoot(container!);
+    await act(async () => {
+      root.render(
+        <WhatsAppMessageCopyBox
+          title="Modelo Fallback"
+          messageText={sampleMessage}
+        />
+      );
+    });
+
+    const button = container!.querySelector("button") as HTMLButtonElement;
+    await act(async () => {
+      button.click();
+    });
+
+    expect(execCommandMock).toHaveBeenCalledWith("copy");
+    expect(button.textContent).toContain("Mensagem Copiada!");
+
+    // Restaura
+    Object.defineProperty(navigator, "clipboard", {
+      value: originalClipboard,
+      configurable: true,
+    });
+    root.unmount();
+  });
+});

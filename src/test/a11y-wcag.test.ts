@@ -55,4 +55,13 @@ describe("WCAG 2.2 AA Accessibility & Structural Integrity", () => {
     expect(footer).not.toContain("comercializa serviços de elaboração e otimização de currículo");
     expect(footer).toContain("publicação independente dedicada");
   });
+
+  it("enforces WCAG 2.2 AAA guidelines on WhatsAppMessageCopyBox (Issue #145)", () => {
+    const componentSource = fs.readFileSync(path.resolve(__dirname, "../components/editorial/WhatsAppMessageCopyBox.tsx"), "utf8");
+    expect(componentSource).toContain("min-h-[48px]");
+    expect(componentSource).toContain('aria-live="polite"');
+    expect(componentSource).toContain("text-lg");
+    expect(componentSource).not.toContain("https://wa.me");
+    expect(componentSource).not.toContain("api.whatsapp.com");
+  });
 });
