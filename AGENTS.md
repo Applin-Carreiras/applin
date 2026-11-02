@@ -9,7 +9,7 @@ O Applin passou por um pivot estratégico definitivo de consolidação como **Po
 - **O que o Applin NÃO É (Estritamente Proibido Reintroduzir):**
   - **Zero Checkout & Pagamentos:** O portal NÃO comercializa serviços de revisão ou elaboração de currículos. É terminantemente proibido reintroduzir integrações com Mercado Pago, Stripe, PIX, webhooks de pedidos ou telas de checkout/retorno.
   - **Zero Formulários de Upload:** Não existem formulários de envio ou upload de currículos para IA de extração (`createPublicResume`, `ServicesCatalogFlow`, etc.).
-  - **Zero Painel de Drafts & Zero Middleware:** A rota de rascunhos `/drafts` e o `middleware.ts` foram permanentemente descontinuados. A esteira editorial opera 100% via AWS SDK e scripts CLI (`npm run blog:publish`, `npm run blog:upload-cover`, `npm run blog:list`). Proibido reintroduzir rotas de UI interna para drafts.
+  - **Zero Painel de Drafts & Escopo Estrito de Middleware:** A rota de rascunhos `/drafts` permanece permanentemente descontinuada. A esteira editorial opera 100% via AWS SDK e scripts CLI (`npm run blog:publish`, `npm run blog:upload-cover`, `npm run blog:list`). O arquivo `src/middleware.ts` opera exclusivamente para retorno acelerado de HTTP 410 Gone no Edge para URLs podadas (`PRUNED_ARTICLE_SLUGS`). Proibido reintroduzir rotas de UI interna para drafts ou regras de autenticação no middleware.
   - **Zero Botões Comerciais de WhatsApp:** Proibido reintroduzir botões flutuantes ou links de cabeçalho do tipo "Falar no WhatsApp" ou "Contratar pelo WhatsApp". O botão flutuante (`FloatingAction.tsx`) opera exclusivamente como rolagem suave "Voltar ao topo".
   - **Zero Dependências Pesadas de UI:** O portal não utiliza `react-slick`, `slick-carousel` ou `@radix-ui/react-accordion`. Carrosséis usam CSS Tailwind nativo (`overflow-x-auto snap-x`) e FAQs usam `<details>` e `<summary>` HTML nativos (Server Components puros).
   - **Zero Preços em Schema.org:** Proibido reintroduzir nós de `SoftwareApplication` com `AggregateOffer` ou campos de preços. Toda a marcação estruturada reflete entidades editoriais (`WebPage`, `WebSite`, `Organization`, `BlogPosting`, `NewsArticle`).
@@ -64,9 +64,8 @@ npm run blog:sync
 ## Editorial directory map (only the relevant paths)
 
 ```text
-src/app/(pt)/(editorial)/        editorial routes (blog, hubs; /noticias has 301 permanent redirect)
-  blog/page.tsx                  blog home (ISR, has try/catch fallback)
-  blog/HubRouteViews.tsx         hub route views + hub metadata builder
+src/app/(pt)/(editorial)/        editorial routes (blog, search; /noticias has 301 permanent redirect)
+  blog/page.tsx                  unified blog home with accessible category tabs (ISR, has try/catch fallback)
 src/app/(pt)/(institutional)/    institutional & editorial home routes
   page.tsx                       editorial home page (Applin — Guias Práticos de Currículo e Emprego)
   InstitutionalLandingClient.tsx composition of editorial landing sections

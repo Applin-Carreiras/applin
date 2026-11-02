@@ -105,10 +105,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 ---
 
-## 6. Checklist de Arquitetura Next.js
+## 6. Edge Middleware & Arquivos Voláteis do Next.js
+
+1. **Edge Middleware (`src/middleware.ts`):**
+   * Opera na camada Edge da Vercel antes de qualquer computação de rota SSR.
+   * Utilizado exclusivamente para rejeição acelerada HTTP 410 Gone de artigos descontinuados (`PRUNED_ARTICLE_SLUGS`), economizando crawl budget de robôs de busca.
+   * Não utilizar middleware para redirecionamentos 301 estruturais — esses pertencem a `next.config.ts` e `src/lib/seo/redirects.ts`.
+2. **Higienização de `next-env.d.ts`:**
+   * O Next.js atualiza dinamicamente o arquivo `next-env.d.ts` durante build ou testes locais.
+   * Antes de operações de git merge ou release, execute `git checkout next-env.d.ts` para evitar bloqueios de merge.
+
+---
+
+## 7. Checklist de Arquitetura Next.js
 
 - [ ] A rota `page.tsx` permanece como Server Component (sem `'use client'`)?
 - [ ] O componente interativo que usa hooks (`useState`, `useRef`) foi isolado em arquivo próprio com `'use client'`?
 - [ ] Os dados foram injetados via props no servidor, sem cascata de `useEffect` no navegador?
 - [ ] A URL canônica emitida em `generateMetadata` usa o domínio oficial `https://applin.com.br`?
-- [ ] A purga de cache ISR foi considerada na esteira de publicação?
+- [ ] A purga de cache ISR foi considerada na esteira de publicação (`npm run seo:reindex`)?

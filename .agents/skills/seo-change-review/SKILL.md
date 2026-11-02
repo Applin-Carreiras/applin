@@ -46,6 +46,10 @@ Before general static analysis, inspect the specific areas where SEO regressions
    * **Zero Loops:** Ensure no circular rules exist (`npm run validate:redirects`).
    * **Internal Link Health:** Internal links and `relatedArticleIds` in the catalog must be updated to link directly to the leader URL, avoiding internal 301 hops (`npm run validate:links`).
 
+8. **IndexNow & Cache Invalidation Verification (Issue #149):**
+   * Whenever URLs are altered, merged (301), or pruned (410), verify that the deployment checklist includes running `npm run seo:reindex -- --revalidate`.
+   * Check sitemap hygiene: verify that neither 410 nor 301 URLs are included in `sitemap.xml`.
+
 ---
 
 ## 2. Review Workflow

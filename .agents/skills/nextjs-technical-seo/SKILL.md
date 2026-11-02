@@ -51,7 +51,26 @@ All structured data must be rendered through `src/components/seo/StructuredData.
 
 ---
 
-## 4. Quality Gates & SEO Validation
+## 4. Redirects, Pruning & Reindexing Protocols
+
+1. **HTTP 410 Gone for Pruned Content:**
+   * Handled via `src/middleware.ts` for immediate edge rejection of anti-persona / discontinued articles.
+   * Responses must declare `X-Robots-Tag: noindex, nofollow` and `Cache-Control: public, max-age=86400, s-maxage=604800`.
+   * Pruned URLs must be immediately expunged from `sitemap.xml`.
+2. **HTTP 301 Permanent Consolidation:**
+   * Registered in `src/lib/seo/redirects.ts` and `next.config.ts`.
+   * **Zero Redirect Chains:** Direct destination only (A -> B, never A -> B -> C).
+   * **Zero Internal Links to Redirects:** Catalog internal links and related articles must point directly to the canonical 200 leader URL.
+3. **IndexNow & On-Demand ISR Batch Protocol:**
+   * After any URL alteration, content merge, or pruning, execute:
+     ```bash
+     npm run seo:reindex -- --revalidate
+     ```
+   * Dispatches notifications to IndexNow (Bing/Yandex) and purges Vercel ISR cache (`blog-feed`, `news-feed`, `sitemap-news`, and specific paths).
+
+---
+
+## 5. Quality Gates & SEO Validation
 
 Always run the dedicated SEO validators before pushing:
 
