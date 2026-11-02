@@ -13,7 +13,6 @@ export const STATIC_FALLBACK_ROUTES = [
   "/privacidade",
   "/politica-editorial",
   "/ajuda",
-  "/reembolso",
   "/blog/curriculo",
   "/blog/carreira",
   "/blog/emprego",
