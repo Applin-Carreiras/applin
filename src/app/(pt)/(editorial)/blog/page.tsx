@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import ArticleCard from "@/components/editorial/ArticleCard";
-import BlogCategoryFilterTabs, {
+import BlogCategoryFilterTabs from "@/components/blog/BlogCategoryFilterTabs";
+import {
   normalizeCategoryQuery,
   BLOG_CATEGORY_FILTERS,
-} from "@/components/blog/BlogCategoryFilterTabs";
+} from "@/lib/editorial/categories";
 import StructuredData, { buildEditorialHomeStructuredData } from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";

@@ -8,7 +8,7 @@ import { getSeoRedirects } from "@/lib/seo/redirects";
 import {
   BLOG_CATEGORY_FILTERS,
   normalizeCategoryQuery,
-} from "@/components/blog/BlogCategoryFilterTabs";
+} from "@/lib/editorial/categories";
 import { UNIFIED_BLOG_FAQ } from "@/lib/editorial/hubFaq";
 
 describe("unified blog and hub redirects (Issues #137 e #140)", () => {

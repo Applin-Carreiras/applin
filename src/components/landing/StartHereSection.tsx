@@ -144,6 +144,7 @@ export default function StartHereSection() {
               type="button"
               onClick={() => scroll("left")}
               disabled={!canScrollLeft}
+              suppressHydrationWarning
               aria-label="Ver guias anteriores"
               className="inline-flex size-9 items-center justify-center rounded-full border border-border/70 bg-card text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-muted disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-border/70 disabled:hover:bg-card focus-visible:outline-2 focus-visible:outline-primary"
             >
@@ -153,6 +154,7 @@ export default function StartHereSection() {
               type="button"
               onClick={() => scroll("right")}
               disabled={!canScrollRight}
+              suppressHydrationWarning
               aria-label="Ver próximos guias"
               className="inline-flex size-9 items-center justify-center rounded-full border border-border/70 bg-card text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-muted disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-border/70 disabled:hover:bg-card focus-visible:outline-2 focus-visible:outline-primary"
             >
