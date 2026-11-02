@@ -5,7 +5,7 @@ import StructuredData from "@/components/seo/StructuredData";
 const pageUrl = "https://applin.com.br/recursos-gratuitos";
 const title = "Modelos de Currículo DOCX e Checklist ATS Gratuitos | Applin";
 const description =
-  "Baixe modelos de currículo profissionais em .docx otimizados para ATS e use nosso checklist interativo de 15 itens antes de enviar sua candidatura.";
+  "Receba modelos de currículo profissionais em .docx otimizados para ATS e guias práticos enviados diretamente para o seu e-mail de forma 100% gratuita.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://applin.com.br"),

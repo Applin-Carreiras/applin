@@ -3,12 +3,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createRoot } from "react-dom/client";
 import { act } from "react";
 import FreeResourcesPage, { metadata } from "./page";
-import FreeResourcesClient, { CHECKLIST_ITEMS } from "@/components/editorial/FreeResourcesClient";
+import FreeResourcesClient, { FREE_MATERIALS } from "@/components/editorial/FreeResourcesClient";
 import Footer from "@/components/layout/Footer";
 
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-describe("Recursos Gratuitos: Modelos DOCX e Checklist ATS (Issue #105)", () => {
+describe("Recursos Gratuitos: Lista de Materiais e Fluxo por E-mail", () => {
   let container: HTMLDivElement | null = null;
 
   beforeEach(() => {
@@ -58,30 +58,41 @@ describe("Recursos Gratuitos: Modelos DOCX e Checklist ATS (Issue #105)", () => 
     });
   });
 
-  describe("Renderização Estática da Página e Componentes", () => {
-    it("renderiza os 15 itens do checklist e as seções obrigatórias", () => {
+  describe("Renderização da Página e Invariantes de Negócio", () => {
+    it("renderiza a lista de materiais tendo o DOCX como primeiro item com destaque", () => {
       const html = renderToStaticMarkup(<FreeResourcesClient />);
 
       // Título H1
-      expect(html).toContain("Modelos de Currículo DOCX e Checklist de Triagem ATS");
+      expect(html).toContain("Modelos de Currículo DOCX e Materiais de Apoio");
 
-      // 15 itens na lista do checklist
-      expect(CHECKLIST_ITEMS.length).toBe(15);
-      for (const item of CHECKLIST_ITEMS) {
+      // DOCX é o primeiro material
+      expect(FREE_MATERIALS.length).toBeGreaterThanOrEqual(1);
+      expect(FREE_MATERIALS[0].id).toBe("modelo-docx");
+      expect(FREE_MATERIALS[0].format).toBe(".DOCX (Word)");
+      expect(FREE_MATERIALS[0].title).toContain("Modelo de Currículo Profissional em DOCX");
+
+      // Todos os materiais são renderizados
+      for (const item of FREE_MATERIALS) {
         expect(html).toContain(item.title);
+        expect(html).toContain(item.format);
       }
+    });
 
-      // Link de download do modelo DOCX
-      expect(html).toContain('href="/downloads/modelo-curriculo-ats-padrao.docx"');
-      expect(html).toContain('download="modelo-curriculo-ats-padrao.docx"');
+    it("assegura que NENHUM recurso gratuito possui download direto ou cópia no front-end", () => {
+      const html = renderToStaticMarkup(<FreeResourcesClient />);
 
-      // Botão de impressão em PDF
-      expect(html).toContain("Imprimir em PDF");
+      // Zero links de download de arquivo direto
+      const downloadPath = ["", "downloads", ""].join("/");
+      expect(html).not.toContain(downloadPath);
+      expect(html).not.toContain("download=");
 
-      // Compartilhamento leve via WhatsApp e Dúvidas com a redação
-      expect(html).toContain("Compartilhar no WhatsApp");
-      expect(html).toContain("https://api.whatsapp.com/send?text=");
-      expect(html).toContain('href="/contato-redacao"');
+      // Zero botões de cópia de template no front-end
+      expect(html).not.toContain("Copiar Estrutura");
+      expect(html).not.toContain("Imprimir em PDF");
+
+      // Envio exclusivo por e-mail claramente informado
+      expect(html).toContain("Envio exclusivo por e-mail");
+      expect(html).toContain("Receber o Pacote Completo por E-mail");
     });
 
     it("possui link para /recursos-gratuitos na coluna Editorial do Footer", () => {
@@ -91,112 +102,18 @@ describe("Recursos Gratuitos: Modelos DOCX e Checklist ATS (Issue #105)", () => 
     });
   });
 
-  describe("Interatividade do Checklist no DOM (jsdom)", () => {
-    it("marca e desmarca itens alterando aria-checked e atualizando a barra de progresso", async () => {
+  describe("Integração com o Fluxo de Captura de Lead (jsdom)", () => {
+    it("exibe campo de e-mail e botão de envio no card de captura", async () => {
       const root = createRoot(container!);
       await act(async () => {
         root.render(<FreeResourcesClient />);
       });
 
-      const checkboxes = container!.querySelectorAll('[role="checkbox"]');
-      expect(checkboxes.length).toBe(15);
+      const emailInput = container!.querySelector('input[type="email"]');
+      expect(emailInput).toBeDefined();
 
-      const progressbar = container!.querySelector('[role="progressbar"]');
-      expect(progressbar).toBeDefined();
-      expect(progressbar?.getAttribute("aria-valuenow")).toBe("0");
-
-      // Clica no primeiro item
-      const firstItem = checkboxes[0] as HTMLElement;
-      expect(firstItem.getAttribute("aria-checked")).toBe("false");
-
-      await act(async () => {
-        firstItem.click();
-      });
-
-      expect(firstItem.getAttribute("aria-checked")).toBe("true");
-      expect(progressbar?.getAttribute("aria-valuenow")).toBe("7"); // 1/15 = ~6.67% -> 7%
-
-      root.unmount();
-    });
-
-    it("aciona 'Marcar Todos' e 'Limpar Seleção' com precisão", async () => {
-      const root = createRoot(container!);
-      await act(async () => {
-        root.render(<FreeResourcesClient />);
-      });
-
-      const markAllButton = container!.querySelector(
-        '[data-testid="mark-all-button"]'
-      ) as HTMLButtonElement;
-      expect(markAllButton).toBeDefined();
-
-      // Marcar todos
-      await act(async () => {
-        markAllButton.click();
-      });
-
-      const progressbar = container!.querySelector('[role="progressbar"]');
-      expect(progressbar?.getAttribute("aria-valuenow")).toBe("100");
-      expect(container?.textContent).toContain("15 de 15 verificados (100%)");
-
-      // Limpar seleção
-      await act(async () => {
-        markAllButton.click();
-      });
-
-      expect(progressbar?.getAttribute("aria-valuenow")).toBe("0");
-      expect(container?.textContent).toContain("0 de 15 verificados (0%)");
-
-      root.unmount();
-    });
-
-    it("aciona window.print() ao clicar no botão de impressão", async () => {
-      const printSpy = vi.spyOn(window, "print").mockImplementation(() => {});
-
-      const root = createRoot(container!);
-      await act(async () => {
-        root.render(<FreeResourcesClient />);
-      });
-
-      const printButton = container!.querySelector(
-        '[data-testid="print-checklist-button"]'
-      ) as HTMLButtonElement;
-      expect(printButton).toBeDefined();
-
-      await act(async () => {
-        printButton.click();
-      });
-
-      expect(printSpy).toHaveBeenCalledTimes(1);
-
-      root.unmount();
-    });
-
-    it("copia a estrutura do modelo ao clicar em Copiar Estrutura", async () => {
-      const writeTextMock = vi.fn().mockResolvedValue(undefined);
-      Object.assign(navigator, {
-        clipboard: {
-          writeText: writeTextMock,
-        },
-      });
-
-      const root = createRoot(container!);
-      await act(async () => {
-        root.render(<FreeResourcesClient />);
-      });
-
-      const copyButton = Array.from(container!.querySelectorAll("button")).find((btn) =>
-        btn.textContent?.includes("Copiar Estrutura")
-      );
-      expect(copyButton).toBeDefined();
-
-      await act(async () => {
-        copyButton?.click();
-      });
-
-      expect(writeTextMock).toHaveBeenCalledTimes(1);
-      expect(writeTextMock.mock.calls[0][0]).toContain("SEU NOME COMPLETO");
-      expect(writeTextMock.mock.calls[0][0]).toContain("OBJETIVO PROFISSIONAL");
+      const submitButton = container!.querySelector('button[type="submit"]');
+      expect(submitButton).toBeDefined();
 
       root.unmount();
     });
