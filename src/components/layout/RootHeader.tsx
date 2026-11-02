@@ -9,9 +9,7 @@ import { useSafeTranslation } from "@/hooks/useSafeTranslation";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
 import type { RouteUiLanguage } from "@/lib/seo/route-locale";
 import dynamic from "next/dynamic";
-import BlogMegaMenu from "@/components/layout/BlogMegaMenu";
-import { BLOG_NAVIGATION } from "@/lib/editorial/navigation";
-import { getBlogBreadcrumb, getBlogPostBySlug } from "@/lib/seo/blog";
+import { MAIN_NAV_LINKS, MOBILE_DRAWER_LINKS } from "@/lib/editorial/navigation";
 
 const SearchOverlay = dynamic(() => import("@/components/editorial/SearchOverlay"), { ssr: false });
 
@@ -24,12 +22,6 @@ const COLORS = {
   footerBg: "var(--footer-bg)",
   footerText: "var(--footer-text)",
 } as const;
-
-/* ─── Nav Links ─── */
-interface NavLink {
-  href: string;
-  label: string;
-}
 
 export interface RootHeaderProps {
   /** Optional variant preserved for API compatibility across routes. */
@@ -45,50 +37,6 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
 
   const homeHref = getInstitutionalRoutePath("home", routeLocale);
   const normalizedPath = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
-  const currentBlogPost = normalizedPath.startsWith("/blog/")
-    ? getBlogPostBySlug("pt-BR", normalizedPath.slice("/blog/".length))
-    : undefined;
-  const isBlogRoot = normalizedPath === "/blog";
-  const isPortalHome = normalizedPath === "/";
-
-  const activeBlogHref = isPortalHome
-    ? "/"
-    : isBlogRoot
-      ? "/blog"
-      : normalizedPath.startsWith("/blog/")
-        ? currentBlogPost
-          ? getBlogBreadcrumb(currentBlogPost).href
-          : normalizedPath
-        : normalizedPath;
-
-  const quickLinks: NavLink[] = [
-    { href: "/blog", label: "Blog" },
-    { href: getInstitutionalRoutePath("ajuda", routeLocale), label: "Ajuda" },
-    { href: "/contato-redacao", label: "Contato" },
-  ];
-
-  /* Drawer sections for mobile (Editorial sidebar) */
-  const drawerSections: { title?: string; links: NavLink[] }[] = [
-    {
-      title: "Categorias Editoriais",
-      links: [
-        { href: "/", label: "Início" },
-        { href: "/blog", label: "Blog" },
-        ...BLOG_NAVIGATION.map(({ href, label }) => ({ href, label })),
-      ],
-    },
-    {
-      title: "Institucional & Redação",
-      links: [
-        { href: getInstitutionalRoutePath("ajuda", routeLocale), label: "Ajuda" },
-        { href: "/contato-redacao", label: "Contato da Redação" },
-        { href: "/politica-editorial", label: "Política Editorial" },
-        { href: "/politica-de-correcoes", label: "Política de Correções" },
-        { href: getInstitutionalRoutePath("termos", routeLocale), label: "Termos de Uso" },
-        { href: getInstitutionalRoutePath("privacidade", routeLocale), label: "Privacidade" },
-      ],
-    },
-  ];
 
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
@@ -111,7 +59,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           <div className="flex items-center gap-3">
             <button
               onClick={() => setDrawerOpen(!drawerOpen)}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded p-2 transition-colors hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 md:hidden"
+              className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-lg p-2 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 md:hidden"
               aria-label={drawerOpen ? t("header.closeMenu") : t("header.openMenu")}
               aria-expanded={drawerOpen}
               style={{ color: COLORS.headerText }}
@@ -129,37 +77,45 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
             </Link>
           </div>
 
-          {/* Center / Right-Center: Search trigger */}
-          <div className="flex flex-1 items-center justify-end md:justify-center px-4">
+          {/* Center: Direct Navigation Links (Desktop) */}
+          <nav className="hidden items-center gap-1 lg:gap-2 md:flex" aria-label="Navegação principal">
+            {MAIN_NAV_LINKS.map((link) => {
+              const isActive =
+                link.href === "/"
+                  ? normalizedPath === "/"
+                  : normalizedPath.startsWith(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm sm:text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+                    isActive
+                      ? "text-white font-semibold bg-white/15"
+                      : "text-white/85 hover:text-white hover:bg-white/10"
+                  }`}
+                  style={{ color: COLORS.headerText }}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right: Search trigger */}
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex h-9 w-40 sm:w-60 md:w-80 cursor-pointer items-center justify-between rounded-full border border-white/20 bg-white/10 px-3.5 text-left text-xs sm:text-[13px] text-white/80 transition-all hover:border-white/35 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              className="flex min-h-[44px] h-10 w-36 sm:w-56 md:w-64 cursor-pointer items-center justify-between rounded-full border border-white/20 bg-white/10 px-3.5 text-left text-xs sm:text-sm text-white/80 transition-all hover:border-white/35 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
               style={{ color: COLORS.headerText }}
               aria-label="Buscar artigos, guias e tópicos"
             >
-              <span className="truncate opacity-80">Buscar artigos e guias...</span>
+              <span className="truncate opacity-80">Buscar artigos...</span>
               <Search className="h-4 w-4 shrink-0 opacity-70" aria-hidden="true" />
             </button>
           </div>
-
-          {/* Right: Quick Links */}
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Navegação rápida">
-            {quickLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="rounded px-3 py-1.5 text-[13px] font-medium transition-colors hover:bg-white/10"
-                style={{ color: COLORS.headerText }}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
         </div>
-
-        {/* Categories Bar (Ubiquitous 5 Hubs) */}
-        <BlogMegaMenu sections={BLOG_NAVIGATION} activeHref={activeBlogHref} />
       </header>
 
       {/* ─── Mobile Drawer Overlay ─── */}
@@ -180,7 +136,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           <Logo variant="applin" locale={routeLocale} className="h-7 w-auto" style={{ color: COLORS.headerText }} />
           <button
             onClick={closeDrawer}
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded p-2 transition-colors hover:bg-white/10"
+            className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-lg p-2 transition-colors hover:bg-white/10"
             aria-label={t("header.closeMenu")}
             style={{ color: COLORS.headerText }}
           >
@@ -196,41 +152,43 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
               closeDrawer();
               setSearchOpen(true);
             }}
-            className="flex min-h-[44px] w-full items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-left transition-colors hover:bg-white/15"
+            className="flex min-h-[48px] w-full items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2.5 text-left transition-colors hover:bg-white/15"
             style={{ color: COLORS.headerText }}
           >
             <Search className="h-4 w-4 opacity-70" aria-hidden="true" />
-            <span className="text-sm opacity-80">Buscar artigos e guias...</span>
+            <span className="text-sm sm:text-base opacity-80">Buscar artigos e guias...</span>
           </button>
         </div>
 
-        {/* Drawer Sections */}
-        <nav className="flex-1 space-y-6 px-4 py-4">
-          {drawerSections.map((section, i) => (
-            <div key={i}>
-              {section.title && (
-                <h3 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-white/40">
-                  {section.title}
-                </h3>
-              )}
-              <ul className="space-y-1">
-                {section.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      onClick={closeDrawer}
-                      aria-current={activeBlogHref === link.href ? "page" : undefined}
-                      className={`flex min-h-[44px] items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors hover:bg-white/10 ${activeBlogHref === link.href ? "bg-white/10" : ""}`}
-                      style={{ color: COLORS.headerText }}
-                    >
-                      {link.label}
-                      <ChevronRight className="h-4 w-4 text-white/30" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        {/* Drawer Direct Links */}
+        <nav className="flex-1 space-y-1 px-4 py-4" aria-label="Navegação móvel">
+          <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-white/50 px-2">
+            Navegação
+          </h3>
+          <ul className="space-y-1">
+            {MOBILE_DRAWER_LINKS.map((link) => {
+              const isActive =
+                link.href === "/"
+                  ? normalizedPath === "/"
+                  : normalizedPath.startsWith(link.href);
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={closeDrawer}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex min-h-[48px] items-center justify-between rounded-xl px-3.5 py-3 text-base font-medium transition-colors hover:bg-white/10 ${
+                      isActive ? "bg-white/15 font-semibold text-white" : "text-white/85"
+                    }`}
+                    style={{ color: COLORS.headerText }}
+                  >
+                    <span>{link.label}</span>
+                    <ChevronRight className="h-4 w-4 text-white/40" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
       </aside>
 

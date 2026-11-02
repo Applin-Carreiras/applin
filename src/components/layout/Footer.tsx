@@ -70,21 +70,10 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
 
   const columns: FooterColumn[] = [
     {
-      title: "Categorias",
-      links: [
-        { label: "Currículo", href: "/blog/curriculo" },
-        { label: "Carreira", href: "/blog/carreira" },
-        { label: "Emprego", href: "/blog/emprego" },
-        { label: "Profissões", href: "/blog/profissoes" },
-        { label: "Mercado de Trabalho", href: "/blog/mercado-de-trabalho" },
-      ],
-    },
-    {
       title: "Editorial",
       links: [
         { label: "Início", href: "/" },
         { label: "Blog", href: "/blog" },
-        { label: "Guia de Currículo ATS", href: "/blog/curriculo-ats-o-que-e" },
         { label: "Modelos e Recursos Gratuitos", href: "/recursos-gratuitos" },
         { label: "Política Editorial", href: "/politica-editorial" },
       ],
@@ -95,13 +84,6 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
         { label: "Central de Ajuda", href: helpHref },
         { label: "Contato da Redação", href: "/contato-redacao" },
         { label: "Política de Correções", href: "/politica-de-correcoes" },
-      ],
-    },
-    {
-      title: "Legal",
-      links: [
-        { label: "Termos de Uso", href: termsHref },
-        { label: "Política de Privacidade", href: privacyHref },
       ],
     },
   ];
@@ -116,9 +98,9 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
 
   return (
     <footer style={{ backgroundColor: COLORS.footerBg, color: COLORS.footerText }}>
-      {/* ─── Columns Grid ─── */}
+      {/* ─── Columns Grid (2 Clean Columns: Editorial & Redação) ─── */}
       <div className="mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 max-w-2xl">
           {columns.map((col) => (
             <div key={col.title}>
               <h3
@@ -161,7 +143,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
         </div>
       </div>
 
-      {/* ─── Bottom Bar (logo + social icons + copyright) ─── */}
+      {/* ─── Bottom Bar (logo + social icons + legal links + copyright) ─── */}
       <div
         className="border-t"
         style={{ borderColor: COLORS.footerBorder }}
@@ -192,10 +174,21 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
             ))}
           </div>
 
-          {/* Copyright */}
-          <p className="text-xs text-center md:text-right" style={{ color: COLORS.footerMuted }}>
-            {t("footer.rights")}
-          </p>
+          {/* Legal Links & Copyright */}
+          <div className="flex flex-col items-center md:items-end gap-1.5 text-xs" style={{ color: COLORS.footerMuted }}>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link href={termsHref} className="hover:underline" style={{ color: COLORS.footerMuted }}>
+                Termos de Uso
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link href={privacyHref} className="hover:underline" style={{ color: COLORS.footerMuted }}>
+                Política de Privacidade
+              </Link>
+            </div>
+            <p className="text-xs text-center md:text-right" style={{ color: COLORS.footerMuted }}>
+              {t("footer.rights")}
+            </p>
+          </div>
         </div>
 
         {/* Editorial transparency disclosure */}
