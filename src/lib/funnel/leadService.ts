@@ -1,6 +1,6 @@
 /**
  * Client service para captura, enriquecimento progressivo e telemetria de leads no Applin.
- * Integrado à API pública (/v1/products/applin/leads) com resiliência offline para redes móveis 3G/4G.
+ * Integrado à API pública (/api/leads) com resiliência offline para redes móveis 3G/4G.
  */
 
 export const APPLIN_LEAD_ASSETS = {

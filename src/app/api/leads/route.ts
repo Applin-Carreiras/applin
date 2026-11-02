@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const backendUrl = `${getLeadBackendUrl()}/v1/products/applin/leads`;
+    const backendUrl = `${getLeadBackendUrl()}/api/leads`;
     const headers = buildLeadBackendHeaders(request.headers);
 
     const backendResponse = await fetch(backendUrl, {

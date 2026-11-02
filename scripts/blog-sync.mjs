@@ -64,14 +64,13 @@ async function listArticlesFromApi() {
   }
 
   try {
-    const listRes = await fetch(`${apiUrl}/v1/products/applin/blog/articles`, {
-      method: 'POST',
+    const listRes = await fetch(`${apiUrl}/api/editorial/articles?limit=100&status=published`, {
+      method: 'GET',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${apiKey}`,
         'x-workspace-id': workspaceId,
       },
-      body: JSON.stringify({ limit: 100, status: 'published' }),
     });
 
     if (!listRes.ok) {
@@ -87,14 +86,13 @@ async function listArticlesFromApi() {
 
     const manifests = [];
     for (const item of articles) {
-      const detailRes = await fetch(`${apiUrl}/v1/products/applin/blog/articles`, {
-        method: 'POST',
+      const detailRes = await fetch(`${apiUrl}/api/editorial/articles?slug=${encodeURIComponent(item.slug)}`, {
+        method: 'GET',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${apiKey}`,
           'x-workspace-id': workspaceId,
         },
-        body: JSON.stringify({ slugOrId: item.slug }),
       });
 
       if (!detailRes.ok) continue;

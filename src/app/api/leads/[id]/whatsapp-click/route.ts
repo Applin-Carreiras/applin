@@ -25,7 +25,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
       }
     }
 
-    const backendUrl = `${getLeadBackendUrl()}/v1/products/applin/leads/${encodeURIComponent(id)}/whatsapp-click`;
+    const backendUrl = `${getLeadBackendUrl()}/api/leads/${encodeURIComponent(id)}/whatsapp-click`;
     const headers = buildLeadBackendHeaders(request.headers);
 
     const backendResponse = await fetch(backendUrl, {

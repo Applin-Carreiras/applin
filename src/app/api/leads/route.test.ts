@@ -81,7 +81,7 @@ describe("Leads Proxy Route Handlers", () => {
       expect(data.leadId).toBe("lead-uuid-1");
 
       expect(global.fetch).toHaveBeenCalledWith(
-        "https://api.test.tech/v1/products/applin/leads",
+        "https://api.test.tech/api/leads",
         expect.objectContaining({
           method: "POST",
           headers: expect.objectContaining({
@@ -140,7 +140,7 @@ describe("Leads Proxy Route Handlers", () => {
       expect(res.status).toBe(200);
 
       expect(global.fetch).toHaveBeenCalledWith(
-        "https://api.test.tech/v1/products/applin/leads/lead-uuid-1/enrich",
+        "https://api.test.tech/api/leads/lead-uuid-1/enrich",
         expect.objectContaining({
           method: "PATCH",
           headers: expect.objectContaining({
@@ -171,7 +171,7 @@ describe("Leads Proxy Route Handlers", () => {
       expect(res.status).toBe(200);
 
       expect(global.fetch).toHaveBeenCalledWith(
-        "https://api.test.tech/v1/products/applin/leads/lead-uuid-1/whatsapp-click",
+        "https://api.test.tech/api/leads/lead-uuid-1/whatsapp-click",
         expect.objectContaining({
           method: "POST",
           headers: expect.objectContaining({
