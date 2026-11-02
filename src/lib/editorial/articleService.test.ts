@@ -72,7 +72,7 @@ describe("articleService - Local Fast-Path & Remote Fallback", () => {
     expect(resolved?.blocks.length).toBeGreaterThan(0);
     expect(resolved?.tocItems.length).toBeGreaterThan(0);
     expect(global.fetch).toHaveBeenCalledWith(
-      expect.stringContaining("/v1/products/applin/blog/articles"),
+      expect.stringContaining("/api/editorial/articles"),
       expect.objectContaining({
         headers: expect.objectContaining({
           Authorization: "Bearer pk_test_key_123",

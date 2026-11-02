@@ -118,18 +118,17 @@ export async function fetchRemoteArticlesList(options?: {
   try {
     const headers = buildApiHeaders();
 
+    const url = new URL(`${apiBaseUrl}/api/editorial/articles`);
+    if (options?.limit) url.searchParams.set("limit", String(options.limit));
+    if (options?.status) url.searchParams.set("status", options.status);
+    if (options?.cluster) url.searchParams.set("cluster", options.cluster);
+    if (options?.category) url.searchParams.set("category", options.category);
+    if (options?.type) url.searchParams.set("type", options.type);
+
     const fetchOptions: RequestInit = {
-      method: "POST",
+      method: "GET",
       headers,
       signal: AbortSignal.timeout(3500),
-      body: JSON.stringify({
-        limit: options?.limit ?? 200,
-        offset: options?.offset ?? 0,
-        cluster: options?.cluster,
-        category: options?.category,
-        status: options?.status ?? "published",
-        type: options?.type,
-      }),
       ...(options?.skipCache
         ? { cache: "no-store" as RequestCache }
         : {
@@ -144,10 +143,7 @@ export async function fetchRemoteArticlesList(options?: {
           }),
     };
 
-    const res = await fetch(
-      `${apiBaseUrl}/v1/products/applin/blog/articles`,
-      fetchOptions
-    );
+    const res = await fetch(url.toString(), fetchOptions);
 
     if (!res.ok) return [];
 
@@ -445,10 +441,9 @@ export const fetchRemoteArticleData = cache(
     const headers = buildApiHeaders();
 
     const fetchOptions: RequestInit = {
-      method: "POST",
+      method: "GET",
       headers,
       signal: AbortSignal.timeout(3500),
-      body: JSON.stringify({ slugOrId }),
       ...(options?.skipCache
         ? { cache: "no-store" as RequestCache }
         : {
@@ -464,7 +459,7 @@ export const fetchRemoteArticleData = cache(
     };
 
     const res = await fetch(
-      `${apiBaseUrl}/v1/products/applin/blog/articles`,
+      `${apiBaseUrl}/api/editorial/articles?slug=${encodeURIComponent(slugOrId)}`,
       fetchOptions
     );
 
@@ -650,7 +645,7 @@ export async function publishRemoteArticle(
   try {
     const headers = buildApiHeaders();
     const res = await fetch(
-      `${apiBaseUrl}/v1/products/applin/blog/articles/${encodeURIComponent(articleId)}/publish`,
+      `${apiBaseUrl}/api/editorial/articles/${encodeURIComponent(articleId)}/publish`,
       {
         method: "POST",
         headers,

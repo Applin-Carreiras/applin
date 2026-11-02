@@ -39,7 +39,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
       // Se não encontrou no Dynamo, tenta fallback remoto se URL configurada
     }
 
-    const backendUrl = `${getLeadBackendUrl()}/v1/products/applin/leads/${encodeURIComponent(id)}/enrich`;
+    const backendUrl = `${getLeadBackendUrl()}/api/leads/${encodeURIComponent(id)}/enrich`;
     const headers = buildLeadBackendHeaders(request.headers);
 
     const backendResponse = await fetch(backendUrl, {
