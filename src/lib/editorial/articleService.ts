@@ -188,8 +188,8 @@ export function mapRemoteListItemToBlogPost(
     searchIntent: localFallback?.searchIntent || "informational",
     primaryQuestion: localFallback?.primaryQuestion || item.title,
     locale: "pt-BR",
-    commercialTarget: localFallback?.commercialTarget || "/servicos",
-    recommendedOn: localFallback?.recommendedOn || ["/servicos"],
+    commercialTarget: localFallback?.commercialTarget ?? null,
+    recommendedOn: localFallback?.recommendedOn ?? [],
     relatedArticleIds: localFallback?.relatedArticleIds || [],
     publishedAt,
     updatedAt,
@@ -519,7 +519,7 @@ function mapRemotePayloadToBlogPost(
   const sources = meta.sources || localFallback?.sources;
   const faq = meta.faq || localFallback?.faq;
   const media = meta.media || localFallback?.media;
-  const commercialTarget = (meta.commercialTarget || localFallback?.commercialTarget || "/servicos") as BlogCommercialTarget;
+  const commercialTarget = (meta.commercialTarget ?? localFallback?.commercialTarget ?? null) as BlogCommercialTarget;
   const searchIntent = (meta.searchIntent || localFallback?.searchIntent || "informational") as BlogSearchIntent;
 
   let blocks: EditorialBlock[] = [];
@@ -545,7 +545,7 @@ function mapRemotePayloadToBlogPost(
     primaryQuestion,
     locale,
     commercialTarget,
-    recommendedOn: (meta.recommendedOn as BlogCommercialTarget[]) || localFallback?.recommendedOn || ["/servicos"],
+    recommendedOn: (meta.recommendedOn as BlogCommercialTarget[]) || localFallback?.recommendedOn || [],
     relatedArticleIds,
     publishedAt,
     updatedAt,

@@ -123,10 +123,8 @@ async function listArticlesFromApi() {
           ...(a.parentPillarId ? { parentPillarId: a.parentPillarId } : {}),
           targetMarket: 'BR',
         },
-        commercialTarget: a.commercialTarget || '/servicos',
-        recommendedOn: Array.isArray(a.recommendedOn) && a.recommendedOn.length > 0
-          ? a.recommendedOn
-          : ['/servicos'],
+        commercialTarget: a.commercialTarget ?? null,
+        recommendedOn: Array.isArray(a.recommendedOn) ? a.recommendedOn.filter((r) => r && r !== '/servicos') : [],
         ...(a.persona ? { persona: a.persona } : {}),
         relatedArticleIds: Array.isArray(a.relatedArticleIds) ? a.relatedArticleIds : [],
         publishedAt: a.publishedAt || new Date().toISOString(),

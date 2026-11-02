@@ -82,8 +82,8 @@ export interface EditorialArticleManifest {
   cluster: BlogCluster;
   searchIntent: BlogSearchIntent;
   primaryQuestion: string;
-  commercialTarget: BlogCommercialTarget;
-  recommendedOn: readonly BlogCommercialTarget[];
+  commercialTarget?: BlogCommercialTarget | null;
+  recommendedOn?: readonly BlogCommercialTarget[];
   relatedArticleIds: readonly string[];
   publishedAt?: string;
   updatedAt: string;
