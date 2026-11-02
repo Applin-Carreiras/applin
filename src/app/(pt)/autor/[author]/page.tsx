@@ -15,18 +15,19 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   const dynamicAuthors = getBlogAuthors().map((author) => ({ author: getBlogAuthorSlug(author) }));
   const registeredAuthors = EDITORIAL_AUTHORS.map((author) => ({ author: author.slug }));
-  const uniqueSlugs = [...new Set([...dynamicAuthors, ...registeredAuthors].map((item) => item.author))];
+  const uniqueSlugs = [...new Set([...dynamicAuthors, ...registeredAuthors].map((item) => item.author))]
+    .filter((slug) => slug !== "genildo-burgos");
   return uniqueSlugs.map((author) => ({ author }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ author: string }> }): Promise<Metadata> {
   const { author } = await params;
-  const isEditorialTeam = author === "equipe-editorial-applin";
+  const isEditorialTeam = author === "equipe-editorial-applin" || author === "applin-editorial";
   const entity = resolveAuthorEntity(author);
-  const posts = getBlogPostsByAuthor(author);
+  const posts = isEditorialTeam ? getPublishedBlogPosts("pt-BR") : getBlogPostsByAuthor(author);
   const canonical = `${BLOG_SITE_URL}/autor/${entity.slug}`;
   const title = isEditorialTeam
-    ? "Equipe Editorial Applin | Autoria"
+    ? "Applin Editorial | Autoria | Blog Applin"
     : `${entity.name} | Autoria | Blog Applin`;
   const description =
     entity.metaDescription ||
@@ -55,7 +56,7 @@ export async function generateMetadata({ params }: { params: Promise<{ author: s
 
 export default async function BlogAuthorPage({ params }: { params: Promise<{ author: string }> }) {
   const { author } = await params;
-  const isEditorialTeam = author === "equipe-editorial-applin";
+  const isEditorialTeam = author === "equipe-editorial-applin" || author === "applin-editorial";
   const entity = resolveAuthorEntity(author);
   const livePosts = await fetchLiveEditorialPosts();
   const posts = isEditorialTeam

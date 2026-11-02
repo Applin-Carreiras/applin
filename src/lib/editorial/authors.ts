@@ -17,28 +17,31 @@ const SITE_URL = "https://applin.com.br";
 
 export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
   {
-    id: "genildo-burgos",
-    slug: "genildo-burgos",
-    name: "Genildo Burgos",
-    type: "Person",
-    jobTitle: "Especialista em Sistemas ATS e Recrutamento Corporativo",
-    bio: "Especialista em tecnologia de recrutamento, análise de algoritmos ATS (Gupy, Kenoby, Workable) e fundador do Applin. Com mais de 8 anos de experiência em engenharia de software e processos de triagem automatizada, lidera a pesquisa editorial e a formulação de guias práticos para aprovação de candidatos no mercado formal.",
-    metaDescription: "Artigos e guias de Genildo Burgos sobre tecnologia de recrutamento, sistemas ATS e estratégias comprovadas para criar currículos aprovados no mercado.",
-    shortBio: "Criador do Applin e especialista em tecnologia de recrutamento e sistemas ATS.",
-    image: "/testimonials/prova-applin/Genildo-Burgos-Analista-De-Automacao.png",
+    id: "applin-editorial",
+    slug: "applin-editorial",
+    name: "Applin Editorial",
+    type: "Organization",
+    jobTitle: "Redação e Núcleo de Pesquisa em Empregabilidade",
+    bio: "A equipe editorial do Applin é composta por pesquisadores e analistas dedicados à apuração factual e produção independente de guias práticos sobre empregabilidade, tecnologia ATS e mercado de trabalho no Brasil. Nossos materiais são fundamentados em dados públicos e normas do Ministério do Trabalho e Emprego (MTE) e passam por revisão humana rigorosa.",
+    metaDescription: "Guias práticos, tutoriais de currículo para sistemas ATS e análises do mercado de trabalho elaborados pela equipe editorial especializada do Applin.",
+    shortBio: "Redação do Applin especializada em carreira, sistemas ATS e mercado de trabalho.",
+    image: "/images/logo-full.png",
     sameAs: [
-      "https://www.linkedin.com/in/genildoburgos",
-      "https://github.com/genildoburgos",
+      "https://applin.com.br",
+      "https://applin.com.br/politica-editorial",
+      "https://applin.com.br/politica-de-correcoes",
+      "https://www.linkedin.com/company/applin-ia",
     ],
     knowsAbout: [
-      "Recrutamento e Seleção",
-      "Processos Seletivos",
-      "Triagem de Currículos e ATS",
-      "Tecnologia e Engenharia de Software",
+      "Currículo e ATS",
+      "Empregabilidade e Carreira",
+      "Mercado de Trabalho no Brasil",
+      "Checagem Factual e E-E-A-T",
     ],
     socialLinks: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/genildoburgos" },
-      { label: "GitHub", href: "https://github.com/genildoburgos" },
+      { label: "Política Editorial", href: "https://applin.com.br/politica-editorial" },
+      { label: "Política de Correções", href: "https://applin.com.br/politica-de-correcoes" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/applin-ia" },
     ],
   },
   {
@@ -110,34 +113,6 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/paula-andreza-carreiras" },
     ],
   },
-  {
-    id: "equipe-editorial-applin",
-    slug: "equipe-editorial-applin",
-    name: "Equipe Editorial Applin",
-    type: "Organization",
-    jobTitle: "Núcleo de Curadoria e Checagem Editorial",
-    bio: "O Núcleo Editorial do Applin é composto por pesquisadores, revisores e analistas dedicados à apuração factual e produção independente de guias práticos sobre empregabilidade, tecnologia ATS e mercado de trabalho no Brasil. Nossos materiais são fundamentados em dados públicos e normas do Ministério do Trabalho e Emprego (MTE) e passam por revisão humana obrigatória.",
-    metaDescription: "Guias práticos, tutoriais de formatação de currículo e análises de mercado elaborados pelo Núcleo Editorial do Applin.",
-    shortBio: "Núcleo editorial especializado em carreira, sistemas ATS e diretrizes de empregabilidade.",
-    image: "/images/logo-full.png",
-    sameAs: [
-      "https://applin.com.br",
-      "https://applin.com.br/politica-editorial",
-      "https://applin.com.br/politica-de-correcoes",
-      "https://www.linkedin.com/company/applin-ia",
-    ],
-    knowsAbout: [
-      "Currículo e ATS",
-      "Empregabilidade e Carreira",
-      "Mercado de Trabalho no Brasil",
-      "Checagem Factual e E-E-A-T",
-    ],
-    socialLinks: [
-      { label: "Política Editorial", href: "https://applin.com.br/politica-editorial" },
-      { label: "Política de Correções", href: "https://applin.com.br/politica-de-correcoes" },
-      { label: "LinkedIn", href: "https://www.linkedin.com/company/applin-ia" },
-    ],
-  },
 ] as const;
 
 export const EDITORIAL_AUTHORS_BY_SLUG: Readonly<Record<string, EditorialAuthorEntity>> =
@@ -149,13 +124,24 @@ export const DEFAULT_AUTHOR = EDITORIAL_AUTHORS[0];
  * Normaliza uma string de nome em slug URL-friendly
  */
 export function normalizeAuthorSlug(rawName: string): string {
-  return rawName
+  const slug = rawName
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+
+  if (
+    slug === "genildo-burgos" ||
+    slug === "equipe-editorial-applin" ||
+    slug === "equipe-editorial" ||
+    slug === "redacao-applin" ||
+    slug === "redacao"
+  ) {
+    return "applin-editorial";
+  }
+  return slug;
 }
 
 /**
@@ -165,6 +151,17 @@ export function resolveAuthorEntity(authorNameOrSlug?: string | null): Editorial
   if (!authorNameOrSlug) return DEFAULT_AUTHOR;
 
   const normalized = normalizeAuthorSlug(authorNameOrSlug);
+  if (
+    normalized === "applin-editorial" ||
+    normalized === "genildo-burgos" ||
+    normalized === "equipe-editorial-applin" ||
+    normalized === "equipe-editorial" ||
+    normalized === "redacao-applin" ||
+    normalized === "redacao"
+  ) {
+    return EDITORIAL_AUTHORS[0];
+  }
+
   if (EDITORIAL_AUTHORS_BY_SLUG[normalized]) {
     return EDITORIAL_AUTHORS_BY_SLUG[normalized];
   }
@@ -183,11 +180,11 @@ export function resolveAuthorEntity(authorNameOrSlug?: string | null): Editorial
     id: normalized || "autor",
     slug: normalized || "autor",
     name: safeName,
-    type: "Person",
-    jobTitle: "Especialista em Carreira e Empregabilidade",
-    bio: `Especialista em carreira e mercado de trabalho. Produz análises e orientações práticas para candidatos e profissionais no Blog Applin.`,
+    type: "Organization",
+    jobTitle: "Redação e Núcleo de Pesquisa em Empregabilidade",
+    bio: `Equipe editorial especializada em carreira e mercado de trabalho. Produz análises e orientações práticas para candidatos e profissionais no Blog Applin.`,
     metaDescription: `Confira todos os artigos e guias práticos publicados por ${safeName} no Blog Applin sobre currículo, carreira e empregabilidade no mercado.`,
-    shortBio: `Especialista em carreira no Blog Applin.`,
+    shortBio: `Redação especializada do Blog Applin.`,
     image: `${SITE_URL}/images/logo-full.png`,
     sameAs: [`${SITE_URL}/autor/${normalized}`],
     knowsAbout: ["Currículo", "Carreira", "Empregabilidade"],

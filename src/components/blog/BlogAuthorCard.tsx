@@ -11,7 +11,7 @@ interface BlogAuthorCardProps {
 }
 
 export default function BlogAuthorCard({
-  authorName = "Genildo Burgos",
+  authorName = "Applin Editorial",
   locale,
   compact = false,
 }: BlogAuthorCardProps) {
