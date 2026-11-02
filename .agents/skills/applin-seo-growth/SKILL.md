@@ -118,6 +118,7 @@ Todo conteúdo editorial segue os contratos do Applin (`src/lib/editorial/` e `s
 * No mínimo 5 links internos contextuais inseridos no corpo do texto de artigos correlatos já existentes.
 * Bloqueio rigoroso de jargões de IA proibidos no linter (`scripts/validate-blog-articles.mjs` - `BANNED_AI_PATTERNS`).
 * Schema.org padronizado (`StructuredData.tsx`): `Article`, `BreadcrumbList`, `FAQPage`, `HowTo`.
+* Busca e Navegação: Toda funcionalidade de pesquisa (`SearchOverlay.tsx`, `/busca` e `searchArticles.ts`) DEVE filtrar estritamente por `status === "published"`, impedindo o vazamento de artigos arquivados ou podados para os usuários.
 
 #### 2. O DIFF GATE (Proteção de Componentes):
 Ao atualizar qualquer página existente, o agente deve garantir:
@@ -131,15 +132,24 @@ Ao atualizar qualquer página existente, o agente deve garantir:
   - No fluxo orgânico contínuo: 2 a 3 publicações semanais com consistência ininterrupta.
   - Cada variação de pattern deve conter dados verdadeiramente únicos (nunca mera substituição de strings de profissões).
 
-### Módulo 9: Auditoria Contínua do Existente (Podar, Reapontar e Silos)
+### Módulo 9: Auditoria Contínua do Existente (Podar, Reapontar, Consolidar e Silos)
 Tráfego rápido reside na otimização da base já indexada:
-1. **Podar (Poda Cirúrgica):**
-   - Identificar páginas com 0 cliques e < 50 impressões nos últimos 90 dias via `gsc:content_decay`.
-   - *Veto por Código:* Páginas com mais de 600 palavras NUNCA podem ser excluídas automaticamente; encaminhar para consolidação ou redirecionamento 301.
-2. **Reapontar (Repointing via GSC):**
+1. **Podar (Poda Cirúrgica com HTTP 410 Gone):**
+   - Identificar páginas anti-persona (fora do público maduro 45+ ou tech corporativo) ou sem tração após ciclos de teste.
+   - **Protocolo de HTTP 410 (Issue #147):**
+     - O catálogo ativo é mantido em **45 artigos publicados** no nicho de trabalhadores maduros e ofícios práticos.
+     - Artigos podados são marcados no DynamoDB com `status: "archived"`, removendo-os do índice de busca, do `sitemap.xml` e da busca interna (`searchArticles`).
+     - A rota é interceptada pelo Edge Middleware (`src/middleware.ts`), emitindo status **HTTP 410 (Gone)** com `X-Robots-Tag: noindex, nofollow` e página semântica de aviso.
+2. **Consolidar (Merge & 301 Redirect - Protocolo Issue #148):**
+   - Quando o GSC (`gsc:cannibalization_check`) detectar duas ou mais URLs disputando as mesmas palavras-chave na página 2 da SERP (posições 11-25):
+     - **Definir a URL Líder:** A URL com melhor histórico de impressões/ranking ou maior intenção de conversão se torna o destino definitivo.
+     - **Diff Gate Estrito:** Todo o conteúdo de valor da URL secundária (tabelas comparativas, modelos práticos, dados salariais e FAQs exclusivas) DEVE ser transferido e incorporado na URL líder antes de descontinuar a secundária.
+     - **Redirecionamento 301 Permanente:** Cadastrar o par secundário -> líder em `next.config.ts` e `src/lib/seo/redirects.ts`. Proibido gerar chains ou loops (`npm run validate:redirects`).
+     - **Higienização de Links Internos:** Atualizar todas as âncoras e `relatedArticleIds` no DynamoDB para apontar diretamente para a URL líder.
+3. **Reapontar (Repointing via GSC):**
    - Identificar páginas nas posições 8 a 15 ganhando impressões para consultas secundárias de alta relevância via `gsc:quick_wins`.
    - Ajustar `H1`, `title`, `meta description` e a resposta rápida nos primeiros 100 caracteres (`heroAnswer`) para bater exatamente na consulta premiada pelo Google.
-3. **Silos e Hierarquia de Hubs:**
+4. **Silos e Hierarquia de Hubs:**
    - Toda página deve ter papel definido (`contentRole`: `pillar` ou `satellite`).
    - Mapear para o grafo de clusters e garantir conexão bidirecional com os 5 Hubs temáticos em `src/lib/editorial/hubs.ts`.
 

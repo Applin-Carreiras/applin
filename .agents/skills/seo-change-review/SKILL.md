@@ -35,6 +35,17 @@ Before general static analysis, inspect the specific areas where SEO regressions
    * Check diffs touching `src/components/seo/StructuredData.tsx` or editorial manifest loaders.
    * Do not drop mandatory fields: `headline`, `image`, `datePublished`, `dateModified`, `author`, `publisher`.
 
+6. **Edge Middleware & HTTP 410 Gone Verification (Issue #147):**
+   * When reviewing route pruning or descontinuations, verify that slugs are registered in `PRUNED_ARTICLE_SLUGS` in `src/middleware.ts`.
+   * Pruned URLs must return HTTP 410 Gone with `X-Robots-Tag: noindex, nofollow`.
+   * **Precedence Check:** Ensure `next.config.ts` does NOT contain conflicting 301 redirects for pruned slugs, as Next.js config redirects evaluate before middleware.
+
+7. **Consolidation & 301 Redirect Integrity (Issue #148):**
+   * Any consolidated secondary URL must have an explicit 301 permanent redirect registered in `src/lib/seo/redirects.ts` and `next.config.ts`.
+   * **Zero Redirect Chains:** A -> B -> C is strictly forbidden. Mappings must resolve directly (A -> C).
+   * **Zero Loops:** Ensure no circular rules exist (`npm run validate:redirects`).
+   * **Internal Link Health:** Internal links and `relatedArticleIds` in the catalog must be updated to link directly to the leader URL, avoiding internal 301 hops (`npm run validate:links`).
+
 ---
 
 ## 2. Review Workflow
@@ -96,3 +107,23 @@ All findings must provide:
 1. File and line number reference.
 2. The minimal code fix.
 3. The command or verification step that proves resolution.
+
+---
+
+## 5. Live Staging Validation (`dev.applin.com.br`)
+
+After pushing to the `developer` branch, test the deployed Edge on the fixed staging domain before approving the Pull Request to `main`:
+
+```bash
+# 1. Test 410 Gone with noindex header for pruned routes
+curl -I https://dev.applin.com.br/blog/<pruned-slug>
+
+# 2. Test 301 Permanent Redirect for consolidated routes
+curl -I https://dev.applin.com.br/blog/<secondary-slug>
+
+# 3. Test 200 OK and prerender headers for active routes
+curl -I https://dev.applin.com.br/blog/<leader-slug>
+
+# 4. Verify sitemap exclusion of pruned articles
+curl -s https://dev.applin.com.br/sitemap.xml | grep "<pruned-slug>"
+```
