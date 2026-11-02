@@ -45,14 +45,14 @@ const PILLAR_GUIDES: readonly PillarGuide[] = [
   },
   {
     number: "03",
-    badge: "Início de Carreira",
-    title: "Primeiro emprego: currículo sem experiência",
+    badge: "Modelo Pronto",
+    title: "Currículo simples pronto para preencher",
     summary:
-      "Como estruturar projetos escolares, cursos livres, trabalho voluntário e qualidades pessoais mesmo sem carteira assinada.",
-    slug: "curriculo-primeiro-emprego-sem-experiencia",
+      "Estrutura limpa e aprovada em sistemas ATS para baixar em PDF, organizar seus dados e enviar com rapidez.",
+    slug: "curriculo-simples-pronto",
     coverHorizontal:
-      "https://cdn.applin.com.br/blog/articles/first-job-resume/cover-horizontal.webp",
-    coverAlt: "Modelo e orientações para primeiro emprego e estágio",
+      "https://cdn.applin.com.br/blog/articles/curriculo-simples-pronto/cover-horizontal.webp",
+    coverAlt: "Modelo de currículo simples pronto para preenchimento",
     readingTime: "6 min",
   },
   {
@@ -70,14 +70,14 @@ const PILLAR_GUIDES: readonly PillarGuide[] = [
   {
     number: "05",
     badge: "Entrevistas",
-    title: "Treinar entrevistas de emprego com IA e método STAR",
+    title: "Perguntas comportamentais com método STAR",
     summary:
-      "Prompts estruturados e simulações para responder com clareza sobre situações desafiadoras, ações e resultados quantificáveis.",
-    slug: "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
+      "Respostas práticas para situações desafiadoras, liderança e trabalho em equipe estruturadas com método STAR.",
+    slug: "perguntas-comportamentais-entrevista-metodo-star",
     coverHorizontal:
-      "https://cdn.applin.com.br/blog/articles/como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego/cover-horizontal.jpg",
-    coverAlt: "Preparação para entrevistas de emprego com inteligência artificial e método STAR",
-    readingTime: "9 min",
+      "https://cdn.applin.com.br/blog/articles/perguntas-comportamentais-entrevista-metodo-star/cover-horizontal.webp",
+    coverAlt: "Como responder perguntas comportamentais na entrevista com método STAR",
+    readingTime: "8 min",
   },
 ];
 

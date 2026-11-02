@@ -340,7 +340,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
 
       const questions = faq!.mainEntity!.map((q) => q.name);
       expect(questions).toContain("Como criar currículo com IA sem inventar dados?");
-      expect(questions).toContain("Qual é a melhor IA para criar currículo compatível com ATS?");
+      expect(questions).toContain("Qual a melhor IA para fazer currículo e passar na triagem ATS?");
     });
 
     it("generates rich ImageObject with licensable metadata, dimensions and descriptive caption", () => {

@@ -8,20 +8,24 @@ const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
 const blogDir = path.join(projectRoot, 'src', 'content', 'blog');
 const outputFile = path.join(projectRoot, 'src', 'lib', 'editorial', 'registry.generated.ts');
-const envFile = path.join(projectRoot, '.env');
 const isCheckMode = process.argv.includes('--check');
 
 function loadEnvConfig() {
   const env = { ...process.env };
-  if (existsSync(envFile)) {
+  for (const file of ['.env.local', '.env']) {
+    const fullPath = path.join(projectRoot, file);
+    if (!existsSync(fullPath)) continue;
     try {
-      const content = readFileSync(envFile, 'utf8');
+      const content = readFileSync(fullPath, 'utf8');
       for (const line of content.split('\n')) {
         const trimmed = line.trim();
         if (!trimmed || trimmed.startsWith('#')) continue;
         const [k, ...v] = trimmed.split('=');
+        if (k && !process.env[k.trim()]) {
+          process.env[k.trim()] = v.join('=').trim().replace(/^["']|["']$/g, '');
+        }
         if (k && !env[k.trim()]) {
-          env[k.trim()] = v.join('=').trim();
+          env[k.trim()] = v.join('=').trim().replace(/^["']|["']$/g, '');
         }
       }
     } catch {
@@ -41,6 +45,8 @@ function loadEnvConfig() {
 
   return { apiUrl, apiKey, workspaceId };
 }
+
+loadEnvConfig();
 
 function normalizeCluster(rawCluster) {
   if (!rawCluster) return 'carreira';
@@ -123,7 +129,7 @@ async function listArticlesFromApi() {
           ...(a.parentPillarId ? { parentPillarId: a.parentPillarId } : {}),
           targetMarket: 'BR',
         },
-        commercialTarget: a.commercialTarget ?? null,
+        commercialTarget: a.commercialTarget === '/servicos' ? '/' : (a.commercialTarget ?? null),
         recommendedOn: Array.isArray(a.recommendedOn) ? a.recommendedOn.filter((r) => r && r !== '/servicos') : [],
         ...(a.persona ? { persona: a.persona } : {}),
         relatedArticleIds: Array.isArray(a.relatedArticleIds) ? a.relatedArticleIds : [],
@@ -132,7 +138,14 @@ async function listArticlesFromApi() {
         readingTime: a.readingTime || '6 min',
         authorName: a.authorName || 'Genildo Burgos',
         heroAnswer: a.heroAnswer || a.excerpt || a.description || a.title,
-        tags: Array.isArray(a.tags) ? a.tags : [],
+        tags: (Array.isArray(a.tags) && a.tags.length > 0)
+          ? a.tags
+          : [
+              normalizeCluster(a.cluster),
+              a.primaryKeyword || a.title,
+              'carreira',
+              'mercado de trabalho'
+            ].filter(Boolean),
         ...(Array.isArray(a.keyTakeaways) && a.keyTakeaways.length > 0 ? { keyTakeaways: a.keyTakeaways } : {}),
         ...(Array.isArray(a.faq) && a.faq.length > 0 ? { faq: a.faq } : {}),
         ...(Array.isArray(a.sources) && a.sources.length > 0 ? { sources: a.sources } : {}),
@@ -149,6 +162,85 @@ async function listArticlesFromApi() {
     return manifests.sort((a, b) => a.articleId.localeCompare(b.articleId, 'en'));
   } catch (err) {
     process.stdout.write(`[blog:sync] Erro ao sincronizar via API: ${err?.message || err}\n`);
+    return [];
+  }
+}
+
+async function listArticlesFromDynamoDirect() {
+  try {
+    const { getArticleFromDynamo, isDynamoConfigured } = await import('../src/lib/db/dynamo.ts');
+    if (!isDynamoConfigured()) return [];
+
+    const currentRaw = await readCurrentOutput();
+    const currentSlugs = new Set();
+    if (currentRaw) {
+      const matches = currentRaw.matchAll(/"slug":\s*"([^"]+)"/g);
+      for (const m of matches) currentSlugs.add(m[1]);
+    }
+
+    if (currentSlugs.size === 0) return [];
+
+    const manifests = [];
+    for (const slug of currentSlugs) {
+      const a = await getArticleFromDynamo(slug);
+      if (!a) continue;
+
+      const translation = {
+        slug: a.slug,
+        primaryTopicId: a.primaryTopicId || a.slug,
+        status: a.status || 'published',
+        title: a.title,
+        ...(a.seoTitle ? { seoTitle: a.seoTitle } : {}),
+        ...(a.type ? { type: a.type } : {}),
+        media: a.media || undefined,
+        description: a.description || a.title,
+        excerpt: a.excerpt || a.description || a.title,
+        category: a.category || 'Carreira & Nichos',
+        cluster: normalizeCluster(a.cluster),
+        searchIntent: a.searchIntent || 'informational',
+        primaryQuestion: a.primaryQuestion || a.title,
+        editorial: {
+          source: 'internal',
+          priority: a.contentRole === 'pillar' ? 'A' : 'B',
+          primaryKeyword: a.primaryKeyword || a.title,
+          secondaryKeywords: Array.isArray(a.secondaryKeywords) ? a.secondaryKeywords : [],
+          contentRole: a.contentRole || 'satellite',
+          ...(a.parentPillarId ? { parentPillarId: a.parentPillarId } : {}),
+          targetMarket: 'BR',
+        },
+        commercialTarget: a.commercialTarget === '/servicos' ? '/' : (a.commercialTarget ?? null),
+        recommendedOn: Array.isArray(a.recommendedOn) ? a.recommendedOn.filter((r) => r && r !== '/servicos') : [],
+        ...(a.persona ? { persona: a.persona } : {}),
+        relatedArticleIds: Array.isArray(a.relatedArticleIds) ? a.relatedArticleIds : [],
+        publishedAt: a.publishedAt || new Date().toISOString(),
+        updatedAt: a.updatedAt || a.publishedAt || new Date().toISOString(),
+        readingTime: a.readingTime || '6 min',
+        authorName: a.authorName || 'Genildo Burgos',
+        heroAnswer: a.heroAnswer || a.excerpt || a.description || a.title,
+        tags: (Array.isArray(a.tags) && a.tags.length > 0)
+          ? a.tags
+          : [
+              normalizeCluster(a.cluster),
+              a.primaryKeyword || a.title,
+              'carreira',
+              'mercado de trabalho'
+            ].filter(Boolean),
+        ...(Array.isArray(a.keyTakeaways) && a.keyTakeaways.length > 0 ? { keyTakeaways: a.keyTakeaways } : {}),
+        ...(Array.isArray(a.faq) && a.faq.length > 0 ? { faq: a.faq } : {}),
+        ...(Array.isArray(a.sources) && a.sources.length > 0 ? { sources: a.sources } : {}),
+      };
+
+      manifests.push({
+        articleId: a.articleId || a.slug,
+        translations: {
+          'pt-BR': translation,
+        },
+      });
+    }
+
+    return manifests.sort((a, b) => a.articleId.localeCompare(b.articleId, 'en'));
+  } catch (err) {
+    process.stdout.write(`[blog:sync] Erro ao sincronizar via DynamoDB: ${err?.message || err}\n`);
     return [];
   }
 }
@@ -180,6 +272,11 @@ async function listArticles() {
     if (articles.length > 0) {
       return articles.sort((a, b) => a.articleId.localeCompare(b.articleId, 'en'));
     }
+  }
+
+  const dynamoArticles = await listArticlesFromDynamoDirect();
+  if (dynamoArticles.length > 0) {
+    return dynamoArticles;
   }
 
   return await listArticlesFromApi();
@@ -214,6 +311,22 @@ async function main() {
     if (currentSource && currentSource.includes('BLOG_ARTICLES')) {
       process.stdout.write('Remote-first blog architecture active: canonical registry verified at src/lib/editorial/registry.generated.ts.\n');
       return;
+    }
+  }
+
+  const allArticleIds = new Set(articles.map((a) => a.articleId));
+  const slugToId = new Map(
+    articles
+      .map((a) => [a.translations?.['pt-BR']?.slug, a.articleId])
+      .filter(([slug]) => Boolean(slug))
+  );
+
+  for (const a of articles) {
+    const tr = a.translations?.['pt-BR'];
+    if (tr && Array.isArray(tr.relatedArticleIds)) {
+      tr.relatedArticleIds = tr.relatedArticleIds
+        .map((id) => slugToId.get(id) || id)
+        .filter((id) => allArticleIds.has(id) && id !== a.articleId);
     }
   }
 

@@ -41,9 +41,14 @@ function collectPublishedBlogSlugs() {
   const registryPath = join(root, "src", "lib", "editorial", "registry.generated.ts");
   try {
     const content = readFileSync(registryPath, "utf8");
-    const matches = content.matchAll(/"slug":\s*"([^"]+)"/g);
-    for (const match of matches) {
-      slugs.add(match[1]);
+    const articleBlocks = content.split(/\{\s*"articleId":/);
+    for (const block of articleBlocks) {
+      if (block.includes('"status": "published"') || block.includes("status: \"published\"")) {
+        const match = block.match(/"slug":\s*"([^"]+)"/);
+        if (match) {
+          slugs.add(match[1]);
+        }
+      }
     }
   } catch {
     // ignore

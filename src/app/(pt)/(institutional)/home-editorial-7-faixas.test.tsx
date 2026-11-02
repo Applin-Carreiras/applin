@@ -34,9 +34,9 @@ describe("Nova Home Editorial em 7 Faixas (Issue #98)", () => {
     expect(html).toContain("05");
     expect(html).toContain("/blog/curriculo-ats-o-que-e");
     expect(html).toContain("/blog/como-passar-na-gupy-dicas-curriculo");
-    expect(html).toContain("/blog/curriculo-primeiro-emprego-sem-experiencia");
+    expect(html).toContain("/blog/curriculo-simples-pronto");
     expect(html).toContain("/blog/curriculo-para-profissionais-acima-de-50-anos");
-    expect(html).toContain("/blog/como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego");
+    expect(html).toContain("/blog/perguntas-comportamentais-entrevista-metodo-star");
   });
 
   it("renders Faixa 4 compact news & analyses feed with link to /blog/recentes", () => {

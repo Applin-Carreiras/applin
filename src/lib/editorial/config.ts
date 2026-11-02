@@ -11,7 +11,7 @@ export const BLOG_LOCALE_CONFIG = {
 
 export type BlogLocale = "pt-BR";
 
-export type BlogArticleStatus = "draft" | "published";
+export type BlogArticleStatus = "draft" | "published" | "archived";
 export type BlogContentType = "article" | "news" | "guide";
 export const DEFAULT_BLOG_CONTENT_TYPE: BlogContentType = "article";
 export type BlogSearchIntent =

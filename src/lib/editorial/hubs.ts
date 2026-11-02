@@ -42,7 +42,11 @@ export const BLOG_HUBS: readonly BlogHub[] = [
     title: "Carreira: decisões e próximos passos profissionais",
     description: "Explore conteúdos práticos do Blog Applin para planejar mudanças de área, conquistar seu primeiro emprego, estágio e acelerar sua trajetória profissional.",
     intro: "Encontre orientações para transformar objetivos profissionais em próximos passos possíveis.",
-    shortcutArticleIds: ["first-job-resume", "career-change-resume", "junior-developer-resume"],
+    shortcutArticleIds: [
+      "curriculo-para-transicao-de-carreira",
+      "transicao-de-carreira-aos-40-anos-passo-a-passo",
+      "como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca",
+    ],
     clusters: [
       {
         id: "carreira",
@@ -188,19 +192,9 @@ export const CLUSTER_TO_HUB: Record<string, BlogHubId> = {
 };
 
 const ARTICLE_SLUG_CLUSTER_OVERRIDE: Record<string, BlogCluster> = {
-  // Carreira -> Primeiro emprego & Estágio
-  "curriculo-primeiro-emprego-sem-experiencia": "primeiro-emprego-estagio",
-  "curriculo-para-estagio-como-fazer": "primeiro-emprego-estagio",
-  "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia": "primeiro-emprego-estagio",
-  "curriculo-para-programador-junior": "primeiro-emprego-estagio",
-  "curriculo-estagio-tecnologia": "primeiro-emprego-estagio",
-
   // Carreira -> Transição de carreira
   "curriculo-para-quem-quer-mudar-de-area-profissional": "transicao-de-carreira",
   "transicao-de-carreira-aos-40-anos-passo-a-passo": "transicao-de-carreira",
-
-  // Emprego -> Processos seletivos
-  "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir": "processos-seletivos",
 
   // Profissões -> Serviços e atendimento
   "curriculo-operador-de-caixa": "servicos-atendimento",

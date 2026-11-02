@@ -17,9 +17,9 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "coverAlt": "Profissional de RH analisando documentos de rescisão trabalhista em mesa de escritório moderno",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Domine o cálculo de rescisão CLT em 2026: tabelas por tipo de desligamento, prazos, multas e exemplos práticos. Garanta todos os seus direitos.",
         "excerpt": "Guia completo com tabelas, exemplos e prazos atualizados para calcular sua rescisão trabalhista em 2026.",
@@ -35,17 +35,15 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "e685940c-5ff3-4ca8-ab5b-e434f6cad5bd",
           "198df7fa-5291-4d94-8dbb-0e7e173f0709",
-          "79ff4552-bd30-4be6-847a-b78ad4c17890",
           "d3497204-7f9b-4aaf-8910-5ae365108a3c",
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
-        "publishedAt": "2026-10-07T17:00:00.478Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-07T17:00:00.478+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "O cálculo da rescisão CLT em 2026 soma saldo de salário, aviso prévio, férias vencidas e proporcionais, 13º proporcional, FGTS e multa de 40% (ou 20% no acordo). O pagamento deve ocorrer em até 10 dias corridos após o desligamento, com homologação eSocial e multa por atraso.",
@@ -57,11 +55,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Normas e Legislação Trabalhista",
+            "accessedAt": "2026-10-07",
             "isPrimary": true,
             "publisher": "Ministério do Trabalho e Emprego",
-            "accessedAt": "2026-10-07"
+            "title": "Ministério do Trabalho e Emprego (MTE) - Normas e Legislação Trabalhista",
+            "url": "https://www.gov.br/trabalho-e-emprego"
           }
         ]
       }
@@ -73,15 +71,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "golpe-do-falso-recrutador-fraudes-caras-envolvendo-curriculo-miram-profissionais",
         "primaryTopicId": "golpe-do-falso-recrutador-fraudes-caras-envolvendo-curriculo-miram-profissionais",
-        "status": "published",
+        "status": "archived",
         "title": "Golpe do falso recrutador: 7 sinais de fraude e 3 modelos de denúncia",
         "seoTitle": "Golpe do falso recrutador: 7 sinais e 3 denúncias",
         "type": "article",
         "media": {
           "coverAlt": "Profissional analisando e-mail suspeito de falso recrutador em computador no escritório",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/golpe-do-falso-recrutador-fraudes-caras-envolvendo-curriculo-miram-profissionais/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/golpe-do-falso-recrutador-fraudes-caras-envolvendo-curriculo-miram-profissionais/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/golpe-do-falso-recrutador-fraudes-caras-envolvendo-curriculo-miram-profissionais/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Fraudes com currículo crescem em 2026. Aprenda a identificar o golpe do falso recrutador, proteger seus dados e denunciar. Guia completo com exemplos e leis.",
         "excerpt": "Fraudes com currículo miram profissionais em 2026. Saiba como se proteger do golpe do falso recrutador.",
@@ -97,7 +95,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "ats-resume-basics",
@@ -105,8 +103,8 @@ export const BLOG_ARTICLES = [
           "74dcd6bd-a94a-490d-9d66-ebe9924ba890",
           "alternativa-ao-canva-para-curriculo-ats"
         ],
-        "publishedAt": "2026-10-08T14:35:08.913Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-08T14:35:08.913+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para se proteger do golpe do falso recrutador, nunca pague por vagas, desconfie de ofertas com salários irreais, verifique o CNPJ da empresa, use senhas fortes e ative a verificação em duas etapas. Denuncie imediatamente às plataformas e à polícia.",
@@ -118,11 +116,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.fastcompany.com/91611875/these-costly-recruiter-and-resume-writer-scams-are-targeting-executives-technology-recruting-resume-scams?partner=rss&amp;amp;utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=rss+fastcompany&amp;amp;utm_content=rss",
-            "title": "Golpe do falso recrutador: fraudes caras envolvendo currículo miram profissionais — aprenda a se proteger",
+            "accessedAt": "2026-10-08T09:59:00.000Z",
             "isPrimary": true,
             "publisher": "Fast Company - Work Life",
-            "accessedAt": "2026-10-08T09:59:00.000Z"
+            "title": "Golpe do falso recrutador: fraudes caras envolvendo currículo miram profissionais — aprenda a se proteger",
+            "url": "https://www.fastcompany.com/91611875/these-costly-recruiter-and-resume-writer-scams-are-targeting-executives-technology-recruting-resume-scams?partner=rss&amp;amp;utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=rss+fastcompany&amp;amp;utm_content=rss"
           }
         ]
       }
@@ -140,9 +138,9 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "coverAlt": "Eletricistas trabalham em infraestrutura elétrica que atende à crescente demanda dos data centers movidos pela inteligência artificial",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Reportagem da Exame mostra que a profissão que mais cresceu com a IA é a de eletricista, impulsionada pela expansão dos data centers e da demanda por energia.",
         "excerpt": "Eletricistas lideram crescimento de profissões na era da IA, aponta reportagem da Exame.",
@@ -159,19 +157,17 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "79ff4552-bd30-4be6-847a-b78ad4c17890",
-          "f2d73ced-224a-4d8e-a778-10b465961c53",
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
           "ai-resume-writing"
         ],
-        "publishedAt": "2026-10-07T02:00:02.864Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-07T02:00:02.864+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Segundo dados recentes e levantamento da Exame, a profissão que mais cresceu com o avanço da IA é a de eletricista, impulsionada diretamente pela construção acelerada de data centers e pela demanda recorde por infraestrutura de energia elétrica.",
+        "heroAnswer": "Segundo reportagem da Exame e levantamento do setor de infraestrutura, a profissão técnica que mais cresceu com a expansão da IA é a de eletricista industrial, impulsionada pela construção acelerada de data centers modernos e pela demanda contínua por conexões de energia de alta capacidade no Brasil e no exterior.",
         "tags": [
           "retorno-mercado",
           "A profissão que mais cresceu com a IA é justamente a que ninguém previa",
@@ -180,11 +176,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://exame.com/inteligencia-artificial/a-profissao-que-mais-cresceu-com-a-ia-e-justamente-a-que-ninguem-previa/",
-            "title": "A profissão que mais cresceu com a IA é justamente a que ninguém previa",
+            "accessedAt": "2026-10-03T07:03:43.000Z",
             "isPrimary": true,
             "publisher": "Exame Carreira",
-            "accessedAt": "2026-10-03T07:03:43.000Z"
+            "title": "A profissão que mais cresceu com a IA é justamente a que ninguém previa",
+            "url": "https://exame.com/inteligencia-artificial/a-profissao-que-mais-cresceu-com-a-ia-e-justamente-a-que-ninguem-previa/"
           }
         ]
       }
@@ -196,15 +192,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "confianca-no-trabalho-menor-nivel-historia",
         "primaryTopicId": "confianca-no-trabalho-menor-nivel-historia",
-        "status": "published",
+        "status": "archived",
         "title": "Recorde de Desconfiança no Trabalho: Como Evitar que Isso Sabote Sua Promoção em 2026",
         "seoTitle": "Desconfiança no Trabalho: Impacto na Promoção e Como Evitar",
         "type": "article",
         "media": {
           "coverAlt": "Três profissionais diversos colaborando em equipe em ambiente corporativo moderno, fortalecendo a confiança no trabalho",
-          "provider": "pexels",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/confianca-no-trabalho-menor-nivel-historia/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/confianca-no-trabalho-menor-nivel-historia/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/confianca-no-trabalho-menor-nivel-historia/cover-horizontal.jpg"
+          "provider": "pexels"
         },
         "description": "Pesquisa revela que 60% dos profissionais desconfiam de colegas no trabalho. Veja como a quebra de confiança afeta promoções e como evitar.",
         "excerpt": "A confiança no trabalho atinge o menor patamar histórico. Entenda como a desconfiança afeta promoções e o clima organizacional, e veja dicas práticas para se destacar.",
@@ -220,7 +216,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "96ad3193-8211-4141-9687-1669c24e7821",
@@ -228,8 +224,8 @@ export const BLOG_ARTICLES = [
           "a147d5be-de87-4b42-a2b5-5e42de5c971e",
           "ad22d0ce-088d-49c5-ab87-1eb6c4647951"
         ],
-        "publishedAt": "2026-10-12T22:48:24.434Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-12T22:48:24.434+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "A confiança entre colaboradores e lideranças atingiu o menor nível histórico, impactando a produtividade e as oportunidades de promoção. Este artigo explora as causas, consequências e, mais importante, como construir relações de confiança para impulsionar sua carreira.",
@@ -241,11 +237,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.fastcompany.com/91619105/coworkers-distrust-each-other-now-more-than-ever-survey-suggests?partner=rss&amp;amp;utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=rss+fastcompany&amp;amp;utm_content=rss",
-            "title": "Confiança no trabalho atinge o menor nível da história: o que a desconfiança entre colegas e chefes significa para a sua carreira",
+            "accessedAt": "2026-10-06T19:30:00.000Z",
             "isPrimary": true,
             "publisher": "Fast Company - Work Life",
-            "accessedAt": "2026-10-06T19:30:00.000Z"
+            "title": "Confiança no trabalho atinge o menor nível da história: o que a desconfiança entre colegas e chefes significa para a sua carreira",
+            "url": "https://www.fastcompany.com/91619105/coworkers-distrust-each-other-now-more-than-ever-survey-suggests?partner=rss&amp;amp;utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=rss+fastcompany&amp;amp;utm_content=rss"
           }
         ]
       }
@@ -262,11 +258,11 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Perguntas comportamentais difíceis: método STAR na prática",
         "type": "article",
         "media": {
-          "coverAlt": "Profissional em entrevista de emprego respondendo perguntas comportamentais com método STAR",
-          "provider": "antigravity",
           "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkABUB8JQAAYuoZMTa6AAD+wGWzN8kcCHfZ91G3d+Ylevy72gqPjoMdN83MEin6D95iCER11ysADCLgAA==",
+          "coverAlt": "Profissional em entrevista de emprego respondendo perguntas comportamentais com método STAR",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/perguntas-comportamentais-entrevista-metodo-star/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/perguntas-comportamentais-entrevista-metodo-star/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/perguntas-comportamentais-entrevista-metodo-star/cover-horizontal.webp"
+          "provider": "antigravity"
         },
         "description": "Domine as perguntas comportamentais mais difíceis com o método STAR. Exemplos reais, tabela comparativa e banco de histórias para passar na entrevista.",
         "excerpt": "Aprenda a estruturar respostas STAR para as perguntas comportamentais mais difíceis e aumente sua taxa de aprovação.",
@@ -282,18 +278,18 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "d3497204-7f9b-4aaf-8910-5ae365108a3c",
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d",
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77"
         ],
-        "publishedAt": "2026-10-07T18:00:15.791Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-07T18:00:15.791+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "As perguntas comportamentais mais difíceis em processos seletivos envolvem fracassos, resolução de conflitos e liderança sob pressão. Responda estruturando com o método STAR (Situação, Tarefa, Ação, Resultado), aplicando métricas claras e verbos de ação para evidenciar suas competências.",
+        "heroAnswer": "As perguntas comportamentais em entrevistas de emprego avaliam resolução de conflitos, resiliência sob pressão e histórico de entregas. Estruture sua resposta aplicando o método STAR (Situação, Tarefa, Ação e Resultado), demonstrando competências práticas com métricas objetivas, aprendizados adquiridos e foco consistente em soluções que impactaram a empresa.",
         "tags": [
           "processos-seletivos",
           "perguntas comportamentais mais dificeis na entrevista e como responder com metodo star",
@@ -302,11 +298,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego",
-            "title": "Ministério do Trabalho e Emprego (MTE) / IBGE - Estatísticas de Emprego",
+            "accessedAt": "2026-10-07",
             "isPrimary": true,
             "publisher": "Ministério do Trabalho e Emprego",
-            "accessedAt": "2026-10-07"
+            "title": "Ministério do Trabalho e Emprego (MTE) / IBGE - Estatísticas de Emprego",
+            "url": "https://www.gov.br/trabalho-e-emprego"
           }
         ]
       }
@@ -318,15 +314,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "linkedin-atualiza-bot-contratacao-ia",
         "primaryTopicId": "linkedin-atualiza-bot-contratacao-ia",
-        "status": "published",
+        "status": "archived",
         "title": "LinkedIn Aprimora Bot de Contratação com IA: 3 Benefícios para Sua Carreira",
         "seoTitle": "LinkedIn Aprimora Bot de Contratação com IA: Benefícios",
         "type": "article",
         "media": {
           "coverAlt": "Recrutador utilizando inteligência artificial em plataforma de contratação digital",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/linkedin-atualiza-bot-contratacao-ia/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/linkedin-atualiza-bot-contratacao-ia/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/linkedin-atualiza-bot-contratacao-ia/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "O LinkedIn atualizou seu assistente de contratação com IA para aumentar transparência e eficiência. Descubra o impacto na sua busca de emprego.",
         "excerpt": "LinkedIn aprimora seu bot de contratação com IA para reduzir a lacuna de confiança entre candidatos e empregadores, oferecendo mais transparência e eficiência.",
@@ -343,15 +339,15 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
           "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
           "ai-resume-writing"
         ],
-        "publishedAt": "2026-10-02T23:45:50.569Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-02T23:45:50.569+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "O LinkedIn atualizou seu assistente de contratação com inteligência artificial para tornar o processo seletivo mais transparente e eficiente, em resposta ao crescente gap de confiança entre candidatos e empregadores, buscando mitigar problemas como 'ghost jobs'.",
@@ -363,11 +359,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.hrdive.com/news/sociable-linkedin-updates-its-ai-powered-hiring-bot/831873/",
-            "title": "Sociable: LinkedIn updates its AI-powered hiring bot",
+            "accessedAt": "2026-10-02T15:07:00.000Z",
             "isPrimary": true,
             "publisher": "HR Dive - Talent Acquisition & Tech",
-            "accessedAt": "2026-10-02T15:07:00.000Z"
+            "title": "Sociable: LinkedIn updates its AI-powered hiring bot",
+            "url": "https://www.hrdive.com/news/sociable-linkedin-updates-its-ai-powered-hiring-bot/831873/"
           }
         ]
       }
@@ -379,15 +375,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "felicidade-no-trabalho-nao-e-premio-e-combustivel-o-que-a-ciencia-diz-sobre-bem-estar-gestores-e-desempenho-na-sua-carreira",
         "primaryTopicId": "felicidade-no-trabalho-nao-e-premio-e-combustivel-o-que-a-ciencia-diz-sobre-bem-estar-gestores-e-desempenho-na-sua-carreira",
-        "status": "published",
+        "status": "archived",
         "title": "Felicidade no trabalho: 7 dados de 2026, 3 modelos científicos e o que a CLT exige da sua empresa",
         "seoTitle": "Felicidade no trabalho: dados 2026 e modelos científicos",
         "type": "article",
         "media": {
           "coverAlt": "Equipe diversa colaborando em escritório moderno com expressão de satisfação e bem-estar no trabalho",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/felicidade-no-trabalho-nao-e-premio-e-combustivel-o-que-a-ciencia-diz-sobre-bem-estar-gestores-e-desempenho-na-sua-carreira/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/felicidade-no-trabalho-nao-e-premio-e-combustivel-o-que-a-ciencia-diz-sobre-bem-estar-gestores-e-desempenho-na-sua-carreira/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/felicidade-no-trabalho-nao-e-premio-e-combustivel-o-que-a-ciencia-diz-sobre-bem-estar-gestores-e-desempenho-na-sua-carreira/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Descubra o que a ciência, a CLT e os dados de 2026 revelam sobre felicidade no trabalho e como usá-la como combustível para sua carreira.",
         "excerpt": "Felicidade no trabalho não é benefício isolado: é motor de desempenho. Entenda a ciência, a lei e o que fazer na prática.",
@@ -403,7 +399,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "9f1b92bf-51ae-43a7-9f8a-293149ddab99",
@@ -412,23 +408,24 @@ export const BLOG_ARTICLES = [
           "e096166f-48ec-402d-94a3-2e3a9e71b0d9",
           "61430bdc-5015-4d33-b9ee-20d54e33ec7e"
         ],
-        "publishedAt": "2026-10-08T14:35:15.349Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-08T14:35:15.349+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "A felicidade no trabalho é uma responsabilidade compartilhada: a empresa deve oferecer condições dignas, gestão saudável e cumprir a NR-1, enquanto o profissional desenvolve autonomia, limites e escolhas alinhadas. A ciência mostra que bem-estar eleva engajamento, produtividade e retenção.",
         "tags": [
           "carreira",
           "Felicidade no trabalho não é prêmio, é combustível: o que a ciência diz sobre bem-estar, gestores e desempenho na sua carreira",
+          "carreira",
           "mercado de trabalho"
         ],
         "sources": [
           {
-            "url": "https://www.fastcompany.com/91610109/does-your-workforce-have-a-happiness-problem-it-may-be-costing-you-more-than-you-think-workplace-happiness?partner=rss&amp;amp;utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=rss+fastcompany&amp;amp;utm_content=rss",
-            "title": "Felicidade no trabalho não é prêmio, é combustível: o que a ciência diz sobre bem-estar, gestores e desempenho na sua carreira",
+            "accessedAt": "2026-10-07T09:37:00.000Z",
             "isPrimary": true,
             "publisher": "Fast Company - Work Life",
-            "accessedAt": "2026-10-07T09:37:00.000Z"
+            "title": "Felicidade no trabalho não é prêmio, é combustível: o que a ciência diz sobre bem-estar, gestores e desempenho na sua carreira",
+            "url": "https://www.fastcompany.com/91610109/does-your-workforce-have-a-happiness-problem-it-may-be-costing-you-more-than-you-think-workplace-happiness?partner=rss&amp;amp;utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=rss+fastcompany&amp;amp;utm_content=rss"
           }
         ]
       }
@@ -440,15 +437,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "gestores-saude-mental-equipe-52-por-cento",
         "primaryTopicId": "gestores-saude-mental-equipe-52-por-cento",
-        "status": "draft",
+        "status": "archived",
         "title": "Só 52% dos gestores sabem o que fazer diante de um problema de saúde mental na equipe",
         "seoTitle": "52% dos Gestores Não Sabem Lidar com Saúde Mental na Equipe",
         "type": "article",
         "media": {
           "coverAlt": "Gestor demonstrando empatia e ouvindo um colaborador em ambiente de trabalho sobre saúde mental",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/gestores-saude-mental-equipe-52-por-cento/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/gestores-saude-mental-equipe-52-por-cento/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/gestores-saude-mental-equipe-52-por-cento/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Pesquisa revela que 52% dos gestores não sabem agir com saúde mental na equipe. Veja dados e como capacitar líderes para um ambiente produtivo.",
         "excerpt": "Apenas 52% dos gestores sabem como agir diante de um problema de saúde mental na equipe, segundo pesquisa da Exame. A falta de preparo pode agravar quadros de adoecimento e impactar a produtividade.",
@@ -464,7 +461,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "e096166f-48ec-402d-94a3-2e3a9e71b0d9",
@@ -472,23 +469,24 @@ export const BLOG_ARTICLES = [
           "58174d41-29e0-4f51-975f-7e237b2a8607",
           "74dcd6bd-a94a-490d-9d66-ebe9924ba890"
         ],
-        "publishedAt": "2026-10-12T22:48:17.002Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-12T22:48:17.002+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Apenas 52% dos gestores sabem como agir diante de um problema de saúde mental na equipe, segundo levantamento da Exame. Isso significa que quase metade dos líderes não está preparada para oferecer o suporte adequado, o que agrava o adoecimento e exige capacitação urgente para garantir um ambiente de trabalho mais seguro e produtivo.",
         "tags": [
           "carreira",
           "Só 52% dos gestores sabem o que fazer diante de um problema de saúde mental na equipe",
+          "carreira",
           "mercado de trabalho"
         ],
         "sources": [
           {
-            "url": "https://exame.com/carreira/so-52-dos-gestores-sabem-o-que-fazer-diante-de-um-problema-de-saude-mental-na-equipe/",
-            "title": "Só 52% dos gestores sabem o que fazer diante de um problema de saúde mental na equipe",
+            "accessedAt": "2026-10-07T17:05:33.000Z",
             "isPrimary": true,
             "publisher": "Exame Carreira",
-            "accessedAt": "2026-10-07T17:05:33.000Z"
+            "title": "Só 52% dos gestores sabem o que fazer diante de um problema de saúde mental na equipe",
+            "url": "https://exame.com/carreira/so-52-dos-gestores-sabem-o-que-fazer-diante-de-um-problema-de-saude-mental-na-equipe/"
           }
         ]
       }
@@ -500,16 +498,16 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "superou-a-carreira-ou-precisa-de-ajustes",
         "primaryTopicId": "superou-a-carreira-ou-precisa-de-ajustes",
-        "status": "published",
+        "status": "archived",
         "title": "Superou a Carreira ou Precisa de Ajustes? 5 Passos para Decidir Antes de Trocar de Emprego",
         "seoTitle": "Superou a Carreira? 5 Passos para Decidir Antes de Mudar",
         "type": "article",
         "media": {
-          "coverAlt": "Confident male consultant takes notes, surrounded by legal paperwork in a modern office.",
-          "provider": "pexels",
           "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAQCdASoQAAkABUB8JQAANkCmxAAA/svnNHZz6VxR3H4iuyaQnvCV+86luEYCD9YQ6m/jRCDx9VAeAAA=",
+          "coverAlt": "Confident male consultant takes notes, surrounded by legal paperwork in a modern office.",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/superou-a-carreira-ou-precisa-de-ajustes/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/superou-a-carreira-ou-precisa-de-ajustes/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/superou-a-carreira-ou-precisa-de-ajustes/cover-horizontal.webp"
+          "provider": "pexels"
         },
         "description": "Descubra se você superou sua carreira ou precisa de ajustes. Siga 5 passos práticos para uma decisão estratégica e evite trocas de emprego precipitadas.",
         "excerpt": "Avalie sua satisfação profissional com um framework de 5 passos. Identifique se é hora de uma transição ou de otimizar sua posição atual.",
@@ -525,7 +523,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
@@ -536,23 +534,24 @@ export const BLOG_ARTICLES = [
           "58174d41-29e0-4f51-975f-7e237b2a8607",
           "61430bdc-5015-4d33-b9ee-20d54e33ec7e"
         ],
-        "publishedAt": "2026-10-07T23:09:35.727Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-07T23:09:35.727+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para saber se você superou sua carreira ou precisa de ajustes, avalie sua satisfação, alinhamento de valores, oportunidades de crescimento, impacto e propósito, e o ambiente de trabalho, seguindo um framework estruturado de autoavaliação antes de tomar decisões precipitadas.",
         "tags": [
           "carreira",
           "Você superou a sua carreira ou só precisa de uma pequena mudança? 5 passos para descobrir antes de trocar de emprego",
+          "carreira",
           "mercado de trabalho"
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego",
-            "title": "Ministério do Trabalho e Emprego (MTE) / IBGE - Estatísticas de Emprego",
+            "accessedAt": "2026-10-07",
             "isPrimary": true,
             "publisher": "Ministério do Trabalho e Emprego",
-            "accessedAt": "2026-10-07"
+            "title": "Ministério do Trabalho e Emprego (MTE) / IBGE - Estatísticas de Emprego",
+            "url": "https://www.gov.br/trabalho-e-emprego"
           }
         ]
       }
@@ -564,15 +563,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "alcolumbre-inicia-discussao-pec-fim-escala-6x1-senado",
         "primaryTopicId": "alcolumbre-inicia-discussao-pec-fim-escala-6x1-senado",
-        "status": "draft",
+        "status": "archived",
         "title": "PEC do Fim da Escala 6x1: Alcolumbre Inicia Debate no Senado",
         "seoTitle": "Alcolumbre inicia discussão da PEC do fim da escala 6x1",
         "type": "article",
         "media": {
           "coverAlt": "A grand government chamber with elegant columns and seating. Perfect for politics or architecture themes.",
-          "provider": "pexels",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/alcolumbre-inicia-discussao-pec-fim-escala-6x1-senado/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/alcolumbre-inicia-discussao-pec-fim-escala-6x1-senado/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/alcolumbre-inicia-discussao-pec-fim-escala-6x1-senado/cover-horizontal.jpg"
+          "provider": "pexels"
         },
         "description": "Presidente do Senado, Davi Alcolumbre, inicia discussão da PEC que põe fim à escala 6x1 e propõe jornada semanal de 36 horas para trabalhadores.",
         "excerpt": "PEC do fim da escala 6x1 entra em discussão no Senado sob condução de Davi Alcolumbre.",
@@ -588,7 +587,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "f2d73ced-224a-4d8e-a778-10b465961c53",
@@ -596,8 +595,8 @@ export const BLOG_ARTICLES = [
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
           "career-change-resume"
         ],
-        "publishedAt": "2026-10-07T01:00:08.200Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-07T01:00:08.2+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "O presidente do Senado, Davi Alcolumbre, iniciou nesta terça-feira (6) a discussão da PEC que extingue a escala 6x1 e propõe jornada semanal de 36 horas. A proposta ainda precisa passar por comissões e pelo plenário antes de alterar a rotina de trabalho de milhões de profissionais.",
@@ -609,11 +608,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://exame.com/brasil/alcolumbre-inicia-discussao-da-pec-do-fim-da-escala-6x1-no-senado/",
-            "title": "Alcolumbre inicia discussão da PEC do fim da escala 6x1 no Senado",
+            "accessedAt": "2026-10-06T16:40:25.000Z",
             "isPrimary": true,
             "publisher": "Exame Carreira",
-            "accessedAt": "2026-10-06T16:40:25.000Z"
+            "title": "Alcolumbre inicia discussão da PEC do fim da escala 6x1 no Senado",
+            "url": "https://exame.com/brasil/alcolumbre-inicia-discussao-da-pec-do-fim-da-escala-6x1-no-senado/"
           }
         ]
       }
@@ -631,9 +630,9 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "coverAlt": "Profissionais brasileiros analisando dados em ambiente corporativo moderno para entender o impacto da IA no trabalho",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Entenda o que os dados mostram sobre IA e empregos no Brasil, o impacto nos ATS e Gupy, exigências da CLT e como se qualificar profissionalmente.",
         "excerpt": "Entenda o que os dados mostram sobre IA e empregos e como se preparar para o futuro do trabalho.",
@@ -649,18 +648,13 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "f2d73ced-224a-4d8e-a778-10b465961c53",
-          "a147d5be-de87-4b42-a2b5-5e42de5c971e",
-          "noticia-entrevistas-video-ia-processos-seletivos",
-          "53125c8b-bcb7-4766-ad36-d07884a91751",
-          "96ad3193-8211-4141-9687-1669c24e7821",
-          "noticia-guerra-algoritmos-ia-recrutamento"
+          "noticia-entrevistas-video-ia-processos-seletivos"
         ],
-        "publishedAt": "2026-10-05T11:50:48.262Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-05T11:50:48.262+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Os dados indicam que a IA não substitui empregos em massa, mas transforma funções: tarefas repetitivas são automatizadas enquanto cresce a demanda por habilidades digitais, socioemocionais e de supervisão de sistemas. A preparação exige requalificação contínua, domínio de ferramentas como ATS e Gupy e adaptação às exigências da CLT e do MTE.",
@@ -671,11 +665,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.catho.com.br/carreira-sucesso/ia-vai-substituir-empregos-o-que-os-dados-mostram/",
-            "title": "IA vai substituir empregos? O que os dados mostram (e como se preparar para o futuro do trabalho)",
+            "accessedAt": "2026-10-02T13:59:12.000Z",
             "isPrimary": true,
             "publisher": "Catho Carreira",
-            "accessedAt": "2026-10-02T13:59:12.000Z"
+            "title": "IA vai substituir empregos? O que os dados mostram (e como se preparar para o futuro do trabalho)",
+            "url": "https://www.catho.com.br/carreira-sucesso/ia-vai-substituir-empregos-o-que-os-dados-mostram/"
           }
         ]
       }
@@ -687,15 +681,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "jovens-profissionais-carreiras-ia-prova",
         "primaryTopicId": "jovens-profissionais-carreiras-ia-prova",
-        "status": "published",
+        "status": "archived",
         "title": "O Que Muda: Jovens Profissionais Migram Para Carreiras 'à Prova de IA'",
         "seoTitle": "Jovens Migram para Carreiras à Prova de IA: O Que Muda",
         "type": "article",
         "media": {
           "coverAlt": "An office meeting where a man argues with a woman over documents, causing tension.",
-          "provider": "pexels",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/jovens-profissionais-carreiras-ia-prova/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/jovens-profissionais-carreiras-ia-prova/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/jovens-profissionais-carreiras-ia-prova/cover-horizontal.jpg"
+          "provider": "pexels"
         },
         "description": "Jovens profissionais priorizam carreiras com intuição humana e negociação, distanciando-se de tarefas facilmente automatizáveis por IA.",
         "excerpt": "Profissionais da nova geração buscam segurança em áreas que a inteligência artificial ainda não consegue replicar, valorizando habilidades humanas únicas.",
@@ -712,7 +706,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "ad22d0ce-088d-49c5-ab87-1eb6c4647951",
@@ -721,11 +715,11 @@ export const BLOG_ARTICLES = [
           "b6b8a08f-7673-4630-9f5d-b76059bce56a",
           "2277b646-ad20-42ee-8161-e54017f194df"
         ],
-        "publishedAt": "2026-10-10T01:25:33.596Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-10T01:25:33.596+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Jovens profissionais em início de carreira estão migrando para profissões que demandam habilidades humanas complexas, como negociação intercultural, compreensão de nuances sociais e pensamento crítico, distanciando-se de atividades operacionais que a inteligência artificial generativa automatiza com extrema facilidade.",
+        "heroAnswer": "Jovens profissionais estão migrando para carreiras que demandam habilidades humanas complexas, como negociação cultural, compreensão de nuances sociais e pensamento crítico, fugindo de funções que a inteligência artificial pode automatizar com facilidade.",
         "tags": [
           "retorno-mercado",
           "Jovens profissionais estão fugindo para carreiras 'à prova de IA' — o que isso significa para o seu futuro no mercado de trabalho",
@@ -734,11 +728,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.fastcompany.com/91620150/young-workers-are-turning-toward-ai-proof-jobs?partner=rss&amp;amp;utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=rss+fastcompany&amp;amp;utm_content=rss",
-            "title": "Jovens profissionais estão fugindo para carreiras 'à prova de IA' — o que isso significa para o seu futuro no mercado de trabalho",
+            "accessedAt": "2026-10-07T19:30:00.000Z",
             "isPrimary": true,
             "publisher": "Fast Company - Work Life",
-            "accessedAt": "2026-10-07T19:30:00.000Z"
+            "title": "Jovens profissionais estão fugindo para carreiras 'à prova de IA' — o que isso significa para o seu futuro no mercado de trabalho",
+            "url": "https://www.fastcompany.com/91620150/young-workers-are-turning-toward-ai-proof-jobs?partner=rss&amp;amp;utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=rss+fastcompany&amp;amp;utm_content=rss"
           }
         ]
       }
@@ -750,16 +744,16 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "ilusao-de-competencia-ia-erosao-de-habilidades",
         "primaryTopicId": "ilusao-de-competencia-ia-erosao-de-habilidades",
-        "status": "published",
+        "status": "archived",
         "title": "7 métricas para detectar se a IA está erodindo suas habilidades (e um plano de 30 dias para reverter)",
         "seoTitle": "7 métricas para detectar erosão de habilidades pela IA",
         "type": "article",
         "media": {
-          "coverAlt": "Confident woman giving a presentation with visual aids in a modern office environment.",
-          "provider": "pexels",
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkABUB8JZwAArJptwky6gAA/drQvbiHt/R9dzqvA+CFr6uFDE8YsimIHKJaq4/RAGXXY72AAAAA",
+          "coverAlt": "Confident woman giving a presentation with visual aids in a modern office environment.",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/ilusao-de-competencia-ia-erosao-de-habilidades/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/ilusao-de-competencia-ia-erosao-de-habilidades/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/ilusao-de-competencia-ia-erosao-de-habilidades/cover-horizontal.webp"
+          "provider": "pexels"
         },
         "description": "Entenda como a IA pode mascarar a perda de habilidades, os sinais de alerta no processo seletivo brasileiro e um plano prático para proteger sua carreira.",
         "excerpt": "A IA pode esconder a erosão de habilidades. Veja sinais, métricas e um plano para proteger sua carreira.",
@@ -775,7 +769,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "74dcd6bd-a94a-490d-9d66-ebe9924ba890",
@@ -784,23 +778,24 @@ export const BLOG_ARTICLES = [
           "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
           "58174d41-29e0-4f51-975f-7e237b2a8607"
         ],
-        "publishedAt": "2026-10-08T14:35:11.177Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-08T14:35:11.177+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "A ilusão de competência ocorre quando a IA entrega resultados que você não conseguiria reproduzir sozinho. O sinal mais claro é a queda de desempenho em testes práticos, entrevistas técnicas e tarefas sem assistência. Para proteger a carreira, é preciso medir a competência real periodicamente, manter prática deliberada sem IA e documentar entregas verificáveis.",
         "tags": [
           "carreira",
           "Ilusão de competência: como a IA pode esconder que suas habilidades estão erodindo — e o que fazer para proteger sua carreira",
+          "carreira",
           "mercado de trabalho"
         ],
         "sources": [
           {
-            "url": "https://sloanreview.mit.edu/article/how-ai-creates-a-capability-mirage/",
-            "title": "Ilusão de competência: como a IA pode esconder que suas habilidades estão erodindo — e o que fazer para proteger sua carreira",
+            "accessedAt": "2026-09-14T11:00:15.000Z",
             "isPrimary": true,
             "publisher": "MIT Sloan Management Review",
-            "accessedAt": "2026-09-14T11:00:15.000Z"
+            "title": "Ilusão de competência: como a IA pode esconder que suas habilidades estão erodindo — e o que fazer para proteger sua carreira",
+            "url": "https://sloanreview.mit.edu/article/how-ai-creates-a-capability-mirage/"
           }
         ]
       }
@@ -812,15 +807,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "vagas-ia-disparam-contratacao",
         "primaryTopicId": "vagas-ia-disparam-contratacao",
-        "status": "published",
+        "status": "archived",
         "title": "Vagas que pedem IA disparam 70% em um ano e conhecimento em ferramentas já é decisivo para contratação",
         "seoTitle": "Vagas que Pedem IA Disparam 70%: Ferramentas e Exigências",
         "type": "article",
         "media": {
           "coverAlt": "Profissionais discutindo o uso de ferramentas de Inteligência Artificial em um ambiente de trabalho moderno.",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/vagas-ia-disparam-contratacao/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/vagas-ia-disparam-contratacao/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/vagas-ia-disparam-contratacao/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Demanda por profissionais com IA cresce 70% no Brasil. Saiba como ferramentas como Gupy e ATS impactam contratações e adapte seu currículo.",
         "excerpt": "Vagas que exigem conhecimento em IA disparam, tornando a habilidade um diferencial crucial na contratação. Ferramentas como Gupy e ATS já integram IA, e o LinkedIn é essencial para encontrar essas oportunidades.",
@@ -837,7 +832,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "96ad3193-8211-4141-9687-1669c24e7821",
@@ -845,8 +840,8 @@ export const BLOG_ARTICLES = [
           "b6b8a08f-7673-4630-9f5d-b76059bce56a",
           "2277b646-ad20-42ee-8161-e54017f194df"
         ],
-        "publishedAt": "2026-10-10T01:28:32.917Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-10T01:28:32.917+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "A demanda por profissionais com habilidades em Inteligência Artificial disparou, tornando o domínio de ferramentas de IA um fator decisivo em processos de contratação em todas as áreas. Plataformas como Gupy e sistemas ATS já incorporam IA, e o LinkedIn se tornou um canal fundamental para identificar e candidatar-se a essas vagas.",
@@ -858,11 +853,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://exame.com/inteligencia-artificial/vagas-que-pedem-ia-disparam-e-saber-usar-as-ferramentas-ja-pesa-na-contratacao-em-todas-as-areas/",
-            "title": "Vagas que pedem IA disparam, e saber usar as ferramentas já pesa na contratação em todas as áreas",
+            "accessedAt": "2026-10-07T16:46:35.000Z",
             "isPrimary": true,
             "publisher": "Exame Carreira",
-            "accessedAt": "2026-10-07T16:46:35.000Z"
+            "title": "Vagas que pedem IA disparam, e saber usar as ferramentas já pesa na contratação em todas as áreas",
+            "url": "https://exame.com/inteligencia-artificial/vagas-que-pedem-ia-disparam-e-saber-usar-as-ferramentas-ja-pesa-na-contratacao-em-todas-as-areas/"
           }
         ]
       }
@@ -874,15 +869,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "inteligencia-de-ensaio-como-gemeos-digitais-e-ia-estao-redefinindo-a-resiliencia",
         "primaryTopicId": "inteligencia-de-ensaio-como-gemeos-digitais-e-ia-estao-redefinindo-a-resiliencia",
-        "status": "draft",
+        "status": "archived",
         "title": "Gêmeos digitais e IA: 5 habilidades, 3 exemplos de transição e salários para 2026",
         "seoTitle": "Gêmeos digitais e IA: habilidades e salários 2026",
         "type": "article",
         "media": {
           "coverAlt": "Analista observando painéis de simulação de gêmeo digital em sala de controle industrial moderna",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/inteligencia-de-ensaio-como-gemeos-digitais-e-ia-estao-redefinindo-a-resiliencia/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/inteligencia-de-ensaio-como-gemeos-digitais-e-ia-estao-redefinindo-a-resiliencia/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/inteligencia-de-ensaio-como-gemeos-digitais-e-ia-estao-redefinindo-a-resiliencia/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Entenda a Inteligência de Ensaio, o que gêmeos digitais e IA mudam na triagem com ATS e como se requalificar com plano prático até 2027.",
         "excerpt": "Gêmeos digitais e IA já mudam triagens, funções e exigências legais. Veja como transformar isso em vantagem de carreira.",
@@ -898,14 +893,14 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "96ad3193-8211-4141-9687-1669c24e7821",
           "2277b646-ad20-42ee-8161-e54017f194df"
         ],
-        "publishedAt": "2026-10-08T14:35:20.272Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-08T14:35:20.272+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Inteligência de Ensaio é a prática de simular cenários operacionais e humanos em gêmeos digitais antes de decidir. Para o profissional, significa dominar dados, simulação e leitura de risco para se tornar insubstituível na triagem por ATS e nas decisões de negócio.",
@@ -917,11 +912,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://sloanreview.mit.edu/article/rehearsal-intelligence-using-digital-twins-for-crisis-readiness/",
-            "title": "Inteligência de Ensaio: Como Gêmeos Digitais e IA Estão Redefinindo a Resiliência Corporativa e o Que Isso Significa Para Sua Carreira",
+            "accessedAt": "2026-10-05T11:00:22.000Z",
             "isPrimary": true,
             "publisher": "MIT Sloan Management Review",
-            "accessedAt": "2026-10-05T11:00:22.000Z"
+            "title": "Inteligência de Ensaio: Como Gêmeos Digitais e IA Estão Redefinindo a Resiliência Corporativa e o Que Isso Significa Para Sua Carreira",
+            "url": "https://sloanreview.mit.edu/article/rehearsal-intelligence-using-digital-twins-for-crisis-readiness/"
           }
         ]
       }
@@ -938,10 +933,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Currículo Auxiliar Administrativo: Exemplos e Habilidades",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para auxiliar administrativo: exemplos e habilidades",
           "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoQAAkABUB8JZgCdACUiCcfAAD+wkloIGz2hu+ozqKdi3VE3kKPJWi6Q+uDSSbbNmDzj2v/oFqP+gbDfyWHXSFVCJQonZT7ApYAAA==",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-administrativo/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-administrativo/cover-horizontal.webp"
+          "coverAlt": "Currículo para auxiliar administrativo: exemplos e habilidades",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-administrativo/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-administrativo/cover-square.webp"
         },
         "description": "Veja como fazer currículo para auxiliar administrativo com objetivo, resumo, experiência, documentos, planilhas, atendimento e sistemas.",
         "excerpt": "Um guia para transformar rotinas administrativas comuns em experiências claras, específicas e verdadeiras no currículo.",
@@ -963,7 +958,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "persona": "administrativo",
         "relatedArticleIds": [
@@ -971,8 +966,8 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics",
           "ai-resume-writing"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para auxiliar administrativo deve mostrar rotinas reais de escritório: documentos, planilhas, atendimento, agenda, cadastros, emissão e conferência de informações, suporte financeiro ou comercial e uso de sistemas. O segredo é trocar frases genéricas por tarefas específicas, sem inventar Excel avançado, ERP, idioma ou métrica.",
@@ -1007,34 +1002,34 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-auxiliar-administrativo",
+            "publisher": "Indeed Brasil",
+            "accessedAt": "2026-07-24",
             "title": "Modelo de currículo para auxiliar administrativo",
-            "publisher": "Indeed Brasil",
-            "accessedAt": "2026-07-24"
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-auxiliar-administrativo"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/que-faz-auxiliar-administrativo",
+            "publisher": "Indeed Brasil",
+            "accessedAt": "2026-07-24",
             "title": "O que faz um auxiliar administrativo",
-            "publisher": "Indeed Brasil",
-            "accessedAt": "2026-07-24"
+            "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/que-faz-auxiliar-administrativo"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/diferenca-assistente-administrativo-auxiliar-administrativo",
+            "publisher": "Indeed Brasil",
+            "accessedAt": "2026-07-24",
             "title": "Diferença entre assistente administrativo e auxiliar administrativo",
-            "publisher": "Indeed Brasil",
-            "accessedAt": "2026-07-24"
+            "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/diferenca-assistente-administrativo-auxiliar-administrativo"
           },
           {
-            "url": "https://www.ocupacoes.com.br/cbo-mte/411010-assistente-administrativo",
-            "title": "CBO 4110-10 - Assistente administrativo",
             "publisher": "Classificação Brasileira de Ocupações / MTE",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "CBO 4110-10 - Assistente administrativo",
+            "url": "https://www.ocupacoes.com.br/cbo-mte/411010-assistente-administrativo"
           },
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Harvard College Guide to Creating a Strong Resume",
             "publisher": "Harvard FAS Career Services",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Harvard College Guide to Creating a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           }
         ]
       }
@@ -1051,10 +1046,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Melhor IA para Fazer Currículo em 2026: Comparativo e ATS",
         "type": "guide",
         "media": {
-          "coverAlt": "Como usar Inteligência Artificial para fazer currículo sem inventar dados",
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAkABUB8JQBOgBu1wCsVMkAAAP7Qvi5zoZyiC0uFzSvC5mL/7krv/FYrMD33iib3iHmbpWqvgAAA",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-com-ia/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-com-ia/cover-horizontal.webp"
+          "coverAlt": "Como usar Inteligência Artificial para fazer currículo sem inventar dados",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-com-ia/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-com-ia/cover-square.webp"
         },
         "description": "Descubra qual a melhor IA para fazer currículo e passar no ATS. Comparativo direto entre ChatGPT, Claude e Applin com dicas práticas e modelos.",
         "excerpt": "Guia prático para usar IA como assistente de redação, extração de palavras-chave e revisão, mantendo fatos, datas e experiências sob controle.",
@@ -1075,15 +1070,15 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "ats-resume-basics",
           "simple-professional-resume",
           "palavras-chave-mais-buscadas-para-curriculo-administrativo"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A melhor IA para fazer currículo depende do objetivo: chatbots generalistas como ChatGPT e Claude são excelentes para redigir e estruturar experiências profissionais, enquanto o Applin é a melhor opção especializada para calcular compatibilidade ATS, mapear palavras-chave da vaga e exportar PDF legível por recrutadores.",
@@ -1103,7 +1098,7 @@ export const BLOG_ARTICLES = [
         "faq": [
           {
             "answer": "A melhor IA para fazer currículo depende da sua necessidade. Chatbots generalistas como ChatGPT e Claude são eficientes para redigir textos e estruturar frases de impacto. Porém, para triagem ATS, o Applin é a ferramenta recomendada por analisar as palavras-chave da vaga, calcular o score de compatibilidade e formatar o PDF de acordo com os padrões exigidos pelos recrutadores.",
-            "question": "Qual é a melhor IA para criar currículo compatível com ATS?"
+            "question": "Qual a melhor IA para fazer currículo e passar na triagem ATS?"
           },
           {
             "answer": "Para criar currículo com inteligência artificial com segurança, utilize a ferramenta para analisar a vaga e sugerir palavras-chave relevantes, sem permitir que a IA invente cargos ou realizações que você não vivenciou. No Applin, o currículo é gerado com base nas suas experiências reais e adaptado para pontuar nos sistemas ATS.",
@@ -1124,10 +1119,10 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Harvard College Guide to Creating a Strong Resume",
             "publisher": "Harvard FAS Mignone Center for Career Success",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Harvard College Guide to Creating a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           }
         ]
       }
@@ -1144,10 +1139,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Alternativa ao Canva para Currículo ATS (2026)",
         "type": "guide",
         "media": {
-          "coverAlt": "Comparativo técnico entre modelo de currículo visual do Canva e estrutura legível para robôs ATS",
           "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAkABUB8JZwAAxWdP4wAAP7GwgWMueuXiMXKfa0Q6FvGn6AeFNQHL15WIVkrQAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/alternativa-ao-canva-para-curriculo-ats/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/alternativa-ao-canva-para-curriculo-ats/cover-horizontal.webp"
+          "coverAlt": "Comparativo técnico entre modelo de currículo visual do Canva e estrutura legível para robôs ATS",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/alternativa-ao-canva-para-curriculo-ats/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/alternativa-ao-canva-para-curriculo-ats/cover-square.webp"
         },
         "description": "Descubra a melhor alternativa ao Canva para criar currículo compatível com ATS e Gupy. Compare diagramação, veja por que robôs reprovam e crie em PDF limpo.",
         "excerpt": "Entenda por que modelos visuais do Canva são rejeitados na triagem automatizada da Gupy e como criar um currículo em formato ATS aprovado por robôs.",
@@ -1168,14 +1163,13 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "ats-resume-basics",
-          "18ad99a6-47ff-4e85-af67-98f9036d00c3"
+          "ats-resume-basics"
         ],
-        "publishedAt": "2026-10-16T15:47:03.279Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-16T15:47:03.279+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A melhor alternativa ao Canva para currículo compatível com ATS é utilizar um gerador focado em legibilidade de máquina, como o Applin. Enquanto o Canva prioriza estética visual com caixas flutuantes e múltiplas colunas que fragmentam a leitura da Gupy, um modelo ATS utiliza coluna única linear, cabeçalhos padronizados e texto vetorial pesquisável em PDF.",
@@ -1213,16 +1207,16 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://ajuda.gupy.io",
-            "title": "Como funcionam os sistemas ATS na triagem de currículos",
+            "accessedAt": "2026-10-16",
             "publisher": "Gupy Help Center",
-            "accessedAt": "2026-10-16"
+            "title": "Como funcionam os sistemas ATS na triagem de currículos",
+            "url": "https://ajuda.gupy.io"
           },
           {
-            "url": "https://www.jobscan.co/blog/canva-resume-ats",
-            "title": "Por que robôs de recrutamento não leem caixas flutuantes e colunas",
+            "accessedAt": "2026-10-16",
             "publisher": "Jobscan Research",
-            "accessedAt": "2026-10-16"
+            "title": "Por que robôs de recrutamento não leem caixas flutuantes e colunas",
+            "url": "https://www.jobscan.co/blog/canva-resume-ats"
           }
         ]
       }
@@ -1239,10 +1233,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Currículo ATS: O Que É e Como Passar nos Filtros de Vagas",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo ATS: o que é e como preparar o seu para sistemas de recrutamento",
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkABUB8JaACdAC1SgJJIAAA/q+eGtJHWYj35aIhDZFbzXRR/5V4LOZilINMYZ+g+lA1Fw2OAAAA",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-ats-o-que-e/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-ats-o-que-e/cover-horizontal.webp"
+          "coverAlt": "Currículo ATS: o que é e como preparar o seu para sistemas de recrutamento",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-ats-o-que-e/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-ats-o-que-e/cover-square.webp"
         },
         "description": "Entenda o que é currículo ATS, como sistemas de recrutamento leem seu arquivo e como estruturá-lo com palavras-chave reais e layout limpo.",
         "excerpt": "Um guia introdutório para candidatos que precisam passar por filtros ATS sem exageros, promessas falsas ou otimização artificial.",
@@ -1258,18 +1252,17 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "gupy-resume-screening",
           "ai-resume-writing",
           "como-formatar-curriculo-para-leitura-de-robo-ats",
-          "18ad99a6-47ff-4e85-af67-98f9036d00c3",
           "alternativa-ao-canva-para-curriculo-ats"
         ],
-        "publishedAt": "2026-07-23T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-23T00:00:00+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Currículo ATS é um currículo escrito e formatado para ser lido com clareza por sistemas de recrutamento. A base é usar estrutura simples, termos compatíveis com a vaga e informações profissionais verdadeiras, sem esconder palavras-chave ou inventar experiências.",
@@ -1300,22 +1293,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gupy.io/blog-do-emprego/como-funciona-a-ordenacao-da-gupy",
+            "accessedAt": "2026-07-24",
+            "publisher": "Gupy",
             "title": "Como funciona a ordenação da Gupy",
-            "publisher": "Gupy",
-            "accessedAt": "2026-07-24"
+            "url": "https://www.gupy.io/blog-do-emprego/como-funciona-a-ordenacao-da-gupy"
           },
           {
-            "url": "https://www.gupy.io/blog-do-emprego/boas-praticas-curriculo-gupy",
+            "accessedAt": "2026-07-24",
+            "publisher": "Gupy",
             "title": "Veja dicas e boas práticas para o seu currículo na Gupy",
-            "publisher": "Gupy",
-            "accessedAt": "2026-07-24"
+            "url": "https://www.gupy.io/blog-do-emprego/boas-praticas-curriculo-gupy"
           },
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Harvard College Guide to Creating a Strong Resume",
+            "accessedAt": "2026-07-24",
             "publisher": "Harvard FAS Mignone Center for Career Success",
-            "accessedAt": "2026-07-24"
+            "title": "Harvard College Guide to Creating a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           }
         ]
       }
@@ -1327,15 +1320,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "gerentes-nivel-medio-cortados-ia-dados",
         "primaryTopicId": "gerentes-nivel-medio-cortados-ia-dados",
-        "status": "published",
+        "status": "archived",
         "title": "IA Reduz em 15% Vagas para Gerentes de Nível Médio: O Que os Dados Indicam",
         "seoTitle": "IA Reduz 15% Vagas Gerentes Nível Médio: Dados Indicam",
         "type": "article",
         "media": {
           "coverAlt": "Profissionais em reunião discutindo o impacto da inteligência artificial em seus cargos de gerência, com dados e gráficos em uma tela.",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/gerentes-nivel-medio-cortados-ia-dados/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/gerentes-nivel-medio-cortados-ia-dados/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/gerentes-nivel-medio-cortados-ia-dados/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Levantamentos indicam que a inteligência artificial reduz a demanda por gerentes de nível médio. Entenda o impacto e o que os dados revelam.",
         "excerpt": "A inteligência artificial está reconfigurando o mercado de trabalho, com gerentes de nível médio sendo um dos focos de atenção. Dados recentes indicam uma tendência de cortes.",
@@ -1352,15 +1345,15 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "a147d5be-de87-4b42-a2b5-5e42de5c971e",
           "96ad3193-8211-4141-9687-1669c24e7821",
           "2277b646-ad20-42ee-8161-e54017f194df"
         ],
-        "publishedAt": "2026-10-12T22:48:20.198Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-12T22:48:20.198+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Dados recentes sugerem que a inteligência artificial pode estar impactando a demanda por gerentes de nível médio, com estimativas indicando uma redução de até 15% em algumas áreas. Isso levanta preocupações sobre a segurança de empregos nesta faixa gerencial e a necessidade de adaptação profissional.",
@@ -1372,11 +1365,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://exame.com/inteligencia-artificial/gerentes-de-nivel-medio-estao-sendo-cortados-por-causa-da-ia-o-que-dizem-os-dados/",
-            "title": "Gerentes de nível médio estão sendo cortados por causa da IA? O que dizem os dados",
+            "accessedAt": "2026-10-07T16:30:56.000Z",
             "isPrimary": true,
             "publisher": "Exame Carreira",
-            "accessedAt": "2026-10-07T16:30:56.000Z"
+            "title": "Gerentes de nível médio estão sendo cortados por causa da IA? O que dizem os dados",
+            "url": "https://exame.com/inteligencia-artificial/gerentes-de-nivel-medio-estao-sendo-cortados-por-causa-da-ia-o-que-dizem-os-dados/"
           }
         ]
       }
@@ -1393,10 +1386,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Currículo para Transição de Carreira: Destaque Habilidades",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para Transição de Carreira: como destacar habilidades transferíveis",
           "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACQAQCdASoQAAkABUB8JQBOgCHDMfAA/uLNbZ+KiO4zNDmwigJu0R/KFQVs7HtcAAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-transicao-de-carreira/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-transicao-de-carreira/cover-horizontal.webp"
+          "coverAlt": "Currículo para Transição de Carreira: como destacar habilidades transferíveis",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-transicao-de-carreira/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-transicao-de-carreira/cover-square.webp"
         },
         "description": "Aprenda a reestruturar seu currículo para mudar de profissão, destacando habilidades transferíveis e traduzindo experiências passadas.",
         "excerpt": "Estratégias para profissionais experientes apresentarem sua bagagem de forma atraente ao migrar de setor.",
@@ -1412,18 +1405,17 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "persona": "transicao",
         "relatedArticleIds": [
           "simple-professional-resume",
           "ai-resume-writing",
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
-          "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para a transição de carreira, faça um resumo de perfil conectando sua bagagem anterior à nova área e reescreva a descrição dos cargos antigos usando o vocabulário e as competências transferíveis da nova profissão.",
@@ -1446,22 +1438,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Harvard College Guide to Creating a Strong Resume",
+            "accessedAt": "2026-07-24",
             "publisher": "Harvard FAS Mignone Center for Career Success",
-            "accessedAt": "2026-07-24"
+            "title": "Harvard College Guide to Creating a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           },
           {
-            "url": "https://europass.europa.eu/en/create-europass-cv",
-            "title": "Create your Europass CV",
+            "accessedAt": "2026-07-24",
             "publisher": "Europass",
-            "accessedAt": "2026-07-24"
+            "title": "Create your Europass CV",
+            "url": "https://europass.europa.eu/en/create-europass-cv"
           },
           {
-            "url": "https://learning.linkedin.com/resources/workplace-learning-report",
-            "title": "Workplace Learning Report - Skills Transformation",
+            "accessedAt": "2026-08-04",
             "publisher": "LinkedIn",
-            "accessedAt": "2026-08-04"
+            "title": "Workplace Learning Report - Skills Transformation",
+            "url": "https://learning.linkedin.com/resources/workplace-learning-report"
           }
         ]
       }
@@ -1477,10 +1469,10 @@ export const BLOG_ARTICLES = [
         "title": "Como explicar uma lacuna no currículo sem se expor demais",
         "type": "article",
         "media": {
-          "coverAlt": "Como explicar uma lacuna no currículo sem se expor demais",
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JQAAW1VZPUAA/t6WhGdV1WUYKKfaxJIxPBKXq0Ze/cmScwdAAAAA",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-explicar-lacuna-no-curriculo/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-explicar-lacuna-no-curriculo/cover-horizontal.webp"
+          "coverAlt": "Como explicar uma lacuna no currículo sem se expor demais",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-explicar-lacuna-no-curriculo/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-explicar-lacuna-no-curriculo/cover-square.webp"
         },
         "description": "Veja como explicar lacuna no currículo com honestidade, brevidade e exemplos para saúde, cuidado familiar, estudos, demissão e recolocação.",
         "excerpt": "Um guia prático para tratar períodos sem trabalhar no currículo, decidir o que escrever e preparar uma explicação segura para entrevista.",
@@ -1502,7 +1494,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "persona": "transicao",
         "relatedArticleIds": [
@@ -1510,11 +1502,10 @@ export const BLOG_ARTICLES = [
           "informal-work-resume",
           "simple-professional-resume",
           "return-to-work-resume",
-          "older-worker-resume",
-          "career-gap-resume"
+          "older-worker-resume"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "7 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para explicar uma lacuna no currículo, identifique o período, diga apenas o motivo necessário e destaque o que é relevante para a vaga atual. Use uma frase curta quando a pausa afetar a leitura das datas; deixe detalhes pessoais para a entrevista e não invente cursos, projetos ou empregos para preencher espaço.",
@@ -1549,22 +1540,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.roberthalf.com/br/pt/insights/carreira/5-formas-de-explicar-um-periodo-sem-trabalho-no-seu-curriculo",
-            "title": "5 formas de explicar um período sem trabalho no seu currículo",
+            "accessedAt": "2026-07-24",
             "publisher": "Robert Half Brasil",
-            "accessedAt": "2026-07-24"
+            "title": "5 formas de explicar um período sem trabalho no seu currículo",
+            "url": "https://www.roberthalf.com/br/pt/insights/carreira/5-formas-de-explicar-um-periodo-sem-trabalho-no-seu-curriculo"
           },
           {
-            "url": "https://www.catho.com.br/carreira-sucesso/lacuna-no-curriculo/",
-            "title": "Lacuna no currículo: como explicar períodos sem trabalho",
+            "accessedAt": "2026-07-24",
             "publisher": "Catho",
-            "accessedAt": "2026-07-24"
+            "title": "Lacuna no currículo: como explicar períodos sem trabalho",
+            "url": "https://www.catho.com.br/carreira-sucesso/lacuna-no-curriculo/"
           },
           {
-            "url": "https://nationalcareers.service.gov.uk/careers-advice/explain-gaps-in-work-history/",
-            "title": "Explain a gap in employment",
+            "accessedAt": "2026-07-24",
             "publisher": "National Careers Service",
-            "accessedAt": "2026-07-24"
+            "title": "Explain a gap in employment",
+            "url": "https://nationalcareers.service.gov.uk/careers-advice/explain-gaps-in-work-history/"
           }
         ]
       }
@@ -1580,10 +1571,10 @@ export const BLOG_ARTICLES = [
         "title": "Currículo para operador de caixa",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para operador de caixa em supermercado",
           "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAQCdASoQAAkABUB8JQBOgBCE38AA/mZjbc/6sRWovRntWVUYqz+K8rNA2a1ALLUC6FNicJbKqPs8NVpM0/J4krT2LIaQAAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-operador-de-caixa/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-operador-de-caixa/cover-horizontal.webp"
+          "coverAlt": "Currículo para operador de caixa em supermercado",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-operador-de-caixa/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-operador-de-caixa/cover-square.webp"
         },
         "description": "Organize abertura, fechamento, pagamentos, conferência, atendimento e sistemas no currículo de operador de caixa.",
         "excerpt": "Organize abertura, pagamentos, conferência e atendimento no currículo de operador de caixa.",
@@ -1605,7 +1596,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -1613,8 +1604,8 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics",
           "elderly-caregiver-resume"
         ],
-        "publishedAt": "2026-09-07T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-07T00:00:00+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de operador de caixa deve mostrar as tarefas que você realmente executou, como abertura e fechamento, pagamentos, conferência, atendimento e uso de PDV. Inclua sangria, prevenção de perdas ou sistemas apenas quando fizeram parte da sua rotina.",
@@ -1635,28 +1626,28 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/livro-1-portal-cbo.pdf",
-            "title": "CBO 2002: Caixas e bilheteiros (exceto caixa de banco)",
+            "accessedAt": "2026-09-07",
             "publisher": "Ministério do Trabalho e Emprego",
-            "accessedAt": "2026-09-07"
+            "title": "CBO 2002: Caixas e bilheteiros (exceto caixa de banco)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/livro-1-portal-cbo.pdf"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-atendente-loja",
-            "title": "Currículo para atendente de loja",
+            "accessedAt": "2026-09-07",
             "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "title": "Currículo para atendente de loja",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-atendente-loja"
           },
           {
-            "url": "https://zety.com/br/blog/curriculo-operador-caixa",
-            "title": "Currículo de operador de caixa",
+            "accessedAt": "2026-09-07",
             "publisher": "Zety Brasil",
-            "accessedAt": "2026-09-07"
+            "title": "Currículo de operador de caixa",
+            "url": "https://zety.com/br/blog/curriculo-operador-caixa"
           },
           {
-            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional",
-            "title": "Experiência profissional",
+            "accessedAt": "2026-09-07",
             "publisher": "LiveCareer Brasil",
-            "accessedAt": "2026-09-07"
+            "title": "Experiência profissional",
+            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional"
           }
         ]
       }
@@ -1673,10 +1664,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Como Colocar CNH no Currículo: Onde Informar e Categoria",
         "type": "article",
         "media": {
-          "coverAlt": "Como colocar CNH no currículo com categoria e EAR para motoristas",
           "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAQCdASoQAAkABUB8JZQAAZI7RQAA/rfmPXwB9I97oCd+ugFe92bJNhY8jOTlejzpRF6lSmTEPA9g1k1xwa7nLuILhUmkcQrgejhwAAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/driver-resume/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/driver-resume/cover-horizontal.webp"
+          "coverAlt": "Como colocar CNH no currículo com categoria e EAR para motoristas",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/driver-resume/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/driver-resume/cover-square.webp"
         },
         "description": "Aprenda onde e como colocar CNH no currículo com exemplos práticos. Veja quando informar categoria A, B, C, D, E e sigla EAR para se destacar.",
         "excerpt": "Saiba exatamente onde e como colocar CNH no currículo. Confira quando informar categorias A, B, C, D, E e a sigla EAR com modelos prontos para cada profissão.",
@@ -1709,8 +1700,8 @@ export const BLOG_ARTICLES = [
           "self-employed-resume",
           "simple-professional-resume"
         ],
-        "publishedAt": "2026-10-15T14:00:00.000Z",
-        "updatedAt": "2026-10-22T20:04:36.415Z",
+        "publishedAt": "2026-10-15T14:00:00+00:00",
+        "updatedAt": "2026-10-22T20:04:36.415935+00:00",
         "readingTime": "7 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "A CNH deve ser colocada no currículo no cabeçalho ou nas informações adicionais, informando apenas a categoria (ex: CNH Categoria B) e a sigla EAR (Exerce Atividade Remunerada) quando a vaga exigir condução profissional. Para motoristas e entregadores, destaque no topo. Para vagas onde dirigir é diferencial, inclua nas informações complementares. Nunca insira o número do documento nem fotos por segurança.",
@@ -1748,22 +1739,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+            "publisher": "Presidência da República / Casa Civil",
             "title": "Código de Trânsito Brasileiro - Lei nº 9.503/1997",
-            "isPrimary": true,
-            "publisher": "Presidência da República / Casa Civil"
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+            "isPrimary": true
           },
           {
-            "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/senatran",
+            "publisher": "Secretaria Nacional de Trânsito (SENATRAN)",
             "title": "Categorias de Habilitação e Procedimentos de EAR",
-            "isPrimary": false,
-            "publisher": "Secretaria Nacional de Trânsito (SENATRAN)"
+            "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/senatran",
+            "isPrimary": false
           },
           {
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
             "title": "Classificação Brasileira de Ocupações (CBO) - Ocupações de Transporte Terrestre",
-            "isPrimary": false,
-            "publisher": "Ministério do Trabalho e Emprego (MTE)"
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo",
+            "isPrimary": false
           }
         ]
       }
@@ -1780,11 +1771,11 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Seção de Habilidades para ATS: Modelo Pronto e Exemplos",
         "type": "article",
         "media": {
-          "coverAlt": "Profissional analisando currículo impresso ao lado do notebook em escritório corporativo iluminado por luz natural",
-          "provider": "antigravity",
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Profissional analisando currículo impresso ao lado do notebook em escritório corporativo iluminado por luz natural",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Aprenda a formatar a seção de habilidades do currículo para o ATS: termos exatos, modelo pronto, exemplos antes e depois e checklist final.",
         "excerpt": "Anatomia da leitura automatizada, palavras-chave certas e modelo pronto de seção de habilidades.",
@@ -1805,29 +1796,22 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "internship-resume",
           "ats-resume-basics",
           "gupy-resume-screening",
           "career-change-resume",
-          "tech-internship-resume",
           "noticia-entrevistas-video-ia-processos-seletivos",
-          "first-job-resume",
-          "junior-developer-resume",
-          "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "older-worker-resume",
           "como-preencher-perfil-na-gupy-para-passar-nos-testes",
           "como-formatar-curriculo-para-leitura-de-robo-ats",
           "palavras-chave-mais-buscadas-para-curriculo-administrativo",
           "transicao-de-carreira-aos-40-anos-passo-a-passo",
-          "career-change-resume",
-          "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
-          "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa"
+          "career-change-resume"
         ],
-        "publishedAt": "2026-10-01T03:00:00.115Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-01T03:00:00.115+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Estruture a seção de habilidades em lista simples, coluna única, com título padrão ('Habilidades' ou 'Competências Técnicas') e termos idênticos aos do anúncio somados à nomenclatura da CBO, sempre com nível e evidência. Evite colunas, gráficos de estrelas e adjetivos soltos: o ATS compara termos e descarta o que não consegue ler.",
@@ -1865,32 +1849,32 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Normas, CBO e Estatísticas do Trabalho",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Governo Federal",
-            "accessedAt": "2026-09-27"
+            "title": "Ministério do Trabalho e Emprego (MTE) - Normas, CBO e Estatísticas do Trabalho",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
           },
           {
-            "url": "https://www.gupy.io/blog",
-            "title": "Gupy - Blog e Central de Ajuda sobre Triagem de Currículos e Recrutamento por ATS",
+            "accessedAt": "2026-09-27",
             "isPrimary": true,
             "publisher": "Gupy",
-            "accessedAt": "2026-09-27"
+            "title": "Gupy - Blog e Central de Ajuda sobre Triagem de Currículos e Recrutamento por ATS",
+            "url": "https://www.gupy.io/blog"
           },
           {
-            "url": "https://business.linkedin.com/pt-br/talent-solutions",
-            "title": "LinkedIn Talent Solutions - Boas Práticas de Perfil e Busca de Candidatos por Competências",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "LinkedIn",
-            "accessedAt": "2026-09-27"
+            "title": "LinkedIn Talent Solutions - Boas Práticas de Perfil e Busca de Candidatos por Competências",
+            "url": "https://business.linkedin.com/pt-br/talent-solutions"
           },
           {
-            "url": "https://www.catho.com.br/carreira-sucesso/",
-            "title": "Catho - Conteúdo de Carreira e Orientações para Currículo",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Catho",
-            "accessedAt": "2026-09-27"
+            "title": "Catho - Conteúdo de Carreira e Orientações para Currículo",
+            "url": "https://www.catho.com.br/carreira-sucesso/"
           }
         ]
       }
@@ -1902,17 +1886,17 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
         "primaryTopicId": "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
-        "status": "draft",
+        "status": "archived",
         "title": "Currículo Jovem Aprendiz: 5 Modelos Prontos e 12 Palavras-Chave para ATS",
         "seoTitle": "Currículo Jovem Aprendiz sem Experiência: Guia ATS 2026",
         "type": "article",
         "media": {
           "coverAlt": "A young woman with dyed hair takes notes during a job interview.",
-          "provider": "pexels",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia/cover-horizontal.jpg",
           "photographer": "Anna Shvets",
-          "sourcePageUrl": "https://www.pexels.com/photo/a-woman-with-dyed-hair-writing-on-a-notebook-4225921/",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia/cover-horizontal.jpg"
+          "provider": "pexels",
+          "sourcePageUrl": "https://www.pexels.com/photo/a-woman-with-dyed-hair-writing-on-a-notebook-4225921/"
         },
         "description": "Aprenda como fazer currículo para jovem aprendiz sem experiência com modelos prontos, palavras-chave para ATS e erros que eliminam candidatos.",
         "excerpt": "Guia prático com modelos prontos, palavras-chave para ATS e estrutura correta para o primeiro currículo de jovem aprendiz.",
@@ -1934,7 +1918,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
@@ -1953,8 +1937,8 @@ export const BLOG_ARTICLES = [
           "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
           "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa"
         ],
-        "publishedAt": "2026-10-01T03:00:02.960Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-01T03:00:02.96+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para fazer currículo de jovem aprendiz sem experiência, foque em formação, cursos, projetos escolares e habilidades comportamentais, use palavras-chave da vaga, salve em PDF e mantenha uma página objetiva que passe pelo ATS da Gupy ou Kenoby.",
@@ -1992,32 +1976,32 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.planalto.gov.br/ccivil_03/leis/l10097.htm",
-            "title": "Lei da Aprendizagem - Lei nº 10.097/2000",
+            "accessedAt": "2026-09-27",
             "isPrimary": true,
             "publisher": "Planalto",
-            "accessedAt": "2026-09-27"
+            "title": "Lei da Aprendizagem - Lei nº 10.097/2000",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l10097.htm"
           },
           {
-            "url": "https://www.gupy.io",
-            "title": "Gupy - Como funciona a triagem de currículos por ATS",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Gupy",
-            "accessedAt": "2026-09-27"
+            "title": "Gupy - Como funciona a triagem de currículos por ATS",
+            "url": "https://www.gupy.io"
           },
           {
-            "url": "https://www.gov.br/trabalho-e-emprego",
-            "title": "Ministério do Trabalho e Emprego - Programa Jovem Aprendiz",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Governo Federal",
-            "accessedAt": "2026-09-27"
+            "title": "Ministério do Trabalho e Emprego - Programa Jovem Aprendiz",
+            "url": "https://www.gov.br/trabalho-e-emprego"
           },
           {
-            "url": "https://www.linkedin.com",
-            "title": "LinkedIn - Dicas para currículo de primeiro emprego",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "LinkedIn",
-            "accessedAt": "2026-09-27"
+            "title": "LinkedIn - Dicas para currículo de primeiro emprego",
+            "url": "https://www.linkedin.com"
           }
         ]
       }
@@ -2035,11 +2019,11 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "coverAlt": "A clipboard with a resume beside a pen and laptop on a marble desk, ideal for business and job application themes.",
-          "provider": "pexels",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-formatar-curriculo-para-leitura-de-robo-ats/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-formatar-curriculo-para-leitura-de-robo-ats/cover-horizontal.jpg",
           "photographer": "Markus Winkler",
-          "sourcePageUrl": "https://www.pexels.com/photo/a-clipboard-near-pen-and-laptop-on-a-marble-surface-4101343/",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-formatar-curriculo-para-leitura-de-robo-ats/cover-horizontal.jpg"
+          "provider": "pexels",
+          "sourcePageUrl": "https://www.pexels.com/photo/a-clipboard-near-pen-and-laptop-on-a-marble-surface-4101343/"
         },
         "description": "Aprenda como formatar currículo para leitura de robô ATS com regras práticas, tabela comparativa e modelos prontos. Evite erros e passe na triagem.",
         "excerpt": "Guia prático para formatar currículo para ATS: estrutura, palavras-chave, arquivos e modelos prontos.",
@@ -2061,21 +2045,18 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "ats-resume-basics",
           "older-worker-resume",
-          "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
           "como-preencher-perfil-na-gupy-para-passar-nos-testes",
-          "tech-internship-resume",
           "palavras-chave-mais-buscadas-para-curriculo-administrativo",
-          "career-gap-resume",
-          "18ad99a6-47ff-4e85-af67-98f9036d00c3"
+          "career-gap-resume"
         ],
-        "publishedAt": "2026-10-01T03:00:08.608Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-01T03:00:08.608+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para formatar currículo para leitura de robô ATS, use arquivo .docx ou PDF com texto selecionável, estrutura de títulos padrão (Experiência, Formação, Habilidades), fontes simples, sem tabelas, colunas, imagens ou cabeçalhos, e inclua palavras-chave exatas da vaga. Assim o parser extrai seus dados corretamente e você avança na triagem.",
@@ -2113,32 +2094,32 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Estatísticas e Normas Trabalhistas",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Governo Federal",
-            "accessedAt": "2026-09-27"
+            "title": "Ministério do Trabalho e Emprego (MTE) - Estatísticas e Normas Trabalhistas",
+            "url": "https://www.gov.br/trabalho-e-emprego"
           },
           {
-            "url": "https://www.gupy.io",
-            "title": "Gupy - Como funciona a triagem de currículos por ATS",
+            "accessedAt": "2026-09-27",
             "isPrimary": true,
             "publisher": "Gupy",
-            "accessedAt": "2026-09-27"
+            "title": "Gupy - Como funciona a triagem de currículos por ATS",
+            "url": "https://www.gupy.io"
           },
           {
-            "url": "https://www.linkedin.com/help/linkedin",
-            "title": "LinkedIn - Dicas para otimizar seu currículo e perfil",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "LinkedIn",
-            "accessedAt": "2026-09-27"
+            "title": "LinkedIn - Dicas para otimizar seu currículo e perfil",
+            "url": "https://www.linkedin.com/help/linkedin"
           },
           {
-            "url": "https://www.catho.com.br",
-            "title": "Catho - Guia de currículo e processos seletivos",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Catho",
-            "accessedAt": "2026-09-27"
+            "title": "Catho - Guia de currículo e processos seletivos",
+            "url": "https://www.catho.com.br"
           }
         ]
       }
@@ -2156,11 +2137,11 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "coverAlt": "A framed legal certificate and Lady Justice figurine on a desk in a law office setting.",
-          "provider": "pexels",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-organizar-cursos-certificados-e-qualificacoes-no-curriculo/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-organizar-cursos-certificados-e-qualificacoes-no-curriculo/cover-horizontal.jpg",
           "photographer": "Pavel Danilyuk",
-          "sourcePageUrl": "https://www.pexels.com/photo/a-certificate-and-lady-justice-figurine-on-table-8112198/",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-organizar-cursos-certificados-e-qualificacoes-no-curriculo/cover-horizontal.jpg"
+          "provider": "pexels",
+          "sourcePageUrl": "https://www.pexels.com/photo/a-certificate-and-lady-justice-figurine-on-table-8112198/"
         },
         "description": "Aprenda como organizar cursos certificados e qualificações no currículo com ordem estratégica, palavras-chave para ATS e modelos prontos.",
         "excerpt": "Ordem, nomenclatura e relevância: o que define se seus cursos somam pontos ou poluem o currículo.",
@@ -2182,7 +2163,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "pdf-vs-word-resume",
@@ -2190,11 +2171,10 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp",
           "write-strong-resume-bullets",
           "simple-professional-resume",
-          "english-resume",
           "career-gap-resume"
         ],
-        "publishedAt": "2026-10-01T03:00:12.252Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-01T03:00:12.252+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Organize cursos e qualificações em uma seção própria, do mais recente para o mais antigo, priorizando apenas o que tem relação direta com a vaga. Nomeie cada curso com o título oficial, carga horária, instituição e ano, e use os mesmos termos da descrição da vaga para facilitar a leitura do ATS.",
@@ -2232,32 +2212,32 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br",
-            "title": "Ministério do Trabalho e Emprego - Qualificação Profissional e Certificações",
+            "accessedAt": "2026-09-27",
             "isPrimary": true,
             "publisher": "Governo Federal",
-            "accessedAt": "2026-09-27"
+            "title": "Ministério do Trabalho e Emprego - Qualificação Profissional e Certificações",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
           },
           {
-            "url": "https://www.gupy.io/blog",
-            "title": "Gupy - Como funciona a triagem de currículos por inteligência artificial",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Gupy",
-            "accessedAt": "2026-09-27"
+            "title": "Gupy - Como funciona a triagem de currículos por inteligência artificial",
+            "url": "https://www.gupy.io/blog"
           },
           {
-            "url": "https://www.linkedin.com/help/linkedin",
-            "title": "LinkedIn - Dicas para destacar cursos e certificações no perfil",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "LinkedIn",
-            "accessedAt": "2026-09-27"
+            "title": "LinkedIn - Dicas para destacar cursos e certificações no perfil",
+            "url": "https://www.linkedin.com/help/linkedin"
           },
           {
-            "url": "https://www.catho.com.br/carreira-sucesso/curriculo/",
-            "title": "Catho - Guia de elaboração de currículo profissional",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Catho",
-            "accessedAt": "2026-09-27"
+            "title": "Catho - Guia de elaboração de currículo profissional",
+            "url": "https://www.catho.com.br/carreira-sucesso/curriculo/"
           }
         ]
       }
@@ -2275,11 +2255,11 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "coverAlt": "A woman working on a laptop from home, focusing on digital tasks and communication.",
-          "provider": "pexels",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-horizontal.png",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-horizontal.png",
           "photographer": "Atlantic Ambience",
-          "sourcePageUrl": "https://www.pexels.com/photo/woman-using-a-laptop-at-a-table-12932587/",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-horizontal.png"
+          "provider": "pexels",
+          "sourcePageUrl": "https://www.pexels.com/photo/woman-using-a-laptop-at-a-table-12932587/"
         },
         "description": "Aprenda como preencher perfil na Gupy para passar nos testes: campos que o ATS lê, palavras-chave, modelos prontos e checklist final.",
         "excerpt": "Guia prático para estruturar seu perfil na Gupy, alimentar o ATS com dados corretos e chegar aos testes com mais chances reais.",
@@ -2301,20 +2281,17 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "gupy-resume-screening",
-          "noticia-guerra-algoritmos-ia-recrutamento",
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
           "older-worker-resume",
-          "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "noticia-entrevistas-video-ia-processos-seletivos",
-          "como-formatar-curriculo-para-leitura-de-robo-ats",
-          "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir"
+          "como-formatar-curriculo-para-leitura-de-robo-ats"
         ],
-        "publishedAt": "2026-10-01T03:00:06.963Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-01T03:00:06.963+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para passar nos testes da Gupy, preencha o perfil com palavras-chave exatas da vaga, dados verificáveis (CNH, CLT, certificações), experiências com verbos de ação e métricas, e mantenha o perfil 100% completo — é isso que o ATS lê antes de liberar a etapa de testes.",
@@ -2352,32 +2329,32 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gupy.io/central-de-ajuda",
-            "title": "Gupy — Central de Ajuda para Candidatos",
+            "accessedAt": "2026-09-27",
             "isPrimary": true,
             "publisher": "Gupy",
-            "accessedAt": "2026-09-27"
+            "title": "Gupy — Central de Ajuda para Candidatos",
+            "url": "https://www.gupy.io/central-de-ajuda"
           },
           {
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br",
-            "title": "Ministério do Trabalho e Emprego — Carteira de Trabalho Digital e Normas",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Governo Federal",
-            "accessedAt": "2026-09-27"
+            "title": "Ministério do Trabalho e Emprego — Carteira de Trabalho Digital e Normas",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
           },
           {
-            "url": "https://www.linkedin.com/help/linkedin",
-            "title": "LinkedIn — Dicas para otimizar o perfil profissional",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "LinkedIn",
-            "accessedAt": "2026-09-27"
+            "title": "LinkedIn — Dicas para otimizar o perfil profissional",
+            "url": "https://www.linkedin.com/help/linkedin"
           },
           {
-            "url": "https://www.catho.com.br/",
-            "title": "Catho — Guia do Candidato: como se destacar em processos seletivos",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Catho",
-            "accessedAt": "2026-09-27"
+            "title": "Catho — Guia do Candidato: como se destacar em processos seletivos",
+            "url": "https://www.catho.com.br/"
           }
         ]
       }
@@ -2389,15 +2366,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
         "primaryTopicId": "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
-        "status": "published",
+        "status": "archived",
         "title": "Treino de entrevista com IA: 5 prompts prontos e 3 modelos de resposta STAR",
         "seoTitle": "Como Usar IA para Treinar Entrevistas de Emprego (Guia)",
         "type": "article",
         "media": {
           "coverAlt": "Profissional treinando entrevista de emprego com auxílio de inteligência artificial em notebook no home office",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Aprenda como usar inteligência artificial para treinar entrevistas de emprego com prompts prontos, método STAR e simulações. Guia prático com exemplos.",
         "excerpt": "Método prático para usar IA na preparação de entrevistas, com prompts, exemplos antes e depois e limites da ferramenta.",
@@ -2419,7 +2396,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "noticia-entrevistas-video-ia-processos-seletivos",
@@ -2434,8 +2411,8 @@ export const BLOG_ARTICLES = [
           "74dcd6bd-a94a-490d-9d66-ebe9924ba890",
           "9f1b92bf-51ae-43a7-9f8a-293149ddab99"
         ],
-        "publishedAt": "2026-10-01T03:00:20.228Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-01T03:00:20.228+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Use a IA como entrevistadora simulada: cole a descrição da vaga, peça perguntas comportamentais e técnicas no formato STAR, grave suas respostas em áudio ou vídeo, transcreva e peça feedback objetivo sobre clareza, estrutura e tempo de resposta. Repita o ciclo 3 a 5 vezes por vaga, ajustando as respostas com métricas reais do seu histórico profissional.",
@@ -2472,32 +2449,32 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Estatísticas e Normas Trabalhistas",
+            "accessedAt": "2026-09-27",
             "isPrimary": true,
             "publisher": "Governo Federal",
-            "accessedAt": "2026-09-27"
+            "title": "Ministério do Trabalho e Emprego (MTE) - Estatísticas e Normas Trabalhistas",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
           },
           {
-            "url": "https://www.gupy.io/blog",
-            "title": "Gupy - Como funciona a triagem inteligente de candidatos",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Gupy",
-            "accessedAt": "2026-09-27"
+            "title": "Gupy - Como funciona a triagem inteligente de candidatos",
+            "url": "https://www.gupy.io/blog"
           },
           {
-            "url": "https://www.linkedin.com/help/linkedin",
-            "title": "LinkedIn - Guia de preparação para entrevistas",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "LinkedIn",
-            "accessedAt": "2026-09-27"
+            "title": "LinkedIn - Guia de preparação para entrevistas",
+            "url": "https://www.linkedin.com/help/linkedin"
           },
           {
-            "url": "https://www.catho.com.br/carreira-sucesso/",
-            "title": "Catho - Dicas e tendências de recrutamento",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Catho",
-            "accessedAt": "2026-09-27"
+            "title": "Catho - Dicas e tendências de recrutamento",
+            "url": "https://www.catho.com.br/carreira-sucesso/"
           }
         ]
       }
@@ -2515,9 +2492,9 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "coverAlt": "Profissional analisando seu perfil no LinkedIn em um escritório moderno com iluminação natural",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Aprenda a otimizar seu perfil, usar palavras-chave e integrar com ATS para ser encontrado por recrutadores e headhunters no LinkedIn. Guia prático 2026.",
         "excerpt": "Guia prático para otimizar seu perfil no LinkedIn e ser encontrado por recrutadores e headhunters em 2026.",
@@ -2533,15 +2510,15 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d",
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
-        "publishedAt": "2026-10-07T18:00:12.183Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-07T18:00:12.183+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para ser encontrado por recrutadores e headhunters no LinkedIn, otimize o título e a seção 'Sobre' com palavras-chave da sua área, ative o modo 'Aberto a Oportunidades', mantenha o perfil atualizado e integrado a ATS como Gupy e Kenoby, e participe de comunidades do seu setor.",
@@ -2553,11 +2530,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.linkedin.com/help",
-            "title": "LinkedIn Help & Talent Solutions - Melhores Práticas de Perfil",
+            "accessedAt": "2026-10-07",
             "isPrimary": true,
             "publisher": "LinkedIn",
-            "accessedAt": "2026-10-07"
+            "title": "LinkedIn Help & Talent Solutions - Melhores Práticas de Perfil",
+            "url": "https://www.linkedin.com/help"
           }
         ]
       }
@@ -2575,9 +2552,9 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "coverAlt": "Profissional se comunicando em reunião de trabalho com colegas em escritório moderno",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Descubra 6 frases que parecem educadas mas prejudicam sua imagem profissional. Veja alternativas práticas e exemplos para se comunicar melhor.",
         "excerpt": "Frases educadas podem esconder armadilhas de comunicação que afetam sua reputação. Veja como substituí-las.",
@@ -2593,14 +2570,13 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "fea4e471-afb7-4ee1-a670-d36e40c6c612",
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d"
         ],
-        "publishedAt": "2026-10-05T03:00:00.538Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-05T03:00:00.538+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Frases como 'desculpe incomodar', 'não sei se é minha obrigação' e 'só estou passando para avisar' parecem educadas, mas transmitem insegurança, falta de iniciativa ou passividade. Substitua-as por formulações diretas e propositivas que reforcem sua competência e profissionalismo.",
@@ -2611,11 +2587,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://vocerh.abril.com.br/desenvolvimento/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/",
-            "title": "6 frases que parecem educadas, mas podem prejudicar sua imagem no trabalho",
+            "accessedAt": "2026-10-02T17:50:33.000Z",
             "isPrimary": true,
             "publisher": "Você RH (Editora Abril)",
-            "accessedAt": "2026-10-02T17:50:33.000Z"
+            "title": "6 frases que parecem educadas, mas podem prejudicar sua imagem no trabalho",
+            "url": "https://vocerh.abril.com.br/desenvolvimento/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/"
           }
         ]
       }
@@ -2633,9 +2609,9 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "coverAlt": "Profissional analisando candidaturas de emprego em laptop durante busca por recolocação no mercado de trabalho",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Descubra 5 estratégias práticas para encontrar emprego rápido em 2026: otimização para ATS, canais certos, direitos CLT e plano de ação. Comece agora!",
         "excerpt": "Estratégias atualizadas para acelerar sua busca por emprego no Brasil, com foco em ATS, canais digitais e direitos trabalhistas.",
@@ -2651,17 +2627,15 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "fea4e471-afb7-4ee1-a670-d36e40c6c612",
           "d6183e53-9b99-4ef7-bceb-709d7434667a",
-          "e685940c-5ff3-4ca8-ab5b-e434f6cad5bd",
           "d3497204-7f9b-4aaf-8910-5ae365108a3c",
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
-        "publishedAt": "2026-10-07T18:00:04.461Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-07T18:00:04.461+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para encontrar emprego rápido em 2026, otimize seu currículo para sistemas ATS, diversifique canais de candidatura, prepare-se para entrevistas, ative sua rede de contatos e entenda seus direitos trabalhistas. Um plano de ação com metas diárias e prazos realistas acelera a recolocação.",
@@ -2672,11 +2646,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.catho.com.br/carreira-sucesso/como-encontrar-emprego-rapido/",
-            "title": "Como encontrar emprego rápido: 5 estratégias para acelerar sua busca",
+            "accessedAt": "2026-09-28T11:47:01.000Z",
             "isPrimary": true,
             "publisher": "Catho Carreira",
-            "accessedAt": "2026-09-28T11:47:01.000Z"
+            "title": "Como encontrar emprego rápido: 5 estratégias para acelerar sua busca",
+            "url": "https://www.catho.com.br/carreira-sucesso/como-encontrar-emprego-rapido/"
           }
         ]
       }
@@ -2692,10 +2666,10 @@ export const BLOG_ARTICLES = [
         "title": "Seu cargo diz pouco? Descreva o que realmente fazia",
         "type": "article",
         "media": {
-          "coverAlt": "Como descrever atividades reais no currículo",
           "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAkABUB8JYwAAsaX3wm+hQAA/rcfC8Dvu5MoksPsJkoGKU/EPRO8j8aF8Js9cGD3h6o2NOc8GAUAAAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-descrever-atividades-no-curriculo/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-descrever-atividades-no-curriculo/cover-horizontal.webp"
+          "coverAlt": "Como descrever atividades reais no currículo",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-descrever-atividades-no-curriculo/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-descrever-atividades-no-curriculo/cover-square.webp"
         },
         "description": "Aprenda a transformar um cargo genérico em uma descrição clara de tarefas, contexto e evidências verdadeiras no currículo.",
         "excerpt": "Aprenda a explicar tarefas de cargos genéricos com contexto e evidências verdadeiras.",
@@ -2717,7 +2691,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -2726,8 +2700,8 @@ export const BLOG_ARTICLES = [
           "como-organizar-cursos-certificados-e-qualificacoes-no-curriculo",
           "send-resume-by-whatsapp"
         ],
-        "publishedAt": "2026-09-07T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-07T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Quando o nome do cargo é genérico, descreva a função com tarefas, contexto, ferramentas, público, frequência e escopo que você consegue comprovar. O objetivo não é trocar o cargo registrado nem aumentar sua senioridade, mas ajudar o recrutador a entender o trabalho que você realmente fazia.",
@@ -2748,22 +2722,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional",
-            "title": "Experiência profissional",
             "publisher": "LiveCareer Brasil",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Experiência profissional",
+            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional"
           },
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Create a Strong Resume",
             "publisher": "Harvard FAS Career Services",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Create a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-auxiliar-administrativo",
-            "title": "Experiência profissional no currículo",
             "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Experiência profissional no currículo",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-auxiliar-administrativo"
           }
         ]
       }
@@ -2780,10 +2754,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Currículo para Porteiro: Modelo Completo, Funções e Habilidades",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para porteiro e controlador de acesso",
           "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoQAAkABUB8JQAAOZL55tYAAM4+Q3QYS6p24ssf9bhmN5tKwc9Kyw0G0KrhI4QPpw1VHKu6tgAAAA==",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-porteiro/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-porteiro/cover-horizontal.webp"
+          "coverAlt": "Currículo para porteiro e controlador de acesso",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-porteiro/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-porteiro/cover-square.webp"
         },
         "description": "Modelo pronto de currículo para porteiro e controlador de acesso. Saiba quais cursos, rotinas de portaria e habilidades destacar para ser chamado para entrevistas.",
         "excerpt": "Diferencie portaria e controle de acesso com tarefas reais de cadastro, atendimento e ocorrências.",
@@ -2805,7 +2779,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -2813,8 +2787,8 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics",
           "elderly-caregiver-resume"
         ],
-        "publishedAt": "2026-09-07T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-07T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "No currículo para porteiro ou controlador de acesso, destaque cursos de segurança condominial, conhecimento em sistemas de CFTV, controle de entrada e saída de visitantes e atendimento telefônico. Enfatize pontualidade, discrição e experiência com livro de ocorrências para se destacar perante síndicos e empresas terceirizadas.",
@@ -2835,22 +2809,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/o-que-faz-controlador-acesso",
+            "publisher": "Indeed Brasil",
+            "accessedAt": "2026-09-07",
             "title": "Funções do controlador de acesso",
-            "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/o-que-faz-controlador-acesso"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/desenvolvimento-de-carreira/habilidades-porteiro-sucesso",
+            "publisher": "Indeed Brasil",
+            "accessedAt": "2026-09-07",
             "title": "Habilidades de porteiro",
-            "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "url": "https://br.indeed.com/conselho-de-carreira/desenvolvimento-de-carreira/habilidades-porteiro-sucesso"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/carta-apresentacao-porteiro",
-            "title": "Carta de apresentação para porteiro",
             "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Carta de apresentação para porteiro",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/carta-apresentacao-porteiro"
           }
         ]
       }
@@ -2866,10 +2840,10 @@ export const BLOG_ARTICLES = [
         "title": "Currículo para motorista: CNH, EAR e exemplos",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para motorista: CNH, EAR e exemplos",
           "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAQCdASoQAAkABUB8JZQAAZI7RQAA/rfmPXwB9I97oCd+ugFe92bJNhY8jOTlejzpRF6lSmTEPA9g1k1xwa7nLuILhUmkcQrgejhwAAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-motorista/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-motorista/cover-horizontal.webp"
+          "coverAlt": "Currículo para motorista: CNH, EAR e exemplos",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-motorista/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-motorista/cover-square.webp"
         },
         "description": "Veja como fazer currículo para motorista com CNH, EAR, veículos, rotas, entregas e exemplos por perfil.",
         "excerpt": "Um guia prático para motoristas urbanos, rodoviários e de entregas apresentarem experiência real sem inventar cursos ou requisitos.",
@@ -2891,7 +2865,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "persona": "motorista",
         "relatedArticleIds": [
@@ -2899,8 +2873,8 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics",
           "ai-resume-writing"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para motorista deve mostrar categoria da CNH, EAR quando a atividade exigir e você realmente tiver, tipos de veículos conduzidos, rotas atendidas, entregas ou transporte realizado, atendimento ao cliente, histórico de segurança e cursos relevantes. A regra é simples: destaque requisitos da vaga sem inventar qualificações.",
@@ -2936,34 +2910,34 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.poupatempo.sp.gov.br/carta/8F78A714-834C-4B4F-971F-98BE9AB0A084",
-            "title": "Incluir EAR (Exerce Atividade Remunerada) na CNH",
             "publisher": "Poupatempo SP",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Incluir EAR (Exerce Atividade Remunerada) na CNH",
+            "url": "https://www.poupatempo.sp.gov.br/carta/8F78A714-834C-4B4F-971F-98BE9AB0A084"
           },
           {
-            "url": "https://www.gov.br/pt-br/servicos/consultar-informacoes-sobre-cursos-especializados",
-            "title": "Consultar Informações sobre Cursos Especializados",
             "publisher": "Gov.br / Secretaria Nacional de Trânsito",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Consultar Informações sobre Cursos Especializados",
+            "url": "https://www.gov.br/pt-br/servicos/consultar-informacoes-sobre-cursos-especializados"
           },
           {
-            "url": "https://www.ocupacoes.com.br/cbo-mte/782510-motorista-de-caminhao-rotas-regionais-e-internacionais",
-            "title": "CBO 7825-10 - Motorista de caminhão",
             "publisher": "Ocupações.com.br",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "CBO 7825-10 - Motorista de caminhão",
+            "url": "https://www.ocupacoes.com.br/cbo-mte/782510-motorista-de-caminhao-rotas-regionais-e-internacionais"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-motorista",
+            "publisher": "Indeed Brasil",
+            "accessedAt": "2026-07-24",
             "title": "Como fazer um currículo para motorista",
-            "publisher": "Indeed Brasil",
-            "accessedAt": "2026-07-24"
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-motorista"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/como-colocar-cnh-curriculo",
-            "title": "Como colocar a CNH no currículo",
             "publisher": "Indeed Brasil",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Como colocar a CNH no currículo",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/como-colocar-cnh-curriculo"
           }
         ]
       }
@@ -2975,15 +2949,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "fim-da-geracao-workaholic",
         "primaryTopicId": "fim-da-geracao-workaholic",
-        "status": "published",
+        "status": "archived",
         "title": "Adeus 6x1: Novas Regras e o Fim da Geração Workaholic",
         "seoTitle": "Fim da Geração Workaholic: Equilíbrio e Mudança na Escala",
         "type": "article",
         "media": {
           "coverAlt": "Close-up of a professional holding a sandwich during a work break with a laptop nearby.",
-          "provider": "pexels",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/fim-da-geracao-workaholic/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/fim-da-geracao-workaholic/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/fim-da-geracao-workaholic/cover-horizontal.jpg"
+          "provider": "pexels"
         },
         "description": "A mentalidade de 'sempre disponível' cede espaço ao equilíbrio entre vida pessoal e trabalho, impulsionada pelo esgotamento corporativo.",
         "excerpt": "A Geração Workaholic está chegando ao fim, impulsionada pelo esgotamento e a busca por equilíbrio.",
@@ -2999,7 +2973,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
@@ -3008,23 +2982,24 @@ export const BLOG_ARTICLES = [
           "career-change-resume",
           "61430bdc-5015-4d33-b9ee-20d54e33ec7e"
         ],
-        "publishedAt": "2026-10-10T01:25:41.596Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-10T01:25:41.596+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "A mentalidade corporativa de dedicação excessiva e disponibilidade ininterrupta está cedendo espaço definitivo para a priorização da saúde mental e equilíbrio pessoal, impulsionada por novos valores de retenção de talentos e combate ao esgotamento profissional crônico.",
+        "heroAnswer": "A mentalidade de 'sempre disponível' está cedendo espaço para o equilíbrio entre vida pessoal e profissional, impulsionada pelo esgotamento e mudanças na cultura corporativa, conforme apontado por levantamentos recentes.",
         "tags": [
           "carreira",
           "A geração workaholic está chegando ao fim",
+          "carreira",
           "mercado de trabalho"
         ],
         "sources": [
           {
-            "url": "https://exame.com/carreira/a-geracao-workaholic-esta-chegando-ao-fim/",
-            "title": "A geração workaholic está chegando ao fim",
+            "accessedAt": "2026-10-07T19:19:52.000Z",
             "isPrimary": true,
             "publisher": "Exame Carreira",
-            "accessedAt": "2026-10-07T19:19:52.000Z"
+            "title": "A geração workaholic está chegando ao fim",
+            "url": "https://exame.com/carreira/a-geracao-workaholic-esta-chegando-ao-fim/"
           }
         ]
       }
@@ -3036,15 +3011,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "trabalhar-feriado-12-de-outubro-direitos-emenda",
         "primaryTopicId": "trabalhar-feriado-12-de-outubro-direitos-emenda",
-        "status": "published",
+        "status": "archived",
         "title": "Vai trabalhar no feriado de 12 de outubro? Saiba quanto você deve receber",
         "seoTitle": "Trabalhar no feriado de 12 de outubro: quanto receber?",
         "type": "article",
         "media": {
           "coverAlt": "A motorcycle pulls a cart full of construction workers in an urban setting, showcasing teamwork and industry.",
-          "provider": "pexels",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/trabalhar-feriado-12-de-outubro-direitos-emenda/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/trabalhar-feriado-12-de-outubro-direitos-emenda/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/trabalhar-feriado-12-de-outubro-direitos-emenda/cover-horizontal.jpg"
+          "provider": "pexels"
         },
         "description": "G1 explica direitos de quem trabalhar no feriado de 12 de outubro: pagamento em dobro, folga compensatória e regras para emendar o feriado.",
         "excerpt": "Quem trabalhar no feriado de 12 de outubro tem direito a pagamento em dobro ou folga.",
@@ -3060,30 +3035,31 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d",
           "career-change-resume"
         ],
-        "publishedAt": "2026-10-07T01:00:10.102Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-07T01:00:10.102+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Segundo o G1, quem trabalhar no feriado de 12 de outubro de 2026, que cai em segunda-feira, tem direito a pagamento em dobro ou folga compensatória prevista em acordo; a emenda do feriado depende de autorização do empregador ou de ponto facultativo.",
         "tags": [
           "carreira",
           "Vai trabalhar no feriado de 12 de outubro? Veja se dá para emendar e quais são seus direitos",
+          "carreira",
           "mercado de trabalho"
         ],
         "sources": [
           {
-            "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/10/06/feriado-de-12-de-outubro-veja-se-da-para-emendar-e-direitos.ghtml",
-            "title": "Vai trabalhar no feriado de 12 de outubro? Veja se dá para emendar e quais são seus direitos",
+            "accessedAt": "2026-10-06T03:01:01.000Z",
             "isPrimary": true,
             "publisher": "G1 Trabalho & Carreira",
-            "accessedAt": "2026-10-06T03:01:01.000Z"
+            "title": "Vai trabalhar no feriado de 12 de outubro? Veja se dá para emendar e quais são seus direitos",
+            "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/10/06/feriado-de-12-de-outubro-veja-se-da-para-emendar-e-direitos.ghtml"
           }
         ]
       }
@@ -3099,10 +3075,10 @@ export const BLOG_ARTICLES = [
         "title": "Currículo para cuidador de idosos",
         "type": "article",
         "media": {
-          "coverAlt": "Modelo pronto de currículo para cuidador de idosos com experiência e cursos",
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-cuidador-de-idosos/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-cuidador-de-idosos/cover-horizontal.webp"
+          "coverAlt": "Modelo pronto de currículo para cuidador de idosos com experiência e cursos",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-cuidador-de-idosos/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-cuidador-de-idosos/cover-square.webp"
         },
         "description": "Apresente rotina, mobilidade, acompanhamento, formação, referências e limites de atuação no currículo de cuidador de idosos.",
         "excerpt": "Mostre rotina, formação e referências de cuidador sem confundir cuidado cotidiano com atribuição clínica.",
@@ -3124,7 +3100,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -3138,8 +3114,8 @@ export const BLOG_ARTICLES = [
           "mechanic-maintenance-technician-resume",
           "cashier-resume"
         ],
-        "publishedAt": "2026-09-07T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-07T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de cuidador de idosos deve apresentar as rotinas e responsabilidades que você realmente exerceu: companhia, apoio à mobilidade, alimentação, organização do dia, acompanhamento e comunicação com a família. Diferencie cuidado cotidiano de atribuições clínicas, informe cursos verdadeiros e proteja a privacidade da pessoa atendida.",
@@ -3160,22 +3136,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/livro-1-portal-cbo.pdf",
-            "title": "CBO 2002: Cuidador de idosos (5162-10)",
             "publisher": "Ministério do Trabalho e Emprego",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "CBO 2002: Cuidador de idosos (5162-10)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/livro-1-portal-cbo.pdf"
           },
           {
-            "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-pessoa-idosa",
-            "title": "Atenção à Saúde da Pessoa Idosa",
             "publisher": "Ministério da Saúde - Gov.br",
-            "accessedAt": "2026-09-22"
+            "accessedAt": "2026-09-22",
+            "title": "Atenção à Saúde da Pessoa Idosa",
+            "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-pessoa-idosa"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/como-fazer-curriculo-cuidador-idosos",
-            "title": "Como fazer currículo de cuidador de idosos",
             "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Como fazer currículo de cuidador de idosos",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/como-fazer-curriculo-cuidador-idosos"
           }
         ]
       }
@@ -3192,10 +3168,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Currículo para Eletricista: Modelos Prontos e NR-10 (2026)",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para eletricista: serviços, NR-10 e manutenção",
           "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkABUB8JQBOgB+OdGBHwADOMKKc9N0Gi+55fWr7rDnK8vUsOn5CsGOObFlNPpOOLCluB/B4ZJweK4AAAA==",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-eletricista/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-eletricista/cover-horizontal.webp"
+          "coverAlt": "Currículo para eletricista: serviços, NR-10 e manutenção",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-eletricista/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-eletricista/cover-square.webp"
         },
         "description": "Veja como fazer um currículo para eletricista com modelos prontos. Inclua NR-10, experiências prediais e industriais e trabalho autônomo.",
         "excerpt": "Um guia prático para eletricistas prediais, industriais e de manutenção mostrarem serviços, cursos e experiências com clareza.",
@@ -3217,15 +3193,15 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "ats-resume-basics",
           "ai-resume-writing"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para eletricista deve mostrar o tipo de serviço realizado, ambiente de atuação, cursos verdadeiros como NR-10 e NR-35, ferramentas usadas e exemplos de instalação, diagnóstico ou manutenção. O foco é provar experiência real com segurança, clareza e palavras da vaga, sem inventar números ou certificações.",
@@ -3264,40 +3240,40 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/arquivos/normas-regulamentadoras/nr-10.pdf",
+            "publisher": "Ministério do Trabalho e Emprego",
+            "accessedAt": "2026-07-24",
             "title": "NR-10 - Segurança em Instalações e Serviços em Eletricidade",
-            "publisher": "Ministério do Trabalho e Emprego",
-            "accessedAt": "2026-07-24"
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/arquivos/normas-regulamentadoras/nr-10.pdf"
           },
           {
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-35-atualizada-2025-1.pdf",
+            "publisher": "Ministério do Trabalho e Emprego",
+            "accessedAt": "2026-07-24",
             "title": "NR-35 - Trabalho em Altura",
-            "publisher": "Ministério do Trabalho e Emprego",
-            "accessedAt": "2026-07-24"
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-35-atualizada-2025-1.pdf"
           },
           {
-            "url": "https://concla.ibge.gov.br/busca-online-cnae.html?subclasse=4321500&tipo=cnae&view=subclasse",
-            "title": "CNAE 4321-5/00 - Instalações elétricas",
             "publisher": "IBGE Concla",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "CNAE 4321-5/00 - Instalações elétricas",
+            "url": "https://concla.ibge.gov.br/busca-online-cnae.html?subclasse=4321500&tipo=cnae&view=subclasse"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/exemplo-curriculo-eletricista",
-            "title": "Exemplo de currículo para eletricista (com dicas)",
             "publisher": "Indeed Brasil",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Exemplo de currículo para eletricista (com dicas)",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/exemplo-curriculo-eletricista"
           },
           {
-            "url": "https://zety.com/br/blog/curriculo-eletricista",
-            "title": "Exemplo de currículo de eletricista em PDF e como fazer",
             "publisher": "Zety Brasil",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Exemplo de currículo de eletricista em PDF e como fazer",
+            "url": "https://zety.com/br/blog/curriculo-eletricista"
           },
           {
-            "url": "https://www.livecareer.com.br/exemplos-de-curriculo/eletricista",
-            "title": "Currículo de eletricista em PDF e como fazer com objetivo",
             "publisher": "LiveCareer Brasil",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Currículo de eletricista em PDF e como fazer com objetivo",
+            "url": "https://www.livecareer.com.br/exemplos-de-curriculo/eletricista"
           }
         ]
       }
@@ -3309,15 +3285,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "como-fazer-curriculo-em-ingles",
         "primaryTopicId": "curriculo-em-ingles",
-        "status": "draft",
+        "status": "archived",
         "title": "Como fazer um currículo em inglês (Resume) para vagas internacionais",
         "seoTitle": "Como Fazer Currículo em Inglês (Resume): Modelo e Dicas",
         "type": "article",
         "media": {
-          "coverAlt": "Como fazer um currículo em inglês (Resume) para vagas internacionais",
           "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAkABUB8JZQAAp2IPYgAAOJ6bfJm1Ejvfx9vjYVbCGH7T2IgUwAA",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-fazer-curriculo-em-ingles/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-fazer-curriculo-em-ingles/cover-horizontal.webp"
+          "coverAlt": "Como fazer um currículo em inglês (Resume) para vagas internacionais",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-fazer-curriculo-em-ingles/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-fazer-curriculo-em-ingles/cover-square.webp"
         },
         "description": "Guia completo para elaborar um Resume em inglês. Veja quais dados omitir em vagas no exterior, lista de Action Verbs e modelo formatado.",
         "excerpt": "Regras de formatação, adaptação de termos e lista de verbos de ação para criar um currículo em inglês de alto impacto.",
@@ -3333,7 +3309,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "persona": "ingles",
         "relatedArticleIds": [
@@ -3343,8 +3319,8 @@ export const BLOG_ARTICLES = [
           "como-organizar-cursos-certificados-e-qualificacoes-no-curriculo",
           "send-resume-by-whatsapp"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "13 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo em inglês (Resume) deve ter de 1 a 2 páginas e, para vagas nos EUA e Canadá, geralmente é recomendado omitir foto, idade, gênero e estado civil para reduzir vieses e seguir as práticas locais de recrutamento. Cada ponto de experiência deve começar com um Action Verb no passado.",
@@ -3377,22 +3353,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.eeoc.gov/prohibited-employment-policiespractices",
+            "accessedAt": "2026-07-24",
+            "publisher": "U.S. Equal Employment Opportunity Commission",
             "title": "Prohibited Employment Policies/Practices",
-            "publisher": "U.S. Equal Employment Opportunity Commission",
-            "accessedAt": "2026-07-24"
+            "url": "https://www.eeoc.gov/prohibited-employment-policiespractices"
           },
           {
-            "url": "https://www.eeoc.gov/pre-employment-inquiries-and-gender",
+            "accessedAt": "2026-07-24",
+            "publisher": "U.S. Equal Employment Opportunity Commission",
             "title": "Pre-Employment Inquiries and Gender",
-            "publisher": "U.S. Equal Employment Opportunity Commission",
-            "accessedAt": "2026-07-24"
+            "url": "https://www.eeoc.gov/pre-employment-inquiries-and-gender"
           },
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Harvard College Guide to Creating a Strong Resume",
+            "accessedAt": "2026-07-24",
             "publisher": "Harvard FAS Mignone Center for Career Success",
-            "accessedAt": "2026-07-24"
+            "title": "Harvard College Guide to Creating a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           }
         ]
       }
@@ -3404,15 +3380,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "candidatos-ia-fraudam-processos-seletivos-saiba-identificar",
         "primaryTopicId": "candidatos-ia-fraudam-processos-seletivos-saiba-identificar",
-        "status": "published",
+        "status": "archived",
         "title": "Candidatos criados por inteligência artificial já fraudam processos seletivos; saiba identificá-los",
         "seoTitle": "Candidatos Criados por IA Fraudam Seleções: Como Identificar",
         "type": "article",
         "media": {
           "coverAlt": "Recrutador analisando entrevista por vídeo em tela de computador durante processo seletivo",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/candidatos-ia-fraudam-processos-seletivos-saiba-identificar/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/candidatos-ia-fraudam-processos-seletivos-saiba-identificar/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/candidatos-ia-fraudam-processos-seletivos-saiba-identificar/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Ferramentas de IA criam perfis e respostas falsas em seleções de emprego. Saiba identificar os sinais de alerta e proteja o recrutamento.",
         "excerpt": "Ferramentas de IA criam perfis e respostas falsas que enganam recrutadores; veja sinais de alerta.",
@@ -3429,20 +3405,23 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
+          "noticia-guerra-algoritmos-ia-recrutamento",
+          "ats-resume-basics",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
+          "noticia-entrevistas-video-ia-processos-seletivos",
           "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "79ff4552-bd30-4be6-847a-b78ad4c17890",
           "198df7fa-5291-4d94-8dbb-0e7e173f0709",
           "ai-resume-writing"
         ],
-        "publishedAt": "2026-10-02T23:46:07.941Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-02T23:46:07.941+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Sim. Candidatos fraudulentos gerados por inteligência artificial estão manipulando etapas seletivas, utilizando currículos hiperotimizados, respostas automáticas e avatares sintéticos em entrevistas. Empresas de recrutamento precisam implementar validações técnicas presenciais ou gravadas com verificação cruzada de histórico para identificar essas fraudes.",
+        "heroAnswer": "Sim. Candidatos criados por inteligência artificial já estão fraudando processos seletivos, utilizando currículos, respostas e até avatares sintéticos para enganar recrutadores. Empresas precisam adotar checagens mais rigorosas para identificar essas fraudes.",
         "tags": [
           "retorno-mercado",
           "Candidatos criados por inteligência artificial já fraudam processos seletivos; saiba identificá-los",
@@ -3451,11 +3430,11 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://vocerh.abril.com.br/politicasepraticas/candidatos-criados-por-inteligencia-artificial-ja-fraudam-processos-seletivos-saiba-identifica-los/",
-            "title": "Candidatos criados por inteligência artificial já fraudam processos seletivos; saiba identificá-los",
+            "accessedAt": "2026-10-02T14:46:15.000Z",
             "isPrimary": true,
             "publisher": "Você RH (Editora Abril)",
-            "accessedAt": "2026-10-02T14:46:15.000Z"
+            "title": "Candidatos criados por inteligência artificial já fraudam processos seletivos; saiba identificá-los",
+            "url": "https://vocerh.abril.com.br/politicasepraticas/candidatos-criados-por-inteligencia-artificial-ja-fraudam-processos-seletivos-saiba-identifica-los/"
           }
         ]
       }
@@ -3467,18 +3446,18 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir",
         "primaryTopicId": "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir",
-        "status": "draft",
+        "status": "archived",
         "title": "Fatores Críticos de Sucesso (FCS): O Que São e Como Definir em 5 Passos Essenciais",
         "seoTitle": "Fatores Críticos de Sucesso (FCS): O Que São e Como Definir",
         "type": "article",
         "media": {
-          "coverAlt": "Group of professionals discussing strategy at an office.",
-          "provider": "pexels",
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Group of professionals discussing strategy at an office.",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir/cover-horizontal.jpg",
           "photographer": "Vitaly Gariev",
-          "sourcePageUrl": "https://www.pexels.com/photo/business-meeting-in-modern-office-setting-36765734/",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir/cover-horizontal.jpg"
+          "provider": "pexels",
+          "sourcePageUrl": "https://www.pexels.com/photo/business-meeting-in-modern-office-setting-36765734/"
         },
         "description": "Aprenda o que são Fatores Críticos de Sucesso (FCS), como defini-los em 5 passos e veja exemplos práticos com métricas para RH, projetos e carreira.",
         "excerpt": "Guia completo sobre FCS: definição, metodologia em 5 passos, tabela comparativa e exemplos práticos com métricas de antes e depois.",
@@ -3500,7 +3479,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "select-job-description-keywords",
@@ -3510,8 +3489,8 @@ export const BLOG_ARTICLES = [
           "como-preencher-perfil-na-gupy-para-passar-nos-testes",
           "noticia-guerra-algoritmos-ia-recrutamento"
         ],
-        "publishedAt": "2026-10-01T03:00:22.164Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-01T03:00:22.164+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Fatores Críticos de Sucesso (FCS) são as condições indispensáveis que determinam o alcance de um objetivo estratégico. Diferem de KPIs por serem qualitativos e estruturais, e devem ser definidos com base em análise de contexto, priorização e validação com dados.",
@@ -3546,32 +3525,32 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Normas e Estatísticas",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Governo Federal",
-            "accessedAt": "2026-09-27"
+            "title": "Ministério do Trabalho e Emprego (MTE) - Normas e Estatísticas",
+            "url": "https://www.gov.br/trabalho-e-emprego"
           },
           {
-            "url": "https://www.gupy.io",
-            "title": "Gupy - Como Funciona a Triagem de Currículos por ATS",
+            "accessedAt": "2026-09-27",
             "isPrimary": true,
             "publisher": "Gupy",
-            "accessedAt": "2026-09-27"
+            "title": "Gupy - Como Funciona a Triagem de Currículos por ATS",
+            "url": "https://www.gupy.io"
           },
           {
-            "url": "https://business.linkedin.com/talent-solutions",
-            "title": "LinkedIn Talent Solutions - Relatório de Tendências de Recrutamento",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "LinkedIn",
-            "accessedAt": "2026-09-27"
+            "title": "LinkedIn Talent Solutions - Relatório de Tendências de Recrutamento",
+            "url": "https://business.linkedin.com/talent-solutions"
           },
           {
-            "url": "https://www.catho.com.br",
-            "title": "Catho - Guia de Boas Práticas em Processos Seletivos",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Catho",
-            "accessedAt": "2026-09-27"
+            "title": "Catho - Guia de Boas Práticas em Processos Seletivos",
+            "url": "https://www.catho.com.br"
           }
         ]
       }
@@ -3583,15 +3562,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "como-negociar-aumento-de-salario-usando-o-chatgpt-veja-dicas-e-estrategias",
         "primaryTopicId": "como-negociar-aumento-de-salario-usando-o-chatgpt-veja-dicas-e-estrategias",
-        "status": "published",
+        "status": "archived",
         "title": "Negocie salário com IA: 5 prompts, 3 modelos prontos e a matriz de valor de mercado",
         "seoTitle": "Como Negociar Aumento de Salário com o ChatGPT: Dicas e Guia",
         "type": "article",
         "media": {
           "coverAlt": "Profissional analisando dados salariais e anotações de desempenho em notebook durante preparação para negociação de aumento",
-          "provider": "antigravity",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-negociar-aumento-de-salario-usando-o-chatgpt-veja-dicas-e-estrategias/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-negociar-aumento-de-salario-usando-o-chatgpt-veja-dicas-e-estrategias/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-negociar-aumento-de-salario-usando-o-chatgpt-veja-dicas-e-estrategias/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Aprenda a usar o ChatGPT para mapear salário de mercado, montar dossiê de entregas e ensaiar a conversa com o gestor. Guia com prompts e modelos.",
         "excerpt": "Use o ChatGPT para estruturar dados, simular a conversa e chegar à mesa com números, não com achismos.",
@@ -3607,29 +3586,30 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "d6183e53-9b99-4ef7-bceb-709d7434667a",
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d"
         ],
-        "publishedAt": "2026-10-05T03:00:04.420Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-05T03:00:04.42+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Utilize o ChatGPT como ferramenta estratégica para mapear benchmarks salariais de mercado, converter realizações profissionais em métricas quantificáveis de negócio e simular contra-argumentos da negociação salarial, mantendo a autenticidade e o alinhamento com a cultura da sua empresa.",
+        "heroAnswer": "Use o ChatGPT para organizar dados de mercado, transformar entregas em métricas e ensaiar a conversa com o gestor. A IA estrutura o argumento; a decisão e a relação humana continuam sendo suas.",
         "tags": [
           "carreira",
           "Como negociar aumento de salário usando o ChatGPT? Veja dicas e estratégias",
+          "carreira",
           "mercado de trabalho"
         ],
         "sources": [
           {
-            "url": "https://exame.com/tecnologia/examelab/como-negociar-aumento-de-salario-usando-o-chatgpt-veja-dicas-e-estrategias/",
-            "title": "Como negociar aumento de salário usando o ChatGPT? Veja dicas e estratégias",
+            "accessedAt": "2026-10-02T21:01:29.000Z",
             "isPrimary": true,
             "publisher": "Exame Carreira",
-            "accessedAt": "2026-10-02T21:01:29.000Z"
+            "title": "Como negociar aumento de salário usando o ChatGPT? Veja dicas e estratégias",
+            "url": "https://exame.com/tecnologia/examelab/como-negociar-aumento-de-salario-usando-o-chatgpt-veja-dicas-e-estrategias/"
           }
         ]
       }
@@ -3641,14 +3621,14 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "curriculo-primeiro-emprego-sem-experiencia",
         "primaryTopicId": "primeiro-emprego",
-        "status": "published",
+        "status": "archived",
         "title": "Currículo para Primeiro Emprego: Guia e Modelos (2026)",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo primeiro emprego: modelo simples para quem não tem experiência",
           "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAgCdASoQAAkABUB8JbAAAn3BAfyLjWQAAP6BesooxvrdTNTC8AQuPk6/sh0Ulta4YOfmvcyLbHf+Cy9QAA==",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-primeiro-emprego-sem-experiencia/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-primeiro-emprego-sem-experiencia/cover-horizontal.webp"
+          "coverAlt": "Currículo primeiro emprego: modelo simples para quem não tem experiência",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-primeiro-emprego-sem-experiencia/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-primeiro-emprego-sem-experiencia/cover-square.webp"
         },
         "description": "Veja como fazer um currículo para primeiro emprego sem experiência. Aprenda o que colocar no objetivo e descubra exemplos (Jovem Aprendiz).",
         "excerpt": "Passo a passo prático para jovens e iniciantes organizarem suas qualificações em um currículo atraente sem ter carteira assinada.",
@@ -3668,7 +3648,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "persona": "primeiro-emprego",
         "relatedArticleIds": [
@@ -3681,8 +3661,8 @@ export const BLOG_ARTICLES = [
           "career-change-resume",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Seu currículo para primeiro emprego deve focar em sua formação acadêmica, cursos extracurriculares e habilidades. No objetivo, seja claro (ex: 'Em busca da primeira oportunidade como Jovem Aprendiz'). Destaque trabalhos voluntários, projetos escolares ou até bicos familiares, pois eles demonstram responsabilidade, trabalho em equipe e vontade de aprender.",
@@ -3719,22 +3699,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/aprendizagem-profissional",
-            "title": "Aprendizagem Profissional",
+            "accessedAt": "2026-07-24",
             "publisher": "Ministério do Trabalho e Emprego",
-            "accessedAt": "2026-07-24"
+            "title": "Aprendizagem Profissional",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/aprendizagem-profissional"
           },
           {
-            "url": "https://www.planalto.gov.br/ccivil_03/leis/l10097.htm",
-            "title": "Lei nº 10.097, de 19 de dezembro de 2000",
+            "accessedAt": "2026-07-24",
             "publisher": "Presidência da República",
-            "accessedAt": "2026-07-24"
+            "title": "Lei nº 10.097, de 19 de dezembro de 2000",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l10097.htm"
           },
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Harvard College Guide to Creating a Strong Resume",
+            "accessedAt": "2026-07-24",
             "publisher": "Harvard FAS Mignone Center for Career Success",
-            "accessedAt": "2026-07-24"
+            "title": "Harvard College Guide to Creating a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           }
         ]
       }
@@ -3751,10 +3731,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Currículo para Serviços Gerais: Modelos Prontos e O Que Colocar (Com Exemplos)",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para serviços gerais: exemplos prontos",
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JYwAAuHoSqQA/c6CWseV04E9v0XOMHKcNgLXeHVmB5r+mVlBQAAA",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/cover-horizontal.webp"
+          "coverAlt": "Currículo para serviços gerais: exemplos prontos",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/cover-square.webp"
         },
         "description": "Veja modelos prontos de currículo para serviços gerais, limpeza e conservação. Aprenda o que colocar no objetivo, experiências e copie exemplos práticos.",
         "excerpt": "Um guia respeitoso e prático para profissionais de serviços gerais apresentarem ambientes, rotinas e cuidados reais no currículo.",
@@ -3776,15 +3756,14 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
-          "ats-resume-basics",
-          "first-job-resume"
+          "ats-resume-basics"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "No currículo para serviços gerais, organize seu objetivo profissional voltado para limpeza, conservação ou manutenção predial. Destaque experiência com equipamentos de limpeza industrial, uso de EPIs, controle de estoque de insumos e postura proativa, facilitando a aprovação rápida na triagem de vagas operacionais.",
@@ -3819,34 +3798,34 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-auxiliar-limpeza",
+            "accessedAt": "2026-07-24",
+            "publisher": "Indeed Brasil",
             "title": "Como fazer um currículo para auxiliar de limpeza",
-            "publisher": "Indeed Brasil",
-            "accessedAt": "2026-07-24"
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-auxiliar-limpeza"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/fazem-profissionais-servicos-gerais",
+            "accessedAt": "2026-07-24",
+            "publisher": "Indeed Brasil",
             "title": "O que fazem profissionais de serviços gerais",
-            "publisher": "Indeed Brasil",
-            "accessedAt": "2026-07-24"
+            "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/fazem-profissionais-servicos-gerais"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/diferenca-auxiliar-limpeza-servicos-gerais",
+            "accessedAt": "2026-07-24",
+            "publisher": "Indeed Brasil",
             "title": "Qual a diferença entre auxiliar de limpeza e serviços gerais?",
-            "publisher": "Indeed Brasil",
-            "accessedAt": "2026-07-24"
+            "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/diferenca-auxiliar-limpeza-servicos-gerais"
           },
           {
-            "url": "https://www.ocupacoes.com.br/cbo-mte/514320-faxineiro",
-            "title": "CBO 5143-20 - Faxineiro",
+            "accessedAt": "2026-07-24",
             "publisher": "Ocupações.com.br",
-            "accessedAt": "2026-07-24"
+            "title": "CBO 5143-20 - Faxineiro",
+            "url": "https://www.ocupacoes.com.br/cbo-mte/514320-faxineiro"
           },
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Harvard College Guide to Creating a Strong Resume",
+            "accessedAt": "2026-07-24",
             "publisher": "Harvard FAS Career Services",
-            "accessedAt": "2026-07-24"
+            "title": "Harvard College Guide to Creating a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           }
         ]
       }
@@ -3863,10 +3842,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Como Passar na Gupy: Dicas para Aderência na Triagem",
         "type": "article",
         "media": {
-          "coverAlt": "Como passar na Gupy: currículo com mais aderência para a triagem",
           "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQAAkABUB8JZQAAoifi3gAAP5oQbamBxlFA8x4RlxZrWlABCcB0ajsQ51keE6W4wOWbH9mUsQKkcjOObW9SM0XVS8eIuQN0EWQiWujgAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-passar-na-gupy-dicas-curriculo/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-passar-na-gupy-dicas-curriculo/cover-horizontal.webp"
+          "coverAlt": "Como passar na Gupy: currículo com mais aderência para a triagem",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-passar-na-gupy-dicas-curriculo/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-passar-na-gupy-dicas-curriculo/cover-square.webp"
         },
         "description": "Entenda como a Gupy ordena perfis, como melhorar aderência sem burlar o sistema e como preparar currículo e cadastro com palavras-chave reais.",
         "excerpt": "Dicas práticas para melhorar a leitura do currículo e o preenchimento do perfil na Gupy sem promessas falsas de aprovação automática.",
@@ -3882,17 +3861,16 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "persona": "gupy",
         "relatedArticleIds": [
           "ats-resume-basics",
           "simple-professional-resume",
-          "como-preencher-perfil-na-gupy-para-passar-nos-testes",
-          "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir"
+          "como-preencher-perfil-na-gupy-para-passar-nos-testes"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para melhorar sua aderência na Gupy, mantenha o perfil completo, use o mesmo idioma da vaga, descreva experiências com ferramentas e resultados, prefira estrutura simples e revise o arquivo importado. A Gupy organiza perfis por compatibilidade, mas a decisão final continua com pessoas recrutadoras.",
@@ -3919,16 +3897,16 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gupy.io/blog-do-emprego/como-funciona-a-ordenacao-da-gupy",
-            "title": "Como funciona a ordenação da Gupy",
+            "accessedAt": "2026-07-24",
             "publisher": "Gupy",
-            "accessedAt": "2026-07-24"
+            "title": "Como funciona a ordenação da Gupy",
+            "url": "https://www.gupy.io/blog-do-emprego/como-funciona-a-ordenacao-da-gupy"
           },
           {
-            "url": "https://www.gupy.io/blog-do-emprego/boas-praticas-curriculo-gupy",
-            "title": "Veja dicas e boas práticas para o seu currículo na Gupy",
+            "accessedAt": "2026-07-24",
             "publisher": "Gupy",
-            "accessedAt": "2026-07-24"
+            "title": "Veja dicas e boas práticas para o seu currículo na Gupy",
+            "url": "https://www.gupy.io/blog-do-emprego/boas-praticas-curriculo-gupy"
           }
         ]
       }
@@ -3945,10 +3923,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Currículo para Eletricista Predial e Industrial: Modelos e Normas NR",
         "type": "article",
         "media": {
-          "coverAlt": "Exemplo de currículo para eletricista industrial e predial pronto para download",
           "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkABUB8JZQAAidm1E7gAAD8/WHLRJ2Sf6QUSpXHzACaucir5BHWpFil+RwCgtmLnhb6H3O4vE5bMwAAAA==",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-eletricista-industrial-predial/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-eletricista-industrial-predial/cover-horizontal.webp"
+          "coverAlt": "Exemplo de currículo para eletricista industrial e predial pronto para download",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-eletricista-industrial-predial/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-eletricista-industrial-predial/cover-square.webp"
         },
         "description": "Guia completo de currículo para eletricista predial e industrial. Veja modelos prontos, como destacar normas NR-10 e certificações para se destacar nas vagas.",
         "excerpt": "Compare ambientes prediais e industriais para destacar experiência elétrica verdadeira.",
@@ -3970,7 +3948,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "electrician-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "electrician-resume",
@@ -3978,8 +3956,8 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics",
           "elderly-caregiver-resume"
         ],
-        "publishedAt": "2026-09-07T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-07T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo deve separar o ambiente de atuação, os equipamentos, as rotinas de manutenção e os cursos que realmente fazem parte da trajetória. A versão industrial pode destacar painéis, máquinas e comandos; a predial pode enfatizar instalações e manutenção de edifícios, sempre conforme a experiência comprovável.",
@@ -4000,22 +3978,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/itens-para-verificar/uncategorised/normas-regulamentadoras-portugues",
-            "title": "Normas Regulamentadoras: NR-10 e NR-12",
             "publisher": "Ministério do Trabalho e Emprego",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Normas Regulamentadoras: NR-10 e NR-12",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/itens-para-verificar/uncategorised/normas-regulamentadoras-portugues"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/exemplo-curriculo-eletricista",
-            "title": "Exemplo de currículo para eletricista",
             "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Exemplo de currículo para eletricista",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/exemplo-curriculo-eletricista"
           },
           {
-            "url": "https://zety.com/br/blog/curriculo-eletricista",
-            "title": "Currículo de eletricista",
             "publisher": "Zety Brasil",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Currículo de eletricista",
+            "url": "https://zety.com/br/blog/curriculo-eletricista"
           }
         ]
       }
@@ -4032,10 +4010,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Como Colocar Trabalho Informal no Currículo: Guia Passo a Passo",
         "type": "article",
         "media": {
-          "coverAlt": "Trabalho informal no currículo: bicos e exemplos",
           "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoQAAkABUB8JYwCdACkha9AAP6rN7yIqmUsR8Qh+xpYYmJ2swjgZgS8KA1l7V0YUxNpIpdLHmBebjx4SAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-informal-no-curriculo/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-informal-no-curriculo/cover-horizontal.webp"
+          "coverAlt": "Trabalho informal no currículo: bicos e exemplos",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-informal-no-curriculo/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-informal-no-curriculo/cover-square.webp"
         },
         "description": "Saiba como comprovar experiência informal e trabalhos sem carteira assinada no currículo. Dicas para organizar funções, projetos e conquistar entrevistas formais.",
         "excerpt": "Um guia para apresentar experiências reais sem registro no currículo com clareza, contexto e cuidado para não simular emprego formal.",
@@ -4057,7 +4035,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "persona": "autonomo",
         "relatedArticleIds": [
@@ -4066,8 +4044,8 @@ export const BLOG_ARTICLES = [
           "simple-professional-resume",
           "return-to-work-resume"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "7 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar trabalho informal no currículo, foque nas tarefas realizadas e crie um cargo descritivo claro, como 'Prestador de Serviços Independentes' ou 'Profissional Autônomo'. Descreva suas responsabilidades, ferramentas utilizadas e clientes atendidos. O recrutador valoriza a proatividade e experiência real, mesmo sem registro em carteira.",
@@ -4102,22 +4080,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/25066-pesquisa-revela-retrato-inedito-do-mercado-de-trabalho-do-interior-do-pais",
-            "title": "Pesquisa revela retrato inédito do mercado de trabalho do interior do país",
             "publisher": "IBGE Agência de Notícias",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Pesquisa revela retrato inédito do mercado de trabalho do interior do país",
+            "url": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/25066-pesquisa-revela-retrato-inedito-do-mercado-de-trabalho-do-interior-do-pais"
           },
           {
-            "url": "https://www.ead.com.br/blog/entenda-como-como-colocar-experiencia-informal-no-curriculo",
-            "title": "Entenda como como colocar experiência informal no currículo",
             "publisher": "EAD.com.br",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Entenda como como colocar experiência informal no currículo",
+            "url": "https://www.ead.com.br/blog/entenda-como-como-colocar-experiencia-informal-no-curriculo"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/colocar-curriculo-trabalho-conta-propria",
-            "title": "Como colocar no currículo que trabalhei por conta própria",
             "publisher": "Indeed Brasil",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Como colocar no currículo que trabalhei por conta própria",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/colocar-curriculo-trabalho-conta-propria"
           }
         ]
       }
@@ -4129,16 +4107,16 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
         "primaryTopicId": "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
-        "status": "published",
+        "status": "archived",
         "title": "Afastamento INSS para vítimas de violência doméstica: 6 meses de salário e passo a passo com documentos",
         "seoTitle": "Afastamento INSS Violência Doméstica: Regras e Como Pedir",
-        "type": "news",
+        "type": "article",
         "media": {
-          "coverAlt": "Mulher em ambiente de escritório analisando documentos com assistente social, representando acolhimento e orientação sobre direitos trabalhistas",
-          "provider": "antigravity",
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Mulher em ambiente de escritório analisando documentos com assistente social, representando acolhimento e orientação sobre direitos trabalhistas",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir/cover-horizontal.jpg",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir/cover-horizontal.jpg"
+          "provider": "antigravity"
         },
         "description": "Entenda o afastamento do INSS para vítimas de violência doméstica: quem tem direito, documentos necessários e passo a passo para solicitar.",
         "excerpt": "Guia completo sobre o benefício do INSS para vítimas de violência doméstica: requisitos, documentos, passo a passo e impactos na carreira.",
@@ -4160,10 +4138,12 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
+          "return-to-work-resume",
           "transicao-de-carreira-aos-40-anos-passo-a-passo",
+          "career-gap-resume",
           "career-gap-resume",
           "career-change-resume",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
@@ -4175,8 +4155,8 @@ export const BLOG_ARTICLES = [
           "9f1b92bf-51ae-43a7-9f8a-293149ddab99",
           "e096166f-48ec-402d-94a3-2e3a9e71b0d9"
         ],
-        "publishedAt": "2026-10-02T23:00:00.606Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-02T23:00:00.606+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O INSS paga afastamento para vítimas de violência doméstica por até 6 meses, desde que a condição seja comprovada por boletim de ocorrência e medidas protetivas. O benefício é solicitado pelo Meu INSS e não afeta o tempo de contribuição para aposentadoria.",
@@ -4211,25 +4191,25 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm",
-            "title": "Lei Maria da Penha - Lei nº 11.340/2006",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Presidência da República",
-            "accessedAt": "2026-09-27"
+            "title": "Lei Maria da Penha - Lei nº 11.340/2006",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm"
           },
           {
-            "url": "https://www.gov.br/inss/pt-br",
-            "title": "INSS - Afastamento para vítimas de violência doméstica",
+            "accessedAt": "2026-09-27",
             "isPrimary": true,
             "publisher": "INSS",
-            "accessedAt": "2026-09-27"
+            "title": "INSS - Afastamento para vítimas de violência doméstica",
+            "url": "https://www.gov.br/inss/pt-br"
           },
           {
-            "url": "https://www.gov.br/mdh/pt-br",
-            "title": "Ministério da Mulher, da Família e dos Direitos Humanos - Violência Doméstica",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Governo Federal",
-            "accessedAt": "2026-09-27"
+            "title": "Ministério da Mulher, da Família e dos Direitos Humanos - Violência Doméstica",
+            "url": "https://www.gov.br/mdh/pt-br"
           }
         ]
       }
@@ -4241,15 +4221,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "curriculo-para-estagio-como-fazer",
         "primaryTopicId": "curriculo-estagio",
-        "status": "draft",
+        "status": "archived",
         "title": "Currículo para estágio: como fazer sem experiência com exemplos",
         "seoTitle": "Currículo para Estágio: Como Fazer sem Experiência (Guia)",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para estágio: como fazer sem experiência com exemplos",
           "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAkABUB8JYwAAvloy71xaAD+59pxbDlKmpngePmW585KMNcAGMRS+f9Ub4M2C4tvF+OQGwll9LFw4AA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-estagio-como-fazer/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-estagio-como-fazer/cover-horizontal.webp"
+          "coverAlt": "Currículo para estágio: como fazer sem experiência com exemplos",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-estagio-como-fazer/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-estagio-como-fazer/cover-square.webp"
         },
         "description": "Guia completo para estudantes universitários e técnicos montarem um currículo para estágio focado em potencial, projetos e formação.",
         "excerpt": "Como transformar atividades acadêmicas, trabalhos em grupo e cursos em destaques profissionais no currículo de estágio.",
@@ -4265,7 +4245,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "persona": "estagio",
         "relatedArticleIds": [
@@ -4275,8 +4255,8 @@ export const BLOG_ARTICLES = [
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
           "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "No currículo para estágio, coloque sua formação acadêmica e ano de conclusão em destaque no topo, inclua um objetivo direto para a área pretendida e valorize projetos acadêmicos, Empresa Júnior e cursos livres.",
@@ -4309,16 +4289,16 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm",
-            "title": "Lei nº 11.788, de 25 de setembro de 2008",
+            "accessedAt": "2026-07-24",
             "publisher": "Presidência da República",
-            "accessedAt": "2026-07-24"
+            "title": "Lei nº 11.788, de 25 de setembro de 2008",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm"
           },
           {
-            "url": "https://www.gupy.io/blog-do-emprego/boas-praticas-curriculo-gupy",
-            "title": "Veja dicas e boas práticas para o seu currículo na Gupy",
+            "accessedAt": "2026-07-24",
             "publisher": "Gupy",
-            "accessedAt": "2026-07-24"
+            "title": "Veja dicas e boas práticas para o seu currículo na Gupy",
+            "url": "https://www.gupy.io/blog-do-emprego/boas-praticas-curriculo-gupy"
           }
         ]
       }
@@ -4330,15 +4310,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "curriculo-para-programador-junior",
         "primaryTopicId": "programador-junior",
-        "status": "draft",
+        "status": "archived",
         "title": "Currículo para Programador Júnior: como se destacar e conseguir entrevistas",
         "seoTitle": "Currículo para Programador Júnior: Modelos e Como Destacar",
         "type": "article",
         "media": {
-          "coverAlt": "Modelo de currículo para programador júnior com projetos no GitHub e habilidades tech",
           "blurDataURL": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACQAQCdASoQAAkABUB8JZwAAltNLoAA/sA5kB7vW+pY2D5Y65YhJ1UAAAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-programador-junior/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-programador-junior/cover-horizontal.webp"
+          "coverAlt": "Modelo de currículo para programador júnior com projetos no GitHub e habilidades tech",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-programador-junior/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-programador-junior/cover-square.webp"
         },
         "description": "Veja como montar um currículo tech para desenvolvedor júnior. Aprenda a destacar stack, projetos no GitHub e competências técnicas.",
         "excerpt": "Estratégias práticas para desenvolvedores iniciantes apresentarem tecnologias e projetos práticos no currículo.",
@@ -4354,7 +4334,7 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "persona": "programador",
         "relatedArticleIds": [
@@ -4366,8 +4346,8 @@ export const BLOG_ARTICLES = [
           "career-change-resume",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "No currículo para programador júnior, liste linguagens e frameworks em destaque no topo e descreva projetos práticos em bullets curtos com problema resolvido, tecnologias utilizadas e resultado alcançado.",
@@ -4390,22 +4370,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Harvard College Guide to Creating a Strong Resume",
+            "accessedAt": "2026-07-24",
             "publisher": "Harvard FAS Mignone Center for Career Success",
-            "accessedAt": "2026-07-24"
+            "title": "Harvard College Guide to Creating a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           },
           {
-            "url": "https://survey.stackoverflow.co/2025/",
-            "title": "Stack Overflow Developer Survey 2025 - Popular Technologies",
+            "accessedAt": "2026-08-04",
             "publisher": "Stack Overflow",
-            "accessedAt": "2026-08-04"
+            "title": "Stack Overflow Developer Survey 2025 - Popular Technologies",
+            "url": "https://survey.stackoverflow.co/2025/"
           },
           {
-            "url": "https://octoverse.github.com/",
-            "title": "State of the Octoverse - Open Source Projects and Trends",
+            "accessedAt": "2026-08-04",
             "publisher": "GitHub",
-            "accessedAt": "2026-08-04"
+            "title": "State of the Octoverse - Open Source Projects and Trends",
+            "url": "https://octoverse.github.com/"
           }
         ]
       }
@@ -4421,10 +4401,10 @@ export const BLOG_ARTICLES = [
         "title": "Como resumir muita experiência no currículo",
         "type": "article",
         "media": {
-          "coverAlt": "Como resumir muita experiência no currículo",
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABUB8JZAC7AEPhQPNe1AA9HdwkaqICRnd4+xi3/bPQerzKv5hgqj8iA/ub4OeqcqI3Z6t1K5iaBGeD6Ude7n5CAAA",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-resumir-muita-experiencia-no-curriculo/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-resumir-muita-experiencia-no-curriculo/cover-horizontal.webp"
+          "coverAlt": "Como resumir muita experiência no currículo",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-resumir-muita-experiencia-no-curriculo/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-resumir-muita-experiencia-no-curriculo/cover-square.webp"
         },
         "description": "Aprenda como resumir 20 ou 30 anos de experiência no currículo com matriz de relevância, exemplos editáveis, carreira antiga agrupada e foco na vaga.",
         "excerpt": "Um método prático para reduzir currículo longo sem perder evidências importantes, sem inventar resultados e sem repetir toda a carreira.",
@@ -4446,7 +4426,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -4454,8 +4434,8 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics",
           "older-worker-resume"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para resumir muita experiência no currículo, escolha primeiro a vaga-alvo, detalhe os cargos recentes e mais relevantes, agrupe experiências antigas e corte atividades repetidas. O currículo deve mostrar progressão e evidências verdadeiras, sem transformar 20 ou 30 anos de carreira em uma lista cronológica interminável.",
@@ -4490,28 +4470,28 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Harvard College Guide to Creating a Strong Resume",
             "publisher": "Harvard FAS Mignone Center for Career Success",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Harvard College Guide to Creating a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           },
           {
-            "url": "https://blog.fecap.br/experiencia-profissional/",
-            "title": "5 dicas de como escrever sua experiência profissional no currículo",
             "publisher": "FECAP",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "5 dicas de como escrever sua experiência profissional no currículo",
+            "url": "https://blog.fecap.br/experiencia-profissional/"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/cv",
-            "title": "Saiba como escrever um bom CV profissional",
             "publisher": "Indeed Brasil",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Saiba como escrever um bom CV profissional",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/cv"
           },
           {
-            "url": "https://www.catho.com.br/carreira-sucesso/6-dicas-para-profissionais-experientes-estruturarem-um-curriculo/",
-            "title": "Como criar um currículo para um profissional muito experiente",
             "publisher": "Catho",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Como criar um currículo para um profissional muito experiente",
+            "url": "https://www.catho.com.br/carreira-sucesso/6-dicas-para-profissionais-experientes-estruturarem-um-curriculo/"
           }
         ]
       }
@@ -4527,10 +4507,10 @@ export const BLOG_ARTICLES = [
         "title": "Currículo para mecânico ou técnico de manutenção",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para mecânico e técnico de manutenção",
           "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAQCdASoQAAkABUB8JZwAAeI+o3wAAP6+VKxYRC33/hToxnVm3Dm2W8EJ/o86j16NPT3FDZtjnnQreXqMxRGmF9IlfoKJfoAAAA==",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-mecanico-tecnico-manutencao/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-mecanico-tecnico-manutencao/cover-horizontal.webp"
+          "coverAlt": "Currículo para mecânico e técnico de manutenção",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-mecanico-tecnico-manutencao/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-mecanico-tecnico-manutencao/cover-square.webp"
         },
         "description": "Organize equipamentos, diagnóstico, manutenção preventiva e corretiva, ferramentas e segurança no currículo técnico.",
         "excerpt": "Mostre equipamentos, diagnóstico e manutenção preventiva ou corretiva com contexto.",
@@ -4552,7 +4532,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -4560,8 +4540,8 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics",
           "elderly-caregiver-resume"
         ],
-        "publishedAt": "2026-09-07T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-07T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de mecânico ou técnico de manutenção deve mostrar quais equipamentos, processos e ferramentas você realmente conheceu. Organize diagnóstico, manutenção preventiva ou corretiva, ordens de serviço, leitura técnica e segurança por contexto, sem presumir que experiência elétrica ou industrial seja universal.",
@@ -4590,22 +4570,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12",
-            "title": "NR-12 — Segurança no Trabalho em Máquinas e Equipamentos",
             "publisher": "Ministério do Trabalho e Emprego",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "NR-12 — Segurança no Trabalho em Máquinas e Equipamentos",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12"
           },
           {
-            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional",
-            "title": "Experiência profissional",
             "publisher": "LiveCareer Brasil",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Experiência profissional",
+            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional"
           },
           {
-            "url": "https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/action-verbs/",
-            "title": "Action Verbs for Resumes",
             "publisher": "Harvard Law School - OPIA",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Action Verbs for Resumes",
+            "url": "https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/action-verbs/"
           }
         ]
       }
@@ -4622,10 +4602,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Entrevistas em Vídeo por IA: Dicas para Etapas Gravadas",
         "type": "article",
         "media": {
-          "coverAlt": "Candidato realizando entrevista em vídeo assíncrona com avaliação algorítmica por IA",
           "blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoQAAkABUB8JYgC7AELZBQiImAA/tyXx6XeGPNps/qwJvo8XAAAAA==",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/entrevistas-video-ia-processos-seletivos/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/entrevistas-video-ia-processos-seletivos/cover-horizontal.webp"
+          "coverAlt": "Candidato realizando entrevista em vídeo assíncrona com avaliação algorítmica por IA",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/entrevistas-video-ia-processos-seletivos/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/entrevistas-video-ia-processos-seletivos/cover-square.webp"
         },
         "description": "Descubra como os motores de transcrição e análise por IA avaliam entrevistas gravadas no Brasil e veja técnicas práticas para ter aprovação.",
         "excerpt": "Plataformas de recrutamento expandem o uso de pitch em vídeo gravado com análise algorítmica de fala. Veja como estruturar respostas no método STAR e pontuar alto.",
@@ -4646,7 +4626,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "ai-resume-writing",
@@ -4655,12 +4635,10 @@ export const BLOG_ARTICLES = [
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
           "older-worker-resume",
           "como-preencher-perfil-na-gupy-para-passar-nos-testes",
-          "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
-          "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
           "career-change-resume"
         ],
-        "publishedAt": "2026-09-22T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-22T00:00:00+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "As entrevistas em vídeo assíncronas avaliam a concisão, a aderência aos requisitos da vaga e a estruturação lógica das respostas por meio de transcrição automatizada. A melhor estratégia para conquistar a pontuação máxima consiste em aplicar a metodologia STAR em respostas cronometradas de até dois minutos, demonstrando resultados concretos de forma articulada.",
@@ -4689,16 +4667,16 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://exame.com/carreira/uma-ia-vai-fazer-sua-entrevista-de-emprego-e-estas-sao-cinco-estrategias-para-ser-aprovado/",
-            "title": "Uma IA vai fazer sua entrevista de emprego, e estas são cinco estratégias para ser aprovado",
+            "accessedAt": "2026-09-22",
             "publisher": "Exame Carreira",
-            "accessedAt": "2026-09-22"
+            "title": "Uma IA vai fazer sua entrevista de emprego, e estas são cinco estratégias para ser aprovado",
+            "url": "https://exame.com/carreira/uma-ia-vai-fazer-sua-entrevista-de-emprego-e-estas-sao-cinco-estrategias-para-ser-aprovado/"
           },
           {
-            "url": "https://g1.globo.com/economia/concursos-e-emprego/noticia/2021/06/03/o-que-buscam-os-computadores-que-agora-selecionam-curriculos.ghtml",
-            "title": "O que buscam os computadores que agora selecionam currículos",
+            "accessedAt": "2026-09-22",
             "publisher": "G1 Economia - Concursos e Emprego",
-            "accessedAt": "2026-09-22"
+            "title": "O que buscam os computadores que agora selecionam currículos",
+            "url": "https://g1.globo.com/economia/concursos-e-emprego/noticia/2021/06/03/o-que-buscam-os-computadores-que-agora-selecionam-curriculos.ghtml"
           }
         ]
       }
@@ -4710,15 +4688,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "guerra-algoritmos-ia-recrutamento",
         "primaryTopicId": "ia-recrutamento-noticia",
-        "status": "published",
+        "status": "archived",
         "title": "Guerra dos Algoritmos: Como a IA Muda a Seleção na Gupy e LinkedIn",
         "seoTitle": "Guerra dos Algoritmos: Como a IA Muda a Seleção na Gupy",
         "type": "article",
         "media": {
-          "coverAlt": "Infográfico ilustrando a triagem de currículos por algoritmos ATS e inteligência artificial",
           "blurDataURL": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAQCdASoQAAkABUB8JQBOgCICS63mAAD+3H2CfBMHJaRY4IJCW+T4AAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/guerra-algoritmos-ia-recrutamento/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/guerra-algoritmos-ia-recrutamento/cover-horizontal.webp"
+          "coverAlt": "Infográfico ilustrando a triagem de currículos por algoritmos ATS e inteligência artificial",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/guerra-algoritmos-ia-recrutamento/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/guerra-algoritmos-ia-recrutamento/cover-square.webp"
         },
         "description": "Entenda como o avanço da inteligência artificial no envio de currículos levou empresas a endurecerem filtros ATS e como se destacar na triagem.",
         "excerpt": "Disparo de candidaturas automáticas via IA provoca endurecimento de filtros na Gupy e no LinkedIn, exigindo que candidatos comprovem impacto real com dados auditáveis.",
@@ -4739,7 +4717,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "gupy-resume-screening",
@@ -4748,8 +4726,8 @@ export const BLOG_ARTICLES = [
           "como-preencher-perfil-na-gupy-para-passar-nos-testes",
           "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir"
         ],
-        "publishedAt": "2026-09-22T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-22T00:00:00+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O aumento de candidaturas em massa geradas por inteligência artificial forçou os sistemas de Recursos Humanos a endurecerem os filtros algorítmicos. Para vencer a triagem automatizada, os candidatos precisam estruturar realizações mensuráveis com dados verificáveis, alinhando palavras-chave semânticas da vaga sem recorrer a textos genéricos gerados por robôs.",
@@ -4778,16 +4756,16 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://exame.com/carreira/39-dos-candidatos-ja-usam-ia-para-escrever-o-curriculo-aponta-estudo-da-sap/",
-            "title": "39% dos candidatos já usam IA para escrever o currículo, aponta estudo da SAP",
+            "accessedAt": "2026-09-22",
             "publisher": "Exame Carreira",
-            "accessedAt": "2026-09-22"
+            "title": "39% dos candidatos já usam IA para escrever o currículo, aponta estudo da SAP",
+            "url": "https://exame.com/carreira/39-dos-candidatos-ja-usam-ia-para-escrever-o-curriculo-aponta-estudo-da-sap/"
           },
           {
-            "url": "https://exame.com/inteligencia-artificial/como-usar-ia-na-busca-por-emprego-sem-ser-eliminado-na-triagem/",
-            "title": "Como usar IA na busca por emprego sem ser eliminado na triagem",
+            "accessedAt": "2026-09-22",
             "publisher": "Exame Inteligência Artificial",
-            "accessedAt": "2026-09-22"
+            "title": "Como usar IA na busca por emprego sem ser eliminado na triagem",
+            "url": "https://exame.com/inteligencia-artificial/como-usar-ia-na-busca-por-emprego-sem-ser-eliminado-na-triagem/"
           }
         ]
       }
@@ -4799,15 +4777,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "skills-first-contratacao-habilidades",
         "primaryTopicId": "skills-first-brasil",
-        "status": "published",
+        "status": "archived",
         "title": "Mais Habilidade, Menos Diploma: A Contratação Skills-First no Brasil",
         "seoTitle": "Mais Habilidade, Menos Diploma: Skills-First no Brasil",
         "type": "article",
         "media": {
-          "coverAlt": "Comparativo da contratação skills-first focada em habilidades e fluência em inteligência artificial",
           "blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoQAAkABUB8JZACdAELhTbz0vAA/r+BQCxeXcZrjP6jXBXzywAAAA==",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/skills-first-contratacao-habilidades/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/skills-first-contratacao-habilidades/cover-horizontal.webp"
+          "coverAlt": "Comparativo da contratação skills-first focada em habilidades e fluência em inteligência artificial",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/skills-first-contratacao-habilidades/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/skills-first-contratacao-habilidades/cover-square.webp"
         },
         "description": "Empresas brasileiras priorizam competências práticas e fluência com ferramentas de IA em vez de diplomas tradicionais. Veja como adaptar seu currículo.",
         "excerpt": "Movimento global de contratação baseada em habilidades ganha força no Brasil, abrindo portas para profissionais autodidatas com portfólio comprovado.",
@@ -4828,7 +4806,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "tech-internship-resume",
@@ -4836,8 +4814,8 @@ export const BLOG_ARTICLES = [
           "informal-work-resume",
           "career-change-resume"
         ],
-        "publishedAt": "2026-09-22T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-22T00:00:00+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A abordagem skills-first substitui a exigência rígida de diplomas pela comprovação prática de competências técnicas, raciocínio aplicado e domínio de ferramentas modernas de inteligência artificial. Os candidatos devem reorganizar o currículo destacando projetos executados, certificações direcionadas e problemas complexos resolvidos com tecnologia para atrair recrutadores em processos seletivos contemporâneos.",
@@ -4866,16 +4844,16 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.weforum.org/stories/2024/01/skills-first-6-success-factors-recruiting-developing-talent/",
-            "title": "Skills-first: 6 success factors for recruiting and developing talent",
+            "accessedAt": "2026-09-22",
             "publisher": "World Economic Forum",
-            "accessedAt": "2026-09-22"
+            "title": "Skills-first: 6 success factors for recruiting and developing talent",
+            "url": "https://www.weforum.org/stories/2024/01/skills-first-6-success-factors-recruiting-developing-talent/"
           },
           {
-            "url": "https://exame.com/carreira/mapeamento-de-habilidades-e-a-saida-para-salvar-empresas-do-apagao-de-talentos/",
-            "title": "Mapeamento de habilidades é a saída para salvar empresas do 'apagão de talentos'",
+            "accessedAt": "2026-09-22",
             "publisher": "Exame Carreira",
-            "accessedAt": "2026-09-22"
+            "title": "Mapeamento de habilidades é a saída para salvar empresas do 'apagão de talentos'",
+            "url": "https://exame.com/carreira/mapeamento-de-habilidades-e-a-saida-para-salvar-empresas-do-apagao-de-talentos/"
           }
         ]
       }
@@ -4887,16 +4865,16 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
         "primaryTopicId": "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
-        "status": "published",
+        "status": "archived",
         "title": "Nova Lei de Afastamento: 7 Ajustes, 4 Documentos e o Tema 125 do TST na Prática",
         "seoTitle": "Nova Lei de Afastamento: 7 Ajustes e Tema 125 do TST",
-        "type": "news",
+        "type": "article",
         "media": {
-          "coverAlt": "Gestora de RH e enfermeira do trabalho analisando documentos de afastamento e retorno ao trabalho em escritório corporativo",
-          "provider": "antigravity",
           "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAQCdASoQAAkABUB8JQAAPjNKGF2AAP7WGUCymUN9Q5Yb3TJK0X71Ijkft6Dz1Pvw6Jf7QGfclXEsIDl7wOh6CWYAGmAA",
+          "coverAlt": "Gestora de RH e enfermeira do trabalho analisando documentos de afastamento e retorno ao trabalho em escritório corporativo",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa/cover-horizontal.webp"
+          "provider": "antigravity"
         },
         "description": "Entenda as mudanças da nova lei de afastamento do trabalho, o Tema 125 do TST, os prazos do eSocial e como adequar processos na empresa. Guia com checklist.",
         "excerpt": "Guia prático das mudanças na lei de afastamento do trabalho e dos ajustes de RH, eSocial e ATS para sua empresa.",
@@ -4919,11 +4897,12 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir",
           "career-gap-resume",
+          "return-to-work-resume",
           "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
           "career-change-resume",
@@ -4936,8 +4915,8 @@ export const BLOG_ARTICLES = [
           "e096166f-48ec-402d-94a3-2e3a9e71b0d9",
           "61430bdc-5015-4d33-b9ee-20d54e33ec7e"
         ],
-        "publishedAt": "2026-10-02T23:46:12.187Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-02T23:46:12.187+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A nova lei de afastamento do trabalho amplia o dever de acompanhamento do empregador: além de custear os 15 primeiros dias de salário, a empresa precisa registrar o evento S-2230 no eSocial, emitir CAT quando houver nexo ocupacional, controlar a estabilidade provisória de 12 meses e documentar o retorno ao trabalho com ASO — tudo com trilha auditável no ATS e no sistema de SST.",
@@ -4972,32 +4951,32 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
-            "title": "Lei nº 8.213/1991 - Planos de Benefícios da Previdência Social (art. 118 - estabilidade provisória)",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Planalto / Governo Federal",
-            "accessedAt": "2026-09-27"
+            "title": "Lei nº 8.213/1991 - Planos de Benefícios da Previdência Social (art. 118 - estabilidade provisória)",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm"
           },
           {
-            "url": "https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais",
-            "title": "eSocial - Documentação Técnica e Manuais dos Eventos de SST (S-2210, S-2220, S-2230 e S-2299)",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "eSocial / Governo Federal",
-            "accessedAt": "2026-09-27"
+            "title": "eSocial - Documentação Técnica e Manuais dos Eventos de SST (S-2210, S-2220, S-2230 e S-2299)",
+            "url": "https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais"
           },
           {
-            "url": "https://www.tst.jus.br/web/guest/jurisprudencia",
-            "title": "TST - Repositório de Jurisprudência e Temas Repetitivos",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Tribunal Superior do Trabalho",
-            "accessedAt": "2026-09-27"
+            "title": "TST - Repositório de Jurisprudência e Temas Repetitivos",
+            "url": "https://www.tst.jus.br/web/guest/jurisprudencia"
           },
           {
-            "url": "https://www.gupy.io/blog",
-            "title": "Gupy - Indicadores de Gestão de Pessoas e Triagem Automatizada de Candidatos",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Gupy",
-            "accessedAt": "2026-09-27"
+            "title": "Gupy - Indicadores de Gestão de Pessoas e Triagem Automatizada de Candidatos",
+            "url": "https://www.gupy.io/blog"
           }
         ]
       }
@@ -5014,10 +4993,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Currículo para Profissionais Acima de 50 Anos: Como Valorizar sua Trajetória",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para profissionais acima de 50 anos",
           "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQAAkABUB8JYwC7AEDrMm4eAD+Tm5w+K3KnH/CNuTACzoAxhf2diKfjNTDPX/sRo5iYb3jhh3MKAdCzI3y2s5NAOYOHSvw6aZNAAAA",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-profissionais-acima-de-50-anos/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-profissionais-acima-de-50-anos/cover-horizontal.webp"
+          "coverAlt": "Currículo para profissionais acima de 50 anos",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-profissionais-acima-de-50-anos/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-profissionais-acima-de-50-anos/cover-square.webp"
         },
         "description": "Dicas práticas de currículo para profissionais seniores e 50+. Aprenda a destacar maturidade, atualização contínua e sintetizar trajetórias longas com relevância.",
         "excerpt": "Um guia prático para profissionais 50+ organizarem experiência, atualização e trajetória sem apagar a carreira nem transformar idade em problema.",
@@ -5039,17 +5018,16 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "long-experience-resume",
           "return-to-work-resume",
-          "career-gap-resume",
-          "older-worker-resume"
+          "career-gap-resume"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Em um currículo para profissionais acima de 50 anos, destaque suas competências atuais e experiências mais recentes (últimos 10-15 anos). Priorize o que é relevante para a vaga atual. Não é necessário omitir a idade, mas foque em mostrar atualização constante através de cursos recentes e domínio de novas ferramentas. A sua maturidade e estabilidade são grandes diferenciais.",
@@ -5084,28 +5062,28 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://vocerh.abril.com.br/carreira/como-voltar-ao-mercado-de-trabalho-apos-os-50-anos/",
-            "title": "Como voltar ao mercado de trabalho após os 50 anos?",
+            "accessedAt": "2026-07-24",
             "publisher": "Você RH",
-            "accessedAt": "2026-07-24"
+            "title": "Como voltar ao mercado de trabalho após os 50 anos?",
+            "url": "https://vocerh.abril.com.br/carreira/como-voltar-ao-mercado-de-trabalho-apos-os-50-anos/"
           },
           {
-            "url": "https://www.myperfectresume.com/career-center/resumes/basics/resume-for-older-workers",
-            "title": "Resume for Older Workers: Examples & Tips",
+            "accessedAt": "2026-07-24",
             "publisher": "MyPerfectResume",
-            "accessedAt": "2026-07-24"
+            "title": "Resume for Older Workers: Examples & Tips",
+            "url": "https://www.myperfectresume.com/career-center/resumes/basics/resume-for-older-workers"
           },
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Harvard College Guide to Creating a Strong Resume",
+            "accessedAt": "2026-07-24",
             "publisher": "Harvard FAS Mignone Center for Career Success",
-            "accessedAt": "2026-07-24"
+            "title": "Harvard College Guide to Creating a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           },
           {
-            "url": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/45343-ibge-mostra-que-um-a-cada-quatro-idosos-trabalhava-em-2024",
-            "title": "IBGE mostra que um a cada quatro idosos trabalhava em 2024",
+            "accessedAt": "2026-07-24",
             "publisher": "Agência IBGE Notícias",
-            "accessedAt": "2026-07-24"
+            "title": "IBGE mostra que um a cada quatro idosos trabalhava em 2024",
+            "url": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/45343-ibge-mostra-que-um-a-cada-quatro-idosos-trabalhava-em-2024"
           }
         ]
       }
@@ -5123,11 +5101,11 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "coverAlt": "Crop anonymous female filling questionnaire when applying for job sitting in employer office",
-          "provider": "pexels",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-horizontal.jpg",
           "photographer": "Sora Shimazaki",
-          "sourcePageUrl": "https://www.pexels.com/photo/woman-filling-job-application-form-in-office-with-boss-5668858/",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-horizontal.jpg"
+          "provider": "pexels",
+          "sourcePageUrl": "https://www.pexels.com/photo/woman-filling-job-application-form-in-office-with-boss-5668858/"
         },
         "description": "Descubra as palavras-chave mais buscadas para currículo administrativo, organize por grupos e passe pela triagem do ATS com modelos prontos.",
         "excerpt": "Guia prático com os termos que os ATS priorizam em vagas administrativas e modelos prontos para aplicar hoje.",
@@ -5149,19 +5127,18 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "select-job-description-keywords",
           "ai-resume-writing",
-          "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "como-formatar-curriculo-para-leitura-de-robo-ats",
           "older-worker-resume",
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
           "career-gap-resume"
         ],
-        "publishedAt": "2026-10-01T03:00:10.374Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-01T03:00:10.374+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "As palavras-chave mais buscadas para currículo administrativo são termos técnicos e operacionais que aparecem na descrição da vaga e nos filtros do ATS, como Pacote Office, Excel intermediário, rotinas administrativas, atendimento ao cliente, lançamento em ERP, emissão de notas fiscais, controle de planilhas, CLT, CNH e organização de arquivos. Elas precisam estar no título, no resumo e nas experiências, com contexto e métricas.",
@@ -5200,32 +5177,32 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Estatísticas e Normas Trabalhistas",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Governo Federal",
-            "accessedAt": "2026-09-27"
+            "title": "Ministério do Trabalho e Emprego (MTE) - Estatísticas e Normas Trabalhistas",
+            "url": "https://www.gov.br/trabalho-e-emprego"
           },
           {
-            "url": "https://www.gupy.io",
-            "title": "Gupy - Como funciona a triagem de currículos por ATS",
+            "accessedAt": "2026-09-27",
             "isPrimary": true,
             "publisher": "Gupy",
-            "accessedAt": "2026-09-27"
+            "title": "Gupy - Como funciona a triagem de currículos por ATS",
+            "url": "https://www.gupy.io"
           },
           {
-            "url": "https://www.catho.com.br",
-            "title": "Catho - Dicas de currículo e comportamento em processos seletivos",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Catho",
-            "accessedAt": "2026-09-27"
+            "title": "Catho - Dicas de currículo e comportamento em processos seletivos",
+            "url": "https://www.catho.com.br"
           },
           {
-            "url": "https://www.linkedin.com/help/linkedin",
-            "title": "LinkedIn - Guia de palavras-chave e otimização de perfil profissional",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "LinkedIn",
-            "accessedAt": "2026-09-27"
+            "title": "LinkedIn - Guia de palavras-chave e otimização de perfil profissional",
+            "url": "https://www.linkedin.com/help/linkedin"
           }
         ]
       }
@@ -5241,10 +5218,10 @@ export const BLOG_ARTICLES = [
         "title": "Currículo em PDF ou Word",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo em PDF ou Word: como escolher o formato",
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAkABUB8JZQAArLouMzKEAD+mPiWpbKyg9hBsdJOpsYGwNGeXeC4mhvpUfvyXgvMT270ehGAK4gA",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-pdf-ou-word/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-pdf-ou-word/cover-horizontal.webp"
+          "coverAlt": "Currículo em PDF ou Word: como escolher o formato",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-pdf-ou-word/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-pdf-ou-word/cover-square.webp"
         },
         "description": "Entenda quando seguir PDF ou DOCX e como conferir texto selecionável, tamanho, nome do arquivo e compatibilidade.",
         "excerpt": "Escolha PDF ou DOCX conforme a vaga e teste legibilidade, texto selecionável e abertura.",
@@ -5266,7 +5243,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -5274,8 +5251,8 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp",
           "como-organizar-cursos-certificados-e-qualificacoes-no-curriculo"
         ],
-        "publishedAt": "2026-09-07T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-07T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O formato correto é o que a vaga ou a plataforma solicita. PDF costuma preservar a apresentação quando o arquivo tem texto selecionável; DOCX pode ser necessário para edição ou importação. Confira nome, tamanho, abertura no celular e se o conteúdo pode ser selecionado antes de enviar.",
@@ -5296,22 +5273,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-pdf",
-            "title": "Como criar currículo em PDF",
             "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Como criar currículo em PDF",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-pdf"
           },
           {
-            "url": "https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse",
-            "title": "Unsuccessful resume parse",
             "publisher": "Greenhouse Support",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Unsuccessful resume parse",
+            "url": "https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse"
           },
           {
-            "url": "https://help.lever.co/s/article/Understanding-Resume-Parsing",
-            "title": "Understanding Resume Parsing",
             "publisher": "Lever Help",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Understanding Resume Parsing",
+            "url": "https://help.lever.co/s/article/Understanding-Resume-Parsing"
           }
         ]
       }
@@ -5327,10 +5304,10 @@ export const BLOG_ARTICLES = [
         "title": "Currículo para auxiliar de produção",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para auxiliar de produção",
           "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQAAkABUB8JQBOgA7un/+AAP6KPKmBBOad2NRqcvwBo/G1D8PXe9B9FV+XxocKcUHbJwEyaHkHjfKVKsd7QcdoY9migxETqufkkXZTyAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-de-producao/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-de-producao/cover-horizontal.webp"
+          "coverAlt": "Currículo para auxiliar de produção",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-de-producao/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-de-producao/cover-square.webp"
         },
         "description": "Organize linha, máquinas, inspeção, embalagem, abastecimento, qualidade, 5S e segurança no currículo de auxiliar de produção.",
         "excerpt": "Apresente linha, processos, qualidade e segurança no currículo de auxiliar de produção.",
@@ -5352,7 +5329,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -5360,8 +5337,8 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics",
           "elderly-caregiver-resume"
         ],
-        "publishedAt": "2026-09-07T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-07T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de auxiliar de produção deve mostrar em que etapa da operação você atuou e quais processos realmente conhecia. Linha, máquinas, inspeção, embalagem, abastecimento, 5S, qualidade e segurança podem aparecer quando fazem parte da experiência, sem inventar volume ou produtividade.",
@@ -5382,28 +5359,28 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/itens-para-verificar/uncategorised/normas-regulamentadoras-portugues",
-            "title": "Normas Regulamentadoras",
             "publisher": "Ministério do Trabalho e Emprego",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Normas Regulamentadoras",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/itens-para-verificar/uncategorised/normas-regulamentadoras-portugues"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/como-fazer-curriculo-auxiliar-producao",
+            "publisher": "Indeed Brasil",
+            "accessedAt": "2026-09-07",
             "title": "Como fazer currículo de auxiliar de produção",
-            "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/como-fazer-curriculo-auxiliar-producao"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-producao",
+            "publisher": "Indeed Brasil",
+            "accessedAt": "2026-09-07",
             "title": "Exemplo de currículo para produção",
-            "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-producao"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/desenvolvimento-de-carreira/habilidades-auxiliar-producao",
-            "title": "Habilidades de auxiliar de produção",
             "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Habilidades de auxiliar de produção",
+            "url": "https://br.indeed.com/conselho-de-carreira/desenvolvimento-de-carreira/habilidades-auxiliar-producao"
           }
         ]
       }
@@ -5419,10 +5396,10 @@ export const BLOG_ARTICLES = [
         "title": "Currículo para recepcionista",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para recepcionista",
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAQCdASoQAAkABUB8JagCsABf5EgA/utYd6XO9GlsyPMsp5QGYvC9mtoe4lbwwrkXAiKO8f/fMDpQLN3UlZw9Q4aHTp49KcEtAAAA",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-recepcionista/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-recepcionista/cover-horizontal.webp"
+          "coverAlt": "Currículo para recepcionista",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-recepcionista/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-recepcionista/cover-square.webp"
         },
         "description": "Adapte o currículo de recepcionista para clínica, hotel, condomínio ou escritório usando canais, agenda, cadastro e sistemas reais.",
         "excerpt": "Adapte experiência de recepção para clínica, hotel, condomínio ou escritório.",
@@ -5444,7 +5421,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -5452,8 +5429,8 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics",
           "elderly-caregiver-resume"
         ],
-        "publishedAt": "2026-09-07T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-07T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de recepcionista fica mais claro quando mostra o contexto da recepção e os canais usados na rotina. Informe atendimento presencial, telefone ou WhatsApp, agenda, cadastro, documentos, sistemas, caixa e idiomas somente quando essas tarefas fizeram parte da sua experiência.",
@@ -5474,22 +5451,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-auxiliar-administrativo",
+            "publisher": "Indeed Brasil",
+            "accessedAt": "2026-09-07",
             "title": "Currículo para auxiliar administrativo",
-            "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-auxiliar-administrativo"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/desenvolvimento-de-carreira/habilidades-assistente-administrativo",
+            "publisher": "Indeed Brasil",
+            "accessedAt": "2026-09-07",
             "title": "Habilidades de assistente administrativo",
-            "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "url": "https://br.indeed.com/conselho-de-carreira/desenvolvimento-de-carreira/habilidades-assistente-administrativo"
           },
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Create a Strong Resume",
             "publisher": "Harvard FAS Career Services",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Create a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           }
         ]
       }
@@ -5505,10 +5482,10 @@ export const BLOG_ARTICLES = [
         "title": "Currículo para vendedor de loja sem inventar metas",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para vendedor de loja",
           "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAkABUB8JQBOgBxLc1IuWAD+lEfqyjhtpanZNvOC90SUbIbfYSYBi50rt6BZ8lcEAZrz1WBxmxpz8XczGDsAAAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-vendedor-de-loja/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-vendedor-de-loja/cover-horizontal.webp"
+          "coverAlt": "Currículo para vendedor de loja",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-vendedor-de-loja/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-vendedor-de-loja/cover-square.webp"
         },
         "description": "Mostre abordagem, atendimento, reposição, pós-venda e resultados reais no currículo de vendedor de loja sem inventar metas.",
         "excerpt": "Mostre atendimento, produtos, estoque e resultados reais no currículo de vendedor de loja.",
@@ -5530,15 +5507,15 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "general-services-resume",
           "ats-resume-basics"
         ],
-        "publishedAt": "2026-09-07T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-07T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo de vendedor de loja deve explicar como você atendia, entendia necessidades, apresentava produtos, cuidava do estoque e acompanhava o pós-venda. Metas, ticket, CRM e resultados numéricos só entram quando você conhece os fatos e consegue explicá-los.",
@@ -5559,22 +5536,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-atendente-loja",
-            "title": "Currículo para atendente de loja",
             "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Currículo para atendente de loja",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-atendente-loja"
           },
           {
-            "url": "https://zety.com/br/blog/curriculo-operador-caixa",
-            "title": "Currículo de operador de caixa",
             "publisher": "Zety Brasil",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Currículo de operador de caixa",
+            "url": "https://zety.com/br/blog/curriculo-operador-caixa"
           },
           {
-            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional",
-            "title": "Experiência profissional",
             "publisher": "LiveCareer Brasil",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Experiência profissional",
+            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional"
           }
         ]
       }
@@ -5591,10 +5568,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Currículo para Voltar ao Mercado de Trabalho (Exemplos)",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para voltar ao mercado de trabalho",
           "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAQAgCdASoQAAkABUB8JaACdAD2PDwTwBIAAP7SResKUvNEqjuet51Ag7djONJb0UfpGW5kzeAsAA==",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-voltar-ao-mercado-de-trabalho/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-voltar-ao-mercado-de-trabalho/cover-horizontal.webp"
+          "coverAlt": "Currículo para voltar ao mercado de trabalho",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-voltar-ao-mercado-de-trabalho/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-voltar-ao-mercado-de-trabalho/cover-square.webp"
         },
         "description": "Veja como montar um currículo para voltar ao mercado de trabalho após anos parado. Dicas para justificar pausas, cursos e resumo profissional.",
         "excerpt": "Um guia respeitoso para organizar experiência anterior, atualização recente e lacunas no currículo sem expor detalhes íntimos nem inventar histórico.",
@@ -5616,7 +5593,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "career-change-resume",
@@ -5627,8 +5604,8 @@ export const BLOG_ARTICLES = [
           "informal-work-resume",
           "career-gap-resume"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para voltar ao mercado de trabalho deve mostrar a experiência anterior relevante, o que você fez para se atualizar e qual função busca agora. A pausa pode ser explicada de forma breve e honesta, sem expor detalhes íntimos, e sem preencher o período com cargos, datas ou resultados inventados.",
@@ -5663,28 +5640,28 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.roberthalf.com/br/pt/insights/carreira/5-formas-de-explicar-um-periodo-sem-trabalho-no-seu-curriculo",
-            "title": "5 formas de explicar um período sem trabalho no seu currículo",
             "publisher": "Robert Half Brasil",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "5 formas de explicar um período sem trabalho no seu currículo",
+            "url": "https://www.roberthalf.com/br/pt/insights/carreira/5-formas-de-explicar-um-periodo-sem-trabalho-no-seu-curriculo"
           },
           {
-            "url": "https://www.catho.com.br/carreira-sucesso/lacuna-no-curriculo/",
-            "title": "Lacuna no currículo? Saiba como a transformar em um diferencial",
             "publisher": "Catho",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Lacuna no currículo? Saiba como a transformar em um diferencial",
+            "url": "https://www.catho.com.br/carreira-sucesso/lacuna-no-curriculo/"
           },
           {
-            "url": "https://nationalcareers.service.gov.uk/careers-advice/explain-gaps-in-work-history",
-            "title": "Explain a gap in employment",
             "publisher": "National Careers Service",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Explain a gap in employment",
+            "url": "https://nationalcareers.service.gov.uk/careers-advice/explain-gaps-in-work-history"
           },
           {
-            "url": "https://hbr.org/2023/06/how-to-explain-a-gap-in-your-resume?language=pt",
-            "title": "Como explicar uma lacuna em seu currículo",
             "publisher": "Harvard Business Review",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Como explicar uma lacuna em seu currículo",
+            "url": "https://hbr.org/2023/06/how-to-explain-a-gap-in-your-resume?language=pt"
           }
         ]
       }
@@ -5700,10 +5677,10 @@ export const BLOG_ARTICLES = [
         "title": "Escolha palavras-chave da vaga sem copiar tudo",
         "type": "article",
         "media": {
-          "coverAlt": "Como escolher palavras-chave da vaga para o currículo",
           "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAkABUB8JZQC7ACl/C3UwAD+o35SiCix948VAM5yOswg3ynRzvT77VvN+wqpDqsYTCBcTWkwG27AAAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-escolher-palavras-chave-da-vaga/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-escolher-palavras-chave-da-vaga/cover-horizontal.webp"
+          "coverAlt": "Como escolher palavras-chave da vaga para o currículo",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-escolher-palavras-chave-da-vaga/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-escolher-palavras-chave-da-vaga/cover-square.webp"
         },
         "description": "Aprenda a separar requisitos, atividades, ferramentas e comportamentos da vaga para adaptar o currículo com honestidade.",
         "excerpt": "Separe requisitos, atividades e ferramentas para adaptar o currículo sem copiar a vaga.",
@@ -5725,7 +5702,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "ats-resume-basics",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "ats-resume-basics",
@@ -5733,8 +5710,8 @@ export const BLOG_ARTICLES = [
           "simple-professional-resume",
           "palavras-chave-mais-buscadas-para-curriculo-administrativo"
         ],
-        "publishedAt": "2026-09-07T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-07T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Comece separando na descrição da vaga os requisitos, as atividades, as ferramentas e os comportamentos pedidos. Depois compare cada termo com sua experiência real e use apenas o que consegue demonstrar. Adaptar o currículo não significa copiar a vaga nem repetir palavras artificialmente.",
@@ -5755,16 +5732,16 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://support.greenhouse.io/hc/en-us/articles/41396009937307-Talent-Matching",
-            "title": "Talent Matching",
             "publisher": "Greenhouse Support",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Talent Matching",
+            "url": "https://support.greenhouse.io/hc/en-us/articles/41396009937307-Talent-Matching"
           },
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Create a Strong Resume",
             "publisher": "Harvard FAS Career Services",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Create a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           }
         ]
       }
@@ -5781,10 +5758,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Como Colocar Trabalho Autônomo e Bicos no Currículo Sem Erro",
         "type": "article",
         "media": {
-          "coverAlt": "Como colocar trabalho autônomo no currículo: exemplos práticos",
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkABUB8JZgCdAEC1zbq50AA/vFsGG4+CyCXpw0V4smLf5MOe7pEXlyEAh3Cxs0EfEldNqtBVAAA",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-autonomo-no-curriculo/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-autonomo-no-curriculo/cover-horizontal.webp"
+          "coverAlt": "Como colocar trabalho autônomo no currículo: exemplos práticos",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-autonomo-no-curriculo/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-autonomo-no-curriculo/cover-square.webp"
         },
         "description": "Aprenda a valorizar trabalhos autônomos, projetos freelancers e bicos no currículo. Dicas práticas para transformar informalidade em experiência profissional comprovada.",
         "excerpt": "Um guia para transformar atuação por conta própria em experiência profissional clara, sem fingir vínculo CLT ou inventar dados.",
@@ -5808,7 +5785,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "persona": "autonomo",
         "relatedArticleIds": [
@@ -5817,8 +5794,8 @@ export const BLOG_ARTICLES = [
           "simple-professional-resume",
           "return-to-work-resume"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar trabalho autônomo no currículo, cite sua função na experiência profissional com a identificação '(Autônomo)' ou '(PJ/MEI)'. Descreva seus principais clientes atendidos, projetos entregues e resultados mensuráveis, destacando habilidades de autogestão e negociação que comprovam sua competência na triagem ATS.",
@@ -5863,28 +5840,28 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/perguntas-frequentes/o-que-e-o-microempreendedor-individual-mei/o-que-e-mei",
-            "title": "O que é MEI - Microempreendedor Individual? Quem pode ser MEI?",
             "publisher": "Gov.br - Empresas & Negócios",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "O que é MEI - Microempreendedor Individual? Quem pode ser MEI?",
+            "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/perguntas-frequentes/o-que-e-o-microempreendedor-individual-mei/o-que-e-mei"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/colocar-curriculo-trabalho-conta-propria",
-            "title": "Como colocar no currículo que trabalhei por conta própria",
             "publisher": "Indeed Brasil",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Como colocar no currículo que trabalhei por conta própria",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/colocar-curriculo-trabalho-conta-propria"
           },
           {
-            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional",
-            "title": "Como colocar experiência profissional no currículo",
             "publisher": "LiveCareer Brasil",
-            "accessedAt": "2026-07-24"
+            "accessedAt": "2026-07-24",
+            "title": "Como colocar experiência profissional no currículo",
+            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional"
           },
           {
-            "url": "https://www.gupy.io/blog-do-emprego/como-funciona-a-ordenacao-da-gupy",
-            "title": "Como funciona a ordenação e triagem de currículos na Gupy",
             "publisher": "Gupy Blog do Emprego",
-            "accessedAt": "2026-09-22"
+            "accessedAt": "2026-09-22",
+            "title": "Como funciona a ordenação e triagem de currículos na Gupy",
+            "url": "https://www.gupy.io/blog-do-emprego/como-funciona-a-ordenacao-da-gupy"
           }
         ]
       }
@@ -5901,10 +5878,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Como Enviar Currículo pelo WhatsApp: Textos Prontos para Copiar e Enviar",
         "type": "article",
         "media": {
-          "coverAlt": "Exemplo visual de mensagem pronta para enviar currículo em PDF pelo WhatsApp",
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABUB8JZwAAvwkSiog6gAA/szUwb6KmPfVnWCt7VD1nBQLur67RZXhQ33o71gGGuuLk9pvCDrm46d49XW3ziqgIAAA",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-horizontal.webp"
+          "coverAlt": "Exemplo visual de mensagem pronta para enviar currículo em PDF pelo WhatsApp",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-square.webp"
         },
         "description": "Copie mensagens prontas para enviar seu currículo pelo WhatsApp com educação e profissionalismo. Modelos para vagas anunciadas, indicação e primeiro contato.",
         "excerpt": "Prepare mensagem, anexo, nome do arquivo e horário para enviar currículo pelo celular.",
@@ -5926,18 +5903,17 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "pdf-vs-word-resume",
           "ats-resume-basics",
           "como-organizar-cursos-certificados-e-qualificacoes-no-curriculo",
-          "describe-actual-job-duties",
-          "english-resume"
+          "describe-actual-job-duties"
         ],
-        "publishedAt": "2026-09-07T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-07T00:00:00+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo pelo WhatsApp, cumprimente o recrutador com cordialidade, indique a vaga pretendida e anexe o currículo em formato PDF com nome profissional. Escreva uma mensagem curta de três a quatro linhas e envie em horário comercial, demonstrando etiqueta e pontualidade.",
@@ -5974,22 +5950,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.livecareer.com.br/curriculo/textos-prontos-enviar-curriculo-whatsapp",
-            "title": "Textos prontos para enviar currículo pelo WhatsApp",
+            "accessedAt": "2026-09-07",
             "publisher": "LiveCareer Brasil",
-            "accessedAt": "2026-09-07"
+            "title": "Textos prontos para enviar currículo pelo WhatsApp",
+            "url": "https://www.livecareer.com.br/curriculo/textos-prontos-enviar-curriculo-whatsapp"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/como-pedir-emprego-whatsapp",
+            "accessedAt": "2026-09-07",
+            "publisher": "Indeed Brasil",
             "title": "Como pedir emprego pelo WhatsApp",
-            "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/como-pedir-emprego-whatsapp"
           },
           {
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/como-fazer-curriculo-celular",
-            "title": "Como fazer currículo pelo celular",
+            "accessedAt": "2026-09-07",
             "publisher": "Indeed Brasil",
-            "accessedAt": "2026-09-07"
+            "title": "Como fazer currículo pelo celular",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/como-fazer-curriculo-celular"
           }
         ]
       }
@@ -6006,10 +5982,10 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Currículo Simples Pronto: Modelo para Preencher e Baixar em PDF",
         "type": "article",
         "media": {
-          "coverAlt": "Como fazer um currículo simples e profissional: passo a passo com exemplos",
           "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAABQAQCdASoQAAkABUB8JZwAAOEAAP6veJ4wHkaTgkAQbR/l51p8hZJa1d44BOroAAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-simples-pronto/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-simples-pronto/cover-horizontal.webp"
+          "coverAlt": "Como fazer um currículo simples e profissional: passo a passo com exemplos",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-simples-pronto/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-simples-pronto/cover-square.webp"
         },
         "description": "Modelo de currículo simples e direto ao ponto pronto para preencher e baixar. Ideal para primeiro emprego, vagas operacionais e triagem em sistemas ATS.",
         "excerpt": "Um guia prático para candidatos que desejam organizar seu currículo de forma clara, direta e atraente para recrutadores.",
@@ -6031,18 +6007,17 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "ats-resume-basics",
-          "first-job-resume",
           "informal-work-resume",
           "self-employed-resume",
           "career-gap-resume",
           "como-organizar-cursos-certificados-e-qualificacoes-no-curriculo"
         ],
-        "publishedAt": "2026-07-24T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-07-24T00:00:00+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "14 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo simples e profissional deve focar em clareza: cabeçalho com dados de contato diretos, objetivo alinhado ao cargo, resumo profissional de 3 a 4 linhas, experiências em ordem cronológica inversa e formação acadêmica, tudo salvo em PDF de coluna única.",
@@ -6087,40 +6062,40 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Harvard College Guide to Creating a Strong Resume",
+            "accessedAt": "2026-07-24",
             "publisher": "Harvard FAS Mignone Center for Career Success",
-            "accessedAt": "2026-07-24"
+            "title": "Harvard College Guide to Creating a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           },
           {
-            "url": "https://europass.europa.eu/en/create-europass-cv",
-            "title": "Create your Europass CV",
+            "accessedAt": "2026-07-24",
             "publisher": "Europass",
-            "accessedAt": "2026-07-24"
+            "title": "Create your Europass CV",
+            "url": "https://europass.europa.eu/en/create-europass-cv"
           },
           {
-            "url": "https://www.cnnbrasil.com.br/economia/macroeconomia/primeiro-emprego-especialistas-dao-dicas-para-fazer-um-curriculo-matador/",
-            "title": "Primeiro emprego: Especialistas dão dicas para fazer um currículo matador",
+            "accessedAt": "2026-08-04",
             "publisher": "CNN Brasil",
-            "accessedAt": "2026-08-04"
+            "title": "Primeiro emprego: Especialistas dão dicas para fazer um currículo matador",
+            "url": "https://www.cnnbrasil.com.br/economia/macroeconomia/primeiro-emprego-especialistas-dao-dicas-para-fazer-um-curriculo-matador/"
           },
           {
-            "url": "https://valor.globo.com/patrocinado/pressworks/noticia/2026/07/30/os-erros-que-fazem-um-curriculo-perder-a-atencao-do-recrutador-em-segundos-1.ghtml",
-            "title": "Os erros que fazem um currículo perder a atenção do recrutador em segundos",
+            "accessedAt": "2026-08-04",
             "publisher": "Valor Econômico",
-            "accessedAt": "2026-08-04"
+            "title": "Os erros que fazem um currículo perder a atenção do recrutador em segundos",
+            "url": "https://valor.globo.com/patrocinado/pressworks/noticia/2026/07/30/os-erros-que-fazem-um-curriculo-perder-a-atencao-do-recrutador-em-segundos-1.ghtml"
           },
           {
-            "url": "https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/action-verbs/",
-            "title": "Action Verbs for Resumes",
+            "accessedAt": "2026-08-04",
             "publisher": "Harvard Law School - OPIA",
-            "accessedAt": "2026-08-04"
+            "title": "Action Verbs for Resumes",
+            "url": "https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/action-verbs/"
           },
           {
-            "url": "https://blog.caju.com.br/cultura-organizacional/triagem-de-curriculos/",
-            "title": "Triagem de currículos: como fazer e otimizar o processo",
+            "accessedAt": "2026-08-04",
             "publisher": "Blog Caju",
-            "accessedAt": "2026-08-04"
+            "title": "Triagem de currículos: como fazer e otimizar o processo",
+            "url": "https://blog.caju.com.br/cultura-organizacional/triagem-de-curriculos/"
           }
         ]
       }
@@ -6132,15 +6107,15 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "curriculo-estagio-tecnologia",
         "primaryTopicId": "curriculo-estagio-tecnologia",
-        "status": "draft",
+        "status": "archived",
         "title": "Currículo para Estágio em Tecnologia: como destacar projetos e ser chamado",
         "seoTitle": "Currículo para Estágio em Tecnologia: Modelos e Projetos",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para Estágio em Tecnologia: como destacar projetos e ser chamado",
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABUB8JZAC7AEDmsoJy4AA/muRO7Ib/bD9YTXWHAKNlx90qYhriE0FMzVyl0rg2/tNHUneRid+HuyeHvGYyHIcgAAA",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-estagio-tecnologia/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-estagio-tecnologia/cover-horizontal.webp"
+          "coverAlt": "Currículo para Estágio em Tecnologia: como destacar projetos e ser chamado",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-estagio-tecnologia/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-estagio-tecnologia/cover-square.webp"
         },
         "description": "Aprenda a montar um currículo para estágio em tecnologia sem experiência formal. Veja como estruturar projetos práticos e passar no ATS.",
         "excerpt": "Guia prático para estudantes de tecnologia criarem um currículo de estágio atraente para recrutadores e sistemas ATS.",
@@ -6161,7 +6136,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "persona": "geral",
         "relatedArticleIds": [
@@ -6174,8 +6149,8 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo",
           "career-change-resume"
         ],
-        "publishedAt": "2026-09-18T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-18T00:00:00+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "No currículo para estágio em tecnologia, priorize sua formação com previsão de formatura, repositórios com projetos práticos no GitHub e ferramentas que você domina, demonstrando capacidade de execução e fundamentos sólidos.",
@@ -6212,16 +6187,16 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm",
-            "title": "Lei nº 11.788, de 25 de setembro de 2008 (Lei do Estágio)",
+            "accessedAt": "2026-09-18",
             "publisher": "Presidência da República",
-            "accessedAt": "2026-09-18"
+            "title": "Lei nº 11.788, de 25 de setembro de 2008 (Lei do Estágio)",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm"
           },
           {
-            "url": "https://www.gupy.io/blog-do-emprego/boas-praticas-curriculo-gupy",
-            "title": "Boas práticas para triagem e currículos tech na Gupy",
+            "accessedAt": "2026-09-18",
             "publisher": "Gupy",
-            "accessedAt": "2026-09-18"
+            "title": "Boas práticas para triagem e currículos tech na Gupy",
+            "url": "https://www.gupy.io/blog-do-emprego/boas-praticas-curriculo-gupy"
           }
         ]
       }
@@ -6239,11 +6214,11 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "coverAlt": "A man packing up his desk in an office setting with papers and a phone.",
-          "provider": "pexels",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-horizontal.jpg",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-horizontal.jpg",
           "photographer": "RDNE Stock project",
-          "sourcePageUrl": "https://www.pexels.com/photo/man-packing-up-his-desk-7581042/",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-horizontal.jpg"
+          "provider": "pexels",
+          "sourcePageUrl": "https://www.pexels.com/photo/man-packing-up-his-desk-7581042/"
         },
         "description": "Passo a passo para transição de carreira aos 40 anos: diagnóstico, currículo para ATS, prazos e modelos prontos. Comece sua transição hoje.",
         "excerpt": "Método em 7 passos para mudar de área aos 40 anos com currículo otimizado para ATS e prazos reais.",
@@ -6265,23 +6240,15 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "career-change-resume",
-          "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
-          "tech-internship-resume",
-          "first-job-resume",
-          "junior-developer-resume",
-          "career-change-resume",
-          "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
-          "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
-          "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
-          "74dcd6bd-a94a-490d-9d66-ebe9924ba890"
+          "career-change-resume"
         ],
-        "publishedAt": "2026-10-01T03:00:16.497Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-10-01T03:00:16.497+00:00",
+        "updatedAt": "2026-11-02T17:09:30.091Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A transição de carreira aos 40 anos funciona em 7 passos: diagnóstico de habilidades transferíveis, validação de mercado, planejamento financeiro de 6 a 12 meses, requalificação direcionada, currículo otimizado para ATS (Gupy, Kenoby, Catho), networking estratégico no LinkedIn e candidatura em vagas-ponte. O segredo é migrar competências, não começar do zero.",
@@ -6319,32 +6286,32 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br",
-            "title": "Ministério do Trabalho e Emprego - Estatísticas e Normas Trabalhistas",
+            "accessedAt": "2026-09-27",
             "isPrimary": true,
             "publisher": "Governo Federal",
-            "accessedAt": "2026-09-27"
+            "title": "Ministério do Trabalho e Emprego - Estatísticas e Normas Trabalhistas",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
           },
           {
-            "url": "https://www.gupy.io/blog",
-            "title": "Gupy - Como funciona a triagem de currículos por ATS",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Gupy",
-            "accessedAt": "2026-09-27"
+            "title": "Gupy - Como funciona a triagem de currículos por ATS",
+            "url": "https://www.gupy.io/blog"
           },
           {
-            "url": "https://www.linkedin.com/pulse/",
-            "title": "LinkedIn - Tendências de contratação e habilidades 40+",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "LinkedIn",
-            "accessedAt": "2026-09-27"
+            "title": "LinkedIn - Tendências de contratação e habilidades 40+",
+            "url": "https://www.linkedin.com/pulse/"
           },
           {
-            "url": "https://www.catho.com.br/carreira-sucesso/",
-            "title": "Catho - Guia de recolocação profissional para candidatos 40+",
+            "accessedAt": "2026-09-27",
             "isPrimary": false,
             "publisher": "Catho",
-            "accessedAt": "2026-09-27"
+            "title": "Catho - Guia de recolocação profissional para candidatos 40+",
+            "url": "https://www.catho.com.br/carreira-sucesso/"
           }
         ]
       }
@@ -6360,10 +6327,10 @@ export const BLOG_ARTICLES = [
         "title": "Currículo para motorista de caminhão",
         "type": "article",
         "media": {
-          "coverAlt": "Currículo para motorista de caminhão",
           "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAkABUB8JZACdADJsdGqugAA/uN3650YxDt69OmYbLCfVqmf4bpqXx5jojTQlmzAiLtgApJ2yIqDioPC/pblII7tDcwdpZvEsYAA",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-motorista-de-caminhao/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-motorista-de-caminhao/cover-horizontal.webp"
+          "coverAlt": "Currículo para motorista de caminhão",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-motorista-de-caminhao/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-motorista-de-caminhao/cover-square.webp"
         },
         "description": "Aprenda a organizar cargas, veículos, rotas, documentação e segurança no currículo de motorista de caminhão sem inventar experiência.",
         "excerpt": "Organize caminhão, carga, documentação, checklist e segurança no currículo de motorista.",
@@ -6385,7 +6352,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "driver-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "driver-resume",
@@ -6393,8 +6360,8 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics",
           "elderly-caregiver-resume"
         ],
-        "publishedAt": "2026-09-07T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-07T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de motorista de caminhão deve deixar claros o tipo de veículo, as cargas, as rotas, a documentação e os procedimentos de segurança que você realmente conhece. Categoria da CNH, EAR e MOPP só devem aparecer quando forem verdadeiros e relevantes para a vaga. Não invente quilometragem, carga, curso ou disponibilidade.",
@@ -6415,22 +6382,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.gov.br/pt-br/servicos/consultar-informacoes-sobre-cursos-especializados",
-            "title": "Consultar informações sobre cursos especializados",
             "publisher": "Secretaria Nacional de Trânsito (Senatran)",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Consultar informações sobre cursos especializados",
+            "url": "https://www.gov.br/pt-br/servicos/consultar-informacoes-sobre-cursos-especializados"
           },
           {
-            "url": "https://www.gov.br/antt/pt-br/assuntos/cargas/produtos-perigosos/perguntas-frequentes-pp",
-            "title": "Perguntas frequentes sobre produtos perigosos",
             "publisher": "Agência Nacional de Transportes Terrestres (ANTT)",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Perguntas frequentes sobre produtos perigosos",
+            "url": "https://www.gov.br/antt/pt-br/assuntos/cargas/produtos-perigosos/perguntas-frequentes-pp"
           },
           {
-            "url": "https://www.livecareer.com.br/exemplos-de-curriculo/motorista",
-            "title": "Currículo de motorista",
             "publisher": "LiveCareer Brasil",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Currículo de motorista",
+            "url": "https://www.livecareer.com.br/exemplos-de-curriculo/motorista"
           }
         ]
       }
@@ -6446,10 +6413,10 @@ export const BLOG_ARTICLES = [
         "title": "Transforme tarefas do dia a dia em frases fortes",
         "type": "article",
         "media": {
-          "coverAlt": "Como escrever frases fortes para a experiência profissional",
           "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoQAAkABUB8JQBOgCP82bEjR6gAAP7qTM40lQKnREKBp06RmboyVQnb863NHyJ3cYATXMWscpS1lOSEBxXl7GvVMAA=",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-descrever-experiencia-profissional/cover-square.webp",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-descrever-experiencia-profissional/cover-horizontal.webp"
+          "coverAlt": "Como escrever frases fortes para a experiência profissional",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-descrever-experiencia-profissional/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-descrever-experiencia-profissional/cover-square.webp"
         },
         "description": "Use ação, processo, ferramenta, contexto e resultado real para reescrever frases vagas de experiência profissional no currículo.",
         "excerpt": "Transforme tarefas vagas em frases claras usando ação, processo e contexto.",
@@ -6471,15 +6438,15 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "describe-actual-job-duties",
           "como-organizar-cursos-certificados-e-qualificacoes-no-curriculo"
         ],
-        "publishedAt": "2026-09-07T00:00:00.000Z",
-        "updatedAt": "2026-10-22T16:05:44.941Z",
+        "publishedAt": "2026-09-07T00:00:00+00:00",
+        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Uma frase forte de experiência começa com uma ação específica e acrescenta o processo ou ferramenta, o contexto e uma evidência real quando existir. Reescreva tarefas vagas sem aumentar responsabilidade, inventar resultados ou repetir palavras-chave que não correspondem à sua trajetória.",
@@ -6500,22 +6467,22 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional",
-            "title": "Experiência profissional",
             "publisher": "LiveCareer Brasil",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Experiência profissional",
+            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional"
           },
           {
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/",
-            "title": "Create a Strong Resume",
             "publisher": "Harvard FAS Career Services",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Create a Strong Resume",
+            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
           },
           {
-            "url": "https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/action-verbs/",
-            "title": "Action Verbs for Resumes",
             "publisher": "Harvard Law School - OPIA",
-            "accessedAt": "2026-09-07"
+            "accessedAt": "2026-09-07",
+            "title": "Action Verbs for Resumes",
+            "url": "https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/action-verbs/"
           }
         ]
       }

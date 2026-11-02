@@ -300,4 +300,17 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
       expect(topicUrls).toContain(`https://applin.com.br/topico/${consolidated.slug}`);
     }
   });
+
+  it("excludes all 28 pruned anti-persona articles from the sitemap (Issue #147)", async () => {
+    const { PRUNED_ARTICLE_SLUGS } = await import("@/middleware");
+    const entries = await sitemap();
+    const sitemapUrls = new Set(entries.map((e) => e.url));
+
+    for (const slug of PRUNED_ARTICLE_SLUGS) {
+      expect(
+        sitemapUrls.has(`https://applin.com.br/blog/${slug}`),
+        `Slug podada ${slug} não deve estar no sitemap`
+      ).toBe(false);
+    }
+  });
 });

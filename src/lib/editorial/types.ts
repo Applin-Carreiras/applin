@@ -88,6 +88,12 @@ export interface BlogArticleDraftTranslation
   publishedAt?: string;
 }
 
+export interface BlogArticleArchivedTranslation
+  extends BlogArticleTranslationBase {
+  status: "archived";
+  publishedAt?: string;
+}
+
 interface BlogArticlePublishedTranslation extends BlogArticleTranslationBase {
   status: "published";
   publishedAt: string;
@@ -95,7 +101,8 @@ interface BlogArticlePublishedTranslation extends BlogArticleTranslationBase {
 
 export type BlogArticleTranslation =
   | BlogArticleDraftTranslation
-  | BlogArticlePublishedTranslation;
+  | BlogArticlePublishedTranslation
+  | BlogArticleArchivedTranslation;
 
 export interface BlogArticleManifest {
   articleId: string;

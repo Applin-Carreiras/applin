@@ -7,6 +7,7 @@ import {
 } from "@/app/(pt)/(editorial)/blog/BlogRouteViews";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import { buildBlogArticleMetadata } from "@/lib/seo/blog";
+import { PRUNED_ARTICLE_SLUGS } from "@/middleware";
 
 describe("eliminação do loop de redirecionamento /noticias e /blog (Issue #94)", () => {
   const publishedPosts = (blogPostsFromRegistry as readonly BlogRegistryPost[]).filter(
@@ -38,12 +39,19 @@ describe("eliminação do loop de redirecionamento /noticias e /blog (Issue #94)
   });
 
   it("garante que artigos do tipo news geram canonical diretamente para /blog/${slug}", async () => {
-    expect(newsPosts.length).toBeGreaterThan(0);
-
-    for (const post of newsPosts) {
-      const metadata = await buildBlogArticleRouteMetadata("pt-BR", post.slug);
-      expect(metadata.alternates?.canonical).toBe(`https://applin.com.br/blog/${post.slug}`);
-      expect(metadata.alternates?.canonical).not.toContain("/noticias/");
+    if (newsPosts.length > 0) {
+      for (const post of newsPosts) {
+        const metadata = await buildBlogArticleRouteMetadata("pt-BR", post.slug);
+        expect(metadata.alternates?.canonical).toBe(`https://applin.com.br/blog/${post.slug}`);
+        expect(metadata.alternates?.canonical).not.toContain("/noticias/");
+      }
+    } else {
+      // Quando não há posts de notícia ativos (ex: após poda de anti-personas),
+      // valida a regra de canonical com um payload de tipo news simulado
+      const sampleNewsPost = { ...publishedPosts[0], type: "news" as const };
+      const meta = buildBlogArticleMetadata(sampleNewsPost);
+      expect(meta.alternates?.canonical).toBe(`https://applin.com.br/blog/${sampleNewsPost.slug}`);
+      expect(meta.alternates?.canonical).not.toContain("/noticias/");
     }
   });
 
@@ -90,27 +98,13 @@ describe("eliminação do loop de redirecionamento /noticias e /blog (Issue #94)
     }
   });
 
-  it("garante redirecionamento 301 de artigos da anti-persona para seus pilares (Issue #141)", async () => {
+  it("garante que as 28 slugs podadas não sofrem redirect 301, permitindo resposta HTTP 410 Gone (Issue #147)", async () => {
     const redirectsFn = nextConfig.redirects;
     const redirects = await redirectsFn!();
 
-    const expectedPruned = [
-      { source: "/blog/curriculo-para-programador-junior", destination: "/blog/curriculo-ats-o-que-e" },
-      { source: "/blog/curriculo-estagio-tecnologia", destination: "/blog/curriculo-ats-o-que-e" },
-      { source: "/blog/como-fazer-curriculo-em-ingles", destination: "/blog/curriculo-simples-pronto" },
-      { source: "/blog/curriculo-para-estagio-como-fazer", destination: "/blog/curriculo-primeiro-emprego-sem-experiencia" },
-      { source: "/blog/como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia", destination: "/blog/curriculo-primeiro-emprego-sem-experiencia" },
-      { source: "/blog/fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir", destination: "/blog" },
-      { source: "/blog/inteligencia-de-ensaio-como-gemeos-digitais-e-ia-estao-redefinindo-a-resiliencia", destination: "/blog/curriculo-com-ia" },
-      { source: "/blog/gestores-saude-mental-equipe-52-por-cento", destination: "/blog" },
-      { source: "/blog/alcolumbre-inicia-discussao-pec-fim-escala-6x1-senado", destination: "/blog" },
-    ];
-
-    for (const item of expectedPruned) {
-      const match = redirects.find((r) => r.source === item.source);
-      expect(match).toBeDefined();
-      expect(match?.destination).toBe(item.destination);
-      expect(match?.statusCode === 301 || match?.permanent === true).toBe(true);
+    for (const slug of PRUNED_ARTICLE_SLUGS) {
+      const match = redirects.find((r) => r.source === `/blog/${slug}`);
+      expect(match, `Slug ${slug} não deve ter redirect 301 para não mascarar HTTP 410`).toBeUndefined();
     }
   });
 });
