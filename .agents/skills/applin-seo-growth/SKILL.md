@@ -192,6 +192,10 @@ Após fusões de artigos (301) ou podas técnicas (410):
    - Realiza purga On-Demand de cache ISR na Vercel (tags `blog-feed`, `news-feed`, `sitemap-news` e paths individuais);
    - Suporta flags como `--dry-run`, `--host <custom_host>`, `--target <prod|dev|all>` e URLs customizadas.
 3. Submeter lote via MCP `gsc` (`submit_batch` com `URL_UPDATED` para páginas enriquecidas e `URL_DELETED` para URLs podadas).
+   > [!NOTE] As ferramentas `submit_batch`, `submit_url`, `submit_sitemap` e `cannibalization_check` possuem autorização direta para a propriedade do Applin. A ferramenta `inspect_url` exige escopo OAuth de inspeção individual específico.
+4. Auditar o sitemap ao vivo via MCP `playwright`:
+   - Navegar para `https://dev.applin.com.br/sitemap.xml` (ou produção).
+   - Executar `browser_evaluate` com `{ function: "() => ({ totalUrls: (document.body.innerText.match(/<loc>/g) || []).length, hasPruned: document.body.innerText.includes('slug-podado') })" }` para garantir contagem exata e ausência de resíduos.
 
 ### 5. Auditoria Semanal via GSC
 1. Consultar `gsc:quick_wins` para comparar os últimos 28 dias com os 28 anteriores.

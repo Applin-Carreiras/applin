@@ -60,6 +60,9 @@ npm run blog:publish -- --slug <slug-do-artigo>
 # 4. Sincronização do registro local de fallback
 npm run blog:sync
 npm run blog:sync -- --check
+
+# 5. Notificação IndexNow em lote e purga ISR (pós-poda ou fusões)
+npm run seo:reindex -- --revalidate
 ```
 
 ---

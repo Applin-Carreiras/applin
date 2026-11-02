@@ -102,3 +102,39 @@ curl -X POST "https://dev.applin.com.br/api/revalidate?secret=applin-editorial-r
    * Ao criar ou alterar o `src/middleware.ts`, lembre-se de que o servidor local `next dev` precisa ser reiniciado para carregar o novo bundle do middleware.
 3. **Ordem de Precedência:**
    * Em Next.js, regras cadastradas em `next.config.ts` (`redirects`) rodam antes do Edge Middleware. Se uma rota precisa retornar 410 Gone via middleware, remova qualquer redirect correspondente de `next.config.ts`.
+
+---
+
+## 6. Fluxo de Promoção Staging (`developer`) -> Produção (`main`)
+
+Após validar 100% no ambiente de staging (`https://dev.applin.com.br`):
+
+1. **Sanitização de arquivos voláteis do Next.js:**
+   O Next.js frequentemente gera alterações transitórias em `next-env.d.ts` durante a execução local. Antes do merge, reverta o arquivo para evitar falha no `--ff-only`:
+   ```bash
+   git checkout next-env.d.ts
+   ```
+
+2. **Merge Fast-Forward & Push:**
+   ```bash
+   git checkout main
+   git merge developer --ff-only
+   git push origin main
+   ```
+
+3. **Monitoramento do Deploy de Produção via CLI:**
+   ```bash
+   gh api repos/genildoburgos/applin/commits/main/statuses --jq '.[0] | {state: .state, description: .description, target_url: .target_url}'
+   ```
+   Acompanhe até `state: "success"` e `description: "Deployment has completed"`.
+
+4. **Reindexação e Purga On-Demand de Produção:**
+   ```bash
+   npm run seo:reindex -- --revalidate --target prod
+   ```
+   Isso purga o cache ISR em `https://applin.com.br` e notifica o IndexNow com o lote prioritário.
+
+5. **Retorno à branch de desenvolvimento:**
+   ```bash
+   git checkout developer
+   ```
