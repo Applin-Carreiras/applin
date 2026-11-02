@@ -385,5 +385,22 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(webpage?.url).toBe("https://applin.com.br/");
       expect(webpage?.name).toBe("Applin — Guias Práticos de Currículo e Emprego");
     });
+
+    it("generates institutional home structured data with FAQPage when FAQs are provided", () => {
+      const mockFaqs = [
+        {
+          question: "Como colocar trabalho autônomo no currículo?",
+          answer: "Descreva como Autônomo com as principais atividades e conquistas.",
+        },
+      ];
+      const result = buildInstitutionalHomeStructuredData(mockFaqs);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+
+      const faqNode = graph.find((n) => n["@type"] === "FAQPage") as FaqPageNode | undefined;
+      expect(faqNode).toBeDefined();
+      expect(faqNode?.mainEntity).toHaveLength(1);
+      expect(faqNode?.mainEntity?.[0].name).toBe("Como colocar trabalho autônomo no currículo?");
+      expect(faqNode?.mainEntity?.[0].acceptedAnswer?.text).toContain("Descreva como Autônomo");
+    });
   });
 });

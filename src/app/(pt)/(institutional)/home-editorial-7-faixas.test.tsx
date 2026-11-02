@@ -7,7 +7,7 @@ describe("Nova Home Editorial em 7 Faixas (Issue #98)", () => {
 
   it("renders Faixa 1 with single H1 and featured editorial story", () => {
     expect(html).toContain('id="home-main-title"');
-    expect(html).toContain("Guias práticos de currículo e aprovação no mercado de trabalho");
+    expect(html).toContain("Modelos práticos de currículo e mensagens prontas para quem faz o Brasil funcionar");
     // Only one H1 in the markup
     const h1Count = (html.match(/<h1[\s>]/g) || []).length;
     expect(h1Count).toBe(1);

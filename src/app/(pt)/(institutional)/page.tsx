@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import InstitutionalLandingClient from "./InstitutionalLandingClient";
+import InstitutionalLandingClient, { EDITORIAL_PORTAL_FAQ } from "./InstitutionalLandingClient";
 import StructuredData, { buildInstitutionalHomeStructuredData } from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
@@ -8,7 +8,7 @@ export const revalidate = 3600;
 
 const title = "Applin — Guias Práticos de Currículo e Emprego";
 const description =
-  "Guias práticos, tutoriais de currículo para ATS, análises de mercado de trabalho e dicas reais para você conquistar seu próximo emprego.";
+  "Modelos práticos de currículo, mensagens para WhatsApp e orientações para profissionais maduros, autônomos e ofícios essenciais.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://applin.com.br"),
@@ -43,7 +43,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <StructuredData data={buildInstitutionalHomeStructuredData()} />
+      <StructuredData data={buildInstitutionalHomeStructuredData(EDITORIAL_PORTAL_FAQ)} />
       <InstitutionalLandingClient posts={livePosts} />
     </>
   );

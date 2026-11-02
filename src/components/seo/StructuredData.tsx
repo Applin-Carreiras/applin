@@ -238,23 +238,48 @@ export function buildEditorialHomeStructuredData(posts: readonly (Pick<BlogPost,
   };
 }
 
-export function buildInstitutionalHomeStructuredData() {
+export function buildInstitutionalHomeStructuredData(
+  faqs?: readonly { question: string; answer?: unknown }[],
+) {
+  const graph: Array<Record<string, unknown>> = [
+    buildApplinOrganization(),
+    buildApplinWebSite(),
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
+      name: "Applin — Guias Práticos de Currículo e Emprego",
+      description:
+        "Modelos práticos de currículo, mensagens para WhatsApp e orientações para profissionais maduros, autônomos e ofícios essenciais.",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ];
+
+  if (faqs && faqs.length > 0) {
+    const validFaqs = faqs.filter(
+      (f): f is { question: string; answer: string } => typeof f.answer === "string",
+    );
+    if (validFaqs.length > 0) {
+      graph.push({
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        isPartOf: { "@id": `${SITE_URL}/#webpage` },
+        mainEntity: validFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      });
+    }
+  }
+
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      buildApplinOrganization(),
-      buildApplinWebSite(),
-      {
-        "@type": "WebPage",
-        "@id": `${SITE_URL}/#webpage`,
-        url: `${SITE_URL}/`,
-        name: "Applin — Guias Práticos de Currículo e Emprego",
-        description:
-          "Guias práticos, tutoriais de currículo para ATS, análises de mercado de trabalho e dicas reais para você conquistar seu próximo emprego.",
-        isPartOf: { "@id": `${SITE_URL}/#website` },
-        publisher: { "@id": `${SITE_URL}/#organization` },
-      },
-    ],
+    "@graph": graph,
   };
 }
 

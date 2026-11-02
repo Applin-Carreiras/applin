@@ -33,16 +33,16 @@ export default function EditorialHeroFaixa({
         <div className="mb-8 border-b border-border/70 pb-6 sm:mb-10">
           <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
             <BookOpen className="h-4 w-4" aria-hidden="true" />
-            <span>Portal Editorial de Empregabilidade & ATS</span>
+            <span>Portal Editorial de Carreira e Ofícios</span>
           </div>
           <h1
             id="home-main-title"
             className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
           >
-            Guias práticos de currículo e aprovação no mercado de trabalho
+            Modelos práticos de currículo e mensagens prontas para quem faz o Brasil funcionar
           </h1>
           <p className="mt-3 max-w-3xl text-base text-muted-foreground sm:text-lg">
-            Orientações baseadas em dados reais, tutoriais de formatação para sistemas de triagem ATS e análises para você conquistar seu próximo emprego.
+            Orientações diretas, modelos simples de currículo e mensagens prontas para WhatsApp para trabalhadores maduros, autônomos e ofícios essenciais.
           </p>
         </div>
 
