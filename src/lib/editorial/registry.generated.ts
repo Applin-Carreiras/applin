@@ -35,10 +35,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "e685940c-5ff3-4ca8-ab5b-e434f6cad5bd",
           "198df7fa-5291-4d94-8dbb-0e7e173f0709",
@@ -99,10 +97,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "ats-resume-basics",
           "como-formatar-curriculo-para-leitura-de-robo-ats",
@@ -163,10 +159,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "79ff4552-bd30-4be6-847a-b78ad4c17890",
           "f2d73ced-224a-4d8e-a778-10b465961c53",
@@ -226,10 +220,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "96ad3193-8211-4141-9687-1669c24e7821",
           "b6b8a08f-7673-4630-9f5d-b76059bce56a",
@@ -290,10 +282,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "d3497204-7f9b-4aaf-8910-5ae365108a3c",
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d",
@@ -353,10 +343,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
           "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
@@ -415,10 +403,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "9f1b92bf-51ae-43a7-9f8a-293149ddab99",
           "74dcd6bd-a94a-490d-9d66-ebe9924ba890",
@@ -478,10 +464,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "e096166f-48ec-402d-94a3-2e3a9e71b0d9",
           "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
@@ -541,10 +525,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
@@ -606,10 +588,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "f2d73ced-224a-4d8e-a778-10b465961c53",
           "198df7fa-5291-4d94-8dbb-0e7e173f0709",
@@ -669,10 +649,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "f2d73ced-224a-4d8e-a778-10b465961c53",
           "a147d5be-de87-4b42-a2b5-5e42de5c971e",
@@ -734,10 +712,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "ad22d0ce-088d-49c5-ab87-1eb6c4647951",
           "a147d5be-de87-4b42-a2b5-5e42de5c971e",
@@ -799,10 +775,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "74dcd6bd-a94a-490d-9d66-ebe9924ba890",
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
@@ -863,10 +837,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "96ad3193-8211-4141-9687-1669c24e7821",
           "ai-resume-writing",
@@ -926,10 +898,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "96ad3193-8211-4141-9687-1669c24e7821",
           "2277b646-ad20-42ee-8161-e54017f194df"
@@ -993,10 +963,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "persona": "administrativo",
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -1107,10 +1075,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "ats-resume-basics",
           "simple-professional-resume",
@@ -1202,10 +1168,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "ats-resume-basics",
           "18ad99a6-47ff-4e85-af67-98f9036d00c3"
@@ -1294,10 +1258,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "gupy-resume-screening",
@@ -1390,10 +1352,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "a147d5be-de87-4b42-a2b5-5e42de5c971e",
           "96ad3193-8211-4141-9687-1669c24e7821",
@@ -1452,10 +1412,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "persona": "transicao",
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -1544,10 +1502,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "persona": "transicao",
         "relatedArticleIds": [
           "self-employed-resume",
@@ -1649,10 +1605,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "general-services-resume",
@@ -1851,10 +1805,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "internship-resume",
           "ats-resume-basics",
@@ -1982,10 +1934,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
           "internship-resume",
@@ -2111,10 +2061,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "ats-resume-basics",
           "older-worker-resume",
@@ -2234,10 +2182,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "pdf-vs-word-resume",
           "describe-actual-job-duties",
@@ -2355,10 +2301,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "gupy-resume-screening",
           "noticia-guerra-algoritmos-ia-recrutamento",
@@ -2475,10 +2419,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "noticia-entrevistas-video-ia-processos-seletivos",
           "first-job-resume",
@@ -2591,10 +2533,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d",
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
@@ -2653,10 +2593,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "fea4e471-afb7-4ee1-a670-d36e40c6c612",
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d"
@@ -2713,10 +2651,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "fea4e471-afb7-4ee1-a670-d36e40c6c612",
           "d6183e53-9b99-4ef7-bceb-709d7434667a",
@@ -2781,10 +2717,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "informal-work-resume",
@@ -2871,10 +2805,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "general-services-resume",
@@ -2959,10 +2891,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "persona": "motorista",
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -3069,10 +2999,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
           "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
@@ -3132,10 +3060,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d",
@@ -3198,10 +3124,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "informal-work-resume",
@@ -3293,10 +3217,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "ats-resume-basics",
@@ -3411,10 +3333,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "persona": "ingles",
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -3509,10 +3429,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "como-usar-inteligencia-artificial-para-treinar-entrevistas-de-emprego",
           "8669c319-e82b-47be-8eb2-af9df6d5b312",
@@ -3582,10 +3500,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "select-job-description-keywords",
           "noticia-entrevistas-video-ia-processos-seletivos",
@@ -3691,10 +3607,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "d6183e53-9b99-4ef7-bceb-709d7434667a",
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d"
@@ -3754,10 +3668,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "persona": "primeiro-emprego",
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -3864,10 +3776,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "ats-resume-basics",
@@ -3972,10 +3882,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "persona": "gupy",
         "relatedArticleIds": [
           "ats-resume-basics",
@@ -4062,10 +3970,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "electrician-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "electrician-resume",
           "simple-professional-resume",
@@ -4151,10 +4057,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "persona": "autonomo",
         "relatedArticleIds": [
           "self-employed-resume",
@@ -4256,10 +4160,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "transicao-de-carreira-aos-40-anos-passo-a-passo",
           "career-gap-resume",
@@ -4363,10 +4265,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "persona": "estagio",
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -4454,10 +4354,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "persona": "programador",
         "relatedArticleIds": [
           "simple-professional-resume",
@@ -4548,10 +4446,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "older-worker-resume",
@@ -4656,10 +4552,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "electrician-resume",
@@ -4752,10 +4646,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "ai-resume-writing",
           "describe-actual-job-duties",
@@ -4847,10 +4739,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "gupy-resume-screening",
           "ats-resume-basics",
@@ -4938,10 +4828,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "tech-internship-resume",
           "self-employed-resume",
@@ -5031,10 +4919,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir",
           "career-gap-resume",
@@ -5153,10 +5039,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "long-experience-resume",
@@ -5265,10 +5149,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "select-job-description-keywords",
           "ai-resume-writing",
@@ -5384,10 +5266,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "ats-resume-basics",
@@ -5472,10 +5352,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "general-services-resume",
@@ -5566,10 +5444,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "administrative-assistant-resume",
@@ -5654,10 +5530,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "general-services-resume",
@@ -5742,10 +5616,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "career-change-resume",
           "simple-professional-resume",
@@ -5853,10 +5725,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "ats-resume-basics",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "ats-resume-basics",
           "ai-resume-writing",
@@ -5938,10 +5808,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "persona": "autonomo",
         "relatedArticleIds": [
           "informal-work-resume",
@@ -6058,10 +5926,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "pdf-vs-word-resume",
@@ -6165,10 +6031,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "ats-resume-basics",
           "first-job-resume",
@@ -6297,10 +6161,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "persona": "geral",
         "relatedArticleIds": [
           "junior-developer-resume",
@@ -6403,10 +6265,8 @@ export const BLOG_ARTICLES = [
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "career-change-resume",
           "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
@@ -6525,10 +6385,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "driver-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "driver-resume",
           "simple-professional-resume",
@@ -6613,10 +6471,8 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "simple-professional-resume",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/servicos",
-        "recommendedOn": [
-          "/servicos"
-        ],
+        "commercialTarget": null,
+        "recommendedOn": [],
         "relatedArticleIds": [
           "simple-professional-resume",
           "describe-actual-job-duties",

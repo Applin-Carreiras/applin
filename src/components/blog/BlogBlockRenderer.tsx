@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { BlogChecklist, BlogComparisonTable, BlogExampleBox, BlogInlineLink } from "@/components/blog/BlogContentBlocks";
@@ -212,28 +211,7 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
             );
           }
           case "commercial_cta":
-            return (
-              <div
-                key={idx}
-                className="my-8 rounded-xl border border-primary/20 bg-primary/5 p-6"
-              >
-                <div className="mb-2 inline-flex items-center rounded-md bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
-                  Serviço Comercial
-                </div>
-                <h4 className="text-xl font-semibold text-foreground">
-                  {block.title}
-                </h4>
-                <p className="mt-2 text-base text-gray-800 dark:text-gray-200">
-                  {block.description}
-                </p>
-                <Link
-                  href={block.targetPath}
-                  className="mt-4 inline-flex rounded-md bg-primary px-4 py-2 text-sm font-bold text-primary-foreground hover:bg-primary/90"
-                >
-                  {block.label}
-                </Link>
-              </div>
-            );
+            return null;
           default:
             return null;
         }

@@ -36,7 +36,7 @@ export type BlogCluster =
   | "profissionais-50-plus"
   | "experiencia-informal-autonomo"
   | "retorno-mercado";
-export type BlogCommercialTarget = "/servicos" | "/";
+export type BlogCommercialTarget = "/" | null;
 export type BlogTargetMarket = "BR";
 export type BlogEditorialSource = "internal" | "legacy";
 export type BlogEditorialPriority = "A" | "B" | "C";

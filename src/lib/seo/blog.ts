@@ -42,8 +42,8 @@ export interface BlogPost {
   searchIntent: BlogSearchIntent;
   primaryQuestion: string;
   locale: BlogLocale;
-  commercialTarget: BlogCommercialTarget;
-  recommendedOn: readonly BlogCommercialTarget[];
+  commercialTarget?: BlogCommercialTarget | null;
+  recommendedOn?: readonly BlogCommercialTarget[];
   relatedArticleIds: readonly string[];
   publishedAt?: string;
   updatedAt: string;
@@ -250,8 +250,9 @@ export function getRecommendedBlogPosts(
   locale: BlogLocale = "pt-BR",
   posts: readonly BlogPost[] = blogPosts,
 ): BlogPost[] {
+  if (!target) return [];
   return getPublishedBlogPosts(locale, posts)
-    .filter((post) => post.recommendedOn.includes(target))
+    .filter((post) => post.recommendedOn?.includes(target))
     .slice(0, 3);
 }
 export function getBlogArticleOgImageUrl(
