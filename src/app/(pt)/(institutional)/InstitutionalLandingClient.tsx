@@ -58,7 +58,7 @@ export default function InstitutionalLandingClient({
 
   const secondaryCandidates = [
     publishedPtPosts.find((p) => p.slug === "como-passar-na-gupy-dicas-curriculo"),
-    publishedPtPosts.find((p) => p.slug === "curriculo-simples-pronto"),
+    publishedPtPosts.find((p) => p.slug === "como-enviar-curriculo-pelo-whatsapp"),
   ].filter((p): p is BlogRegistryPost => Boolean(p && p !== featured));
 
   if (secondaryCandidates.length < 2) {

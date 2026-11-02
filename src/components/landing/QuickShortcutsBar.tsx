@@ -40,10 +40,10 @@ const SHORTCUTS: readonly ShortcutItem[] = [
     icon: MessageSquare,
   },
   {
-    id: "trabalho-informal",
+    id: "trabalho-autonomo",
     label: "Bicos & Autônomo",
     detail: "Experiência sem carteira",
-    href: "/blog/como-colocar-trabalho-informal-no-curriculo",
+    href: "/blog/como-colocar-trabalho-autonomo-no-curriculo",
     icon: Briefcase,
   },
   {

@@ -20,7 +20,7 @@ describe("Nova Home Editorial em 7 Faixas (Issue #98)", () => {
     expect(html).toContain("/blog/curriculo-para-servicos-gerais");
     expect(html).toContain("/blog/curriculo-para-eletricista");
     expect(html).toContain("/blog/como-enviar-curriculo-pelo-whatsapp");
-    expect(html).toContain("/blog/como-colocar-trabalho-informal-no-curriculo");
+    expect(html).toContain("/blog/como-colocar-trabalho-autonomo-no-curriculo");
     expect(html).toContain("/blog/curriculo-para-profissionais-acima-de-50-anos");
   });
 
@@ -34,7 +34,7 @@ describe("Nova Home Editorial em 7 Faixas (Issue #98)", () => {
     expect(html).toContain("05");
     expect(html).toContain("/blog/curriculo-ats-o-que-e");
     expect(html).toContain("/blog/como-passar-na-gupy-dicas-curriculo");
-    expect(html).toContain("/blog/curriculo-simples-pronto");
+    expect(html).toContain("/blog/como-enviar-curriculo-pelo-whatsapp");
     expect(html).toContain("/blog/curriculo-para-profissionais-acima-de-50-anos");
     expect(html).toContain("/blog/perguntas-comportamentais-entrevista-metodo-star");
   });

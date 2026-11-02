@@ -46,14 +46,14 @@ const PILLAR_GUIDES: readonly PillarGuide[] = [
   {
     number: "03",
     badge: "Modelo Pronto",
-    title: "Currículo simples pronto para preencher",
+    title: "Como enviar currículo pelo WhatsApp com modelo pronto",
     summary:
-      "Estrutura limpa e aprovada em sistemas ATS para baixar em PDF, organizar seus dados e enviar com rapidez.",
-    slug: "curriculo-simples-pronto",
+      "Mensagens prontas para copiar e enviar seu currículo pelo WhatsApp com modelo limpo aprovado em ATS.",
+    slug: "como-enviar-curriculo-pelo-whatsapp",
     coverHorizontal:
-      "https://cdn.applin.com.br/blog/articles/curriculo-simples-pronto/cover-horizontal.webp",
-    coverAlt: "Modelo de currículo simples pronto para preenchimento",
-    readingTime: "6 min",
+      "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-horizontal.webp",
+    coverAlt: "Como enviar currículo pelo WhatsApp com modelo pronto",
+    readingTime: "7 min",
   },
   {
     number: "04",

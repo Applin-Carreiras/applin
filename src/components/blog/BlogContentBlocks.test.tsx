@@ -202,12 +202,12 @@ describe("BlogContentBlocks", () => {
   describe("Regression: Other BlogContentBlocks components", () => {
     it("renders BlogInlineLink with internal article reference and normal path", () => {
       const articleHtml = renderToStaticMarkup(
-        <BlogInlineLink articleId="simple-professional-resume">
-          Ver Modelo Simples
+        <BlogInlineLink articleId="ats-resume-basics">
+          Ver Guia ATS
         </BlogInlineLink>
       );
-      expect(articleHtml).toContain('href="/blog/curriculo-simples-pronto"');
-      expect(articleHtml).toContain("Ver Modelo Simples");
+      expect(articleHtml).toContain('href="/blog/curriculo-ats-o-que-e"');
+      expect(articleHtml).toContain("Ver Guia ATS");
 
       const pathHtml = renderToStaticMarkup(
         <BlogInlineLink href="/blog">Ir para Blog</BlogInlineLink>

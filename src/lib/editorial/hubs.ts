@@ -211,7 +211,6 @@ const ARTICLE_SLUG_CLUSTER_OVERRIDE: Record<string, BlogCluster> = {
   "curriculo-mecanico-tecnico-manutencao": "operacional-tecnico",
   "curriculo-para-servicos-gerais": "operacional-tecnico",
   "curriculo-auxiliar-de-producao": "operacional-tecnico",
-  "curriculo-eletricista-industrial-predial": "operacional-tecnico",
 };
 
 export function resolveArticleCluster(articleSlugOrId: string, currentCluster: BlogCluster): BlogCluster {

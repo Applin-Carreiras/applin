@@ -42,7 +42,7 @@ describe("Edge Middleware - HTTP 410 Gone Pruning (Issue #147)", () => {
       "/",
       "/blog",
       "/blog/curriculo-ats-o-que-e",
-      "/blog/curriculo-simples-pronto",
+      "/blog/como-enviar-curriculo-pelo-whatsapp",
       "/blog/como-passar-na-gupy-dicas-curriculo",
       "/blog/curriculo-para-profissionais-acima-de-50-anos",
       "/politica-editorial",

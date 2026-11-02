@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const REQUIRED_REDIRECT_SLUGS = ["curriculo-com-ia", "curriculo-simples-pronto"];
+export const REQUIRED_REDIRECT_SLUGS = ["curriculo-com-ia", "como-enviar-curriculo-pelo-whatsapp"];
 
 export function validateRedirectTargets(articles) {
   for (const slug of REQUIRED_REDIRECT_SLUGS) {

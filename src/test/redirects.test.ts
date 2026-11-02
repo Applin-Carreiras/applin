@@ -85,7 +85,7 @@ describe("eliminação do loop de redirecionamento /noticias e /blog (Issue #94)
     const redirects = await redirectsFn!();
 
     const expectedTopicRedirects = [
-      { source: "/topico/curriculo-pdf-ats", destination: "/blog/curriculo-pdf-ou-word" },
+      { source: "/topico/curriculo-pdf-ats", destination: "/blog/alternativa-ao-canva-para-curriculo-ats" },
       { source: "/topico/ia-curriculo", destination: "/blog/curriculo-com-ia" },
       { source: "/topico/fcs", destination: "/blog" },
     ];
