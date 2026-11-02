@@ -79,13 +79,37 @@ describe("eliminação do loop de redirecionamento /noticias e /blog (Issue #94)
     const expectedTopicRedirects = [
       { source: "/topico/curriculo-pdf-ats", destination: "/blog/curriculo-pdf-ou-word" },
       { source: "/topico/ia-curriculo", destination: "/blog/curriculo-com-ia" },
-      { source: "/topico/fcs", destination: "/blog/fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir" },
+      { source: "/topico/fcs", destination: "/blog" },
     ];
 
     for (const expected of expectedTopicRedirects) {
       const match = redirects.find((r) => r.source === expected.source);
       expect(match).toBeDefined();
       expect(match?.destination).toBe(expected.destination);
+      expect(match?.statusCode === 301 || match?.permanent === true).toBe(true);
+    }
+  });
+
+  it("garante redirecionamento 301 de artigos da anti-persona para seus pilares (Issue #141)", async () => {
+    const redirectsFn = nextConfig.redirects;
+    const redirects = await redirectsFn!();
+
+    const expectedPruned = [
+      { source: "/blog/curriculo-para-programador-junior", destination: "/blog/curriculo-ats-o-que-e" },
+      { source: "/blog/curriculo-estagio-tecnologia", destination: "/blog/curriculo-ats-o-que-e" },
+      { source: "/blog/como-fazer-curriculo-em-ingles", destination: "/blog/curriculo-simples-pronto" },
+      { source: "/blog/curriculo-para-estagio-como-fazer", destination: "/blog/curriculo-primeiro-emprego-sem-experiencia" },
+      { source: "/blog/como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia", destination: "/blog/curriculo-primeiro-emprego-sem-experiencia" },
+      { source: "/blog/fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir", destination: "/blog" },
+      { source: "/blog/inteligencia-de-ensaio-como-gemeos-digitais-e-ia-estao-redefinindo-a-resiliencia", destination: "/blog/curriculo-com-ia" },
+      { source: "/blog/gestores-saude-mental-equipe-52-por-cento", destination: "/blog" },
+      { source: "/blog/alcolumbre-inicia-discussao-pec-fim-escala-6x1-senado", destination: "/blog" },
+    ];
+
+    for (const item of expectedPruned) {
+      const match = redirects.find((r) => r.source === item.source);
+      expect(match).toBeDefined();
+      expect(match?.destination).toBe(item.destination);
       expect(match?.statusCode === 301 || match?.permanent === true).toBe(true);
     }
   });

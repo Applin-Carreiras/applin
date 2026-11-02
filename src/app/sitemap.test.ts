@@ -177,22 +177,18 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     }
   });
 
-  it("includes correct CDN cover images for tech internship resume article", async () => {
+  it("includes correct CDN cover images for doorman resume article", async () => {
     const entries = await sitemap();
-    const techPost = entries.find(
-      (e) => e.url === "https://applin.com.br/blog/curriculo-estagio-tecnologia"
+    const porteiroPost = entries.find(
+      (e) => e.url === "https://applin.com.br/blog/curriculo-para-porteiro"
     );
 
-    expect(techPost).toBeDefined();
-    expect(techPost?.images).toBeDefined();
-    expect(techPost?.images).toEqual(
+    expect(porteiroPost).toBeDefined();
+    expect(porteiroPost?.images).toBeDefined();
+    expect(porteiroPost?.images).toEqual(
       expect.arrayContaining([
-        expect.stringMatching(
-          /^https:\/\/cdn\.applin\.com\.br\/blog\/articles\/(curriculo-estagio-tecnologia|tech-internship-resume)\/cover-horizontal\.webp$/
-        ),
-        expect.stringMatching(
-          /^https:\/\/cdn\.applin\.com\.br\/blog\/articles\/(curriculo-estagio-tecnologia|tech-internship-resume)\/cover-square\.webp$/
-        ),
+        "https://cdn.applin.com.br/blog/articles/curriculo-para-porteiro/cover-horizontal.webp",
+        "https://cdn.applin.com.br/blog/articles/curriculo-para-porteiro/cover-square.webp",
       ])
     );
   });

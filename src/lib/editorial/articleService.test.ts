@@ -49,9 +49,9 @@ describe("articleService - Local Fast-Path & Remote Fallback", () => {
     const mockRemote = {
       found: true,
       article: {
-        articleId: "tech-internship-resume",
-        slug: "curriculo-estagio-tecnologia",
-        title: "Currículo para estágio em tecnologia",
+        articleId: "curriculo-para-porteiro",
+        slug: "curriculo-para-porteiro",
+        title: "Currículo para porteiro",
         status: "published",
         contentBlocks: [
           { type: "heading", level: 2, text: "Introdução" },
@@ -64,11 +64,11 @@ describe("articleService - Local Fast-Path & Remote Fallback", () => {
       json: async () => mockRemote,
     } as Response);
 
-    const resolved = await resolveArticleBySlug("pt-BR", "curriculo-estagio-tecnologia");
+    const resolved = await resolveArticleBySlug("pt-BR", "curriculo-para-porteiro");
 
     expect(resolved).not.toBeNull();
     expect(resolved?.source).toBe("remote");
-    expect(resolved?.post.slug).toBe("curriculo-estagio-tecnologia");
+    expect(resolved?.post.slug).toBe("curriculo-para-porteiro");
     expect(resolved?.blocks.length).toBeGreaterThan(0);
     expect(resolved?.tocItems.length).toBeGreaterThan(0);
     expect(global.fetch).toHaveBeenCalledWith(
@@ -84,11 +84,11 @@ describe("articleService - Local Fast-Path & Remote Fallback", () => {
 
   it("should fallback to local metadata when remote API is unreachable", async () => {
     global.fetch = vi.fn().mockRejectedValue(new Error("Network error"));
-    const resolved = await resolveArticleBySlug("pt-BR", "curriculo-estagio-tecnologia");
+    const resolved = await resolveArticleBySlug("pt-BR", "curriculo-para-porteiro");
 
     expect(resolved).not.toBeNull();
     expect(resolved?.source).toBe("local");
-    expect(resolved?.post.slug).toBe("curriculo-estagio-tecnologia");
+    expect(resolved?.post.slug).toBe("curriculo-para-porteiro");
   });
 
   it("should fallback to remote API when local AST file does not exist", async () => {

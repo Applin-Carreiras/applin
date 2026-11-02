@@ -70,7 +70,7 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/topico/esocial", destination: "/blog/nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa", statusCode: 301 },
   { source: "/topico/saude-ocupacional", destination: "/blog/nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa", statusCode: 301 },
   { source: "/topico/tema-125-tst", destination: "/blog/nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa", statusCode: 301 },
-  { source: "/topico/gestao-de-pessoas", destination: "/blog/gestores-saude-mental-equipe-52-por-cento", statusCode: 301 },
+  { source: "/topico/gestao-de-pessoas", destination: "/blog", statusCode: 301 },
   { source: "/topico/inss", destination: "/blog/inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir", statusCode: 301 },
   { source: "/topico/afastamento", destination: "/blog/nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa", statusCode: 301 },
   { source: "/topico/direitos-trabalhistas", destination: "/blog/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt", statusCode: 301 },
@@ -79,7 +79,17 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   // Consolidação de tópicos sinônimos/duplicados para seus pilares (Issue #93)
   { source: "/topico/curriculo-pdf-ats", destination: "/blog/curriculo-pdf-ou-word", statusCode: 301 },
   { source: "/topico/ia-curriculo", destination: "/blog/curriculo-com-ia", statusCode: 301 },
-  { source: "/topico/fcs", destination: "/blog/fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir", statusCode: 301 },
+  { source: "/topico/fcs", destination: "/blog", statusCode: 301 },
+  // Poda semântica de artigos fora da persona (Issue #141)
+  { source: "/blog/curriculo-para-programador-junior", destination: "/blog/curriculo-ats-o-que-e", statusCode: 301 },
+  { source: "/blog/curriculo-estagio-tecnologia", destination: "/blog/curriculo-ats-o-que-e", statusCode: 301 },
+  { source: "/blog/como-fazer-curriculo-em-ingles", destination: "/blog/curriculo-simples-pronto", statusCode: 301 },
+  { source: "/blog/curriculo-para-estagio-como-fazer", destination: "/blog/curriculo-primeiro-emprego-sem-experiencia", statusCode: 301 },
+  { source: "/blog/como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia", destination: "/blog/curriculo-primeiro-emprego-sem-experiencia", statusCode: 301 },
+  { source: "/blog/fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir", destination: "/blog", statusCode: 301 },
+  { source: "/blog/inteligencia-de-ensaio-como-gemeos-digitais-e-ia-estao-redefinindo-a-resiliencia", destination: "/blog/curriculo-com-ia", statusCode: 301 },
+  { source: "/blog/gestores-saude-mental-equipe-52-por-cento", destination: "/blog", statusCode: 301 },
+  { source: "/blog/alcolumbre-inicia-discussao-pec-fim-escala-6x1-senado", destination: "/blog", statusCode: 301 },
 ];
 
 export function getSeoRedirects(): SeoRedirect[] {

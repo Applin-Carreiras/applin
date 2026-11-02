@@ -85,7 +85,7 @@ interface BlogArticleTranslationBase {
 export interface BlogArticleDraftTranslation
   extends BlogArticleTranslationBase {
   status: "draft";
-  publishedAt?: never;
+  publishedAt?: string;
 }
 
 interface BlogArticlePublishedTranslation extends BlogArticleTranslationBase {

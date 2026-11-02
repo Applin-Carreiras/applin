@@ -440,7 +440,7 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "gestores-saude-mental-equipe-52-por-cento",
         "primaryTopicId": "gestores-saude-mental-equipe-52-por-cento",
-        "status": "published",
+        "status": "draft",
         "title": "Só 52% dos gestores sabem o que fazer diante de um problema de saúde mental na equipe",
         "seoTitle": "52% dos Gestores Não Sabem Lidar com Saúde Mental na Equipe",
         "type": "article",
@@ -564,7 +564,7 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "alcolumbre-inicia-discussao-pec-fim-escala-6x1-senado",
         "primaryTopicId": "alcolumbre-inicia-discussao-pec-fim-escala-6x1-senado",
-        "status": "published",
+        "status": "draft",
         "title": "PEC do Fim da Escala 6x1: Alcolumbre Inicia Debate no Senado",
         "seoTitle": "Alcolumbre inicia discussão da PEC do fim da escala 6x1",
         "type": "article",
@@ -874,7 +874,7 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "inteligencia-de-ensaio-como-gemeos-digitais-e-ia-estao-redefinindo-a-resiliencia",
         "primaryTopicId": "inteligencia-de-ensaio-como-gemeos-digitais-e-ia-estao-redefinindo-a-resiliencia",
-        "status": "published",
+        "status": "draft",
         "title": "Gêmeos digitais e IA: 5 habilidades, 3 exemplos de transição e salários para 2026",
         "seoTitle": "Gêmeos digitais e IA: habilidades e salários 2026",
         "type": "article",
@@ -1902,7 +1902,7 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
         "primaryTopicId": "como-fazer-curriculo-para-jovem-aprendiz-sem-experiencia",
-        "status": "published",
+        "status": "draft",
         "title": "Currículo Jovem Aprendiz: 5 Modelos Prontos e 12 Palavras-Chave para ATS",
         "seoTitle": "Currículo Jovem Aprendiz sem Experiência: Guia ATS 2026",
         "type": "article",
@@ -3309,7 +3309,7 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "como-fazer-curriculo-em-ingles",
         "primaryTopicId": "curriculo-em-ingles",
-        "status": "published",
+        "status": "draft",
         "title": "Como fazer um currículo em inglês (Resume) para vagas internacionais",
         "seoTitle": "Como Fazer Currículo em Inglês (Resume): Modelo e Dicas",
         "type": "article",
@@ -3467,7 +3467,7 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir",
         "primaryTopicId": "fatores-criticos-de-sucesso-fcs-o-que-sao-e-como-definir",
-        "status": "published",
+        "status": "draft",
         "title": "Fatores Críticos de Sucesso (FCS): O Que São e Como Definir em 5 Passos Essenciais",
         "seoTitle": "Fatores Críticos de Sucesso (FCS): O Que São e Como Definir",
         "type": "article",
@@ -4241,7 +4241,7 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "curriculo-para-estagio-como-fazer",
         "primaryTopicId": "curriculo-estagio",
-        "status": "published",
+        "status": "draft",
         "title": "Currículo para estágio: como fazer sem experiência com exemplos",
         "seoTitle": "Currículo para Estágio: Como Fazer sem Experiência (Guia)",
         "type": "article",
@@ -4330,7 +4330,7 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "curriculo-para-programador-junior",
         "primaryTopicId": "programador-junior",
-        "status": "published",
+        "status": "draft",
         "title": "Currículo para Programador Júnior: como se destacar e conseguir entrevistas",
         "seoTitle": "Currículo para Programador Júnior: Modelos e Como Destacar",
         "type": "article",
@@ -6132,7 +6132,7 @@ export const BLOG_ARTICLES = [
       "pt-BR": {
         "slug": "curriculo-estagio-tecnologia",
         "primaryTopicId": "curriculo-estagio-tecnologia",
-        "status": "published",
+        "status": "draft",
         "title": "Currículo para Estágio em Tecnologia: como destacar projetos e ser chamado",
         "seoTitle": "Currículo para Estágio em Tecnologia: Modelos e Projetos",
         "type": "article",
