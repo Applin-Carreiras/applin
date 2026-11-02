@@ -66,6 +66,13 @@ export type EditorialBlock =
       title: string;
       description: string;
       label: string;
+    }
+  | {
+      type: "whatsapp_message";
+      title?: string;
+      roleContext?: string;
+      messageText: string;
+      instructions?: string;
     };
 
 export interface EditorialArticleManifest {

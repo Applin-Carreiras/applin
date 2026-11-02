@@ -19,6 +19,7 @@ import BlogShareBar from "@/components/blog/BlogShareBar";
 import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOfContents";
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
+import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBox";
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
 import { getBlogHubForCluster } from "@/lib/editorial/hubs";
 import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
@@ -229,6 +230,17 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         <div className="prose prose-neutral dark:prose-invert max-w-[72ch] mx-auto w-full text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 prose-headings:font-semibold prose-h2:mt-14 prose-h2:border-t prose-h2:border-border prose-h2:pt-10 prose-p:text-lg prose-p:leading-[1.75] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.75] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
           <BlogArticleContent Content={Content} />
         </div>
+
+        {Boolean(post.slug?.includes("whatsapp") || post.tags?.some((t) => t.toLowerCase().includes("whatsapp"))) && (
+          <div className="max-w-[72ch] mx-auto w-full">
+            <WhatsAppMessageCopyBox
+              title="Modelo Pronto para Enviar Currículo por WhatsApp"
+              roleContext="Modelo Recomendado"
+              messageText={`Olá! Me chamo [Seu Nome Completo] e gostaria de me candidatar à vaga de [Nome da Vaga / Função], conforme anunciado.\n\nTenho experiência prática na área e disponibilidade imediata. Segue em anexo meu currículo completo em PDF para sua avaliação.\n\nFico à disposição para conversar. Muito obrigado pela atenção!`}
+              instructions="Toque no botão abaixo para copiar a mensagem pronta. Depois, cole na conversa com o recrutador e substitua os dados entre colchetes [ ]."
+            />
+          </div>
+        )}
 
         {post.faq && post.faq.length > 0 && (
           <section className="space-y-5 border-t border-border pt-10 max-w-[72ch] mx-auto w-full" aria-labelledby="blog-faq-title">

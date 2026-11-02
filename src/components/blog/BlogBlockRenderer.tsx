@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { BlogChecklist, BlogComparisonTable, BlogExampleBox, BlogInlineLink } from "@/components/blog/BlogContentBlocks";
+import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBox";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 
@@ -210,6 +211,16 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
               </figure>
             );
           }
+          case "whatsapp_message":
+            return (
+              <WhatsAppMessageCopyBox
+                key={idx}
+                title={block.title}
+                roleContext={block.roleContext}
+                messageText={block.messageText}
+                instructions={block.instructions}
+              />
+            );
           case "commercial_cta":
             return null;
           default:
