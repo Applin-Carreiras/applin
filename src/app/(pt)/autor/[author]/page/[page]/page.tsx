@@ -28,12 +28,12 @@ export async function generateStaticParams(): Promise<
   const registeredAuthors = EDITORIAL_AUTHORS.map((author) => author.slug);
   const uniqueSlugs = [
     ...new Set([...dynamicAuthors, ...registeredAuthors]),
-  ];
+  ].filter((slug) => slug !== "genildo-burgos");
 
   const params: Array<{ author: string; page: string }> = [];
 
   for (const authorSlug of uniqueSlugs) {
-    const isEditorialTeam = authorSlug === "equipe-editorial-applin";
+    const isEditorialTeam = authorSlug === "equipe-editorial-applin" || authorSlug === "applin-editorial";
     const posts = isEditorialTeam
       ? getPublishedBlogPosts("pt-BR")
       : getBlogPostsByAuthor(authorSlug, "pt-BR");
@@ -65,7 +65,7 @@ export async function generateMetadata({
     livePosts = undefined;
   }
 
-  const isEditorialTeam = author === "equipe-editorial-applin";
+  const isEditorialTeam = author === "equipe-editorial-applin" || author === "applin-editorial";
   const entity = resolveAuthorEntity(author);
   const posts = isEditorialTeam
     ? getPublishedBlogPosts("pt-BR", livePosts)
@@ -134,7 +134,7 @@ export default async function BlogAuthorPaginatedPage({
     redirect(`/autor/${author}`);
   }
 
-  const isEditorialTeam = author === "equipe-editorial-applin";
+  const isEditorialTeam = author === "equipe-editorial-applin" || author === "applin-editorial";
   const entity = resolveAuthorEntity(author);
 
   let livePosts;

@@ -253,20 +253,16 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(blogPosting!.isAccessibleForFree).toBe(true);
       expect(blogPosting!.creativeWorkStatus).toBe("Published");
 
-      // Check Author Person
+      // Check Author Organization
       expect(blogPosting!.author).toBeDefined();
-      expect(blogPosting!.author?.["@type"]).toBe("Person");
-      expect(blogPosting!.author?.name).toBe("Redação Applin");
-      expect(blogPosting!.author?.jobTitle).toBe("Especialista em Carreira e Empregabilidade");
-      expect(blogPosting!.author?.url).toContain("/autor/");
+      expect(blogPosting!.author?.["@type"]).toBe("Organization");
+      expect(blogPosting!.author?.name).toBe("Applin Editorial");
+      expect(blogPosting!.author?.url).toContain("/autor/applin-editorial");
       expect(blogPosting!.author?.sameAs).toBeDefined();
 
-      // Check Reviewer Person
-      expect(blogPosting!.reviewedBy).toBeDefined();
-      expect(blogPosting!.reviewedBy?.["@type"]).toBe("Person");
-      expect(blogPosting!.reviewedBy?.name).toBe("Genildo Burgos (Editor-Chefe)");
-      expect(blogPosting!.reviewedBy?.jobTitle).toBe("Especialista em Sistemas ATS e Recrutamento Corporativo");
-      expect(blogPosting!.lastReviewed).toBe("2026-09-28T10:30:00Z");
+      // Check Reviewer is removed (Issue #136)
+      expect(blogPosting!.reviewedBy).toBeUndefined();
+      expect(blogPosting!.lastReviewed).toBeUndefined();
 
       // Check Speakable for Voice Search & AI Overviews
       expect(blogPosting!.speakable).toBeDefined();

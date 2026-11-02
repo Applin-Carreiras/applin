@@ -75,11 +75,11 @@ export default function QuemSomos() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-semibold text-[var(--editorial-body-text)]">Fundador e Editor Responsável</h2>
+            <h2 className="mb-2 text-xl font-semibold text-[var(--editorial-body-text)]">Equipe Editorial e Autoria</h2>
             <p>
-              A Applin foi fundada e é editada por <strong>Genildo Burgos</strong>, desenvolvedor de software, pesquisador de produto e especialista em tecnologia de recrutamento e sistemas ATS. Conheça sua trajetória e artigos na{" "}
-              <Link href="/autor/genildo-burgos" className="font-semibold text-primary underline underline-offset-2">
-                página do autor
+              As publicações do Applin são produzidas e consolidadas sob a chancela institucional da <strong>Applin Editorial</strong>, com apuração técnica fundamentada em normas do Ministério do Trabalho e Emprego (MTE) e dados públicos de empregabilidade. Conheça nossa linha e acervo na{" "}
+              <Link href="/autor/applin-editorial" className="font-semibold text-primary underline underline-offset-2">
+                página de autoria editorial
               </Link>.
             </p>
           </section>

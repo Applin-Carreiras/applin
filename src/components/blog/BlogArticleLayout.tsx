@@ -152,19 +152,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const tocItems = customTocItems ?? getBlogArticleToc(post.articleId);
   const isSensitive = isSensitiveTopic(post);
   const targetHub = getBlogHubForCluster(post.cluster);
-
-  const reviewerEntity = post.reviewerName
-    ? resolveAuthorEntity(post.reviewerName)
-    : (post.authorName === "Genildo Burgos"
-        ? resolveAuthorEntity("Paula Andreza")
-        : resolveAuthorEntity("Genildo Burgos"));
-
-  const reviewDate =
-    post.lastReviewedAt ||
-    post.reviewedAt ||
-    post.updatedAt ||
-    post.publishedAt ||
-    "2026-10-21T00:00:00.000Z";
+  const authorEntity = resolveAuthorEntity(post.authorName);
 
   return (
     <article className="blog-layout mx-auto my-6 max-w-3xl px-4 sm:px-6 pb-12 pt-8 md:my-10 md:pb-20 md:pt-14">
@@ -180,39 +168,25 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           {post.heroAnswer}
         </p>
 
-        <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <BlogAuthorCard authorName={post.authorName} locale={post.locale} compact />
-            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-              {post.publishedAt && (
-                <span>{labels.publishedAt} <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt, post.locale)}</time></span>
-              )}
-              {post.publishedAt && <span aria-hidden="true">·</span>}
-              <span>{labels.updatedAt} <time dateTime={post.updatedAt}>{formatBlogDate(post.updatedAt, post.locale)}</time></span>
-              {reviewerEntity?.name && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>
-                    Revisado por{" "}
-                    <Link
-                      href={getBlogAuthorUrl(reviewerEntity.name)}
-                      className="font-medium text-foreground hover:underline"
-                    >
-                      {reviewerEntity.name}
-                    </Link>
-                    {reviewDate && (
-                      <span className="text-zinc-600 dark:text-zinc-400">
-                        {" "}(em <time dateTime={reviewDate}>{formatBlogDate(reviewDate, post.locale)}</time>)
-                      </span>
-                    )}
-                  </span>
-                </>
-              )}
-              <span aria-hidden="true">·</span>
-              <span>{post.readingTime} de leitura</span>
-            </div>
+        <div className="flex flex-col gap-4 border-t border-border/40 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm sm:text-base font-medium text-zinc-700 dark:text-zinc-300">
+            <Link
+              href={getBlogAuthorUrl(authorEntity.name)}
+              className="font-semibold text-zinc-900 dark:text-zinc-100 hover:text-emerald-700 dark:hover:text-emerald-400 hover:underline"
+            >
+              {authorEntity.name}
+            </Link>
+            <span aria-hidden="true">·</span>
+            <span>
+              {labels.updatedAt}{" "}
+              <time dateTime={post.updatedAt || post.publishedAt || "2026-10-21"}>
+                {formatBlogDate(post.updatedAt || post.publishedAt || "2026-10-21", post.locale)}
+              </time>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>{post.readingTime} de leitura</span>
           </div>
-          <div className="sm:pr-3">
+          <div className="sm:pr-1">
             <BlogShareBar title={post.title} locale={post.locale} compact />
           </div>
         </div>
@@ -275,7 +249,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         <div className="space-y-8 sm:space-y-10 max-w-[72ch] mx-auto w-full">
           <BlogArticleSources sources={post.sources} locale={post.locale} />
 
-          <BlogAuthorCard authorName={post.authorName} locale={post.locale} />
+          <BlogAuthorCard authorName={authorEntity.name} locale={post.locale} />
 
           <BlogTopicTags tags={post.tags} />
 

@@ -297,14 +297,6 @@ export function buildBlogPostingStructuredData(
   const authorUrl = `${SITE_URL}${getBlogAuthorUrl(authorEntity.name)}`;
   const authorId = `${authorUrl}#author`;
 
-  const reviewerEntity = post.reviewerName
-    ? resolveAuthorEntity(post.reviewerName)
-    : (post.authorName === "Genildo Burgos"
-        ? resolveAuthorEntity("Paula Andreza")
-        : resolveAuthorEntity("Genildo Burgos"));
-  const reviewerUrl = `${SITE_URL}${getBlogAuthorUrl(reviewerEntity.name)}`;
-  const reviewerId = `${reviewerUrl}#author`;
-
   const articleNode: Record<string, unknown> = {
     "@type": isNews ? "NewsArticle" : "BlogPosting",
     "@id": articleId,
@@ -330,24 +322,14 @@ export function buildBlogPostingStructuredData(
       post.media.coverSquare ? (post.media.coverSquare.startsWith("http") ? post.media.coverSquare : `${SITE_URL}${post.media.coverSquare}`) : undefined // 1:1
     ].filter((url): url is string => Boolean(url)) : buildDefaultImageObject(post.media?.coverAlt || `${post.title} | Blog Applin`, getBlogArticleOgImageUrl(post)),
     author: {
-      "@type": "Person",
+      "@type": authorEntity.type || "Organization",
       "@id": authorId,
       name: authorEntity.name,
-      jobTitle: authorEntity.jobTitle,
       url: authorUrl,
+      ...(authorEntity.type === "Person" && authorEntity.jobTitle ? { jobTitle: authorEntity.jobTitle } : {}),
       image: toAbsoluteUrl(authorEntity.image),
       sameAs: authorEntity.sameAs,
     },
-    reviewedBy: {
-      "@type": "Person",
-      "@id": reviewerId,
-      name: post.reviewerName || reviewerEntity.name,
-      jobTitle: reviewerEntity.jobTitle,
-      url: reviewerUrl,
-      image: toAbsoluteUrl(reviewerEntity.image),
-      sameAs: reviewerEntity.sameAs,
-    },
-    lastReviewed: post.lastReviewedAt || post.reviewedAt || post.updatedAt,
     ...(post.persona ? {
       audience: {
         "@type": "Audience",

@@ -16,7 +16,7 @@ const basePost: BlogPost & { slug: BlogPostSlug } = {
 const DummyContent = () => <p>Conteúdo do artigo de teste.</p>;
 
 describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
-  it("displays reviewer name visibly when reviewerName is present", () => {
+  it("renders clean minimalist byline with Applin Editorial without reviewer citation (Issue #136)", () => {
     const postWithReviewer = {
       ...basePost,
       reviewerName: "Genildo Burgos",
@@ -27,26 +27,19 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
       <BlogArticleLayout post={postWithReviewer} Content={DummyContent} />
     );
 
-    expect(html).toContain("Revisado por");
-    expect(html).toContain("Genildo Burgos");
-    expect(html).toContain("22 de setembro de 2026");
+    expect(html).toContain("Applin Editorial");
+    expect(html).toContain("/autor/applin-editorial");
+    expect(html).not.toContain("Revisado por");
+    expect(html).not.toContain("Paula Andreza");
   });
 
-  it("renders reviewer inline in metadata line without generic badge or checkmark box", () => {
-    const postWithReviewer = {
-      ...basePost,
-      reviewerName: "Genildo Burgos",
-      reviewedAt: "2026-09-22T14:00:00Z",
-    };
-
+  it("does not render personal photo or corporate job title in article header", () => {
     const html = renderToStaticMarkup(
-      <BlogArticleLayout post={postWithReviewer} Content={DummyContent} />
+      <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
 
-    expect(html).toContain("Revisado por");
-    expect(html).toContain("Genildo Burgos");
-    expect(html).not.toContain("✓");
-    expect(html).not.toContain("bg-muted/40 px-3.5");
+    expect(html).not.toContain("Genildo-Burgos-Analista-De-Automacao.png");
+    expect(html).not.toContain("Especialista em Sistemas ATS e Recrutamento Corporativo");
   });
 
   it("renders transparency note with links to editorial, corrections and contact pages", () => {
