@@ -60,6 +60,7 @@ const nextConfig: NextConfig = {
       { source: "/blog/mercado-de-trabalho", destination: "/blog?categoria=mercado-de-trabalho", permanent: true },
       { source: "/blog/mercado-de-trabalho/:path*", destination: "/blog?categoria=mercado-de-trabalho", permanent: true },
       { source: "/sitemap-news.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/recursos-gratuitos", destination: "/blog", permanent: true },
       { source: "/servicos", destination: "/", permanent: true },
       { source: "/servicos/:path*", destination: "/", permanent: true },
       { source: "/reembolso", destination: "/termos", permanent: true },

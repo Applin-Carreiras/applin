@@ -26,6 +26,7 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/servicos", destination: "/", statusCode: 301, basePath: false },
   { source: "/servicos/retorno", destination: "/", statusCode: 301, basePath: false },
   { source: "/reembolso", destination: "/termos", statusCode: 301, basePath: false },
+  { source: "/recursos-gratuitos", destination: "/blog", statusCode: 301 },
   // Hubs unificados para /blog?categoria=... (Issues #137 e #140)
   { source: "/blog/curriculo", destination: "/blog?categoria=curriculo", statusCode: 301 },
   { source: "/blog/carreira", destination: "/blog?categoria=carreira", statusCode: 301 },

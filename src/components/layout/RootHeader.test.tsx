@@ -13,14 +13,14 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
     // Direct nav links present
     expect(html).toContain('href="/"');
     expect(html).toContain('href="/blog"');
-    expect(html).toContain('href="/recursos-gratuitos"');
     expect(html).toContain('href="/contato-redacao"');
+    expect(html).not.toContain("recursos-gratuitos");
 
     // Labels
     expect(html).toContain("Início");
     expect(html).toContain("Blog");
-    expect(html).toContain("Recursos Gratuitos");
     expect(html).toContain("Contato");
+    expect(html).not.toContain("Recursos Gratuitos");
 
     // No mega menu markup
     expect(html).not.toContain("mega-menu");

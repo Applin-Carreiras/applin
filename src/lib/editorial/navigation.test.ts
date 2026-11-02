@@ -11,21 +11,21 @@ describe("editorial navigation", () => {
   });
 
   it("configures direct main navigation links with valid routes", () => {
-    expect(MAIN_NAV_LINKS.length).toBeGreaterThanOrEqual(4);
+    expect(MAIN_NAV_LINKS.length).toBeGreaterThanOrEqual(3);
     expect(MAIN_NAV_LINKS.map((item) => item.href)).toContain("/");
     expect(MAIN_NAV_LINKS.map((item) => item.href)).toContain("/blog");
-    expect(MAIN_NAV_LINKS.map((item) => item.href)).toContain("/recursos-gratuitos");
     expect(MAIN_NAV_LINKS.map((item) => item.href)).toContain("/contato-redacao");
+    expect(MAIN_NAV_LINKS.map((item) => item.href)).not.toContain("/recursos-gratuitos");
   });
 
   it("configures mobile drawer links with institutional routes", () => {
     const paths = MOBILE_DRAWER_LINKS.map((item) => item.href);
     expect(paths).toContain("/");
     expect(paths).toContain("/blog");
-    expect(paths).toContain("/recursos-gratuitos");
     expect(paths).toContain("/contato-redacao");
     expect(paths).toContain("/ajuda");
     expect(paths).toContain("/politica-editorial");
+    expect(paths).not.toContain("/recursos-gratuitos");
   });
 
   it("associates every published article cluster with a valid hub", () => {
