@@ -286,7 +286,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                   </p>
                   <div className="mt-4 flex flex-wrap gap-3">
                     <Link
-                      href="/blog/carreira"
+                      href="/blog?categoria=maturidade-45"
                       className="inline-flex rounded-md border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-muted"
                     >
                       Explorar artigos sobre carreira e bem-estar

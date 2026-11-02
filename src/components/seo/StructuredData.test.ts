@@ -322,7 +322,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       // Verify breadcrumb points to cluster hub
       const breadcrumb = graph.find((n) => n["@type"] === "BreadcrumbList") as BreadcrumbListNode | undefined;
       expect(breadcrumb!.itemListElement[1].name).toBe("Carreira");
-      expect(breadcrumb!.itemListElement[1].item).toBe("https://applin.com.br/blog/carreira");
+      expect(breadcrumb!.itemListElement[1].item).toBe("https://applin.com.br/blog?categoria=carreira");
     });
 
     it("generates rich FAQPage structured data for curriculo-com-ia answering high-intent queries", () => {

@@ -5,6 +5,29 @@ export interface BlogHubFaqItem {
   answer: string;
 }
 
+export const UNIFIED_BLOG_FAQ: readonly BlogHubFaqItem[] = [
+  {
+    question: "Como escolher o melhor modelo de currículo para quem tem mais de 45 anos?",
+    answer:
+      "Para trabalhadores com mais de 45 anos ou carreira extensa, o formato mais seguro e valorizado é o funcional ou cronológico inverso focado nos últimos 10 a 15 anos. Destaque resultados concretos, pontualidade, liderança prática e estabilidade. Experiências muito antigas podem ser resumidas em poucas linhas para manter o currículo em no máximo 2 páginas.",
+  },
+  {
+    question: "Como colocar trabalho informal, bicos ou serviços autônomos no currículo?",
+    answer:
+      "Trabalho informal é experiência real e deve ser valorizado. Em vez de deixar períodos vazios no histórico, adicione uma seção de 'Trabalho Autônomo' ou 'Prestação de Serviços'. Descreva com clareza os tipos de clientes atendidos (residências, condomínios ou comércios) e as principais tarefas realizadas, como reformas, manutenção preventiva, cuidados ou transporte.",
+  },
+  {
+    question: "Como mandar mensagem educada e profissional para vagas no WhatsApp?",
+    answer:
+      "Envie uma mensagem curta e respeitosa logo no primeiro contato: cumprimente ('Bom dia' ou 'Boa tarde'), informe seu nome completo, o cargo pretendido e onde viu o anúncio da vaga. Em seguida, resuma em uma frase seus anos de experiência no ofício e anexe o currículo em formato PDF com seu nome no arquivo (por exemplo: Curriculo-Carlos-Silva.pdf).",
+  },
+  {
+    question: "Como garantir que meu currículo não seja travado por robôs de triagem (ATS)?",
+    answer:
+      "Sistemas de triagem como a Gupy e similares leem arquivos em Word (.docx) ou PDF simples de texto puro. Evite desenhos, colunas múltiplas, ícones substituindo texto ou modelos com layouts complexos do Canva. Use títulos de seções padrão: Dados de Contato, Objetivo Profissional, Experiência de Trabalho e Cursos.",
+  },
+];
+
 export const BLOG_HUB_FAQ: Record<BlogHubId, readonly BlogHubFaqItem[]> = {
   curriculo: [
     { question: "O que não pode faltar em um bom currículo?", answer: "Um bom currículo deve apresentar objetivo profissional, experiências ou projetos relevantes, formação, competências e meios de contato atualizados. Organize essas informações em seções claras e adapte a ordem e os destaques para cada vaga." },

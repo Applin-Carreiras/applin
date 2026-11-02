@@ -17,7 +17,7 @@ interface HubCardData {
 const HUBS_DATA: readonly HubCardData[] = [
   {
     id: "curriculo",
-    href: "/blog/curriculo",
+    href: "/blog?categoria=curriculo",
     title: "Currículo & ATS",
     badge: "Essencial",
     description: "Modelos, estruturas de tópicos e formatações testadas para passar nos robôs de triagem como a Gupy.",
@@ -27,7 +27,7 @@ const HUBS_DATA: readonly HubCardData[] = [
   },
   {
     id: "carreira",
-    href: "/blog/carreira",
+    href: "/blog?categoria=carreira",
     title: "Carreira & Evolução",
     badge: "Desenvolvimento",
     description: "Transição profissional, primeiro emprego, estágio e estratégias para crescer na sua área de atuação.",
@@ -37,7 +37,7 @@ const HUBS_DATA: readonly HubCardData[] = [
   },
   {
     id: "emprego",
-    href: "/blog/emprego",
+    href: "/blog?categoria=emprego",
     title: "Processos Seletivos",
     badge: "Prática",
     description: "Preparação para entrevistas presenciais e online, método STAR, testes práticos e dinâmicas de RH.",
@@ -47,7 +47,7 @@ const HUBS_DATA: readonly HubCardData[] = [
   },
   {
     id: "profissoes",
-    href: "/blog/profissoes",
+    href: "/blog?categoria=profissoes",
     title: "Guias de Profissões",
     badge: "Carreiras",
     description: "Guias completos sobre cargos em alta, funções detalhadas, faixas salariais e exigências de mercado.",
@@ -57,7 +57,7 @@ const HUBS_DATA: readonly HubCardData[] = [
   },
   {
     id: "mercado-de-trabalho",
-    href: "/blog/mercado-de-trabalho",
+    href: "/blog?categoria=mercado-de-trabalho",
     title: "Mercado & Dados",
     badge: "Tendências",
     description: "Análises de contratação, impacto da inteligência artificial, dados de vagas e direitos trabalhistas.",

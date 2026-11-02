@@ -55,11 +55,11 @@ describe("Nova Home Editorial em 7 Faixas (Issue #98)", () => {
 
   it("renders Faixa 6 thematic showcases for the 5 hubs", () => {
     expect(html).toContain('id="categorias"');
-    expect(html).toContain("/blog/curriculo");
-    expect(html).toContain("/blog/carreira");
-    expect(html).toContain("/blog/emprego");
-    expect(html).toContain("/blog/profissoes");
-    expect(html).toContain("/blog/mercado-de-trabalho");
+    expect(html).toContain("/blog?categoria=curriculo");
+    expect(html).toContain("/blog?categoria=carreira");
+    expect(html).toContain("/blog?categoria=emprego");
+    expect(html).toContain("/blog?categoria=profissoes");
+    expect(html).toContain("/blog?categoria=mercado-de-trabalho");
   });
 
   it("renders Faixa 7 sober closing section with FAQ and Help/Newsroom links", () => {

@@ -117,9 +117,6 @@ describe("Cache Warmer - Deterministic Fallback & Registry Extraction", () => {
     expect(fallbackUrls).toContain("https://applin.com.br/blog/recentes");
     expect(fallbackUrls).toContain("https://applin.com.br/termos");
     expect(fallbackUrls).toContain("https://applin.com.br/privacidade");
-    expect(fallbackUrls).toContain("https://applin.com.br/blog/curriculo");
-    expect(fallbackUrls).toContain("https://applin.com.br/blog/carreira");
-    expect(fallbackUrls).toContain("https://applin.com.br/blog/emprego");
 
     // Deve conter artigos do registry.generated.ts
     const sampleArticleUrl = "https://applin.com.br/blog/curriculo-auxiliar-administrativo";

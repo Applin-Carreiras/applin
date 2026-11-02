@@ -26,6 +26,12 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/servicos", destination: "/", statusCode: 301, basePath: false },
   { source: "/servicos/retorno", destination: "/", statusCode: 301, basePath: false },
   { source: "/reembolso", destination: "/termos", statusCode: 301, basePath: false },
+  // Hubs unificados para /blog?categoria=... (Issues #137 e #140)
+  { source: "/blog/curriculo", destination: "/blog?categoria=curriculo", statusCode: 301 },
+  { source: "/blog/carreira", destination: "/blog?categoria=carreira", statusCode: 301 },
+  { source: "/blog/emprego", destination: "/blog?categoria=emprego", statusCode: 301 },
+  { source: "/blog/profissoes", destination: "/blog?categoria=profissoes", statusCode: 301 },
+  { source: "/blog/mercado-de-trabalho", destination: "/blog?categoria=mercado-de-trabalho", statusCode: 301 },
   { source: "/autor/genildo-burgos", destination: "/autor/applin-editorial", statusCode: 301 },
   { source: "/curriculo-com-ia", destination: "/blog/curriculo-com-ia", statusCode: 301 },
   { source: "/modelos", destination: "/blog/curriculo-simples-pronto", statusCode: 301 },

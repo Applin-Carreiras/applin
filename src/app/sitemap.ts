@@ -8,9 +8,7 @@ import {
   getBlogArticleOgImageUrl,
   type BlogPost,
 } from "@/lib/seo/blog";
-import { BLOG_HUBS } from "@/lib/editorial/hubs";
 import { EDITORIAL_AUTHORS } from "@/lib/editorial/authors";
-import { getBlogHubPosts } from "@/app/(pt)/(editorial)/blog/HubRouteViews";
 import {
   fetchRemoteArticlesList,
   type RemoteArticleListItem,
@@ -241,24 +239,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // 4. Páginas de hubs editoriais
-  const hubPages: MetadataRoute.Sitemap = [];
-  for (const hub of BLOG_HUBS) {
-    const url = `${siteUrl}${hub.path}`;
-    if (seenUrls.has(url)) continue;
-    seenUrls.add(url);
-
-    const hubPosts = getBlogHubPosts(hub.id);
-    const lastModified =
-      resolveLatestArticleDate(hubPosts) || latestGlobalArticleDate;
-
-    hubPages.push({
-      url,
-      ...(lastModified ? { lastModified } : {}),
-    });
-  }
-
-  // 5. Páginas de tópicos editoriais consolidados (mínimo de 3 artigos para evitar thin content)
+  // 4. Páginas de tópicos editoriais consolidados (mínimo de 3 artigos para evitar thin content)
   const topicPages: MetadataRoute.Sitemap = [];
   const publishedTopics = getPublishedTopics().filter((topic) => topic.count >= 3);
   for (const topic of publishedTopics) {
@@ -295,5 +276,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  return staticPages.concat(remoteEntries, blogPages, authorPages, hubPages, topicPages);
+  return staticPages.concat(remoteEntries, blogPages, authorPages, topicPages);
 }

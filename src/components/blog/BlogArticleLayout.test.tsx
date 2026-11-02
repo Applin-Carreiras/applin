@@ -59,7 +59,7 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     );
 
     expect(html).toContain('id="blog-article-cta-title"');
-    expect(html).toContain('href="/blog/curriculo"');
+    expect(html).toContain('href="/blog?categoria=curriculo"');
   });
 
   it("renders contextual support card instead of commercial CTA for sensitive mental health or harassment articles", () => {
@@ -77,7 +77,7 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain('id="blog-article-support-title"');
     expect(html).toContain("Cuidado e bem-estar no ambiente de trabalho");
     expect(html).toContain("CVV pelo telefone 188");
-    expect(html).toContain('href="/blog/carreira"');
+    expect(html).toContain('href="/blog?categoria=maturidade-45"');
     expect(html).not.toContain('id="blog-article-cta-title"');
   });
 

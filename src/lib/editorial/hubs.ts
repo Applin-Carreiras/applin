@@ -11,7 +11,7 @@ export type BlogHubId = "curriculo" | "carreira" | "emprego" | "profissoes" | "m
 
 export interface BlogHub {
   id: BlogHubId;
-  path: `/blog/${BlogHubId}`;
+  path: string;
   label: string;
   title: string;
   description: string;
@@ -23,7 +23,7 @@ export interface BlogHub {
 export const BLOG_HUBS: readonly BlogHub[] = [
   {
     id: "curriculo",
-    path: "/blog/curriculo",
+    path: "/blog?categoria=curriculo",
     label: "Currículo",
     title: "Currículo: guias práticos para conquistar sua próxima vaga",
     description: "Confira os guias do Blog Applin para criar, formatar e revisar seu currículo profissional com modelos prontos, palavras-chave e total compatibilidade com ATS.",
@@ -37,7 +37,7 @@ export const BLOG_HUBS: readonly BlogHub[] = [
   },
   {
     id: "carreira",
-    path: "/blog/carreira",
+    path: "/blog?categoria=carreira",
     label: "Carreira",
     title: "Carreira: decisões e próximos passos profissionais",
     description: "Explore conteúdos práticos do Blog Applin para planejar mudanças de área, conquistar seu primeiro emprego, estágio e acelerar sua trajetória profissional.",
@@ -75,7 +75,7 @@ export const BLOG_HUBS: readonly BlogHub[] = [
   },
   {
     id: "emprego",
-    path: "/blog/emprego",
+    path: "/blog?categoria=emprego",
     label: "Emprego",
     title: "Emprego: preparação para processos seletivos",
     description: "Acesse os guias do Blog Applin sobre triagem na Gupy, plataformas de vagas, testes seletivos e estratégias práticas para conquistar entrevistas de emprego.",
@@ -104,7 +104,7 @@ export const BLOG_HUBS: readonly BlogHub[] = [
   },
   {
     id: "profissoes",
-    path: "/blog/profissoes",
+    path: "/blog?categoria=profissoes",
     label: "Profissões",
     title: "Profissões: currículos e caminhos para diferentes áreas",
     description: "Descubra como estruturar seu currículo para diferentes profissões e ofícios com modelos prontos, competências essenciais e dicas práticas para o mercado.",
@@ -141,7 +141,7 @@ export const BLOG_HUBS: readonly BlogHub[] = [
   },
   {
     id: "mercado-de-trabalho",
-    path: "/blog/mercado-de-trabalho",
+    path: "/blog?categoria=mercado-de-trabalho",
     label: "Mercado de trabalho",
     title: "Mercado de trabalho: mudanças, oportunidades e experiência",
     description: "Acompanhe análises e dicas do Blog Applin sobre tendências de mercado, recolocação após os 50 anos, trabalho autônomo e novos caminhos de empregabilidade.",

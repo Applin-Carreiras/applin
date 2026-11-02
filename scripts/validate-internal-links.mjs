@@ -75,7 +75,7 @@ function isRedirect(pathname, redirects) {
 function isKnownRoute(pathname, routes, blogSlugs) {
   if (routes.has(pathname)) return true;
   if (existsSync(join(root, "public", pathname.replace(/^\//, "")))) return true;
-  if (/^\/blog\/(?:recentes|carreira|curriculo|emprego|profissoes|mercado-de-trabalho)\/page\/\d+$/.test(pathname)) {
+  if (/^\/blog\/recentes\/page\/\d+$/.test(pathname)) {
     return true;
   }
   if (pathname.startsWith("/autor/")) {
