@@ -99,7 +99,7 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     );
   });
 
-  it("prioritizes HeroAnswer and KeyTakeaways above cover on mobile with order classes (Issue #99)", () => {
+  it("renders single-column layout without sidebar grid (Issue #138)", () => {
     const postWithTakeaways: BlogPost & { slug: BlogPostSlug } = {
       ...basePost,
       heroAnswer: "Resposta rápida utilitária no topo.",
@@ -110,24 +110,25 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     };
 
     const html = renderToStaticMarkup(
-      <BlogArticleLayout post={postWithTakeaways} Content={DummyContent} />
+      <BlogArticleLayout
+        post={postWithTakeaways}
+        Content={DummyContent}
+        tocItems={[{ id: "secao-1", text: "Introdução ao Modelo", level: 2 }]}
+      />
     );
 
-    // HeroAnswer visível no topo
+    // HeroAnswer visível no topo com measure confortável
     expect(html).toContain("Resposta rápida utilitária no topo.");
+    expect(html).toContain("max-w-3xl");
+    expect(html).toContain("max-w-[72ch]");
 
-    // KeyTakeaways configurado com prioridade mobile (order-1 sm:order-2)
-    expect(html).toContain("order-1 sm:order-2");
+    // KeyTakeaways em destaque
     expect(html).toContain("Ponto 1: Formato ATS limpo");
     expect(html).toContain("Ponto 2: Dados quantitativos");
 
-    // Imagem de capa posicionada em order-2 no mobile (order-2 sm:order-1)
-    expect(html).toContain("order-2 sm:order-1");
-
-    // TOC mobile discreto posicionado em order-3
-    expect(html).toContain("order-3 block lg:hidden");
-
-    // Grid desktop preservando TOC lateral
-    expect(html).toContain("hidden lg:block");
+    // TOC integrado no topo sem sidebar desktop
+    expect(html).toContain('aria-label="Índice do artigo"');
+    expect(html).not.toContain("lg:grid-cols-[minmax(0,1fr)_240px]");
+    expect(html).not.toContain("hidden lg:block");
   });
 });

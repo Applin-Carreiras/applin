@@ -46,7 +46,7 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
   if (headings.length === 0) return null;
 
   const tocList = (
-    <ul className="mt-2 space-y-1 text-sm">
+    <ul className="mt-2 space-y-1 text-sm sm:text-base">
       {headings.map((item) => (
         <li
           key={item.id}
@@ -65,10 +65,10 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
                 if (collapsible) setIsExpanded(false);
               }
             }}
-            className={`block py-1 text-xs leading-5 md:text-sm ${
+            className={`block py-2 text-sm leading-6 md:text-base ${
               activeId === item.id
-                ? "font-semibold text-foreground"
-                : "text-muted-foreground hover:text-foreground"
+                ? "font-semibold text-zinc-900 dark:text-zinc-100 underline decoration-emerald-600 underline-offset-4"
+                : "text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline"
             }`}
           >
             {item.text}
@@ -80,24 +80,24 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
 
   if (collapsible) {
     return (
-      <nav className="rounded-lg border border-border/80 bg-muted/20" aria-label="Índice do artigo">
+      <nav className="rounded-xl border border-border/80 bg-muted/20" aria-label="Índice do artigo">
         <button
           type="button"
           onClick={() => setIsExpanded((prev) => !prev)}
-          className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="flex min-h-[48px] w-full items-center justify-between gap-2 px-4 py-3 text-sm sm:text-base font-medium text-zinc-900 dark:text-zinc-100 transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-emerald-600 focus-visible:outline-offset-2 rounded-xl"
           aria-expanded={isExpanded}
         >
-          <span className="flex items-center gap-2">
-            <List className="h-3.5 w-3.5 text-muted-foreground/80" aria-hidden="true" />
+          <span className="flex items-center gap-2.5">
+            <List className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
             <span className="tracking-wide">Neste artigo</span>
           </span>
           <ChevronDown
-            className={`h-3.5 w-3.5 text-muted-foreground/80 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`}
+            className={`h-4 w-4 text-muted-foreground transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`}
             aria-hidden="true"
           />
         </button>
         {isExpanded && (
-          <div className="border-t border-border/50 px-3.5 py-3 max-h-[50vh] overflow-y-auto">
+          <div className="border-t border-border/50 px-4 py-3 max-h-[50vh] overflow-y-auto">
             {tocList}
           </div>
         )}
@@ -108,7 +108,7 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
   return (
     <nav className="border-t border-border pt-5" aria-label="Índice do artigo">
       <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        <List className="h-4 w-4" />
+        <List className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
         <span>Neste artigo</span>
       </div>
       {tocList}
