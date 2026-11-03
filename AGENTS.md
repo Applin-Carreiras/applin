@@ -43,7 +43,11 @@ Applin operates on a **Serverless Headless CMS** architecture:
   - `npm run seo:reindex`: Despacho em lote para IndexNow e purga On-Demand ISR na Vercel das páginas ativas e sitemap.
 - `src/lib/editorial/registry.generated.ts` is a build-time and offline fallback snapshot for when DynamoDB or remote APIs are unreachable.
 - Never write SQL migrations or manual JSON files in the frontend repository for editorial publications.
-- Para o runbook operacional ponta a ponta e regras editoriais, consulte `.agents/skills/applin-editorial-pipeline/SKILL.md` e `.agents/skills/applin-seo-growth/SKILL.md`.
+- **Os 4 Pilares de Skills do Applin (Consulte em `.agents/skills/`):**
+  - `applin-editorial-pipeline`: Esteira completa de produção de conteúdo, Notion backlog, geração de imagem, AWS DynamoDB/S3 e publicação.
+  - `applin-seo-growth`: Governança de SEO técnico, 10 módulos de aquisição, GSC MCP, Schema.org JSON-LD e revisão pré-merge de diffs.
+  - `applin-frontend-portal`: Arquitetura Next.js 16 (App Router), React 19, Server Components, On-Demand ISR, Vercel lifecycle e CI.
+  - `applin-design-system`: Padrão visual com Tailwind v4, acessibilidade WCAG 2.2 AAA para público sênior (50+), IHC e ritmo editorial.
 
 ## Generated files — DO NOT hand-edit
 

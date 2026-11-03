@@ -1,28 +1,39 @@
 ---
 name: applin-editorial-pipeline
-description: Pipeline de produção editorial ponta a ponta do Applin. Orquestra backlog do Notion, pesquisa de gaps de concorrentes via web, geração de artigos aprofundados (>2.000 palavras, blocos AST, sem jargões de IA), geração de imagem de capa e upload WebP no S3/CDN, persistência no DynamoDB, sincronização de esteira e quality gates (CI), deploy na Vercel e indexação imediata via GSC Indexing API e IndexNow.
+description: Pipeline de produção editorial ponta a ponta do Applin. Orquestra backlog do Notion, pesquisa de gaps de concorrentes via web, redação aprofundada (>2.000 palavras, blocos AST, sem jargões de IA), geração de imagem de capa e upload WebP no S3/CDN, persistência no DynamoDB com auditoria de revisões, sincronização de esteira e quality gates (CI), deploy na Vercel e indexação imediata via GSC Indexing API e IndexNow.
 ---
 
-# Applin Editorial Pipeline (Runbook de Alta Performance)
+# Applin Editorial Pipeline (Runbook de Alta Performance & AWS Serverless)
 
 Este skill define o **fluxo operacional padrão e acelerado** para criação, ilustração, auditoria, publicação, deploy e indexação de artigos editoriais no portal **Applin** (`https://applin.com.br`).
 
-Ele consolida todo o ciclo de vida do conteúdo em **8 etapas determinísticas**, eliminando hesitações, buscas manuais de credenciais e gargalos de processamento.
+Ele unifica a esteira editorial ao ecossistema **AWS Serverless Headless CMS** (DynamoDB + S3 público + Cloudflare CDN) em **8 etapas determinísticas**.
 
 ---
 
-## ⚡ Preparação Rápida de Ambiente (One-Liner de Credenciais)
+## ⚡ 1. Infraestrutura Serverless & Credenciais
 
-Se o ambiente local não tiver as variáveis da AWS ou Vercel no `.env.local`, execute o comando abaixo para puxar as credenciais de produção de forma segura:
+### Recursos AWS em Produção:
+* **Tabela DynamoDB Principal:** `applin_editorial` (ou `gb-core-editorial-posts-prod-genildoburgos` dependendo da região).
+* **Bucket S3 Público (Imagens/Mídias):** `gb-core-blog-images-public-prod-genildoburgos`.
+* **CDN Pública Global:** `https://cdn.applin.com.br`.
+* **Single-Table Design & Chaves DynamoDB:**
+  * Partition Key (`PK`): `ARTICLE#<slug>` (ou legado `POST#<slug>`).
+  * Sort Key (`SK`): `METADATA`.
+  * Snapshot de Auditoria: `PK: ARTICLE#<slug>`, `SK: REV#<timestamp>#<uuid>`, `GSI1_PK: REVISION#<slug>`.
+  * Índice de Status: `GSI1_PK: STATUS#published | STATUS#archived | STATUS#draft`, `GSI1_SK: <ISO_TIMESTAMP>`.
+  * Índice de Cluster: `GSI2_PK: CLUSTER#<cluster>`, `GSI2_SK: <ISO_TIMESTAMP>`.
+
+### One-Liner de Sincronização de Credenciais:
+Se o ambiente local não tiver as variáveis da AWS no `.env.local`, execute o comando abaixo para puxar as credenciais de produção da Vercel:
 
 ```bash
 npx --yes vercel env pull .env.local --yes --environment=production
 ```
-> Isso garante `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `DYNAMODB_TABLE_NAME` e as chaves de indexação no `.env.local` sem cometer dados sensíveis no git.
 
 ---
 
-## 🗺️ Mapa das 8 Etapas do Pipeline
+## 🗺️ 2. Mapa das 8 Etapas do Pipeline Editorial
 
 ```mermaid
 flowchart TD
@@ -37,8 +48,9 @@ flowchart TD
 
 ---
 
-## Etapa 1: Consulta ao Backlog no Notion & Checagem Anti-Canibalização
+## 📋 3. Execução Passo a Passo
 
+### Etapa 1: Consulta ao Backlog no Notion & Checagem Anti-Canibalização
 * **Database do Notion:** `cc159d98-f5a4-4980-854d-3649297a3c04` ("Controle Editorial — Plano de 50 Artigos").
 * **Consulta via MCP Notion:**
   ```json
@@ -64,11 +76,10 @@ flowchart TD
 
 ---
 
-## Etapa 2: Pesquisa de Concorrentes via Web e Análise de Gaps
-
+### Etapa 2: Pesquisa de Concorrentes via Web e Análise de Gaps
 Execute uma busca na web pela palavra-chave principal ou acione um subagente `research` / `browser` para examinar os top 3 resultados do Google.
 
-### O que mapear nos concorrentes:
+**O que mapear nos concorrentes:**
 1. O que eles cobrem bem (estrutura padrão, definições básicas).
 2. **O que eles NÃO escreveram (Gaps Críticos)**:
    - Falta de exemplos para cargos operacionais, chão de fábrica, transporte, atendimento ou serviços (CBO).
@@ -78,9 +89,8 @@ Execute uma busca na web pela palavra-chave principal ou acione um subagente `re
 
 ---
 
-## Etapa 3: Redação Long-Form e Diretrizes de Qualidade (>2.000 Palavras)
-
-Todo artigo deve ser denso, prático e atingir entre **2.000 e 3.500 palavras**, estruturado com a seguinte anatomia padrão:
+### Etapa 3: Redação Long-Form e Diretrizes de Qualidade (>2.000 Palavras)
+Todo artigo deve atingir entre **2.000 e 3.500 palavras**, estruturado com a seguinte anatomia padrão de 12 seções:
 
 1. **Resposta Rápida (Hero Answer):** 35 a 60 palavras, dados objetivos sem rodeios (otimizado para *Featured Snippet*).
 2. **O Grande Mito do Mercado:** Desconstrução de conselhos rasos da internet com argumentos éticos e práticos.
@@ -95,16 +105,15 @@ Todo artigo deve ser denso, prático e atingir entre **2.000 e 3.500 palavras**,
 11. **FAQ Estruturado:** Mínimo de 4 perguntas com respostas completas.
 12. **Fontes Oficiais:** CBO/MTE, Harvard FAS Career Services, ABRH Brasil e normas regulamentadoras.
 
-### Guardrails de Redação:
+**Guardrails de Redação:**
 * **Zero Jargões de IA:** O linter (`scripts/validate-blog-articles.mjs`) bloqueia frases como *"no cenário atual"*, *"divisor de águas"*, *"de suma importância"*, *"navegar pelas complexidades"*, *"sem mais delongas"*.
-* **Categoria Válida:** OBRIGATÓRIO escolher uma das categorias oficiais:
-  `'Carreira & Nichos'`, `'Currículo ATS'`, `'Experiência profissional'`, `'Formatação & Modelos'`, `'Formatação e legibilidade'`, `'Gupy & Plataformas'`, `'Otimização & IA'`, `'Palavras-chave'`, `'Profissões e ofícios'`, `'Profissionais 50+'`, `'Retorno ao mercado'`.
+* **Categoria Válida (Obrigatória):** `'Carreira & Nichos'`, `'Currículo ATS'`, `'Experiência profissional'`, `'Formatação & Modelos'`, `'Formatação e legibilidade'`, `'Gupy & Plataformas'`, `'Otimização & IA'`, `'Palavras-chave'`, `'Profissões e ofícios'`, `'Profissionais 50+''`, `'Retorno ao mercado'`.
+* **Zero IDs Órfãos em `relatedArticleIds`:** Todo ID deve ser um UUID ativo e existente no acervo.
 * **Sincronização no Notion:** Atualize o Briefing do Notion via `API-update-page-markdown` com o conteúdo completo aprovado.
 
 ---
 
-## Etapa 4: Imagem de Capa e Upload S3/CDN
-
+### Etapa 4: Imagem de Capa e Upload S3/CDN
 1. **Geração da Capa com o subagente `image-generator`:**
    * **Prompt padrão:**
      > *"Editorial corporate cover photo, wide 16:9 aspect ratio, clean aesthetic workspace with a desk, organized documents and resume, modern neutral interior, soft natural light, warm highlights with subtle turquoise (#00b4d8) and dark slate (#0f172a) accents. High-end editorial magazine photography, sharp focus, 8k resolution, photorealistic. NO text, NO logos, NO letters."*
@@ -119,9 +128,8 @@ Todo artigo deve ser denso, prático e atingir entre **2.000 e 3.500 palavras**,
 
 ---
 
-## Etapa 5: Gravação no DynamoDB via CLI (`npm run blog:save`)
-
-Crie um arquivo JSON com a estrutura do artigo e execute:
+### Etapa 5: Gravação no DynamoDB via CLI (`npm run blog:save`)
+Crie um arquivo JSON com a estrutura do artigo (veja o modelo em `references/article-template.json`) e execute:
 
 ```bash
 npm run blog:save -- <caminho-do-json> --publish --reviewer "Genildo Burgos"
@@ -135,8 +143,7 @@ O comando:
 
 ---
 
-## Etapa 6: Quality Gates e Sincronização da Esteira Local
-
+### Etapa 6: Quality Gates e Sincronização da Esteira Local
 Após a gravação no DynamoDB, atualize o snapshot local e valide todos os contratos de CI:
 
 ```bash
@@ -157,8 +164,7 @@ npm run lint
 
 ---
 
-## Etapa 7: Deploy em Produção na Vercel & Verificação Edge
-
+### Etapa 7: Deploy em Produção na Vercel & Verificação Edge
 1. **Commit e Push:**
    ```bash
    git add .gitignore scripts/ src/lib/editorial/registry.generated.ts
@@ -175,8 +181,7 @@ npm run lint
 
 ---
 
-## Etapa 8: Indexação Imediata e Fechamento no Notion
-
+### Etapa 8: Indexação Imediata e Fechamento no Notion
 1. **Notificação ao Google via Indexing API (MCP `gsc`):**
    ```json
    call_mcp_tool(
@@ -206,13 +211,13 @@ npm run lint
 
 ---
 
-## 🎯 Resumo dos Comandos Mais Utilizados
+## 🎯 4. Matriz de Comandos da Esteira Editorial
 
 | Ação | Comando CLI |
 |---|---|
 | Puxar credenciais da AWS/Vercel | `npx --yes vercel env pull .env.local --yes --environment=production` |
-| Listar artigos do acervo | `npm run blog:list -- --status published --limit 20` |
-| Upload e conversão de capa | `npm run blog:upload-cover -- --slug <slug> --file <arquivo> --alt "<alt>"` |
+| Listar artigos do acervo DynamoDB | `npm run blog:list -- --status published --limit 20` |
+| Upload e conversão WebP de capa | `npm run blog:upload-cover -- --slug <slug> --file <arquivo> --alt "<alt>"` |
 | Salvar e publicar artigo no DynamoDB | `npm run blog:save -- <payload.json> --publish` |
 | Regenerar registro local de fallback | `npm run blog:sync` |
 | Validação completa de CI | `npm run blog:sync -- --check && npm run blog:validate && npm test` |

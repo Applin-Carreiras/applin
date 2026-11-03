@@ -1,85 +1,145 @@
 ---
 name: applin-frontend-portal
-description: Architectural patterns, component conventions, quality gates, and API integration standards for the Applin Next.js 16 portal.
+description: Padrões arquiteturais, engenharia de software com Next.js 16 (App Router) + React 19, Server Components, fronteiras de cliente, ISR com tags semânticas, gestão de deployments na Vercel e quality gates de CI do portal Applin.
 ---
 
-# Applin Frontend Portal
+# Applin Frontend Portal & Next.js 16 Architecture Standard
 
-Architecture and development standard for the Applin career and employability portal.
-
----
-
-## 1. Stack & Architecture Standards
-
-* **Framework:** Next.js 16 (App Router) + React 19
-* **Styling:** Tailwind CSS v4 + shadcn/ui
-* **Testing:** Vitest (`npm test`)
-* **Package Manager:** npm (`npm ci`)
-* **Node Target:** `>= 20.9.0`
-
-### Server Components vs Client Components
-* **Default to Server Components:** Every route and layout in `src/app/` must be a Server Component unless interactive state is strictly required.
-* **Leaf-Only Client Boundaries:** Apply `'use client'` strictly to interactive leaves (e.g., `SearchOverlay.tsx`, dropdown menus, mobile navigation drawers). Keep data-fetching and HTML generation on the server.
-* **No Client Secrets:** Never expose backend API keys or internal service endpoints in client-side bundles.
+Guia canônico de arquitetura de software, padrões de engenharia e gestão de ciclo de vida de deploys para o portal **Applin** (`https://applin.com.br`).
 
 ---
 
-## 2. Directory Structure & Key Files
+## 1. Stack Tecnológica & Padrões Arquiteturais
 
+* **Framework:** Next.js 16 (App Router) com React 19
+* **Estilização:** Tailwind CSS v4 + componentes shadcn/ui
+* **Testes Automatizados:** Vitest (`npm test`)
+* **Gerenciador de Pacotes:** npm (`npm ci`)
+* **Runtime Node:** `>= 20.9.0` (definido em `.nvmrc`)
+
+### 1.1 Server Components (RSC) por Padrão
+No Applin, toda página, layout e componente de renderização textual é um **Server Component por padrão**:
+* **Zero Bundle JS para Conteúdo:** O HTML do artigo e as marcações JSON-LD chegam pré-renderizados do servidor para o Googlebot e leitores de tela sem sobrecarregar a CPU do cliente.
+* **Segurança Total:** Segredos de API, credenciais AWS e chamadas de banco nunca vazam para o bundle do navegador.
+* **Performance Web Vitals:** Menor Time-to-First-Byte (TTFB) e Largest Contentful Paint (LCP < 1.2s).
+
+### 1.2 Fronteiras de Cliente nas Folhas (Leaf-Only `'use client'`)
+Aplique a diretiva `'use client'` **estritamente nos nós-folha da árvore** que exigem interatividade do navegador:
+
+```text
+[src/app/(pt)/(editorial)/blog/[slug]/page.tsx] (Server Component)
+      │
+      ├─► [BlogArticleLayout.tsx] (Server Component)
+      │      ├─► [BlogTableOfContents.tsx] ('use client' - toggle mobile e scroll ativo)
+      │      └─► [BlogBlockRenderer.tsx] (Server Component)
+      │
+      └─► [LeadCaptureCard.tsx] ('use client' - estado de formulário e inputs)
 ```
-src/app/(pt)/(editorial)/        # Editorial routes (blog, search; /noticias has 301 permanent redirect)
-  blog/page.tsx                  # Unified blog home with accessible category tabs (ISR with fallback)
-src/app/(pt)/autor/[author]/     # Author pages
-src/app/api/revalidate/route.ts  # On-demand revalidation ISR endpoint
-src/app/sitemap.ts               # Sitemap generation
+
+**Regras Inegociáveis:**
+1. **NUNCA marque rotas (`page.tsx`) ou layouts (`layout.tsx`) com `'use client'`.** Isso destrói o streaming de HTML e prejudica a indexação orgânica.
+2. **Passe dados serializados do Server Component para o Client Component via props.** Evite disparar requisições adicionais de `useEffect` no cliente para dados que o servidor já possui.
+
+---
+
+## 2. Data Fetching, Cache & On-Demand ISR
+
+O acervo editorial opera sob **Incremental Static Regeneration (ISR)** dinâmico com DynamoDB e fallback estático local:
+
+1. **Camada de Busca (`src/lib/editorial/articleService.ts`):**
+   * Em runtime de produção, busca os artigos ao vivo via AWS SDK (`src/lib/db/dynamo.ts`).
+   * Em caso de falha de rede ou modo offline, recorre ao snapshot tipado de fallback (`src/lib/editorial/registry.generated.ts`).
+2. **Revalidação On-Demand de Cache (`/api/revalidate`):**
+   * As páginas utilizam tags semânticas de cache (`blog-feed`, `blog-post-${slug}`).
+   * Ao publicar ou editar um artigo via CLI (`npm run blog:save` ou `npm run blog:publish`), a purga é disparada imediatamente:
+     ```typescript
+     revalidatePath(`/blog/${slug}`);
+     revalidatePath("/blog");
+     revalidateTag(`blog-post-${slug}`, "default");
+     ```
+
+---
+
+## 3. Topologia de Domínios & Ciclo de Deploy na Vercel
+
+### 3.1 Hierarquia de Ambientes
+* **Produção (Branch `main` ou deploy promovido):**
+  * Domínio canônico público: **`https://applin.com.br`**
+  * Domínio Vercel padrão: `https://applin-bay.vercel.app`
+* **Staging / Homologação (Branch `developer`):**
+  * Domínio fixo de preview: **`https://dev.applin.com.br`**
+  * Conectado automaticamente à branch `developer` nas configurações do projeto Vercel.
+* **Deployments Imutáveis por Commit:**
+  * Cada submissão para o GitHub gera uma URL única de snapshot (ex: `https://applin-<hash>-genildoburgos-projects.vercel.app`).
+
+### 3.2 Como Disparar Deploy em Produção
+Para deploy instantâneo na nuvem Vercel promovido para `https://applin.com.br`:
+```bash
+npx --yes vercel deploy --prod
+```
+
+### 3.3 Testes de Cabeçalhos no Edge via `curl -I`
+Valide o comportamento das rotas no Edge da Vercel:
+
+* **Artigo Ativo (HTTP 200 OK):**
+  ```bash
+  curl -I https://applin.com.br/blog/<slug-ativo>
+  ```
+  *Esperado:* `HTTP/2 200`, `content-type: text/html`.
+
+* **Conteúdo Podado (HTTP 410 Gone):**
+  ```bash
+  curl -I https://applin.com.br/blog/<slug-podado>
+  ```
+  *Esperado:* `HTTP/2 410`, `x-robots-tag: noindex, nofollow`.
+
+* **Redirecionamento Permanente (HTTP 301 Moved Permanently):**
+  ```bash
+  curl -I https://applin.com.br/servicos
+  ```
+  *Esperado:* `HTTP/2 301`, `location: https://applin.com.br/`.
+
+---
+
+## 4. Mapa de Diretórios Relevantes
+
+```text
+src/app/(pt)/(editorial)/        # Rotas editoriais (blog, busca; /noticias tem 301 permanente)
+  blog/page.tsx                  # Home unificada do blog com abas de categoria (ISR)
+src/app/(pt)/autor/[author]/     # Páginas de autor (E-E-A-T)
+src/app/api/revalidate/route.ts  # Endpoint de revalidação On-Demand ISR
+src/app/sitemap.ts               # Geração dinâmica do sitemap enriquecido com imagens
 src/components/
-  blog/BlogBreadcrumb.tsx        # Breadcrumb visual component
+  blog/BlogBreadcrumb.tsx        # Breadcrumb visual
+  blog/BlogArticleLayout.tsx     # Layout mestre de artigo (conteúdo + fontes + autor)
   editorial/                     # ArticleCard, HeroFeatureSection, ThemeSection
-  seo/StructuredData.tsx         # JSON-LD builders
-  layout/RootHeader.tsx          # Main header (client-only SearchOverlay)
+  seo/StructuredData.tsx         # JSON-LD builders (Article, Breadcrumb, FAQ, Org)
+  layout/RootHeader.tsx          # Header editorial com SearchOverlay
 src/lib/
   editorial/hubs.ts              # BLOG_HUBS, CLUSTER_TO_HUB
-  editorial/hubFaq.ts            # Hub FAQ dataset
-  editorial/homeData.ts          # Recent publications aggregation
-  editorial/articleService.ts    # Fetch layer for editorial posts
-  editorial/registry.generated.ts # GENERATED — NEVER EDIT BY HAND
+  editorial/hubFaq.ts            # Dataset de FAQ dos hubs
+  editorial/articleService.ts    # Camada de fetch e resolução de artigos
+  editorial/registry.generated.ts # GENERATED — NUNCA EDITAR MANUALMENTE
 ```
 
 ---
 
-## 3. Strict Rules & Guardrails
+## 5. Regras Inegociáveis & Quality Gates de CI
 
-### Strict Architecture Rules
-* **No `/drafts` Routes & Middleware Scope:** The legacy draft review route `/drafts` remains strictly deprecated. The `src/middleware.ts` exists exclusively for Edge routing of HTTP 410 Gone on pruned legacy URLs (`PRUNED_ARTICLE_SLUGS`). Do not introduce route-level auth, redirects, or complex rewriting logic in middleware.
-* **Native Primitives Over Heavy UI Libraries:** Do not install or use `react-slick`, `slick-carousel`, or `@radix-ui/react-accordion`. Use native CSS Tailwind scroll-snap for carousels and native HTML `<details>`/`<summary>` for accordions and FAQs.
-* **Volatile File Hygiene (`next-env.d.ts`):** Next.js 16 often touches `next-env.d.ts` during local test/dev execution. Always run `git checkout next-env.d.ts` before git release merges to prevent `--ff-only` conflicts.
+### Guardrails Estritos:
+1. **Zero Rota de Drafts na UI & Escopo Estrito de Middleware:** A rota legada `/drafts` permanece descontinuada. `src/middleware.ts` opera exclusivamente para emissão de HTTP 410 Gone nas URLs de `PRUNED_ARTICLE_SLUGS`.
+2. **Zero Dependências Pesadas de UI:** Proibido instalar `react-slick`, `slick-carousel` ou `@radix-ui/react-accordion`. Carrosséis usam CSS nativo Tailwind (`overflow-x-auto snap-x`) e FAQs usam HTML nativo `<details>`/`<summary>`.
+3. **Registro Gerado (`registry.generated.ts`):** Nunca edite manualmente. Use sempre `npm run blog:sync`.
+4. **Higiene de Arquivos Voláteis (`next-env.d.ts`):** O Next.js frequentemente reescreve caminhos de tipos em `next-env.d.ts`. Antes de commits de release, execute `git checkout next-env.d.ts`.
 
-### ⚠️ Generated Registry — DO NOT HAND-EDIT
-`src/lib/editorial/registry.generated.ts` is strictly generated by `npm run blog:sync`.
-* CI runs `npm run blog:sync -- --check` and will **fail** if this file is manually edited.
-* If you edit article contents or manifests, always regenerate:
-  ```bash
-  npm run blog:sync
-  ```
-
-### Design Intentionality (Anti-AI Clichés)
-Follow the principles from `frontend-design`:
-* Do **NOT** use default AI styling: warm-cream backgrounds (`#F4F1EA`), terracotta buttons, identical rounded cards with faint gray shadows, or unnecessary uppercase eyebrow badges.
-* Ensure clear hierarchy, distinct typography, accessible contrast, and deliberate spacing.
-
----
-
-## 4. Quality Gate Protocol
-
-Before submitting or committing any change, run the quality gates:
-
+### Comandos de Validação de CI:
 ```bash
-# Full verification shortcut:
-npm run verify
-
-# When modifying articles or editorial registries:
-npm run blog:sync -- --check
-npm run blog:validate
+npm run typecheck              # Checagem estrita de tipos TypeScript
+npm run lint                   # ESLint
+npm test                       # Vitest (58 suítes / 330+ testes)
+npm run blog:sync -- --check   # Integridade do registro estático gerado
+npm run blog:validate          # Validação de manifestos e linter anti-IA
+npm run validate:links         # Validação de links internos (zero 404s)
+npm run validate:redirects     # Validação de redirecionamentos (zero chains/loops)
 ```
-
-All commits must follow **Conventional Commits** (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`).
+*(Atalho geral: `npm run verify` roda typecheck + lint + validate:links + validate:redirects + test).*
