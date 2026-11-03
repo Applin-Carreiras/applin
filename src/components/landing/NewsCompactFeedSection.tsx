@@ -144,7 +144,7 @@ export default function NewsCompactFeedSection({ articles }: NewsCompactFeedProp
                   <Link
                     href={getBlogPostUrl(article)}
                     className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-primary hover:underline"
-                    aria-label={`Ler matéria completa: ${article.title}`}
+                    aria-label={`Ler matéria: ${article.title}`}
                   >
                     Ler matéria
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />

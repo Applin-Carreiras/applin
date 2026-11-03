@@ -186,7 +186,7 @@ export default function EditorialHeroFaixa({
                     <Link
                       href={getBlogPostUrl(article)}
                       className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-primary hover:underline"
-                      aria-label={`Ler matéria: ${article.title}`}
+                      aria-label={`Ler artigo: ${article.title}`}
                     >
                       Ler artigo
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
