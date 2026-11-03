@@ -2580,8 +2580,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-profissionais-acima-de-50-anos",
         "primaryTopicId": "curriculo-profissional",
         "status": "published",
-        "title": "Currículo para Profissionais Acima de 50 Anos: Como Valorizar sua Trajetória",
-        "seoTitle": "Currículo para Profissionais Acima de 50 Anos: Como Valorizar sua Trajetória",
+        "title": "Currículo para Mais de 50 Anos: Modelo Pronto e Dicas",
+        "seoTitle": "Currículo para Mais de 50 Anos: Modelo Pronto e Dicas",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQAAkABUB8JYwC7AEDrMm4eAD+Tm5w+K3KnH/CNuTACzoAxhf2diKfjNTDPX/sRo5iYb3jhh3MKAdCzI3y2s5NAOYOHSvw6aZNAAAA",
@@ -2589,8 +2589,8 @@ export const BLOG_ARTICLES = [
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-profissionais-acima-de-50-anos/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-profissionais-acima-de-50-anos/cover-square.webp"
         },
-        "description": "Dicas práticas de currículo para profissionais seniores e 50+. Aprenda a destacar maturidade, atualização contínua e sintetizar trajetórias longas com relevância.",
-        "excerpt": "Um guia prático para profissionais 50+ organizarem experiência, atualização e trajetória sem apagar a carreira nem transformar idade em problema.",
+        "description": "Aprenda a fazer um currículo para profissionais acima de 50 anos. Veja modelo funcional pronto, como colocar a idade e blindar seu CV contra filtros ATS.",
+        "excerpt": "Modelo pronto e guia prático de currículo para profissionais acima de 50 anos: formato funcional, blindagem contra etarismo em ATS e valorização da trajetória.",
         "category": "Profissionais 50+",
         "cluster": "profissionais-50-plus",
         "searchIntent": "informational",
@@ -2610,7 +2610,9 @@ export const BLOG_ARTICLES = [
           "targetMarket": "BR"
         },
         "commercialTarget": "/",
-        "recommendedOn": [],
+        "recommendedOn": [
+          "/"
+        ],
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
           "long-experience-resume",
@@ -2618,10 +2620,10 @@ export const BLOG_ARTICLES = [
           "career-gap-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:35.505Z",
+        "updatedAt": "2026-11-03T17:36:18.241Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Em um currículo para profissionais acima de 50 anos, destaque suas competências atuais e experiências mais recentes (últimos 10-15 anos). Priorize o que é relevante para a vaga atual. Não é necessário omitir a idade, mas foque em mostrar atualização constante através de cursos recentes e domínio de novas ferramentas. A sua maturidade e estabilidade são grandes diferenciais.",
+        "heroAnswer": "O currículo para profissionais acima de 50 anos deve focar nos últimos 10 a 15 anos de trajetória em formato híbrido ou funcional, destacando resultados comprovados e cursos recentes. Nunca inclua data de nascimento ou CPF por segurança, priorizando competências atuais que blindem sua candidatura contra filtros etaristas de sistemas ATS.",
         "tags": [
           "currículo para profissionais acima de 50 anos",
           "recolocação 50+",
@@ -2640,36 +2642,24 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Não. O currículo não precisa destacar idade, data de nascimento ou documentos pessoais, mas também não deve alterar datas ou omitir fatos de forma enganosa. Foque nas experiências e competências relevantes para a vaga.",
-            "question": "Preciso esconder minha idade no currículo?"
+            "answer": "Sim, é a prática recomendada. Nunca inclua data de nascimento, idade em números ou número de CPF no currículo. O selecionador deve avaliar suas competências técnicas e realizações profissionais, e a data exata de nascimento só é necessária no momento da contratação formal para o registro no eSocial.",
+            "question": "Preciso esconder minha idade ou data de nascimento no currículo?"
           },
           {
-            "answer": "Uma página pode funcionar quando a trajetória é concentrada. Duas páginas são aceitáveis para profissionais experientes, desde que cada informação ajude a vaga e o texto continue fácil de ler.",
-            "question": "Currículo depois dos 50 deve ter uma ou duas páginas?"
+            "answer": "O formato funcional ou híbrido é o ideal. Em vez de uma longa lista cronológica que gera um documento de muitas páginas, coloque um resumo forte de qualificações no topo, destaque suas principais realizações operacionais e detalhe apenas as experiências dos últimos 10 a 15 anos, resumindo o passado remoto em um parágrafo consolidado.",
+            "question": "Qual o melhor formato de currículo para quem tem mais de 20 anos de carreira?"
           },
           {
-            "answer": "Coloque detalhes das experiências recentes e relevantes. Experiências antigas podem ficar resumidas em uma seção curta quando ajudam a mostrar carreira, especialidade ou progressão.",
-            "question": "Devo colocar experiências muito antigas?"
+            "answer": "O limite ideal é de até 2 páginas. Uma página é excelente para transições focadas, e duas páginas atendem com precisão trajetórias consolidadas com muitas realizações, desde que o texto seja direto, sem floreios e com layout limpo em coluna única.",
+            "question": "Currículo depois dos 50 anos deve ter uma ou duas páginas?"
           },
           {
-            "answer": "Inclua cursos recentes, sistemas, ferramentas, processos, tecnologias, normas ou rotinas atuais que você realmente usa ou estudou. Evite frases genéricas como atualizado com o mercado sem evidência.",
-            "question": "Como mostrar que estou atualizado?"
+            "answer": "Plataformas como Gupy e Kenoby buscam substantivos técnicos, ferramentas dominadas e competências específicas exigidas no anúncio da vaga. Para ser bem pontuado, inclua os termos exatos do anúncio e cite cursos de atualização feitos nos últimos 2 anos.",
+            "question": "Como os robôs ATS avaliam currículos de profissionais maduros?"
           },
           {
-            "answer": "Não. Liste apenas os cursos com aderência direta à vaga e os que comprovam competências exigidas no anúncio. Cursos genéricos, muito antigos ou sem relação com a função ocupam espaço e diluem o que importa. Se você tem muitos certificados, selecione de 5 a 8 e mantenha os demais disponíveis no LinkedIn para consulta.",
-            "question": "Devo listar todos os cursos que já fiz no currículo?"
-          },
-          {
-            "answer": "Nesse caso, a seção de qualificações sobe para logo depois do objetivo ou resumo, antes da experiência. Ela passa a ser sua prova de competência. Inclua cursos técnicos, bootcamps, certificações online com carga horária e projetos práticos entregues, sempre com instituição e ano.",
-            "question": "Onde colocar cursos no currículo quando não tenho experiência profissional?"
-          },
-          {
-            "answer": "Sim, sempre que possível. Carga horária, instituição e ano de conclusão dão credibilidade e ajudam o recrutador a comparar candidatos. Um curso de 40 horas na Fundação Bradesco tem peso diferente de um curso de 4 horas sem certificado. Para certificações regulamentadas, informe também o número do registro quando aplicável.",
-            "question": "Preciso colocar carga horária e instituição em cada curso?"
-          },
-          {
-            "answer": "Plataformas como Gupy, Kenoby e Catho fazem parsing do texto e buscam palavras-chave exatas. Por isso, evite imagens, tabelas e colunas na seção de cursos. Use títulos padronizados como 'Formação Complementar' ou 'Cursos e Certificações' e escreva o nome do curso como aparece no anúncio da vaga.",
-            "question": "Como o ATS lê a seção de cursos e qualificações?"
+            "answer": "Crie uma seção dedicada de 'Cursos Recentes e Atualização', inserindo capacitações com ano, instituição e carga horária (como ferramentas digitais, normas regulamentadoras NR-10/NR-35 ou cursos de gestão). Isso comprova adaptação e aprendizado contínuo.",
+            "question": "Como demonstrar atualização profissional no currículo?"
           }
         ],
         "sources": [
@@ -3415,8 +3405,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-colocar-trabalho-autonomo-no-curriculo",
         "primaryTopicId": "trabalho-autonomo",
         "status": "published",
-        "title": "Como Colocar Trabalho Autônomo e Bicos no Currículo Sem Erro",
-        "seoTitle": "Como Colocar Trabalho Autônomo e Bicos no Currículo Sem Erro",
+        "title": "Como Colocar Trabalho Autônomo e Bicos no Currículo",
+        "seoTitle": "Como Colocar Trabalho Autônomo e Bicos no Currículo",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkABUB8JZgCdAEC1zbq50AA/vFsGG4+CyCXpw0V4smLf5MOe7pEXlyEAh3Cxs0EfEldNqtBVAAA",
@@ -3424,8 +3414,8 @@ export const BLOG_ARTICLES = [
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-autonomo-no-curriculo/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-autonomo-no-curriculo/cover-square.webp"
         },
-        "description": "Aprenda a valorizar trabalhos autônomos, projetos freelancers e bicos no currículo. Dicas práticas para transformar informalidade em experiência profissional comprovada.",
-        "excerpt": "Um guia para transformar atuação por conta própria em experiência profissional clara, sem fingir vínculo CLT ou inventar dados.",
+        "description": "Aprenda como colocar trabalho autônomo, bicos e MEI no currículo. Veja modelos prontos de frases e como passar na triagem de vagas formais sem vínculo CLT.",
+        "excerpt": "Aprenda a colocar trabalho autônomo, bicos e atuação por conta própria no currículo com modelos prontos e termos profissionais aceitos por sistemas ATS.",
         "category": "Experiência profissional",
         "cluster": "experiencia-informal-autonomo",
         "searchIntent": "informational",
@@ -3447,7 +3437,9 @@ export const BLOG_ARTICLES = [
           "targetMarket": "BR"
         },
         "commercialTarget": "/",
-        "recommendedOn": [],
+        "recommendedOn": [
+          "/"
+        ],
         "persona": "autonomo",
         "relatedArticleIds": [
           "career-gap-resume",
@@ -3455,10 +3447,10 @@ export const BLOG_ARTICLES = [
           "return-to-work-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:32.711Z",
+        "updatedAt": "2026-11-03T17:36:18.241Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para colocar trabalho autônomo no currículo, cite sua função na experiência profissional com a identificação '(Autônomo)' ou '(PJ/MEI)'. Descreva seus principais clientes atendidos, projetos entregues e resultados mensuráveis, destacando habilidades de autogestão e negociação que comprovam sua competência na triagem ATS.",
+        "heroAnswer": "Para colocar trabalho autônomo e bicos no currículo de forma profissional, registre a atividade na seção de Experiência Profissional identificando o cargo autônomo, período e rotinas reais. Detalhe tipos de clientes atendidos e ferramentas utilizadas, demonstrando responsabilidade prática sem forçar um vínculo formal de emprego.",
         "tags": [
           "trabalho autônomo",
           "MEI no currículo",
@@ -3477,44 +3469,24 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Sim, quando a atividade foi real e relevante para a vaga. Use um título claro, informe período, serviços prestados e contexto de clientes sem fingir vínculo formal.",
-            "question": "Posso colocar trabalho autônomo em experiência profissional?"
+            "answer": "Sim. A experiência prática autônoma é totalmente válida e deve ser informada em 'Experiência Profissional'. Use um título formal (ex: 'Eletricista Autônomo' ou 'Técnico de Manutenção Independente'), informe o período de atuação e descreva as principais atividades e tipos de clientes atendidos.",
+            "question": "Posso colocar trabalho autônomo na seção de experiência profissional?"
           },
           {
-            "answer": "Não. MEI é uma forma de formalização para pequeno empresário individual, mas a experiência pode ser válida mesmo sem CNPJ, desde que descrita com verdade.",
-            "question": "Preciso ser MEI para colocar trabalho autônomo no currículo?"
+            "answer": "Não. A atuação autônoma é reconhecida pelo trabalho realizado na prática, mesmo sem formalização jurídica de MEI. O mais importante é detalhar os serviços executados com seriedade e demonstrar domínio técnico nas ferramentas da profissão.",
+            "question": "Preciso ter MEI ou CNPJ para colocar trabalho autônomo no currículo?"
           },
           {
-            "answer": "Prefira tipos de clientes, como residências, pequenos comércios ou oficinas. Só cite nomes quando houver autorização e quando isso realmente ajudar a vaga.",
-            "question": "Posso citar clientes no currículo?"
+            "answer": "Para passar pelo leitor do ATS, preencha o campo de empresa com termos claros como 'Prestador de Serviço Autônomo' ou 'Atuação Autônoma'. No cargo, use a nomenclatura exata da vaga concorrida para garantir correspondência no filtro automático.",
+            "question": "Como o robô ATS da Gupy lê a experiência autônoma?"
           },
           {
-            "answer": "Use referências autorizadas, portfólio, fotos de serviço quando cabível, notas, contratos, mensagens profissionais ou explicação técnica consistente do trabalho realizado.",
-            "question": "Como provar trabalho autônomo em entrevista?"
+            "answer": "Agrupe serviços esporádicos sob uma ocupação profissional estruturada, como 'Prestação de Serviços Operacionais Autônomos' ou 'Apoio Comercial Independente', informando os meses ou anos de atuação e as rotinas desempenhadas.",
+            "question": "Como colocar bicos no currículo sem parecer desorganizado?"
           },
           {
-            "answer": "Sim. Quando a plataforma exigir o campo empresa, use uma identificação clara, como Profissional autônomo ou Prestador independente. Isso ajuda o recrutador e alguns sistemas a interpretar a experiência corretamente.",
-            "question": "O ATS aceita experiência autônoma?"
-          },
-          {
-            "answer": "Foque na contribuição que pode dar à empresa, citando a área de atuação e o diferencial prático que a experiência autônoma trouxe. Não se desculpe pela transição.",
-            "question": "Como escrever o objetivo profissional ao sair do autônomo para CLT?"
-          },
-          {
-            "answer": "Pode, quando os bicos têm relação com a vaga ou demonstram responsabilidade útil. Informe tipo de serviço, período, frequência e contexto, sem transformar em emprego formal.",
-            "question": "Posso colocar bicos no currículo?"
-          },
-          {
-            "answer": "Use uma entrada clara, como Trabalho informal em vendas ou Apoio em comércio familiar, com período aproximado, atividades e referência quando houver autorização.",
-            "question": "Como colocar experiência sem carteira assinada?"
-          },
-          {
-            "answer": "Nem sempre no envio inicial, mas é bom preparar referências, fotos de serviço, mensagens profissionais, recibos ou explicação detalhada caso a empresa pergunte.",
-            "question": "Preciso provar trabalho informal?"
-          },
-          {
-            "answer": "Não necessariamente. Trabalho informal foca na ausência de registro ou formalização; trabalho autônomo foca na atuação independente por conta própria. Às vezes eles se sobrepõem, mas a descrição deve ser precisa.",
-            "question": "Trabalho informal é igual a trabalho autônomo?"
+            "answer": "Apresente referências de clientes habituais que autorizaram contato, fotos do serviço realizado quando cabível, recibos ou explique com riqueza de detalhes técnicos o método e as ferramentas que você utilizava no dia a dia.",
+            "question": "Como comprovar trabalho autônomo durante a entrevista?"
           }
         ],
         "sources": [
