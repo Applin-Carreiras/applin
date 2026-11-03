@@ -171,12 +171,19 @@ async function listArticlesFromDynamoDirect() {
     const { getArticleFromDynamo, isDynamoConfigured } = await import('../src/lib/db/dynamo.ts');
     if (!isDynamoConfigured()) return [];
 
+    const { listArticlesFromDynamo } = await import('../src/lib/db/dynamo.ts');
     const currentRaw = await readCurrentOutput();
     const currentSlugs = new Set();
     if (currentRaw) {
       const matches = currentRaw.matchAll(/"slug":\s*"([^"]+)"/g);
       for (const m of matches) currentSlugs.add(m[1]);
     }
+    try {
+      const liveList = await listArticlesFromDynamo({ status: 'published', limit: 200 });
+      for (const item of liveList) {
+        if (item.slug) currentSlugs.add(item.slug);
+      }
+    } catch {}
 
     if (currentSlugs.size === 0) return [];
 
