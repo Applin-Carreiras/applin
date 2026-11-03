@@ -50,7 +50,7 @@ flowchart TD
 
 ## 📋 3. Execução Passo a Passo
 
-### Etapa 1: Consulta ao Backlog no Notion & Checagem Anti-Canibalização
+### Etapa 1: Consulta ao Backlog no Notion, Validação de Palavra e Anti-Canibalização
 * **Database do Notion:** `cc159d98-f5a4-4980-854d-3649297a3c04` ("Controle Editorial — Plano de 50 Artigos").
 * **Consulta via MCP Notion:**
   ```json
@@ -60,6 +60,17 @@ flowchart TD
     Arguments={
       "query": "termo ou número do artigo",
       "filter": { "value": "page", "property": "object" }
+    }
+  )
+  ```
+* **Validação de Demanda Real via OpenSEO (MCP `openseo`):**
+  ```json
+  call_mcp_tool(
+    ServerName="openseo",
+    ToolName="research_keywords",
+    Arguments={
+      "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340",
+      "query": "palavra-chave primária"
     }
   )
   ```
@@ -76,14 +87,26 @@ flowchart TD
 
 ---
 
-### Etapa 2: Pesquisa de Concorrentes via Web e Análise de Gaps
-Execute uma busca na web pela palavra-chave principal ou acione um subagente `research` / `browser` para examinar os top 3 resultados do Google.
+### Etapa 2: Pesquisa de Concorrentes na SERP (OpenSEO) e Análise de Gaps
+Em vez de depender apenas de busca manual, use o MCP do OpenSEO para extrair o Top 10 da SERP e identificar lacunas dos concorrentes:
+
+```json
+call_mcp_tool(
+  ServerName="openseo",
+  ToolName="get_serp_results",
+  Arguments={
+    "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340",
+    "query": "palavra-chave primária"
+  }
+)
+```
 
 **O que mapear nos concorrentes:**
 1. O que eles cobrem bem (estrutura padrão, definições básicas).
 2. **O que eles NÃO escreveram (Gaps Críticos)**:
    - Falta de exemplos para cargos operacionais, chão de fábrica, transporte, atendimento ou serviços (CBO).
    - Como os algoritmos ATS (Gupy, Kenoby, Workable) realmente pontuam o texto (substantivos e ferramentas técnicas vs adjetivos de autoavaliação).
+   - Scripts de abordagem direta e envio de currículo por WhatsApp prontos para copiar e colar.
    - Scripts de entrevista comportamental (Método STAR) sem números fictícios.
    - Normas técnicas e regulatórias do mercado brasileiro (NR-10, NR-12, NR-35, CLT).
 
@@ -209,17 +232,31 @@ npm run lint
    )
    ```
 
+3. **Inspeção de URL e Envio IndexNow via OpenSEO (MCP `openseo`):**
+   ```json
+   call_mcp_tool(
+     ServerName="openseo",
+     ToolName="inspect_urls",
+     Arguments={
+       "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340",
+       "urls": ["https://applin.com.br/blog/<slug-do-artigo>"]
+     }
+   )
+   ```
+
 ---
 
 ## 🎯 4. Matriz de Comandos da Esteira Editorial
 
-| Ação | Comando CLI |
+| Ação | Comando CLI / MCP |
 |---|---|
 | Puxar credenciais da AWS/Vercel | `npx --yes vercel env pull .env.local --yes --environment=production` |
 | Listar artigos do acervo DynamoDB | `npm run blog:list -- --status published --limit 20` |
+| Pesquisar palavra e concorrência na SERP | `call_mcp_tool(ServerName="openseo", ToolName="research_keywords" \| "get_serp_results", ...)` |
 | Upload e conversão WebP de capa | `npm run blog:upload-cover -- --slug <slug> --file <arquivo> --alt "<alt>"` |
 | Salvar e publicar artigo no DynamoDB | `npm run blog:save -- <payload.json> --publish` |
 | Regenerar registro local de fallback | `npm run blog:sync` |
 | Validação completa de CI | `npm run blog:sync -- --check && npm run blog:validate && npm test` |
 | Deploy direto em produção | `npx --yes vercel deploy --prod` |
 | Submissão ao Google Search Console | `call_mcp_tool(ServerName="gsc", ToolName="submit_url", ...)` |
+| Auditoria e Inspeção de URL | `call_mcp_tool(ServerName="openseo", ToolName="inspect_urls", ...)` |

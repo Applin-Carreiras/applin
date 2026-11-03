@@ -239,3 +239,104 @@ call_mcp_tool(
 Assim que a pauta for validada e filtrada contra canibalização:
 1. Registre o novo card no Notion Database `cc159d98-f5a4-4980-854d-3649297a3c04` com `Status: Backlog` e `Prioridade atual: A — agora`.
 2. Acione o **`/applin-editorial-pipeline`** para criar o rascunho com o briefing aprofundado, gerar a capa, gravar no DynamoDB e publicar.
+
+---
+
+## 6. OpenSEO MCP — Inteligência de Mercado, Auditoria Técnica & AI Visibility
+
+O **OpenSEO MCP** (`ServerName="openseo"`) atua como a ferramenta de mercado aberto do Applin, cobrindo o que o Google Search Console interno não enxerga (dados competitivos externos, auditoria completa de rastreamento e presença em IAs generativas).
+
+* **Project ID Configurado:** `13b13e68-b7b0-47cf-9a4f-282a32542340` (Applin)
+* **Memória Compartilhada / Contexto:** Já sincronizado com a Tese de Negócio UFAPE, persona madura/operacional, concorrentes (Maturi, Catho, Gupy, Zety) e páginas centrais.
+
+### 6.1 Pesquisa de Palavras-Chave e Raio-X da SERP
+Antes de escrever um artigo ou ao planejar pautas no Notion, utilize o OpenSEO para mapear volumes reais e a estrutura dos líderes da busca:
+
+```json
+// 1. Pesquisar volume, intenção e palavras-chave relacionadas
+call_mcp_tool(
+  ServerName="openseo",
+  ToolName="research_keywords",
+  Arguments={
+    "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340",
+    "query": "curriculo para profissional maduro"
+  }
+)
+
+// 2. Extrair o Top 10 da SERP com títulos, descrições e URLs concorrentes
+call_mcp_tool(
+  ServerName="openseo",
+  ToolName="get_serp_results",
+  Arguments={
+    "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340",
+    "query": "como colocar trabalho autonomo no curriculo"
+  }
+)
+
+// 3. Mapear concorrentes orgânicos diretos
+call_mcp_tool(
+  ServerName="openseo",
+  ToolName="find_serp_competitors",
+  Arguments={
+    "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340"
+  }
+)
+```
+
+### 6.2 AI Visibility & GEO (Generative Engine Optimization)
+O tráfego de busca está evoluindo para mecanismos de IA (SearchGPT, ChatGPT, Perplexity, Google AI Overviews). O OpenSEO monitora se o Applin é referenciado nessas respostas:
+
+```json
+// 1. Pesquisar prompts e tópicos onde IAs respondem dúvidas de carreira
+call_mcp_tool(
+  ServerName="openseo",
+  ToolName="research_ai_visibility_prompts",
+  Arguments={
+    "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340",
+    "topic": "como mandar curriculo por whatsapp para vagas operacionais"
+  }
+)
+
+// 2. Consultar se o domínio applin.com.br aparece como fonte citada
+call_mcp_tool(
+  ServerName="openseo",
+  ToolName="get_ai_visibility_sources",
+  Arguments={
+    "trackerId": "<tracker_id_retornado>"
+  }
+)
+```
+
+### 6.3 Auditoria Técnica Contínua de Qualidade do Portal (Site Audit)
+Para auditar a saúde de rastreabilidade, links quebrados (404), problemas de renderização e canibalizações:
+
+```json
+// 1. Disparar auditoria completa do portal Applin
+call_mcp_tool(
+  ServerName="openseo",
+  ToolName="run_site_audit",
+  Arguments={
+    "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340"
+  }
+)
+
+// 2. Consultar problemas detectados (erros críticos, avisos de SEO)
+call_mcp_tool(
+  ServerName="openseo",
+  ToolName="get_audit_issues",
+  Arguments={
+    "auditId": "<audit_id_retornado>"
+  }
+)
+
+// 3. Inspecionar URL recém-publicada na esteira editorial
+call_mcp_tool(
+  ServerName="openseo",
+  ToolName="inspect_urls",
+  Arguments={
+    "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340",
+    "urls": ["https://applin.com.br/blog/artigo-recem-publicado"]
+  }
+)
+```
+
