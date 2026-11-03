@@ -54,7 +54,10 @@ npm run blog:list -- --status archived
 # 2. Processamento e upload de capa WebP 16:9 e 1:1 para o S3
 npm run blog:upload-cover -- --slug <slug-do-artigo> --image <caminho/arquivo.png>
 
-# 3. Promoção e publicação atômica
+# 3. Salvar e publicar artigo completo (AST Blocks) no DynamoDB
+npm run blog:save -- <caminho-do-json> --publish --reviewer "Genildo Burgos"
+
+# 4. Promoção e publicação atômica
 npm run blog:publish -- --slug <slug-do-artigo>
 
 # 4. Sincronização do registro local de fallback

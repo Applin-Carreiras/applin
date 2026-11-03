@@ -23,6 +23,7 @@
     "validate:redirects": "node scripts/validate-redirects.mjs",
     "validate:links": "node scripts/validate-internal-links.mjs",
     "blog:list": "node ./scripts/editorial-list.mjs",
+    "blog:save": "node ./scripts/editorial-save-article.mjs",
     "blog:upload-cover": "node ./scripts/editorial-upload-cover.mjs",
     "blog:publish": "node ./scripts/editorial-publish.mjs",
     "seo:reindex": "node ./scripts/seo-reindex.mjs"
