@@ -223,7 +223,7 @@ export default function StartHereSection() {
                   <Link
                     href={`/blog/${guide.slug}`}
                     className="inline-flex min-h-[44px] items-center gap-1.5 font-bold text-primary transition-colors group-hover:text-primary/80"
-                    aria-label={`Acessar guia: ${guide.title}`}
+                    aria-label={`Acessar guia prático: ${guide.title}`}
                   >
                     Acessar guia prático
                     <ArrowRight className="size-3.5" aria-hidden="true" />

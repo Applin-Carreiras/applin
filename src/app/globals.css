@@ -94,8 +94,8 @@
   --card-foreground: var(--text-primary);
   --popover: var(--surface);
   --popover-foreground: var(--text-primary);
-  --primary: #d99a00;
-  --primary-foreground: #111827;
+  --primary: #78350f;
+  --primary-foreground: #ffffff;
   --brand: var(--primary);
   --brand-foreground: var(--primary-foreground);
   --secondary: #f3ebd7;

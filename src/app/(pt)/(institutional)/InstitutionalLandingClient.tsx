@@ -1,4 +1,4 @@
-"use client";
+
 
 import EditorialHeroFaixa from "@/components/landing/EditorialHeroFaixa";
 import QuickShortcutsBar from "@/components/landing/QuickShortcutsBar";
