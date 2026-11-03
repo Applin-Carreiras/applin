@@ -188,3 +188,54 @@ node .agents/skills/applin-seo-growth/scripts/page-signals.mjs --url https://app
 # Verifica integridade de links e sitemaps
 node .agents/skills/applin-seo-growth/scripts/hreflang-check.mjs --file <pages.json>
 ```
+
+
+---
+
+## 5. Protocolo de Descoberta Evergreen & Benchmark Internacional
+
+Quando o objetivo for **descobrir novas ideias ricas e perenes (evergreen)** de conteúdo, minerar dados no Google Search Console ou buscar referências em concorrentes internacionais para alimentar o Notion, siga este protocolo:
+
+### 5.1 O Filtro Canônico da Persona (Tese de Negócio UFAPE / Sequoia)
+> 📄 Documento de referência: `.agents/skills/applin-seo-growth/references/business-problem-thesis.md`
+
+Toda ideia de conteúdo deve atender à **massa de trabalhadores maduros (45-65 anos), operacionais e informais brasileiros**:
+* **Dores Centrais:** Filtro etarista de robôs ATS, incapacidade de traduzir "bicos" em experiência no currículo e bloqueio na abordagem por WhatsApp.
+* **Ponto Cego do Mercado:** Grandes players (como a Maturi) focam exclusivamente em B2B multinacional e cargos executivos de escritório. O Applin atende os 59M de maduros e 39M de informais de ofícios práticos que usam apenas o smartphone.
+
+### 5.2 Mineração de Pautas via Concorrentes Internacionais ("Tropicalização")
+Portais de carreira nos EUA e Europa (AARP Work & Jobs, Indeed Career Guide, Zety US, Jobscan, Ladders) possuem bibliotecas ricas de conteúdo evergreen sobre longevidade e transição, mas são 100% voltados ao mercado anglo-saxão.
+
+**Como fazer a tropicalização:**
+1. **Identificar o Padrão Internacional:** Localizar frameworks fortes lá fora (ex.: *"Functional resume for older workers"*, *"How to list gig work on a resume"*, *"Overcoming ageism in applicant tracking systems"*, *"Salary negotiation scripts"*).
+2. **Converter para a Realidade Fática Brasileira:**
+   * Substituir plataformas americanas por ATS locais (Gupy, Kenoby, Senior, Catho).
+   * Incorporar normas oficiais do Brasil: Classificação Brasileira de Ocupações (CBO), Ministério do Trabalho (MTE), CLT e Normas Regulamentadoras (NR-10, NR-12, NR-35).
+   * **Adicionar o componente WhatsApp:** Inserir mensagens e modelos prontos de abordagem direta no WhatsApp (canal onde 40% das oportunidades operacionais acontecem no Brasil).
+
+### 5.3 Mineração de Pautas via GSC MCP
+Utilize o Search Console para encontrar termos em que o Google já vê autoridade no Applin:
+```json
+// 1. Oportunidades de alto volume com posições 8 a 20 (Quick Wins)
+call_mcp_tool(
+  ServerName="gsc",
+  ToolName="quick_wins",
+  Arguments={}
+)
+
+// 2. Gaps de conteúdo baseados em consultas reais
+call_mcp_tool(
+  ServerName="gsc",
+  ToolName="content_gaps",
+  Arguments={}
+)
+```
+* **Filtros de Ouro no GSC:**
+  - Consultas com `"whatsapp"` (*"mensagem para enviar currículo..."*).
+  - Consultas de cargos práticos (*"porteiro"*, *"eletricista"*, *"serviços gerais"*, *"cuidador"*).
+  - Consultas de recolocação e idade (*"50 anos"*, *"autônomo"*, *"bico"*, *"carteira não assinada"*).
+
+### 5.4 Do Insight ao Backlog do Notion
+Assim que a pauta for validada e filtrada contra canibalização:
+1. Registre o novo card no Notion Database `cc159d98-f5a4-4980-854d-3649297a3c04` com `Status: Backlog` e `Prioridade atual: A — agora`.
+2. Acione o **`/applin-editorial-pipeline`** para criar o rascunho com o briefing aprofundado, gerar a capa, gravar no DynamoDB e publicar.
