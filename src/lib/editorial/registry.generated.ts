@@ -2049,8 +2049,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-servicos-gerais",
         "primaryTopicId": "curriculo-para-servicos-gerais",
         "status": "published",
-        "title": "Currículo para Serviços Gerais: Modelos Prontos e O Que Colocar (Com Exemplos)",
-        "seoTitle": "Currículo para Serviços Gerais: Modelos Prontos e O Que Colocar (Com Exemplos)",
+        "title": "Modelo de Currículo para Serviços Gerais e Limpeza [Copiar]",
+        "seoTitle": "Modelo de Currículo para Serviços Gerais e Limpeza [Copiar]",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JYwAAuHoSqQA/c6CWseV04E9v0XOMHKcNgLXeHVmB5r+mVlBQAAA",
@@ -2058,7 +2058,7 @@ export const BLOG_ARTICLES = [
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/cover-square.webp"
         },
-        "description": "Veja modelos prontos de currículo para serviços gerais, limpeza e conservação. Aprenda o que colocar no objetivo, experiências e copie exemplos práticos.",
+        "description": "Copie modelos prontos de currículo para serviços gerais e auxiliar de limpeza em Word e PDF. Exemplos de objetivo, rotinas e frases para quem tem ou não experiência.",
         "excerpt": "Um guia respeitoso e prático para profissionais de serviços gerais apresentarem ambientes, rotinas e cuidados reais no currículo.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -2069,6 +2069,9 @@ export const BLOG_ARTICLES = [
           "priority": "B",
           "primaryKeyword": "currículo para serviços gerais",
           "secondaryKeywords": [
+            "currículo serviços gerais limpeza",
+            "modelo de currículo para serviços gerais",
+            "currículo auxiliar de serviços gerais",
             "currículo auxiliar de limpeza",
             "objetivo serviços gerais",
             "habilidades serviços gerais currículo",
@@ -2078,14 +2081,14 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "send-resume-by-whatsapp",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/",
+        "commercialTarget": null,
         "recommendedOn": [],
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
           "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:34.735Z",
+        "updatedAt": "2026-11-03T17:03:53.905Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "No currículo para serviços gerais, organize seu objetivo profissional voltado para limpeza, conservação ou manutenção predial. Destaque experiência com equipamentos de limpeza industrial, uso de EPIs, controle de estoque de insumos e postura proativa, facilitando a aprovação rápida na triagem de vagas operacionais.",
@@ -3548,8 +3551,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-enviar-curriculo-pelo-whatsapp",
         "primaryTopicId": "como-enviar-curriculo-pelo-whatsapp",
         "status": "published",
-        "title": "Como Enviar Currículo pelo WhatsApp: Textos Prontos para Copiar e Enviar",
-        "seoTitle": "Como Enviar Currículo pelo WhatsApp: Textos Prontos para Copiar e Enviar",
+        "title": "Como Enviar Currículo em PDF pelo WhatsApp: Textos e Modelos Prontos",
+        "seoTitle": "Como Enviar Currículo em PDF pelo WhatsApp: Textos e Modelos Prontos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABUB8JZwAAvwkSiog6gAA/szUwb6KmPfVnWCt7VD1nBQLur67RZXhQ33o71gGGuuLk9pvCDrm46d49XW3ziqgIAAA",
@@ -3557,7 +3560,7 @@ export const BLOG_ARTICLES = [
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-square.webp"
         },
-        "description": "Copie mensagens prontas para enviar seu currículo pelo WhatsApp com educação e profissionalismo. Modelos para vagas anunciadas, indicação e primeiro contato.",
+        "description": "Aprenda o passo a passo para enviar seu currículo em PDF pelo WhatsApp sem desformatar e copie mensagens prontas e educadas para vagas, indicação ou primeiro contato.",
         "excerpt": "Prepare mensagem, anexo, nome do arquivo e horário para enviar currículo pelo celular.",
         "category": "Formatação e legibilidade",
         "cluster": "formatacao-legibilidade",
@@ -3568,6 +3571,9 @@ export const BLOG_ARTICLES = [
           "priority": "B",
           "primaryKeyword": "como enviar currículo pelo WhatsApp",
           "secondaryKeywords": [
+            "como enviar currículo em pdf pelo whatsapp",
+            "como mandar currículo em pdf pelo whatsapp",
+            "como enviar curriculo em pdf pelo whatsapp",
             "como enviar curriculo pelo whatsapp",
             "como mandar curriculo pelo whatsapp",
             "texto pronto para pedir emprego por whatsapp",
@@ -3577,7 +3583,7 @@ export const BLOG_ARTICLES = [
           "parentPillarId": "send-resume-by-whatsapp",
           "targetMarket": "BR"
         },
-        "commercialTarget": "/",
+        "commercialTarget": null,
         "recommendedOn": [],
         "relatedArticleIds": [
           "alternativa-ao-canva-para-curriculo-ats",
@@ -3586,7 +3592,7 @@ export const BLOG_ARTICLES = [
           "describe-actual-job-duties"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:29.743Z",
+        "updatedAt": "2026-11-03T17:03:53.905Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo pelo WhatsApp, cumprimente o recrutador com cordialidade, indique a vaga pretendida e anexe o currículo em formato PDF com nome profissional. Escreva uma mensagem curta de três a quatro linhas e envie em horário comercial, demonstrando etiqueta e pontualidade.",
