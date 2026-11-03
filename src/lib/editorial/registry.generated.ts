@@ -1004,7 +1004,7 @@ export const BLOG_ARTICLES = [
         "slug": "como-colocar-cnh-no-curriculo",
         "primaryTopicId": "como-colocar-cnh-no-curriculo",
         "status": "published",
-        "title": "Como Colocar CNH no Currículo: Onde Informar Categoria e EAR",
+        "title": "Como Colocar CNH no Currículo: Onde Informar e Categoria",
         "seoTitle": "Como Colocar CNH no Currículo: Onde Informar e Categoria",
         "type": "article",
         "media": {
@@ -1013,8 +1013,8 @@ export const BLOG_ARTICLES = [
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/driver-resume/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/driver-resume/cover-square.webp"
         },
-        "description": "Aprenda onde e como colocar CNH no currículo com exemplos práticos. Veja quando informar categoria A, B, C, D, E e sigla EAR para se destacar.",
-        "excerpt": "Saiba exatamente onde e como colocar CNH no currículo. Confira quando informar categorias A, B, C, D, E e a sigla EAR com modelos prontos para cada profissão.",
+        "description": "Saiba como colocar CNH no currículo com tabela comparativa de categorias C, D e E, regras de EAR, exigências de exame toxicológico e normas NR-10 e NR-35.",
+        "excerpt": "Veja onde e como colocar CNH no currículo, tabela de categorias C, D e E, regras de EAR e reciclagens obrigatórias das normas NR-10 e NR-35.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
         "searchIntent": "informational",
@@ -1045,10 +1045,10 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-10-15T14:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:26.934Z",
+        "updatedAt": "2026-11-03T17:12:24.321Z",
         "readingTime": "7 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "A CNH deve ser colocada no currículo no cabeçalho ou nas informações adicionais, informando apenas a categoria (ex: CNH Categoria B) e a sigla EAR (Exerce Atividade Remunerada) quando a vaga exigir condução profissional. Para motoristas e entregadores, destaque no topo. Para vagas onde dirigir é diferencial, inclua nas informações complementares. Nunca insira o número do documento nem fotos por segurança.",
+        "heroAnswer": "Para colocar a CNH no currículo de forma estratégica, informe sua categoria e anotações como EAR no cabeçalho quando dirigir for o requisito principal da vaga. Para funções onde a condução é secundária, posicione a habilitação em Informações Adicionais, acompanhada de cursos do Contran e reciclagens válidas de NR-10 e NR-35.",
         "tags": [
           "cnh no curriculo",
           "categoria cnh",
@@ -1065,16 +1065,20 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Se a vaga exige direção (como motorista ou entregador), coloque a CNH no cabeçalho junto aos dados de contato ou em destaque no resumo. Se a habilitação for apenas desejável ou diferencial (como técnico de suporte ou representante de vendas), posicione na seção de informações adicionais ou qualificações.",
-            "question": "Onde devo colocar que tenho CNH no currículo?"
+            "answer": "Se a vaga exige direção como atividade principal (motorista, entregador), coloque a categoria da CNH logo abaixo do telefone e e-mail no cabeçalho ou no resumo profissional. Se for apenas um diferencial secundário, informe na seção de Informações Adicionais.",
+            "question": "Como colocar CNH no currículo de forma correta?"
           },
           {
-            "answer": "Não. Nunca coloque o número do registro da CNH, CPF ou RG no currículo. O recrutador só precisa saber a categoria (ex: CNH Categoria B) e se o documento está regular. Informações e números sensíveis são solicitados apenas na etapa de contratação por questões de segurança e LGPD.",
-            "question": "Preciso colocar o número da CNH no currículo?"
+            "answer": "Informe a categoria exata no cabeçalho ou resumo profissional acompanhada da sigla EAR e dos cursos do Contran, como MOPP ou Transporte Coletivo: por exemplo, 'CNH Categoria D com EAR e Curso de Passageiros atualizado'.",
+            "question": "Como colocar CNH C, D ou E no currículo?"
           },
           {
-            "answer": "EAR significa 'Exerce Atividade Remunerada'. É uma anotação obrigatória na CNH para quem dirige profissionalmente (transporte de cargas, passageiros ou entregas). Só informe EAR no currículo se ela já constar na sua habilitação emitida pelo Detran.",
+            "answer": "EAR significa Exerce Atividade Remunerada. Trata-se de uma anotação obrigatória para quem presta serviços remunerados de transporte de pessoas ou cargas, concedida após exame psicológico no Detran. Só inclua no currículo se ela já constar na sua habilitação emitida pelo Detran.",
             "question": "O que significa EAR e quando devo colocar na CNH?"
+          },
+          {
+            "answer": "Cite as certificações na seção de Cursos e Qualificações informando a data da última reciclagem bienal. Para eletricistas volantes e motoristas operacionais, ter NR-10 e NR-35 válidas somadas à CNH B ou C acelera a contratação imediata.",
+            "question": "Como destacar cursos de NR-10 e NR-35 junto com a CNH?"
           },
           {
             "answer": "Sim. Você pode informar 'CNH Categoria B (Permissão para Dirigir regular)'. Para cargos de apoio operacional ou entregadores leves, a PPD é aceita perfeitamente pela grande maioria das empresas, exceto se o anúncio exigir explicitamente habilitação definitiva.",
@@ -1607,8 +1611,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-porteiro",
         "primaryTopicId": "curriculo-para-porteiro",
         "status": "published",
-        "title": "Currículo para Porteiro: Modelo Completo, Funções e Habilidades",
-        "seoTitle": "Currículo para Porteiro: Modelo Completo, Funções e Habilidades",
+        "title": "Currículo para Porteiro: Modelo Pronto e Funções no CV",
+        "seoTitle": "Currículo para Porteiro: Modelo Pronto e Funções no CV",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoQAAkABUB8JQAAOZL55tYAAM4+Q3QYS6p24ssf9bhmN5tKwc9Kyw0G0KrhI4QPpw1VHKu6tgAAAA==",
@@ -1616,8 +1620,8 @@ export const BLOG_ARTICLES = [
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-porteiro/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-porteiro/cover-square.webp"
         },
-        "description": "Modelo pronto de currículo para porteiro e controlador de acesso. Saiba quais cursos, rotinas de portaria e habilidades destacar para ser chamado para entrevistas.",
-        "excerpt": "Diferencie portaria e controle de acesso com tarefas reais de cadastro, atendimento e ocorrências.",
+        "description": "Copie modelo pronto de currículo para porteiro e controlador de acesso. Veja como destacar CFTV, atendimento, escalas e rotinas para passar na seleção.",
+        "excerpt": "Modelo pronto de currículo para porteiro e controlador de acesso em PDF com funções de portaria, CFTV, controle de acesso e atendimento a moradores.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
         "searchIntent": "informational",
@@ -1645,10 +1649,10 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:29.479Z",
+        "updatedAt": "2026-11-03T17:12:24.321Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "No currículo para porteiro ou controlador de acesso, destaque cursos de segurança condominial, conhecimento em sistemas de CFTV, controle de entrada e saída de visitantes e atendimento telefônico. Enfatize pontualidade, discrição e experiência com livro de ocorrências para se destacar perante síndicos e empresas terceirizadas.",
+        "heroAnswer": "O currículo para porteiro deve destacar o controle de acesso de moradores e visitantes, operação de sistemas de CFTV, registro de correspondências e disciplina em escalas de revezamento. Ao estruturar seu documento, diferencie claramente a portaria da vigilância armada e salve o arquivo em PDF para envio ágil no recrutamento.",
         "tags": [
           "currículo para porteiro",
           "controlador de acesso",
@@ -1656,12 +1660,24 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Use o nome da vaga e explique as tarefas que realmente executou, sem atribuir uma função que não corresponde à experiência.",
+            "answer": "Destaque rotinas de controle de acesso de moradores e visitantes, atendimento telefônico e interfonia, recebimento de encomendas, livro de ocorrências e operação de CFTV.",
+            "question": "O que colocar no currículo de porteiro?"
+          },
+          {
+            "answer": "Embora similares, o porteiro geralmente atua em condomínios residenciais com foco no atendimento a moradores, enquanto o controlador de acesso atua em empresas, indústrias e eventos com foco rigoroso em triagem e identificação de pessoas.",
             "question": "Porteiro e controlador de acesso são o mesmo cargo?"
           },
           {
-            "answer": "Identifique o contexto e descreva as tarefas verdadeiras sem expor dados pessoais.",
-            "question": "Como escrever experiência informal?"
+            "answer": "Cite a habilidade de monitoramento preventivo de câmeras de segurança: ex: 'Monitoramento de circuito fechado de TV (CFTV) e reporte imediato de anormalidades no livro de ocorrências'.",
+            "question": "Como descrever o uso de CFTV no currículo de porteiro?"
+          },
+          {
+            "answer": "Se você tem disponibilidade para escala 12x36 diurna ou noturna, 6x1 ou finais de semana, informe claramente na seção de Informações Adicionais.",
+            "question": "Qual a melhor escala de trabalho para colocar no currículo?"
+          },
+          {
+            "answer": "Enfatize cursos de formação em portaria e controle de acesso, bom relacionamento interpessoal, pontualidade, conhecimentos básicos de informática para cadastros e cartas de recomendação.",
+            "question": "Como fazer currículo de porteiro sem experiência?"
           }
         ],
         "sources": [
@@ -2049,8 +2065,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-servicos-gerais",
         "primaryTopicId": "curriculo-para-servicos-gerais",
         "status": "published",
-        "title": "Modelo de Currículo para Serviços Gerais e Limpeza [Copiar]",
-        "seoTitle": "Modelo de Currículo para Serviços Gerais e Limpeza [Copiar]",
+        "title": "Currículo para Serviços Gerais: Modelos Prontos em PDF",
+        "seoTitle": "Currículo para Serviços Gerais: Modelos Prontos em PDF",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JYwAAuHoSqQA/c6CWseV04E9v0XOMHKcNgLXeHVmB5r+mVlBQAAA",
@@ -2058,8 +2074,8 @@ export const BLOG_ARTICLES = [
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/cover-square.webp"
         },
-        "description": "Copie modelos prontos de currículo para serviços gerais e auxiliar de limpeza em Word e PDF. Exemplos de objetivo, rotinas e frases para quem tem ou não experiência.",
-        "excerpt": "Um guia respeitoso e prático para profissionais de serviços gerais apresentarem ambientes, rotinas e cuidados reais no currículo.",
+        "description": "Copie modelos de currículo para serviços gerais e auxiliar de limpeza em PDF. Exemplos de objetivos, rotinas práticas e frases com ou sem experiência.",
+        "excerpt": "Modelos prontos de currículo para serviços gerais e auxiliar de limpeza em PDF com objetivos, rotinas reais e exemplos práticos para copiar e preencher.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
         "searchIntent": "informational",
@@ -2088,10 +2104,10 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-03T17:03:53.905Z",
+        "updatedAt": "2026-11-03T17:12:24.321Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "No currículo para serviços gerais, organize seu objetivo profissional voltado para limpeza, conservação ou manutenção predial. Destaque experiência com equipamentos de limpeza industrial, uso de EPIs, controle de estoque de insumos e postura proativa, facilitando a aprovação rápida na triagem de vagas operacionais.",
+        "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais e salve o documento em formato PDF em coluna única para garantir leitura imediata por recrutadores.",
         "tags": [
           "currículo para serviços gerais",
           "auxiliar de limpeza",
@@ -2105,20 +2121,24 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Nem sempre. Muitas vagas aproximam as funções, mas serviços gerais pode incluir apoio operacional além da limpeza. Leia a descrição da vaga e descreva as atividades que você realmente fazia.",
+            "answer": "Destaque sua pontualidade, disposição para aprender, rotinas de organização doméstica ou trabalhos informais e cursos básicos de conservação e limpeza. Use um objetivo direto como 'Auxiliar de Serviços Gerais'.",
+            "question": "Como fazer um currículo para serviços gerais sem experiência?"
+          },
+          {
+            "answer": "Coloque o cargo desejado de forma clara e objetiva, como: 'Auxiliar de Serviços Gerais — Limpeza, Conservação Predial e Apoio Operacional'.",
+            "question": "O que colocar no objetivo de currículo para serviços gerais?"
+          },
+          {
+            "answer": "O melhor formato é o PDF com texto selecionável em coluna única, sem gráficos ou tabelas complexas, pronto para ser enviado por WhatsApp ou e-mail sem desformatar.",
+            "question": "Qual o melhor formato de currículo para serviços gerais?"
+          },
+          {
+            "answer": "Nem sempre. Muitas vagas aproximam as funções, mas serviços gerais pode incluir apoio operacional além da limpeza. Leia o anúncio e descreva as rotinas que você realmente domina.",
             "question": "Serviços gerais e auxiliar de limpeza são a mesma coisa?"
           },
           {
-            "answer": "Use um objetivo direto, como Auxiliar de Serviços Gerais, Auxiliar de Limpeza e Conservação ou Apoio Operacional, conforme a vaga e sua experiência.",
-            "question": "O que colocar no objetivo para serviços gerais?"
-          },
-          {
-            "answer": "Cite ambientes atendidos, rotinas, frequência, materiais, reposição, descarte de resíduos, equipamentos usados e colaboração com equipe, sem inventar técnica ou produto específico.",
-            "question": "Como escrever experiência com limpeza no currículo?"
-          },
-          {
-            "answer": "Inclua cursos apenas se você realmente fez e se ajudam a vaga, como limpeza profissional, segurança no trabalho ou operação de equipamento específico.",
-            "question": "Precisa colocar cursos no currículo de serviços gerais?"
+            "answer": "Indique o período e descreva como 'Prestação de serviços autônomos de limpeza e conservação em residências e estabelecimentos comerciais', citando pontualidade e referências se tiver.",
+            "question": "Como descrever experiência informal de faxina ou limpeza no currículo?"
           }
         ],
         "sources": [
@@ -3551,8 +3571,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-enviar-curriculo-pelo-whatsapp",
         "primaryTopicId": "como-enviar-curriculo-pelo-whatsapp",
         "status": "published",
-        "title": "Como Enviar Currículo em PDF pelo WhatsApp: Textos e Modelos Prontos",
-        "seoTitle": "Como Enviar Currículo em PDF pelo WhatsApp: Textos e Modelos Prontos",
+        "title": "Como Enviar Currículo em PDF pelo WhatsApp: Modelos Prontos",
+        "seoTitle": "Como Enviar Currículo em PDF pelo WhatsApp: Modelos Prontos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABUB8JZwAAvwkSiog6gAA/szUwb6KmPfVnWCt7VD1nBQLur67RZXhQ33o71gGGuuLk9pvCDrm46d49XW3ziqgIAAA",
@@ -3560,8 +3580,8 @@ export const BLOG_ARTICLES = [
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-square.webp"
         },
-        "description": "Aprenda o passo a passo para enviar seu currículo em PDF pelo WhatsApp sem desformatar e copie mensagens prontas e educadas para vagas, indicação ou primeiro contato.",
-        "excerpt": "Prepare mensagem, anexo, nome do arquivo e horário para enviar currículo pelo celular.",
+        "description": "Aprenda a enviar seu currículo em PDF pelo WhatsApp no celular. Copie modelos prontos de mensagens para vagas operacionais, comércio e zeladoria sem erros.",
+        "excerpt": "Aprenda a enviar seu currículo em PDF pelo WhatsApp no celular e copie modelos prontos de mensagens para vagas operacionais, comércio e zeladoria.",
         "category": "Formatação e legibilidade",
         "cluster": "formatacao-legibilidade",
         "searchIntent": "informational",
@@ -3592,10 +3612,10 @@ export const BLOG_ARTICLES = [
           "describe-actual-job-duties"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-03T17:03:53.905Z",
+        "updatedAt": "2026-11-03T17:12:24.321Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para enviar currículo pelo WhatsApp, cumprimente o recrutador com cordialidade, indique a vaga pretendida e anexe o currículo em formato PDF com nome profissional. Escreva uma mensagem curta de três a quatro linhas e envie em horário comercial, demonstrando etiqueta e pontualidade.",
+        "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",
         "tags": [
           "como enviar currículo pelo WhatsApp",
           "mensagem para currículo",
@@ -3610,12 +3630,16 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Para mandar currículo pelo WhatsApp, cumprimente com cordialidade, identifique-se pelo nome completo, informe o cargo da vaga anunciada e mencione brevemente suas principais qualificações. Finalize anexando o arquivo em formato PDF com nome profissional e coloque-se à disposição para uma entrevista.",
-            "question": "Como mandar currículo pelo WhatsApp com texto pronto?"
+            "answer": "Abra a conversa do WhatsApp, toque no ícone de anexo (clipe de papel no Android ou sinal de '+' no iPhone), escolha a opção 'Documento', selecione o arquivo em formato PDF salvo no aparelho e envie junto com um texto de apresentação profissional.",
+            "question": "Como enviar currículo em PDF pelo WhatsApp no celular?"
           },
           {
-            "answer": "O melhor texto pronto é conciso e profissional: \"Olá, [Nome do Recrutador], tudo bem? Me chamo [Seu Nome Completo] e gostaria de me candidatar à vaga de [Cargo]. Tenho experiência em [Área/Competência] e encaminho em anexo meu currículo em formato PDF para sua avaliação. Agradeço pela atenção e permaneço à disposição!\". Evite gírias e áudios.",
+            "answer": "O melhor texto pronto é conciso e profissional: \"Olá, [Nome do Recrutador], tudo bem? Me chamo [Seu Nome Completo] e gostaria de me candidatar à vaga de [Cargo]. Tenho experiência na função e encaminho em anexo meu currículo em formato PDF para sua avaliação. Agradeço pela atenção e permaneço à disposição!\". Evite gírias e áudios.",
             "question": "Qual o melhor texto pronto para pedir emprego por WhatsApp?"
+          },
+          {
+            "answer": "Cumprimente com cordialidade, cite o cargo pretendido (como porteiro, auxiliar de limpeza, atendente ou repositor), informe sua disponibilidade de horários e anexe o arquivo em PDF com seu nome profissional.",
+            "question": "Como mandar currículo pelo WhatsApp para vagas de condomínio ou comércio?"
           },
           {
             "answer": "Não. Nunca tire fotos de papel impresso nem envie prints de tela. O WhatsApp comprime imagens, tornando o texto borrado e ilegível, além de impedir que os sistemas de recrutamento copiem suas informações. Salve e envie o currículo exclusivamente como documento em formato PDF com texto selecionável.",
@@ -3628,34 +3652,6 @@ export const BLOG_ARTICLES = [
           {
             "answer": "Aguarde de 3 a 5 dias úteis antes de qualquer contato de acompanhamento. Se não houver retorno, envie uma única mensagem curta e educada de follow-up confirmando se o material foi recebido e reafirmando sua motivação para a vaga.",
             "question": "Quanto tempo devo esperar para cobrar retorno no WhatsApp?"
-          },
-          {
-            "answer": "Para quem busca o primeiro emprego ou vaga de Jovem Aprendiz, use uma mensagem humilde e focada em potencial: \"Olá, [Nome do Recrutador], tudo bem? Me chamo [Seu Nome], tenho [Idade] anos e busco uma oportunidade de primeiro emprego na área de [Área]. Tenho dedicação, facilidade para aprender rotinas e concluí [Curso/Ensino Médio]. Segue em anexo meu currículo em PDF para sua análise. Muito obrigado pela atenção!\". Anexe sempre o arquivo em PDF com nome profissional.",
-            "question": "Qual o melhor texto pronto para pedir emprego por WhatsApp para quem não tem experiência?"
-          },
-          {
-            "answer": "O tamanho ideal para profissionais em início ou meio de carreira é de 1 página (máximo 2 páginas para trajetórias muito extensas).",
-            "question": "Qual o tamanho ideal para um currículo simples?"
-          },
-          {
-            "answer": "No mercado brasileiro, só coloque foto se a empresa exigir expressamente no anúncio da vaga. Na maioria dos casos, a foto não influencia a triagem.",
-            "question": "Devo colocar foto no currículo?"
-          },
-          {
-            "answer": "Destaque projetos acadêmicos, trabalhos voluntários, cursos online, atividades em negócio familiar e competências desenvolvidas durante seus estudos.",
-            "question": "Como colocar currículo sem experiência profissional?"
-          },
-          {
-            "answer": "Fontes sans-serif como Arial, Calibri ou Helvetica em tamanho 10 a 12 pt para corpo e 14 a 16 pt para o nome. Evite fontes decorativas.",
-            "question": "Qual fonte usar no currículo?"
-          },
-          {
-            "answer": "Prefira PDF com texto selecionável. Ele preserva a formatação em qualquer dispositivo e é lido corretamente pela maioria dos sistemas ATS.",
-            "question": "Currículo deve ser enviado em PDF ou Word?"
-          },
-          {
-            "answer": "Pesquisas de mercado indicam de 6 a 10 segundos na primeira triagem. Por isso, cargo, experiência recente e habilidades-chave precisam estar visíveis no topo.",
-            "question": "Quanto tempo o recrutador gasta lendo um currículo?"
           }
         ],
         "sources": [
