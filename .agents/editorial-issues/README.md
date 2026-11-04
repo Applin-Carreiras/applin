@@ -36,6 +36,9 @@ Implementation playbooks for the 18 editorial SEO issues under **Epic #2** (repo
 | #18 | Limpar CLUSTER_TO_HUB (chaves fantasma) | [18-limpar-cluster-to-hub.md](18-limpar-cluster-to-hub.md) |
 | #19 | Log de cluster desconhecido | [19-log-cluster-desconhecido.md](19-log-cluster-desconhecido.md) |
 | #20 | Ordenar Recentes por publishedAt | [20-ordenar-recentes-publishedat.md](20-ordenar-recentes-publishedat.md) |
+| #151 | Sprint Quick-Wins GSC (Otimização On-Page em 3 Fases) | [151-sprint-quick-wins-gsc.md](151-sprint-quick-wins-gsc.md) |
+| #153 | Sprint Expansão Evergreen (Bloco 2: 4 Novas Pautas) | [153-novas-pautas-evergreen-bloco-2.md](153-novas-pautas-evergreen-bloco-2.md) |
+| #152 | Otimização BoFu e Conversão GSC do Pilar /blog/curriculo-com-ia | [152-otimizacao-curriculo-com-ia-gsc.md](152-otimizacao-curriculo-com-ia-gsc.md) |
 
 ## Dependency order
 
