@@ -1824,85 +1824,109 @@ export const BLOG_ARTICLES = [
         "primaryTopicId": "curriculo-cuidador-de-idosos",
         "status": "published",
         "title": "Currículo para cuidador de idosos",
-        "type": "article",
+        "seoTitle": "Currículo para Cuidador de Idosos e Acompanhante: Modelo e Guia",
+        "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Modelo pronto de currículo para cuidador de idosos com experiência e cursos",
+          "coverAlt": "Modelo pronto de currículo para cuidador de idosos e acompanhante hospitalar",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-cuidador-de-idosos/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-cuidador-de-idosos/cover-square.webp"
         },
-        "description": "Apresente rotina, mobilidade, acompanhamento, formação, referências e limites de atuação no currículo de cuidador de idosos.",
-        "excerpt": "Mostre rotina, formação e referências de cuidador sem confundir cuidado cotidiano com atribuição clínica.",
+        "description": "Aprenda a fazer um currículo para cuidador de idosos e acompanhante hospitalar: rotinas de AVDs, sinais vitais, escalas 12x36, checklist e modelo pronto.",
+        "excerpt": "Aprenda a estruturar o currículo para cuidador de idosos e acompanhante hospitalar: rotinas de AVDs, sinais vitais, escalas 12x36, prevenção de quedas e modelo pronto.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
-        "searchIntent": "informational",
-        "primaryQuestion": "Como fazer um currículo para cuidador de idosos?",
+        "searchIntent": "practical",
+        "primaryQuestion": "Como fazer um currículo para cuidador de idosos e acompanhante hospitalar?",
         "editorial": {
           "source": "internal",
           "priority": "B",
-          "primaryKeyword": "currículo cuidador de idosos",
-          "secondaryKeywords": [
-            "objetivo cuidador de idosos",
-            "habilidades cuidador currículo",
-            "experiência cuidador informal",
-            "referências cuidador idosos"
-          ],
+          "primaryKeyword": "Currículo para cuidador de idosos",
+          "secondaryKeywords": [],
           "contentRole": "satellite",
-          "parentPillarId": "send-resume-by-whatsapp",
           "targetMarket": "BR"
         },
         "commercialTarget": "/",
-        "recommendedOn": [],
+        "recommendedOn": [
+          "/"
+        ],
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
           "self-employed-resume",
           "ats-resume-basics",
-          "electrician-resume",
           "doorman-access-controller-resume",
-          "truck-driver-resume",
           "receptionist-resume",
-          "production-assistant-resume",
-          "mechanic-maintenance-technician-resume",
-          "cashier-resume"
+          "mechanic-maintenance-technician-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:30.787Z",
-        "readingTime": "6 min",
+        "updatedAt": "2026-11-04T18:00:52.318Z",
+        "readingTime": "12 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo de cuidador de idosos deve apresentar as rotinas e responsabilidades que você realmente exerceu: companhia, apoio à mobilidade, alimentação, organização do dia, acompanhamento e comunicação com a família. Diferencie cuidado cotidiano de atribuições clínicas, informe cursos verdadeiros e proteja a privacidade da pessoa atendida.",
+        "heroAnswer": "Um currículo eficaz para cuidador de idosos e acompanhante hospitalar deve destacar o domínio de Atividades da Vida Diária (AVDs), monitoramento de sinais vitais, prevenção de quedas e lesões por pressão (LPP), e rigor no cumprimento de prescrições médicas. Apresente cursos de capacitação (mínimo 160 horas), histórico de escalas (12x36 ou diurno) e postura ética, transmitindo confiabilidade técnica e estabilidade emocional para famílias e instituições de saúde.",
         "tags": [
           "currículo cuidador de idosos",
-          "experiência cuidador informal",
-          "habilidades cuidador"
+          "acompanhante hospitalar",
+          "cuidador escala 12x36",
+          "home care currículo",
+          "profissoes-oficios"
         ],
         "faq": [
           {
-            "answer": "Sim, explicando o contexto e as tarefas sem revelar informações privadas.",
-            "question": "Posso colocar experiência informal?"
+            "answer": "Não. A legislação brasileira e as resoluções do Conselho Federal de Enfermagem (COFEN) delimitam que punção venosa, injeções intramusculares/subcutâneas (exceto insulina sob treinamento e autorização expressa em âmbito domiciliar conforme acordos específicos) e passagem de sondas nasoentéricas ou vesicais são atos privativos de enfermeiros e técnicos de enfermagem. O cuidador administra exclusivamente medicamentos por via oral, tópica ou inalatória prescritos formalmente.",
+            "question": "Cuidador de idosos pode aplicar medicamentos injetáveis ou passar sondas?"
           },
           {
-            "answer": "Informe a exigência da vaga e seus cursos reais; não crie certificações.",
-            "question": "Preciso ter curso?"
+            "answer": "Descreva essa vivência focando nas rotinas técnicas desempenhadas: informe o período em anos, o diagnóstico clínico do familiar (ex: paciente acamado com sequelas de AVC), as rotinas de higiene, preparo de dietas balanceadas, transferências e acompanhamento em consultas médicas. Enquadre a experiência como atuação prática supervisionada por profissionais de saúde da família.",
+            "question": "Como descrever a experiência de cuidar dos meus próprios pais no currículo?"
+          },
+          {
+            "answer": "As empresas priorizam: curso de formação presencial de cuidador de no mínimo 160 horas, curso atualizado de primeiros socorros, referências profissionais anteriores checáveis, pontualidade rigorosa e postura discreta (não utilizar celular para fins recreativos durante o período de assistência).",
+            "question": "O que as agências de home care mais exigem na contratação inicial?"
+          },
+          {
+            "answer": "Na escala CLT 12x36, o cuidador conta com salário fixo da categoria (conforme convenção coletiva regional do sindicato de empregados domésticos ou de saúde), adicional noturno, férias remuneradas, 13º salário e FGTS. O cuidador autônomo diarista cobra por diária de plantão (geralmente entre R$ 150 e R$ 280 por 12 horas, dependendo da complexidade do paciente e da região), mas deve arcar por conta própria com o INSS e sua proteção previdenciária.",
+            "question": "Qual é a diferença salarial entre o regime CLT de 12x36 e o cuidador autônomo diarista?"
+          },
+          {
+            "answer": "Sim, excelente aceitação. Muitas famílias e agências preferem cuidadores com mais de 45 ou 50 anos devido à maturidade emocional, paciência no convívio diário, estabilidade e maior serenidade para lidar com as oscilações de humor e fragilidades do idoso assistido.",
+            "question": "Profissionais acima de 50 anos têm boa aceitação no mercado de cuidadores?"
           }
         ],
         "sources": [
           {
-            "accessedAt": "2026-09-07",
-            "publisher": "Ministério do Trabalho e Emprego",
-            "title": "CBO 2002: Cuidador de idosos (5162-10)",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/livro-1-portal-cbo.pdf"
+            "accessedAt": "2026-11-04",
+            "isPrimary": true,
+            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
+            "title": "CBO 5162-10: Cuidador de Idosos e CBO 5162-20: Acompanhante de Idosos",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
           },
           {
-            "accessedAt": "2026-09-22",
-            "publisher": "Ministério da Saúde - Gov.br",
-            "title": "Atenção à Saúde da Pessoa Idosa",
-            "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-pessoa-idosa"
+            "accessedAt": "2026-11-04",
+            "isPrimary": true,
+            "publisher": "Presidência da República — Legislação Federal",
+            "title": "Estatuto da Pessoa Idosa — Lei Federal nº 10.741/2003",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10741.htm"
           },
           {
-            "accessedAt": "2026-09-07",
-            "publisher": "Indeed Brasil",
-            "title": "Como fazer currículo de cuidador de idosos",
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/como-fazer-curriculo-cuidador-idosos"
+            "accessedAt": "2026-11-04",
+            "isPrimary": false,
+            "publisher": "Ministério da Saúde - BVS",
+            "title": "Guia Prático do Cuidador de Idosos (Biblioteca Virtual em Saúde)",
+            "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_pratico_cuidador.pdf"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": false,
+            "publisher": "Conselho Federal de Enfermagem (COFEN)",
+            "title": "Pareceres Normativos sobre Competências e Cuidados do Cuidador",
+            "url": "https://www.cofen.gov.br/"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": false,
+            "publisher": "Agência Nacional de Vigilância Sanitária (ANVISA)",
+            "title": "Resolução RDC nº 502/2021 — Normas para Instituições de Longa Permanência para Idosos (ILPIs)",
+            "url": "https://www.in.gov.br/en/web/dou/-/resolucao-rdc-n-502-de-27-de-maio-de-2021-322883021"
           }
         ]
       }
