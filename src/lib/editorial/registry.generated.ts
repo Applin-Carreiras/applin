@@ -1460,6 +1460,313 @@ export const BLOG_ARTICLES = [
     }
   },
   {
+    "articleId": "condominium-superintendent-resume",
+    "translations": {
+      "pt-BR": {
+        "slug": "curriculo-para-zelador-predial",
+        "primaryTopicId": "curriculo-para-zelador-predial",
+        "status": "published",
+        "title": "Currículo para Zelador Predial: Manutenção, Rotinas e Liderança",
+        "seoTitle": "Currículo para Zelador Predial: Modelo, Rotinas e Liderança",
+        "type": "guide",
+        "media": {
+          "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
+          "coverAlt": "Modelo pronto de currículo para zelador predial com rotinas de manutenção e liderança",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-zelador-predial/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-zelador-predial/cover-square.webp"
+        },
+        "description": "Aprenda como fazer currículo para zelador predial: manutenção de bombas, barriletes, NR-10, NR-35, liderança de portaria e modelo pronto.",
+        "excerpt": "Descubra como estruturar o currículo para zelador predial: manutenção preventiva, barriletes, geradores, liderança de equipe, normas técnicas e modelo prático.",
+        "category": "Profissões e ofícios",
+        "cluster": "profissoes-oficios",
+        "searchIntent": "practical",
+        "primaryQuestion": "Como fazer um currículo para zelador predial e encarregado de condomínio?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "Currículo para Zelador Predial: Manutenção, Rotinas e Liderança",
+          "secondaryKeywords": [],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [
+          "doorman-access-controller-resume",
+          "building-maintenance-assistant-resume",
+          "send-resume-by-whatsapp",
+          "self-employed-resume",
+          "ats-resume-basics",
+          "electrician-resume"
+        ],
+        "publishedAt": "2026-11-04T18:16:47.553Z",
+        "updatedAt": "2026-11-04T18:28:08.825Z",
+        "readingTime": "14 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "O currículo para zelador predial deve comprovar domínio prático da manutenção preventiva (hidráulica, elétrica e barriletes), conformidade com normas técnicas (NR-10 e NR-35) e capacidade de liderança operacional da equipe de portaria e limpeza. Destaque o porte dos condomínios atendidos (número de torres e unidades), certificações técnicas e rotinas de fiscalização de fornecedores terceirizados.",
+        "tags": [
+          "currículo zelador predial",
+          "zelador de condomínio",
+          "manutenção preventiva predial",
+          "liderança portaria e limpeza",
+          "profissoes-oficios"
+        ],
+        "faq": [
+          {
+            "answer": "Sim, na grande maioria dos condomínios residenciais e comerciais, a maturidade é vista como um diferencial de alto valor. Síndicos e condôminos buscam no zelador atributos como serenidade emocional, estabilidade residencial, maturidade para mediar atritos de vizinhança e responsabilidade na guarda das chaves do edifício. Profissionais maduros que demonstram vitalidade, conhecimento das rotinas prediais e pontualidade têm ampla aceitação no mercado imobiliário brasileiro.",
+            "question": "Ter mais de 50 anos é um diferencial positivo na contratação de zelador?"
+          },
+          {
+            "answer": "O porteiro atua no controle rigoroso de fluxo de pedestres, veículos e correspondências no posto da guarita, não tendo atribuições de manutenção nem de supervisão geral do condomínio. Já o zelador (CBO 5141-20) é o encarregado geral da conservação das instalações, tendo como função inspecionar o prédio, supervisionar os demais empregados (inclusive os porteiros), acompanhar prestadores de serviços e reportar anomalias diretamente ao síndico.",
+            "question": "Qual a diferença legal entre Zelador (CBO 5141-20) e Porteiro (CBO 5141-10)?"
+          },
+          {
+            "answer": "Não. Antigamente, quase todos os prédios dispunham de apartamento funcional para o zelador residente. Hoje em dia, muitos condomínios optam por contratar zeladores não residentes, que cumprem jornadas regulares de 44 horas semanais (geralmente de segunda a sexta com meio período no sábado). O condomínio que exige zelador residente deve fornecer a habitação funcional com as devidas previsões em convenção coletiva e na CLT.",
+            "question": "É obrigatório morar no condomínio para exercer a função de zelador?"
+          },
+          {
+            "answer": "As Convenções Coletivas de Trabalho (CCT) dos sindicatos de condomínios preveem, na maioria dos estados, regras sobre o acúmulo de função. Se o zelador for designado pelo síndico para executar rotinas específicas de manutenção que excedam as atribuições normais de fiscalização (como pintura geral, reformas de alvenaria pesada ou intervenções elétricas estruturais), a convenção costuma fixar um adicional percentual sobre o salário base. A manutenção preventiva básica e a fiscalização, contudo, já fazem parte do escopo regular da função.",
+            "question": "O zelador tem direito a adicional por acúmulo de função ao fazer pequenos reparos?"
+          },
+          {
+            "answer": "Para a maioria dos condomínios residenciais verticais tradicionais, a CNH não é um pré-requisito eliminatório. No entanto, em condomínios horizontais fechados (de casas), condomínios logísticos ou grandes condomínios-clube onde o zelador precisa se deslocar em veículos de apoio, utilitários ou carrinhos elétricos internos, a posse da CNH categoria B passa a ser uma exigência do anúncio. Ter a CNH anotada no currículo é sempre uma vantagem complementar.",
+            "question": "Ter Carteira Nacional de Habilitação (CNH) é obrigatório para ser zelador predial?"
+          }
+        ],
+        "sources": [
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": true,
+            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
+            "title": "CBO 5141-20: Zelador de Edifício e CBO 5141-10: Porteiro de Edifícios",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": true,
+            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
+            "title": "NR-10: Segurança em Instalações e Serviços em Eletricidade",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-10-nr-10"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": false,
+            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
+            "title": "NR-35: Trabalho em Altura",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-35-nr-35"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": false,
+            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
+            "title": "NR-06: Equipamentos de Proteção Individual (EPI)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-06-nr-06"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": false,
+            "publisher": "Associação Brasileira de Normas Técnicas (ABNT)",
+            "title": "ABNT NBR 5674: Manutenção de Edificações — Requisitos para o Sistema de Gestão",
+            "url": "https://www.abntcatalogo.com.br/norma.aspx?ID=101037"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": false,
+            "publisher": "Presidência da República — Legislação Federal",
+            "title": "Código Civil Brasileiro — Lei nº 10.406/2002 (Artigo 1.348 — Deveres do Síndico)",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "articleId": "curriculo-auxiliar-logistica-estoque",
+    "translations": {
+      "pt-BR": {
+        "slug": "curriculo-auxiliar-logistica-estoque",
+        "primaryTopicId": "operacional-tecnico",
+        "status": "published",
+        "title": "Currículo para Auxiliar de Logística e Estoque: WMS, Inventário e Rotinas 45+",
+        "seoTitle": "Currículo para Auxiliar de Logística e Estoque: WMS, Inventário e Rotinas 45+",
+        "type": "guide",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Modelo de currículo para auxiliar de logística e estoque com destaque para WMS e coletor de dados RF",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-logistica-estoque/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-logistica-estoque/cover-square.webp"
+        },
+        "description": "Guia prático e modelos de currículo para auxiliar de logística e estoque. Domine coletor RF, sistema WMS, picking, conferência cega e rotinas de CDs para 45+.",
+        "excerpt": "Aprenda a estruturar um currículo de alto impacto para logística: operação de sistemas WMS, coletor RF, separação de pedidos (picking/packing), conferência cega, inventário e oportunidades para profissionais 45+.",
+        "category": "Profissões e ofícios",
+        "cluster": "operacional-tecnico",
+        "searchIntent": "practical",
+        "primaryQuestion": "Como fazer um currículo para auxiliar de logística e estoque?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "Currículo para Auxiliar de Logística e Estoque: WMS, Inventário e Rotinas 45+",
+          "secondaryKeywords": [],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [],
+        "publishedAt": "2026-11-04T18:25:59.660Z",
+        "updatedAt": "2026-11-04T18:28:13.789Z",
+        "readingTime": "12 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "O currículo para auxiliar de logística e estoque deve comprovar experiência prática com coletores de radiofrequência (RF), operação de sistemas WMS (Warehouse Management System), conferência de notas fiscais e separação de pedidos (picking) com baixa taxa de avarias. Para o profissional maduro (45+), destaque a pontualidade britânica, disciplina operacional, rigor em inventários cíclicos e disponibilidade para turnos em centros de distribuição.",
+        "tags": [
+          "operacional-tecnico",
+          "carreira",
+          "curriculo"
+        ],
+        "faq": [
+          {
+            "answer": "Sim, muitas oportunidades. Empresas do comércio eletrônico e operadores logísticos 3PL vêm ampliando a contratação de colaboradores 45+ e 50+ devido à menor taxa de absenteísmo, maior cuidado no manuseio de mercadorias para evitar avarias e paciência para manter o foco em tarefas metódicas de conferência e inventário.",
+            "question": "Profissionais acima de 45 anos têm oportunidades reais em centros de distribuição de e-commerce?"
+          },
+          {
+            "answer": "O Auxiliar de Estoque/Logística (CBO 4141-10) atua principalmente na movimentação física, separação de pedidos (picking), paletização e transporte com transpaleteiras. O Conferente (CBO 4142-15) tem foco fiscal e analítico: confere notas fiscais, realiza conferência cega na entrada e saída, assina canhotos de entrega e responde pela acuracidade do sistema WMS.",
+            "question": "Qual é a diferença prática entre Auxiliar de Estoque e Conferente de Logística?"
+          },
+          {
+            "answer": "Para as funções básicas de auxiliar de logística, separador e conferente de piso, a Carteira Nacional de Habilitação (CNH) não é obrigatória. No entanto, possuir CNH B, C ou D é um diferencial valorizado para manobras internas de veículos no pátio ou condução de utilitários de entrega urbana (last mile).",
+            "question": "Preciso ter CNH para trabalhar como auxiliar de logística?"
+          },
+          {
+            "answer": "Sim. Enquanto o piso salarial médio de um auxiliar de logística gira em torno de R$ 1.600 a R$ 2.100, um operador de empilhadeira certificado (NR-11) com experiência em empilhadeira retrátil para corredores estreitos recebe remuneração entre R$ 2.400 e R$ 3.500, além de adicionais operacionais.",
+            "question": "O curso de Operador de Empilhadeira aumenta o salário na logística?"
+          },
+          {
+            "answer": "A logística costuma operar 24 horas por dia em regime 6x1 ou 5x2, dividida em três turnos principais: Turno 1 (06h00 às 14h20), Turno 2 (14h20 às 22h40) e Turno 3 (22h40 às 06h00 com adicional noturno). Candidatos com disponibilidade ampla para revezamento são contratados com maior agilidade.",
+            "question": "Quais são os turnos de trabalho mais comuns em grandes armazéns logísticos?"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Classificação Brasileira de Ocupações (CBO 4141-10: Armazenista / Auxiliar de logística)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
+          },
+          {
+            "title": "Ministério do Trabalho e Emprego — Norma Regulamentadora nº 11 (NR-11: Transporte e Armazenagem de Materiais)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-11-nr-11"
+          },
+          {
+            "title": "Ministério do Trabalho e Emprego — Norma Regulamentadora nº 06 (NR-06: Equipamentos de Proteção Individual - EPI)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-06-nr-06"
+          },
+          {
+            "title": "Presidência da República — CLT (Decreto-Lei nº 5.452/1943: Trabalho Noturno e Escalas)",
+            "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm"
+          },
+          {
+            "title": "Associação Brasileira de Logística (ABLOG) — Padrões de Segurança e Operação em Armazéns",
+            "url": "https://www.ablog.com.br/"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "articleId": "curriculo-recepcionista-hospitalar-clinica",
+    "translations": {
+      "pt-BR": {
+        "slug": "curriculo-recepcionista-hospitalar-clinica",
+        "primaryTopicId": "servicos-atendimento",
+        "status": "published",
+        "title": "Currículo para Recepcionista Hospitalar e Clínica: TISS e Acolhimento 45+",
+        "seoTitle": "Currículo para Recepcionista Hospitalar e Clínica: TISS e Acolhimento 45+",
+        "type": "guide",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Modelo de currículo para recepcionista hospitalar e de clínica médica com foco em prontuário eletrônico e faturamento TISS",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-recepcionista-hospitalar-clinica/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-recepcionista-hospitalar-clinica/cover-square.webp"
+        },
+        "description": "Guia prático e modelos de currículo para recepcionista hospitalar e de clínica. Domine sistemas Tasy e MV, guias TISS/TUSS, prevenção de glosas e acolhimento 45+.",
+        "excerpt": "Aprenda a estruturar um currículo atrativo para recepção em saúde: sistemas MV Soul e Tasy, faturamento de guias TISS/TUSS, prevenção de glosas, protocolos Manchester e acolhimento humanizado para candidatos 45+.",
+        "category": "Profissões e ofícios",
+        "cluster": "servicos-atendimento",
+        "searchIntent": "practical",
+        "primaryQuestion": "Como fazer um currículo para recepcionista hospitalar e de clínica médica?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "Currículo para Recepcionista Hospitalar e Clínica: TISS e Acolhimento 45+",
+          "secondaryKeywords": [],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [],
+        "publishedAt": "2026-11-04T18:24:25.124Z",
+        "updatedAt": "2026-11-04T18:28:11.182Z",
+        "readingTime": "12 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "O currículo para recepcionista hospitalar e de clínica médica deve comprovar domínio prático de sistemas de prontuário eletrônico (como MV Soul e Tasy), agilidade no faturamento de guias TISS/TUSS de convênios médicos e excelência em acolhimento humanizado. Destaque estabilidade emocional, discrição no tratamento de dados sensíveis sob a LGPD e experiência na gestão de fluxos de pronto atendimento ou consultas eletivas com foco em zero glosas.",
+        "tags": [
+          "servicos-atendimento",
+          "carreira",
+          "curriculo"
+        ],
+        "faq": [
+          {
+            "answer": "Gestores hospitalares e administradores de clínicas valorizam profissionais maduros pela inteligência emocional comprovada, capacidade de acolher pacientes fragilizados sem atrito, pontualidade rigorosa e menor taxa de absenteísmo ou trocas repentinas de emprego em comparação a perfis mais inexperientes.",
+            "question": "Qual é a vantagem de profissionais com mais de 45 ou 50 anos nessa função?"
+          },
+          {
+            "answer": "Sim. Se você possui facilidade com informática básica, digitação ágil e operou qualquer sistema informatizado comercial ou ERP corporativo, destaque essa capacidade de rápida adaptação técnica. Muitas redes de saúde treinam recepcionistas dedicadas nos módulos internos caso identifiquem empatia genuína e postura profissional.",
+            "question": "Não conheço os sistemas MV Soul ou Tasy. Ainda posso conseguir a vaga?"
+          },
+          {
+            "answer": "No pronto atendimento (PA/PS), a rotina é dinâmica e sob pressão contínua, com alta rotatividade de fichas de urgência, articulação com triagem Manchester e escalas 12x36 (diurnas ou noturnas). Em consultórios eletivos, o fluxo é planejado, com agendamentos fixos, confirmação antecipada de agenda e acompanhamento personalizado de retornos.",
+            "question": "Qual a diferença entre a rotina de pronto atendimento e consultório eletivo?"
+          },
+          {
+            "answer": "Glosa é o não pagamento de um atendimento ou exame pela operadora de plano de saúde por divergências cadastrais. A recepcionista atua na prevenção primária: confere elegibilidade ativa, valida pedidos médicos legíveis com CID e CRM, digita procedimentos TUSS corretos e assegura a assinatura digital ou física do paciente na guia.",
+            "question": "O que é glosa de faturamento e como a recepcionista atua para preven-la?"
+          },
+          {
+            "answer": "Não. A escolaridade padrão exigida pelo mercado é Ensino Médio completo. No entanto, cursos livres profissionalizantes em Recepção Hospitalar, Faturamento TISS e Atendimento Humanizado (com carga horária de 40h a 120h) são fortes aceleradores de contratação.",
+            "question": "É exigido curso superior para trabalhar na recepção hospitalar?"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Classificação Brasileira de Ocupações (CBO 4221-10: Recepcionista de consultório médico)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
+          },
+          {
+            "title": "Agência Nacional de Saúde Suplementar (ANS) — Regulamentação do Padrão TISS e Terminologia TUSS",
+            "url": "https://www.gov.br/ans/pt-br/assuntos/prestadores/padrao-para-troca-de-informacao-de-saude-suplementar-2013-tiss"
+          },
+          {
+            "title": "Presidência da República — Lei Federal nº 13.709/2018 (Lei Geral de Proteção de Dados - LGPD)",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+          },
+          {
+            "title": "Presidência da República — Lei Federal nº 10.048/2000 (Lei de Prioridade no Atendimento)",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l10048.htm"
+          },
+          {
+            "title": "Conselho Federal de Medicina (CFM) — Normas Éticas sobre Prontuário Médico e Sigilo",
+            "url": "https://portal.cfm.org.br/"
+          }
+        ]
+      }
+    }
+  },
+  {
     "articleId": "d3497204-7f9b-4aaf-8910-5ae365108a3c",
     "translations": {
       "pt-BR": {
@@ -3453,6 +3760,122 @@ export const BLOG_ARTICLES = [
             "publisher": "Harvard Business Review",
             "title": "Como explicar uma lacuna em seu currículo",
             "url": "https://hbr.org/2023/06/how-to-explain-a-gap-in-your-resume?language=pt"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "articleId": "security-guard-patrol-resume",
+    "translations": {
+      "pt-BR": {
+        "slug": "curriculo-para-vigilante-seguranca-patrimonial",
+        "primaryTopicId": "curriculo-para-vigilante-seguranca-patrimonial",
+        "status": "published",
+        "title": "Currículo para vigilante e segurança patrimonial",
+        "seoTitle": "Currículo para Vigilante: Modelo Pronto, Reciclagem e CBO",
+        "type": "guide",
+        "media": {
+          "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
+          "coverAlt": "Modelo de currículo para vigilante e segurança patrimonial com certificações da Polícia Federal",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-vigilante-seguranca-patrimonial/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-vigilante-seguranca-patrimonial/cover-square.webp"
+        },
+        "description": "Aprenda como fazer currículo para vigilante patrimonial: curso CFV, reciclagem Polícia Federal, CNV, CFTV, controle de acesso e modelo pronto.",
+        "excerpt": "Descubra como estruturar o currículo para vigilante e segurança patrimonial: CFV da Polícia Federal, reciclagem em dia, CFTV, bastão de ronda e modelo prático.",
+        "category": "Profissões e ofícios",
+        "cluster": "profissoes-oficios",
+        "searchIntent": "practical",
+        "primaryQuestion": "Como fazer um currículo para vigilante e profissional de segurança patrimonial?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "Currículo para vigilante e segurança patrimonial",
+          "secondaryKeywords": [],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [
+          "doorman-access-controller-resume",
+          "building-maintenance-assistant-resume",
+          "condominium-superintendent-resume",
+          "send-resume-by-whatsapp",
+          "self-employed-resume",
+          "ats-resume-basics"
+        ],
+        "publishedAt": "2026-11-04T18:19:11.816Z",
+        "updatedAt": "2026-11-04T18:19:11.816Z",
+        "readingTime": "12 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "O currículo para vigilante e profissional de segurança patrimonial deve destacar a regularidade do Curso de Formação de Vigilante (CFV) e a data da última reciclagem bienal registrada na Polícia Federal. Informe a posse da Carteira Nacional de Vigilante (CNV) ativa, cursos de extensão, domínio de CFTV e controle rigoroso de sinistros sem desvio de conduta.",
+        "tags": [
+          "currículo vigilante patrimonial",
+          "reciclagem vigilante PF",
+          "segurança patrimonial",
+          "CNV ativa vigilante",
+          "profissoes-oficios"
+        ],
+        "faq": [
+          {
+            "answer": "Não. A maturidade é um dos atributos mais valorizados pelas empresas de segurança privada sérias. Clientes de condomínios corporativos, indústrias e hospitais preferem profissionais maduros por apresentarem maior estabilidade emocional, pontualidade no rendimento de turno e menor propensão a atritos desnecessários no posto de trabalho.",
+            "question": "Ter mais de 45 ou 50 anos atrapalha na contratação para vigilante?"
+          },
+          {
+            "answer": "Se a sua reciclagem bienal venceu há poucos meses, você pode colocar no currículo: Curso de Formação de Vigilante regularizado (Reciclagem em agendamento). Algumas empresas de grande porte até financiam a reciclagem de profissionais com bom histórico, mas ter o certificado válido no momento do envio aumenta em mais de 70% suas chances de contratação imediata.",
+            "question": "O que fazer se a reciclagem de vigilante estiver vencida?"
+          },
+          {
+            "answer": "O vigilante é regulamentado pela Lei nº 7.102/1983 e fiscalizado pela Polícia Federal, exigindo Curso de Formação de Vigilante com antecedentes criminais limpos e reciclagem a cada 2 anos, podendo atuar armado ou desarmado. O vigia exerce fiscalização de patrimônio sem armamento, não exige formação credenciada na Polícia Federal e tem piso salarial e atribuições operacionais distintas.",
+            "question": "Qual a diferença entre Vigilante (CBO 5173-30) e Vigia (CBO 5174-10)?"
+          },
+          {
+            "answer": "Não é necessário nem recomendável. Na segurança privada, o porte de arma é institucional e vinculado ao posto de serviço e à empresa autorizada pela Polícia Federal enquanto durar a jornada de trabalho. Coloque apenas: Habilitado ao manuseio e guarda de armamento regulamentar conforme diretrizes da Polícia Federal.",
+            "question": "Preciso colocar que tenho porte de arma no currículo de vigilante?"
+          },
+          {
+            "answer": "Sim. A segurança moderna é tecnológica. Saber operar sistemas de monitoramento de câmeras (CFTV digital), registrar relatórios em computadores e controlar cancelas automáticas diferencia você dos profissionais que só sabem fazer a guarda estática.",
+            "question": "Cursos de informática e CFTV agregam valor ao currículo de vigilante?"
+          }
+        ],
+        "sources": [
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": true,
+            "publisher": "Presidência da República — Legislação Federal",
+            "title": "Lei Federal nº 7.102/1983 — Estatuto da Segurança Privada",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l7102.htm"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": true,
+            "publisher": "Polícia Federal (Gov.br)",
+            "title": "Polícia Federal — Divisão de Controle de Segurança Privada (CGCSP/DREX)",
+            "url": "https://www.gov.br/pf/pt-br/assuntos/seguranca-privada"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": false,
+            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
+            "title": "CBO 5173-30: Vigilante e CBO 5173-10: Agente de Segurança Privada",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": false,
+            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
+            "title": "NR-16 (Anexo 3): Atividades e Operações Perigosas (Adicional de Periculosidade)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-16-nr-16"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": false,
+            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
+            "title": "NR-06: Equipamentos de Proteção Individual (Colete Balístico)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-06-nr-06"
           }
         ]
       }
