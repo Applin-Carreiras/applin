@@ -721,6 +721,122 @@ export const BLOG_ARTICLES = [
     }
   },
   {
+    "articleId": "building-maintenance-assistant-resume",
+    "translations": {
+      "pt-BR": {
+        "slug": "curriculo-auxiliar-manutencao-predial",
+        "primaryTopicId": "curriculo-auxiliar-manutencao-predial",
+        "status": "published",
+        "title": "Currículo para auxiliar de manutenção predial",
+        "seoTitle": "Currículo para Auxiliar de Manutenção Predial: Rotinas e Prática",
+        "type": "guide",
+        "media": {
+          "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
+          "coverAlt": "Modelo de currículo para auxiliar de manutenção predial com ferramentas e normas técnicas",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-manutencao-predial/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-manutencao-predial/cover-square.webp"
+        },
+        "description": "Aprenda como fazer currículo para auxiliar de manutenção predial: rotinas de hidráulica, elétrica básica, NR-10, NR-35, ferramentas e modelo pronto.",
+        "excerpt": "Descubra como estruturar o currículo para auxiliar de manutenção predial: ferramentas essenciais, elétrica básica, hidráulica, NR-10, NR-35 e modelo prático.",
+        "category": "Profissões e ofícios",
+        "cluster": "profissoes-oficios",
+        "searchIntent": "practical",
+        "primaryQuestion": "Como fazer um currículo para auxiliar de manutenção predial?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "Currículo para auxiliar de manutenção predial",
+          "secondaryKeywords": [],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [
+          "doorman-access-controller-resume",
+          "send-resume-by-whatsapp",
+          "self-employed-resume",
+          "ats-resume-basics",
+          "electrician-resume",
+          "mechanic-maintenance-technician-resume"
+        ],
+        "publishedAt": "2026-11-04T18:07:14.554Z",
+        "updatedAt": "2026-11-04T18:07:14.554Z",
+        "readingTime": "11 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "O currículo para auxiliar de manutenção predial deve comprovar atuação polivalente em elétrica básica, hidráulica, pintura e pequenos reparos civis. Especifique ferramentas dominadas, conformidade com normas regulamentadoras (NR-10 e NR-35) e capacidade de atendimento ágil a ordens de serviço preventivas e corretivas em condomínios, indústrias ou edifícios comerciais.",
+        "tags": [
+          "currículo auxiliar de manutenção",
+          "manutenção predial",
+          "NR-10 e NR-35 currículo",
+          "manutenção condomínio",
+          "profissoes-oficios"
+        ],
+        "faq": [
+          {
+            "answer": "Não é obrigatório ter formação técnica de nível médio completa (como eletrotécnica ou edificações). No entanto, ter cursos de qualificação profissional rápida no SENAI ou escolas equivalentes (como Eletricista Instalador Residencial, Encanador e NR-10) destaca seu currículo perante a concorrência na triagem inicial das empresas de facilities.",
+            "question": "Precisa de curso técnico para ser auxiliar de manutenção predial?"
+          },
+          {
+            "answer": "Descreva as atividades práticas executadas com exatidão técnica e vocabulário formal: atuação autônoma em reformas e reparos residenciais, execução de instalações elétricas monofásicas e bifásicas, substituição de tubulações hidráulicas em PVC/PPR e acabamentos civis com ferramentas próprias.",
+            "question": "O que colocar no currículo se aprendi manutenção predial por conta própria?"
+          },
+          {
+            "answer": "Sim, com altíssima procura no mercado. Condomínios residenciais e empresas de conservação valorizam a maturidade, a estabilidade de comportamento, o zelo na conservação das ferramentas e a paciência diagnóstica para localizar vazamentos ocultos e falhas elétricas que profissionais inexperientes negligenciam.",
+            "question": "Profissionais acima de 50 anos têm espaço no setor de manutenção predial?"
+          },
+          {
+            "answer": "O auxiliar de manutenção predial atua no suporte polivalente e na resolução de chamados rotineiros de baixa e média complexidade (troca de lâmpadas, reparos em torneiras e válvulas, pintura de áreas comuns e fechaduras). O oficial de manutenção ou eletricista especializado lidera intervenções estruturais pesadas que exigem registro técnico em conselho (CFT/CREA) ou comandos elétricos avançados.",
+            "question": "Qual a diferença entre Auxiliar de Manutenção Predial (CBO 5143-10) e Oficial de Manutenção?"
+          },
+          {
+            "answer": "Depende da natureza e do tempo de exposição nas rotinas diárias. Intervenções habituais em quadros elétricos de distribuição energizados podem caracterizar adicional de periculosidade (30% sobre o salário base conforme NR-16). Já a higienização de caixas de gordura ou contato com esgoto pode gerar adicional de insalubridade (NR-15), mediante laudo pericial (LTCAT) expedido pela empresa.",
+            "question": "O auxiliar de manutenção predial tem direito a adicional de periculosidade ou insalubridade?"
+          }
+        ],
+        "sources": [
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": true,
+            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
+            "title": "CBO 5143-10: Auxiliar de Manutenção Predial (Trabalhador de Manutenção de Edificações)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": true,
+            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
+            "title": "NR-10: Segurança em Instalações e Serviços em Eletricidade",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-10-nr-10"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": false,
+            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
+            "title": "NR-35: Trabalho em Altura (Diretrizes para Serviços Acima de 2 Metros)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-35-nr-35"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": false,
+            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
+            "title": "NR-06: Equipamentos de Proteção Individual (EPI)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-06-nr-06"
+          },
+          {
+            "accessedAt": "2026-11-04",
+            "isPrimary": false,
+            "publisher": "Associação Brasileira de Normas Técnicas (ABNT)",
+            "title": "ABNT NBR 5674: Manutenção de Edificações — Requisitos para o Sistema de Gestão",
+            "url": "https://www.abntcatalogo.com.br/norma.aspx?ID=101037"
+          }
+        ]
+      }
+    }
+  },
+  {
     "articleId": "career-change-resume",
     "translations": {
       "pt-BR": {
