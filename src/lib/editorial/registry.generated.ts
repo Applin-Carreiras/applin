@@ -361,7 +361,7 @@ export const BLOG_ARTICLES = [
     "translations": {
       "pt-BR": {
         "slug": "curriculo-com-ia",
-        "primaryTopicId": "ia-curriculo",
+        "primaryTopicId": "curriculo-com-ia",
         "status": "published",
         "title": "Como usar Inteligência Artificial para fazer currículo sem inventar dados",
         "seoTitle": "Melhor IA para Fazer Currículo em 2026: Comparativo e ATS",
@@ -372,78 +372,107 @@ export const BLOG_ARTICLES = [
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-com-ia/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-com-ia/cover-square.webp"
         },
-        "description": "Descubra qual a melhor IA para fazer currículo e passar no ATS. Comparativo direto entre ChatGPT, Claude e Applin com dicas práticas e modelos.",
-        "excerpt": "Guia prático para usar IA como assistente de redação, extração de palavras-chave e revisão, mantendo fatos, datas e experiências sob controle.",
+        "description": "Descubra qual a melhor IA para fazer currículo e passar no ATS. Comparativo direto entre ChatGPT, Claude e Gemini com dicas práticas e modelos.",
+        "excerpt": "Guia prático e comparativo direto entre ChatGPT, Claude e Gemini para elaborar currículos aprovados em triagens ATS sem alucinações ou vazamento de dados.",
         "category": "Otimização & IA",
         "cluster": "palavras-chave",
-        "searchIntent": "informational",
-        "primaryQuestion": "Como usar inteligência artificial para criar e adaptar um currículo?",
+        "searchIntent": "practical",
+        "primaryQuestion": "Qual a melhor IA para fazer currículo e passar na triagem ATS?",
         "editorial": {
           "source": "internal",
           "priority": "A",
-          "primaryKeyword": "curriculo com ia",
+          "primaryKeyword": "melhor ia para curriculo",
           "secondaryKeywords": [
-            "melhor ia para fazer curriculo",
-            "melhor ia para criar curriculo",
-            "ia para fazer curriculo",
-            "ia curriculo ats"
+            "ia para criar curriculo",
+            "qual a melhor ia para fazer curriculo",
+            "criar curriculo com ia",
+            "gerador de curriculo com ia privacidade",
+            "curriculo para seniores com ia",
+            "transicao de carreira com ia"
           ],
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
         "commercialTarget": "/",
-        "recommendedOn": [],
+        "recommendedOn": [
+          "/"
+        ],
+        "persona": "Profissionais buscando emprego, transição de carreira e reposicionamento no mercado",
         "relatedArticleIds": [
+          "alternativa-ao-canva-para-curriculo-ats",
           "ats-resume-basics",
-          "send-resume-by-whatsapp",
           "palavras-chave-mais-buscadas-para-curriculo-administrativo"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:34.466Z",
+        "updatedAt": "2026-11-05T19:59:59.108Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "A melhor IA para fazer currículo depende do objetivo: chatbots generalistas como ChatGPT e Claude são excelentes para redigir e estruturar experiências profissionais, enquanto o Applin é a melhor opção especializada para calcular compatibilidade ATS, mapear palavras-chave da vaga e exportar PDF legível por recrutadores.",
+        "heroAnswer": "A melhor IA para fazer currículo depende da prioridade: o Claude 3.5 Sonnet oferece a redação mais natural e sofisticada para resumir conquistas profissionais; o ChatGPT (GPT-4o) destaca-se na extração estruturada de requisitos de vagas; e o Google Gemini é ágil no cruzamento de dados com o mercado de trabalho. Para triagem em sistemas ATS (como Gupy e Workday), nenhuma IA generativa deve exportar o arquivo final: use-as como assistentes de redação e monte o documento em editores de texto tradicionais (como Google Docs ou Word) em layout de coluna única.",
         "tags": [
-          "IA currículo",
-          "ChatGPT currículo",
-          "Gemini currículo",
-          "otimização IA"
+          "palavras-chave",
+          "carreira",
+          "curriculo"
         ],
         "keyTakeaways": [
-          "A IA atua como assistente de redação e organização semântica das suas experiências reais.",
-          "Evite prompts genéricos que resultam em clichês corporativos vazios.",
-          "Verifique sempre se a IA não alterou cargos ou datas de forma incorreta.",
-          "Prompts específicos por perfil (operacional, administrativo, tech) geram resultados mais úteis.",
-          "Se não consegue explicar o que está no currículo na entrevista, a IA atrapalhou em vez de ajudar."
+          "Claude 3.5 Sonnet é a IA mais equilibrada para redigir experiências profissionais sem clichês exagerados.",
+          "ChatGPT é a ferramenta mais rápida para analisar a descrição da vaga e categorizar requisitos técnicos obrigatórios.",
+          "Nunca insira dados pessoais sensíveis (CPF, RG, endereço completo ou dados bancários) em chats públicos de inteligência artificial.",
+          "Profissionais seniores (50+) devem usar a IA para condensar 20 a 30 anos de carreira em exatamente 2 páginas, priorizando os últimos 10 a 12 anos.",
+          "Em transição de carreira, use a IA para mapear competências transferíveis reais, evitando a geração de históricos fictícios.",
+          "Para aprovação em robôs ATS (Gupy, Workday), formate o documento final em Google Docs ou Word em coluna única, evitando layouts gráficos complexos."
         ],
         "faq": [
           {
-            "answer": "A melhor IA para fazer currículo depende da sua necessidade. Chatbots generalistas como ChatGPT e Claude são eficientes para redigir textos e estruturar frases de impacto. Porém, para triagem ATS, o Applin é a ferramenta recomendada por analisar as palavras-chave da vaga, calcular o score de compatibilidade e formatar o PDF de acordo com os padrões exigidos pelos recrutadores.",
+            "answer": "Para redigir e polir conquistas com vocabulário corporativo natural, o Claude 3.5 Sonnet é atualmente a melhor alternativa. Para dissecar os requisitos de uma vaga e listar palavras-chave essenciais, o ChatGPT (GPT-4o) apresenta excelente desempenho analítico. Contudo, nenhuma IA generativa deve formatar ou exportar seu PDF final: os robôs de recrutamento (ATS) exigem estruturas de texto simples em coluna única, montadas preferencialmente no Google Docs ou Word.",
             "question": "Qual a melhor IA para fazer currículo e passar na triagem ATS?"
           },
           {
-            "answer": "Para criar currículo com inteligência artificial com segurança, utilize a ferramenta para analisar a vaga e sugerir palavras-chave relevantes, sem permitir que a IA invente cargos ou realizações que você não vivenciou. No Applin, o currículo é gerado com base nas suas experiências reais e adaptado para pontuar nos sistemas ATS.",
+            "answer": "O método mais seguro consiste em nunca pedir para a IA criar experiências do zero. Forneça suas funções reais, projetos concluídos e ferramentas que você realmente utilizou, instruindo o modelo a atuar estritamente como revisor sintático e organizador de tópicos. Se a IA sugerir uma ferramenta ou percentual que você não reconhece, corte imediatamente antes da candidatura.",
             "question": "Como criar currículo com IA sem inventar dados?"
           },
           {
-            "answer": "O ChatGPT e o Claude são modelos generativos amplos que ajudam a aprimorar frases e vocabulário, mas não validam requisitos técnicos de ATS nem garantem layout em PDF legível. O Applin é uma plataforma vertical especializada que compara o currículo à descrição da vaga, aponta termos faltantes, calcula o score ATS e gera o documento em formato testado para recrutamento.",
-            "question": "Qual a diferença entre ChatGPT, Claude e Applin para fazer currículo?"
+            "answer": "O ChatGPT destaca-se na capacidade de seguir instruções analíticas complexas e extrair listas de requisitos de anúncios de emprego. O Claude sobressai pelo tom de escrita elegante e humano, evitando os adjetivos empolados e repetitivos comuns em outros modelos. O Google Gemini é útil para contextualizar tendências de cargos e dados salariais por sua conexão direta ao mecanismo de busca.",
+            "question": "Qual a diferença entre ChatGPT, Claude e Google Gemini para fazer currículo?"
           },
           {
-            "answer": "Recrutadores identificam currículos feitos com IA quando eles apresentam jargões genéricos, formatação confusa ou falta de resultados mensuráveis. Quando a IA é usada como assistente para estruturar suas conquistas reais e aplicar termos técnicos da vaga, o documento se destaca pela clareza e relevância.",
-            "question": "Recrutadores descobrem se o currículo foi feito com IA?"
+            "answer": "Nenhum chatbot gratuito com configurações padrão garante sigilo absoluto, pois as interações podem ser utilizadas para retreinar os algoritmos. Para proteger seus dados sob a LGPD, remova do prompt seu CPF, RG, telefone, endereço residencial completo e nomes de clientes sigilosos. Além disso, desative a opção de compartilhamento de dados para treinamento nas configurações de privacidade do ChatGPT, Claude ou Gemini.",
+            "question": "Qual gerador ou IA de currículos garante a privacidade dos meus dados pessoais (LGPD)?"
           },
           {
-            "answer": "Não é recomendável criar um currículo do zero puramente pela IA. A tecnologia funciona com máxima eficácia quando você fornece seu histórico profissional real e utiliza o gerador para refinar a linguagem, destacar conquistas e adequar o formato às vagas desejadas.",
-            "question": "Posso usar IA para criar o currículo do zero?"
+            "answer": "Instrua a IA a dividir sua carreira em camadas: detalhe com métricas e verbos de ação os últimos 10 a 12 anos (onde residem as tecnologias e práticas vigentes) e agrupe as experiências anteriores em uma seção enxuta de histórico executivo, contendo apenas empresa, cargo e anos de atuação. Isso preserva a autoridade da sua bagagem sem ultrapassar o limite ideal de 2 páginas.",
+            "question": "Como usar a IA para condensar o currículo de profissionais seniores (50+)?"
+          },
+          {
+            "answer": "Alimente o modelo com duas fontes: a descrição detalhada da nova vaga desejada e o histórico real da sua carreira anterior. Peça para a IA identificar competências transferíveis legítimas — como liderança, gestão de projetos, mediação de conflitos e análise de indicadores. Solicite a reescrita dos seus bullets enfatizando essas habilidades de intersecção, sem criar cargos falsos na nova área.",
+            "question": "Qual a melhor estratégia de IA para quem está em transição de carreira?"
+          },
+          {
+            "answer": "Sistemas ATS não rejeitam currículos apenas pela presença de texto elaborado por IA, mas recrutadores humanos descartam rapidamente documentos repletos de adjetivos vagos ('profissional apaixonado por resultados disruptivos'), listas genéricas de soft skills sem contexto ou estruturas sintáticas idênticas em todos os tópicos. A naturalidade e a precisão técnica continuam sendo o melhor filtro de aprovação.",
+            "question": "Recrutadores e sistemas ATS conseguem identificar quando o currículo foi feito por IA?"
+          },
+          {
+            "answer": "Não é recomendado. Quando solicitada a construir um perfil sem uma base documental sólida, a inteligência artificial inevitavelmente gera alucinações — atribuindo certificações, fluências em idiomas e resultados financeiros inexistentes. Qualquer inconsistência é facilmente desmascarada na etapa de entrevista técnica ou na checagem de referências profissionais.",
+            "question": "Posso gerar o currículo inteiro do zero apenas pedindo à IA?"
           }
         ],
         "sources": [
           {
-            "accessedAt": "2026-07-24",
+            "accessedAt": "2026-11-05",
             "publisher": "Harvard FAS Mignone Center for Career Success",
             "title": "Harvard College Guide to Creating a Strong Resume",
             "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
+          },
+          {
+            "accessedAt": "2026-11-05",
+            "publisher": "Autoridade Nacional de Proteção de Dados (ANPD)",
+            "title": "Guia Orientativo de Segurança da Informação e Privacidade",
+            "url": "https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/guia-seguranca-da-informacao.pdf"
+          },
+          {
+            "accessedAt": "2026-11-05",
+            "publisher": "World Economic Forum",
+            "title": "The Future of Jobs Report 2025: Core Skills and Workforce Transformation",
+            "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/"
           }
         ]
       }
