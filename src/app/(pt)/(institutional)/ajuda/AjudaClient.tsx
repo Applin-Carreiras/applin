@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useSafeTranslation } from "@/hooks/useSafeTranslation";
-import { SUPPORT_WHATSAPP_URL } from "@/lib/constants";
 
 export default function AjudaClient() {
   const { t: i18nT, i18n } = useSafeTranslation();
@@ -44,16 +43,14 @@ export default function AjudaClient() {
         </p>
         {t("ajuda.stillNeedHelpText")}{" "}
         <a
-          href={SUPPORT_WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+          href="mailto:suporte@applin.com.br"
           className="font-medium text-foreground underline transition-colors hover:text-brand"
         >
-          WhatsApp
+          suporte@applin.com.br
         </a>
         {t("ajuda.replyTime")}{" "}
         <Link
-          href="/"
+          href="/contato-redacao"
           className="font-medium text-foreground underline transition-colors hover:text-brand"
         >
           {t("ajuda.canvasLink")}

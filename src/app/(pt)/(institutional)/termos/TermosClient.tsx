@@ -1,7 +1,7 @@
 "use client";
 
+import Link from "next/link";
 import { useSafeTranslation } from "@/hooks/useSafeTranslation";
-import { SUPPORT_WHATSAPP_URL } from "@/lib/constants";
 
 export default function TermosClient() {
   const { t: safeT, i18n } = useSafeTranslation();
@@ -52,13 +52,18 @@ export default function TermosClient() {
           <p>
             {t("termos.s5Text")}{" "}
             <a
-              href={SUPPORT_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="mailto:suporte@applin.com.br"
               className="font-medium text-foreground underline transition-colors hover:text-brand"
             >
-              WhatsApp
+              suporte@applin.com.br
             </a>
+            {" "}ou acesse a nossa página de{" "}
+            <Link
+              href="/contato-redacao"
+              className="font-medium text-foreground underline transition-colors hover:text-brand"
+            >
+              Contato da Redação
+            </Link>
             .
           </p>
         </section>
