@@ -116,32 +116,32 @@ export default async function RecentesPage() {
       <StructuredData data={structuredData} />
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
         <nav
-          className="mb-6 text-sm text-muted-foreground"
+          className="mb-8 flex flex-wrap items-center gap-2 text-sm text-zinc-600"
           aria-label="Breadcrumb"
         >
-          <Link href="/" className="hover:text-foreground">
+          <Link href="/" className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm">
             Início
           </Link>
-          <span className="mx-2">/</span>
-          <Link href="/blog" className="hover:text-foreground">
+          <span aria-hidden="true" className="text-zinc-400">/</span>
+          <Link href="/blog" className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm">
             Blog
           </Link>
-          <span className="mx-2">/</span>
-          <span aria-current="page" className="text-foreground">
+          <span aria-hidden="true" className="text-zinc-400">/</span>
+          <span aria-current="page" className="font-bold text-zinc-950">
             Recentes
           </span>
         </nav>
 
         <header className="mb-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-emerald-800">
             Arquivo do Blog
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
             Publicações recentes
           </h1>
-          <p className="mt-3 max-w-3xl text-base text-muted-foreground sm:text-lg">
+          <p className="mt-3 max-w-3xl text-base text-zinc-800 sm:text-lg leading-relaxed">
             Acompanhe em ordem cronológica todos os guias práticos, análises de
-            mercado e tutorias de empregabilidade produzidos pelo Applin.
+            mercado e tutoriais de empregabilidade produzidos pelo Applin.
           </p>
         </header>
 
@@ -151,11 +151,14 @@ export default async function RecentesPage() {
           ))}
         </div>
 
-        <BlogPaginationNav
-          currentPage={1}
-          totalPages={paginated.totalPages}
-          basePath="/blog/recentes"
-        />
+        <div className="mt-8">
+          <BlogPaginationNav
+            currentPage={1}
+            totalPages={paginated.totalPages}
+            basePath="/blog/recentes"
+            ariaLabel="Navegação entre páginas de artigos recentes"
+          />
+        </div>
       </div>
     </>
   );

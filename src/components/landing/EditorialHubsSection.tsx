@@ -71,21 +71,21 @@ export default function EditorialHubsSection() {
   return (
     <section
       id="categorias"
-      className="border-b border-border/60 bg-muted/20 py-16 md:py-24"
+      className="border-b border-zinc-200 bg-zinc-50/50 py-16 md:py-24"
       aria-labelledby="editorial-hubs-title"
     >
       <div className="container mx-auto max-w-screen-2xl px-4 sm:px-8 lg:px-12">
         <div className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
-          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-primary">
+          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-emerald-800">
             Navegação por temas
           </p>
           <h2
             id="editorial-hubs-title"
-            className="text-3xl font-extrabold tracking-tight text-foreground md:text-4xl"
+            className="text-3xl font-extrabold tracking-tight text-zinc-950 md:text-4xl"
           >
             Explore nossos centros de conhecimento
           </h2>
-          <p className="mt-3 text-base text-muted-foreground sm:text-lg">
+          <p className="mt-3 text-base text-zinc-800 sm:text-lg leading-relaxed">
             Guias aprofundados, apurados com rigor editorial e orientações práticas para cada momento da sua vida profissional.
           </p>
         </div>
@@ -95,11 +95,11 @@ export default function EditorialHubsSection() {
             <Link
               key={hub.id}
               href={hub.href}
-              className="group flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-card shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="group flex flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xs transition-all hover:-translate-y-0.5 hover:border-emerald-600/50 hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
             >
               <div>
                 {/* Capa Visual da Categoria */}
-                <div className="relative overflow-hidden bg-muted/40">
+                <div className="relative overflow-hidden bg-zinc-100">
                   <Image
                     src={hub.coverImage}
                     alt={hub.coverAlt}
@@ -111,17 +111,17 @@ export default function EditorialHubsSection() {
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   />
                   <div className="absolute right-3 top-3">
-                    <span className="rounded-full bg-background/85 px-2.5 py-0.5 text-xs font-semibold text-foreground shadow-xs backdrop-blur-xs">
+                    <span className="rounded-md bg-zinc-900 px-2.5 py-0.5 text-xs font-bold text-white shadow-xs">
                       {hub.badge}
                     </span>
                   </div>
                 </div>
 
                 <div className="p-6">
-                  <h3 className="text-xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
+                  <h3 className="text-xl font-bold tracking-tight text-zinc-950 group-hover:text-emerald-800 transition-colors">
                     {hub.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-800">
                     {hub.description}
                   </p>
                 </div>
@@ -132,14 +132,14 @@ export default function EditorialHubsSection() {
                   {hub.topics.map((topic) => (
                     <span
                       key={topic}
-                      className="rounded bg-muted/60 px-2 py-0.5 text-[11px] font-medium text-foreground/75"
+                      className="rounded border border-zinc-300 bg-zinc-100 px-2 py-0.5 text-xs font-semibold text-zinc-800"
                     >
                       {topic}
                     </span>
                   ))}
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary group-hover:translate-x-1 transition-transform">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 group-hover:translate-x-1 transition-transform">
                   Ver todos os guias
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>

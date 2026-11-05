@@ -30,7 +30,7 @@
     "noCreditCard": "Sem cartão de crédito · Pronto em 2 minutos",
     "tagline": "Currículos otimizados por IA para conquistar mais entrevistas.",
     "rights": "© 2026 Applin. Todos os direitos reservados.",
-    "refund": "Reembolso garantido · Suporte via e-mail",
+    "refund": "Portal editorial · Suporte via e-mail",
     "product": "Produto",
     "createResume": "Criar currículo",
     "freeTemplate": "Template Grátis",
@@ -42,7 +42,7 @@
     "legal": "Legal",
     "terms": "Termos de Uso",
     "privacy": "Política de Privacidade",
-    "refundPolicy": "Política de Reembolso",
+    "refundPolicy": "Transparência Editorial",
     "social": "Redes Sociais",
     "blog": "Blog"
   },
@@ -50,39 +50,31 @@
     "pageTitle": "Central de Ajuda | Applin",
     "pageDescription": "Ajuda rápida para usar o Applin e tirar dúvidas frequentes.",
     "title": "Central de Ajuda",
-    "subtitle": "Tire suas dúvidas rápidas sobre como funciona o otimizador ATS da Applin, liberação de arquivos e termos.",
+    "subtitle": "Tire suas dúvidas sobre o acervo editorial do Applin, modelos práticos de currículo para sistemas ATS e navegação no portal.",
     "stillNeedHelp": "Ainda com dúvidas?",
-    "stillNeedHelpText": "Não encontrou a resposta para a sua dúvida? Fale diretamente com o nosso suporte técnico pelo e-mail",
-    "replyTime": ". Respondemos em até 24 horas úteis. Se preferir, volte para",
-    "canvasLink": "iniciar no canvas",
+    "stillNeedHelpText": "Não encontrou a resposta para a sua dúvida? Fale diretamente com a equipe do Applin pelo e-mail",
+    "replyTime": ". Respondemos em até 24 horas úteis. Se preferir, fale com a redação em",
+    "canvasLink": "Contato com a Redação",
     "faq": [
       {
-        "question": "O que é a Applin e como ela funciona?",
-        "answer": "A Applin é um otimizador inteligente de currículos para sistemas de triagem automática (ATS - como Gupy, Kenoby, etc.). O sistema analisa o texto do seu currículo e a descrição da vaga alvo, identificando as palavras-chave necessárias e reestruturando o conteúdo em menos de 2 minutos para aumentar sua compatibilidade, sem alterar sua trajetória real."
+        "question": "O que é o Applin e qual o objetivo do portal?",
+        "answer": "O Applin é um portal editorial independente focado em empregabilidade, guias práticos de carreira e tutoriais de formatação de currículo para sistemas de triagem automática (ATS, como Gupy, Kenoby e Workable)."
       },
       {
-        "question": "Preciso criar uma senha ou conta para usar?",
-        "answer": "Não. Para remover burocracias, criamos um sistema sem senha baseado no seu e-mail. Quando você inicia uma otimização, geramos uma chave de acesso segura enviada diretamente por e-mail. Assim, você pode retornar e editar seu currículo quando quiser sem precisar memorizar senhas."
+        "question": "Os modelos e guias de currículo disponíveis no Applin são gratuitos?",
+        "answer": "Sim. Todos os nossos guias, modelos estruturados e orientações de formatação são disponibilizados gratuitamente para leitura e consulta de candidatos e profissionais."
       },
       {
-        "question": "Por que parte do relatório e da análise aparece borrada?",
-        "answer": "A avaliação inicial do score de alinhamento e a prévia do currículo são gratuitas. As informações aprofundadas (como a lista de palavras-chave ausentes, correções sugeridas por seção e o download dos arquivos em PDF e DOCX editável) fazem parte do nosso acervo de guias práticos, disponibilizados de forma transparente, sem assinaturas mensais."
+        "question": "O que são sistemas ATS e por que devo formatar meu currículo para eles?",
+        "answer": "ATS (Applicant Tracking System) são softwares utilizados por empresas e plataformas de recrutamento para filtrar e classificar currículos automaticamente antes da leitura humana. Um currículo formatado para ATS utiliza tipografia legível, seções padrão e termos alinhados aos requisitos da vaga, evitando que seja descartado por erros de leitura de robôs."
       },
       {
-        "question": "Como faço para baixar os arquivos após o pagamento?",
-        "answer": "A liberação é automática e acontece segundos após a confirmação do pagamento (via Pix ou Cartão) processado pelo Mercado Pago. Você poderá fazer o download diretamente na página do pedido e também receberá uma cópia dos links de download direto em seu e-mail cadastrado."
+        "question": "O Applin comercializa serviços de consultoria ou elaboração de currículos?",
+        "answer": "Não. O Applin opera exclusivamente como portal de conteúdo editorial educativo. Não comercializamos serviços de consultoria individual, revisão paga nem cobramos por modelos."
       },
       {
-        "question": "Os links de download expiram?",
-        "answer": "Sim. Por questões de segurança dos seus dados pessoais, os links de download do seu currículo otimizado (PDF e DOCX) expiram em 7 dias após a compra. Se precisar reaver os arquivos após esse prazo, envie uma mensagem para o nosso suporte."
-      },
-      {
-        "question": "Posso adaptar o mesmo currículo para mais de uma vaga?",
-        "answer": "Os sistemas ATS buscam termos muito específicos para cada posição. Um currículo com score 90% para 'Analista de Marketing' pode pontuar apenas 45% para 'Growth Hacker', mesmo na mesma empresa. O ideal é calibrar e gerar um arquivo customizado para cada vaga que você for se candidatar. Você pode iniciar uma nova adaptação a qualquer momento na nossa página inicial."
-      },
-      {
-        "question": "Como funciona a garantia e política de reembolso?",
-        "answer": "Temos uma política de garantia incondicional de 7 dias. Se o currículo gerado ou a análise de compatibilidade não atenderem às suas expectativas, basta enviar um e-mail para suporte@applin.com.br solicitando o reembolso. O estorno é realizado de forma integral e sem burocracia na mesma forma de pagamento original."
+        "question": "Como posso sugerir uma pauta ou reportar uma correção em um artigo?",
+        "answer": "Valorizamos a precisão factual. Você pode reportar correções através da nossa Política de Correções ou sugerir novos temas e pautas entrando em contato pelo e-mail suporte@applin.com.br."
       }
     ]
   },
@@ -90,15 +82,15 @@
     "pageTitle": "Termos de Uso | Applin",
     "pageDescription": "Termos e condições para uso da plataforma Applin.",
     "title": "Termos de Uso",
-    "lastUpdated": "Última atualização: 28 de abril de 2026",
+    "lastUpdated": "Última atualização: 5 de novembro de 2026",
     "s1Title": "1. Aceitação",
-    "s1Text": "Ao utilizar o Applin, você concorda com estes termos e com as políticas aplicáveis da plataforma.",
+    "s1Text": "Ao utilizar o portal Applin, você concorda com estes termos e com as diretrizes e políticas aplicáveis da plataforma.",
     "s2Title": "2. Uso permitido",
-    "s2Text": "Você deve usar o serviço de forma lícita, sem violar direitos de terceiros ou comprometer a segurança da aplicação.",
-    "s3Title": "3. Conta e acesso",
-    "s3Text": "Você é responsável pelas informações da conta e pela confidencialidade das credenciais de acesso.",
+    "s2Text": "Você deve utilizar o acervo do portal de forma lícita e para fins pessoais e educativos, sem violar direitos autorais, de propriedade intelectual ou comprometer a segurança da aplicação.",
+    "s3Title": "3. Propriedade Intelectual",
+    "s3Text": "Todo o conteúdo editorial, incluindo guias, textos, tabelas comparativas e ilustrações, é protegido pelas leis de direitos autorais, sendo vedada a reprodução comercial sem autorização prévia.",
     "s4Title": "4. Limites e disponibilidade",
-    "s4Text": "A plataforma pode evoluir, ter manutenções e limites operacionais sem aviso prévio para preservar estabilidade e qualidade do serviço.",
+    "s4Text": "O portal pode evoluir, passar por manutenções e atualizações estruturais sem aviso prévio para preservar a estabilidade, segurança e qualidade do conteúdo oferecido.",
     "s5Title": "5. Contato",
     "s5Text": "Para questões sobre estes termos, envie e-mail para"
   },
@@ -106,22 +98,24 @@
     "pageTitle": "Política de Privacidade | Applin",
     "pageDescription": "Saiba como o Applin coleta, usa e protege seus dados.",
     "title": "Política de Privacidade",
-    "lastUpdated": "Última atualização: 28 de abril de 2026",
-    "s1Title": "1. Coleta de dados",
-    "s1Text": "Coletamos dados informados por você durante o uso da plataforma, como dados de conta, currículo e preferências de uso.",
-    "s2Title": "2. Uso das informações e Comunicação",
-    "s2Intro": "Usamos esses dados para autenticação, geração de currículos, melhoria da experiência e suporte técnico. Ao utilizar o Applin, você concorda com o envio de e-mails nas seguintes categorias:",
-    "s2Li1Strong": "Transacionais:",
-    "s2Li1": "Entrega dos arquivos gerados (PDF/DOCX) e atualizações sobre o seu pedido.",
-    "s2Li2Strong": "Marketing e Recuperação:",
-    "s2Li2": "E-mails informativos sobre a análise do currículo, com descadastro (opt-out) garantido a qualquer momento.",
-    "s2Li3Strong": "Pós-compra e Qualidade:",
-    "s2Li3": "Pesquisa de satisfação (NPS), feedbacks e reengajamento para novas vagas.",
-    "s3Title": "3. Compartilhamento",
-    "s3Text": "Não vendemos seus dados pessoais. Compartilhamentos ocorrem apenas quando necessários para operação do serviço ou obrigação legal.",
-    "s4Title": "4. Segurança",
-    "s4Text": "Aplicamos medidas técnicas e organizacionais para proteger suas informações contra acessos não autorizados e uso indevido.",
-    "s5Title": "5. Contato",
-    "s5Text": "Para dúvidas sobre privacidade, entre em contato pelo e-mail"
+    "lastUpdated": "Última atualização: 5 de novembro de 2026",
+    "s1Title": "1. Coleta e Finalidade dos Dados",
+    "s1Text": "O Applin é um portal editorial de carreira e empregabilidade. Coletamos apenas dados fornecidos voluntariamente por você ao se cadastrar em nossa newsletter editorial, enviar mensagens de contato ou navegar pelo portal, como nome, e-mail e dados de navegação técnica.",
+    "s2Title": "2. Comunicação e Newsletter",
+    "s2Intro": "Quando você assina nossa lista de comunicados ou solicita um modelo prático de currículo por e-mail, utilizamos seus dados estritamente para:",
+    "s2Li1Strong": "Envio do Material Solicitado:",
+    "s2Li1": "Encaminhar diretamente ao seu e-mail o link para download do guia ou modelo estruturado solicitado.",
+    "s2Li2Strong": "Atualizações Editoriais:",
+    "s2Li2": "Disponibilizar novos artigos, análises salariais e tendências do mercado de trabalho, com descadastro (opt-out) garantido em um clique ao final de cada mensagem.",
+    "s2Li3Strong": "Pesquisas de Qualidade Editorial:",
+    "s2Li3": "Coleta eventual de sugestões de temas e feedbacks para aprimoramento contínuo do acervo público.",
+    "s3Title": "3. Cookies e Publicidade de Terceiros (Google AdSense)",
+    "s3Text": "Utilizamos cookies e tecnologias semelhantes para melhorar sua experiência de navegação, analisar o tráfego do site e veicular publicidade relevante. Fornecedores terceirizados, incluindo o Google, usam cookies para veicular anúncios com base nas visitas anteriores do usuário a este site ou a outros sites na internet. O uso de cookies de publicidade pelo Google permite que ele e seus parceiros veiculem anúncios com base nas visitas feitas ao Applin e/ou a outros sites. Os usuários podem optar por desativar a publicidade personalizada acessando as Configurações de Anúncios do Google (https://adssettings.google.com) ou pelo portal www.aboutads.info.",
+    "s4Title": "4. Compartilhamento de Dados",
+    "s4Text": "Não comercializamos dados pessoais de nossos leitores. O compartilhamento ocorre apenas quando estritamente necessário para operação técnica do serviço (como provedores de e-mail e métricas de desempenho anônimas) ou por obrigação legal.",
+    "s5Title": "5. Segurança e Proteção",
+    "s5Text": "Aplicamos medidas técnicas e organizacionais adequadas para proteger suas informações contra acessos não autorizados, perdas ou uso indevido, em total conformidade com a Lei Geral de Proteção de Dados (LGPD).",
+    "s6Title": "6. Contato e Encarregado de Dados",
+    "s6Text": "Para exercer seus direitos de titular de dados ou esclarecer dúvidas sobre esta Política de Privacidade, entre em contato pelo e-mail"
   }
 }

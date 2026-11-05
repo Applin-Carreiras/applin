@@ -221,69 +221,69 @@ export default async function BlogAuthorPaginatedPage({
   return (
     <>
       <StructuredData data={structuredData} />
-      <div className="mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
+      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 md:py-20">
         <nav
-          className="mb-6 text-sm text-muted-foreground"
+          className="mb-8 flex flex-wrap items-center gap-2 text-sm text-zinc-600"
           aria-label="Breadcrumb"
         >
-          <Link href="/" className="hover:text-foreground">
+          <Link href="/" className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm">
             Início
           </Link>
-          <span className="mx-2">/</span>
-          <Link href="/blog" className="hover:text-foreground">
+          <span aria-hidden="true" className="text-zinc-400">/</span>
+          <Link href="/blog" className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm">
             Blog
           </Link>
-          <span className="mx-2">/</span>
+          <span aria-hidden="true" className="text-zinc-400">/</span>
           <Link
             href={`/autor/${entity.slug}`}
-            className="hover:text-foreground"
+            className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm"
           >
             {pageName}
           </Link>
-          <span className="mx-2">/</span>
-          <span aria-current="page" className="text-foreground">
+          <span aria-hidden="true" className="text-zinc-400">/</span>
+          <span aria-current="page" className="font-bold text-zinc-950">
             Página {pageNum}
           </span>
         </nav>
 
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
+        <p className="text-sm font-bold uppercase tracking-[0.16em] text-emerald-800">
           Autoria
         </p>
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-[var(--editorial-body-text)] md:text-5xl">
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-950 md:text-5xl">
           {pageName} — Página {pageNum}
         </h1>
         {entity.jobTitle && (
-          <h2 className="mt-2 text-xl text-muted-foreground">
+          <h2 className="mt-1 text-lg sm:text-xl font-medium text-zinc-800">
             {entity.jobTitle}
           </h2>
         )}
-        <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-800">
           {entity.bio}
         </p>
 
         {entity.socialLinks && entity.socialLinks.length > 0 && (
-          <div className="mt-6 flex gap-4 text-sm font-semibold">
+          <div className="mt-6 flex flex-wrap gap-3">
             {entity.socialLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:underline"
+                className="inline-flex items-center min-h-[44px] px-4 py-2 text-sm font-semibold border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 hover:border-zinc-400 rounded-lg shadow-2xs transition-colors focus:outline-hidden focus:ring-2 focus:ring-emerald-700"
               >
-                {link.label}
+                {link.label} ↗
               </a>
             ))}
           </div>
         )}
 
-        <div className="mt-12 border-t border-[var(--editorial-border)] pt-8">
-          <h3 className="text-2xl font-bold tracking-tight text-[var(--editorial-body-text)]">
+        <div className="mt-12 border-t border-zinc-200 pt-8">
+          <h3 className="text-2xl font-bold tracking-tight text-zinc-950">
             {isEditorialTeam
               ? "Publicações da equipe editorial"
               : `Artigos de ${pageName}`}
           </h3>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-2 text-sm font-medium text-zinc-700">
             {posts.length} {posts.length === 1 ? "publicação" : "publicações"}{" "}
             (página {pageNum} de {paginated.totalPages})
           </p>

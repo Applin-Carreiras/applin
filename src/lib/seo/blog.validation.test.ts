@@ -7,6 +7,7 @@ import {
   getBlogBreadcrumb,
   getBlogPostUrl,
   getBlogPostUrlByArticleId,
+  getRelatedBlogPosts,
 } from "@/lib/seo/blog";
 import { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
 import { getSeoRedirects } from "@/lib/seo/redirects";
@@ -133,5 +134,25 @@ describe("blog editorial integrity", () => {
       expect(post.slug).toBeDefined();
       expect(post.locale).toBe("pt-BR");
     }
+  });
+
+  it("getRelatedBlogPosts returns up to 3 posts with automatic cluster fallback", () => {
+    const samplePost = published[0]!;
+    const related = getRelatedBlogPosts(samplePost);
+
+    expect(related.length).toBeLessThanOrEqual(3);
+    expect(related.length).toBeGreaterThan(0);
+    expect(related.some((p) => p.articleId === samplePost.articleId)).toBe(false);
+    expect(related.every((p) => p.status === "published")).toBe(true);
+
+    const simulatedPost: typeof samplePost = {
+      ...samplePost,
+      relatedArticleIds: [],
+    };
+    const fallbackRelated = getRelatedBlogPosts(simulatedPost);
+    expect(fallbackRelated.length).toBeGreaterThan(0);
+    expect(fallbackRelated.length).toBeLessThanOrEqual(3);
+    expect(fallbackRelated.some((p) => p.articleId === samplePost.articleId)).toBe(false);
+    expect(fallbackRelated.every((p) => p.status === "published")).toBe(true);
   });
 });

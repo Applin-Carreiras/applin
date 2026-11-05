@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useRef, useEffect, type ReactNode } from "react";
-import { Copy } from "lucide-react";
+import { Copy, ChevronDown, ChevronUp } from "lucide-react";
 import { getBlogPostUrlByArticleId, normalizeInternalContentLink } from "@/lib/seo/blog";
 
 type BlogInlineLinkProps = {
@@ -111,6 +111,8 @@ export function BlogExampleBox({
   copyLabel = "Copiar Modelo",
 }: BlogExampleBoxProps) {
   const [copied, setCopied] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [canCollapse, setCanCollapse] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -120,6 +122,20 @@ export function BlogExampleBox({
         clearTimeout(timerRef.current);
       }
     };
+  }, []);
+
+  useEffect(() => {
+    const el = contentRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target.scrollHeight > 260) {
+          setCanCollapse(true);
+        }
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const handleCopy = async () => {
@@ -173,12 +189,47 @@ export function BlogExampleBox({
           )}
         </button>
       </div>
-      <div
-        ref={contentRef}
-        className="mt-4 space-y-3.5 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100"
-      >
-        {children}
+
+      <div className="relative mt-4">
+        <div
+          ref={contentRef}
+          className={`space-y-3.5 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 transition-[max-height] duration-300 ease-in-out ${
+            canCollapse && !isExpanded ? "max-h-[240px] overflow-hidden" : ""
+          }`}
+        >
+          {children}
+        </div>
+        {canCollapse && !isExpanded && (
+          <div
+            className="pointer-events-none absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-zinc-50/95 dark:from-zinc-900/95 via-zinc-50/70 dark:via-zinc-900/70 to-transparent"
+            aria-hidden="true"
+          />
+        )}
       </div>
+
+      {canCollapse && (
+        <div className="mt-3 pt-2 text-center border-t border-zinc-200/80 dark:border-zinc-800">
+          <button
+            type="button"
+            onClick={() => setIsExpanded((prev) => !prev)}
+            aria-expanded={isExpanded}
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors focus-visible:outline-2 focus-visible:outline-zinc-900"
+          >
+            {isExpanded ? (
+              <>
+                <span>Recolher modelo</span>
+                <ChevronUp className="h-4 w-4" aria-hidden="true" />
+              </>
+            ) : (
+              <>
+                <span>Mostrar modelo completo</span>
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              </>
+            )}
+          </button>
+        </div>
+      )}
+
       <span className="sr-only" role="status" aria-live="polite">
         {copied ? "Exemplo copiado para a área de transferência" : ""}
       </span>

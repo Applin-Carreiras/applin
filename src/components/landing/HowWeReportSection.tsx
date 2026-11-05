@@ -39,20 +39,20 @@ export default function HowWeReportSection() {
     <section
       id="como-apuramos"
       aria-labelledby="como-apuramos-title"
-      className="border-t border-border/70 bg-card py-14 sm:py-20"
+      className="border-t border-zinc-200 bg-white py-14 sm:py-20"
     >
       <div className="container mx-auto max-w-screen-2xl px-4 sm:px-8 lg:px-12">
         <div className="mx-auto mb-12 max-w-3xl text-center">
-          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-primary">
+          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-emerald-800">
             Rigor & Transparência
           </p>
           <h2
             id="como-apuramos-title"
-            className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl md:text-4xl"
+            className="text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl md:text-4xl"
           >
             Como apuramos e produzimos nossos guias
           </h2>
-          <p className="mt-3 text-base text-muted-foreground sm:text-lg">
+          <p className="mt-3 text-base text-zinc-800 sm:text-lg leading-relaxed">
             Conheça nossos compromissos de governança editorial, integridade de dados e padrões rigorosos de apuração.
           </p>
         </div>
@@ -63,16 +63,16 @@ export default function HowWeReportSection() {
             return (
               <div
                 key={pillar.title}
-                className="flex flex-col justify-between rounded-xl border border-border/80 bg-background p-6 shadow-xs"
+                className="flex flex-col justify-between rounded-xl border-2 border-zinc-200 bg-zinc-50/70 p-6 shadow-2xs"
               >
                 <div>
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-base font-bold text-foreground">
+                  <h3 className="text-base font-bold text-zinc-950">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-800">
                     {pillar.description}
                   </p>
                 </div>
@@ -81,35 +81,35 @@ export default function HowWeReportSection() {
           })}
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-xl border border-primary/20 bg-primary/5 p-6 sm:flex-row sm:px-8">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-xl border-2 border-emerald-600/30 bg-emerald-50/50 p-6 sm:flex-row sm:px-8">
           <div>
-            <h3 className="text-base font-bold text-foreground">
+            <h3 className="text-base font-bold text-zinc-950">
               Diretrizes editoriais e canais de contato
             </h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm font-medium text-zinc-700">
               Consulte nossas normas de checagem ou envie uma sugestão para os editores.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/politica-editorial"
-              className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-primary hover:underline"
+              className="inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 rounded-lg border border-zinc-300 bg-white text-sm font-semibold text-zinc-900 shadow-2xs transition-colors hover:bg-zinc-100"
             >
               Política Editorial
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
-            <span className="text-muted-foreground/40" aria-hidden="true">•</span>
+            <span className="text-zinc-400" aria-hidden="true">•</span>
             <Link
               href="/politica-de-correcoes"
-              className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-primary hover:underline"
+              className="inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 rounded-lg border border-zinc-300 bg-white text-sm font-semibold text-zinc-900 shadow-2xs transition-colors hover:bg-zinc-100"
             >
               Política de Correções
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
-            <span className="text-muted-foreground/40" aria-hidden="true">•</span>
+            <span className="text-zinc-400" aria-hidden="true">•</span>
             <Link
               href="/contato-redacao"
-              className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-primary hover:underline"
+              className="inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 rounded-lg border border-zinc-300 bg-white text-sm font-semibold text-zinc-900 shadow-2xs transition-colors hover:bg-zinc-100"
             >
               Contato da Redação
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

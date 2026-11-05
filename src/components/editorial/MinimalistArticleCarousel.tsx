@@ -97,41 +97,41 @@ export default function MinimalistArticleCarousel({
 
   return (
     <div className={`relative w-full ${className}`} role="region" aria-label={ariaLabel}>
-      {/* Header com Título & Controles Minimalistas */}
+      {/* Header com Título & Controles Ergonômicos (alvos >= 44px) */}
       {(title || subtitle || badge || articles.length > 1) && (
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             {badge && (
-              <span className="mb-2 inline-block text-xs font-bold uppercase tracking-widest text-primary">
+              <span className="mb-2 inline-block text-xs font-bold uppercase tracking-widest text-emerald-800 dark:text-emerald-300">
                 {badge}
               </span>
             )}
             {title && (
               <HeadingTag
                 id={titleId}
-                className="text-xl font-bold tracking-tight text-foreground sm:text-2xl md:text-3xl"
+                className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-2xl md:text-3xl"
               >
                 {title}
               </HeadingTag>
             )}
             {subtitle && (
-              <p className="mt-1 text-sm text-muted-foreground sm:text-base">
+              <p className="mt-1 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
                 {subtitle}
               </p>
             )}
           </div>
 
-          {/* Botões de Navegação Minimalistas */}
-          <div className="flex items-center gap-2 self-end sm:self-auto">
+          {/* Botões de Navegação com alvo de toque de 44px para idosos */}
+          <div className="flex items-center gap-2.5 self-end sm:self-auto">
             <button
               type="button"
               onClick={() => scrollByAmount("left")}
               disabled={!canScrollLeft}
               suppressHydrationWarning
               aria-label="Ver artigos anteriores"
-              className="inline-flex size-9 items-center justify-center rounded-full border border-border/70 bg-card text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-muted disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-border/70 disabled:hover:bg-card focus-visible:outline-2 focus-visible:outline-primary"
+              className="inline-flex min-h-[44px] min-w-[44px] size-11 items-center justify-center rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs transition-all duration-150 hover:bg-zinc-100 dark:hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-white dark:disabled:hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-white cursor-pointer"
             >
-              <ChevronLeft className="size-4" aria-hidden="true" />
+              <ChevronLeft className="size-5" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -139,9 +139,9 @@ export default function MinimalistArticleCarousel({
               disabled={!canScrollRight}
               suppressHydrationWarning
               aria-label="Ver próximos artigos"
-              className="inline-flex size-9 items-center justify-center rounded-full border border-border/70 bg-card text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-muted disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-border/70 disabled:hover:bg-card focus-visible:outline-2 focus-visible:outline-primary"
+              className="inline-flex min-h-[44px] min-w-[44px] size-11 items-center justify-center rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xs transition-all duration-150 hover:bg-zinc-100 dark:hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-white dark:disabled:hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-white cursor-pointer"
             >
-              <ChevronRight className="size-4" aria-hidden="true" />
+              <ChevronRight className="size-5" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -174,14 +174,14 @@ export default function MinimalistArticleCarousel({
               transition={{ duration: 0.2, ease: "easeOut" }}
               className={`shrink-0 snap-start ${itemWidthClass}`}
             >
-              <article className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-border/80 bg-card shadow-xs transition-all duration-300 hover:border-primary/50 hover:shadow-md">
+              <article className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs transition-all duration-200 hover:border-zinc-400 dark:hover:border-zinc-700 hover:shadow-sm">
                 <div>
                   {/* Capa Obrigatória em Proporção 16:9 / 40:21 */}
                   <Link
                     href={articleUrl}
                     tabIndex={-1}
                     aria-hidden="true"
-                    className="block overflow-hidden bg-muted/40"
+                    className="block overflow-hidden bg-zinc-100 dark:bg-zinc-800"
                   >
                     {coverUrl ? (
                       <Image
@@ -196,8 +196,8 @@ export default function MinimalistArticleCarousel({
                       />
                     ) : (
                       /* Fallback editorial elegante caso a mídia esteja ausente */
-                      <div className="flex aspect-[40/21] w-full items-center justify-center bg-gradient-to-br from-muted via-muted/60 to-primary/10 p-4 text-center">
-                        <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                      <div className="flex aspect-[40/21] w-full items-center justify-center bg-zinc-100 dark:bg-zinc-800 p-4 text-center">
+                        <span className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                           {article.category || "Applin Editorial"}
                         </span>
                       </div>
@@ -207,38 +207,38 @@ export default function MinimalistArticleCarousel({
                   <div className="p-5">
                     {/* Badge & Metadados */}
                     <div className="mb-2.5 flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary">
+                      <span className="inline-flex items-center rounded-full bg-emerald-100 dark:bg-emerald-950/40 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-300">
                         {article.category || "Guia"}
                       </span>
                       {article.readingTime && (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
                           • {article.readingTime}
                         </span>
                       )}
                     </div>
 
                     {/* Título do Artigo */}
-                    <h3 className="line-clamp-2 text-base font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-lg">
-                      <Link href={articleUrl} className="focus-visible:outline-none focus-visible:underline">
+                    <h3 className="line-clamp-2 text-base sm:text-lg font-bold leading-snug tracking-tight text-zinc-900 dark:text-zinc-100 transition-colors group-hover:text-emerald-800 dark:group-hover:text-emerald-400">
+                      <Link href={articleUrl} className="focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-white hover:underline">
                         {article.title}
                       </Link>
                     </h3>
 
                     {/* Resumo */}
-                    <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-2.5 line-clamp-2 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
                       {article.excerpt || article.description}
                     </p>
                   </div>
                 </div>
 
                 {/* Rodapé do Card com Autor e Data */}
-                <div className="border-t border-border/60 p-5 pt-3.5 text-xs text-muted-foreground">
+                <div className="border-t border-zinc-100 dark:border-zinc-800 p-5 pt-3.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
                   <div className="flex items-center justify-between">
                     <span>
                       Por{" "}
                       <Link
                         href={getBlogAuthorUrl(article.authorName || "Redação Applin")}
-                        className="font-medium text-foreground transition-colors hover:text-primary hover:underline"
+                        className="font-semibold text-zinc-900 dark:text-zinc-100 transition-colors hover:text-emerald-800 dark:hover:text-emerald-400 hover:underline"
                       >
                         {article.authorName || "Redação Applin"}
                       </Link>

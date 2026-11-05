@@ -124,21 +124,21 @@ export default function StartHereSection() {
       <div className="container mx-auto max-w-screen-2xl px-4 sm:px-8 lg:px-12">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-primary">
+            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-emerald-800">
               Trilhas Fundamentais
             </p>
             <h2
               id="comece-por-aqui-title"
-              className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl md:text-4xl"
+              className="text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl md:text-4xl"
             >
               Comece por aqui: os 5 guias essenciais
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground sm:text-base max-w-2xl">
+            <p className="mt-2 text-sm text-zinc-800 sm:text-base max-w-2xl leading-relaxed">
               Se você não sabe por onde começar ou precisa destravar suas candidaturas com urgência, estes roteiros cobrem do ATS à entrevista.
             </p>
           </div>
 
-          {/* Controles de Navegação Minimalistas */}
+          {/* Controles de Navegação com Área de Toque WCAG 2.2 AAA (size-11 / 44px) */}
           <div className="flex items-center gap-2 self-end sm:self-auto">
             <button
               type="button"
@@ -146,9 +146,9 @@ export default function StartHereSection() {
               disabled={!canScrollLeft}
               suppressHydrationWarning
               aria-label="Ver guias anteriores"
-              className="inline-flex size-9 items-center justify-center rounded-full border border-border/70 bg-card text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-muted disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-border/70 disabled:hover:bg-card focus-visible:outline-2 focus-visible:outline-primary"
+              className="inline-flex size-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-900 shadow-2xs transition-all duration-200 hover:border-zinc-400 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-zinc-300 disabled:hover:bg-white focus-visible:outline-2 focus-visible:outline-emerald-700"
             >
-              <ChevronLeft className="size-4" aria-hidden="true" />
+              <ChevronLeft className="size-5" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -156,9 +156,9 @@ export default function StartHereSection() {
               disabled={!canScrollRight}
               suppressHydrationWarning
               aria-label="Ver próximos guias"
-              className="inline-flex size-9 items-center justify-center rounded-full border border-border/70 bg-card text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-muted disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-border/70 disabled:hover:bg-card focus-visible:outline-2 focus-visible:outline-primary"
+              className="inline-flex size-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-900 shadow-2xs transition-all duration-200 hover:border-zinc-400 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-zinc-300 disabled:hover:bg-white focus-visible:outline-2 focus-visible:outline-emerald-700"
             >
-              <ChevronRight className="size-4" aria-hidden="true" />
+              <ChevronRight className="size-5" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -175,14 +175,14 @@ export default function StartHereSection() {
               transition={{ duration: 0.2, ease: "easeOut" }}
               className="w-[280px] shrink-0 snap-start sm:w-[320px] md:w-[340px]"
             >
-              <article className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-border/80 bg-card shadow-xs transition-all duration-300 hover:border-primary/50 hover:shadow-md">
+              <article className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xs transition-all duration-300 hover:border-emerald-600/50 hover:shadow-xs">
                 <div>
                   {/* Capa Obrigatória em Alta Resolução */}
                   <Link
                     href={`/blog/${guide.slug}`}
                     tabIndex={-1}
                     aria-hidden="true"
-                    className="relative block overflow-hidden bg-muted/40"
+                    className="relative block overflow-hidden bg-zinc-100"
                   >
                     <Image
                       src={guide.coverHorizontal}
@@ -194,35 +194,35 @@ export default function StartHereSection() {
                       className="aspect-[40/21] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                       sizes="(min-width: 1024px) 340px, (min-width: 640px) 320px, 280px"
                     />
-                    <span className="absolute left-3 top-3 rounded-md bg-background/85 px-2 py-0.5 font-mono text-xs font-black text-foreground shadow-xs backdrop-blur-xs">
+                    <span className="absolute left-3 top-3 rounded-md bg-zinc-900 px-2 py-0.5 font-mono text-xs font-bold text-white shadow-xs">
                       {guide.number}
                     </span>
                   </Link>
 
                   <div className="p-5">
                     <div className="mb-2 flex items-center justify-between">
-                      <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary">
+                      <span className="rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-950">
                         {guide.badge}
                       </span>
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-xs font-medium text-zinc-700">
                         {guide.readingTime}
                       </span>
                     </div>
 
-                    <h3 className="line-clamp-2 text-base font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-lg">
+                    <h3 className="line-clamp-2 text-base font-bold leading-snug tracking-tight text-zinc-950 transition-colors group-hover:text-emerald-800 sm:text-lg">
                       <Link href={`/blog/${guide.slug}`}>{guide.title}</Link>
                     </h3>
 
-                    <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-zinc-800">
                       {guide.summary}
                     </p>
                   </div>
                 </div>
 
-                <div className="border-t border-border/60 p-5 pt-3.5 text-xs text-muted-foreground">
+                <div className="border-t border-zinc-200 p-5 pt-3.5 text-xs text-zinc-700">
                   <Link
                     href={`/blog/${guide.slug}`}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 font-bold text-primary transition-colors group-hover:text-primary/80"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 font-bold text-emerald-800 transition-colors hover:text-emerald-950 hover:underline"
                     aria-label={`Acessar guia prático: ${guide.title}`}
                   >
                     Acessar guia prático

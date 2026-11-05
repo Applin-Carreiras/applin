@@ -6,13 +6,13 @@ export default function RecentPublicationsSection({ recent }: { recent: BlogRegi
   if (!recent.length) return null;
   return (
     <section id="publicacoes-recentes" aria-labelledby="recent-heading">
-      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="recent-heading" className="text-2xl font-black sm:text-3xl">
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+        <h2 id="recent-heading" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
           Publicações recentes
         </h2>
         <Link
           href="/blog/recentes"
-          className="text-sm font-semibold text-primary transition-colors hover:underline"
+          className="inline-flex min-h-[44px] items-center text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100 transition-colors hover:text-emerald-800 dark:hover:text-emerald-400 hover:underline"
         >
           Ver todas as publicações recentes →
         </Link>
