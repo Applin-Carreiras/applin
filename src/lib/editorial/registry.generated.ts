@@ -3047,10 +3047,14 @@ export const BLOG_ARTICLES = [
           "priority": "B",
           "primaryKeyword": "currículo para profissionais acima de 50 anos",
           "secondaryKeywords": [
+            "idade no curriculo",
+            "data de nascimento no curriculo",
+            "precisa colocar idade no curriculo",
             "currículo depois dos 50",
             "currículo profissional experiente",
             "recolocação profissional 50+",
-            "como atualizar currículo antigo"
+            "como atualizar currículo antigo",
+            "curriculo 50 anos"
           ],
           "contentRole": "satellite",
           "parentPillarId": "send-resume-by-whatsapp",
@@ -3067,7 +3071,7 @@ export const BLOG_ARTICLES = [
           "career-gap-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-03T17:36:18.241Z",
+        "updatedAt": "2026-11-05T12:02:08.583Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para profissionais acima de 50 anos deve focar nos últimos 10 a 15 anos de trajetória em formato híbrido ou funcional, destacando resultados comprovados e cursos recentes. Nunca inclua data de nascimento ou CPF por segurança, priorizando competências atuais que blindem sua candidatura contra filtros etaristas de sistemas ATS.",
@@ -3110,6 +3114,20 @@ export const BLOG_ARTICLES = [
           }
         ],
         "sources": [
+          {
+            "accessedAt": "2026-11-05",
+            "isPrimary": true,
+            "publisher": "Presidência da República - Casa Civil",
+            "title": "Lei nº 9.029/1995 - Proibição de Práticas Discriminatórias em Processos Seletivos",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l9029.htm"
+          },
+          {
+            "accessedAt": "2026-11-05",
+            "isPrimary": true,
+            "publisher": "Presidência da República - Casa Civil",
+            "title": "Constituição Federal de 1988 - Artigo 7º, Inciso XXX (Proibição de Discriminação por Idade)",
+            "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+          },
           {
             "accessedAt": "2026-07-24",
             "isPrimary": false,
@@ -3988,12 +4006,14 @@ export const BLOG_ARTICLES = [
           "priority": "B",
           "primaryKeyword": "como colocar trabalho autônomo no currículo",
           "secondaryKeywords": [
+            "como colocar bicos no curriculo",
             "trabalhei por conta própria currículo",
             "autônomo experiência profissional",
             "MEI no currículo",
             "prestador de serviço currículo",
             "trabalho autônomo ATS",
-            "objetivo profissional autônomo"
+            "objetivo profissional autônomo",
+            "como colocar trabalho informal no curriculo"
           ],
           "contentRole": "satellite",
           "parentPillarId": "send-resume-by-whatsapp",
@@ -4010,7 +4030,7 @@ export const BLOG_ARTICLES = [
           "return-to-work-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-03T17:36:18.241Z",
+        "updatedAt": "2026-11-05T12:02:02.491Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar trabalho autônomo e bicos no currículo de forma profissional, registre a atividade na seção de Experiência Profissional identificando o cargo autônomo, período e rotinas reais. Detalhe tipos de clientes atendidos e ferramentas utilizadas, demonstrando responsabilidade prática sem forçar um vínculo formal de emprego.",
@@ -4054,11 +4074,25 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-07-24",
-            "isPrimary": false,
-            "publisher": "Gov.br - Empresas & Negócios",
-            "title": "O que é MEI - Microempreendedor Individual? Quem pode ser MEI?",
-            "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/perguntas-frequentes/o-que-e-o-microempreendedor-individual-mei/o-que-e-mei"
+            "accessedAt": "2026-11-05",
+            "isPrimary": true,
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Classificação Brasileira de Ocupações (CBO) - Consulta de Ofícios",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/cbo"
+          },
+          {
+            "accessedAt": "2026-11-05",
+            "isPrimary": true,
+            "publisher": "Presidência da República - Casa Civil",
+            "title": "Decreto-Lei nº 5.452/1943 (CLT) - Artigo 442-B sobre o Trabalho Autônomo",
+            "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm"
+          },
+          {
+            "accessedAt": "2026-11-05",
+            "isPrimary": true,
+            "publisher": "Portal do Empreendedor (Gov.br)",
+            "title": "Portal do Empreendedor - Microempreendedor Individual (MEI)",
+            "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor"
           },
           {
             "accessedAt": "2026-07-24",
@@ -4126,19 +4160,21 @@ export const BLOG_ARTICLES = [
           "priority": "B",
           "primaryKeyword": "como enviar currículo pelo WhatsApp",
           "secondaryKeywords": [
+            "texto simples para mandar curriculo no whatsapp",
             "como enviar currículo em pdf pelo whatsapp",
             "como mandar currículo em pdf pelo whatsapp",
             "como enviar curriculo em pdf pelo whatsapp",
             "como enviar curriculo pelo whatsapp",
             "como mandar curriculo pelo whatsapp",
             "texto pronto para pedir emprego por whatsapp",
-            "mensagem para enviar curriculo no whatsapp"
+            "mensagem para enviar curriculo no whatsapp",
+            "mensagem curta para enviar curriculo no whatsapp"
           ],
           "contentRole": "satellite",
           "parentPillarId": "send-resume-by-whatsapp",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "alternativa-ao-canva-para-curriculo-ats",
@@ -4147,7 +4183,7 @@ export const BLOG_ARTICLES = [
           "describe-actual-job-duties"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-03T17:12:24.321Z",
+        "updatedAt": "2026-11-05T12:02:05.631Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",
@@ -4190,6 +4226,20 @@ export const BLOG_ARTICLES = [
           }
         ],
         "sources": [
+          {
+            "accessedAt": "2026-11-05",
+            "isPrimary": true,
+            "publisher": "Presidência da República - Casa Civil",
+            "title": "Lei nº 13.709/2018 - Lei Geral de Proteção de Dados Pessoais (LGPD)",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+          },
+          {
+            "accessedAt": "2026-11-05",
+            "isPrimary": true,
+            "publisher": "Presidência da República - Casa Civil",
+            "title": "Lei nº 8.078/1990 - Código de Defesa do Consumidor (CDC) e Combate a Fraudes",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+          },
           {
             "accessedAt": "2026-09-07",
             "isPrimary": false,

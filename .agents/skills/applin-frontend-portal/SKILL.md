@@ -64,8 +64,7 @@ O acervo editorial opera sob **Incremental Static Regeneration (ISR)** dinâmico
 
 ### 3.1 Hierarquia de Ambientes
 * **Produção (Branch `main` ou deploy promovido):**
-  * Domínio canônico público: **`https://applin.com.br`**
-  * Domínio Vercel padrão: `https://applin-bay.vercel.app`
+  * Domínio canônico público: **`https://applin.com.br`** (redirecionamento 308 de `www.applin.com.br`)
 * **Staging / Homologação (Branch `developer`):**
   * Domínio fixo de preview: **`https://dev.applin.com.br`**
   * Conectado automaticamente à branch `developer` nas configurações do projeto Vercel.
