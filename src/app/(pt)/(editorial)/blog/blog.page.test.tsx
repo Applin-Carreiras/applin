@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import BlogHeroSearch from "@/components/blog/BlogHeroSearch";
 import BlogFeaturedSpotlight from "@/components/blog/BlogFeaturedSpotlight";
-import BlogQueryPagination from "@/components/blog/BlogQueryPagination";
+import BlogArticleFeed from "@/components/blog/BlogArticleFeed";
 import ArticleCard from "@/components/editorial/ArticleCard";
 import BlogHubPage from "./page";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
@@ -50,19 +50,18 @@ describe("Blog Hub Page Reformulation (Fase 1 & 2)", () => {
     expect(html).toContain("Ler guia completo");
   });
 
-  it("renders BlogQueryPagination with accessible page links and query params", () => {
+  it("renders BlogArticleFeed with clean load more button", () => {
     const html = renderToStaticMarkup(
-      <BlogQueryPagination
-        currentPage={1}
-        totalPages={4}
+      <BlogArticleFeed
+        articles={publishedArticles}
+        initialVisible={12}
+        pageSize={12}
         currentCategory="oficios-praticos"
         currentSort="rapida"
       />
     );
 
-    expect(html).toContain("Anterior");
-    expect(html).toContain("Próxima");
-    expect(html).toContain('href="/blog?categoria=oficios-praticos&amp;ordem=rapida&amp;pagina=2#blog-feed-title"');
+    expect(html).toContain("Carregar mais");
   });
 
   it("renders ArticleCard with semantic badge and explicit Ler CTA", () => {
@@ -73,15 +72,15 @@ describe("Blog Hub Page Reformulation (Fase 1 & 2)", () => {
     expect(html).toContain("Ler");
   });
 
-  it("renders complete BlogHubPage with hero, spotlight, articles, sorting and FAQ", async () => {
+  it("renders complete BlogHubPage with hero, clean underline tabs, articles and sorting", async () => {
     const pageComponent = await BlogHubPage({
       searchParams: Promise.resolve({ ordem: "rapida" }),
     });
     const html = renderToStaticMarkup(pageComponent);
 
     expect(html).toContain("Guias práticos e mensagens prontas");
-    expect(html).toContain("Dúvidas frequentes sobre currículo e vagas");
     expect(html).toContain("schema.org");
     expect(html).toContain("Ordenar:");
+    expect(html).not.toContain("Dúvidas frequentes sobre currículo e vagas");
   });
 });

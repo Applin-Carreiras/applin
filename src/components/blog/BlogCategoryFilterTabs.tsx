@@ -21,7 +21,7 @@ interface BlogCategoryFilterTabsProps {
 
 export default function BlogCategoryFilterTabs({
   initialCategory,
-  articleCounts,
+  articleCounts: _articleCounts,
   initialSort = "recentes",
 }: BlogCategoryFilterTabsProps) {
   const router = useRouter();
@@ -47,13 +47,13 @@ export default function BlogCategoryFilterTabs({
   return (
     <nav
       aria-label="Filtrar e ordenar artigos por categoria"
-      className="w-full my-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+      className="w-full my-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800"
     >
-      {/* Abas de Categoria com Scroll Horizontal Suave */}
+      {/* Abas de Categoria Minimalistas em Formato Editorial (Underline Tabs) */}
       <div
         role="tablist"
         aria-orientation="horizontal"
-        className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto pb-2 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-none"
+        className="flex items-center gap-6 sm:gap-8 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-none"
       >
         {BLOG_CATEGORY_FILTERS.map((item) => {
           const isActive = activeCategoryId === item.id;
@@ -66,7 +66,6 @@ export default function BlogCategoryFilterTabs({
           }
           const queryString = params.toString();
           const href = queryString ? `/blog?${queryString}` : "/blog";
-          const count = articleCounts?.[item.id];
 
           return (
             <Link
@@ -78,37 +77,25 @@ export default function BlogCategoryFilterTabs({
               aria-controls="blog-articles-grid"
               id={`tab-${item.id}`}
               title={item.description}
-              className={`inline-flex items-center justify-center shrink-0 min-h-[48px] px-4 sm:px-5 py-2.5 rounded-full text-sm sm:text-base font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-white select-none cursor-pointer ${
+              className={`inline-flex items-center shrink-0 min-h-[48px] py-3 text-sm sm:text-base font-semibold border-b-2 transition-colors cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-white ${
                 isActive
-                  ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 border border-zinc-900 dark:border-white shadow-sm ring-2 ring-zinc-900/10 dark:ring-white/10"
-                  : "bg-white text-zinc-800 hover:bg-zinc-100 border border-zinc-300 dark:bg-zinc-900 dark:text-zinc-200 dark:border-zinc-700 dark:hover:bg-zinc-800"
+                  ? "text-zinc-900 dark:text-zinc-50 border-zinc-900 dark:border-white font-bold"
+                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 border-transparent font-medium"
               }`}
             >
               <span>{item.label}</span>
-              {typeof count === "number" && (
-                <span
-                  className={`ml-2 text-xs font-bold px-2 py-0.5 rounded-full ${
-                    isActive
-                      ? "bg-white/25 text-white dark:bg-zinc-950/20 dark:text-zinc-950"
-                      : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-700/60"
-                  }`}
-                  aria-label={`${count} artigos`}
-                >
-                  {count}
-                </span>
-              )}
             </Link>
           );
         })}
       </div>
 
-      {/* Seletor de Ordenação com Acessibilidade e Alvo Tátil >= 48px */}
-      <div className="flex items-center self-end md:self-auto shrink-0 gap-2">
+      {/* Seletor de Ordenação Discreto */}
+      <div className="flex items-center self-end md:self-auto shrink-0 gap-2 pb-2 md:pb-0">
         <label
           htmlFor="blog-sort-select"
-          className="text-xs sm:text-sm font-semibold text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5 sr-only sm:not-sr-only"
+          className="text-xs sm:text-sm font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5"
         >
-          <ArrowUpDown className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+          <ArrowUpDown className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
           <span>Ordenar:</span>
         </label>
         <div className="relative">
@@ -117,7 +104,7 @@ export default function BlogCategoryFilterTabs({
             value={currentSort}
             onChange={(e) => handleSortChange(e.target.value)}
             aria-label="Ordenar artigos"
-            className="min-h-[48px] rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200 shadow-xs focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-white cursor-pointer"
+            className="min-h-[40px] rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent px-3 py-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-white cursor-pointer"
           >
             <option value="recentes">Mais recentes</option>
             <option value="rapida">Leitura rápida</option>
