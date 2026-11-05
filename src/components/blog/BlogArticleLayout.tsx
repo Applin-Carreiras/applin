@@ -174,7 +174,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           {post.heroAnswer}
         </p>
 
-        <div className="flex flex-col gap-4 border-t border-zinc-200/80 dark:border-zinc-800/80 pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3.5 border-t border-zinc-200/80 dark:border-zinc-800/80 pt-4">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm sm:text-base font-medium text-zinc-700 dark:text-zinc-300">
             <Link
               href={getBlogAuthorUrl(authorEntity.name)}
@@ -192,8 +192,10 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             <span aria-hidden="true">·</span>
             <span>{post.readingTime} de leitura</span>
           </div>
-          <div className="sm:pr-1">
-            <BlogShareBar title={post.title} locale={post.locale} compact />
+
+          {/* Faixa Editorial de Compartilhamento Acessível (Padrão G1) */}
+          <div className="pt-1">
+            <BlogShareBar title={post.title} locale={post.locale} />
           </div>
         </div>
       </header>
