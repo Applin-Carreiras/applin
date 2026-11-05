@@ -239,11 +239,38 @@ export function getRelatedBlogPosts(
   posts: readonly BlogPost[] = blogPosts,
 ): BlogPost[] {
   if (post.status !== "published") return [];
-  return post.relatedArticleIds
+
+  // 1. Artigos explicitamente definidos em relatedArticleIds
+  const manual = (post.relatedArticleIds || [])
     .filter((id, i, ids) => id !== post.articleId && ids.indexOf(id) === i)
     .map((id) => getBlogPostByArticleId(id, post.locale, posts))
-    .filter((p): p is BlogPost => p?.status === "published")
-    .slice(0, 3);
+    .filter((p): p is BlogPost => p?.status === "published");
+
+  if (manual.length >= 3) {
+    return manual.slice(0, 3);
+  }
+
+  // 2. Fallback automático: preencher com artigos do mesmo cluster/categoria
+  const selectedIds = new Set(manual.map((p) => p.articleId));
+  selectedIds.add(post.articleId);
+
+  const clusterFallback = getPublishedBlogPosts(post.locale, posts).filter(
+    (p) => p.cluster === post.cluster && !selectedIds.has(p.articleId),
+  );
+
+  const combined = [...manual, ...clusterFallback];
+
+  // 3. Fallback secundário: se o cluster tiver menos de 3, preencher com os mais recentes publicados do locale
+  if (combined.length < 3) {
+    const recentFallback = getPublishedBlogPosts(post.locale, posts).filter(
+      (p) =>
+        !selectedIds.has(p.articleId) &&
+        !combined.some((c) => c.articleId === p.articleId),
+    );
+    combined.push(...recentFallback);
+  }
+
+  return combined.slice(0, 3);
 }
 export function getRecommendedBlogPosts(
   target: BlogCommercialTarget,

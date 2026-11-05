@@ -188,42 +188,42 @@ export default async function TopicPage({
   return (
     <>
       <StructuredData data={structuredData} />
-      <div className="mx-auto w-full max-w-6xl px-6 py-12 md:py-16">
+      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 md:py-20">
         <nav
-          className="mb-6 text-sm text-muted-foreground"
+          className="mb-8 flex flex-wrap items-center gap-2 text-sm text-zinc-600"
           aria-label="Breadcrumb"
         >
-          <Link href="/" className="hover:text-foreground">
+          <Link href="/" className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm">
             Início
           </Link>
-          <span className="mx-2">/</span>
-          <Link href="/blog" className="hover:text-foreground">
+          <span aria-hidden="true" className="text-zinc-400">/</span>
+          <Link href="/blog" className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm">
             Blog
           </Link>
-          <span className="mx-2">/</span>
-          <span aria-current="page" className="text-foreground">
+          <span aria-hidden="true" className="text-zinc-400">/</span>
+          <span aria-current="page" className="font-bold text-zinc-950">
             #{topicName}
           </span>
         </nav>
 
         <header className="mb-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-emerald-800">
             Tópico Editorial
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[var(--editorial-body-text)] md:text-5xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-950 md:text-5xl">
             #{topicName}
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+          <p className="mt-4 max-w-2xl text-lg text-zinc-800">
             Guias práticos, tutoriais e análises sobre {topicName.toLowerCase()} ({posts.length} {posts.length === 1 ? "publicação" : "publicações"}).
           </p>
-          <div className="mt-6 max-w-3xl rounded-[var(--editorial-radius)] border border-[var(--editorial-border)] bg-[var(--editorial-surface)] p-6 text-sm leading-relaxed text-neutral-700 shadow-xs">
-            <h2 className="text-base font-bold text-foreground mb-2">
+          <div className="mt-6 max-w-3xl rounded-xl border-2 border-zinc-200 bg-zinc-50/70 p-6 sm:p-7 text-base leading-relaxed text-zinc-800 shadow-2xs">
+            <h2 className="text-lg font-bold text-zinc-950 mb-2">
               Sobre este tópico de carreira
             </h2>
             <p>
-              Nesta seção você encontra conteúdos preparados por especialistas em recrutamento, tecnologia ATS e desenvolvimento de carreira. Nosso objetivo é fornecer direcionamentos claros, modelos aplicáveis e estratégias validadas sobre <strong>{topicName.toLowerCase()}</strong> para que sua candidatura se destaque nas triagens automatizadas e avance para as entrevistas com os gestores da vaga.
+              Nesta seção você encontra conteúdos preparados por especialistas em recrutamento, tecnologia ATS e desenvolvimento de carreira. Nosso objetivo é fornecer direcionamentos claros, modelos aplicáveis e estratégias validadas sobre <strong className="font-semibold text-zinc-950">{topicName.toLowerCase()}</strong> para que sua candidatura se destaque nas triagens automatizadas e avance para as entrevistas com os gestores da vaga.
             </p>
-            <p className="mt-3 text-xs text-muted-foreground">
+            <p className="mt-3 text-sm text-zinc-600">
               Explore as publicações abaixo para aprofundar seu conhecimento e otimizar sua trajetória profissional.
             </p>
           </div>
@@ -233,16 +233,16 @@ export default async function TopicPage({
           <BlogArchiveGrid posts={posts} />
         </div>
 
-        <div className="mt-16 border-t border-[var(--editorial-border)] pt-8 flex items-center justify-between">
+        <div className="mt-16 border-t border-zinc-200 pt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <Link
             href="/blog"
-            className="text-sm font-semibold text-primary hover:underline"
+            className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg border border-zinc-300 bg-white text-sm font-semibold text-zinc-900 hover:bg-zinc-100 transition-colors shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-700"
           >
             ← Voltar para o Blog
           </Link>
           <Link
             href="/blog/recentes"
-            className="text-sm text-muted-foreground hover:text-foreground"
+            className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg border border-transparent bg-zinc-100 text-sm font-semibold text-zinc-800 hover:bg-zinc-200 hover:text-zinc-950 transition-colors focus:outline-hidden focus:ring-2 focus:ring-emerald-700"
           >
             Ver publicações recentes →
           </Link>

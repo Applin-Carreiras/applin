@@ -35,7 +35,15 @@ export default function RelatedBlogPosts(props: RelatedBlogPostsProps) {
       <h2 id="related-blog-posts-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
         {resolvedHeading}
       </h2>
-      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        className={`mt-6 grid gap-6 ${
+          posts.length === 1
+            ? "max-w-md mx-auto"
+            : posts.length === 2
+              ? "sm:grid-cols-2 max-w-3xl mx-auto"
+              : "sm:grid-cols-2 lg:grid-cols-3"
+        }`}
+      >
         {posts.map((post) => (
           <article
             key={post.slug}

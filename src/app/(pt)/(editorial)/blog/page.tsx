@@ -118,10 +118,10 @@ export default async function BlogHubPage(props: BlogHubPageProps) {
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
         {/* HERO ACOLHEDOR & DIRETO (BENCHMARK MATURI) */}
         <header className="mb-6 max-w-3xl">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl leading-tight">
+          <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 md:text-5xl leading-tight">
             Guias práticos e mensagens prontas para quem faz o Brasil funcionar
           </h1>
-          <p className="mt-3 text-lg text-muted-foreground sm:text-xl leading-relaxed">
+          <p className="mt-3 text-lg sm:text-xl leading-relaxed text-zinc-700 dark:text-zinc-300">
             Modelos simples de currículo, mensagens para WhatsApp e orientações diretas para trabalhadores maduros, autônomos e ofícios essenciais.
           </p>
         </header>
@@ -133,11 +133,11 @@ export default async function BlogHubPage(props: BlogHubPageProps) {
         />
 
         {/* CABEÇALHO DO GRID COM STATUS DA BUSCA */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-border/40 pb-3">
-          <h2 className="text-xl sm:text-2xl font-bold text-foreground">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+          <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
             {activeCategoryId === "todos" ? "Todos os Guias e Modelos" : activeFilter.label}
           </h2>
-          <span className="text-sm font-medium text-muted-foreground">
+          <span className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">
             {displayedArticles.length} {displayedArticles.length === 1 ? "artigo encontrado" : "artigos encontrados"}
           </span>
         </div>
@@ -155,8 +155,8 @@ export default async function BlogHubPage(props: BlogHubPageProps) {
               ))}
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-border p-12 text-center">
-              <p className="text-lg font-medium text-muted-foreground">
+            <div className="rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 p-12 text-center">
+              <p className="text-lg font-medium text-zinc-700 dark:text-zinc-300">
                 Nenhum guia encontrado para esta categoria no momento.
               </p>
             </div>
@@ -164,12 +164,12 @@ export default async function BlogHubPage(props: BlogHubPageProps) {
         </section>
 
         {/* FAQ ENXUTA (HTML NATIVO SERVER COMPONENT SEM JS PESADO) */}
-        <section aria-labelledby="blog-faq-title" className="mt-16 border-t border-border pt-12">
+        <section aria-labelledby="blog-faq-title" className="mt-16 border-t border-zinc-200 dark:border-zinc-800 pt-12">
           <div className="max-w-3xl">
-            <h2 id="blog-faq-title" className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            <h2 id="blog-faq-title" className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
               Dúvidas frequentes sobre currículo e vagas
             </h2>
-            <p className="mt-2 text-base sm:text-lg text-muted-foreground">
+            <p className="mt-2 text-base sm:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
               Respostas diretas e sem termos em inglês para as dúvidas reais do dia a dia de trabalho.
             </p>
 

@@ -14,15 +14,15 @@ export default function ThemeSection({ title, anchorId, articles }: ThemeSection
 
   return (
     <section id={anchorId} aria-labelledby={`${anchorId}-heading`} className="scroll-mt-24">
-      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[var(--editorial-section-border)] pb-3">
-        <h2 id={`${anchorId}-heading`} className="text-2xl font-black sm:text-3xl">
-          <Link href={hubHref} className="transition-colors hover:text-primary">
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-zinc-200 dark:border-zinc-800 pb-3">
+        <h2 id={`${anchorId}-heading`} className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
+          <Link href={hubHref} className="transition-colors hover:text-emerald-800 dark:hover:text-emerald-400">
             {title}
           </Link>
         </h2>
         <Link
           href={hubHref}
-          className="text-sm font-semibold text-primary transition-colors hover:underline"
+          className="inline-flex min-h-[44px] items-center text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100 transition-colors hover:text-emerald-800 dark:hover:text-emerald-400 hover:underline"
         >
           Ver todos os artigos de {title} →
         </Link>

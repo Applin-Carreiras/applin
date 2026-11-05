@@ -60,22 +60,22 @@ export default function QuickShortcutsBar() {
     <section
       id="atalhos-rapidos"
       aria-labelledby="atalhos-rapidos-title"
-      className="border-y border-border/70 bg-muted/40 py-8"
+      className="border-y border-zinc-200 bg-zinc-50/70 py-8"
     >
       <div className="container mx-auto max-w-screen-2xl px-4 sm:px-8 lg:px-12">
         <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-primary">
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">
               Acesso Direto
             </p>
             <h2
               id="atalhos-rapidos-title"
-              className="text-lg font-bold tracking-tight text-foreground sm:text-xl"
+              className="text-lg font-bold tracking-tight text-zinc-950 sm:text-xl"
             >
               Modelos e guias rápidos por ocupação e situação
             </h2>
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs font-medium text-zinc-700">
             Instruções passo a passo para preenchimento imediato
           </p>
         </div>
@@ -87,16 +87,16 @@ export default function QuickShortcutsBar() {
               <Link
                 key={item.id}
                 href={item.href}
-                className="group flex min-h-[52px] items-center gap-3 rounded-lg border border-border bg-card p-3 shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:bg-card hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                className="group flex min-h-[56px] items-center gap-3 rounded-lg border border-zinc-200 bg-white p-3 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-emerald-600/60 hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Icon className="h-4 w-4" aria-hidden="true" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-emerald-100 text-emerald-800 transition-colors group-hover:bg-emerald-800 group-hover:text-white">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <span className="block truncate text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                  <span className="block truncate text-sm font-bold text-zinc-950 group-hover:text-emerald-900 transition-colors">
                     {item.label}
                   </span>
-                  <span className="block truncate text-[11px] text-muted-foreground">
+                  <span className="block truncate text-xs font-medium text-zinc-600">
                     {item.detail}
                   </span>
                 </div>

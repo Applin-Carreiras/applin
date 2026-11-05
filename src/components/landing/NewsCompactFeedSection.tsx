@@ -29,29 +29,29 @@ export default function NewsCompactFeedSection({ articles }: NewsCompactFeedProp
     <section
       id="noticias-e-analises"
       aria-labelledby="noticias-analises-title"
-      className="border-t border-border/70 bg-muted/20 py-14 sm:py-20"
+      className="border-t border-zinc-200 bg-zinc-50/50 py-14 sm:py-20"
     >
       <div className="container mx-auto max-w-screen-2xl px-4 sm:px-8 lg:px-12">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
+            <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-800">
               <Newspaper className="h-4 w-4" aria-hidden="true" />
               <span>Jornalismo & Análises</span>
             </div>
             <h2
               id="noticias-analises-title"
-              className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl md:text-4xl"
+              className="text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl md:text-4xl"
             >
               Últimas notícias e análises de mercado
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground sm:text-base max-w-2xl">
+            <p className="mt-2 text-sm text-zinc-800 sm:text-base max-w-2xl leading-relaxed">
               Apurações sobre IA em processos seletivos, tendências salariais e transformações no recrutamento.
             </p>
           </div>
 
           <Link
             href="/blog/recentes"
-            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-primary transition-colors hover:text-primary/80 hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-emerald-800 transition-colors hover:text-emerald-950 hover:underline"
           >
             Ver arquivo completo
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -69,7 +69,7 @@ export default function NewsCompactFeedSection({ articles }: NewsCompactFeedProp
             return (
               <article
                 key={article.articleId}
-                className="group flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-card shadow-xs transition-all hover:border-primary/40 hover:shadow-sm"
+                className="group flex flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xs transition-all hover:border-emerald-600/50 hover:shadow-xs"
               >
                 <div>
                   {/* Capa Obrigatória em Proporção 16:9 / 40:21 */}
@@ -78,7 +78,7 @@ export default function NewsCompactFeedSection({ articles }: NewsCompactFeedProp
                       href={getBlogPostUrl(article)}
                       tabIndex={-1}
                       aria-hidden="true"
-                      className="block overflow-hidden bg-muted/40"
+                      className="block overflow-hidden bg-zinc-100"
                     >
                       <Image
                         src={article.media.coverHorizontal}
@@ -98,25 +98,25 @@ export default function NewsCompactFeedSection({ articles }: NewsCompactFeedProp
                       <span
                         className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
                           isNews
-                            ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
-                            : "bg-primary/10 text-primary"
+                            ? "bg-amber-100 border border-amber-300 text-amber-950 font-bold"
+                            : "bg-emerald-100 border border-emerald-300 text-emerald-950 font-bold"
                         }`}
                       >
                         {isNews ? "Notícia" : article.category || "Análise"}
                       </span>
                       {article.readingTime && (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-xs font-medium text-zinc-700">
                           {article.readingTime} de leitura
                         </span>
                       )}
                       {dateStr && (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-xs font-medium text-zinc-700">
                           • {dateStr}
                         </span>
                       )}
                     </div>
 
-                    <h3 className="text-lg font-bold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors sm:text-xl">
+                    <h3 className="text-lg font-bold leading-snug tracking-tight text-zinc-950 group-hover:text-emerald-800 transition-colors sm:text-xl">
                       <Link
                         href={getBlogPostUrl(article)}
                         className="focus-visible:outline-none focus-visible:underline"
@@ -125,25 +125,25 @@ export default function NewsCompactFeedSection({ articles }: NewsCompactFeedProp
                       </Link>
                     </h3>
 
-                    <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-zinc-800">
                       {article.excerpt}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-border/60 p-6 pt-4 text-xs text-muted-foreground">
+                <div className="flex items-center justify-between border-t border-zinc-200 p-6 pt-4 text-xs text-zinc-700">
                   <span>
                     Por{" "}
                     <Link
                       href={getBlogAuthorUrl(article.authorName)}
-                      className="font-medium text-foreground hover:text-primary hover:underline"
+                      className="font-medium text-zinc-950 hover:text-emerald-800 hover:underline"
                     >
                       {article.authorName}
                     </Link>
                   </span>
                   <Link
                     href={getBlogPostUrl(article)}
-                    className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-primary hover:underline"
+                    className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-emerald-800 hover:text-emerald-950 hover:underline"
                     aria-label={`Ler matéria: ${article.title}`}
                   >
                     Ler matéria

@@ -89,6 +89,21 @@ describe("BlogBlockRenderer", () => {
     expect(html).toContain("Profissional com 5 anos de experiência em logística.");
   });
 
+  it("highlights bracketed placeholders in example box with high contrast badge", () => {
+    const blocks: EditorialBlock[] = [
+      {
+        type: "example_box",
+        title: "Modelo de Perfil",
+        paragraphs: ["Atuo como [Cargo Desejado] com foco em [Área de Especialização]."],
+      },
+    ];
+
+    const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
+    expect(html).toContain("bg-amber-100");
+    expect(html).toContain("[Cargo Desejado]");
+    expect(html).toContain("[Área de Especialização]");
+  });
+
   it("parses inline links properly", () => {
     const html = renderToStaticMarkup(
       <div>

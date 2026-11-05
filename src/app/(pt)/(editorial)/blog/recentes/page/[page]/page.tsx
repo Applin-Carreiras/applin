@@ -15,34 +15,15 @@ import {
 
 export const revalidate = 3600;
 
-function parseArticlePublishedDate(article: BlogRegistryPost): number {
-  return Date.parse(article.publishedAt || article.updatedAt || "") || 0;
-}
-
-function getSortedPublishedArticles(
-  articles: readonly BlogRegistryPost[]
-): BlogRegistryPost[] {
-  return articles
-    .filter(
-      (article) =>
-        article.status === "published" &&
-        article.locale === "pt-BR" &&
-        article.type !== "news"
-    )
-    .toSorted(
-      (first, second) =>
-        parseArticlePublishedDate(second) - parseArticlePublishedDate(first)
-    );
-}
-
 export async function generateStaticParams(): Promise<Array<{ page: string }>> {
-  const posts = blogPostsFromRegistry as readonly BlogRegistryPost[];
-  const sorted = getSortedPublishedArticles(posts);
-  const { totalPages } = paginateItems(sorted, 1, POSTS_PER_PAGE_RECENTES);
+  const posts = (blogPostsFromRegistry as readonly BlogRegistryPost[]).filter(
+    (p) => p.status === "published" && p.locale === "pt-BR" && p.type !== "news"
+  );
+  const { totalPages } = paginateItems(posts, 1, POSTS_PER_PAGE_RECENTES);
 
   const params: Array<{ page: string }> = [];
-  for (let i = 2; i <= totalPages; i++) {
-    params.push({ page: String(i) });
+  for (let p = 2; p <= totalPages; p++) {
+    params.push({ page: String(p) });
   }
   return params;
 }
@@ -58,29 +39,27 @@ export async function generateMetadata({
     return {};
   }
 
-  let posts: readonly BlogRegistryPost[];
-  try {
-    posts = (await fetchLiveEditorialPosts()) as readonly BlogRegistryPost[];
-  } catch {
-    posts = blogPostsFromRegistry as readonly BlogRegistryPost[];
-  }
-
-  const sorted = getSortedPublishedArticles(posts);
-  const { totalPages } = paginateItems(sorted, 1, POSTS_PER_PAGE_RECENTES);
+  const posts = (blogPostsFromRegistry as readonly BlogRegistryPost[]).filter(
+    (p) => p.status === "published" && p.locale === "pt-BR" && p.type !== "news"
+  );
+  const { totalPages } = paginateItems(posts, 1, POSTS_PER_PAGE_RECENTES);
 
   if (pageNum > totalPages) {
-    return {
-      robots: { index: false, follow: true },
-    };
+    return {};
   }
 
   return buildPaginatedMetadata({
     title: "Publicações recentes",
-    description: `Confira a página ${pageNum} de ${totalPages} do arquivo completo de artigos, tutoriais de currículo ATS e carreira do Blog Applin.`,
-    canonicalPath: `/blog/recentes/page/${pageNum}`,
+    description:
+      "Arquivo cronológico de publicações e artigos do Blog Applin sobre currículo e carreira.",
+    canonicalPath: "/blog/recentes",
     page: pageNum,
     totalPages,
   });
+}
+
+function parseArticlePublishedDate(article: BlogRegistryPost): number {
+  return Date.parse(article.publishedAt || article.updatedAt || "") || 0;
 }
 
 export default async function RecentesPaginatedPage({
@@ -108,7 +87,18 @@ export default async function RecentesPaginatedPage({
     livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
   }
 
-  const sortedArticles = getSortedPublishedArticles(livePosts);
+  const sortedArticles = livePosts
+    .filter(
+      (article) =>
+        article.status === "published" &&
+        article.locale === "pt-BR" &&
+        article.type !== "news"
+    )
+    .toSorted(
+      (first, second) =>
+        parseArticlePublishedDate(second) - parseArticlePublishedDate(first)
+    );
+
   const paginated = paginateItems(
     sortedArticles,
     pageNum,
@@ -179,38 +169,38 @@ export default async function RecentesPaginatedPage({
       <StructuredData data={structuredData} />
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
         <nav
-          className="mb-6 text-sm text-muted-foreground"
+          className="mb-8 flex flex-wrap items-center gap-2 text-sm text-zinc-600"
           aria-label="Breadcrumb"
         >
-          <Link href="/" className="hover:text-foreground">
+          <Link href="/" className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm">
             Início
           </Link>
-          <span className="mx-2">/</span>
-          <Link href="/blog" className="hover:text-foreground">
+          <span aria-hidden="true" className="text-zinc-400">/</span>
+          <Link href="/blog" className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm">
             Blog
           </Link>
-          <span className="mx-2">/</span>
-          <Link href="/blog/recentes" className="hover:text-foreground">
+          <span aria-hidden="true" className="text-zinc-400">/</span>
+          <Link href="/blog/recentes" className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm">
             Recentes
           </Link>
-          <span className="mx-2">/</span>
-          <span aria-current="page" className="text-foreground">
+          <span aria-hidden="true" className="text-zinc-400">/</span>
+          <span aria-current="page" className="font-bold text-zinc-950">
             Página {pageNum}
           </span>
         </nav>
 
         <header className="mb-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-emerald-800">
             Arquivo do Blog
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
             Publicações recentes — Página {pageNum}
           </h1>
-          <p className="mt-3 max-w-3xl text-base text-muted-foreground sm:text-lg">
+          <p className="mt-3 max-w-3xl text-base text-zinc-800 sm:text-lg leading-relaxed">
             Guias práticos, tutoriais e análises de empregabilidade (página{" "}
             {pageNum} de {paginated.totalPages}).
           </p>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-700">
             Explore os artigos e materiais educativos do Blog Applin com foco em aprovação em sistemas ATS (Applicant Tracking Systems), formatação de currículo profissional, dicas para processos seletivos e transição de carreira no mercado brasileiro.
           </p>
         </header>
@@ -221,11 +211,14 @@ export default async function RecentesPaginatedPage({
           ))}
         </div>
 
-        <BlogPaginationNav
-          currentPage={pageNum}
-          totalPages={paginated.totalPages}
-          basePath="/blog/recentes"
-        />
+        <div className="mt-8">
+          <BlogPaginationNav
+            currentPage={pageNum}
+            totalPages={paginated.totalPages}
+            basePath="/blog/recentes"
+            ariaLabel="Navegação entre páginas de artigos recentes"
+          />
+        </div>
       </div>
     </>
   );

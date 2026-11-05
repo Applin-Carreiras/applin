@@ -5,9 +5,14 @@ import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBo
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 
-export function renderInlineContent(text: string): ReactNode {
+export function renderInlineContent(
+  text: string,
+  options?: { highlightPlaceholders?: boolean },
+): ReactNode {
   if (!text) return "";
-  const pattern = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
+  const pattern = options?.highlightPlaceholders
+    ? /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\)|\[[A-Za-z0-9À-ÿ][^\]\n]{0,50}\])/g
+    : /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
   const parts = text.split(pattern);
 
   return parts.map((part, index) => {
@@ -48,6 +53,21 @@ export function renderInlineContent(text: string): ReactNode {
         >
           {label}
         </a>
+      );
+    }
+    if (
+      options?.highlightPlaceholders &&
+      part.startsWith("[") &&
+      part.endsWith("]") &&
+      part.length > 2
+    ) {
+      return (
+        <span
+          key={index}
+          className="inline-block rounded-md bg-amber-100 dark:bg-amber-950/50 px-1.5 py-0.5 font-semibold text-amber-950 dark:text-amber-200 border border-amber-300/80 dark:border-amber-700/60 text-[0.92em]"
+        >
+          {part}
+        </span>
       );
     }
     return part;
@@ -138,10 +158,26 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
           }
           case "example_box":
             return (
-              <BlogExampleBox key={idx} title={block.title} copyText={(block.paragraphs || []).filter((p): p is string => typeof p === "string").map((p) => p.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*]+)\*/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")).join("\n\n")}>
-                {(block.paragraphs || []).filter((p): p is string => typeof p === "string").map((para, pIdx) => (
-                  <p key={pIdx}>{renderInlineContent(para)}</p>
-                ))}
+              <BlogExampleBox
+                key={idx}
+                title={block.title}
+                copyText={(block.paragraphs || [])
+                  .filter((p): p is string => typeof p === "string")
+                  .map((p) =>
+                    p
+                      .replace(/\*\*([^*]+)\*\*/g, "$1")
+                      .replace(/\*([^*]+)\*/g, "$1")
+                      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
+                  )
+                  .join("\n\n")}
+              >
+                {(block.paragraphs || [])
+                  .filter((p): p is string => typeof p === "string")
+                  .map((para, pIdx) => (
+                    <p key={pIdx}>
+                      {renderInlineContent(para, { highlightPlaceholders: true })}
+                    </p>
+                  ))}
               </BlogExampleBox>
             );
           case "checklist":

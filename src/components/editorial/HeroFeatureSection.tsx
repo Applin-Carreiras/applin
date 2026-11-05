@@ -22,7 +22,7 @@ export default function HeroFeatureSection({
       : "Ilustração do artigo em destaque");
 
   return (
-    <article className="overflow-hidden rounded-[var(--editorial-radius)] border border-[var(--editorial-border)] bg-[var(--editorial-surface)]">
+    <article className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs">
       {featured.media?.coverHorizontal && (
         <Image
           priority
@@ -38,13 +38,15 @@ export default function HeroFeatureSection({
         />
       )}
       <div className="p-5 sm:p-7">
-        <p className="font-bold text-gray-800 dark:text-gray-200">{featured.category}</p>
-        <HeadingTag className="mt-2 text-3xl font-black leading-tight sm:text-4xl">
-          <Link href={getBlogPostUrl(featured)} className="hover:underline">
+        <span className="inline-block text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+          {featured.category}
+        </span>
+        <HeadingTag className="mt-2 text-3xl font-black leading-tight sm:text-4xl text-zinc-900 dark:text-zinc-50">
+          <Link href={getBlogPostUrl(featured)} className="hover:underline hover:text-emerald-800 dark:hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-zinc-900">
             {featured.title}
           </Link>
         </HeadingTag>
-        <p className="mt-4 max-w-3xl text-base leading-7 text-gray-800 dark:text-gray-200">
+        <p className="mt-4 max-w-3xl text-base sm:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
           {featured.excerpt}
         </p>
       </div>
