@@ -21,6 +21,7 @@ export default function AppRootLayout({ children, htmlLang }: { children: React.
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
   const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
+  const adsenseClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-1617947243547979";
 
   return <html lang={htmlLang} data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
     <body className="relative flex min-h-full flex-col selection:bg-primary/35 selection:text-foreground">
@@ -30,6 +31,14 @@ export default function AppRootLayout({ children, htmlLang }: { children: React.
       >
         Pular para o conteúdo principal
       </a>
+      {adsenseClientId && (
+        <Script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
+      )}
       {gaId && <><Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="lazyOnload" /><Script id="google-analytics" strategy="lazyOnload">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${gaId}',{send_page_view:false});`}</Script></>}
       {posthogKey && (
         <Script id="posthog-init" strategy="lazyOnload">
