@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import type { BlogPost, BlogPostSlug, BlogLocale, BlogSource } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 import { formatBlogDate } from "@/lib/seo/date";
@@ -15,6 +15,7 @@ import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import BlogArticleCover from "@/components/blog/BlogArticleCover";
 import BlogAuthorCard from "@/components/blog/BlogAuthorCard";
 import BlogBreadcrumb from "@/components/blog/BlogBreadcrumb";
+import EditorialCorrectionNotice from "@/components/blog/EditorialCorrectionNotice";
 import BlogShareBar from "@/components/blog/BlogShareBar";
 import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOfContents";
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
@@ -23,6 +24,7 @@ import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBo
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
 import { getBlogHubForCluster } from "@/lib/editorial/hubs";
 import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
+import MostReadArticlesSection from "@/components/editorial/MostReadArticlesSection";
 
 function textContent(node: ReactNode): string {
   return Children.toArray(node)
@@ -206,25 +208,37 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         <BlogArticleCover
           media={post.media}
           title={post.title}
-          className="w-full rounded-2xl overflow-hidden shadow-sm"
+          className="w-full"
         />
 
-        {/* KeyTakeaways: Highlights box */}
+        {/* KeyTakeaways: Collapsible Highlights box (Benchmark G1) */}
         {post.keyTakeaways && post.keyTakeaways.length > 0 && (
-          <section
-            className="rounded-xl border border-zinc-300 dark:border-zinc-700 border-l-4 border-l-zinc-900 dark:border-l-zinc-100 bg-zinc-50/70 dark:bg-zinc-900/50 p-5 sm:p-6 max-w-[72ch] mx-auto w-full shadow-xs"
+          <details
+            className="group rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 shadow-xs max-w-[72ch] mx-auto w-full transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
             aria-labelledby="key-takeaways-title"
           >
-            <h2 id="key-takeaways-title" className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-              <span aria-hidden="true">📌</span>
-              <span>{labels.keyTakeaways}</span>
-            </h2>
-            <ul className="mt-4 list-disc space-y-3 pl-5 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100">
-              {post.keyTakeaways.map((takeaway) => (
-                <li key={takeaway}>{takeaway}</li>
-              ))}
-            </ul>
-          </section>
+            <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-3.5 text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden rounded-xl focus-visible:outline-2 focus-visible:outline-emerald-600 focus-visible:outline-offset-2">
+              <h2
+                id="key-takeaways-title"
+                className="inline-flex items-center gap-2.5 font-bold text-base sm:text-lg text-zinc-900 dark:text-zinc-100"
+              >
+                <span aria-hidden="true">📌</span>
+                <span className="group-open:hidden">Ver resumo</span>
+                <span className="hidden group-open:inline">Resumo</span>
+              </h2>
+              <ChevronDown
+                className="h-5 w-5 shrink-0 text-zinc-600 dark:text-zinc-400 transition-transform duration-200 group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <div className="border-t border-zinc-200 dark:border-zinc-800 px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+              <ul className="list-disc space-y-3 pl-5 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100">
+                {post.keyTakeaways.map((takeaway) => (
+                  <li key={takeaway}>{takeaway}</li>
+                ))}
+              </ul>
+            </div>
+          </details>
         )}
 
         {/* Integrated Table of Contents: Collapsible accordion before article prose */}
@@ -267,9 +281,34 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         )}
 
         <div className="space-y-8 sm:space-y-10 max-w-[72ch] mx-auto w-full">
+          {/* Faixa de Compartilhamento no Fechamento (Benchmark G1) */}
+          <section
+            aria-labelledby="bottom-share-heading"
+            className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-5 sm:p-6 shadow-xs"
+          >
+            <div className="space-y-1.5">
+              <h3
+                id="bottom-share-heading"
+                className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100"
+              >
+                {post.type === "news"
+                  ? "Achou esta notícia útil? Compartilhe com sua rede"
+                  : "Achou este guia útil? Compartilhe com quem está buscando emprego"}
+              </h3>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                Envie diretamente para amigos ou familiares pelo WhatsApp, Facebook ou copie o link.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80">
+              <BlogShareBar title={post.title} locale={post.locale} />
+            </div>
+          </section>
+
           <BlogArticleSources sources={post.sources} locale={post.locale} />
 
           <BlogAuthorCard authorName={authorEntity.name} locale={post.locale} />
+
+          <EditorialCorrectionNotice />
 
           <BlogTopicTags tags={post.tags} />
 
@@ -326,6 +365,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             sourceSlug={post.slug}
             sourceCategory={breadcrumb.label}
           />
+
+          <MostReadArticlesSection currentSlug={post.slug} locale={post.locale} />
 
           <footer aria-label="Transparência editorial" className="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-6 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             <p className="font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">Nota de transparência editorial</p>

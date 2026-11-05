@@ -298,41 +298,45 @@ export function BlogComparisonTable({ rows }: BlogComparisonTableProps) {
       {/* Mobile: visual column-style cards matching desktop palette and structure */}
       <div className="sm:hidden space-y-4">
         {rows.map((row, idx) => (
-          <div
+          <article
             key={row.label || idx}
-            className="overflow-hidden rounded-xl border border-zinc-300 dark:border-zinc-700 shadow-xs bg-white dark:bg-zinc-900"
+            className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs"
           >
-            {/* Header matching desktop th dark style */}
-            <div className="bg-zinc-900 dark:bg-zinc-800 text-white px-4 py-2.5 font-bold text-base tracking-wide flex items-center gap-2">
-              <span className="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Critério:</span>
-              <span className="font-bold text-white">{row.label}</span>
+            {/* Cabeçalho tipográfico limpo (sem a barra preta pesada) */}
+            <div className="px-4 pt-4 pb-3 border-b border-zinc-100 dark:border-zinc-800/80">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block mb-0.5">
+                Critério
+              </span>
+              <h4 className="text-base font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
+                {row.label}
+              </h4>
             </div>
 
-            {/* Content split into distinct colored column sections */}
-            <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
-              {/* Recomendado Panel */}
-              <div className="p-4 bg-emerald-50/90 dark:bg-emerald-950/25 space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-700 text-white text-xs font-bold tracking-wide shadow-2xs">
-                  <span aria-hidden="true">✓</span>
-                  <span>Recomendado:</span>
+            {/* Conteúdo com contraste balanceado e fundo calmo */}
+            <div className="p-4 space-y-4 text-sm sm:text-base leading-relaxed">
+              {/* Recomendado: borda indicativa verde e texto legível */}
+              <div className="border-l-3 border-emerald-600 dark:border-emerald-500 pl-3.5 space-y-1.5">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                  <span aria-hidden="true" className="font-bold">✓</span>
+                  <span>Recomendado</span>
                 </div>
-                <div className="text-sm sm:text-base leading-relaxed text-zinc-950 dark:text-zinc-100 font-normal">
+                <div className="text-zinc-800 dark:text-zinc-200 font-normal">
                   {row.recommended}
                 </div>
               </div>
 
-              {/* Evitar Panel */}
-              <div className="p-4 bg-rose-50/90 dark:bg-rose-950/25 space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-700 text-white text-xs font-bold tracking-wide shadow-2xs">
-                  <span aria-hidden="true">✕</span>
-                  <span>Evitar:</span>
+              {/* Evitar: borda indicativa rose/vermelha e texto legível */}
+              <div className="border-l-3 border-rose-500 dark:border-rose-400 pl-3.5 space-y-1.5">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300">
+                  <span aria-hidden="true" className="font-bold">✕</span>
+                  <span>Evitar</span>
                 </div>
-                <div className="text-sm sm:text-base leading-relaxed text-zinc-950 dark:text-zinc-100 font-normal">
+                <div className="text-zinc-800 dark:text-zinc-200 font-normal">
                   {row.avoid}
                 </div>
               </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>

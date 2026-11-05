@@ -53,6 +53,19 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain("Nota de transparência editorial");
   });
 
+  it("renders EditorialCorrectionNotice with feedback channel to newsroom below author card", () => {
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout post={basePost} Content={DummyContent} />
+    );
+
+    expect(html).toContain('aria-label="Aviso de correção e atualização editorial"');
+    expect(html).toContain("Compromisso com a exatidão dos dados");
+    expect(html).toContain("Avise a redação do Applin");
+    expect(html.indexOf("Applin Editorial")).toBeLessThan(
+      html.indexOf("Compromisso com a exatidão dos dados")
+    );
+  });
+
   it("renders editorial hub recommendation CTA for normal career and resume articles", () => {
     const html = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
@@ -92,6 +105,24 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     );
   });
 
+  it("renders MostReadArticlesSection ranking before the editorial transparency note without current post", () => {
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout post={basePost} Content={DummyContent} />
+    );
+
+    expect(html).toContain('id="most-read-heading"');
+    expect(html).toContain("Mais lidos no Applin");
+    expect(html).toContain("01");
+
+    // MostReadArticlesSection fica entre o LeadCaptureCard e a nota de transparência
+    expect(html.indexOf("Receba o Modelo de Currículo Profissional Padrão Harvard")).toBeLessThan(
+      html.indexOf('id="most-read-heading"')
+    );
+    expect(html.indexOf('id="most-read-heading"')).toBeLessThan(
+      html.indexOf("Nota de transparência editorial")
+    );
+  });
+
   it("renders single-column layout without sidebar grid (Issue #138)", () => {
     const postWithTakeaways: BlogPost & { slug: BlogPostSlug } = {
       ...basePost,
@@ -115,7 +146,12 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain("max-w-3xl");
     expect(html).toContain("max-w-[72ch]");
 
-    // KeyTakeaways em destaque
+    // KeyTakeaways como details/summary colapsável (Benchmark G1)
+    expect(html).toContain("<details");
+    expect(html).toContain("<summary");
+    expect(html).toContain("Ver resumo");
+    expect(html).toContain("Resumo");
+    expect(html).not.toContain("principais conclusões");
     expect(html).toContain("Ponto 1: Formato ATS limpo");
     expect(html).toContain("Ponto 2: Dados quantitativos");
 
@@ -123,5 +159,32 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain('aria-label="Índice do artigo"');
     expect(html).not.toContain("lg:grid-cols-[minmax(0,1fr)_240px]");
     expect(html).not.toContain("hidden lg:block");
+  });
+
+  it("renders both top and bottom share bars with contextual titles for guides and news", () => {
+    // 1. Artigo de guia de carreira padrão
+    const guideHtml = renderToStaticMarkup(
+      <BlogArticleLayout post={basePost} Content={DummyContent} />
+    );
+
+    expect(guideHtml).toContain('id="bottom-share-heading"');
+    expect(guideHtml).toContain("Achou este guia útil? Compartilhe com quem está buscando emprego");
+    // Verifica que existem 2 grupos de compartilhamento (topo e fechamento)
+    const shareGroupMatches = guideHtml.match(/role="group"[^>]*aria-label="Opções de compartilhamento do artigo"/g);
+    expect(shareGroupMatches?.length).toBe(2);
+
+    // 2. Artigo do tipo news
+    const newsPost = {
+      ...basePost,
+      type: "news" as const,
+      title: "Caged aponta recorde de contratações no primeiro trimestre",
+      slug: "recorde-contratacoes-primeiro-trimestre" as BlogPostSlug,
+    };
+
+    const newsHtml = renderToStaticMarkup(
+      <BlogArticleLayout post={newsPost} Content={DummyContent} />
+    );
+
+    expect(newsHtml).toContain("Achou esta notícia útil? Compartilhe com sua rede");
   });
 });
