@@ -34,15 +34,15 @@ export default function BlogArticleCover({ media, title, className }: BlogArticl
         loading="eager"
         placeholder="blur"
         blurDataURL={getBlurPlaceholder(media.blurDataURL)}
-        className="w-full rounded-xl object-cover aspect-[1200/630] border border-border shadow-sm max-h-[260px] sm:max-h-none"
+        className="w-full rounded-xl object-cover aspect-[1200/630] border border-zinc-200 dark:border-zinc-800 shadow-sm max-h-[260px] sm:max-h-none"
       />
-      <figcaption className="mt-2 text-xs text-muted-foreground">
+      <figcaption className="mt-2 text-xs sm:text-sm font-medium text-zinc-700 dark:text-zinc-300">
         {media.sourcePageUrl ? (
           <a
             href={media.sourcePageUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:underline hover:text-foreground transition-colors"
+            className="hover:underline hover:text-zinc-950 dark:hover:text-white transition-colors underline decoration-zinc-400"
           >
             {creditText}
           </a>

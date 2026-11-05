@@ -75,11 +75,11 @@ export function BlogArticleSources({
   if (validSources.length === 0) return null;
 
   return (
-    <section className="border-t border-border pt-8" aria-labelledby="blog-sources-title">
-      <h2 id="blog-sources-title" className="text-2xl font-semibold text-foreground">
+    <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8" aria-labelledby="blog-sources-title">
+      <h2 id="blog-sources-title" className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100">
         {labels.sources}
       </h2>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-muted-foreground">
+      <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
         {validSources.map((source, idx) => {
           const displayTitle =
             source.title ||
@@ -93,12 +93,17 @@ export function BlogArticleSources({
 
           return (
             <li key={`${href}-${idx}`}>
-              <a href={href} target="_blank" rel="noopener noreferrer" className="blog-link font-medium">
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="blog-link font-semibold text-zinc-900 dark:text-zinc-100 underline decoration-zinc-400 hover:decoration-zinc-900"
+              >
                 {displayTitle}
               </a>
-              {displayPublisher && <span> — {displayPublisher}</span>}
+              {displayPublisher && <span className="text-zinc-700 dark:text-zinc-300"> — {displayPublisher}</span>}
               {source.accessedAt && (
-                <span>
+                <span className="text-zinc-600 dark:text-zinc-400">
                   {" "}(acesso em <time dateTime={source.accessedAt}>{source.accessedAt}</time>)
                 </span>
               )}
@@ -160,8 +165,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
       <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
       {/* ARTICLE HEADER */}
-      <header className="mt-8 space-y-5 border-b border-border pb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl leading-tight">
+      <header className="mt-8 space-y-5 border-b border-zinc-200 dark:border-zinc-800 pb-8">
+        <h1 className="text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 md:text-5xl leading-tight">
           {post.title}
         </h1>
 
@@ -169,7 +174,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           {post.heroAnswer}
         </p>
 
-        <div className="flex flex-col gap-4 border-t border-border/40 pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-zinc-200/80 dark:border-zinc-800/80 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm sm:text-base font-medium text-zinc-700 dark:text-zinc-300">
             <Link
               href={getBlogAuthorUrl(authorEntity.name)}
@@ -205,13 +210,14 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         {/* KeyTakeaways: Highlights box */}
         {post.keyTakeaways && post.keyTakeaways.length > 0 && (
           <section
-            className="rounded-xl border border-border/80 bg-muted/30 p-5 sm:p-6 max-w-[72ch] mx-auto w-full"
+            className="rounded-xl border border-zinc-300 dark:border-zinc-700 border-l-4 border-l-zinc-900 dark:border-l-zinc-100 bg-zinc-50/70 dark:bg-zinc-900/50 p-5 sm:p-6 max-w-[72ch] mx-auto w-full shadow-xs"
             aria-labelledby="key-takeaways-title"
           >
-            <h2 id="key-takeaways-title" className="text-base sm:text-lg font-semibold text-foreground">
-              {labels.keyTakeaways}
+            <h2 id="key-takeaways-title" className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+              <span aria-hidden="true">📌</span>
+              <span>{labels.keyTakeaways}</span>
             </h2>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100">
+            <ul className="mt-4 list-disc space-y-3 pl-5 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100">
               {post.keyTakeaways.map((takeaway) => (
                 <li key={takeaway}>{takeaway}</li>
               ))}
@@ -227,7 +233,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         )}
 
         {/* Article Main Prose Content: 18px base (text-lg), leading 1.75, measure 68-72ch */}
-        <div className="prose prose-neutral dark:prose-invert max-w-[72ch] mx-auto w-full text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 prose-headings:font-semibold prose-h2:mt-14 prose-h2:border-t prose-h2:border-border prose-h2:pt-10 prose-p:text-lg prose-p:leading-[1.75] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.75] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
+        <div className="prose prose-neutral dark:prose-invert max-w-[72ch] mx-auto w-full text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 prose-headings:font-semibold prose-h2:mt-14 prose-h2:border-t prose-h2:border-zinc-200 dark:prose-h2:border-zinc-800 prose-h2:pt-10 prose-p:text-lg prose-p:leading-[1.75] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.75] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
           <BlogArticleContent Content={Content} />
         </div>
 
@@ -243,15 +249,15 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         )}
 
         {post.faq && post.faq.length > 0 && (
-          <section className="space-y-5 border-t border-border pt-10 max-w-[72ch] mx-auto w-full" aria-labelledby="blog-faq-title">
-            <h2 id="blog-faq-title" className="text-2xl font-semibold text-foreground">
+          <section className="space-y-5 border-t border-zinc-200 dark:border-zinc-800 pt-10 max-w-[72ch] mx-auto w-full" aria-labelledby="blog-faq-title">
+            <h2 id="blog-faq-title" className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100">
               {labels.faq}
             </h2>
             <div className="mt-6 space-y-6">
               {post.faq.map((item) => (
-                <div key={item.question}>
-                  <h3 className="text-lg font-medium text-foreground">{item.question}</h3>
-                  <p className="mt-2 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100">{item.answer}</p>
+                <div key={item.question} className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 p-4 sm:p-5">
+                  <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100">{item.question}</h3>
+                  <p className="mt-2 text-base sm:text-lg leading-[1.75] text-zinc-800 dark:text-zinc-200">{item.answer}</p>
                 </div>
               ))}
             </div>
@@ -270,7 +276,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           </div>
 
           {isSensitive ? (
-            <section className="rounded-xl border border-border/80 bg-muted/30 p-6" aria-labelledby="blog-article-support-title">
+            <section className="rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 p-6" aria-labelledby="blog-article-support-title">
               <div className="flex items-start gap-3">
                 <div className="mt-0.5 rounded-full bg-primary/10 p-2 text-primary shrink-0">
                   <svg className="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -319,18 +325,18 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             sourceCategory={breadcrumb.label}
           />
 
-          <footer aria-label="Transparência editorial" className="mt-8 border-t border-border/60 pt-6 text-xs leading-relaxed text-muted-foreground">
-            <p className="font-semibold text-foreground mb-1">Nota de transparência editorial</p>
+          <footer aria-label="Transparência editorial" className="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-6 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <p className="font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">Nota de transparência editorial</p>
             <p>
               O Applin publica guias práticos, tutoriais e análises sobre processos seletivos, currículos ATS e mercado de trabalho com base em fontes oficiais e apuração técnica. Conheça nossa{" "}
-              <Link href="/politica-editorial" className="underline underline-offset-2 hover:text-foreground">
+              <Link href="/politica-editorial" className="font-medium underline underline-offset-2 text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white">
                 Política Editorial
               </Link>, consulte nossa{" "}
-              <Link href="/politica-de-correcoes" className="underline underline-offset-2 hover:text-foreground">
+              <Link href="/politica-de-correcoes" className="font-medium underline underline-offset-2 text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white">
                 Política de Correções
               </Link>{" "}
               ou entre em contato com a equipe pelo canal de{" "}
-              <Link href="/contato-redacao" className="underline underline-offset-2 hover:text-foreground">
+              <Link href="/contato-redacao" className="font-medium underline underline-offset-2 text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white">
                 Contato da Redação
               </Link>.
             </p>
