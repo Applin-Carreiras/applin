@@ -32,70 +32,71 @@ export default function RelatedBlogPosts(props: RelatedBlogPostsProps) {
 
   return (
     <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8" aria-labelledby="related-blog-posts-title">
-      <h2 id="related-blog-posts-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-        {resolvedHeading}
-      </h2>
-      <div
-        className={`mt-6 grid gap-6 ${
-          posts.length === 1
-            ? "max-w-md mx-auto"
-            : posts.length === 2
-              ? "sm:grid-cols-2 max-w-3xl mx-auto"
-              : "sm:grid-cols-2 lg:grid-cols-3"
-        }`}
-      >
-        {posts.map((post) => (
-          <article
-            key={post.slug}
-            className="flex flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-4 sm:p-5 shadow-xs transition-all hover:border-zinc-400 dark:hover:border-zinc-700"
-          >
-            <div>
-              {post.media?.coverHorizontal && (
+      <div className="mb-4 space-y-1">
+        <h2 id="related-blog-posts-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          {resolvedHeading}
+        </h2>
+        <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+          Recomendações editoriais selecionadas para complementar sua leitura.
+        </p>
+      </div>
+
+      <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+        {posts.map((post) => {
+          const coverImage = post.media?.coverHorizontal || post.media?.coverSquare;
+          const altText = post.media?.coverAlt || post.title;
+
+          return (
+            <article
+              key={post.slug}
+              className="group/item flex items-center gap-4 sm:gap-5 py-4 first:pt-2 last:pb-2"
+            >
+              {coverImage && (
                 <Link
                   href={getBlogPostUrl(post)}
                   tabIndex={-1}
                   aria-hidden="true"
-                  className="group/image mb-4 block overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800 aspect-[1200/630]"
+                  className="group/thumb relative shrink-0 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 w-24 sm:w-36 md:w-40 aspect-[16/10] bg-zinc-100 dark:bg-zinc-800 shadow-2xs"
                 >
                   <Image
-                    src={post.media.coverHorizontal}
-                    alt={post.media.coverAlt || post.title}
-                    width={1200}
-                    height={630}
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="w-full h-full object-cover transition duration-300 group-hover/image:scale-[1.02]"
+                    src={coverImage}
+                    alt={altText}
+                    width={320}
+                    height={200}
+                    sizes="(min-width: 640px) 160px, 96px"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover/thumb:scale-105"
                     loading="lazy"
                     placeholder="blur"
-                    blurDataURL={getBlurPlaceholder(post.media.blurDataURL)}
+                    blurDataURL={getBlurPlaceholder(post.media?.blurDataURL)}
                   />
                 </Link>
               )}
-              <span className="inline-block text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-                {post.category}
-              </span>
-              <h3 className="mt-2 text-lg sm:text-xl font-bold leading-snug text-zinc-900 dark:text-zinc-50">
-                <Link
-                  href={getBlogPostUrl(post)}
-                  className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-white"
-                >
-                  {post.title}
-                </Link>
-              </h3>
-              <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
-                {post.excerpt}
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-              <Link
-                href={getBlogPostUrl(post)}
-                className="inline-flex min-h-[44px] items-center text-sm font-bold text-zinc-900 dark:text-zinc-100 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
-                aria-label={`Ler artigo completo: ${post.title}`}
-              >
-                Ler artigo completo <span aria-hidden="true" className="ml-1.5">→</span>
-              </Link>
-            </div>
-          </article>
-        ))}
+
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
+                  <span>{post.category}</span>
+                  {post.readingTime && (
+                    <>
+                      <span aria-hidden="true" className="text-zinc-400">·</span>
+                      <span className="text-zinc-500 dark:text-zinc-400 normal-case tracking-normal">
+                        {post.readingTime} de leitura
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                <h3 className="text-base sm:text-lg font-bold leading-snug text-zinc-900 dark:text-zinc-100">
+                  <Link
+                    href={getBlogPostUrl(post)}
+                    className="hover:underline hover:text-emerald-800 dark:hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100 transition-colors"
+                  >
+                    {post.title}
+                  </Link>
+                </h3>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

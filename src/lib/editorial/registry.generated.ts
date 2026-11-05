@@ -404,10 +404,10 @@ export const BLOG_ARTICLES = [
           "palavras-chave-mais-buscadas-para-curriculo-administrativo"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T19:59:59.108Z",
+        "updatedAt": "2026-11-05T22:49:08.839Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "A melhor IA para fazer currículo depende da prioridade: o Claude 3.5 Sonnet oferece a redação mais natural e sofisticada para resumir conquistas profissionais; o ChatGPT (GPT-4o) destaca-se na extração estruturada de requisitos de vagas; e o Google Gemini é ágil no cruzamento de dados com o mercado de trabalho. Para triagem em sistemas ATS (como Gupy e Workday), nenhuma IA generativa deve exportar o arquivo final: use-as como assistentes de redação e monte o documento em editores de texto tradicionais (como Google Docs ou Word) em layout de coluna única.",
+        "heroAnswer": "A melhor IA para fazer currículo depende da prioridade: o Claude 3.5 Sonnet oferece a redação mais natural e sem exageros para organizar conquistas profissionais; o ChatGPT (GPT-4o) destaca-se em analisar os requisitos da vaga; e o Google Gemini é ágil no cruzamento de dados com o mercado de trabalho. Para aprovação nos computadores de seleção das empresas (como Gupy e Workday), nunca use a IA para gerar o arquivo final: use-a para organizar suas ideias e monte o documento em editores tradicionais (como Google Docs ou Word) em formato limpo de coluna única.",
         "tags": [
           "palavras-chave",
           "carreira",
@@ -415,16 +415,16 @@ export const BLOG_ARTICLES = [
         ],
         "keyTakeaways": [
           "Claude 3.5 Sonnet é a IA mais equilibrada para redigir experiências profissionais sem clichês exagerados.",
-          "ChatGPT é a ferramenta mais rápida para analisar a descrição da vaga e categorizar requisitos técnicos obrigatórios.",
-          "Nunca insira dados pessoais sensíveis (CPF, RG, endereço completo ou dados bancários) em chats públicos de inteligência artificial.",
-          "Profissionais seniores (50+) devem usar a IA para condensar 20 a 30 anos de carreira em exatamente 2 páginas, priorizando os últimos 10 a 12 anos.",
-          "Em transição de carreira, use a IA para mapear competências transferíveis reais, evitando a geração de históricos fictícios.",
-          "Para aprovação em robôs ATS (Gupy, Workday), formate o documento final em Google Docs ou Word em coluna única, evitando layouts gráficos complexos."
+          "ChatGPT é a ferramenta mais rápida para analisar a descrição da vaga e categorizar requisitos práticos obrigatórios.",
+          "Nunca insira documentos pessoais sensíveis (CPF, RG, endereço completo ou dados bancários) em conversas públicas na internet.",
+          "Profissionais experientes (50+) devem usar a IA para condensar 20 a 30 anos de carreira em até 2 páginas, priorizando os últimos 10 a 12 anos.",
+          "Em mudança de profissão, use a IA para mapear tarefas práticas reais que você já dominava e que servem na nova área, evitando histórias inventadas.",
+          "Para aprovação nos computadores de seleção das empresas (Gupy, Workday), formate o documento final em Google Docs ou Word em coluna única, evitando modelos gráficos carregados."
         ],
         "faq": [
           {
-            "answer": "Para redigir e polir conquistas com vocabulário corporativo natural, o Claude 3.5 Sonnet é atualmente a melhor alternativa. Para dissecar os requisitos de uma vaga e listar palavras-chave essenciais, o ChatGPT (GPT-4o) apresenta excelente desempenho analítico. Contudo, nenhuma IA generativa deve formatar ou exportar seu PDF final: os robôs de recrutamento (ATS) exigem estruturas de texto simples em coluna única, montadas preferencialmente no Google Docs ou Word.",
-            "question": "Qual a melhor IA para fazer currículo e passar na triagem ATS?"
+            "answer": "Para organizar e melhorar as frases com vocabulário natural e sem exageros, o Claude 3.5 Sonnet é uma excelente alternativa. Para analisar o anúncio da vaga e separar as palavras importantes, o ChatGPT apresenta ótimo desempenho. Porém, nenhuma inteligência artificial deve montar o seu arquivo final: os programas de seleção de empresas exigem texto limpo em coluna única, montado preferencialmente no Word ou Google Docs e salvo em PDF.",
+            "question": "Qual a melhor IA para fazer currículo e passar na seleção das empresas?"
           },
           {
             "answer": "O método mais seguro consiste em nunca pedir para a IA criar experiências do zero. Forneça suas funções reais, projetos concluídos e ferramentas que você realmente utilizou, instruindo o modelo a atuar estritamente como revisor sintático e organizador de tópicos. Se a IA sugerir uma ferramenta ou percentual que você não reconhece, corte imediatamente antes da candidatura.",
@@ -443,12 +443,12 @@ export const BLOG_ARTICLES = [
             "question": "Como usar a IA para condensar o currículo de profissionais seniores (50+)?"
           },
           {
-            "answer": "Alimente o modelo com duas fontes: a descrição detalhada da nova vaga desejada e o histórico real da sua carreira anterior. Peça para a IA identificar competências transferíveis legítimas — como liderança, gestão de projetos, mediação de conflitos e análise de indicadores. Solicite a reescrita dos seus bullets enfatizando essas habilidades de intersecção, sem criar cargos falsos na nova área.",
+            "answer": "Passe para o programa duas coisas: o que a vaga nova está pedindo e a sua história real de trabalho. Peça para a inteligência artificial identificar tarefas práticas que você já dominava e que servem perfeitamente na nova área — como atendimento ao público, liderança, organização e pontualidade. Peça a reescrita das suas linhas de experiência destacando esses pontos, sem inventar cargos falsos.",
             "question": "Qual a melhor estratégia de IA para quem está em transição de carreira?"
           },
           {
-            "answer": "Sistemas ATS não rejeitam currículos apenas pela presença de texto elaborado por IA, mas recrutadores humanos descartam rapidamente documentos repletos de adjetivos vagos ('profissional apaixonado por resultados disruptivos'), listas genéricas de soft skills sem contexto ou estruturas sintáticas idênticas em todos os tópicos. A naturalidade e a precisão técnica continuam sendo o melhor filtro de aprovação.",
-            "question": "Recrutadores e sistemas ATS conseguem identificar quando o currículo foi feito por IA?"
+            "answer": "Os programas das empresas não reprovam currículos só porque foram escritos com ajuda de inteligência artificial, mas quem avalia descarta na hora documentos cheios de adjetivos difíceis e vazios (\"profissional apaixonado por resultados inovadores\"), listas soltas de qualidades sem exemplos práticos ou frases artificiais repetidas em todos os tópicos. A simplicidade e a verdade sobre o que você sabe fazer continuam sendo o melhor caminho.",
+            "question": "Quem contrata consegue perceber quando o currículo foi feito por inteligência artificial?"
           },
           {
             "answer": "Não é recomendado. Quando solicitada a construir um perfil sem uma base documental sólida, a inteligência artificial inevitavelmente gera alucinações — atribuindo certificações, fluências em idiomas e resultados financeiros inexistentes. Qualquer inconsistência é facilmente desmascarada na etapa de entrevista técnica ou na checagem de referências profissionais.",
@@ -519,7 +519,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-10-16T15:47:03.279+00:00",
-        "updatedAt": "2026-11-02T19:23:26.680Z",
+        "updatedAt": "2026-11-05T22:53:22.131Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A melhor alternativa ao Canva para currículo compatível com ATS é utilizar um gerador focado em legibilidade de máquina, como o Applin. Enquanto o Canva prioriza estética visual com caixas flutuantes e múltiplas colunas que fragmentam a leitura da Gupy, um modelo ATS utiliza coluna única linear, cabeçalhos padronizados e texto vetorial pesquisável em PDF.",
@@ -531,22 +531,22 @@ export const BLOG_ARTICLES = [
           "canva vs applin ats"
         ],
         "keyTakeaways": [
-          "Por que modelos de currículo do Canva são rejeitados no ATS",
-          "Tabela comparativa técnica: Canva vs Applin ATS",
-          "Os 4 erros visuais do Canva que a Gupy não consegue ler",
-          "Como migrar seu currículo do Canva para o formato ATS sem perder dados",
-          "Checklist de compatibilidade para sistemas de recrutamento",
-          "Modelos visuais do Canva geram camadas que quebram o parsing de plataformas ATS.",
-          "Utilize formatos limpos em PDF com texto selecionável ou Word (.docx) em coluna única.",
-          "Faça o teste de seleção de texto com o cursor antes de anexar seu arquivo."
+          "Por que modelos de currículo do Canva costumam ser reprovados pelos computadores das empresas",
+          "Tabela comparativa prática: Modelos com desenhos vs Modelo limpo em coluna única",
+          "Os 4 erros visuais do Canva que os sistemas de seleção não conseguem ler",
+          "Como passar seu currículo do Canva para um formato limpo sem perder dados",
+          "Checklist de compatibilidade para sistemas de empresas",
+          "Modelos visuais do Canva criam camadas de desenho que travam a leitura automática dos computadores.",
+          "Utilize formatos limpos em PDF com texto legível ou Word em coluna única.",
+          "Faça o teste de selecionar o texto com o mouse ou dedo antes de anexar seu arquivo."
         ],
         "faq": [
           {
-            "answer": "O Canva utiliza caixas de texto flutuantes e diagramações em duas colunas que embaralham a extração dos algoritmos de triagem da Gupy. O robô lê blocos desconexos, perde palavras-chave essenciais e reduz a nota de compatibilidade do candidato.",
+            "answer": "O Canva usa caixas de texto soltas e modelos de duas colunas que embaralham a leitura dos computadores de seleção da Gupy. O sistema lê blocos fora de ordem, perde informações essenciais e descarta a candidatura antes de qualquer pessoa ver.",
             "question": "Por que o currículo feito no Canva costuma ser reprovado na Gupy?"
           },
           {
-            "answer": "A grande maioria dos templates do Canva prioriza o apelo estético visual para humanos e não atende aos padrões de parser de ATS. Mesmo modelos rotulados como simples frequentemente contêm tabelas invisíveis e camadas de design que travam a leitura automatizada.",
+            "answer": "A grande maioria dos modelos do Canva prioriza desenhos gráficos decorativos e não atende aos padrões de leitura automática de computadores. Mesmo modelos que parecem simples contêm camadas invisíveis de desenho que travam a leitura do texto.",
             "question": "O Canva possui modelos 100% compatíveis com ATS?"
           },
           {
@@ -554,8 +554,8 @@ export const BLOG_ARTICLES = [
             "question": "Qual a melhor alternativa ao Canva para fazer currículo?"
           },
           {
-            "answer": "Abra o PDF do seu currículo, pressione Ctrl+A para selecionar tudo e cole em um bloco de notas simples. Se o texto ficar fora de ordem, palavras estiverem unidas ou seções sumirem, o sistema ATS terá exatamente a mesma dificuldade para ler seu perfil.",
-            "question": "Como testar se o meu currículo do Canva passa no robô?"
+            "answer": "Abra o PDF do seu currículo no computador, pressione Ctrl+A para selecionar tudo e cole em um bloco de notas. Se o texto ficar fora de ordem, palavras estiverem grudadas ou seções sumirem, o computador da seleção terá exatamente a mesma dificuldade para ler.",
+            "question": "Como testar se o meu currículo do Canva é fácil de ler pelo computador?"
           },
           {
             "answer": "Não. Depende da plataforma, da instrução e de como o arquivo foi gerado; texto selecionável ajuda, mas não garante o mesmo resultado.",
@@ -1531,7 +1531,7 @@ export const BLOG_ARTICLES = [
           "electrician-resume"
         ],
         "publishedAt": "2026-11-04T18:16:47.553Z",
-        "updatedAt": "2026-11-04T18:28:08.825Z",
+        "updatedAt": "2026-11-05T22:53:24.117Z",
         "readingTime": "14 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para zelador predial deve comprovar domínio prático da manutenção preventiva (hidráulica, elétrica e barriletes), conformidade com normas técnicas (NR-10 e NR-35) e capacidade de liderança operacional da equipe de portaria e limpeza. Destaque o porte dos condomínios atendidos (número de torres e unidades), certificações técnicas e rotinas de fiscalização de fornecedores terceirizados.",
@@ -1647,7 +1647,7 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-04T18:25:59.660Z",
-        "updatedAt": "2026-11-04T18:28:13.789Z",
+        "updatedAt": "2026-11-05T22:53:22.739Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para auxiliar de logística e estoque deve comprovar experiência prática com coletores de radiofrequência (RF), operação de sistemas WMS (Warehouse Management System), conferência de notas fiscais e separação de pedidos (picking) com baixa taxa de avarias. Para o profissional maduro (45+), destaque a pontualidade britânica, disciplina operacional, rigor em inventários cíclicos e disponibilidade para turnos em centros de distribuição.",
@@ -2101,7 +2101,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-03T17:12:24.321Z",
+        "updatedAt": "2026-11-05T22:49:11.952Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para porteiro deve destacar o controle de acesso de moradores e visitantes, operação de sistemas de CFTV, registro de correspondências e disciplina em escalas de revezamento. Ao estruturar seu documento, diferencie claramente a portaria da vigilância armada e salve o arquivo em PDF para envio ágil no recrutamento.",
@@ -2580,10 +2580,10 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-03T17:12:24.321Z",
+        "updatedAt": "2026-11-05T22:42:24.737Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais e salve o documento em formato PDF em coluna única para garantir leitura imediata por recrutadores.",
+        "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais e salve o documento em formato PDF em coluna única para garantir leitura imediata por quem está contratando.",
         "tags": [
           "currículo para serviços gerais",
           "auxiliar de limpeza",
@@ -3100,10 +3100,10 @@ export const BLOG_ARTICLES = [
           "career-gap-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T12:02:08.583Z",
+        "updatedAt": "2026-11-05T22:42:26.261Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo para profissionais acima de 50 anos deve focar nos últimos 10 a 15 anos de trajetória em formato híbrido ou funcional, destacando resultados comprovados e cursos recentes. Nunca inclua data de nascimento ou CPF por segurança, priorizando competências atuais que blindem sua candidatura contra filtros etaristas de sistemas ATS.",
+        "heroAnswer": "O currículo para profissionais acima de 50 anos deve focar nos últimos 10 a 15 anos de trajetória, destacando resultados práticos comprovados, facilidade de convivência e cursos recentes. Não coloque data de nascimento ou documentos por segurança, priorizando o que você sabe fazer hoje para garantir que seu currículo seja valorizado por quem está contratando.",
         "tags": [
           "currículo para profissionais acima de 50 anos",
           "recolocação 50+",
@@ -3550,10 +3550,10 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-03T14:34:40.524Z",
-        "updatedAt": "2026-11-03T14:39:54.711Z",
+        "updatedAt": "2026-11-05T22:53:21.194Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para colocar resultados no currículo sem números, substitua métricas quantitativas por cinco moedas de valor qualitativo: redução de retrabalho, padronização de rotinas, continuidade operacional, reconhecimento formal e resolução de gargalos. Estruture cada bullet com verbo de ação forte, o método aplicado e a evidência concreta do resultado alcançado.",
+        "heroAnswer": "Para colocar resultados no currículo sem números, substitua porcentagens por cinco provas de valor prático: redução de retrabalho, padronização de rotinas, continuidade do trabalho, elogios formais e solução de problemas do dia a dia. Estruture cada linha de experiência com verbo de ação claro, o método aplicado e a evidência concreta do resultado alcançado.",
         "tags": [
           "resultados-curriculo",
           "formatacao-curriculo",
@@ -3855,7 +3855,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-11-04T18:19:11.816Z",
-        "updatedAt": "2026-11-04T18:19:11.816Z",
+        "updatedAt": "2026-11-05T22:53:23.412Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para vigilante e profissional de segurança patrimonial deve destacar a regularidade do Curso de Formação de Vigilante (CFV) e a data da última reciclagem bienal registrada na Polícia Federal. Informe a posse da Carteira Nacional de Vigilante (CNV) ativa, cursos de extensão, domínio de CFTV e controle rigoroso de sinistros sem desvio de conduta.",
@@ -4059,7 +4059,7 @@ export const BLOG_ARTICLES = [
           "return-to-work-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T12:02:02.491Z",
+        "updatedAt": "2026-11-05T22:49:10.140Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar trabalho autônomo e bicos no currículo de forma profissional, registre a atividade na seção de Experiência Profissional identificando o cargo autônomo, período e rotinas reais. Detalhe tipos de clientes atendidos e ferramentas utilizadas, demonstrando responsabilidade prática sem forçar um vínculo formal de emprego.",
@@ -4212,7 +4212,7 @@ export const BLOG_ARTICLES = [
           "describe-actual-job-duties"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-05T12:02:05.631Z",
+        "updatedAt": "2026-11-05T22:36:35.733Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",
@@ -4222,35 +4222,35 @@ export const BLOG_ARTICLES = [
           "currículo pelo celular"
         ],
         "keyTakeaways": [
-          "Prefira layout de coluna única e texto limpo em vez de barras de progresso ou cores chamativas.",
-          "Mantenha o foco no objetivo profissional e alinhe os termos do currículo ao cargo desejado.",
-          "Sempre salve e envie seu arquivo em formato PDF com nome profissional (ex: Curriculo_SeuNome.pdf).",
-          "Use a fórmula Ação + Contexto + Resultado em cada bullet de experiência para mostrar entregas, não apenas responsabilidades.",
-          "Espelhe as palavras-chave do anúncio da vaga nos bullets e nas habilidades, desde que sejam verdadeiras."
+          "Prefira um modelo simples de folha limpa, sem desenhos, colunas duplas ou cores exageradas.",
+          "Coloque o objetivo profissional claro logo no início e cite as tarefas que você domina.",
+          "Sempre salve e envie seu arquivo em formato PDF com seu nome profissional (ex: Curriculo-Mariana-Silva-Porteiro.pdf).",
+          "Escreva cada linha da sua experiência em três partes simples: o que fez + como fez + o resultado prático.",
+          "Use a opção Documento no WhatsApp para que o arquivo não perca a qualidade nem fique embaçado."
         ],
         "faq": [
           {
-            "answer": "Abra a conversa do WhatsApp, toque no ícone de anexo (clipe de papel no Android ou sinal de '+' no iPhone), escolha a opção 'Documento', selecione o arquivo em formato PDF salvo no aparelho e envie junto com um texto de apresentação profissional.",
+            "answer": "Abra a conversa no WhatsApp, toque no ícone de anexo (clipe de papel no Android ou sinal de '+' no iPhone), escolha a opção 'Documento', selecione o arquivo em formato PDF salvo no aparelho e envie junto com um texto de apresentação curto e educado.",
             "question": "Como enviar currículo em PDF pelo WhatsApp no celular?"
           },
           {
-            "answer": "O melhor texto pronto é conciso e profissional: \"Olá, [Nome do Recrutador], tudo bem? Me chamo [Seu Nome Completo] e gostaria de me candidatar à vaga de [Cargo]. Tenho experiência na função e encaminho em anexo meu currículo em formato PDF para sua avaliação. Agradeço pela atenção e permaneço à disposição!\". Evite gírias e áudios.",
+            "answer": "O melhor texto pronto é conciso e educado: \"Olá, [Nome do Responsável], tudo bem? Me chamo [Seu Nome Completo] e gostaria de me candidatar à vaga de [Cargo]. Tenho experiência prática na área e encaminho em anexo meu currículo em formato PDF para sua avaliação. Agradeço pela atenção e permaneço à disposição!\". Evite gírias e mensagens de áudio.",
             "question": "Qual o melhor texto pronto para pedir emprego por WhatsApp?"
           },
           {
-            "answer": "Cumprimente com cordialidade, cite o cargo pretendido (como porteiro, auxiliar de limpeza, atendente ou repositor), informe sua disponibilidade de horários e anexe o arquivo em PDF com seu nome profissional.",
+            "answer": "Dê um bom dia ou boa tarde com respeito, cite o cargo pretendido (como porteiro, auxiliar de limpeza, atendente ou repositor), informe sua disponibilidade de horários e anexe o arquivo em PDF com seu nome e cargo.",
             "question": "Como mandar currículo pelo WhatsApp para vagas de condomínio ou comércio?"
           },
           {
-            "answer": "Não. Nunca tire fotos de papel impresso nem envie prints de tela. O WhatsApp comprime imagens, tornando o texto borrado e ilegível, além de impedir que os sistemas de recrutamento copiem suas informações. Salve e envie o currículo exclusivamente como documento em formato PDF com texto selecionável.",
+            "answer": "Não. Nunca tire fotos de papel impresso nem envie prints de tela. O WhatsApp diminui a qualidade das fotos, tornando o texto borrado e ilegível, além de impedir que quem está contratando copie seu telefone para te ligar. Salve e envie o currículo exclusivamente como documento em formato PDF.",
             "question": "Posso mandar foto do currículo pelo WhatsApp?"
           },
           {
-            "answer": "O horário adequado para mandar currículo pelo WhatsApp é de segunda a sexta-feira, em horário comercial (entre 8h e 18h). Enviar mensagens de madrugada, feriados ou finais de semana quebra a etiqueta profissional corporativa e prejudica a sua avaliação inicial.",
+            "answer": "O horário adequado para mandar currículo pelo WhatsApp é de segunda a sexta-feira, em horário comercial (entre 8h e 18h). Enviar mensagens de madrugada, feriados ou finais de semana pode incomodar quem vai te avaliar e prejudicar sua imagem profissional.",
             "question": "Qual o melhor horário para enviar currículo pelo WhatsApp?"
           },
           {
-            "answer": "Aguarde de 3 a 5 dias úteis antes de qualquer contato de acompanhamento. Se não houver retorno, envie uma única mensagem curta e educada de follow-up confirmando se o material foi recebido e reafirmando sua motivação para a vaga.",
+            "answer": "Aguarde de 3 a 5 dias úteis antes de qualquer contato para saber notícias. Se não houver retorno, envie uma única mensagem curta e educada perguntando se o documento foi recebido e reafirmando seu interesse na vaga.",
             "question": "Quanto tempo devo esperar para cobrar retorno no WhatsApp?"
           }
         ],
