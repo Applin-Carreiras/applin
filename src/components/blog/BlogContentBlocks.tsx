@@ -142,9 +142,11 @@ export function BlogExampleBox({
   };
 
   return (
-    <section className="my-8 rounded-lg border border-border/80 bg-muted/20 p-4 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/50 pb-3">
-        <h3 className="text-base font-semibold text-foreground">{title}</h3>
+    <section className="my-8 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-900/50 p-5 sm:p-6 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
+        <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
+          {title}
+        </h3>
         <button
           type="button"
           onClick={handleCopy}
@@ -153,21 +155,28 @@ export function BlogExampleBox({
               ? "Exemplo copiado para a área de transferência"
               : "Copiar exemplo para a área de transferência"
           }
-          className="inline-flex cursor-pointer items-center justify-center rounded-md border border-border/80 bg-background/90 px-3 py-1.5 text-xs font-medium text-foreground transition-all duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:opacity-50"
+          className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm sm:text-base font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100 focus-visible:ring-offset-2 disabled:opacity-50 ${
+            copied
+              ? "bg-emerald-700 text-white shadow-xs"
+              : "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 shadow-xs"
+          }`}
         >
           {copied ? (
-            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-600 dark:text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 font-semibold">
               <span>✓ Copiado!</span>
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5">
-              <Copy className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2">
+              <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{copyLabel}</span>
             </span>
           )}
         </button>
       </div>
-      <div ref={contentRef} className="mt-3.5 space-y-3 text-base sm:text-lg leading-[1.75] text-gray-800 dark:text-gray-200">
+      <div
+        ref={contentRef}
+        className="mt-4 space-y-3.5 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100"
+      >
         {children}
       </div>
       <span className="sr-only" role="status" aria-live="polite">
@@ -179,7 +188,7 @@ export function BlogExampleBox({
 
 export function BlogChecklist({ items }: BlogChecklistProps) {
   return (
-    <ul className="my-6 list-disc space-y-2 pl-6 text-base sm:text-lg leading-[1.75] text-gray-800 dark:text-gray-200">
+    <ul className="my-6 list-disc space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100">
       {items.map((item, index) => (
         <li key={index}>{item}</li>
       ))}
@@ -191,44 +200,87 @@ export function BlogComparisonTable({ rows }: BlogComparisonTableProps) {
   if (!rows || rows.length === 0) return null;
 
   return (
-    <div className="my-8 border-y border-border">
-      {/* Desktop: traditional table */}
+    <div className="my-8 sm:overflow-hidden sm:rounded-xl sm:border sm:border-zinc-300 sm:dark:border-zinc-700 sm:shadow-xs">
+      {/* Desktop: traditional table with solid dark header, zebra striping & vertical column dividers */}
       <div className="hidden sm:block overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm leading-6">
-          <thead className="text-foreground">
-            <tr className="border-b border-border">
-              <th className="py-3 pr-5 font-semibold">Critério</th>
-              <th className="px-5 py-3 font-semibold">Recomendado</th>
-              <th className="py-3 pl-5 font-semibold">Evitar</th>
+        <table className="w-full border-collapse text-left text-sm md:text-base leading-relaxed">
+          <thead className="bg-zinc-900 text-white dark:bg-zinc-800">
+            <tr className="divide-x divide-zinc-700 dark:divide-zinc-700">
+              <th scope="col" className="w-[28%] py-3.5 pl-5 pr-4 font-bold text-white tracking-wide">
+                Critério
+              </th>
+              <th scope="col" className="w-[36%] py-3.5 px-4 font-bold text-white tracking-wide">
+                <span className="inline-flex items-center gap-1.5">
+                  <span aria-hidden="true" className="text-emerald-400 font-bold">✓</span>
+                  <span>Recomendado</span>
+                </span>
+              </th>
+              <th scope="col" className="w-[36%] py-3.5 pl-4 pr-5 font-bold text-white tracking-wide">
+                <span className="inline-flex items-center gap-1.5">
+                  <span aria-hidden="true" className="text-rose-400 font-bold">✕</span>
+                  <span>Evitar</span>
+                </span>
+              </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-border/70 text-gray-800 dark:text-gray-200">
-            {rows.map((row) => (
-              <tr key={row.label} className="align-top">
-                <td className="py-4 pr-5 font-medium text-foreground">{row.label}</td>
-                <td className="px-5 py-4">{row.recommended}</td>
-                <td className="py-4 pl-5">{row.avoid}</td>
+          <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 text-zinc-900 dark:text-zinc-100">
+            {rows.map((row, idx) => (
+              <tr
+                key={row.label || idx}
+                className="align-top divide-x divide-zinc-200 dark:divide-zinc-800 even:bg-zinc-50/70 dark:even:bg-zinc-900/40 transition-colors hover:bg-zinc-100/50 dark:hover:bg-zinc-800/50"
+              >
+                <td className="py-4 pl-5 pr-4 font-bold text-zinc-900 dark:text-zinc-100">
+                  {row.label}
+                </td>
+                <td className="py-4 px-4 text-emerald-950 dark:text-emerald-200">
+                  {row.recommended}
+                </td>
+                <td className="py-4 pl-4 pr-5 text-rose-950 dark:text-rose-200">
+                  {row.avoid}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      {/* Mobile: stacked definition list */}
-      <div className="sm:hidden divide-y divide-border/70">
-        {rows.map((row) => (
-          <div key={row.label} className="py-4 space-y-2">
-            <div className="text-sm font-semibold text-foreground">{row.label}</div>
-            <dl className="space-y-1.5 text-sm leading-6 text-gray-800 dark:text-gray-200">
-              <div>
-                <dt className="inline font-medium text-foreground">Recomendado: </dt>
-                <dd className="inline">{row.recommended}</dd>
+      {/* Mobile: visual column-style cards matching desktop palette and structure */}
+      <div className="sm:hidden space-y-4">
+        {rows.map((row, idx) => (
+          <div
+            key={row.label || idx}
+            className="overflow-hidden rounded-xl border border-zinc-300 dark:border-zinc-700 shadow-xs bg-white dark:bg-zinc-900"
+          >
+            {/* Header matching desktop th dark style */}
+            <div className="bg-zinc-900 dark:bg-zinc-800 text-white px-4 py-2.5 font-bold text-base tracking-wide flex items-center gap-2">
+              <span className="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Critério:</span>
+              <span className="font-bold text-white">{row.label}</span>
+            </div>
+
+            {/* Content split into distinct colored column sections */}
+            <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+              {/* Recomendado Panel */}
+              <div className="p-4 bg-emerald-50/90 dark:bg-emerald-950/25 space-y-2">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-700 text-white text-xs font-bold tracking-wide shadow-2xs">
+                  <span aria-hidden="true">✓</span>
+                  <span>Recomendado:</span>
+                </div>
+                <div className="text-sm sm:text-base leading-relaxed text-zinc-950 dark:text-zinc-100 font-normal">
+                  {row.recommended}
+                </div>
               </div>
-              <div>
-                <dt className="inline font-medium text-foreground">Evitar: </dt>
-                <dd className="inline">{row.avoid}</dd>
+
+              {/* Evitar Panel */}
+              <div className="p-4 bg-rose-50/90 dark:bg-rose-950/25 space-y-2">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-700 text-white text-xs font-bold tracking-wide shadow-2xs">
+                  <span aria-hidden="true">✕</span>
+                  <span>Evitar:</span>
+                </div>
+                <div className="text-sm sm:text-base leading-relaxed text-zinc-950 dark:text-zinc-100 font-normal">
+                  {row.avoid}
+                </div>
               </div>
-            </dl>
+            </div>
           </div>
         ))}
       </div>

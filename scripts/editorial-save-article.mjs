@@ -230,6 +230,13 @@ async function main() {
     updatedAt: now,
     reviewedAt: publish ? now : (data.reviewedAt || existing?.reviewedAt),
     tags: Array.isArray(data.tags) && data.tags.length > 0 ? data.tags : [data.cluster, 'carreira', 'curriculo'],
+    primaryKeyword: data.primaryKeyword || existing?.primaryKeyword || data.title,
+    secondaryKeywords: Array.isArray(data.secondaryKeywords)
+      ? data.secondaryKeywords
+      : (existing?.secondaryKeywords || []),
+    contentRole: data.contentRole || existing?.contentRole || 'satellite',
+    parentPillarId: data.parentPillarId || existing?.parentPillarId,
+    persona: data.persona || existing?.persona,
     commercialTarget: data.commercialTarget === '/servicos' ? '/' : (data.commercialTarget ?? '/'),
     recommendedOn: Array.isArray(data.recommendedOn) ? data.recommendedOn : ['/'],
     relatedArticleIds: Array.isArray(data.relatedArticleIds) ? data.relatedArticleIds : [],

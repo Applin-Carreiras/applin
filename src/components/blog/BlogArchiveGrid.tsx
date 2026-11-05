@@ -19,7 +19,7 @@ export default function BlogArchiveGrid({ posts }: { posts: readonly BlogPost[] 
         return (
           <article
             key={post.articleId || post.slug}
-            className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-border bg-card shadow-xs transition-all hover:border-primary/40 hover:shadow-sm"
+            className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs transition-all hover:border-zinc-400 dark:hover:border-zinc-700 hover:shadow-sm"
           >
             <div>
               {/* Capa Obrigatória */}
@@ -27,7 +27,7 @@ export default function BlogArchiveGrid({ posts }: { posts: readonly BlogPost[] 
                 href={articleUrl}
                 tabIndex={-1}
                 aria-hidden="true"
-                className="block overflow-hidden bg-muted/40"
+                className="block overflow-hidden bg-zinc-100 dark:bg-zinc-800"
               >
                 {coverUrl ? (
                   <Image
@@ -41,8 +41,8 @@ export default function BlogArchiveGrid({ posts }: { posts: readonly BlogPost[] 
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   />
                 ) : (
-                  <div className="flex aspect-[40/21] w-full items-center justify-center bg-gradient-to-br from-muted via-muted/60 to-primary/10 p-4 text-center">
-                    <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  <div className="flex aspect-[40/21] w-full items-center justify-center bg-zinc-100 dark:bg-zinc-800 p-4 text-center">
+                    <span className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                       {post.category || "Applin Editorial"}
                     </span>
                   </div>
@@ -51,35 +51,35 @@ export default function BlogArchiveGrid({ posts }: { posts: readonly BlogPost[] 
 
               <div className="p-5">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary">
+                  <span className="inline-flex items-center rounded-full bg-emerald-100 dark:bg-emerald-950/40 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-300">
                     {post.category}
                   </span>
                   {post.readingTime && (
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
                       {post.readingTime}
                     </span>
                   )}
                 </div>
 
-                <h2 className="mt-2 text-xl font-semibold leading-7 text-foreground transition-colors group-hover:text-primary">
-                  <Link href={articleUrl} className="hover:underline">
+                <h2 className="mt-2 text-xl font-bold leading-snug text-zinc-900 dark:text-zinc-50 transition-colors group-hover:text-emerald-800 dark:group-hover:text-emerald-400">
+                  <Link href={articleUrl} className="hover:underline focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-white">
                     {post.title}
                   </Link>
                 </h2>
 
-                <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">
+                <p className="mt-3 line-clamp-3 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
                   {post.excerpt}
                 </p>
               </div>
             </div>
 
-            <div className="border-t border-border/60 p-5 pt-3.5 text-xs text-muted-foreground">
+            <div className="border-t border-zinc-100 dark:border-zinc-800 p-5 pt-3.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
               <div className="flex items-center justify-between">
                 <span>
                   Por{" "}
                   <Link
                     href={getBlogAuthorUrl(post.authorName)}
-                    className="font-medium text-foreground hover:text-primary hover:underline"
+                    className="font-semibold text-zinc-900 dark:text-zinc-100 hover:text-emerald-800 dark:hover:text-emerald-400 hover:underline"
                   >
                     {post.authorName}
                   </Link>

@@ -45,7 +45,7 @@ flowchart LR
 | **`gsc` (MCP)** | Performance e Rastreamento Oficial | `quick_wins`, `ctr_opportunities`, `cannibalization_check`, `traffic_drops`, `content_decay`, `site_snapshot`, `submit_url`, `submit_batch`, `submit_sitemap` |
 | **`playwright` (MCP)** | Inspeção DOM & Auditoria Visual ao Vivo | `browser_navigate`, `browser_snapshot`, `browser_find`, `browser_evaluate` |
 | **Scripts Locais (`scripts/`)** | Auditoria de Sinais de Página e Hreflangs | `page-signals.mjs` (extração de canonical, robots, OG, schema), `hreflang-check.mjs` |
-| **Esteira CLI (`npm run`)** | Orquestração & Quality Gates | `npm run blog:validate`, `npm run validate:links`, `npm run validate:redirects`, `npm run seo:reindex` |
+| **Esteira CLI (`npm run`)** | Orquestração & Quality Gates | `npm run blog:validate`, `npm run validate:links`, `npm run validate:redirects`, `npm run seo:reindex`, `npm run seo:bofu` |
 
 ---
 
@@ -101,6 +101,7 @@ Estruturar em matrizes programáticas:
 ### Módulo 3: Matriz dos 9 Tipos de Página
 Ordem estrita de priorização de aquisição:
 1. **Alternativa** | 2. **Comparação** | 3. **Compatibilidade ATS** | 4. **Acesso Livre/Sem Cadastro** | 5. **Salário & Mercado** | 6. **Caso de Uso** | 7. **Páginas de Problema** | 8. **Métricas & Score** | 9. **Nível de Experiência**.
+> 📄 Playbook canônico de execução: `.agents/skills/applin-seo-growth/references/bofu-conversion-playbook.md`
 
 ### Módulo 4: SERPs Vencíveis
 Evitar disputar head-terms generalistas. Atacar caudas longas de alta relevância e menor concorrência onde concorrentes possuem guias rasos ou desatualizados.
@@ -187,6 +188,22 @@ node .agents/skills/applin-seo-growth/scripts/page-signals.mjs --url https://app
 
 # Verifica integridade de links e sitemaps
 node .agents/skills/applin-seo-growth/scripts/hreflang-check.mjs --file <pages.json>
+```
+
+### 4. Mineração de Fundo de Funil & Decisão (Método BOFU 2.0 GSC)
+Identifica termos comparativos e de alta intenção com sistema de pontuação ponderada (Score de Oportunidade) para priorizar as páginas com maior potencial de ganho de cliques:
+```bash
+# Relatório de oportunidades priorizadas por URL (BOFU 2.0)
+npm run seo:bofu -- --opportunities
+
+# Analisar todas as URLs do site ranqueadas por Score
+npm run seo:bofu -- --opportunities --all --limit 10
+
+# Varredura detalhada por consulta (Query level)
+npm run seo:bofu -- --days 28 --min-impressions 3
+
+# Saída pura em JSON
+npm run seo:bofu -- --opportunities --json
 ```
 
 

@@ -29,22 +29,22 @@ export default function BlogAuthorCard({
             <Image
               src={authorImage}
               alt={author.name}
-              width={40}
-              height={40}
-              className="size-10 rounded-full object-cover border border-border/80 shadow-xs shrink-0"
+              width={44}
+              height={44}
+              className="size-11 rounded-full object-cover border border-zinc-200 dark:border-zinc-700 shadow-xs shrink-0"
             />
           )}
           <div className="min-w-0">
-            <p className="text-base font-semibold leading-tight">
+            <p className="text-base font-semibold">
               <Link
                 href={getBlogAuthorUrl(author.name)}
-                className="blog-link hover:text-primary hover:underline"
+                className="blog-link text-zinc-900 dark:text-zinc-100 hover:text-emerald-700 dark:hover:text-emerald-400 hover:underline"
               >
                 {author.name}
               </Link>
             </p>
             {author.jobTitle && (
-              <p className="text-xs text-muted-foreground leading-tight mt-0.5">
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-tight mt-0.5">
                 {author.jobTitle}
               </p>
             )}
@@ -55,30 +55,30 @@ export default function BlogAuthorCard({
   }
 
   return (
-    <section className="border-t border-border pt-8" aria-label={labels.authorAbout}>
-      <div className="flex flex-col sm:flex-row gap-4 items-start">
+    <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8" aria-label={labels.authorAbout}>
+      <div className="flex flex-col sm:flex-row gap-4 items-start rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/40 p-5 sm:p-6 shadow-xs">
         {author.image && (
           <Image
             src={authorImage}
             alt={author.name}
             width={80}
             height={80}
-            className="size-16 sm:size-20 rounded-full object-cover border border-border shadow-xs shrink-0"
+            className="size-16 sm:size-20 rounded-full object-cover border border-zinc-300 dark:border-zinc-700 shadow-xs shrink-0"
           />
         )}
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-base font-semibold">
+              <p className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
                 <Link
                   href={getBlogAuthorUrl(author.name)}
-                  className="blog-link hover:text-primary hover:underline"
+                  className="blog-link text-zinc-900 dark:text-zinc-100 hover:text-emerald-700 dark:hover:text-emerald-400 hover:underline"
                 >
                   {author.name}
                 </Link>
               </p>
               {author.jobTitle && (
-                <p className="text-xs sm:text-sm text-primary font-medium mt-0.5">
+                <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300 mt-0.5">
                   {author.jobTitle}
                 </p>
               )}
@@ -91,7 +91,7 @@ export default function BlogAuthorCard({
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center rounded-md border border-border/70 bg-muted/40 px-2 py-0.5 text-xs font-medium text-foreground hover:bg-muted transition-colors"
+                    className="inline-flex min-h-[36px] items-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-1.5 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors shadow-2xs"
                   >
                     {link.label}
                   </a>
@@ -99,7 +99,7 @@ export default function BlogAuthorCard({
               </div>
             )}
           </div>
-          <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
             {author.bio || labels.authorBio}
           </p>
         </div>

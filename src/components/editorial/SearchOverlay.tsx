@@ -7,28 +7,55 @@ import { searchArticles } from "@/lib/editorial/searchArticles";
 import SearchInput from "./SearchInput";
 import SearchResults from "./SearchResults";
 
-interface SearchOverlayProps { open: boolean; onClose: () => void; }
+interface SearchOverlayProps {
+  open: boolean;
+  onClose: () => void;
+}
 
 export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
   const [query, setQuery] = useState("");
   const updateQuery = useCallback((value: string) => setQuery(value), []);
+
   useEffect(() => {
     if (!open) return;
     const closeOnEscape = (event: KeyboardEvent) => event.key === "Escape" && onClose();
     document.addEventListener("keydown", closeOnEscape);
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [onClose, open]);
+
   if (!open) return null;
   const publishedArticles = blogPostsFromRegistry.filter((p) => p.status === "published");
   const results = searchArticles(publishedArticles, query);
-  return <div className="editorial fixed inset-0 z-50 bg-black/55 p-4 sm:p-8" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-    <section role="dialog" aria-modal="true" aria-labelledby="search-title" className="mx-auto mt-12 max-w-2xl rounded-[var(--editorial-radius)] border border-[var(--editorial-border)] bg-[var(--editorial-surface)] p-5 text-[var(--editorial-body-text)] sm:p-7">
-      <div className="mb-4 flex items-center justify-between"><h2 id="search-title" className="text-xl font-bold">Pesquisar no Applin</h2>
-        <button type="button" onClick={onClose} aria-label="Fechar pesquisa" className="rounded-sm p-2"><X aria-hidden="true" /></button></div>
-      <form action="/busca" method="get" role="search">
-        <SearchInput onQueryChange={updateQuery} onClose={onClose} />
-      </form>
-      <SearchResults results={results} query={query} onSelect={onClose} />
-    </section>
-  </div>;
+
+  return (
+    <div
+      className="editorial fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 sm:p-8"
+      onMouseDown={(event) => event.target === event.currentTarget && onClose()}
+    >
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="search-title"
+        className="mx-auto mt-8 sm:mt-12 max-w-2xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-7 text-zinc-900 dark:text-zinc-100 shadow-2xl"
+      >
+        <div className="mb-4 flex items-center justify-between">
+          <h2 id="search-title" className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+            Pesquisar no Applin
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fechar pesquisa"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors"
+          >
+            <X className="h-6 w-6" aria-hidden="true" />
+          </button>
+        </div>
+        <form action="/busca" method="get" role="search">
+          <SearchInput onQueryChange={updateQuery} onClose={onClose} />
+        </form>
+        <SearchResults results={results} query={query} onSelect={onClose} />
+      </section>
+    </div>
+  );
 }

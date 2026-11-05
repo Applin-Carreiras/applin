@@ -60,7 +60,7 @@ export interface BlogBlockRendererProps {
 
 export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
   return (
-    <div className="space-y-10 text-lg leading-[1.75] text-gray-800 dark:text-gray-200 max-w-[68ch]">
+    <div className="space-y-10 text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 max-w-[72ch]">
       {blocks.map((block, idx) => {
         switch (block.type) {
           case "heading": {
@@ -87,7 +87,7 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
           }
           case "paragraph":
             return (
-              <p key={idx} className="text-lg leading-[1.75] text-gray-800 dark:text-gray-200">
+              <p key={idx} className="text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100">
                 {renderInlineContent(block.content)}
               </p>
             );
@@ -156,7 +156,7 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
               return (
                 <ol
                   key={idx}
-                  className="my-6 list-decimal space-y-2 pl-6 text-base sm:text-lg leading-[1.75] text-gray-800 dark:text-gray-200"
+                  className="my-6 list-decimal space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100"
                 >
                   {block.items.map((item, lIdx) => (
                     <li key={lIdx}>{renderInlineContent(item)}</li>
@@ -167,7 +167,7 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
             return (
               <ul
                 key={idx}
-                className="my-6 list-disc space-y-2 pl-6 text-base sm:text-lg leading-[1.75] text-gray-800 dark:text-gray-200"
+                className="my-6 list-disc space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100"
               >
                 {block.items.map((item, lIdx) => (
                   <li key={lIdx}>{renderInlineContent(item)}</li>
@@ -176,16 +176,21 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
             );
           case "callout":
             return (
-              <div
+              <aside
                 key={idx}
-                className={`my-6 rounded-lg border p-4 ${
+                className={`my-6 rounded-r-xl border-l-4 border-y border-r p-5 text-base sm:text-lg leading-[1.75] shadow-2xs ${
                   block.variant === "warning"
-                    ? "border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200"
-                    : "border-primary/20 bg-primary/5 text-foreground"
+                    ? "border-amber-300 bg-amber-50/80 border-l-amber-600 text-zinc-900 dark:border-amber-800/50 dark:bg-amber-950/25 dark:text-zinc-100 dark:border-l-amber-500"
+                    : "border-emerald-300 bg-emerald-50/80 border-l-emerald-600 text-zinc-900 dark:border-emerald-800/50 dark:bg-emerald-950/25 dark:text-zinc-100 dark:border-l-emerald-500"
                 }`}
+                aria-label={block.variant === "warning" ? "Ponto de atenção" : "Dica prática"}
               >
-                {renderInlineContent(block.text)}
-              </div>
+                <div className="flex items-baseline gap-2 font-bold mb-1.5 text-zinc-900 dark:text-zinc-100">
+                  <span aria-hidden="true">{block.variant === "warning" ? "⚠️" : "💡"}</span>
+                  <span>{block.variant === "warning" ? "Fique Atento:" : "Dica Prática:"}</span>
+                </div>
+                <div>{renderInlineContent(block.text)}</div>
+              </aside>
             );
           case "image": {
             const imageSrc = block.src || block.url;
@@ -204,7 +209,7 @@ export default function BlogBlockRenderer({ blocks }: BlogBlockRendererProps) {
                   className="mx-auto h-auto max-w-full rounded-xl border border-border/40 object-cover shadow-sm aspect-[1200/630]"
                 />
                 {block.caption && (
-                  <figcaption className="text-center text-sm text-gray-700 dark:text-gray-300">
+                  <figcaption className="text-center text-sm sm:text-base text-zinc-700 dark:text-zinc-300">
                     {renderInlineContent(block.caption)}
                   </figcaption>
                 )}
