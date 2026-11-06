@@ -594,6 +594,71 @@ const rows = [
     '2026-11-06',
     '2026-11-13',
     'Enviado via API do Gmail (Msg ID: 1a1b262aa298bc6e). Guia de envio de currículo por WhatsApp para a equipe do PAT Assis / SDE SP.'
+  ],
+  // LOTE 10 (DISPARADOS EM 06/11/2026 - FECHAMENTO DA 1ª ONDA)
+  [
+    '2026-11-06',
+    'Lote 10',
+    'usp.br',
+    'Ecossistema Universitário (.br)',
+    '91',
+    'https://www.fea.usp.br',
+    'Sugestão de material técnico sobre triagens ATS',
+    'triagens automáticas e formatação de currículo para vagas',
+    'https://applin.com.br/blog/curriculo-ats-o-que-e',
+    'estagiosfea@usp.br',
+    'Enviado',
+    '2026-11-06',
+    '2026-11-13',
+    'Enviado via API do Gmail (Msg ID: 1a1b2661879cd021). Estudo técnico de triagens ATS e modelos de currículo legíveis para a FEA-USP.'
+  ],
+  [
+    '2026-11-06',
+    'Lote 10',
+    'ufmg.br',
+    'Ecossistema Universitário (.br)',
+    '81',
+    'https://www.ufmg.br/prograd',
+    'Sugestão de conteúdo técnico sobre sistemas de seleção',
+    'formatação de currículo para sistemas de recrutamento',
+    'https://applin.com.br/blog/curriculo-ats-o-que-e',
+    'estagio@prograd.ufmg.br',
+    'Enviado',
+    '2026-11-06',
+    '2026-11-13',
+    'Enviado via API do Gmail (Msg ID: 1a1b2661b59b3ffb). Guia de formatação para robôs de triagem para a Coordenação de Estágios da UFMG (Prograd).'
+  ],
+  [
+    '2026-11-06',
+    'Lote 10',
+    'avare.sp.gov.br',
+    'Órgão Público (.gov.br)',
+    '85',
+    'https://www.avare.sp.gov.br',
+    'Sugestão de material de apoio ao trabalhador',
+    'orientação para elaboração de currículo e recolocação',
+    'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
+    'patavare@sde.sp.gov.br',
+    'Enviado',
+    '2026-11-06',
+    '2026-11-13',
+    'Enviado via API do Gmail (Msg ID: 1a1b2661d9eb6145). Modelos de envio pelo celular e WhatsApp para a equipe do PAT Avaré / SDE SP.'
+  ],
+  [
+    '2026-11-06',
+    'Lote 10',
+    'mirassol.sp.gov.br',
+    'Órgão Público (.gov.br)',
+    '85',
+    'https://www.mirassol.sp.gov.br',
+    'Sugestão de recurso de utilidade pública para o trabalhador',
+    'orientação para busca de emprego e vagas',
+    'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
+    'patmirassol@sde.sp.gov.br',
+    'Enviado',
+    '2026-11-06',
+    '2026-11-13',
+    'Enviado via API do Gmail (Msg ID: 1a1b2661f888e502). Guia gratuito de recolocação profissional para a equipe do PAT Mirassol / SDE SP.'
   ]
 ];
 
