@@ -1,30 +1,31 @@
 export const OUTREACH_TARGETS = [
   {
-    id: 'rh-portal-broken-link',
-    domain: 'rhportal.com.br',
-    type: 'Broken Link (404)',
-    dr: 50,
-    targetPage: 'https://rhportal.com.br/noticias/carreira/experiencia-internacional/',
-    brokenUrl: 'onlinecurriculo.com/resumo-profissional-do-curriculo/',
-    anchor: 'resumo profissional',
-    applinUrl: 'https://applin.com.br/blog/como-resumir-muita-experiencia-no-curriculo',
-    contactEmail: 'contato@rhportal.com.br',
-    recipientName: 'Equipe Editorial do RH Portal',
-    subject: 'Sugestão editorial / Link quebrado no artigo de carreira internacional',
-    body: `Olá, equipe editorial do RH Portal!
+    id: 'pucpr-carreiras',
+    batch: 4,
+    domain: 'pucpr.br',
+    type: 'Universidade Privada de Ponta (.br)',
+    dr: 70,
+    targetPage: 'https://carreiras.pucpr.br',
+    brokenUrl: 'Sugestão de material de apoio para estudantes',
+    anchor: 'elaboração de currículo e processos seletivos',
+    applinUrl: 'https://applin.com.br/blog/curriculo-ats-o-que-e',
+    contactEmail: 'puc.carreiras@pucpr.br',
+    recipientName: 'Coordenação e Equipe PUCPR Carreiras',
+    subject: 'Sugestão de recurso complementar gratuito sobre triagens ATS para os estudantes da PUCPR',
+    body: `À equipe e coordenação do PUCPR Carreiras,
 
-Espero que estejam bem.
+Tudo bem com vocês?
 
-Estava lendo a matéria de vocês sobre "Experiência Internacional e Carreira" (https://rhportal.com.br/noticias/carreira/experiencia-internacional/) e notei que a referência externa no trecho "resumo profissional" está quebrada (o link antigo aponta para uma página 404 fora do ar).
+Acompanho o trabalho de excelência que o PUCPR Carreiras desenvolve no suporte à empregabilidade, orientação de estágios e inserção profissional dos estudantes e egressos.
 
-Como acompanho as publicações do portal, achei útil avisar para não prejudicar a experiência dos leitores que buscam se aprofundar no tema.
+Com a migração acelerada dos processos seletivos de estágio e trainee para plataformas com inteligência artificial e triagem automática (sistemas ATS como Gupy, Kenoby e Workable), muitos alunos enfrentam dúvidas técnicas sobre por que currículos visualmente bonitos (como os feitos no Canva) são reprovados pelos leitores automáticos.
 
-Recentemente publicamos no Applin um guia prático e aprofundado sobre como estruturar e resumir experiências profissionais para triagens automáticas (ATS), sem jargões e focado no mercado brasileiro:
-https://applin.com.br/blog/como-resumir-muita-experiencia-no-curriculo
+No Applin (https://applin.com.br), desenvolvemos um guia didático e 100% gratuito que explica a mecânica dos sistemas ATS, apontando exatamente quais formatações os robôs conseguem ler e disponibilizando modelos limpos e acessíveis:
+https://applin.com.br/blog/curriculo-ats-o-que-e
 
-Caso considerem pertinente para atualizar a leitura de quem acessa o artigo, fica como sugestão para substituir o link inativo.
+O Applin é um projeto editorial totalmente gratuito, sem cobrança de taxas e sem comercialização de serviços. Deixo esse conteúdo como sugestão de material complementar para o portal ou oficinas de orientação do PUCPR Carreiras.
 
-Parabéns pelo trabalho consistente na cobertura de Recursos Humanos e carreira!
+Parabéns pelo trabalho na trajetória dos futuros profissionais!
 
 Um abraço,
 
@@ -33,31 +34,71 @@ Equipe Editorial Applin
 https://applin.com.br`
   },
   {
-    id: 'porto-e-noticias-broken-link',
-    domain: 'portoenoticias.com.br',
-    type: 'Broken Link (404)',
-    dr: 37,
-    targetPage: 'https://portoenoticias.com.br/curriculo-em-word/',
-    brokenUrl: 'onlinecurriculo.com/curriculo-em-word/',
-    anchor: 'E não custa nada manter uma versão do currículo em Word',
-    applinUrl: 'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
-    contactEmail: 'contato@portoenoticias.com.br',
-    recipientName: 'Redação Porto & Notícias',
-    subject: 'Link inativo no artigo sobre modelos de currículo em Word',
-    body: `Olá, pessoal da redação do Porto & Notícias!
+    id: 'santo-andre-cpetr',
+    batch: 4,
+    domain: 'santoandre.sp.gov.br',
+    type: 'Órgão Público (.gov.br)',
+    dr: 57,
+    targetPage: 'https://www.santoandre.sp.gov.br/cpetr',
+    brokenUrl: 'Sugestão de material de utilidade pública',
+    anchor: 'apoio ao trabalhador andreense e currículo',
+    applinUrl: 'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
+    contactEmail: 'cpetr@santoandre.sp.gov.br',
+    recipientName: 'Coordenação do CPETR / Casa do Trabalhador Andreense',
+    subject: 'Sugestão de conteúdo gratuito de apoio ao trabalhador de Santo André (Elaboração de Currículo)',
+    body: `À coordenação do CPETR / Casa do Trabalhador de Santo André - SP,
 
-Tudo bem com vocês?
+Espero que estejam bem.
 
-Estava consultando o artigo de vocês sobre formatos de currículo (https://portoenoticias.com.br/curriculo-em-word/) e notei que o link externo no trecho "E não custa nada manter uma versão do currículo em Word" está retornando erro 404 (página descontinuada pelo domínio de destino).
+Parabenizo a equipe do CPETR pelas iniciativas de atendimento e intermediação de vagas para os munícipes andreenses.
 
-Como o artigo continua recebendo leitores que buscam modelos acessíveis para processos seletivos, achei importante avisar.
+Muitos munícipes que buscam atendimento presencial têm dúvidas básicas sobre como estruturar suas experiências de trabalho em um documento limpo, ou acabam contratando serviços pagos na internet que cobram para gerar um arquivo simples.
 
-No Applin mantemos um tutorial detalhado e gratuito sobre envio de currículos em formato PDF e texto para triagens de recrutamento e WhatsApp, incluindo mensagens prontas e orientações de compatibilidade:
+Gostaria de apresentar o Applin (https://applin.com.br), um portal editorial 100% gratuito, sem anúncios invasivos e sem planos pagos. Criamos guias acessíveis e com modelos prontos, especialmente voltados a trabalhadores operacionais e profissionais com mais de 40/50 anos:
+
+• Guia passo a passo para preenchimento de currículo e retorno ao mercado:
+https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho
+
+• Mensagens e formatação prática para envio por WhatsApp:
 https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp
 
-Se fizer sentido para a curadoria do portal, fica como sugestão de substituição para garantir que o leitor continue tendo acesso a um material funcional e seguro.
+Colocamos esse material à disposição do CPETR como indicação gratuita de orientação para os cidadãos de Santo André.
 
-Sucesso na cobertura de notícias de vocês!
+Ficamos à disposição.
+
+Cordialmente,
+
+Genildo Burgos
+Equipe Editorial Applin
+contato@applin.com.br | https://applin.com.br`
+  },
+  {
+    id: 'sjc-pat',
+    batch: 4,
+    domain: 'sjc.sp.gov.br',
+    type: 'Órgão Público (.gov.br)',
+    dr: 59,
+    targetPage: 'https://servicos.sjc.sp.gov.br/servico/posto-de-atendimento-ao-trabalhador-pat',
+    brokenUrl: 'Sugestão de recurso gratuito para o munícipe',
+    anchor: 'orientação para busca de emprego e Banco de Profissionais',
+    applinUrl: 'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
+    contactEmail: 'prefeitura@sjc.sp.gov.br',
+    recipientName: 'Prefeitura de São José dos Campos / Coordenação do PAT',
+    subject: 'Sugestão de material educativo gratuito de apoio ao trabalhador de São José dos Campos',
+    body: `À Prefeitura de São José dos Campos e Coordenação do Posto de Atendimento ao Trabalhador (PAT),
+
+Tudo bem?
+
+Acompanho as iniciativas da Prefeitura de São José dos Campos e do PAT na intermediação de vagas e apoio aos profissionais de toda a região do Vale do Paraíba.
+
+Com a digitalização do contato entre empresas e candidatos, a principal dificuldade relatada por trabalhadores que buscam recolocação é saber como redigir um currículo legível no smartphone e como abordar os recrutadores de forma profissional pelo WhatsApp.
+
+Desenvolvemos no Applin um guia didático com orientações práticas e mensagens prontas para envio, totalmente gratuito e de acesso aberto:
+https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp
+
+Disponibilizamos o material como sugestão de consulta e link útil gratuito para inclusão nas orientações ao munícipe joseense.
+
+Sucesso na condução dos serviços públicos de trabalho e renda!
 
 Atenciosamente,
 
@@ -66,39 +107,35 @@ Applin — Guias Práticos de Carreira
 https://applin.com.br`
   },
   {
-    id: 'nova-esperanca-agencia-trabalhador',
-    domain: 'novaesperanca.pr.gov.br',
+    id: 'sorocaba-pat',
+    batch: 4,
+    domain: 'sorocaba.sp.gov.br',
     type: 'Órgão Público (.gov.br)',
-    dr: 45,
-    targetPage: 'https://novaesperanca.pr.gov.br/agencia_do_trabalhador',
-    brokenUrl: 'Links para geradores comerciais com assinatura paga',
-    anchor: 'orientação para elaboração de currículo',
+    dr: 56,
+    targetPage: 'https://www.sorocaba.sp.gov.br/trabalho',
+    brokenUrl: 'Sugestão de material para trabalhadores atendidos',
+    anchor: 'apoio ao trabalhador e recolocação no mercado',
     applinUrl: 'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
-    contactEmail: 'ouvidoria@novaesperanca.pr.gov.br',
-    recipientName: 'Agência do Trabalhador / Secretaria de Desenvolvimento Econômico de Nova Esperança',
-    subject: 'Sugestão de material gratuito de apoio ao trabalhador (Elaboração de Currículo)',
-    body: `À coordenação da Agência do Trabalhador e Ouvidoria de Nova Esperança - PR,
+    contactEmail: 'captacao.vagas@sorocaba.sp.gov.br',
+    recipientName: 'Secretaria de Relações do Trabalho de Sorocaba / PAT Central',
+    subject: 'Sugestão de recurso gratuito de apoio ao trabalhador atendido pelo PAT de Sorocaba',
+    body: `À Secretaria de Relações do Trabalho e Qualificação Profissional de Sorocaba / PAT Central,
 
-Escrevo para parabenizar a prefeitura pela iniciativa da página da Agência do Trabalhador (https://novaesperanca.pr.gov.br/agencia_do_trabalhador), fundamental no apoio aos munícipes em busca de recolocação profissional.
+Espero que estejam bem.
 
-Notamos que muitas pessoas desempregadas acabam recorrendo a plataformas privadas da internet que cobram assinaturas ou taxas para gerar um currículo simples.
+Parabenizo a Sert e o PAT Central de Sorocaba pelo suporte contínuo na captação de vagas e atendimento aos munícipes sorocabanos.
 
-Gostaria de apresentar o Applin (https://applin.com.br), um portal editorial independente e 100% gratuito, sem cobranças, sem planos pagos e sem venda de serviços. Desenvolvemos conteúdos com linguagem acessível, especialmente orientados a trabalhadores operacionais e profissionais com mais de 40/50 anos:
+Sabemos que muitos trabalhadores que utilizam os computadores da Casa do Trabalhador para preparar seus currículos necessitam de modelos objetivos e sem custos ocultos para estruturar suas experiências.
 
-• Guia para retorno ao mercado e preenchimento de currículo:
+No portal Applin (https://applin.com.br), disponibilizamos um guia completo e 100% gratuito voltado ao trabalhador em recolocação, com exemplos claros de preenchimento para vagas operacionais e técnicas:
 https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho
 
-• Modelos compatíveis com sistemas de seleção modernos (Gupy, e-mail e WhatsApp):
-https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp
+Deixo o conteúdo à disposição como sugestão de link útil e material de apoio para os munícipes atendidos em Sorocaba.
 
-Colocamos esse material à inteira disposição da Agência do Trabalhador como recurso informativo gratuito para constar na seção de orientações e links úteis aos cidadãos de Nova Esperança.
-
-Ficamos à disposição para qualquer esclarecimento.
-
-Cordialmente,
+Um abraço,
 
 Genildo Burgos
 Equipe Editorial Applin
-contato@applin.com.br | https://applin.com.br`
+https://applin.com.br`
   }
 ];
