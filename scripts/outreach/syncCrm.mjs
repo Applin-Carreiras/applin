@@ -267,6 +267,72 @@ const rows = [
     '2026-11-06',
     '2026-11-13',
     'Enviado via API do Gmail (Msg ID: 1a1b23c624ff7fb2). Sugestão de recurso gratuito de apoio ao trabalhador atendido pelo PAT Central de Sorocaba.'
+  ],
+
+  // LOTE 5 (DISPARADOS EM 06/11/2026)
+  [
+    '2026-11-06',
+    'Lote 5',
+    'santos.sp.gov.br',
+    'Órgão Público (.gov.br)',
+    '56',
+    'https://www.santos.sp.gov.br/?q=servico/centro-publico-de-emprego-e-trabalho-cpet',
+    'Sugestão de material de apoio para munícipes',
+    'auxílio na elaboração e cadastro de currículos',
+    'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
+    'cpetvagas@santos.sp.gov.br',
+    'Enviado',
+    '2026-11-06',
+    '2026-11-13',
+    'Enviado via API do Gmail (Msg ID: 1a1b2406f237c709). Apresentação do Applin ao CPET Santos (Resolve Aqui / Poupatempo).'
+  ],
+  [
+    '2026-11-06',
+    'Lote 5',
+    'jundiai.sp.gov.br',
+    'Órgão Público (.gov.br)',
+    '58',
+    'https://jundiai.sp.gov.br/trabalho-e-renda',
+    'Sugestão de material educativo para trabalhadores',
+    'apoio ao trabalhador e recolocação profissional',
+    'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
+    'pat@jundiai.sp.gov.br',
+    'Enviado',
+    '2026-11-06',
+    '2026-11-13',
+    'Enviado via API do Gmail (Msg ID: 1a1b24070424acbf). Modelos de currículo e envio por WhatsApp para o PAT Jundiaí.'
+  ],
+  [
+    '2026-11-06',
+    'Lote 5',
+    'joinville.sc.gov.br',
+    'Órgão Público (.gov.br)',
+    '55',
+    'https://www.joinville.sc.gov.br/servico/consultar-vagas-de-emprego-no-cepat',
+    'Sugestão de recurso de utilidade pública',
+    'orientação para busca de emprego e vagas',
+    'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
+    'cepat.imo@joinville.sc.gov.br',
+    'Enviado',
+    '2026-11-06',
+    '2026-11-13',
+    'Enviado via API do Gmail (Msg ID: 1a1b24072a635963). Apresentação do Applin para apoio ao trabalhador atendido pelo CEPAT Joinville / SINE.'
+  ],
+  [
+    '2026-11-06',
+    'Lote 5',
+    'unicesumar.edu.br',
+    'Rede Universitária Nacional (.edu.br)',
+    '66',
+    'https://carreiras.unicesumar.edu.br',
+    'Sugestão de conteúdo técnico para estudantes e estagiários',
+    'triagens automáticas e formatação de currículo',
+    'https://applin.com.br/blog/curriculo-ats-o-que-e',
+    'convenios.ead@unicesumar.edu.br',
+    'Enviado',
+    '2026-11-06',
+    '2026-11-13',
+    'Enviado via API do Gmail (Msg ID: 1a1b24077cf6520b). Sugestão de material técnico sobre triagens ATS para os estudantes da UniCesumar Carreiras.'
   ]
 ];
 
