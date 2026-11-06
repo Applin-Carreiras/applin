@@ -22,6 +22,7 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/es/blog/trabajo-autonomo-en-curriculum", destination: "/blog/como-colocar-trabalho-autonomo-no-curriculo", statusCode: 301 },
   { source: "/en/blog/how-to-write-a-simple-professional-resume", destination: "/blog/como-enviar-curriculo-pelo-whatsapp", statusCode: 301 },
   { source: "/es/blog/como-hacer-un-curriculum-simple-y-profesional", destination: "/blog/como-enviar-curriculo-pelo-whatsapp", statusCode: 301 },
+  { source: "/contato", destination: "/contato-redacao", statusCode: 301 },
   { source: "/precos", destination: "/", statusCode: 301, basePath: false },
   { source: "/servicos", destination: "/", statusCode: 301, basePath: false },
   { source: "/servicos/retorno", destination: "/", statusCode: 301, basePath: false },

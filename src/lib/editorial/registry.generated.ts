@@ -263,12 +263,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoQAAkABUB8JZgCdACUiCcfAAD+wkloIGz2hu+ozqKdi3VE3kKPJWi6Q+uDSSbbNmDzj2v/oFqP+gbDfyWHXSFVCJQonZT7ApYAAA==",
-          "coverAlt": "Profissional administrativo atuando em mesa de escritório com computador e rotinas de organização",
+          "coverAlt": "Profissional auxiliar administrativo digitando em notebook em mesa de escritório com relatórios impressos e bloco de notas",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-administrativo/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-administrativo/cover-square.webp",
-          "photographer": "Kristin Bradley",
+          "photographer": "Senado Federal",
           "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:US_Army_51408_Luis_Pagan-Arroyo,_duty_officer_at_the_U.S._Army_Garrison_Hohenfels_Installation_Operations_Center,_might_look_like_your_average_office_worker,_but_he_and_his_four_colleagues_are_the_garrison%27s_behind.jpg"
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Senado_Federal_do_Brasil_Fotos_produzidas_pelo_Senado_(15030307982).jpg"
         },
         "description": "Veja como fazer currículo para auxiliar administrativo com objetivo, resumo, experiência, documentos, planilhas, atendimento e sistemas.",
         "excerpt": "Um guia para transformar rotinas administrativas comuns em experiências claras, específicas e verdadeiras no currículo.",
@@ -299,7 +299,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T18:57:16.371Z",
+        "updatedAt": "2026-11-06T19:28:39.283Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para auxiliar administrativo deve mostrar rotinas reais de escritório: documentos, planilhas, atendimento, agenda, cadastros, emissão e conferência de informações, suporte financeiro ou comercial e uso de sistemas. O segredo é trocar frases genéricas por tarefas específicas, sem inventar Excel avançado, ERP, idioma ou métrica.",
@@ -781,12 +781,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Oficina de manutenção predial com ferramentas e bancada de trabalho para reparos industriais e prediais",
+          "coverAlt": "Equipe de manutenção predial atuando na reparação estrutural, alvenaria e conservação em dependências de edifício",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-manutencao-predial/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-manutencao-predial/cover-square.webp",
-          "photographer": "Christoph Braun",
+          "photographer": "Jefferson Rudy/Agência Senado",
           "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Werkstatt_eines_Schiffszimmerers_im_Altonaer_Museum_IMG_5128_edit.jpg"
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Repara%C3%A7%C3%A3o_ap%C3%B3s_ato_de_vandalismo_no_Congresso_Nacional_(52634065443).jpg"
         },
         "description": "Aprenda como fazer currículo para auxiliar de manutenção predial: rotinas de hidráulica, elétrica básica, NR-10, NR-35, ferramentas e modelo pronto.",
         "excerpt": "Descubra como estruturar o currículo para auxiliar de manutenção predial: ferramentas essenciais, elétrica básica, hidráulica, NR-10, NR-35 e modelo prático.",
@@ -815,7 +815,7 @@ export const BLOG_ARTICLES = [
           "mechanic-maintenance-technician-resume"
         ],
         "publishedAt": "2026-11-04T18:07:14.554Z",
-        "updatedAt": "2026-11-06T17:35:43.952Z",
+        "updatedAt": "2026-11-06T19:28:54.993Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para auxiliar de manutenção predial deve comprovar atuação polivalente em elétrica básica, hidráulica, pintura e pequenos reparos civis. Especifique ferramentas dominadas, conformidade com normas regulamentadoras (NR-10 e NR-35) e capacidade de atendimento ágil a ordens de serviço preventivas e corretivas em condomínios, indústrias ou edifícios comerciais.",
@@ -1092,12 +1092,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAQCdASoQAAkABUB8JQBOgBCE38AA/mZjbc/6sRWovRntWVUYqz+K8rNA2a1ALLUC6FNicJbKqPs8NVpM0/J4krT2LIaQAAA=",
-          "coverAlt": "Terminal de ponto de venda PDV com leitor de código de barras e caixa registradora para operador de caixa",
+          "coverAlt": "Operador de caixa e cliente em atendimento no caixa de supermercado em Planaltina, Distrito Federal",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-operador-de-caixa/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-operador-de-caixa/cover-square.webp",
-          "photographer": "Kanesue",
+          "photographer": "Senado Federal",
           "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cash_register_Japan2007.JPG"
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Senado_Federal_do_Brasil_Fotos_produzidas_pelo_Senado_(15714453119).jpg"
         },
         "description": "Organize abertura, fechamento, pagamentos, conferência, atendimento e sistemas no currículo de operador de caixa.",
         "excerpt": "Organize abertura, pagamentos, conferência e atendimento no currículo de operador de caixa.",
@@ -1128,7 +1128,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T17:36:43.955Z",
+        "updatedAt": "2026-11-06T19:28:34.857Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de operador de caixa deve mostrar as tarefas que você realmente executou, como abertura e fechamento, pagamentos, conferência, atendimento e uso de PDV. Inclua sangria, prevenção de perdas ou sistemas apenas quando fizeram parte da sua rotina.",
@@ -1302,12 +1302,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
-          "coverAlt": "Pranchetas com canetas e checklist organizado para estruturação de habilidades no currículo",
+          "coverAlt": "Mesa de trabalho com documentos, pastas e cadernos de anotações para análise e estruturação de competências e habilidades profissionais",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats/cover-square.webp",
-          "photographer": "U.S. Marine Corps",
+          "photographer": "Senado Federal",
           "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:USMC-100914-M-0646Q-45.jpg"
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Reuni%C3%A3o_da_Mesa_Diretora_do_Senado_Federal_(15477338622).jpg"
         },
         "description": "Aprenda a formatar a seção de habilidades do currículo para o ATS: termos exatos, modelo pronto, exemplos antes e depois e checklist final.",
         "excerpt": "Anatomia da leitura automatizada, palavras-chave certas e modelo pronto de seção de habilidades.",
@@ -1341,7 +1341,7 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
         "publishedAt": "2026-10-01T03:00:00.115+00:00",
-        "updatedAt": "2026-11-06T18:57:52.375Z",
+        "updatedAt": "2026-11-06T19:28:47.319Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Estruture a seção de habilidades em lista simples, coluna única, com título padrão ('Habilidades' ou 'Competências Técnicas') e termos idênticos aos do anúncio somados à nomenclatura da CBO, sempre com nível e evidência. Evite colunas, gráficos de estrelas e adjetivos soltos: o ATS compara termos e descarta o que não consegue ler.",
@@ -1421,12 +1421,12 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Perfil na Gupy: 3 Modelos Prontos para Passar nos Testes",
         "type": "article",
         "media": {
-          "coverAlt": "Candidata utilizando notebook para preencher perfil profissional e testes de recrutamento na plataforma Gupy",
+          "coverAlt": "Candidato utilizando computador e teclado para preenchimento de cadastro profissional e realização de testes seletivos online",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-square.webp",
-          "photographer": "Atlantic Ambience",
-          "provider": "Pexels",
-          "sourcePageUrl": "https://www.pexels.com/photo/woman-using-a-laptop-at-a-table-12932587/"
+          "photographer": "Roque de Sá/Agência Senado",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Fotos_produzidas_pelo_Senado_(26232639795).jpg"
         },
         "description": "Aprenda como preencher perfil na Gupy para passar nos testes: campos que o ATS lê, palavras-chave, modelos prontos e checklist final.",
         "excerpt": "Guia prático para estruturar seu perfil na Gupy, alimentar o ATS com dados corretos e chegar aos testes com mais chances reais.",
@@ -1458,7 +1458,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-10-01T03:00:06.963+00:00",
-        "updatedAt": "2026-11-06T17:11:43.359Z",
+        "updatedAt": "2026-11-06T19:38:30.427Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para passar nos testes da Gupy, preencha o perfil com palavras-chave exatas da vaga, dados verificáveis (CNH, CLT, certificações), experiências com verbos de ação e métricas, e mantenha o perfil 100% completo — é isso que o ATS lê antes de liberar a etapa de testes.",
@@ -1539,12 +1539,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Bancada com ferramentas manuais de manutenção, reparo e conservação predial e condominial",
+          "coverAlt": "Profissional de zeladoria predial realizando inspeção técnica, conservação e cuidados em área comum de edifício",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-zelador-predial/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-zelador-predial/cover-square.webp",
-          "photographer": "Jorge Royan",
+          "photographer": "Edilson Rodrigues/Agência Senado",
           "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Vienna_-_Carpenter_workshop_tools_-_0027.jpg"
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:T%C3%BAnel_do_Tempo_-_Manuten%C3%A7%C3%A3o_(54518651412).jpg"
         },
         "description": "Aprenda como fazer currículo para zelador predial: manutenção de bombas, barriletes, NR-10, NR-35, liderança de portaria e modelo pronto.",
         "excerpt": "Descubra como estruturar o currículo para zelador predial: manutenção preventiva, barriletes, geradores, liderança de equipe, normas técnicas e modelo prático.",
@@ -1573,7 +1573,7 @@ export const BLOG_ARTICLES = [
           "electrician-resume"
         ],
         "publishedAt": "2026-11-04T18:16:47.553Z",
-        "updatedAt": "2026-11-06T17:35:30.511Z",
+        "updatedAt": "2026-11-06T19:28:51.203Z",
         "readingTime": "14 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para zelador predial deve comprovar domínio prático da manutenção preventiva (hidráulica, elétrica e barriletes), conformidade com normas técnicas (NR-10 e NR-35) e capacidade de liderança operacional da equipe de portaria e limpeza. Destaque o porte dos condomínios atendidos (número de torres e unidades), certificações técnicas e rotinas de fiscalização de fornecedores terceirizados.",
@@ -3319,12 +3319,12 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Currículo Administrativo: 7 Grupos de Palavras-Chave ATS",
         "type": "article",
         "media": {
-          "coverAlt": "Candidata preenchendo formulário de candidatura a vaga administrativa no escritório da empresa",
+          "coverAlt": "Profissionais administrativas em mesa de trabalho assinando documentos, analisando protocolos e relatórios de gestão",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-square.webp",
-          "photographer": "Sora Shimazaki",
-          "provider": "Pexels",
-          "sourcePageUrl": "https://www.pexels.com/photo/woman-filling-job-application-form-in-office-with-boss-5668858/"
+          "photographer": "Jefferson Rudy/Agência Senado",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Assinatura_de_Protocolo_de_Inten%C3%A7%C3%B5es_entre_Senado_e_IBICT_(25120967097).jpg"
         },
         "description": "Descubra as palavras-chave mais buscadas para currículo administrativo, organize por grupos e passe pela triagem do ATS com modelos prontos.",
         "excerpt": "Guia prático com os termos que os ATS priorizam em vagas administrativas e modelos prontos para aplicar hoje.",
@@ -3357,7 +3357,7 @@ export const BLOG_ARTICLES = [
           "career-gap-resume"
         ],
         "publishedAt": "2026-10-01T03:00:10.374+00:00",
-        "updatedAt": "2026-11-06T17:11:58.471Z",
+        "updatedAt": "2026-11-06T19:38:34.204Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "As palavras-chave mais buscadas para currículo administrativo são termos técnicos e operacionais que aparecem na descrição da vaga e nos filtros do ATS, como Pacote Office, Excel intermediário, rotinas administrativas, atendimento ao cliente, lançamento em ERP, emissão de notas fiscais, controle de planilhas, CLT, CNH e organização de arquivos. Elas precisam estar no título, no resumo e nas experiências, com contexto e métricas.",
@@ -3933,12 +3933,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Agentes de segurança patrimonial e vigilância realizando inspeção técnica de segurança e controle de acesso",
+          "coverAlt": "Agentes uniformizados de segurança patrimonial e vigilância em ronda e patrulhamento preventivo em área urbana",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-vigilante-seguranca-patrimonial/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-vigilante-seguranca-patrimonial/cover-square.webp",
-          "photographer": "Robert Brazzell",
+          "photographer": "DAR7",
           "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Coast_Guard_unit_conducts_security_checks_i_DVIDS1095482.jpg"
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Curitiba_Centro_Guarda_Municipal_(2).jpg"
         },
         "description": "Aprenda como fazer currículo para vigilante patrimonial: curso CFV, reciclagem Polícia Federal, CNV, CFTV, controle de acesso e modelo pronto.",
         "excerpt": "Descubra como estruturar o currículo para vigilante e segurança patrimonial: CFV da Polícia Federal, reciclagem em dia, CFTV, bastão de ronda e modelo prático.",
@@ -3967,7 +3967,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-11-04T18:19:11.816Z",
-        "updatedAt": "2026-11-06T17:38:28.158Z",
+        "updatedAt": "2026-11-06T19:28:43.343Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para vigilante e profissional de segurança patrimonial deve destacar a regularidade do Curso de Formação de Vigilante (CFV) e a data da última reciclagem bienal registrada na Polícia Federal. Informe a posse da Carteira Nacional de Vigilante (CNV) ativa, cursos de extensão, domínio de CFTV e controle rigoroso de sinistros sem desvio de conduta.",
@@ -4469,12 +4469,12 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Transição de Carreira aos 40 Anos: 7 Passos e Modelo Pronto",
         "type": "article",
         "media": {
-          "coverAlt": "Profissional organizando seus pertences em mesa de escritório ao planejar nova etapa e transição de carreira",
+          "coverAlt": "Profissional madura em mesa de reunião planejando novos projetos e transição estratégica de carreira executiva",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-square.webp",
-          "photographer": "RDNE Stock project",
-          "provider": "Pexels",
-          "sourcePageUrl": "https://www.pexels.com/photo/man-packing-up-his-desk-7581042/"
+          "photographer": "Jefferson Rudy/Agência Senado",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Secretaria_de_Comunica%C3%A7%C3%A3o_Social_do_Senado_Federal_(Secom)_(52651265283).jpg"
         },
         "description": "Passo a passo para transição de carreira aos 40 anos: diagnóstico, currículo para ATS, prazos e modelos prontos. Comece sua transição hoje.",
         "excerpt": "Método em 7 passos para mudar de área aos 40 anos com currículo otimizado para ATS e prazos reais.",
@@ -4503,7 +4503,7 @@ export const BLOG_ARTICLES = [
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats"
         ],
         "publishedAt": "2026-10-01T03:00:16.497+00:00",
-        "updatedAt": "2026-11-06T17:12:11.130Z",
+        "updatedAt": "2026-11-06T19:38:38.295Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A transição de carreira aos 40 anos funciona em 7 passos: diagnóstico de habilidades transferíveis, validação de mercado, planejamento financeiro de 6 a 12 meses, requalificação direcionada, currículo otimizado para ATS (Gupy, Kenoby, Catho), rede de contatos profissionais estratégico no LinkedIn e candidatura em vagas-ponte. O segredo é migrar competências, não começar do zero.",

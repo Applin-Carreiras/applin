@@ -33,6 +33,7 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
   });
 
   it("renders BlogArticleFeed with progressive load more feed", () => {
+    expect(html).toContain('id="feed-artigos"');
     expect(html).toContain('id="blog-articles-grid"');
     expect(html).toContain("Carregar mais");
   });

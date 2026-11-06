@@ -30,7 +30,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
       "https://applin.com.br",
       "https://applin.com.br/politica-editorial",
       "https://applin.com.br/politica-de-correcoes",
-      "https://www.linkedin.com/company/applin-ia",
+      "https://www.linkedin.com/in/genildoburgos/",
     ],
     knowsAbout: [
       "Currículo e ATS",
@@ -41,7 +41,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
     socialLinks: [
       { label: "Política Editorial", href: "https://applin.com.br/politica-editorial" },
       { label: "Política de Correções", href: "https://applin.com.br/politica-de-correcoes" },
-      { label: "LinkedIn", href: "https://www.linkedin.com/company/applin-ia" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/genildoburgos/" },
     ],
   },
   {

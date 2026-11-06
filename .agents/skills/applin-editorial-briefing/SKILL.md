@@ -148,7 +148,14 @@ Ao criar uma nova página de pauta no Notion (`cc159d98-f5a4-4980-854d-3649297a3
 - **Modelos de mensagem WhatsApp:** [Saudação educada, menção à vaga, envio como documento PDF]
 - **Orientação de arquivo:** [PDF pesquisável gerado no Word/Docs, tamanho de fonte 11-12, margens limpas]
 
-## 🧱 7. Estrutura de Seções (Anatomia de 12 Blocos AST)
+## 📐 7. Calibração Sintática & GEO (Legibilidade Editorial de Alto Nível)
+- **Voz Passiva:** MÁXIMO de 10% (Voz Ativa direta $\ge$ 90% com agente executando a ação).
+- **Palavras de Transição:** MÍNIMO de 25% (Ideal 30% a 40% com conectivos lógicos).
+- **Ritmo de Frase:** Média de 18 a 25 palavras por frase (sem frases labirínticas >30 palavras).
+- **GEO (Generative Engine Optimization):** Hero Answer atômica (35-55 palavras), código CBO oficial e frameworks nomeados para citação direta por ChatGPT, Perplexity e Gemini.
+- **Ineditismo & Zero Menção Comercial:** Artigo 100% autoral e focado em utilidade pública, sem autopromoção.
+
+## 🧱 8. Estrutura de Seções (Anatomia de 12 Blocos AST)
 - H2: Resposta Rápida (Hero Answer) + Realidade da Contratação
 - H2: O Grande Mito do Mercado (Factual, sem clichês de RH)
 - H2: Como os Computadores de Seleção (ATS) Realmente Avaliam Esta Vaga
@@ -177,3 +184,8 @@ Antes de promover o status da página no Notion para `Pronto para redigir` ou ac
 - [ ] Existem pelo menos 2 fontes oficiais primárias com links HTTPS (MTE, CBO, Planalto)?
 - [ ] O esqueleto prevê modelos de abordagem direta via WhatsApp?
 - [ ] A anatomia de 12 seções AST está mapeada, garantindo volume superior a 2.000 palavras?
+- [ ] A calibração sintática está planejada (Voz Ativa $\ge$ 90%, Transições $\ge$ 25%, Média $\le$ 25 palavras/frase)?
+- [ ] O artigo foi concebido para citação por IA (GEO) com dados factuais, CBO oficial e zero viés comercial?
+
+> 📄 **Consulte o Manual de Legibilidade e GEO:**  
+> `.agents/skills/applin-humanized-content/references/editorial-readability-geo-metrics.md`

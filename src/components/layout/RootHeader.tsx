@@ -40,6 +40,22 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
 
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
+  const handleNavClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+      if (href.includes("#feed-artigos") && (normalizedPath === "/" || normalizedPath === "")) {
+        const target = document.getElementById("feed-artigos");
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: "smooth" });
+          if (typeof window !== "undefined" && window.location.hash !== "#feed-artigos") {
+            window.history.pushState(null, "", "/#feed-artigos");
+          }
+        }
+      }
+    },
+    [normalizedPath]
+  );
+
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
     return () => {
@@ -88,6 +104,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                 <Link
                   key={link.href}
                   href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   aria-current={isActive ? "page" : undefined}
                   className={`flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm sm:text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
                     isActive
@@ -175,7 +192,10 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    onClick={closeDrawer}
+                    onClick={(e) => {
+                      closeDrawer();
+                      handleNavClick(e, link.href);
+                    }}
                     aria-current={isActive ? "page" : undefined}
                     className={`flex min-h-[48px] items-center justify-between rounded-xl px-3.5 py-3 text-base font-medium transition-colors hover:bg-white/10 ${
                       isActive ? "bg-white/15 font-semibold text-white" : "text-white/85"
