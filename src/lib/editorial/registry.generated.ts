@@ -768,9 +768,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Modelo de currículo para auxiliar de manutenção predial com ferramentas e normas técnicas",
+          "coverAlt": "Oficina de manutenção predial com ferramentas e bancada de trabalho para reparos industriais e prediais",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-manutencao-predial/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-manutencao-predial/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-manutencao-predial/cover-square.webp",
+          "photographer": "Christoph Braun",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Werkstatt_eines_Schiffszimmerers_im_Altonaer_Museum_IMG_5128_edit.jpg"
         },
         "description": "Aprenda como fazer currículo para auxiliar de manutenção predial: rotinas de hidráulica, elétrica básica, NR-10, NR-35, ferramentas e modelo pronto.",
         "excerpt": "Descubra como estruturar o currículo para auxiliar de manutenção predial: ferramentas essenciais, elétrica básica, hidráulica, NR-10, NR-35 e modelo prático.",
@@ -799,7 +802,7 @@ export const BLOG_ARTICLES = [
           "mechanic-maintenance-technician-resume"
         ],
         "publishedAt": "2026-11-04T18:07:14.554Z",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:35:43.952Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para auxiliar de manutenção predial deve comprovar atuação polivalente em elétrica básica, hidráulica, pintura e pequenos reparos civis. Especifique ferramentas dominadas, conformidade com normas regulamentadoras (NR-10 e NR-35) e capacidade de atendimento ágil a ordens de serviço preventivas e corretivas em condomínios, indústrias ou edifícios comerciais.",
@@ -1070,9 +1073,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAQCdASoQAAkABUB8JQBOgBCE38AA/mZjbc/6sRWovRntWVUYqz+K8rNA2a1ALLUC6FNicJbKqPs8NVpM0/J4krT2LIaQAAA=",
-          "coverAlt": "Currículo para operador de caixa em supermercado",
+          "coverAlt": "Terminal de ponto de venda PDV com leitor de código de barras e caixa registradora para operador de caixa",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-operador-de-caixa/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-operador-de-caixa/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-operador-de-caixa/cover-square.webp",
+          "photographer": "Kanesue",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cash_register_Japan2007.JPG"
         },
         "description": "Organize abertura, fechamento, pagamentos, conferência, atendimento e sistemas no currículo de operador de caixa.",
         "excerpt": "Organize abertura, pagamentos, conferência e atendimento no currículo de operador de caixa.",
@@ -1103,7 +1109,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:36:43.955Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de operador de caixa deve mostrar as tarefas que você realmente executou, como abertura e fechamento, pagamentos, conferência, atendimento e uso de PDV. Inclua sangria, prevenção de perdas ou sistemas apenas quando fizeram parte da sua rotina.",
@@ -1509,9 +1515,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Modelo pronto de currículo para zelador predial com rotinas de manutenção e liderança",
+          "coverAlt": "Bancada com ferramentas manuais de manutenção, reparo e conservação predial e condominial",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-zelador-predial/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-zelador-predial/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-zelador-predial/cover-square.webp",
+          "photographer": "Jorge Royan",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Vienna_-_Carpenter_workshop_tools_-_0027.jpg"
         },
         "description": "Aprenda como fazer currículo para zelador predial: manutenção de bombas, barriletes, NR-10, NR-35, liderança de portaria e modelo pronto.",
         "excerpt": "Descubra como estruturar o currículo para zelador predial: manutenção preventiva, barriletes, geradores, liderança de equipe, normas técnicas e modelo prático.",
@@ -1540,7 +1549,7 @@ export const BLOG_ARTICLES = [
           "electrician-resume"
         ],
         "publishedAt": "2026-11-04T18:16:47.553Z",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:35:30.511Z",
         "readingTime": "14 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para zelador predial deve comprovar domínio prático da manutenção preventiva (hidráulica, elétrica e barriletes), conformidade com normas técnicas (NR-10 e NR-35) e capacidade de liderança operacional da equipe de portaria e limpeza. Destaque o porte dos condomínios atendidos (número de torres e unidades), certificações técnicas e rotinas de fiscalização de fornecedores terceirizados.",
@@ -1632,9 +1641,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
-          "coverAlt": "Modelo de currículo para auxiliar de logística e estoque com destaque para WMS e coletor de dados RF",
+          "coverAlt": "Galpão logístico organizado com empilhadeira e sistema de porta-paletes para controle de estoque WMS",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-logistica-estoque/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-logistica-estoque/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-logistica-estoque/cover-square.webp",
+          "photographer": "Axisadman",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Modern_warehouse_with_pallet_rack_storage_system.jpg"
         },
         "description": "Guia prático e modelos de currículo para auxiliar de logística e estoque. Domine coletor RF, sistema WMS, picking, conferência cega e rotinas de CDs para 45+.",
         "excerpt": "Aprenda a estruturar um currículo de alto impacto para logística: operação de sistemas WMS, coletor RF, separação de pedidos (picking/packing), conferência cega, inventário e oportunidades para profissionais 45+.",
@@ -1656,7 +1668,7 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-04T18:25:59.660Z",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:33:59.217Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para auxiliar de logística e estoque deve comprovar experiência prática com coletores de radiofrequência (RF), operação de sistemas WMS (Warehouse Management System), conferência de notas fiscais e separação de pedidos (picking) com baixa taxa de avarias. Para o profissional maduro (45+), destaque a pontualidade britânica, disciplina operacional, rigor em inventários cíclicos e disponibilidade para turnos em centros de distribuição.",
@@ -1724,9 +1736,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
-          "coverAlt": "Modelo de currículo para recepcionista hospitalar e de clínica médica com foco em prontuário eletrônico e faturamento TISS",
+          "coverAlt": "Balcão de recepção e triagem de pacientes em hospital e clínica médica com sistema de prontuário e atendimento",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-recepcionista-hospitalar-clinica/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-recepcionista-hospitalar-clinica/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-recepcionista-hospitalar-clinica/cover-square.webp",
+          "photographer": "玄史生",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Linkou_CGMH_Admission_Center_and_SET_News_20180802.jpg"
         },
         "description": "Guia prático e modelos de currículo para recepcionista hospitalar e de clínica. Domine sistemas Tasy e MV, guias TISS/TUSS, prevenção de glosas e acolhimento 45+.",
         "excerpt": "Aprenda a estruturar um currículo atrativo para recepção em saúde: sistemas MV Soul e Tasy, faturamento de guias TISS/TUSS, prevenção de glosas, protocolos Manchester e acolhimento humanizado para candidatos 45+.",
@@ -1748,7 +1763,7 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-04T18:24:25.124Z",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:36:23.722Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para recepcionista hospitalar e de clínica médica deve comprovar domínio prático de sistemas de prontuário eletrônico (como MV Soul e Tasy), agilidade no faturamento de guias TISS/TUSS de convênios médicos e excelência em acolhimento humanizado. Destaque estabilidade emocional, discrição no tratamento de dados sensíveis sob a LGPD e experiência na gestão de fluxos de pronto atendimento ou consultas eletivas com foco em zero glosas.",
@@ -2080,9 +2095,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoQAAkABUB8JQAAOZL55tYAAM4+Q3QYS6p24ssf9bhmN5tKwc9Kyw0G0KrhI4QPpw1VHKu6tgAAAA==",
-          "coverAlt": "Currículo para porteiro e controlador de acesso",
+          "coverAlt": "Bancada e recepção de controle de acesso de condomínio residencial e comercial para serviços de portaria",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-porteiro/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-porteiro/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-porteiro/cover-square.webp",
+          "photographer": "Averette",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Grand_Doubletree_concierge.jpg"
         },
         "description": "Copie modelo pronto de currículo para porteiro e controlador de acesso. Veja como destacar CFTV, atendimento, escalas e rotinas para passar na seleção.",
         "excerpt": "Modelo pronto de currículo para porteiro e controlador de acesso em PDF com funções de portaria, CFTV, controle de acesso e atendimento a moradores.",
@@ -2113,7 +2131,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:33:33.129Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para porteiro deve destacar o controle de acesso de moradores e visitantes, operação de sistemas de CFTV, registro de correspondências e disciplina em escalas de revezamento. Ao estruturar seu documento, diferencie claramente a portaria da vigilância armada e salve o arquivo em PDF para envio ágil no recrutamento.",
@@ -2293,9 +2311,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Modelo pronto de currículo para cuidador de idosos e acompanhante hospitalar",
+          "coverAlt": "Cuidadora e profissional de saúde aferindo a pressão arterial de paciente idosa em atendimento domiciliar",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-cuidador-de-idosos/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-cuidador-de-idosos/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-cuidador-de-idosos/cover-square.webp",
+          "photographer": "Bill Branson",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Nurse_takes_a_patient%27s_blood_pressure.jpg"
         },
         "description": "Aprenda a fazer um currículo para cuidador de idosos e acompanhante hospitalar: rotinas de AVDs, sinais vitais, escalas 12x36, checklist e modelo pronto.",
         "excerpt": "Aprenda a estruturar o currículo para cuidador de idosos e acompanhante hospitalar: rotinas de AVDs, sinais vitais, escalas 12x36, prevenção de quedas e modelo pronto.",
@@ -2324,7 +2345,7 @@ export const BLOG_ARTICLES = [
           "mechanic-maintenance-technician-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:34:22.792Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo eficaz para cuidador de idosos e acompanhante hospitalar deve destacar o domínio de Atividades da Vida Diária (AVDs), monitoramento de sinais vitais, prevenção de quedas e lesões por pressão (LPP), e rigor no cumprimento de prescrições médicas. Apresente cursos de capacitação (mínimo 160 horas), histórico de escalas (12x36 ou diurno) e postura ética, transmitindo confiabilidade técnica e estabilidade emocional para famílias e instituições de saúde.",
@@ -2409,9 +2430,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkABUB8JQBOgB+OdGBHwADOMKKc9N0Gi+55fWr7rDnK8vUsOn5CsGOObFlNPpOOLCluB/B4ZJweK4AAAA==",
-          "coverAlt": "Currículo para eletricista: serviços, NR-10 e manutenção",
+          "coverAlt": "Eletricista profissional realizando manutenção de fiação e instalação elétrica com capacete e EPIs no Brasil",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-eletricista/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-eletricista/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-eletricista/cover-square.webp",
+          "photographer": "Andrevruas",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Eletricista_araxa.JPG"
         },
         "description": "Veja como fazer um currículo para eletricista com modelos prontos. Inclua NR-10, experiências prediais e industriais e trabalho autônomo.",
         "excerpt": "Um guia prático para eletricistas prediais, industriais e de manutenção mostrarem serviços, cursos e experiências com clareza.",
@@ -2441,7 +2465,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:34:42.795Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para eletricista deve mostrar o tipo de serviço realizado, ambiente de atuação, cursos verdadeiros como NR-10 e NR-35, ferramentas usadas e exemplos de instalação, diagnóstico ou manutenção. O foco é provar experiência real com segurança, clareza e palavras da vaga, sem inventar números ou certificações.",
@@ -3372,9 +3396,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQAAkABUB8JQBOgA7un/+AAP6KPKmBBOad2NRqcvwBo/G1D8PXe9B9FV+XxocKcUHbJwEyaHkHjfKVKsd7QcdoY9migxETqufkkXZTyAA=",
-          "coverAlt": "Currículo para auxiliar de produção",
+          "coverAlt": "Operário em linha de produção fabril realizando montagem e controle de qualidade de materiais",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-de-producao/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-de-producao/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-de-producao/cover-square.webp",
+          "photographer": "Mstyslav Chernov",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Handmade_cigar_production._Manufacture_worker._Tabacalera_de_Garcia_Factory._Casa_de_Campo,_La_Romana,_Dominican_Republic_(1).jpg"
         },
         "description": "Organize linha, máquinas, inspeção, embalagem, abastecimento, qualidade, 5S e segurança no currículo de auxiliar de produção.",
         "excerpt": "Apresente linha, processos, qualidade e segurança no currículo de auxiliar de produção.",
@@ -3405,7 +3432,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:34:11.431Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de auxiliar de produção deve mostrar em que etapa da operação você atuou e quais processos realmente conhecia. Linha, máquinas, inspeção, embalagem, abastecimento, 5S, qualidade e segurança podem aparecer quando fazem parte da experiência, sem inventar volume ou produtividade.",
@@ -3465,9 +3492,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAQCdASoQAAkABUB8JagCsABf5EgA/utYd6XO9GlsyPMsp5QGYvC9mtoe4lbwwrkXAiKO8f/fMDpQLN3UlZw9Q4aHTp49KcEtAAAA",
-          "coverAlt": "Currículo para recepcionista",
+          "coverAlt": "Balcão de recepção profissional com computador e telefone para recepcionista em hotel e empresa comercial",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-recepcionista/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-recepcionista/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-recepcionista/cover-square.webp",
+          "photographer": "Opera Cadet",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Reception,_front_desk_1_-_Paris_Opera_Cadet_Hotel.jpg"
         },
         "description": "Adapte o currículo de recepcionista para clínica, hotel, condomínio ou escritório usando canais, agenda, cadastro e sistemas reais.",
         "excerpt": "Adapte experiência de recepção para clínica, hotel, condomínio ou escritório.",
@@ -3498,7 +3528,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:37:58.223Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de recepcionista fica mais claro quando mostra o contexto da recepção e os canais usados na rotina. Informe atendimento presencial, telefone ou WhatsApp, agenda, cadastro, documentos, sistemas, caixa e idiomas somente quando essas tarefas fizeram parte da sua experiência.",
@@ -3657,9 +3687,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAkABUB8JQBOgBxLc1IuWAD+lEfqyjhtpanZNvOC90SUbIbfYSYBi50rt6BZ8lcEAZrz1WBxmxpz8XczGDsAAAA=",
-          "coverAlt": "Currículo para vendedor de loja",
+          "coverAlt": "Vendedor e clientes em loja de roupas no varejo analisando produtos e atendimento no comércio",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-vendedor-de-loja/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-vendedor-de-loja/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-vendedor-de-loja/cover-square.webp",
+          "photographer": "epSos .de",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Men_Shopping_for_Clothing_Accessories.jpg"
         },
         "description": "Mostre abordagem, atendimento, reposição, pós-venda e resultados reais no currículo de vendedor de loja sem inventar metas.",
         "excerpt": "Mostre atendimento, produtos, estoque e resultados reais no currículo de vendedor de loja.",
@@ -3689,7 +3722,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:37:14.820Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo de vendedor de loja deve explicar como você atendia, entendia necessidades, apresentava produtos, cuidava do estoque e acompanhava o pós-venda. Metas, ticket, CRM e resultados numéricos só entram quando você conhece os fatos e consegue explicá-los.",
@@ -3851,9 +3884,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Modelo de currículo para vigilante e segurança patrimonial com certificações da Polícia Federal",
+          "coverAlt": "Agentes de segurança patrimonial e vigilância realizando inspeção técnica de segurança e controle de acesso",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-vigilante-seguranca-patrimonial/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-vigilante-seguranca-patrimonial/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-vigilante-seguranca-patrimonial/cover-square.webp",
+          "photographer": "Robert Brazzell",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Coast_Guard_unit_conducts_security_checks_i_DVIDS1095482.jpg"
         },
         "description": "Aprenda como fazer currículo para vigilante patrimonial: curso CFV, reciclagem Polícia Federal, CNV, CFTV, controle de acesso e modelo pronto.",
         "excerpt": "Descubra como estruturar o currículo para vigilante e segurança patrimonial: CFV da Polícia Federal, reciclagem em dia, CFTV, bastão de ronda e modelo prático.",
@@ -3882,7 +3918,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-11-04T18:19:11.816Z",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:38:28.158Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para vigilante e profissional de segurança patrimonial deve destacar a regularidade do Curso de Formação de Vigilante (CFV) e a data da última reciclagem bienal registrada na Polícia Federal. Informe a posse da Carteira Nacional de Vigilante (CNV) ativa, cursos de extensão, domínio de CFTV e controle rigoroso de sinistros sem desvio de conduta.",
@@ -4496,9 +4532,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAkABUB8JZACdADJsdGqugAA/uN3650YxDt69OmYbLCfVqmf4bpqXx5jojTQlmzAiLtgApJ2yIqDioPC/pblII7tDcwdpZvEsYAA",
-          "coverAlt": "Currículo para motorista de caminhão",
+          "coverAlt": "Caminhões de carga pesada trafegando em rodovia brasileira para transporte rodoviário de mercadorias",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-motorista-de-caminhao/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-motorista-de-caminhao/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-motorista-de-caminhao/cover-square.webp",
+          "photographer": "Senado Federal",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Divisa_entre_Distrito_Federal_e_Goi%C3%A1s_-_Movimento_em_estradas-_placas_de_sinaliza%C3%A7%C3%A3o,_movimento_de_caminh%C3%B5es_e_carros_(14998782281).jpg"
         },
         "description": "Aprenda a organizar cargas, veículos, rotas, documentação e segurança no currículo de motorista de caminhão sem inventar experiência.",
         "excerpt": "Organize caminhão, carga, documentação, checklist e segurança no currículo de motorista.",
@@ -4529,7 +4568,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:33:46.551Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de motorista de caminhão deve deixar claros o tipo de veículo, as cargas, as rotas, a documentação e os procedimentos de segurança que você realmente conhece. Categoria da CNH, EAR e MOPP só devem aparecer quando forem verdadeiros e relevantes para a vaga. Não invente quilometragem, carga, curso ou disponibilidade.",

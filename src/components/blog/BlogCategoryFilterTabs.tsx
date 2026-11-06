@@ -17,12 +17,14 @@ interface BlogCategoryFilterTabsProps {
   initialCategory?: string;
   articleCounts?: Record<string, number>;
   initialSort?: BlogSortOrder;
+  basePath?: string;
 }
 
 export default function BlogCategoryFilterTabs({
   initialCategory,
   articleCounts: _articleCounts,
   initialSort = "recentes",
+  basePath = "/",
 }: BlogCategoryFilterTabsProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -30,6 +32,12 @@ export default function BlogCategoryFilterTabs({
   const currentQuery = searchParams ? searchParams.get("categoria") : null;
   const currentSort = (searchParams ? searchParams.get("ordem") : null) || initialSort;
   const activeCategoryId = normalizeCategoryQuery(currentQuery || initialCategory);
+
+  function resolvePath(query: string) {
+    const cleanBase = basePath === "/" ? "" : basePath.replace(/\/+$/, "");
+    if (!query) return cleanBase || "/";
+    return `${cleanBase}/?${query}`.replace(/^\/\//, "/");
+  }
 
   function handleSortChange(newSort: string) {
     const params = new URLSearchParams();
@@ -40,7 +48,7 @@ export default function BlogCategoryFilterTabs({
       params.set("ordem", newSort);
     }
     const query = params.toString();
-    const targetUrl = query ? `/blog?${query}` : "/blog";
+    const targetUrl = resolvePath(query);
     router.push(targetUrl, { scroll: false });
   }
 
@@ -65,7 +73,7 @@ export default function BlogCategoryFilterTabs({
             params.set("ordem", currentSort);
           }
           const queryString = params.toString();
-          const href = queryString ? `/blog?${queryString}` : "/blog";
+          const href = resolvePath(queryString);
 
           return (
             <Link

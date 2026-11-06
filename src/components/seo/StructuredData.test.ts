@@ -365,6 +365,41 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(image.caption).toBeDefined();
     });
 
+    it("generates enriched licensable ImageObject when post has photojournalism media metadata", () => {
+      const postWithMedia: BlogPost = {
+        ...basePost,
+        media: {
+          coverHorizontal: "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/coverHorizontal.webp",
+          coverSquare: "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/coverSquare.webp",
+          coverAlt: "Profissional de serviços gerais limpando piso corporativo",
+          photographer: "Peter van der Sluijs",
+          provider: "Wikimedia Commons",
+          sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Cleaning_of_a_floor_in_company_Vietnam.jpg",
+        },
+      };
+
+      const result = buildBlogPostingStructuredData(postWithMedia);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+      const blogPosting = graph.find((n) => n["@type"] === "BlogPosting") as Record<string, unknown> | undefined;
+      expect(blogPosting).toBeDefined();
+
+      const image = blogPosting!.image as Record<string, unknown>;
+      expect(image).toBeDefined();
+      expect(image["@type"]).toBe("ImageObject");
+      expect(image.url).toBe("https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/coverHorizontal.webp");
+      expect(image.contentUrl).toBe("https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/coverHorizontal.webp");
+      expect(image.width).toBe(1200);
+      expect(image.height).toBe(675);
+      expect(image.creditText).toBe("Peter van der Sluijs / Wikimedia Commons");
+      expect(image.creator).toEqual({
+        "@type": "Person",
+        name: "Peter van der Sluijs",
+      });
+      expect(image.license).toBe("https://commons.wikimedia.org/wiki/File:Cleaning_of_a_floor_in_company_Vietnam.jpg");
+      expect(image.acquireLicensePage).toBe("https://commons.wikimedia.org/wiki/File:Cleaning_of_a_floor_in_company_Vietnam.jpg");
+      expect(image.caption).toBe("Profissional de serviços gerais limpando piso corporativo");
+    });
+
     it("generates institutional home structured data with WebPage, WebSite, and Organization", () => {
       const result = buildInstitutionalHomeStructuredData();
       const graph = result["@graph"] as Array<Record<string, unknown>>;

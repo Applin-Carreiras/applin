@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import InstitutionalLandingClient, { EDITORIAL_PORTAL_FAQ } from "./InstitutionalLandingClient";
-import StructuredData, { buildInstitutionalHomeStructuredData } from "@/components/seo/StructuredData";
+import InstitutionalLandingClient from "./InstitutionalLandingClient";
+import StructuredData, {
+  buildEditorialHomeStructuredData,
+} from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 
@@ -47,9 +49,13 @@ export default async function HomePage(props: HomePageProps) {
     livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
   }
 
+  const published = livePosts
+    .filter((post) => post.status === "published" && post.locale === "pt-BR" && post.type !== "news")
+    .toSorted((first, second) => (Date.parse(second.updatedAt || second.publishedAt || "") || 0) - (Date.parse(first.updatedAt || first.publishedAt || "") || 0));
+
   return (
     <>
-      <StructuredData data={buildInstitutionalHomeStructuredData(EDITORIAL_PORTAL_FAQ)} />
+      <StructuredData data={buildEditorialHomeStructuredData(published.slice(0, 10))} />
       <InstitutionalLandingClient posts={livePosts} searchParams={searchParams} />
     </>
   );

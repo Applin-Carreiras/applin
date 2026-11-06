@@ -28,7 +28,10 @@
     "blog:upload-cover": "node ./scripts/editorial-upload-cover.mjs",
     "blog:publish": "node ./scripts/editorial-publish.mjs",
     "seo:bofu": "node ./scripts/seo-bofu-miner.mjs",
-    "seo:reindex": "node ./scripts/seo-reindex.mjs"
+    "seo:reindex": "node ./scripts/seo-reindex.mjs",
+    "outreach:draft": "node ./scripts/outreach/runOutreach.mjs",
+    "outreach:send": "node ./scripts/outreach/runOutreach.mjs --send",
+    "outreach:sync": "node ./scripts/outreach/syncCrm.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1159.0",

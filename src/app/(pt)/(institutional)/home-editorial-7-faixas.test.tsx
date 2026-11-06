@@ -11,31 +11,30 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-describe("Nova Home Editorial Minimalista (3 Componentes)", () => {
+describe("Home Editorial Applin (Consolidada com Blog)", () => {
   const html = renderToStaticMarkup(<InstitutionalLandingClient />);
 
-  it("renders Componente 1: HeroSearch with single H1, search form and quick shortcuts", () => {
-    expect(html).toContain('id="home-main-title"');
+  it("renders BlogHeroSearch with single H1, search form and quick shortcuts", () => {
     expect(html).toContain("Guias práticos e mensagens prontas para quem faz o Brasil funcionar");
     const h1Count = (html.match(/<h1[\s>]/g) || []).length;
     expect(h1Count).toBe(1);
     expect(html).toContain('action="/busca"');
-    expect(html).toContain("Mais lidos:");
-    expect(html).toContain("01. Enviar pelo WhatsApp");
-    expect(html).toContain("02. Objetivo no Currículo");
+    expect(html).toContain("Buscas frequentes:");
+    expect(html).toContain("WhatsApp");
   });
 
-  it("renders Componente 2: PostFeedGrid with articles feed, pagination and mobile spotlight", () => {
-    expect(html).toContain('id="feed-artigos"');
-    expect(html).toContain("MAIS LIDO DA SEMANA");
-    expect(html).toContain("Anterior");
-    expect(html).toContain("Próxima");
+  it("renders BlogCategoryFilterTabs with category tabs and order selector", () => {
+    expect(html).toContain("Filtrar e ordenar artigos por categoria");
+    expect(html).toContain("Todos");
+    expect(html).toContain("Ofícios Práticos");
+    expect(html).toContain("Maturidade 45+");
+    expect(html).toContain("Ordenar:");
+    expect(html).toContain("Mais recentes");
   });
 
-  it("renders Componente 3: ConversionBanner with Harvard ATS Kit", () => {
-    expect(html).toContain("Pronto para criar seu currículo profissional?");
-    expect(html).toContain("Gere seu PDF pronto para processos seletivos");
-    expect(html).toContain("Criar Currículo Grátis");
+  it("renders BlogArticleFeed with progressive load more feed", () => {
+    expect(html).toContain('id="blog-articles-grid"');
+    expect(html).toContain("Carregar mais");
   });
 
   it("enforces editorial invariants: zero commercial residual blocks", () => {
