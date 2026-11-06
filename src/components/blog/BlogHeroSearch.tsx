@@ -5,7 +5,7 @@ interface BlogHeroSearchProps {
   totalArticles?: number;
 }
 
-export default function BlogHeroSearch({ totalArticles }: BlogHeroSearchProps) {
+export default function BlogHeroSearch({ totalArticles: _totalArticles }: BlogHeroSearchProps = {}) {
   return (
     <section
       aria-label="Apresentação do blog e pesquisa"
@@ -25,12 +25,6 @@ export default function BlogHeroSearch({ totalArticles }: BlogHeroSearchProps) {
         {/* Identificador / Marca da área */}
         <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs sm:text-sm font-semibold tracking-wide text-blue-200 mb-4 backdrop-blur-xs">
           <span>Blog Editorial Applin</span>
-          {typeof totalArticles === "number" && totalArticles > 0 && (
-            <>
-              <span className="text-white/40">•</span>
-              <span>{totalArticles} guias práticos</span>
-            </>
-          )}
         </div>
 
         {/* H1 Principal com ritmo e Measure controlado */}

@@ -127,7 +127,7 @@ export default async function BlogHubPage(props: BlogHubPageProps) {
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
         {/* HERO EDITORIAL IMERSIVO COM BUSCA INTEGRADA */}
-        <BlogHeroSearch totalArticles={published.length} />
+        <BlogHeroSearch />
 
         {/* ABAS DE FILTRO POR CATEGORIA & SELETOR DE ORDENAÇÃO */}
         <BlogCategoryFilterTabs

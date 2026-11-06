@@ -24,14 +24,15 @@ describe("Blog Hub Page Reformulation (Fase 1 & 2)", () => {
   const rankedArticles = publishedArticles.slice(1, 4);
 
   it("renders BlogHeroSearch with accessible search input, action and suggestions", () => {
-    const html = renderToStaticMarkup(<BlogHeroSearch totalArticles={44} />);
+    const html = renderToStaticMarkup(<BlogHeroSearch />);
 
     expect(html).toContain("Guias práticos e mensagens prontas");
     expect(html).toContain('action="/busca"');
     expect(html).toContain('name="q"');
     expect(html).toContain("mensagem para recrutador");
     expect(html).toContain("Buscas frequentes:");
-    expect(html).toContain("44 guias práticos");
+    expect(html).toContain("Blog Editorial Applin");
+    expect(html).not.toContain("guias práticos");
   });
 
   it("renders BlogFeaturedSpotlight with MAIS LIDO DA SEMANA and 01-03 ranking", () => {
