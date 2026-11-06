@@ -12,7 +12,7 @@ export const BLOG_ARTICLES = [
         "slug": "guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt",
         "primaryTopicId": "guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt",
         "status": "published",
-        "title": "Guia de Cálculo de Rescisão Trabalhista: Direitos e Prazos CLT em 2026",
+        "title": "Cálculo de Rescisão Trabalhista: Direitos e Prazos CLT 2026",
         "seoTitle": "Cálculo de Rescisão Trabalhista: Direitos e Prazos CLT 2026",
         "type": "article",
         "media": {
@@ -43,7 +43,7 @@ export const BLOG_ARTICLES = [
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T17:00:00.478+00:00",
-        "updatedAt": "2026-11-02T19:23:27.836Z",
+        "updatedAt": "2026-11-05T23:04:58.750Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "O cálculo da rescisão CLT em 2026 soma saldo de salário, aviso prévio, férias vencidas e proporcionais, 13º proporcional, FGTS e multa de 40% (ou 20% no acordo). O pagamento deve ocorrer em até 10 dias corridos após o desligamento, com homologação eSocial e multa por atraso.",
@@ -72,8 +72,8 @@ export const BLOG_ARTICLES = [
         "slug": "profissao-que-mais-cresceu-com-ia-eletricistas",
         "primaryTopicId": "profissao-que-mais-cresceu-com-ia-eletricistas",
         "status": "published",
-        "title": "A profissão que mais cresceu com a IA é justamente a que ninguém previa",
-        "seoTitle": "Profissão que mais cresceu com a IA não era a esperada",
+        "title": "A Profissão que Mais Cresceu com IA: Por Que Eletricistas?",
+        "seoTitle": "A Profissão que Mais Cresceu com IA: Por Que Eletricistas?",
         "type": "article",
         "media": {
           "coverAlt": "Eletricistas trabalham em infraestrutura elétrica que atende à crescente demanda dos data centers movidos pela inteligência artificial",
@@ -103,7 +103,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-10-07T02:00:02.864+00:00",
-        "updatedAt": "2026-10-22T16:05:44.9411+00:00",
+        "updatedAt": "2026-11-05T23:04:59.412Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Segundo reportagem da Exame e levantamento do setor de infraestrutura, a profissão técnica que mais cresceu com a expansão da IA é a de eletricista industrial, impulsionada pela construção acelerada de data centers modernos e pela demanda contínua por conexões de energia de alta capacidade no Brasil e no exterior.",
@@ -132,8 +132,8 @@ export const BLOG_ARTICLES = [
         "slug": "perguntas-comportamentais-entrevista-metodo-star",
         "primaryTopicId": "perguntas-comportamentais-entrevista-metodo-star",
         "status": "published",
-        "title": "Perguntas comportamentais mais difíceis na entrevista: 5 respostas reais com método STAR",
-        "seoTitle": "Perguntas comportamentais difíceis: método STAR na prática",
+        "title": "Perguntas Comportamentais: 5 Respostas com o Método STAR",
+        "seoTitle": "Perguntas Comportamentais: 5 Respostas com o Método STAR",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkABUB8JQAAYuoZMTa6AAD+wGWzN8kcCHfZ91G3d+Ylevy72gqPjoMdN83MEin6D95iCER11ysADCLgAA==",
@@ -164,7 +164,7 @@ export const BLOG_ARTICLES = [
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77"
         ],
         "publishedAt": "2026-10-07T18:00:15.791+00:00",
-        "updatedAt": "2026-11-02T19:23:27.071Z",
+        "updatedAt": "2026-11-05T23:04:56.388Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "As perguntas comportamentais em entrevistas de emprego avaliam resolução de conflitos, resiliência sob pressão e histórico de entregas. Estruture sua resposta aplicando o método STAR (Situação, Tarefa, Ação e Resultado), demonstrando competências práticas com métricas objetivas, aprendizados adquiridos e foco consistente em soluções que impactaram a empresa.",
@@ -193,8 +193,8 @@ export const BLOG_ARTICLES = [
         "slug": "ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho",
         "primaryTopicId": "ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho",
         "status": "published",
-        "title": "IA vai substituir empregos? O que os dados mostram e como se preparar para o futuro do trabalho",
-        "seoTitle": "IA Vai Substituir Empregos? Veja Dados e Como se Preparar",
+        "title": "IA Vai Substituir Empregos? O que os Dados Revelam para 2026",
+        "seoTitle": "IA Vai Substituir Empregos? O que os Dados Revelam para 2026",
         "type": "article",
         "media": {
           "coverAlt": "Profissionais brasileiros analisando dados em ambiente corporativo moderno para entender o impacto da IA no trabalho",
@@ -222,7 +222,7 @@ export const BLOG_ARTICLES = [
           "noticia-entrevistas-video-ia-processos-seletivos"
         ],
         "publishedAt": "2026-10-05T11:50:48.262+00:00",
-        "updatedAt": "2026-11-02T19:23:28.132Z",
+        "updatedAt": "2026-11-05T23:05:00.103Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Os dados indicam que a IA não substitui empregos em massa, mas transforma funções: tarefas repetitivas são automatizadas enquanto cresce a demanda por habilidades digitais, socioemocionais e de supervisão de sistemas. A preparação exige requalificação contínua, domínio de ferramentas como ATS e Gupy e adaptação às exigências da CLT e do MTE.",
@@ -250,8 +250,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-auxiliar-administrativo",
         "primaryTopicId": "administracao",
         "status": "published",
-        "title": "Currículo para auxiliar administrativo: exemplos e habilidades",
-        "seoTitle": "Currículo Auxiliar Administrativo: Exemplos e Habilidades",
+        "title": "Currículo Auxiliar Administrativo: 3 Modelos Prontos em PDF",
+        "seoTitle": "Currículo Auxiliar Administrativo: 3 Modelos Prontos em PDF",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoQAAkABUB8JZgCdACUiCcfAAD+wkloIGz2hu+ozqKdi3VE3kKPJWi6Q+uDSSbbNmDzj2v/oFqP+gbDfyWHXSFVCJQonZT7ApYAAA==",
@@ -288,7 +288,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:34.992Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para auxiliar administrativo deve mostrar rotinas reais de escritório: documentos, planilhas, atendimento, agenda, cadastros, emissão e conferência de informações, suporte financeiro ou comercial e uso de sistemas. O segredo é trocar frases genéricas por tarefas específicas, sem inventar Excel avançado, ERP, idioma ou métrica.",
@@ -361,10 +361,10 @@ export const BLOG_ARTICLES = [
     "translations": {
       "pt-BR": {
         "slug": "curriculo-com-ia",
-        "primaryTopicId": "ia-curriculo",
+        "primaryTopicId": "curriculo-com-ia",
         "status": "published",
-        "title": "Como usar Inteligência Artificial para fazer currículo sem inventar dados",
-        "seoTitle": "Melhor IA para Fazer Currículo em 2026: Comparativo e ATS",
+        "title": "Criar Currículo com IA: 5 Prompts Prontos para o ATS",
+        "seoTitle": "Criar Currículo com IA: 5 Prompts Prontos para o ATS",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAkABUB8JQBOgBu1wCsVMkAAAP7Qvi5zoZyiC0uFzSvC5mL/7krv/FYrMD33iib3iHmbpWqvgAAA",
@@ -372,78 +372,107 @@ export const BLOG_ARTICLES = [
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-com-ia/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-com-ia/cover-square.webp"
         },
-        "description": "Descubra qual a melhor IA para fazer currículo e passar no ATS. Comparativo direto entre ChatGPT, Claude e Applin com dicas práticas e modelos.",
-        "excerpt": "Guia prático para usar IA como assistente de redação, extração de palavras-chave e revisão, mantendo fatos, datas e experiências sob controle.",
+        "description": "Descubra qual a melhor IA para fazer currículo e passar no ATS. Comparativo direto entre ChatGPT, Claude e Gemini com dicas práticas e modelos.",
+        "excerpt": "Guia prático e comparativo direto entre ChatGPT, Claude e Gemini para elaborar currículos aprovados em triagens ATS sem alucinações ou vazamento de dados.",
         "category": "Otimização & IA",
         "cluster": "palavras-chave",
-        "searchIntent": "informational",
-        "primaryQuestion": "Como usar inteligência artificial para criar e adaptar um currículo?",
+        "searchIntent": "practical",
+        "primaryQuestion": "Qual a melhor IA para fazer currículo e passar na triagem ATS?",
         "editorial": {
           "source": "internal",
           "priority": "A",
-          "primaryKeyword": "curriculo com ia",
+          "primaryKeyword": "melhor ia para curriculo",
           "secondaryKeywords": [
-            "melhor ia para fazer curriculo",
-            "melhor ia para criar curriculo",
-            "ia para fazer curriculo",
-            "ia curriculo ats"
+            "ia para criar curriculo",
+            "qual a melhor ia para fazer curriculo",
+            "criar curriculo com ia",
+            "gerador de curriculo com ia privacidade",
+            "curriculo para seniores com ia",
+            "transicao de carreira com ia"
           ],
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
         "commercialTarget": "/",
-        "recommendedOn": [],
+        "recommendedOn": [
+          "/"
+        ],
+        "persona": "Profissionais buscando emprego, transição de carreira e reposicionamento no mercado",
         "relatedArticleIds": [
+          "alternativa-ao-canva-para-curriculo-ats",
           "ats-resume-basics",
-          "send-resume-by-whatsapp",
           "palavras-chave-mais-buscadas-para-curriculo-administrativo"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:34.466Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "A melhor IA para fazer currículo depende do objetivo: chatbots generalistas como ChatGPT e Claude são excelentes para redigir e estruturar experiências profissionais, enquanto o Applin é a melhor opção especializada para calcular compatibilidade ATS, mapear palavras-chave da vaga e exportar PDF legível por recrutadores.",
+        "heroAnswer": "A melhor IA para fazer currículo depende da prioridade: o Claude 3.5 Sonnet oferece a redação mais natural e sem exageros para organizar conquistas profissionais; o ChatGPT (GPT-4o) destaca-se em analisar os requisitos da vaga; e o Google Gemini é ágil no cruzamento de dados com o mercado de trabalho. Para aprovação nos computadores de seleção das empresas (como Gupy e Workday), nunca use a IA para gerar o arquivo final: use-a para organizar suas ideias e monte o documento em editores tradicionais (como Google Docs ou Word) em formato limpo de coluna única.",
         "tags": [
-          "IA currículo",
-          "ChatGPT currículo",
-          "Gemini currículo",
-          "otimização IA"
+          "palavras-chave",
+          "carreira",
+          "curriculo"
         ],
         "keyTakeaways": [
-          "A IA atua como assistente de redação e organização semântica das suas experiências reais.",
-          "Evite prompts genéricos que resultam em clichês corporativos vazios.",
-          "Verifique sempre se a IA não alterou cargos ou datas de forma incorreta.",
-          "Prompts específicos por perfil (operacional, administrativo, tech) geram resultados mais úteis.",
-          "Se não consegue explicar o que está no currículo na entrevista, a IA atrapalhou em vez de ajudar."
+          "Claude 3.5 Sonnet é a IA mais equilibrada para redigir experiências profissionais sem clichês exagerados.",
+          "ChatGPT é a ferramenta mais rápida para analisar a descrição da vaga e categorizar requisitos práticos obrigatórios.",
+          "Nunca insira documentos pessoais sensíveis (CPF, RG, endereço completo ou dados bancários) em conversas públicas na internet.",
+          "Profissionais experientes (50+) devem usar a IA para condensar 20 a 30 anos de carreira em até 2 páginas, priorizando os últimos 10 a 12 anos.",
+          "Em mudança de profissão, use a IA para mapear tarefas práticas reais que você já dominava e que servem na nova área, evitando histórias inventadas.",
+          "Para aprovação nos computadores de seleção das empresas (Gupy, Workday), formate o documento final em Google Docs ou Word em coluna única, evitando modelos gráficos carregados."
         ],
         "faq": [
           {
-            "answer": "A melhor IA para fazer currículo depende da sua necessidade. Chatbots generalistas como ChatGPT e Claude são eficientes para redigir textos e estruturar frases de impacto. Porém, para triagem ATS, o Applin é a ferramenta recomendada por analisar as palavras-chave da vaga, calcular o score de compatibilidade e formatar o PDF de acordo com os padrões exigidos pelos recrutadores.",
+            "answer": "Para organizar e melhorar as frases com vocabulário natural e sem exageros, o Claude 3.5 Sonnet é uma excelente alternativa. Para analisar o anúncio da vaga e separar as palavras importantes, o ChatGPT apresenta ótimo desempenho. Porém, nenhuma inteligência artificial deve montar o seu arquivo final: os programas de seleção de empresas exigem texto limpo em coluna única, montado preferencialmente no Word ou Google Docs e salvo em PDF.",
             "question": "Qual a melhor IA para fazer currículo e passar na triagem ATS?"
           },
           {
-            "answer": "Para criar currículo com inteligência artificial com segurança, utilize a ferramenta para analisar a vaga e sugerir palavras-chave relevantes, sem permitir que a IA invente cargos ou realizações que você não vivenciou. No Applin, o currículo é gerado com base nas suas experiências reais e adaptado para pontuar nos sistemas ATS.",
+            "answer": "O método mais seguro consiste em nunca pedir para a IA criar experiências do zero. Forneça suas funções reais, projetos concluídos e ferramentas que você realmente utilizou, instruindo o modelo a atuar estritamente como revisor sintático e organizador de tópicos. Se a IA sugerir uma ferramenta ou percentual que você não reconhece, corte imediatamente antes da candidatura.",
             "question": "Como criar currículo com IA sem inventar dados?"
           },
           {
-            "answer": "O ChatGPT e o Claude são modelos generativos amplos que ajudam a aprimorar frases e vocabulário, mas não validam requisitos técnicos de ATS nem garantem layout em PDF legível. O Applin é uma plataforma vertical especializada que compara o currículo à descrição da vaga, aponta termos faltantes, calcula o score ATS e gera o documento em formato testado para recrutamento.",
-            "question": "Qual a diferença entre ChatGPT, Claude e Applin para fazer currículo?"
+            "answer": "O ChatGPT destaca-se na capacidade de seguir instruções analíticas complexas e extrair listas de requisitos de anúncios de emprego. O Claude sobressai pelo tom de escrita elegante e humano, evitando os adjetivos empolados e repetitivos comuns em outros modelos. O Google Gemini é útil para contextualizar tendências de cargos e dados salariais por sua conexão direta ao mecanismo de busca.",
+            "question": "Qual a diferença entre ChatGPT, Claude e Google Gemini para fazer currículo?"
           },
           {
-            "answer": "Recrutadores identificam currículos feitos com IA quando eles apresentam jargões genéricos, formatação confusa ou falta de resultados mensuráveis. Quando a IA é usada como assistente para estruturar suas conquistas reais e aplicar termos técnicos da vaga, o documento se destaca pela clareza e relevância.",
-            "question": "Recrutadores descobrem se o currículo foi feito com IA?"
+            "answer": "Nenhum chatbot gratuito com configurações padrão garante sigilo absoluto, pois as interações podem ser utilizadas para retreinar os algoritmos. Para proteger seus dados sob a LGPD, remova do prompt seu CPF, RG, telefone, endereço residencial completo e nomes de clientes sigilosos. Além disso, desative a opção de compartilhamento de dados para treinamento nas configurações de privacidade do ChatGPT, Claude ou Gemini.",
+            "question": "Qual gerador ou IA de currículos garante a privacidade dos meus dados pessoais (LGPD)?"
           },
           {
-            "answer": "Não é recomendável criar um currículo do zero puramente pela IA. A tecnologia funciona com máxima eficácia quando você fornece seu histórico profissional real e utiliza o gerador para refinar a linguagem, destacar conquistas e adequar o formato às vagas desejadas.",
-            "question": "Posso usar IA para criar o currículo do zero?"
+            "answer": "Instrua a IA a dividir sua carreira em camadas: detalhe com métricas e verbos de ação os últimos 10 a 12 anos (onde residem as tecnologias e práticas vigentes) e agrupe as experiências anteriores em uma seção enxuta de histórico executivo, contendo apenas empresa, cargo e anos de atuação. Isso preserva a autoridade da sua bagagem sem ultrapassar o limite ideal de 2 páginas.",
+            "question": "Como usar a IA para condensar o currículo de profissionais seniores (50+)?"
+          },
+          {
+            "answer": "Passe para o programa duas coisas: o que a vaga nova está pedindo e a sua história real de trabalho. Peça para a inteligência artificial identificar tarefas práticas que você já dominava e que servem perfeitamente na nova área — como atendimento ao público, liderança, organização e pontualidade. Peça a reescrita das suas linhas de experiência destacando esses pontos, sem inventar cargos falsos.",
+            "question": "Qual a melhor estratégia de IA para quem está em transição de carreira?"
+          },
+          {
+            "answer": "Os programas das empresas não reprovam currículos só porque foram escritos com ajuda de inteligência artificial, mas quem avalia descarta na hora documentos cheios de adjetivos difíceis e vazios (\"profissional apaixonado por resultados inovadores\"), listas soltas de qualidades sem exemplos práticos ou frases artificiais repetidas em todos os tópicos. A simplicidade e a verdade sobre o que você sabe fazer continuam sendo o melhor caminho.",
+            "question": "Quem contrata consegue perceber quando o currículo foi feito por inteligência artificial?"
+          },
+          {
+            "answer": "Não é recomendado. Quando solicitada a construir um perfil sem uma base documental sólida, a inteligência artificial inevitavelmente gera alucinações — atribuindo certificações, fluências em idiomas e resultados financeiros inexistentes. Qualquer inconsistência é facilmente desmascarada na etapa de entrevista técnica ou na checagem de referências profissionais.",
+            "question": "Posso gerar o currículo inteiro do zero apenas pedindo à IA?"
           }
         ],
         "sources": [
           {
-            "accessedAt": "2026-07-24",
+            "accessedAt": "2026-11-05",
             "publisher": "Harvard FAS Mignone Center for Career Success",
             "title": "Harvard College Guide to Creating a Strong Resume",
             "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
+          },
+          {
+            "accessedAt": "2026-11-05",
+            "publisher": "Autoridade Nacional de Proteção de Dados (ANPD)",
+            "title": "Guia Orientativo de Segurança da Informação e Privacidade",
+            "url": "https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/guia-seguranca-da-informacao.pdf"
+          },
+          {
+            "accessedAt": "2026-11-05",
+            "publisher": "World Economic Forum",
+            "title": "The Future of Jobs Report 2025: Core Skills and Workforce Transformation",
+            "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/"
           }
         ]
       }
@@ -456,8 +485,8 @@ export const BLOG_ARTICLES = [
         "slug": "alternativa-ao-canva-para-curriculo-ats",
         "primaryTopicId": "alternativa-ao-canva-para-curriculo-ats",
         "status": "published",
-        "title": "Alternativa ao Canva para Currículo ATS: Por Que Modelos Visuais São Reprovados na Triagem",
-        "seoTitle": "Alternativa ao Canva para Currículo ATS (2026)",
+        "title": "Currículo no Canva: 4 Erros que Fazem a Gupy Reprovar seu PDF",
+        "seoTitle": "Currículo no Canva: 4 Erros que Fazem a Gupy Reprovar seu PDF",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAkABUB8JZwAAxWdP4wAAP7GwgWMueuXiMXKfa0Q6FvGn6AeFNQHL15WIVkrQAA=",
@@ -490,7 +519,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-10-16T15:47:03.279+00:00",
-        "updatedAt": "2026-11-02T19:23:26.680Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A melhor alternativa ao Canva para currículo compatível com ATS é utilizar um gerador focado em legibilidade de máquina, como o Applin. Enquanto o Canva prioriza estética visual com caixas flutuantes e múltiplas colunas que fragmentam a leitura da Gupy, um modelo ATS utiliza coluna única linear, cabeçalhos padronizados e texto vetorial pesquisável em PDF.",
@@ -502,22 +531,22 @@ export const BLOG_ARTICLES = [
           "canva vs applin ats"
         ],
         "keyTakeaways": [
-          "Por que modelos de currículo do Canva são rejeitados no ATS",
-          "Tabela comparativa técnica: Canva vs Applin ATS",
-          "Os 4 erros visuais do Canva que a Gupy não consegue ler",
-          "Como migrar seu currículo do Canva para o formato ATS sem perder dados",
-          "Checklist de compatibilidade para sistemas de recrutamento",
-          "Modelos visuais do Canva geram camadas que quebram o parsing de plataformas ATS.",
-          "Utilize formatos limpos em PDF com texto selecionável ou Word (.docx) em coluna única.",
-          "Faça o teste de seleção de texto com o cursor antes de anexar seu arquivo."
+          "Por que modelos de currículo do Canva costumam ser reprovados pelos computadores das empresas",
+          "Tabela comparativa prática: Modelos com desenhos vs Modelo limpo em coluna única",
+          "Os 4 erros visuais do Canva que os sistemas de seleção não conseguem ler",
+          "Como passar seu currículo do Canva para um formato limpo sem perder dados",
+          "Checklist de compatibilidade para sistemas de empresas",
+          "Modelos visuais do Canva criam camadas de desenho que travam a leitura automática dos computadores.",
+          "Utilize formatos limpos em PDF com texto legível ou Word em coluna única.",
+          "Faça o teste de selecionar o texto com o mouse ou dedo antes de anexar seu arquivo."
         ],
         "faq": [
           {
-            "answer": "O Canva utiliza caixas de texto flutuantes e diagramações em duas colunas que embaralham a extração dos algoritmos de triagem da Gupy. O robô lê blocos desconexos, perde palavras-chave essenciais e reduz a nota de compatibilidade do candidato.",
+            "answer": "O Canva usa caixas de texto soltas e modelos de duas colunas que embaralham a leitura dos computadores de seleção da Gupy. O sistema lê blocos fora de ordem, perde informações essenciais e descarta a candidatura antes de qualquer pessoa ver.",
             "question": "Por que o currículo feito no Canva costuma ser reprovado na Gupy?"
           },
           {
-            "answer": "A grande maioria dos templates do Canva prioriza o apelo estético visual para humanos e não atende aos padrões de parser de ATS. Mesmo modelos rotulados como simples frequentemente contêm tabelas invisíveis e camadas de design que travam a leitura automatizada.",
+            "answer": "A grande maioria dos modelos do Canva prioriza desenhos gráficos decorativos e não atende aos padrões de leitura automática de computadores. Mesmo modelos que parecem simples contêm camadas invisíveis de desenho que travam a leitura do texto.",
             "question": "O Canva possui modelos 100% compatíveis com ATS?"
           },
           {
@@ -525,8 +554,8 @@ export const BLOG_ARTICLES = [
             "question": "Qual a melhor alternativa ao Canva para fazer currículo?"
           },
           {
-            "answer": "Abra o PDF do seu currículo, pressione Ctrl+A para selecionar tudo e cole em um bloco de notas simples. Se o texto ficar fora de ordem, palavras estiverem unidas ou seções sumirem, o sistema ATS terá exatamente a mesma dificuldade para ler seu perfil.",
-            "question": "Como testar se o meu currículo do Canva passa no robô?"
+            "answer": "Abra o PDF do seu currículo no computador, pressione Ctrl+A para selecionar tudo e cole em um bloco de notas. Se o texto ficar fora de ordem, palavras estiverem grudadas ou seções sumirem, o computador da seleção terá exatamente a mesma dificuldade para ler.",
+            "question": "Como testar se o meu currículo do Canva é fácil de ler pelo computador?"
           },
           {
             "answer": "Não. Depende da plataforma, da instrução e de como o arquivo foi gerado; texto selecionável ajuda, mas não garante o mesmo resultado.",
@@ -584,8 +613,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-ats-o-que-e",
         "primaryTopicId": "curriculo-ats",
         "status": "published",
-        "title": "Currículo ATS: o que é e como preparar o seu para sistemas de recrutamento",
-        "seoTitle": "Currículo ATS: O Que É e Como Passar nos Filtros de Vagas",
+        "title": "Currículo ATS: 3 Modelos Prontos para Vencer a Triagem",
+        "seoTitle": "Currículo ATS: 3 Modelos Prontos para Vencer a Triagem",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkABUB8JaACdAC1SgJJIAAA/q+eGtJHWYj35aIhDZFbzXRR/5V4LOZilINMYZ+g+lA1Fw2OAAAA",
@@ -593,7 +622,7 @@ export const BLOG_ARTICLES = [
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-ats-o-que-e/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-ats-o-que-e/cover-square.webp"
         },
-        "description": "Entenda o que é currículo ATS, como sistemas de recrutamento leem seu arquivo e como estruturá-lo com palavras-chave reais e layout limpo.",
+        "description": "Entenda o que é currículo ATS, como sistemas de recrutamento leem seu arquivo e como estruturá-lo com palavras-chave reais e formato visual limpo.",
         "excerpt": "Um guia introdutório para candidatos que precisam passar por filtros ATS sem exageros, promessas falsas ou otimização artificial.",
         "category": "Currículo ATS",
         "cluster": "ats-fundamentos",
@@ -616,7 +645,7 @@ export const BLOG_ARTICLES = [
           "alternativa-ao-canva-para-curriculo-ats"
         ],
         "publishedAt": "2026-07-23T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:35.761Z",
+        "updatedAt": "2026-11-05T23:03:05.292Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Currículo ATS é um currículo escrito e formatado para ser lido com clareza por sistemas de recrutamento. A base é usar estrutura simples, termos compatíveis com a vaga e informações profissionais verdadeiras, sem esconder palavras-chave ou inventar experiências.",
@@ -627,8 +656,8 @@ export const BLOG_ARTICLES = [
           "recrutamento"
         ],
         "keyTakeaways": [
-          "ATS (Applicant Tracking System) é o software usado pelo RH para triagem automática de candidatos.",
-          "Prefira layouts de coluna única, texto selecionável e nomes padrão de seções.",
+          "ATS (Applicant Tracking System) é o programas de computador usado pelo RH para primeira seleção pelo computador de candidatos.",
+          "Prefira formato visual de coluna única, texto selecionável e nomes padrão de seções.",
           "Inclua as palavras-chave exatas exigidas na vaga de forma natural dentro do contexto de suas experiências.",
           "Use arquivo .docx ou PDF com texto selecionável e evite imagens, tabelas e colunas que quebram o parser do ATS.",
           "Estrutura vencedora: títulos padrão (Experiência Profissional, Formação Acadêmica, Habilidades), fonte Arial ou Calibri 10-12, margens de 2 cm.",
@@ -638,7 +667,7 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Não necessariamente. O ponto principal é manter hierarquia clara, texto selecionável e seções fáceis de interpretar por sistemas e recrutadores.",
+            "answer": "Não necessariamente. O ponto principal é manter hierarquia clara, texto selecionável e seções fáceis de interpretar por sistemas e quem contrata.",
             "question": "Currículo ATS precisa ser sem design?"
           },
           {
@@ -654,7 +683,7 @@ export const BLOG_ARTICLES = [
             "question": "Qual formato de arquivo é melhor para ATS: PDF ou Word?"
           },
           {
-            "answer": "Não é recomendado. A maioria dos parsers lê o texto da esquerda para a direita e de cima para baixo, misturando colunas e embaralhando informações. Prefira layout de coluna única com seções bem definidas. Se quiser um design mais limpo, use apenas negrito e espaçamento, sem caixas de texto.",
+            "answer": "Não é recomendado. A maioria dos parsers lê o texto da esquerda para a direita e de cima para baixo, misturando colunas e embaralhando informações. Prefira formato visual de coluna única com seções bem definidas. Se quiser um design mais limpo, use apenas negrito e espaçamento, sem caixas de texto.",
             "question": "Posso usar duas colunas no currículo para ATS?"
           },
           {
@@ -727,8 +756,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-auxiliar-manutencao-predial",
         "primaryTopicId": "curriculo-auxiliar-manutencao-predial",
         "status": "published",
-        "title": "Currículo para auxiliar de manutenção predial",
-        "seoTitle": "Currículo para Auxiliar de Manutenção Predial: Rotinas e Prática",
+        "title": "Currículo para Manutenção Predial: 4 Eixos e Modelo Pronto",
+        "seoTitle": "Currículo para Manutenção Predial: 4 Eixos e Modelo Pronto",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
@@ -745,7 +774,7 @@ export const BLOG_ARTICLES = [
         "editorial": {
           "source": "internal",
           "priority": "B",
-          "primaryKeyword": "Currículo para auxiliar de manutenção predial",
+          "primaryKeyword": "Currículo para Manutenção Predial: 4 Eixos e Modelo Pronto",
           "secondaryKeywords": [],
           "contentRole": "satellite",
           "targetMarket": "BR"
@@ -763,7 +792,7 @@ export const BLOG_ARTICLES = [
           "mechanic-maintenance-technician-resume"
         ],
         "publishedAt": "2026-11-04T18:07:14.554Z",
-        "updatedAt": "2026-11-04T18:07:14.554Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para auxiliar de manutenção predial deve comprovar atuação polivalente em elétrica básica, hidráulica, pintura e pequenos reparos civis. Especifique ferramentas dominadas, conformidade com normas regulamentadoras (NR-10 e NR-35) e capacidade de atendimento ágil a ordens de serviço preventivas e corretivas em condomínios, indústrias ou edifícios comerciais.",
@@ -843,8 +872,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-transicao-de-carreira",
         "primaryTopicId": "transicao-de-carreira",
         "status": "published",
-        "title": "Currículo para Transição de Carreira: como destacar habilidades transferíveis",
-        "seoTitle": "Currículo para Transição de Carreira: Destaque Habilidades",
+        "title": "Currículo para Transição de Carreira: 3 Modelos de Objetivo",
+        "seoTitle": "Currículo para Transição de Carreira: 3 Modelos de Objetivo",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACQAQCdASoQAAkABUB8JQBOgCHDMfAA/uLNbZ+KiO4zNDmwigJu0R/KFQVs7HtcAAA=",
@@ -876,7 +905,7 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:32.993Z",
+        "updatedAt": "2026-11-05T23:05:03.002Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para a transição de carreira, faça um resumo de perfil conectando sua bagagem anterior à nova área e reescreva a descrição dos cargos antigos usando o vocabulário e as competências transferíveis da nova profissão.",
@@ -927,7 +956,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-explicar-lacuna-no-curriculo",
         "primaryTopicId": "retorno-ao-mercado",
         "status": "published",
-        "title": "Como explicar uma lacuna no currículo sem se expor demais",
+        "title": "Lacuna no Currículo: 3 Formas de Justificar sem se Expor",
+        "seoTitle": "Lacuna no Currículo: 3 Formas de Justificar sem se Expor",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JQAAW1VZPUAA/t6WhGdV1WUYKKfaxJIxPBKXq0Ze/cmScwdAAAAA",
@@ -965,7 +995,7 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:33.534Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "7 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para explicar uma lacuna no currículo, identifique o período, diga apenas o motivo necessário e destaque o que é relevante para a vaga atual. Use uma frase curta quando a pausa afetar a leitura das datas; deixe detalhes pessoais para a entrevista e não invente cursos, projetos ou empregos para preencher espaço.",
@@ -1028,7 +1058,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-operador-de-caixa",
         "primaryTopicId": "curriculo-operador-de-caixa",
         "status": "published",
-        "title": "Currículo para operador de caixa",
+        "title": "Currículo de Operador de Caixa: Modelo Pronto em 5 Passos",
+        "seoTitle": "Currículo de Operador de Caixa: Modelo Pronto em 5 Passos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAQCdASoQAAkABUB8JQBOgBCE38AA/mZjbc/6sRWovRntWVUYqz+K8rNA2a1ALLUC6FNicJbKqPs8NVpM0/J4krT2LIaQAAA=",
@@ -1065,7 +1096,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:31.564Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de operador de caixa deve mostrar as tarefas que você realmente executou, como abertura e fechamento, pagamentos, conferência, atendimento e uso de PDV. Inclua sangria, prevenção de perdas ou sistemas apenas quando fizeram parte da sua rotina.",
@@ -1120,8 +1151,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-colocar-cnh-no-curriculo",
         "primaryTopicId": "como-colocar-cnh-no-curriculo",
         "status": "published",
-        "title": "Como Colocar CNH no Currículo: Onde Informar e Categoria",
-        "seoTitle": "Como Colocar CNH no Currículo: Onde Informar e Categoria",
+        "title": "Como Colocar CNH no Currículo: 3 Posições Certas e EAR",
+        "seoTitle": "Como Colocar CNH no Currículo: 3 Posições Certas e EAR",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAQCdASoQAAkABUB8JZQAAZI7RQAA/rfmPXwB9I97oCd+ugFe92bJNhY8jOTlejzpRF6lSmTEPA9g1k1xwa7nLuILhUmkcQrgejhwAAA=",
@@ -1161,7 +1192,7 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-10-15T14:00:00+00:00",
-        "updatedAt": "2026-11-03T17:12:24.321Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "7 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para colocar a CNH no currículo de forma estratégica, informe sua categoria e anotações como EAR no cabeçalho quando dirigir for o requisito principal da vaga. Para funções onde a condução é secundária, posicione a habilitação em Informações Adicionais, acompanhada de cursos do Contran e reciclagens válidas de NR-10 e NR-35.",
@@ -1255,7 +1286,7 @@ export const BLOG_ARTICLES = [
             "palavras-chave para ATS",
             "secao de habilidades curriculo",
             "como passar no ATS",
-            "hard skills e soft skills no curriculo"
+            "habilidades práticas e técnicas e habilidades de convivência e comportamento no curriculo"
           ],
           "contentRole": "satellite",
           "targetMarket": "BR"
@@ -1273,7 +1304,7 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
         "publishedAt": "2026-10-01T03:00:00.115+00:00",
-        "updatedAt": "2026-11-02T19:23:29.049Z",
+        "updatedAt": "2026-11-05T23:03:06.033Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Estruture a seção de habilidades em lista simples, coluna única, com título padrão ('Habilidades' ou 'Competências Técnicas') e termos idênticos aos do anúncio somados à nomenclatura da CBO, sempre com nível e evidência. Evite colunas, gráficos de estrelas e adjetivos soltos: o ATS compara termos e descarta o que não consegue ler.",
@@ -1282,7 +1313,7 @@ export const BLOG_ARTICLES = [
           "secao de habilidades",
           "palavras-chave curriculo",
           "gupy",
-          "triagem automatizada"
+          "primeira seleção pelo computador"
         ],
         "keyTakeaways": [
           "O título da seção precisa ser padrão ('Habilidades', 'Competências Técnicas'), nunca criativo, porque o parser busca rótulos previsíveis.",
@@ -1293,12 +1324,12 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Gupy, Kenoby, Vagas.com, Catho e LinkedIn Recruiter concentram boa parte das vagas formais. A Gupy combina leitura de currículo com questionários de triagem, testes e IA de matching por aderência ao perfil da vaga, e perguntas eliminatórias (CNH, disponibilidade, pretensão) podem barrar o candidato antes da análise do arquivo. O Vagas.com e a Catho funcionam como banco de currículos com busca por palavra-chave exata, faixa salarial e localização — a seção de habilidades vira índice de pesquisa. O Kenoby usa tagueamento de skills e costuma dar peso maior aos requisitos obrigatórios. O LinkedIn Recruiter busca tanto no arquivo anexado quanto na seção 'Competências' do perfil, o que exige nomenclatura sincronizada.",
+            "answer": "Gupy, Kenoby, Vagas.com, Catho e LinkedIn concentram boa parte das vagas formais. A Gupy combina leitura de currículo com questionários de seleção, testes e IA de matching por combinação com o perfil da vaga, e perguntas eliminatórias (CNH, disponibilidade, pretensão) podem barrar o candidato antes da análise do arquivo. O Vagas.com e a Catho funcionam como banco de currículos com busca por palavra-chave exata, faixa salarial e localização — a seção de habilidades vira índice de pesquisa. O Kenoby usa tagueamento de skills e costuma dar peso maior aos requisitos obrigatórios. O LinkedIn busca tanto no arquivo anexado quanto na seção 'Competências' do perfil, o que exige nomenclatura sincronizada.",
             "question": "Quais sistemas de ATS são mais usados no Brasil e como eles diferem na leitura de habilidades?"
           },
           {
-            "answer": "Use a estrutura verbo de ação + ferramenta + contexto + resultado. Em vez de 'Python', escreva 'Python intermediário — 4 automações de relatórios em produção, reduzindo 8 horas semanais de trabalho manual'. Para softwares, informe o nível e a aplicação: 'Excel avançado (Tabela Dinâmica, PROCV, Power Query) — fechamento mensal de 3 unidades'. Quando o símbolo da linguagem pode ser cortado pelo parser, duplique o termo: 'C Sharp (C#)', 'C++ (C mais mais)'. Certificações devem trazer ano de conclusão e, quando houver, validade.",
-            "question": "Como demonstrar proficiência em habilidades técnicas, como linguagens de programação e softwares, para o ATS?"
+            "answer": "Use a estrutura verbo de ação + ferramenta + contexto + resultado. Em vez de 'Python', escreva 'Python intermediário — 4 automações de relatórios em produção, reduzindo 8 horas semanais de trabalho manual'. Para programas de computador, informe o nível e a aplicação: 'Excel avançado (Tabela Dinâmica, PROCV, Power Query) — fechamento mensal de 3 unidades'. Quando o símbolo da linguagem pode ser cortado pelo parser, duplique o termo: 'C Sharp (C#)', 'C++ (C mais mais)'. Certificações devem trazer ano de conclusão e, quando houver, validade.",
+            "question": "Como demonstrar proficiência em habilidades técnicas, como linguagens de programação e programas de computador, para o ATS?"
           },
           {
             "answer": "Sim, e isso melhora a pontuação. O matching ganha força quando o mesmo termo aparece em contextos distintos: o resumo profissional posiciona a especialidade, as descrições de experiência comprovam aplicação com métrica e a seção de certificações valida o conhecimento. O limite é o bom senso editorial: duas ou três aparições por termo relevante são suficientes. Repetir a mesma palavra-chave mais de três vezes costuma ser lido como preenchimento artificial e derruba filtros de qualidade.",
@@ -1349,8 +1380,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-preencher-perfil-na-gupy-para-passar-nos-testes",
         "primaryTopicId": "como-preencher-perfil-na-gupy-para-passar-nos-testes",
         "status": "published",
-        "title": "Como preencher o perfil na Gupy e passar nos testes: guia prático com 3 modelos prontos",
-        "seoTitle": "Como preencher perfil na Gupy para passar nos testes",
+        "title": "Perfil na Gupy: 3 Modelos Prontos para Passar nos Testes",
+        "seoTitle": "Perfil na Gupy: 3 Modelos Prontos para Passar nos Testes",
         "type": "article",
         "media": {
           "coverAlt": "A woman working on a laptop from home, focusing on digital tasks and communication.",
@@ -1375,7 +1406,7 @@ export const BLOG_ARTICLES = [
             "testes gupy",
             "ATS gupy",
             "currículo gupy",
-            "triagem automática gupy"
+            "primeira seleção pelo computador gupy"
           ],
           "contentRole": "satellite",
           "targetMarket": "BR"
@@ -1390,7 +1421,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-10-01T03:00:06.963+00:00",
-        "updatedAt": "2026-11-02T19:23:28.916Z",
+        "updatedAt": "2026-11-05T23:03:04.761Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para passar nos testes da Gupy, preencha o perfil com palavras-chave exatas da vaga, dados verificáveis (CNH, CLT, certificações), experiências com verbos de ação e métricas, e mantenha o perfil 100% completo — é isso que o ATS lê antes de liberar a etapa de testes.",
@@ -1403,22 +1434,22 @@ export const BLOG_ARTICLES = [
         ],
         "keyTakeaways": [
           "O ATS da Gupy lê primeiro os campos estruturados (cargo, formação, CNH, idiomas) antes do texto livre — preencha tudo, sem deixar em branco.",
-          "Use as palavras-chave exatas do anúncio no título profissional, resumo e descrição de cada experiência para aumentar o match score.",
+          "Use as palavras-chave exatas do anúncio no título profissional, resumo e descrição de cada experiência para aumentar o combinação pontuação.",
           "Testes da Gupy são liberados por etapa: perfil incompleto costuma travar a candidatura antes mesmo da prova.",
           "Substitua adjetivos vazios por verbos de ação + ferramenta + métrica (ex.: 'reduzi em 22% o tempo de atendimento usando CRM').",
           "Revise o perfil em modo anônimo e peça feedback a alguém de fora da área antes de aplicar para vagas-alvo."
         ],
         "faq": [
           {
-            "answer": "Na maioria dos processos, sim. A Gupy usa o percentual de completude do perfil como um dos critérios de triagem. Campos como formação, experiências, idiomas, CNH e pretensão salarial costumam ser obrigatórios para liberar a etapa de testes. Perfis com menos de 80% de preenchimento frequentemente ficam retidos na triagem automática, mesmo que o candidato tenha o perfil técnico adequado.",
+            "answer": "Na maioria dos processos, sim. A Gupy usa o percentual de completude do perfil como um dos critérios de seleção. Campos como formação, experiências, idiomas, CNH e pretensão salarial costumam ser obrigatórios para liberar a etapa de testes. Perfis com menos de 80% de preenchimento frequentemente ficam retidos na primeira seleção pelo computador, mesmo que o candidato tenha o perfil técnico adequado.",
             "question": "Preciso preencher 100% do perfil na Gupy para fazer os testes?"
           },
           {
-            "answer": "O ATS da Gupy cruza os requisitos da vaga (hard skills, formação, tempo de experiência, localização, disponibilidade) com os campos estruturados do seu perfil. Ele gera um score de aderência e ordena os candidatos. Textos vagos, campos em branco e palavras-chave ausentes reduzem esse score. Já termos exatos do anúncio, certificações válidas e experiências quantificadas aumentam a chance de você aparecer no topo da lista para o recrutador.",
+            "answer": "O ATS da Gupy cruza os requisitos da vaga (habilidades práticas e técnicas, formação, tempo de experiência, localização, disponibilidade) com os campos estruturados do seu perfil. Ele gera um nota de compatibilidade e ordena os candidatos. Textos vagos, campos em branco e palavras-chave ausentes reduzem esse pontuação. Já termos exatos do anúncio, certificações válidas e experiências quantificadas aumentam a chance de você aparecer no topo da lista para o recrutador.",
             "question": "O que o ATS da Gupy analisa no meu perfil?"
           },
           {
-            "answer": "Pode, mas não é recomendado. O ideal é manter um perfil-base e ajustar o título profissional, o resumo e as palavras-chave das experiências conforme a vaga-alvo. A Gupy permite editar o perfil a qualquer momento. Fazer isso antes de cada candidatura relevante aumenta o match com o anúncio e evita que o ATS descarte seu perfil por falta de aderência.",
+            "answer": "Pode, mas não é recomendado. O ideal é manter um perfil-base e ajustar o título profissional, o resumo e as palavras-chave das experiências conforme a vaga-alvo. A Gupy permite editar o perfil a qualquer momento. Fazer isso antes de cada candidatura relevante aumenta o combinação com o anúncio e evita que o ATS descarte seu perfil por falta de compatibilidade com a vaga.",
             "question": "Posso usar o mesmo perfil da Gupy para vagas de áreas diferentes?"
           },
           {
@@ -1466,8 +1497,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-zelador-predial",
         "primaryTopicId": "curriculo-para-zelador-predial",
         "status": "published",
-        "title": "Currículo para Zelador Predial: Manutenção, Rotinas e Liderança",
-        "seoTitle": "Currículo para Zelador Predial: Modelo, Rotinas e Liderança",
+        "title": "Currículo para Zelador Predial: Modelo Pronto e Rotinas NR",
+        "seoTitle": "Currículo para Zelador Predial: Modelo Pronto e Rotinas NR",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
@@ -1484,7 +1515,7 @@ export const BLOG_ARTICLES = [
         "editorial": {
           "source": "internal",
           "priority": "B",
-          "primaryKeyword": "Currículo para Zelador Predial: Manutenção, Rotinas e Liderança",
+          "primaryKeyword": "Currículo para Zelador Predial: Modelo Pronto e Rotinas NR",
           "secondaryKeywords": [],
           "contentRole": "satellite",
           "targetMarket": "BR"
@@ -1502,7 +1533,7 @@ export const BLOG_ARTICLES = [
           "electrician-resume"
         ],
         "publishedAt": "2026-11-04T18:16:47.553Z",
-        "updatedAt": "2026-11-04T18:28:08.825Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "14 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para zelador predial deve comprovar domínio prático da manutenção preventiva (hidráulica, elétrica e barriletes), conformidade com normas técnicas (NR-10 e NR-35) e capacidade de liderança operacional da equipe de portaria e limpeza. Destaque o porte dos condomínios atendidos (número de torres e unidades), certificações técnicas e rotinas de fiscalização de fornecedores terceirizados.",
@@ -1589,8 +1620,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-auxiliar-logistica-estoque",
         "primaryTopicId": "operacional-tecnico",
         "status": "published",
-        "title": "Currículo para Auxiliar de Logística e Estoque: WMS, Inventário e Rotinas 45+",
-        "seoTitle": "Currículo para Auxiliar de Logística e Estoque: WMS, Inventário e Rotinas 45+",
+        "title": "Currículo para Logística e Estoque: Modelos Prontos com WMS",
+        "seoTitle": "Currículo para Logística e Estoque: Modelos Prontos com WMS",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
@@ -1607,7 +1638,7 @@ export const BLOG_ARTICLES = [
         "editorial": {
           "source": "internal",
           "priority": "B",
-          "primaryKeyword": "Currículo para Auxiliar de Logística e Estoque: WMS, Inventário e Rotinas 45+",
+          "primaryKeyword": "Currículo para Logística e Estoque: Modelos Prontos com WMS",
           "secondaryKeywords": [],
           "contentRole": "satellite",
           "targetMarket": "BR"
@@ -1618,7 +1649,7 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-04T18:25:59.660Z",
-        "updatedAt": "2026-11-04T18:28:13.789Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para auxiliar de logística e estoque deve comprovar experiência prática com coletores de radiofrequência (RF), operação de sistemas WMS (Warehouse Management System), conferência de notas fiscais e separação de pedidos (picking) com baixa taxa de avarias. Para o profissional maduro (45+), destaque a pontualidade britânica, disciplina operacional, rigor em inventários cíclicos e disponibilidade para turnos em centros de distribuição.",
@@ -1681,8 +1712,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-recepcionista-hospitalar-clinica",
         "primaryTopicId": "servicos-atendimento",
         "status": "published",
-        "title": "Currículo para Recepcionista Hospitalar e Clínica: TISS e Acolhimento 45+",
-        "seoTitle": "Currículo para Recepcionista Hospitalar e Clínica: TISS e Acolhimento 45+",
+        "title": "Currículo Recepcionista Hospitalar: Modelos Prontos e TISS",
+        "seoTitle": "Currículo Recepcionista Hospitalar: Modelos Prontos e TISS",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
@@ -1699,7 +1730,7 @@ export const BLOG_ARTICLES = [
         "editorial": {
           "source": "internal",
           "priority": "B",
-          "primaryKeyword": "Currículo para Recepcionista Hospitalar e Clínica: TISS e Acolhimento 45+",
+          "primaryKeyword": "Currículo Recepcionista Hospitalar: Modelos Prontos e TISS",
           "secondaryKeywords": [],
           "contentRole": "satellite",
           "targetMarket": "BR"
@@ -1710,7 +1741,7 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-04T18:24:25.124Z",
-        "updatedAt": "2026-11-04T18:28:11.182Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para recepcionista hospitalar e de clínica médica deve comprovar domínio prático de sistemas de prontuário eletrônico (como MV Soul e Tasy), agilidade no faturamento de guias TISS/TUSS de convênios médicos e excelência em acolhimento humanizado. Destaque estabilidade emocional, discrição no tratamento de dados sensíveis sob a LGPD e experiência na gestão de fluxos de pronto atendimento ou consultas eletivas com foco em zero glosas.",
@@ -1771,27 +1802,27 @@ export const BLOG_ARTICLES = [
     "translations": {
       "pt-BR": {
         "slug": "como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters",
-        "primaryTopicId": "como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters",
+        "primaryTopicId": "como-usar-o-linkedin-para-ser-encontrado-por-quem contrata-e-selecionadores de vagas",
         "status": "published",
-        "title": "Como usar o LinkedIn para ser encontrado por recrutadores e headhunters em 2026",
-        "seoTitle": "Como usar o LinkedIn para ser encontrado por recrutadores",
+        "title": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por RH",
+        "seoTitle": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por RH",
         "type": "article",
         "media": {
           "coverAlt": "Profissional analisando seu perfil no LinkedIn em um escritório moderno com iluminação natural",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters/cover-horizontal.jpg",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-quem contrata-e-selecionadores de vagas/cover-horizontal.jpg",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-quem contrata-e-selecionadores de vagas/cover-horizontal.jpg",
           "provider": "antigravity"
         },
-        "description": "Aprenda a otimizar seu perfil, usar palavras-chave e integrar com ATS para ser encontrado por recrutadores e headhunters no LinkedIn. Guia prático 2026.",
-        "excerpt": "Guia prático para otimizar seu perfil no LinkedIn e ser encontrado por recrutadores e headhunters em 2026.",
+        "description": "Aprenda a otimizar seu perfil, usar palavras-chave e integrar com ATS para ser encontrado por quem contrata e selecionadores de vagas no LinkedIn. Guia prático 2026.",
+        "excerpt": "Guia prático para otimizar seu perfil no LinkedIn e ser encontrado por quem contrata e selecionadores de vagas em 2026.",
         "category": "Currículo ATS",
         "cluster": "plataformas-recrutamento",
         "searchIntent": "informational",
-        "primaryQuestion": "Como usar o LinkedIn para ser encontrado por recrutadores e headhunters?",
+        "primaryQuestion": "Como usar o LinkedIn para ser encontrado por quem contrata e selecionadores de vagas?",
         "editorial": {
           "source": "internal",
           "priority": "B",
-          "primaryKeyword": "como usar o linkedin para ser encontrado por recrutadores e headhunters",
+          "primaryKeyword": "como usar o linkedin para ser encontrado por quem contrata e selecionadores de vagas",
           "secondaryKeywords": [],
           "contentRole": "satellite",
           "targetMarket": "BR"
@@ -1804,13 +1835,13 @@ export const BLOG_ARTICLES = [
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T18:00:12.183+00:00",
-        "updatedAt": "2026-11-02T19:23:27.330Z",
+        "updatedAt": "2026-11-05T23:04:57.272Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Para ser encontrado por recrutadores e headhunters no LinkedIn, otimize o título e a seção 'Sobre' com palavras-chave da sua área, ative o modo 'Aberto a Oportunidades', mantenha o perfil atualizado e integrado a ATS como Gupy e Kenoby, e participe de comunidades do seu setor.",
+        "heroAnswer": "Para ser encontrado por quem contrata e selecionadores de vagas no LinkedIn, otimize o título e a seção 'Sobre' com palavras-chave da sua área, ative o modo 'Aberto a Oportunidades', mantenha o perfil atualizado e integrado a ATS como Gupy e Kenoby, e participe de comunidades do seu setor.",
         "tags": [
           "plataformas-recrutamento",
-          "como usar o linkedin para ser encontrado por recrutadores e headhunters",
+          "como usar o linkedin para ser encontrado por quem contrata e selecionadores de vagas",
           "carreira",
           "mercado de trabalho"
         ],
@@ -1833,7 +1864,7 @@ export const BLOG_ARTICLES = [
         "slug": "6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho",
         "primaryTopicId": "6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho",
         "status": "published",
-        "title": "6 Frases que Parecem Educadas, Mas Podem Prejudicar Sua Imagem no Trabalho",
+        "title": "6 Frases Educadas que Prejudicam sua Imagem no Trabalho",
         "seoTitle": "6 Frases Educadas que Prejudicam sua Imagem no Trabalho",
         "type": "article",
         "media": {
@@ -1862,7 +1893,7 @@ export const BLOG_ARTICLES = [
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d"
         ],
         "publishedAt": "2026-10-05T03:00:00.538+00:00",
-        "updatedAt": "2026-11-02T19:23:28.384Z",
+        "updatedAt": "2026-11-05T23:05:00.847Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Frases como 'desculpe incomodar', 'não sei se é minha obrigação' e 'só estou passando para avisar' parecem educadas, mas transmitem insegurança, falta de iniciativa ou passividade. Substitua-as por formulações diretas e propositivas que reforcem sua competência e profissionalismo.",
@@ -1890,8 +1921,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca",
         "primaryTopicId": "como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca",
         "status": "published",
-        "title": "Como encontrar emprego rápido: 5 estratégias para acelerar sua busca em 2026",
-        "seoTitle": "Como encontrar emprego rápido: 5 estratégias para 2026",
+        "title": "Como Encontrar Emprego Rápido: 5 Estratégias para 2026",
+        "seoTitle": "Como Encontrar Emprego Rápido: 5 Estratégias para 2026",
         "type": "article",
         "media": {
           "coverAlt": "Profissional analisando candidaturas de emprego em laptop durante busca por recolocação no mercado de trabalho",
@@ -1921,7 +1952,7 @@ export const BLOG_ARTICLES = [
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T18:00:04.461+00:00",
-        "updatedAt": "2026-11-02T19:23:27.586Z",
+        "updatedAt": "2026-11-05T23:04:58.001Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para encontrar emprego rápido em 2026, otimize seu currículo para sistemas ATS, diversifique canais de candidatura, prepare-se para entrevistas, ative sua rede de contatos e entenda seus direitos trabalhistas. Um plano de ação com metas diárias e prazos realistas acelera a recolocação.",
@@ -1985,7 +2016,7 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:31.820Z",
+        "updatedAt": "2026-11-05T23:03:00.647Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Quando o nome do cargo é genérico, descreva a função com tarefas, contexto, ferramentas, público, frequência e escopo que você consegue comprovar. O objetivo não é trocar o cargo registrado nem aumentar sua senioridade, mas ajudar o recrutador a entender o trabalho que você realmente fazia.",
@@ -1996,7 +2027,7 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Sim. Mantenha o cargo oficial e use os bullets para explicar as tarefas reais, sem inventar um novo título.",
+            "answer": "Sim. Mantenha o cargo oficial e use os linhas de experiência para explicar as tarefas reais, sem inventar um novo título.",
             "question": "Posso explicar um cargo registrado diferente da função?"
           },
           {
@@ -2034,8 +2065,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-porteiro",
         "primaryTopicId": "curriculo-para-porteiro",
         "status": "published",
-        "title": "Currículo para Porteiro: Modelo Pronto e Funções no CV",
-        "seoTitle": "Currículo para Porteiro: Modelo Pronto e Funções no CV",
+        "title": "Currículo para Porteiro: Guia em 5 Passos e Modelo Pronto",
+        "seoTitle": "Currículo para Porteiro: Guia em 5 Passos e Modelo Pronto",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoQAAkABUB8JQAAOZL55tYAAM4+Q3QYS6p24ssf9bhmN5tKwc9Kyw0G0KrhI4QPpw1VHKu6tgAAAA==",
@@ -2072,7 +2103,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-03T17:12:24.321Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para porteiro deve destacar o controle de acesso de moradores e visitantes, operação de sistemas de CFTV, registro de correspondências e disciplina em escalas de revezamento. Ao estruturar seu documento, diferencie claramente a portaria da vigilância armada e salve o arquivo em PDF para envio ágil no recrutamento.",
@@ -2133,7 +2164,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-motorista",
         "primaryTopicId": "transporte",
         "status": "published",
-        "title": "Currículo para motorista: CNH, EAR e exemplos",
+        "title": "Currículo para Motorista com CNH e EAR: 3 Modelos Prontos",
+        "seoTitle": "Currículo para Motorista com CNH e EAR: 3 Modelos Prontos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAQCdASoQAAkABUB8JZQAAZI7RQAA/rfmPXwB9I97oCd+ugFe92bJNhY8jOTlejzpRF6lSmTEPA9g1k1xwa7nLuILhUmkcQrgejhwAAA=",
@@ -2170,7 +2202,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:34.195Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para motorista deve mostrar categoria da CNH, EAR quando a atividade exigir e você realmente tiver, tipos de veículos conduzidos, rotas atendidas, entregas ou transporte realizado, atendimento ao cliente, histórico de segurança e cursos relevantes. A regra é simples: destaque requisitos da vaga sem inventar qualificações.",
@@ -2246,8 +2278,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-cuidador-de-idosos",
         "primaryTopicId": "curriculo-cuidador-de-idosos",
         "status": "published",
-        "title": "Currículo para cuidador de idosos",
-        "seoTitle": "Currículo para Cuidador de Idosos e Acompanhante: Modelo e Guia",
+        "title": "Currículo para Cuidador de Idosos: Modelo Pronto e Termos ATS",
+        "seoTitle": "Currículo para Cuidador de Idosos: Modelo Pronto e Termos ATS",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
@@ -2264,7 +2296,7 @@ export const BLOG_ARTICLES = [
         "editorial": {
           "source": "internal",
           "priority": "B",
-          "primaryKeyword": "Currículo para cuidador de idosos",
+          "primaryKeyword": "Currículo para Cuidador de Idosos: Modelo Pronto e Termos ATS",
           "secondaryKeywords": [],
           "contentRole": "satellite",
           "targetMarket": "BR"
@@ -2282,7 +2314,7 @@ export const BLOG_ARTICLES = [
           "mechanic-maintenance-technician-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-04T18:00:52.318Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo eficaz para cuidador de idosos e acompanhante hospitalar deve destacar o domínio de Atividades da Vida Diária (AVDs), monitoramento de sinais vitais, prevenção de quedas e lesões por pressão (LPP), e rigor no cumprimento de prescrições médicas. Apresente cursos de capacitação (mínimo 160 horas), histórico de escalas (12x36 ou diurno) e postura ética, transmitindo confiabilidade técnica e estabilidade emocional para famílias e instituições de saúde.",
@@ -2362,8 +2394,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-eletricista",
         "primaryTopicId": "manutencao-eletrica",
         "status": "published",
-        "title": "Currículo para eletricista: serviços, NR-10 e manutenção",
-        "seoTitle": "Currículo para Eletricista: Modelos Prontos e NR-10 (2026)",
+        "title": "Currículo para Eletricista: 3 Modelos Prontos com NR-10",
+        "seoTitle": "Currículo para Eletricista: 3 Modelos Prontos com NR-10",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkABUB8JQBOgB+OdGBHwADOMKKc9N0Gi+55fWr7rDnK8vUsOn5CsGOObFlNPpOOLCluB/B4ZJweK4AAAA==",
@@ -2399,7 +2431,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:33.247Z",
+        "updatedAt": "2026-11-05T23:03:02.904Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para eletricista deve mostrar o tipo de serviço realizado, ambiente de atuação, cursos verdadeiros como NR-10 e NR-35, ferramentas usadas e exemplos de instalação, diagnóstico ou manutenção. O foco é provar experiência real com segurança, clareza e palavras da vaga, sem inventar números ou certificações.",
@@ -2413,7 +2445,7 @@ export const BLOG_ARTICLES = [
           "Diferencie experiência predial, industrial e manutenção, porque cada vaga procura evidências diferentes.",
           "Informe NR-10, NR-35 e cursos técnicos apenas quando forem verdadeiros e atuais.",
           "Descreva experiências com ação, ferramenta ou processo, ambiente e evidência que você consiga explicar.",
-          "Separe com clareza atuação predial (CBO 7156-15) e industrial (CBO 7156-10) para evitar desclassificação na triagem.",
+          "Separe com clareza atuação predial (CBO 7156-15) e industrial (CBO 7156-10) para evitar desclassificação na primeira seleção.",
           "Cite certificações NR-10 e NR-35 com instituição, carga horária e ano de conclusão.",
           "Use verbos de autonomia real (instalei, inspecionei, testei, apoiei) sem inventar responsabilidades inexistentes."
         ],
@@ -2512,8 +2544,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-servicos-gerais",
         "primaryTopicId": "curriculo-para-servicos-gerais",
         "status": "published",
-        "title": "Currículo para Serviços Gerais: Modelos Prontos em PDF",
-        "seoTitle": "Currículo para Serviços Gerais: Modelos Prontos em PDF",
+        "title": "Currículo para Serviços Gerais: Modelo Pronto para Copiar",
+        "seoTitle": "Currículo para Serviços Gerais: Modelo Pronto para Copiar",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JYwAAuHoSqQA/c6CWseV04E9v0XOMHKcNgLXeHVmB5r+mVlBQAAA",
@@ -2551,10 +2583,10 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-03T17:12:24.321Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais e salve o documento em formato PDF em coluna única para garantir leitura imediata por recrutadores.",
+        "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais e salve o documento em formato PDF em coluna única para garantir leitura imediata por quem está contratando.",
         "tags": [
           "currículo para serviços gerais",
           "auxiliar de limpeza",
@@ -2630,21 +2662,21 @@ export const BLOG_ARTICLES = [
         "slug": "como-passar-na-gupy-dicas-curriculo",
         "primaryTopicId": "gupy",
         "status": "published",
-        "title": "Como passar na Gupy: currículo com mais aderência para a triagem",
-        "seoTitle": "Como Passar na Gupy: Dicas para Aderência na Triagem",
+        "title": "Como passar na Gupy: currículo com mais compatibilidade com a vaga para a triagem",
+        "seoTitle": "Como Passar na Gupy: Dicas para compatibilidade com a vaga na primeira seleção",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQAAkABUB8JZQAAoifi3gAAP5oQbamBxlFA8x4RlxZrWlABCcB0ajsQ51keE6W4wOWbH9mUsQKkcjOObW9SM0XVS8eIuQN0EWQiWujgAA=",
-          "coverAlt": "Como passar na Gupy: currículo com mais aderência para a triagem",
+          "coverAlt": "Como passar na Gupy: currículo com mais compatibilidade com a vaga para a triagem",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-passar-na-gupy-dicas-curriculo/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-passar-na-gupy-dicas-curriculo/cover-square.webp"
         },
-        "description": "Entenda como a Gupy ordena perfis, como melhorar aderência sem burlar o sistema e como preparar currículo e cadastro com palavras-chave reais.",
+        "description": "Entenda como a Gupy ordena perfis, como melhorar compatibilidade com a vaga sem burlar o sistema e como preparar currículo e cadastro com palavras-chave reais.",
         "excerpt": "Dicas práticas para melhorar a leitura do currículo e o preenchimento do perfil na Gupy sem promessas falsas de aprovação automática.",
         "category": "Gupy & Plataformas",
         "cluster": "plataformas-recrutamento",
         "searchIntent": "informational",
-        "primaryQuestion": "Como melhorar a aderência do currículo e do perfil na Gupy?",
+        "primaryQuestion": "Como melhorar a compatibilidade com a vaga do currículo e do perfil na Gupy?",
         "editorial": {
           "source": "internal",
           "priority": "A",
@@ -2662,10 +2694,10 @@ export const BLOG_ARTICLES = [
           "como-preencher-perfil-na-gupy-para-passar-nos-testes"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:35.250Z",
+        "updatedAt": "2026-11-05T23:03:03.926Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para melhorar sua aderência na Gupy, mantenha o perfil completo, use o mesmo idioma da vaga, descreva experiências com ferramentas e resultados, prefira estrutura simples e revise o arquivo importado. A Gupy organiza perfis por compatibilidade, mas a decisão final continua com pessoas recrutadoras.",
+        "heroAnswer": "Para melhorar sua compatibilidade com a vaga na Gupy, mantenha o perfil completo, use o mesmo idioma da vaga, descreva experiências com ferramentas e resultados, prefira estrutura simples e revise o arquivo importado. A Gupy organiza perfis por compatibilidade, mas a decisão final continua com pessoas recrutadoras.",
         "tags": [
           "como passar na gupy",
           "gupy curriculo",
@@ -2711,7 +2743,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-resumir-muita-experiencia-no-curriculo",
         "primaryTopicId": "curriculo-senior",
         "status": "published",
-        "title": "Como resumir muita experiência no currículo",
+        "title": "Resumir Muita Experiência no Currículo: 3 Regras Práticas",
+        "seoTitle": "Resumir Muita Experiência no Currículo: 3 Regras Práticas",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABUB8JZAC7AEPhQPNe1AA9HdwkaqICRnd4+xi3/bPQerzKv5hgqj8iA/ub4OeqcqI3Z6t1K5iaBGeD6Ude7n5CAAA",
@@ -2747,7 +2780,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:32.452Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para resumir muita experiência no currículo, escolha primeiro a vaga-alvo, detalhe os cargos recentes e mais relevantes, agrupe experiências antigas e corte atividades repetidas. O currículo deve mostrar progressão e evidências verdadeiras, sem transformar 20 ou 30 anos de carreira em uma lista cronológica interminável.",
@@ -2842,7 +2875,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-mecanico-tecnico-manutencao",
         "primaryTopicId": "curriculo-mecanico-de-manutencao",
         "status": "published",
-        "title": "Currículo para mecânico ou técnico de manutenção",
+        "title": "Currículo Técnico de Manutenção: Modelo Pronto em 5 Passos",
+        "seoTitle": "Currículo Técnico de Manutenção: Modelo Pronto em 5 Passos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAQCdASoQAAkABUB8JZwAAeI+o3wAAP6+VKxYRC33/hToxnVm3Dm2W8EJ/o86j16NPT3FDZtjnnQreXqMxRGmF9IlfoKJfoAAAA==",
@@ -2879,7 +2913,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:30.507Z",
+        "updatedAt": "2026-11-05T23:03:01.489Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de mecânico ou técnico de manutenção deve mostrar quais equipamentos, processos e ferramentas você realmente conheceu. Organize diagnóstico, manutenção preventiva ou corretiva, ordens de serviço, leitura técnica e segurança por contexto, sem presumir que experiência elétrica ou industrial seja universal.",
@@ -2936,8 +2970,8 @@ export const BLOG_ARTICLES = [
         "slug": "entrevistas-video-ia-processos-seletivos",
         "primaryTopicId": "entrevista-video-ia",
         "status": "published",
-        "title": "Entrevistas em Vídeo por IA: Como Pontuar Alto nas Etapas Gravadas",
-        "seoTitle": "Entrevistas em Vídeo por IA: Dicas para Etapas Gravadas",
+        "title": "Entrevista em Vídeo por IA: Como Pontuar Alto na Gravação",
+        "seoTitle": "Entrevista em Vídeo por IA: Como Pontuar Alto na Gravação",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoQAAkABUB8JYgC7AELZBQiImAA/tyXx6XeGPNps/qwJvo8XAAAAA==",
@@ -2976,10 +3010,10 @@ export const BLOG_ARTICLES = [
           "career-change-resume"
         ],
         "publishedAt": "2026-09-22T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:29.188Z",
+        "updatedAt": "2026-11-05T23:05:02.247Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "As entrevistas em vídeo assíncronas avaliam a concisão, a aderência aos requisitos da vaga e a estruturação lógica das respostas por meio de transcrição automatizada. A melhor estratégia para conquistar a pontuação máxima consiste em aplicar a metodologia STAR em respostas cronometradas de até dois minutos, demonstrando resultados concretos de forma articulada.",
+        "heroAnswer": "As entrevistas em vídeo assíncronas avaliam a concisão, a compatibilidade com a vaga aos requisitos da vaga e a estruturação lógica das respostas por meio de transcrição automatizada. A melhor estratégia para conquistar a pontuação máxima consiste em aplicar a metodologia STAR em respostas cronometradas de até dois minutos, demonstrando resultados concretos de forma articulada.",
         "tags": [
           "Notícias",
           "Entrevista de Emprego",
@@ -2988,8 +3022,8 @@ export const BLOG_ARTICLES = [
           "Processos Seletivos"
         ],
         "keyTakeaways": [
-          "A gravação de pitches de 90 a 120 segundos tem sido amplamente adotada como etapa intermediária de triagem em grandes processos seletivos e programas corporativos no Brasil.",
-          "Softwares modernos transcrevem o áudio para texto e pontuam a presença de vocabulário técnico e clareza de raciocínio.",
+          "A gravação de pitches de 90 a 120 segundos tem sido amplamente adotada como etapa intermediária de seleção em grandes processos seletivos e programas corporativos no Brasil.",
+          "programas de computador modernos transcrevem o áudio para texto e pontuam a presença de vocabulário técnico e clareza de raciocínio.",
           "A metodologia STAR (Situação, Tarefa, Ação e Resultado) é a estrutura mais eficaz para cumprir o limite de tempo sem perder conteúdo.",
           "Leituras robóticas de roteiros na tela reduzem a pontuação e prejudicam a impressão transmitida aos avaliadores humanos."
         ],
@@ -3027,8 +3061,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-profissionais-acima-de-50-anos",
         "primaryTopicId": "curriculo-profissional",
         "status": "published",
-        "title": "Currículo para Mais de 50 Anos: Modelo Pronto e Dicas",
-        "seoTitle": "Currículo para Mais de 50 Anos: Modelo Pronto e Dicas",
+        "title": "Currículo 50+: Modelo Pronto para Vencer o Preconceito",
+        "seoTitle": "Currículo 50+: Modelo Pronto para Vencer o Preconceito",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQAAkABUB8JYwC7AEDrMm4eAD+Tm5w+K3KnH/CNuTACzoAxhf2diKfjNTDPX/sRo5iYb3jhh3MKAdCzI3y2s5NAOYOHSvw6aZNAAAA",
@@ -3071,10 +3105,10 @@ export const BLOG_ARTICLES = [
           "career-gap-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T12:02:08.583Z",
+        "updatedAt": "2026-11-05T23:09:53.078Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo para profissionais acima de 50 anos deve focar nos últimos 10 a 15 anos de trajetória em formato híbrido ou funcional, destacando resultados comprovados e cursos recentes. Nunca inclua data de nascimento ou CPF por segurança, priorizando competências atuais que blindem sua candidatura contra filtros etaristas de sistemas ATS.",
+        "heroAnswer": "O currículo para profissionais acima de 50 anos deve focar nos últimos 10 a 15 anos de trajetória, destacando resultados práticos comprovados, facilidade de convivência e cursos recentes. Não coloque data de nascimento ou documentos por segurança, priorizando o que você sabe fazer hoje para garantir que seu currículo seja valorizado por quem está contratando.",
         "tags": [
           "currículo para profissionais acima de 50 anos",
           "recolocação 50+",
@@ -3082,7 +3116,7 @@ export const BLOG_ARTICLES = [
           "experiência profissional"
         ],
         "keyTakeaways": [
-          "Priorize o que prova aderência à vaga atual, não tudo o que aconteceu na carreira.",
+          "Priorize o que prova combina com a vaga atual, não tudo o que aconteceu na carreira.",
           "Mostre atualização com cursos, ferramentas, sistemas e rotinas recentes que sejam verdadeiros.",
           "Experiência antiga pode aparecer resumida quando ajuda a explicar trajetória, progressão ou especialidade.",
           "Cursos e qualificações devem ficar em seção própria, nunca misturados à experiência profissional.",
@@ -3101,12 +3135,12 @@ export const BLOG_ARTICLES = [
             "question": "Qual o melhor formato de currículo para quem tem mais de 20 anos de carreira?"
           },
           {
-            "answer": "O limite ideal é de até 2 páginas. Uma página é excelente para transições focadas, e duas páginas atendem com precisão trajetórias consolidadas com muitas realizações, desde que o texto seja direto, sem floreios e com layout limpo em coluna única.",
+            "answer": "O limite ideal é de até 2 páginas. Uma página é excelente para transições focadas, e duas páginas atendem com precisão trajetórias consolidadas com muitas realizações, desde que o texto seja direto, sem floreios e com formato visual limpo em coluna única.",
             "question": "Currículo depois dos 50 anos deve ter uma ou duas páginas?"
           },
           {
             "answer": "Plataformas como Gupy e Kenoby buscam substantivos técnicos, ferramentas dominadas e competências específicas exigidas no anúncio da vaga. Para ser bem pontuado, inclua os termos exatos do anúncio e cite cursos de atualização feitos nos últimos 2 anos.",
-            "question": "Como os robôs ATS avaliam currículos de profissionais maduros?"
+            "question": "Como os computadores de seleção ATS avaliam currículos de profissionais maduros?"
           },
           {
             "answer": "Crie uma seção dedicada de 'Cursos Recentes e Atualização', inserindo capacitações com ano, instituição e carga horária (como ferramentas digitais, normas regulamentadoras NR-10/NR-35 ou cursos de gestão). Isso comprova adaptação e aprendizado contínuo.",
@@ -3237,7 +3271,7 @@ export const BLOG_ARTICLES = [
           "career-gap-resume"
         ],
         "publishedAt": "2026-10-01T03:00:10.374+00:00",
-        "updatedAt": "2026-11-02T19:23:28.775Z",
+        "updatedAt": "2026-11-05T23:03:07.954Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "As palavras-chave mais buscadas para currículo administrativo são termos técnicos e operacionais que aparecem na descrição da vaga e nos filtros do ATS, como Pacote Office, Excel intermediário, rotinas administrativas, atendimento ao cliente, lançamento em ERP, emissão de notas fiscais, controle de planilhas, CLT, CNH e organização de arquivos. Elas precisam estar no título, no resumo e nas experiências, com contexto e métricas.",
@@ -3251,7 +3285,7 @@ export const BLOG_ARTICLES = [
         ],
         "keyTakeaways": [
           "Palavras-chave de currículo administrativo devem sair da descrição da vaga, não de listas genéricas da internet.",
-          "ATS como Gupy, Kenoby e Catho fazem parsing por seções: título, resumo, experiências e formação são os campos mais lidos.",
+          "ATS como Gupy, Kenoby e Catho fazem leitura automática por seções: título, resumo, experiências e formação são os campos mais lidos.",
           "Termos operacionais como Pacote Office, ERP, lançamento de notas fiscais e controle de planilhas pesam mais que adjetivos como proativo.",
           "Cada experiência deve trazer verbo de ação + ferramenta + métrica para gerar contexto semântico ao ATS.",
           "Currículo administrativo com CNH, disponibilidade de horário e regime CLT explícitos evita descarte em filtros eliminatórios."
@@ -3262,11 +3296,11 @@ export const BLOG_ARTICLES = [
             "question": "Quantas palavras-chave devo colocar no currículo administrativo?"
           },
           {
-            "answer": "Não. Práticas como texto branco, fonte minúscula ou palavras escondidas no rodapé são detectadas e podem eliminar o candidato. A Gupy, a Kenoby e a Catho fazem parsing do conteúdo visível e estruturado. Coloque as palavras-chave em seções legítimas: título, resumo profissional, experiências e formação.",
+            "answer": "Não. Práticas como texto branco, fonte minúscula ou palavras escondidas no rodapé são detectadas e podem eliminar o candidato. A Gupy, a Kenoby e a Catho fazem leitura automática do conteúdo visível e estruturado. Coloque as palavras-chave em seções legítimas: título, resumo profissional, experiências e formação.",
             "question": "O ATS da Gupy lê palavras-chave no rodapé ou em letras brancas?"
           },
           {
-            "answer": "Sim, ao menos o título e o resumo profissional. Uma base única serve de esqueleto, mas os termos do topo devem espelhar a descrição da vaga. Isso leva de 10 a 15 minutos por candidatura e aumenta a taxa de match no ATS, que é o primeiro filtro antes de qualquer leitura humana.",
+            "answer": "Sim, ao menos o título e o resumo profissional. Uma base única serve de esqueleto, mas os termos do topo devem espelhar a descrição da vaga. Isso leva de 10 a 15 minutos por candidatura e aumenta a taxa de combinação no ATS, que é o primeiro filtro antes de qualquer leitura humana.",
             "question": "Preciso adaptar o currículo administrativo para cada vaga?"
           },
           {
@@ -3314,7 +3348,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-auxiliar-de-producao",
         "primaryTopicId": "curriculo-auxiliar-de-producao",
         "status": "published",
-        "title": "Currículo para auxiliar de produção",
+        "title": "Currículo Auxiliar de Produção: Modelo Pronto em 5 Passos",
+        "seoTitle": "Currículo Auxiliar de Produção: Modelo Pronto em 5 Passos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQAAkABUB8JQBOgA7un/+AAP6KPKmBBOad2NRqcvwBo/G1D8PXe9B9FV+XxocKcUHbJwEyaHkHjfKVKsd7QcdoY9migxETqufkkXZTyAA=",
@@ -3351,7 +3386,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:32.197Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de auxiliar de produção deve mostrar em que etapa da operação você atuou e quais processos realmente conhecia. Linha, máquinas, inspeção, embalagem, abastecimento, 5S, qualidade e segurança podem aparecer quando fazem parte da experiência, sem inventar volume ou produtividade.",
@@ -3406,7 +3441,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-recepcionista",
         "primaryTopicId": "curriculo-recepcionista",
         "status": "published",
-        "title": "Currículo para recepcionista",
+        "title": "Currículo para Recepcionista: Modelo Pronto em 5 Passos",
+        "seoTitle": "Currículo para Recepcionista: Modelo Pronto em 5 Passos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAQCdASoQAAkABUB8JagCsABf5EgA/utYd6XO9GlsyPMsp5QGYvC9mtoe4lbwwrkXAiKO8f/fMDpQLN3UlZw9Q4aHTp49KcEtAAAA",
@@ -3443,7 +3479,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:31.311Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de recepcionista fica mais claro quando mostra o contexto da recepção e os canais usados na rotina. Informe atendimento presencial, telefone ou WhatsApp, agenda, cadastro, documentos, sistemas, caixa e idiomas somente quando essas tarefas fizeram parte da sua experiência.",
@@ -3492,8 +3528,8 @@ export const BLOG_ARTICLES = [
         "slug": "resultados-no-curriculo-sem-numeros",
         "primaryTopicId": "formatacao-legibilidade",
         "status": "published",
-        "title": "Resultados no currículo quando você não tem números",
-        "seoTitle": "Como Colocar Resultados no Currículo Sem Números: Fórmulas e Exemplos (2026)",
+        "title": "Resultados no Currículo sem Números: 5 Exemplos Prontos",
+        "seoTitle": "Resultados no Currículo sem Números: 5 Exemplos Prontos",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
@@ -3510,7 +3546,7 @@ export const BLOG_ARTICLES = [
         "editorial": {
           "source": "internal",
           "priority": "B",
-          "primaryKeyword": "Resultados no currículo quando você não tem números",
+          "primaryKeyword": "Resultados no Currículo sem Números: 5 Exemplos Prontos",
           "secondaryKeywords": [],
           "contentRole": "satellite",
           "targetMarket": "BR"
@@ -3521,10 +3557,10 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-03T14:34:40.524Z",
-        "updatedAt": "2026-11-03T14:39:54.711Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para colocar resultados no currículo sem números, substitua métricas quantitativas por cinco moedas de valor qualitativo: redução de retrabalho, padronização de rotinas, continuidade operacional, reconhecimento formal e resolução de gargalos. Estruture cada bullet com verbo de ação forte, o método aplicado e a evidência concreta do resultado alcançado.",
+        "heroAnswer": "Para colocar resultados no currículo sem números, substitua porcentagens por cinco provas de valor prático: redução de retrabalho, padronização de rotinas, continuidade do trabalho, elogios formais e solução de problemas do dia a dia. Estruture cada linha de experiência com verbo de ação claro, o método aplicado e a evidência concreta do resultado alcançado.",
         "tags": [
           "resultados-curriculo",
           "formatacao-curriculo",
@@ -3597,7 +3633,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-vendedor-de-loja",
         "primaryTopicId": "curriculo-vendedor-de-loja",
         "status": "published",
-        "title": "Currículo para vendedor de loja sem inventar metas",
+        "title": "Currículo para Vendedor de Loja: Modelo Pronto em 5 Passos",
+        "seoTitle": "Currículo para Vendedor de Loja: Modelo Pronto em 5 Passos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAkABUB8JQBOgBxLc1IuWAD+lEfqyjhtpanZNvOC90SUbIbfYSYBi50rt6BZ8lcEAZrz1WBxmxpz8XczGDsAAAA=",
@@ -3633,7 +3670,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:30.254Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo de vendedor de loja deve explicar como você atendia, entendia necessidades, apresentava produtos, cuidava do estoque e acompanhava o pós-venda. Metas, ticket, CRM e resultados numéricos só entram quando você conhece os fatos e consegue explicá-los.",
@@ -3682,8 +3719,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-voltar-ao-mercado-de-trabalho",
         "primaryTopicId": "retorno-ao-mercado",
         "status": "published",
-        "title": "Currículo para voltar ao mercado de trabalho",
-        "seoTitle": "Currículo para Voltar ao Mercado de Trabalho (Exemplos)",
+        "title": "Currículo para Voltar ao Mercado: Modelo após Anos Parado",
+        "seoTitle": "Currículo para Voltar ao Mercado: Modelo após Anos Parado",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAQAgCdASoQAAkABUB8JaACdAD2PDwTwBIAAP7SResKUvNEqjuet51Ag7djONJb0UfpGW5kzeAsAA==",
@@ -3721,7 +3758,7 @@ export const BLOG_ARTICLES = [
           "self-employed-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:33.842Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para voltar ao mercado de trabalho deve mostrar a experiência anterior relevante, o que você fez para se atualizar e qual função busca agora. A pausa pode ser explicada de forma breve e honesta, sem expor detalhes íntimos, e sem preencher o período com cargos, datas ou resultados inventados.",
@@ -3790,8 +3827,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-vigilante-seguranca-patrimonial",
         "primaryTopicId": "curriculo-para-vigilante-seguranca-patrimonial",
         "status": "published",
-        "title": "Currículo para vigilante e segurança patrimonial",
-        "seoTitle": "Currículo para Vigilante: Modelo Pronto, Reciclagem e CBO",
+        "title": "Currículo para Vigilante: Modelo Pronto e Reciclagem em Dia",
+        "seoTitle": "Currículo para Vigilante: Modelo Pronto e Reciclagem em Dia",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
@@ -3808,7 +3845,7 @@ export const BLOG_ARTICLES = [
         "editorial": {
           "source": "internal",
           "priority": "B",
-          "primaryKeyword": "Currículo para vigilante e segurança patrimonial",
+          "primaryKeyword": "Currículo para Vigilante: Modelo Pronto e Reciclagem em Dia",
           "secondaryKeywords": [],
           "contentRole": "satellite",
           "targetMarket": "BR"
@@ -3826,7 +3863,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-11-04T18:19:11.816Z",
-        "updatedAt": "2026-11-04T18:19:11.816Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para vigilante e profissional de segurança patrimonial deve destacar a regularidade do Curso de Formação de Vigilante (CFV) e a data da última reciclagem bienal registrada na Polícia Federal. Informe a posse da Carteira Nacional de Vigilante (CNV) ativa, cursos de extensão, domínio de CFTV e controle rigoroso de sinistros sem desvio de conduta.",
@@ -3943,7 +3980,7 @@ export const BLOG_ARTICLES = [
           "palavras-chave-mais-buscadas-para-curriculo-administrativo"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:30.003Z",
+        "updatedAt": "2026-11-05T23:03:08.830Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Comece separando na descrição da vaga os requisitos, as atividades, as ferramentas e os comportamentos pedidos. Depois compare cada termo com sua experiência real e use apenas o que consegue demonstrar. Adaptar o currículo não significa copiar a vaga nem repetir palavras artificialmente.",
@@ -3986,8 +4023,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-colocar-trabalho-autonomo-no-curriculo",
         "primaryTopicId": "trabalho-autonomo",
         "status": "published",
-        "title": "Como Colocar Trabalho Autônomo e Bicos no Currículo",
-        "seoTitle": "Como Colocar Trabalho Autônomo e Bicos no Currículo",
+        "title": "Trabalho Autônomo no Currículo: 5 Modelos que o ATS Aprova",
+        "seoTitle": "Trabalho Autônomo no Currículo: 5 Modelos que o ATS Aprova",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkABUB8JZgCdAEC1zbq50AA/vFsGG4+CyCXpw0V4smLf5MOe7pEXlyEAh3Cxs0EfEldNqtBVAAA",
@@ -4030,7 +4067,7 @@ export const BLOG_ARTICLES = [
           "return-to-work-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T12:02:02.491Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar trabalho autônomo e bicos no currículo de forma profissional, registre a atividade na seção de Experiência Profissional identificando o cargo autônomo, período e rotinas reais. Detalhe tipos de clientes atendidos e ferramentas utilizadas, demonstrando responsabilidade prática sem forçar um vínculo formal de emprego.",
@@ -4140,8 +4177,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-enviar-curriculo-pelo-whatsapp",
         "primaryTopicId": "como-enviar-curriculo-pelo-whatsapp",
         "status": "published",
-        "title": "Como Enviar Currículo em PDF pelo WhatsApp: Modelos Prontos",
-        "seoTitle": "Como Enviar Currículo em PDF pelo WhatsApp: Modelos Prontos",
+        "title": "Currículo pelo WhatsApp: 7 Mensagens Prontas para Enviar",
+        "seoTitle": "Currículo pelo WhatsApp: 7 Mensagens Prontas para Enviar",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABUB8JZwAAvwkSiog6gAA/szUwb6KmPfVnWCt7VD1nBQLur67RZXhQ33o71gGGuuLk9pvCDrm46d49XW3ziqgIAAA",
@@ -4183,7 +4220,7 @@ export const BLOG_ARTICLES = [
           "describe-actual-job-duties"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-05T12:02:05.631Z",
+        "updatedAt": "2026-11-05T23:01:25.704Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",
@@ -4193,35 +4230,35 @@ export const BLOG_ARTICLES = [
           "currículo pelo celular"
         ],
         "keyTakeaways": [
-          "Prefira layout de coluna única e texto limpo em vez de barras de progresso ou cores chamativas.",
-          "Mantenha o foco no objetivo profissional e alinhe os termos do currículo ao cargo desejado.",
-          "Sempre salve e envie seu arquivo em formato PDF com nome profissional (ex: Curriculo_SeuNome.pdf).",
-          "Use a fórmula Ação + Contexto + Resultado em cada bullet de experiência para mostrar entregas, não apenas responsabilidades.",
-          "Espelhe as palavras-chave do anúncio da vaga nos bullets e nas habilidades, desde que sejam verdadeiras."
+          "Prefira um modelo simples de folha limpa, sem desenhos, colunas duplas ou cores exageradas.",
+          "Coloque o objetivo profissional claro logo no início e cite as tarefas que você domina.",
+          "Sempre salve e envie seu arquivo em formato PDF com seu nome profissional (ex: Curriculo-Mariana-Silva-Porteiro.pdf).",
+          "Escreva cada linha da sua experiência em três partes simples: o que fez + como fez + o resultado prático.",
+          "Use a opção Documento no WhatsApp para que o arquivo não perca a qualidade nem fique embaçado."
         ],
         "faq": [
           {
-            "answer": "Abra a conversa do WhatsApp, toque no ícone de anexo (clipe de papel no Android ou sinal de '+' no iPhone), escolha a opção 'Documento', selecione o arquivo em formato PDF salvo no aparelho e envie junto com um texto de apresentação profissional.",
+            "answer": "Abra a conversa no WhatsApp, toque no ícone de anexo (clipe de papel no Android ou sinal de '+' no iPhone), escolha a opção 'Documento', selecione o arquivo em formato PDF salvo no aparelho e envie junto com um texto de apresentação curto e educado.",
             "question": "Como enviar currículo em PDF pelo WhatsApp no celular?"
           },
           {
-            "answer": "O melhor texto pronto é conciso e profissional: \"Olá, [Nome do Recrutador], tudo bem? Me chamo [Seu Nome Completo] e gostaria de me candidatar à vaga de [Cargo]. Tenho experiência na função e encaminho em anexo meu currículo em formato PDF para sua avaliação. Agradeço pela atenção e permaneço à disposição!\". Evite gírias e áudios.",
+            "answer": "O melhor texto pronto é conciso e educado: \"Olá, [Nome do Responsável], tudo bem? Me chamo [Seu Nome Completo] e gostaria de me candidatar à vaga de [Cargo]. Tenho experiência prática na área e encaminho em anexo meu currículo em formato PDF para sua avaliação. Agradeço pela atenção e permaneço à disposição!\". Evite gírias e mensagens de áudio.",
             "question": "Qual o melhor texto pronto para pedir emprego por WhatsApp?"
           },
           {
-            "answer": "Cumprimente com cordialidade, cite o cargo pretendido (como porteiro, auxiliar de limpeza, atendente ou repositor), informe sua disponibilidade de horários e anexe o arquivo em PDF com seu nome profissional.",
+            "answer": "Dê um bom dia ou boa tarde com respeito, cite o cargo pretendido (como porteiro, auxiliar de limpeza, atendente ou repositor), informe sua disponibilidade de horários e anexe o arquivo em PDF com seu nome e cargo.",
             "question": "Como mandar currículo pelo WhatsApp para vagas de condomínio ou comércio?"
           },
           {
-            "answer": "Não. Nunca tire fotos de papel impresso nem envie prints de tela. O WhatsApp comprime imagens, tornando o texto borrado e ilegível, além de impedir que os sistemas de recrutamento copiem suas informações. Salve e envie o currículo exclusivamente como documento em formato PDF com texto selecionável.",
+            "answer": "Não. Nunca tire fotos de papel impresso nem envie prints de tela. O WhatsApp diminui a qualidade das fotos, tornando o texto borrado e ilegível, além de impedir que quem está contratando copie seu telefone para te ligar. Salve e envie o currículo exclusivamente como documento em formato PDF.",
             "question": "Posso mandar foto do currículo pelo WhatsApp?"
           },
           {
-            "answer": "O horário adequado para mandar currículo pelo WhatsApp é de segunda a sexta-feira, em horário comercial (entre 8h e 18h). Enviar mensagens de madrugada, feriados ou finais de semana quebra a etiqueta profissional corporativa e prejudica a sua avaliação inicial.",
+            "answer": "O horário adequado para mandar currículo pelo WhatsApp é de segunda a sexta-feira, em horário comercial (entre 8h e 18h). Enviar mensagens de madrugada, feriados ou finais de semana pode incomodar quem vai te avaliar e prejudicar sua imagem profissional.",
             "question": "Qual o melhor horário para enviar currículo pelo WhatsApp?"
           },
           {
-            "answer": "Aguarde de 3 a 5 dias úteis antes de qualquer contato de acompanhamento. Se não houver retorno, envie uma única mensagem curta e educada de follow-up confirmando se o material foi recebido e reafirmando sua motivação para a vaga.",
+            "answer": "Aguarde de 3 a 5 dias úteis antes de qualquer contato para saber notícias. Se não houver retorno, envie uma única mensagem curta e educada perguntando se o documento foi recebido e reafirmando seu interesse na vaga.",
             "question": "Quanto tempo devo esperar para cobrar retorno no WhatsApp?"
           }
         ],
@@ -4314,8 +4351,8 @@ export const BLOG_ARTICLES = [
         "slug": "transicao-de-carreira-aos-40-anos-passo-a-passo",
         "primaryTopicId": "transicao-de-carreira-aos-40-anos-passo-a-passo",
         "status": "published",
-        "title": "Transição de carreira aos 40 anos: 7 passos, 3 modelos de currículo e prazos reais",
-        "seoTitle": "Transição de Carreira aos 40 Anos: Passo a Passo e Guia",
+        "title": "Transição de Carreira aos 40 Anos: 7 Passos e Modelo Pronto",
+        "seoTitle": "Transição de Carreira aos 40 Anos: 7 Passos e Modelo Pronto",
         "type": "article",
         "media": {
           "coverAlt": "A man packing up his desk in an office setting with papers and a phone.",
@@ -4352,10 +4389,10 @@ export const BLOG_ARTICLES = [
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats"
         ],
         "publishedAt": "2026-10-01T03:00:16.497+00:00",
-        "updatedAt": "2026-11-02T19:23:28.637Z",
+        "updatedAt": "2026-11-05T23:05:01.583Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "A transição de carreira aos 40 anos funciona em 7 passos: diagnóstico de habilidades transferíveis, validação de mercado, planejamento financeiro de 6 a 12 meses, requalificação direcionada, currículo otimizado para ATS (Gupy, Kenoby, Catho), networking estratégico no LinkedIn e candidatura em vagas-ponte. O segredo é migrar competências, não começar do zero.",
+        "heroAnswer": "A transição de carreira aos 40 anos funciona em 7 passos: diagnóstico de habilidades transferíveis, validação de mercado, planejamento financeiro de 6 a 12 meses, requalificação direcionada, currículo otimizado para ATS (Gupy, Kenoby, Catho), rede de contatos profissionais estratégico no LinkedIn e candidatura em vagas-ponte. O segredo é migrar competências, não começar do zero.",
         "tags": [
           "transição de carreira",
           "carreira 40+",
@@ -4372,11 +4409,11 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Não. Aos 40 anos você tem algo que profissionais de 25 não têm: repertório de processos, gestão de conflitos e rede de contatos. O mercado valoriza isso em áreas como gestão de projetos, dados, compliance, RH estratégico e operações. O que muda é a estratégia: em vez de começar do zero, você migra competências e usa vagas-ponte para reduzir o salto salarial.",
+            "answer": "Não. Aos 40 anos você tem algo que profissionais de 25 não têm: repertório de processos, gestão de conflitos e rede de contatos. O mercado valoriza isso em áreas como gestão de projetos, dados, conformidade com as normas, RH estratégico e operações. O que muda é a estratégia: em vez de começar do zero, você migra competências e usa vagas-ponte para reduzir o salto salarial.",
             "question": "É tarde para fazer transição de carreira aos 40 anos?"
           },
           {
-            "answer": "Use um currículo funcional-híbrido: no topo, um resumo de 4 linhas conectando sua experiência à nova área; depois, um bloco de competências com as palavras-chave exatas do anúncio (ex: 'Power BI', 'Scrum', 'LGPD'); e só então o histórico profissional com bullets de resultado. Ferramentas como Gupy, Kenoby e Catho fazem parsing por palavra-chave, então evite gráficos, tabelas e colunas duplas que quebram a leitura do robô.",
+            "answer": "Use um currículo funcional-híbrido: no topo, um resumo de 4 linhas conectando sua experiência à nova área; depois, um bloco de competências com as palavras-chave exatas do anúncio (ex: 'Power BI', 'Scrum', 'LGPD'); e só então o histórico profissional com linhas de experiência de resultado. Ferramentas como Gupy, Kenoby e Catho fazem leitura automática por palavra-chave, então evite gráficos, tabelas e colunas duplas que quebram a leitura do robô.",
             "question": "Como adaptar o currículo para transição de carreira e passar no ATS?"
           },
           {
@@ -4428,7 +4465,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-motorista-de-caminhao",
         "primaryTopicId": "transporte",
         "status": "published",
-        "title": "Currículo para motorista de caminhão",
+        "title": "Currículo para Motorista de Caminhão: Modelo em 5 Passos",
+        "seoTitle": "Currículo para Motorista de Caminhão: Modelo em 5 Passos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAkABUB8JZACdADJsdGqugAA/uN3650YxDt69OmYbLCfVqmf4bpqXx5jojTQlmzAiLtgApJ2yIqDioPC/pblII7tDcwdpZvEsYAA",
@@ -4465,7 +4503,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-02T19:23:31.059Z",
+        "updatedAt": "2026-11-05T23:03:02.178Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de motorista de caminhão deve deixar claros o tipo de veículo, as cargas, as rotas, a documentação e os procedimentos de segurança que você realmente conhece. Categoria da CNH, EAR e MOPP só devem aparecer quando forem verdadeiros e relevantes para a vaga. Não invente quilometragem, carga, curso ou disponibilidade.",

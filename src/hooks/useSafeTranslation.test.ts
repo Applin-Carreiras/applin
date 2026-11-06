@@ -23,12 +23,12 @@ describe("useSafeTranslation", () => {
     expect(Array.isArray(faqs)).toBe(true);
     expect(faqs.length).toBeGreaterThan(0);
 
-    const lockedPackageFaq = faqs.find((f) =>
-      f.question.includes("relatório") || f.question.includes("borrada")
+    const freeFaq = faqs.find((f) =>
+      f.question.includes("gratuitos") || f.question.includes("comercializa")
     );
-    expect(lockedPackageFaq).toBeDefined();
-    expect(lockedPackageFaq?.answer).not.toContain("__PRICE_BRL_COMMA__");
-    expect(lockedPackageFaq?.answer).toContain("acervo de guias práticos");
+    expect(freeFaq).toBeDefined();
+    expect(freeFaq?.answer).not.toContain("__PRICE_BRL_COMMA__");
+    expect(freeFaq?.answer).toContain("gratuitamente");
   });
 
   it("handles variable interpolation using {{ name }} pattern", () => {
