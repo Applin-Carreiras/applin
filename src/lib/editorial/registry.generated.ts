@@ -16,10 +16,12 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Cálculo de Rescisão Trabalhista: Direitos e Prazos CLT 2026",
         "type": "article",
         "media": {
-          "coverAlt": "Profissional de RH analisando documentos de rescisão trabalhista em mesa de escritório moderno",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt/cover-horizontal.jpg",
-          "provider": "antigravity"
+          "coverAlt": "Calculadora, caneta e documentos em mesa de trabalho para cálculo de rescisão trabalhista e verbas rescisórias CLT",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt/cover-square.webp",
+          "photographer": "jakeandlindsay",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Calculator_(5639214967).jpg"
         },
         "description": "Domine o cálculo de rescisão CLT em 2026: tabelas por tipo de desligamento, prazos, multas e exemplos práticos. Garanta todos os seus direitos.",
         "excerpt": "Guia completo com tabelas, exemplos e prazos atualizados para calcular sua rescisão trabalhista em 2026.",
@@ -43,7 +45,7 @@ export const BLOG_ARTICLES = [
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T17:00:00.478+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:12:23.261Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "O cálculo da rescisão CLT em 2026 soma saldo de salário, aviso prévio, férias vencidas e proporcionais, 13º proporcional, FGTS e multa de 40% (ou 20% no acordo). O pagamento deve ocorrer em até 10 dias corridos após o desligamento, com homologação eSocial e multa por atraso.",
@@ -76,10 +78,12 @@ export const BLOG_ARTICLES = [
         "seoTitle": "A Profissão que Mais Cresceu com IA: Por Que Eletricistas?",
         "type": "article",
         "media": {
-          "coverAlt": "Eletricistas trabalham em infraestrutura elétrica que atende à crescente demanda dos data centers movidos pela inteligência artificial",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-horizontal.jpg",
-          "provider": "antigravity"
+          "coverAlt": "Eletricista profissional trabalhando na manutenção e cabeamento de quadro elétrico e painel industrial",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-square.webp",
+          "photographer": "Sergeev Pavel",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Electrician_at_the_work.jpg"
         },
         "description": "Reportagem da Exame mostra que a profissão que mais cresceu com a IA é a de eletricista, impulsionada pela expansão dos data centers e da demanda por energia.",
         "excerpt": "Eletricistas lideram crescimento de profissões na era da IA, aponta reportagem da Exame.",
@@ -103,7 +107,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-10-07T02:00:02.864+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:12:35.320Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Segundo reportagem da Exame e levantamento do setor de infraestrutura, a profissão técnica que mais cresceu com a expansão da IA é a de eletricista industrial, impulsionada pela construção acelerada de data centers modernos e pela demanda contínua por conexões de energia de alta capacidade no Brasil e no exterior.",
@@ -198,8 +202,8 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "coverAlt": "Profissionais brasileiros analisando dados em ambiente corporativo moderno para entender o impacto da IA no trabalho",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho/cover-horizontal.jpg",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho/cover-square.webp",
           "provider": "antigravity"
         },
         "description": "Entenda o que os dados mostram sobre IA e empregos no Brasil, o impacto nos ATS e Gupy, exigências da CLT e como se qualificar profissionalmente.",
@@ -222,7 +226,7 @@ export const BLOG_ARTICLES = [
           "noticia-entrevistas-video-ia-processos-seletivos"
         ],
         "publishedAt": "2026-10-05T11:50:48.262+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:14:22.233Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Os dados indicam que a IA não substitui empregos em massa, mas transforma funções: tarefas repetitivas são automatizadas enquanto cresce a demanda por habilidades digitais, socioemocionais e de supervisão de sistemas. A preparação exige requalificação contínua, domínio de ferramentas como ATS e Gupy e adaptação às exigências da CLT e do MTE.",
@@ -368,9 +372,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAkABUB8JQBOgBu1wCsVMkAAAP7Qvi5zoZyiC0uFzSvC5mL/7krv/FYrMD33iib3iHmbpWqvgAAA",
-          "coverAlt": "Como usar Inteligência Artificial para fazer currículo sem inventar dados",
+          "coverAlt": "Mãos digitando prompts em teclado de notebook ao lado de bloco de notas para estruturar currículo profissional com inteligência artificial",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-com-ia/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-com-ia/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-com-ia/cover-square.webp",
+          "photographer": "Pixel.la Free Stock Photos",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Hand-laptop-notebook-typing_(23698140194).jpg"
         },
         "description": "Descubra qual a melhor IA para fazer currículo e passar no ATS. Comparativo direto entre ChatGPT, Claude e Gemini com dicas práticas e modelos.",
         "excerpt": "Guia prático e comparativo direto entre ChatGPT, Claude e Gemini para elaborar currículos aprovados em triagens ATS sem alucinações ou vazamento de dados.",
@@ -404,7 +411,7 @@ export const BLOG_ARTICLES = [
           "palavras-chave-mais-buscadas-para-curriculo-administrativo"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T16:44:47.030Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A melhor IA para fazer currículo depende da prioridade: o Claude 3.5 Sonnet oferece a redação mais natural e sem exageros para organizar conquistas profissionais; o ChatGPT (GPT-4o) destaca-se em analisar os requisitos da vaga; e o Google Gemini é ágil no cruzamento de dados com o mercado de trabalho. Para aprovação nos computadores de seleção das empresas (como Gupy e Workday), nunca use a IA para gerar o arquivo final: use-a para organizar suas ideias e monte o documento em editores tradicionais (como Google Docs ou Word) em formato limpo de coluna única.",
@@ -1268,8 +1275,8 @@ export const BLOG_ARTICLES = [
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
           "coverAlt": "Profissional analisando currículo impresso ao lado do notebook em escritório corporativo iluminado por luz natural",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats/cover-horizontal.jpg",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats/cover-square.webp",
           "provider": "antigravity"
         },
         "description": "Aprenda a formatar a seção de habilidades do currículo para o ATS: termos exatos, modelo pronto, exemplos antes e depois e checklist final.",
@@ -1304,7 +1311,7 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
         "publishedAt": "2026-10-01T03:00:00.115+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:13:06.378Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Estruture a seção de habilidades em lista simples, coluna única, com título padrão ('Habilidades' ou 'Competências Técnicas') e termos idênticos aos do anúncio somados à nomenclatura da CBO, sempre com nível e evidência. Evite colunas, gráficos de estrelas e adjetivos soltos: o ATS compara termos e descarta o que não consegue ler.",
@@ -1384,11 +1391,11 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Perfil na Gupy: 3 Modelos Prontos para Passar nos Testes",
         "type": "article",
         "media": {
-          "coverAlt": "A woman working on a laptop from home, focusing on digital tasks and communication.",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-horizontal.png",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-horizontal.png",
+          "coverAlt": "Candidata utilizando notebook para preencher perfil profissional e testes de recrutamento na plataforma Gupy",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-square.webp",
           "photographer": "Atlantic Ambience",
-          "provider": "pexels",
+          "provider": "Pexels",
           "sourcePageUrl": "https://www.pexels.com/photo/woman-using-a-laptop-at-a-table-12932587/"
         },
         "description": "Aprenda como preencher perfil na Gupy para passar nos testes: campos que o ATS lê, palavras-chave, modelos prontos e checklist final.",
@@ -1421,7 +1428,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-10-01T03:00:06.963+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:11:43.359Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para passar nos testes da Gupy, preencha o perfil com palavras-chave exatas da vaga, dados verificáveis (CNH, CLT, certificações), experiências com verbos de ação e métricas, e mantenha o perfil 100% completo — é isso que o ATS lê antes de liberar a etapa de testes.",
@@ -1808,10 +1815,12 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por RH",
         "type": "article",
         "media": {
-          "coverAlt": "Profissional analisando seu perfil no LinkedIn em um escritório moderno com iluminação natural",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-quem contrata-e-selecionadores de vagas/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-quem contrata-e-selecionadores de vagas/cover-horizontal.jpg",
-          "provider": "antigravity"
+          "coverAlt": "Notebook aberto em mesa de trabalho com interface web para gestão de contatos e perfil profissional no LinkedIn",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters/cover-square.webp",
+          "photographer": "Unsplash",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Desktop_with_laptop_and_calculator_(Unsplash).jpg"
         },
         "description": "Aprenda a otimizar seu perfil, usar palavras-chave e integrar com ATS para ser encontrado por quem contrata e selecionadores de vagas no LinkedIn. Guia prático 2026.",
         "excerpt": "Guia prático para otimizar seu perfil no LinkedIn e ser encontrado por quem contrata e selecionadores de vagas em 2026.",
@@ -1835,7 +1844,7 @@ export const BLOG_ARTICLES = [
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T18:00:12.183+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:13:59.932Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para ser encontrado por quem contrata e selecionadores de vagas no LinkedIn, otimize o título e a seção 'Sobre' com palavras-chave da sua área, ative o modo 'Aberto a Oportunidades', mantenha o perfil atualizado e integrado a ATS como Gupy e Kenoby, e participe de comunidades do seu setor.",
@@ -1869,8 +1878,8 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "coverAlt": "Profissional se comunicando em reunião de trabalho com colegas em escritório moderno",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/cover-horizontal.jpg",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/cover-square.webp",
           "provider": "antigravity"
         },
         "description": "Descubra 6 frases que parecem educadas mas prejudicam sua imagem profissional. Veja alternativas práticas e exemplos para se comunicar melhor.",
@@ -1893,7 +1902,7 @@ export const BLOG_ARTICLES = [
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d"
         ],
         "publishedAt": "2026-10-05T03:00:00.538+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:14:10.774Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Frases como 'desculpe incomodar', 'não sei se é minha obrigação' e 'só estou passando para avisar' parecem educadas, mas transmitem insegurança, falta de iniciativa ou passividade. Substitua-as por formulações diretas e propositivas que reforcem sua competência e profissionalismo.",
@@ -1926,8 +1935,8 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "coverAlt": "Profissional analisando candidaturas de emprego em laptop durante busca por recolocação no mercado de trabalho",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca/cover-horizontal.jpg",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca/cover-square.webp",
           "provider": "antigravity"
         },
         "description": "Descubra 5 estratégias práticas para encontrar emprego rápido em 2026: otimização para ATS, canais certos, direitos CLT e plano de ação. Comece agora!",
@@ -1952,7 +1961,7 @@ export const BLOG_ARTICLES = [
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T18:00:04.461+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:14:39.557Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para encontrar emprego rápido em 2026, otimize seu currículo para sistemas ATS, diversifique canais de candidatura, prepare-se para entrevistas, ative sua rede de contatos e entenda seus direitos trabalhistas. Um plano de ação com metas diárias e prazos realistas acelera a recolocação.",
@@ -2550,9 +2559,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JYwAAuHoSqQA/c6CWseV04E9v0XOMHKcNgLXeHVmB5r+mVlBQAAA",
-          "coverAlt": "Currículo para serviços gerais: exemplos prontos",
+          "coverAlt": "Profissional de serviços gerais e conservação predial realizando limpeza de piso em ambiente comercial",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/cover-square.webp",
+          "photographer": "Peter van der Sluijs",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cleaning_of_a_floor_in_company_Vietnam.jpg"
         },
         "description": "Copie modelos de currículo para serviços gerais e auxiliar de limpeza em PDF. Exemplos de objetivos, rotinas práticas e frases com ou sem experiência.",
         "excerpt": "Modelos prontos de currículo para serviços gerais e auxiliar de limpeza em PDF com objetivos, rotinas reais e exemplos práticos para copiar e preencher.",
@@ -2584,7 +2596,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T16:44:35.611Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais e salve o documento em formato PDF em coluna única para garantir leitura imediata por quem está contratando.",
@@ -3070,9 +3082,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQAAkABUB8JYwC7AEDrMm4eAD+Tm5w+K3KnH/CNuTACzoAxhf2diKfjNTDPX/sRo5iYb3jhh3MKAdCzI3y2s5NAOYOHSvw6aZNAAAA",
-          "coverAlt": "Currículo para profissionais acima de 50 anos",
+          "coverAlt": "Profissional maduro participando de entrevista de emprego em mesa de escritório corporativo",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-profissionais-acima-de-50-anos/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-profissionais-acima-de-50-anos/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-profissionais-acima-de-50-anos/cover-square.webp",
+          "photographer": "Alan Cleaver",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Job_interview.jpg"
         },
         "description": "Aprenda a fazer um currículo para profissionais acima de 50 anos. Veja modelo funcional pronto, como colocar a idade e blindar seu CV contra filtros ATS.",
         "excerpt": "Modelo pronto e guia prático de currículo para profissionais acima de 50 anos: formato funcional, blindagem contra etarismo em ATS e valorização da trajetória.",
@@ -3109,7 +3124,7 @@ export const BLOG_ARTICLES = [
           "career-gap-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T16:45:24.435Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para profissionais acima de 50 anos deve focar nos últimos 10 a 15 anos de trajetória, destacando resultados práticos comprovados, facilidade de convivência e cursos recentes. Não coloque data de nascimento ou documentos por segurança, priorizando o que você sabe fazer hoje para garantir que seu currículo seja valorizado por quem está contratando.",
@@ -3237,11 +3252,11 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Currículo Administrativo: 7 Grupos de Palavras-Chave ATS",
         "type": "article",
         "media": {
-          "coverAlt": "Crop anonymous female filling questionnaire when applying for job sitting in employer office",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-horizontal.jpg",
+          "coverAlt": "Candidata preenchendo formulário de candidatura a vaga administrativa no escritório da empresa",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-square.webp",
           "photographer": "Sora Shimazaki",
-          "provider": "pexels",
+          "provider": "Pexels",
           "sourcePageUrl": "https://www.pexels.com/photo/woman-filling-job-application-form-in-office-with-boss-5668858/"
         },
         "description": "Descubra as palavras-chave mais buscadas para currículo administrativo, organize por grupos e passe pela triagem do ATS com modelos prontos.",
@@ -3275,7 +3290,7 @@ export const BLOG_ARTICLES = [
           "career-gap-resume"
         ],
         "publishedAt": "2026-10-01T03:00:10.374+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:11:58.471Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "As palavras-chave mais buscadas para currículo administrativo são termos técnicos e operacionais que aparecem na descrição da vaga e nos filtros do ATS, como Pacote Office, Excel intermediário, rotinas administrativas, atendimento ao cliente, lançamento em ERP, emissão de notas fiscais, controle de planilhas, CLT, CNH e organização de arquivos. Elas precisam estar no título, no resumo e nas experiências, com contexto e métricas.",
@@ -4033,9 +4048,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkABUB8JZgCdAEC1zbq50AA/vFsGG4+CyCXpw0V4smLf5MOe7pEXlyEAh3Cxs0EfEldNqtBVAAA",
-          "coverAlt": "Como colocar trabalho autônomo no currículo: exemplos práticos",
+          "coverAlt": "Comerciante e trabalhador autônomo organizando produtos e atendimento ao público no Mercado Municipal de São Paulo",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-autonomo-no-curriculo/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-autonomo-no-curriculo/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-autonomo-no-curriculo/cover-square.webp",
+          "photographer": "Wilfredor",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Municipal_Market_of_S%C3%A3o_Paulo_city.jpg"
         },
         "description": "Aprenda como colocar trabalho autônomo, bicos e MEI no currículo. Veja modelos prontos de frases e como passar na triagem de vagas formais sem vínculo CLT.",
         "excerpt": "Aprenda a colocar trabalho autônomo, bicos e atuação por conta própria no currículo com modelos prontos e termos profissionais aceitos por sistemas ATS.",
@@ -4072,7 +4090,7 @@ export const BLOG_ARTICLES = [
           "return-to-work-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T16:45:00.982Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar trabalho autônomo e bicos no currículo de forma profissional, registre a atividade na seção de Experiência Profissional identificando o cargo autônomo, período e rotinas reais. Detalhe tipos de clientes atendidos e ferramentas utilizadas, demonstrando responsabilidade prática sem forçar um vínculo formal de emprego.",
@@ -4187,9 +4205,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABUB8JZwAAvwkSiog6gAA/szUwb6KmPfVnWCt7VD1nBQLur67RZXhQ33o71gGGuuLk9pvCDrm46d49XW3ziqgIAAA",
-          "coverAlt": "Exemplo visual de mensagem pronta para enviar currículo em PDF pelo WhatsApp",
+          "coverAlt": "Pessoa segurando celular smartphone com aplicativo WhatsApp aberto redigindo mensagem profissional",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-square.webp",
+          "photographer": "Helar Lukats",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Whatsapp_texting.jpg"
         },
         "description": "Aprenda a enviar seu currículo em PDF pelo WhatsApp no celular. Copie modelos prontos de mensagens para vagas operacionais, comércio e zeladoria sem erros.",
         "excerpt": "Aprenda a enviar seu currículo em PDF pelo WhatsApp no celular e copie modelos prontos de mensagens para vagas operacionais, comércio e zeladoria.",
@@ -4225,7 +4246,7 @@ export const BLOG_ARTICLES = [
           "describe-actual-job-duties"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T16:43:54.822Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",
@@ -4360,11 +4381,11 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Transição de Carreira aos 40 Anos: 7 Passos e Modelo Pronto",
         "type": "article",
         "media": {
-          "coverAlt": "A man packing up his desk in an office setting with papers and a phone.",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-horizontal.jpg",
+          "coverAlt": "Profissional organizando seus pertences em mesa de escritório ao planejar nova etapa e transição de carreira",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-square.webp",
           "photographer": "RDNE Stock project",
-          "provider": "pexels",
+          "provider": "Pexels",
           "sourcePageUrl": "https://www.pexels.com/photo/man-packing-up-his-desk-7581042/"
         },
         "description": "Passo a passo para transição de carreira aos 40 anos: diagnóstico, currículo para ATS, prazos e modelos prontos. Comece sua transição hoje.",
@@ -4394,7 +4415,7 @@ export const BLOG_ARTICLES = [
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats"
         ],
         "publishedAt": "2026-10-01T03:00:16.497+00:00",
-        "updatedAt": "2026-11-06T02:22:31.916Z",
+        "updatedAt": "2026-11-06T17:12:11.130Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A transição de carreira aos 40 anos funciona em 7 passos: diagnóstico de habilidades transferíveis, validação de mercado, planejamento financeiro de 6 a 12 meses, requalificação direcionada, currículo otimizado para ATS (Gupy, Kenoby, Catho), rede de contatos profissionais estratégico no LinkedIn e candidatura em vagas-ponte. O segredo é migrar competências, não começar do zero.",

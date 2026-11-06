@@ -45,6 +45,7 @@ Applin operates on a **Serverless Headless CMS** architecture:
 - Never write SQL migrations or manual JSON files in the frontend repository for editorial publications.
 - **As Skills Estratégicas do Applin (Consulte em `.agents/skills/`):**
   - `applin-editorial-pipeline`: Esteira completa de produção de conteúdo, Notion backlog, geração de imagem, AWS DynamoDB/S3 e publicação.
+  - `applin-editorial-briefing`: Padrão e especificação para concepção de esqueletos e briefings editoriais 2.0 no Notion (SEO técnico, fontes oficiais E-E-A-T e escrita humanizada para a persona 45+).
   - `applin-seo-growth`: Governança de SEO técnico, 10 módulos de aquisição, GSC MCP, Schema.org JSON-LD e revisão pré-merge de diffs.
   - `applin-strategic-titles`: Engenharia de títulos estratégicos de alto CTR, limites estritos de caracteres (50-60 chars), palavra-chave à esquerda e neurocopywriting factual (zero clickbait).
   - `applin-editorial-images`: Curadoria visual, fotojornalismo (Agência Brasil, Wikimedia Commons), conformidade de direitos autorais, esteira CLI de upload no S3/CDN com créditos E-E-A-T.

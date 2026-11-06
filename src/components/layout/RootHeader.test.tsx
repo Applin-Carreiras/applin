@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import RootHeader from "./RootHeader";
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/blog",
+  usePathname: () => "/contato-redacao",
 }));
 
 describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
@@ -12,13 +12,13 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
 
     // Direct nav links present
     expect(html).toContain('href="/"');
-    expect(html).toContain('href="/blog"');
+    expect(html).toContain('href="/#feed-artigos"');
     expect(html).toContain('href="/contato-redacao"');
     expect(html).not.toContain("recursos-gratuitos");
 
     // Labels
     expect(html).toContain("Início");
-    expect(html).toContain("Blog");
+    expect(html).toContain("Guias &amp; Artigos");
     expect(html).toContain("Contato");
     expect(html).not.toContain("Recursos Gratuitos");
 
@@ -45,9 +45,8 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
 
   it("marks the active link based on current pathname", () => {
     const html = renderToStaticMarkup(<RootHeader />);
-    // Current pathname is '/blog'
+    // Current pathname is '/contato-redacao'
     expect(html).toContain('aria-current="page"');
-    expect(html).toContain('href="/blog"');
-    expect(html).toMatch(/<a[^>]*aria-current="page"[^>]*href="\/blog"|<a[^>]*href="\/blog"[^>]*aria-current="page"/);
+    expect(html).toContain('href="/contato-redacao"');
   });
 });

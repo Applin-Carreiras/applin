@@ -62,7 +62,7 @@ export default function BlogArticleFeed({
       params.set("pagina", String(page));
     }
     const query = params.toString();
-    return query ? `/blog?${query}` : "/blog";
+    return query ? `/?${query}` : "/";
   }
 
   if (total === 0) {

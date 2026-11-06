@@ -34,7 +34,7 @@ describe("BlogArticleFeed (Progressive Load More & SEO Fallback)", () => {
     );
 
     expect(html).toContain("<noscript>");
-    expect(html).toContain('href="/blog?categoria=oficios-praticos&amp;pagina=2"');
+    expect(html).toContain('href="/?categoria=oficios-praticos&amp;pagina=2"');
     expect(html).toContain("Página seguinte");
   });
 

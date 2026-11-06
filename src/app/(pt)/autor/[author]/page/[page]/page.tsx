@@ -198,18 +198,12 @@ export default async function BlogAuthorPaginatedPage({
           {
             "@type": "ListItem",
             position: 2,
-            name: "Blog",
-            item: `${BLOG_SITE_URL}/blog`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
             name: pageName,
             item: `${BLOG_SITE_URL}/autor/${entity.slug}`,
           },
           {
             "@type": "ListItem",
-            position: 4,
+            position: 3,
             name: `Página ${pageNum}`,
             item: pageUrl,
           },
@@ -230,10 +224,7 @@ export default async function BlogAuthorPaginatedPage({
             Início
           </Link>
           <span aria-hidden="true" className="text-zinc-400">/</span>
-          <Link href="/blog" className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm">
-            Blog
-          </Link>
-          <span aria-hidden="true" className="text-zinc-400">/</span>
+
           <Link
             href={`/autor/${entity.slug}`}
             className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm"

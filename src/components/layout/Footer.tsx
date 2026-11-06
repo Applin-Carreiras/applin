@@ -73,7 +73,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
       title: "Editorial",
       links: [
         { label: "Início", href: "/" },
-        { label: "Blog", href: "/blog" },
+        { label: "Guias & Artigos", href: "/#feed-artigos" },
         { label: "Política Editorial", href: "/politica-editorial" },
       ],
     },

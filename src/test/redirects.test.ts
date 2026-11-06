@@ -24,7 +24,7 @@ describe("eliminação do loop de redirecionamento /noticias e /blog (Issue #94)
     const noticiasWildcard = redirects.find((r) => r.source === "/noticias/:slug*");
 
     expect(noticiasRoot).toBeDefined();
-    expect(noticiasRoot?.destination).toBe("/blog");
+    expect(noticiasRoot?.destination).toBe("/");
     expect(noticiasRoot?.permanent).toBe(true);
 
     expect(noticiasWildcard).toBeDefined();
@@ -87,7 +87,7 @@ describe("eliminação do loop de redirecionamento /noticias e /blog (Issue #94)
     const expectedTopicRedirects = [
       { source: "/topico/curriculo-pdf-ats", destination: "/blog/alternativa-ao-canva-para-curriculo-ats" },
       { source: "/topico/ia-curriculo", destination: "/blog/curriculo-com-ia" },
-      { source: "/topico/fcs", destination: "/blog" },
+      { source: "/topico/fcs", destination: "/" },
     ];
 
     for (const expected of expectedTopicRedirects) {

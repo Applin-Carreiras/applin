@@ -15,11 +15,11 @@ describe("unified blog and hub redirects (Issues #137 e #140)", () => {
   it("has permanent 301 redirects for all 5 legacy hub routes pointing to /blog?categoria=...", () => {
     const redirects = getSeoRedirects();
     const legacyHubs = [
-      { source: "/blog/curriculo", destination: "/blog?categoria=curriculo" },
-      { source: "/blog/carreira", destination: "/blog?categoria=carreira" },
-      { source: "/blog/emprego", destination: "/blog?categoria=emprego" },
-      { source: "/blog/profissoes", destination: "/blog?categoria=profissoes" },
-      { source: "/blog/mercado-de-trabalho", destination: "/blog?categoria=mercado-de-trabalho" },
+      { source: "/blog/curriculo", destination: "/?categoria=curriculo" },
+      { source: "/blog/carreira", destination: "/?categoria=carreira" },
+      { source: "/blog/emprego", destination: "/?categoria=emprego" },
+      { source: "/blog/profissoes", destination: "/?categoria=profissoes" },
+      { source: "/blog/mercado-de-trabalho", destination: "/?categoria=mercado-de-trabalho" },
     ];
 
     for (const legacy of legacyHubs) {
@@ -43,7 +43,8 @@ describe("unified blog and hub redirects (Issues #137 e #140)", () => {
     const entries = await sitemap();
     const urls = entries.map((entry) => String(entry.url));
 
-    expect(urls).toContain("https://applin.com.br/blog");
+    expect(urls).toContain("https://applin.com.br");
+    expect(urls).not.toContain("https://applin.com.br/blog");
 
     for (const hub of ["curriculo", "carreira", "emprego", "profissoes", "mercado-de-trabalho"]) {
       expect(urls).not.toContain(`https://applin.com.br/blog/${hub}`);

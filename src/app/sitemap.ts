@@ -33,7 +33,6 @@ export const STATIC_PAGE_LAST_MODIFIED: Record<string, string> = {
 
 export const staticRoutes = [
   "",
-  "/blog",
   "/blog/recentes",
   "/politica-editorial",
   "/politica-de-correcoes",
@@ -268,7 +267,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     staticPages.push({
       url,
       ...(lastModified ? { lastModified } : {}),
-      ...(path === "" || path === "/blog"
+      ...(path === ""
         ? { images: [`${siteUrl}/opengraph-image`] }
         : {}),
     });

@@ -39,7 +39,7 @@ describe("editorial route integrity", () => {
 
   it("ensures news routes and legacy services route are permanently retired with 301 redirects", () => {
     const nextConfigContent = fs.readFileSync(path.resolve(__dirname, "../../next.config.ts"), "utf8");
-    expect(nextConfigContent).toContain('{ source: "/noticias", destination: "/blog", permanent: true }');
+    expect(nextConfigContent).toContain('{ source: "/noticias", destination: "/", permanent: true }');
     expect(nextConfigContent).toContain('{ source: "/noticias/:slug*", destination: "/blog/:slug*", permanent: true }');
     expect(nextConfigContent).toContain('{ source: "/sitemap-news.xml", destination: "/sitemap.xml", permanent: true }');
     expect(nextConfigContent).toContain('{ source: "/servicos", destination: "/", permanent: true }');
