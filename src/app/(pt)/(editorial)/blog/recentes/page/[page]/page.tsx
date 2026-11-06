@@ -144,18 +144,12 @@ export default async function RecentesPaginatedPage({
           {
             "@type": "ListItem",
             position: 2,
-            name: "Blog",
-            item: `${BLOG_SITE_URL}/blog`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
             name: "Recentes",
             item: `${BLOG_SITE_URL}/blog/recentes`,
           },
           {
             "@type": "ListItem",
-            position: 4,
+            position: 3,
             name: `Página ${pageNum}`,
             item: pageUrl,
           },
@@ -176,10 +170,7 @@ export default async function RecentesPaginatedPage({
             Início
           </Link>
           <span aria-hidden="true" className="text-zinc-400">/</span>
-          <Link href="/blog" className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm">
-            Blog
-          </Link>
-          <span aria-hidden="true" className="text-zinc-400">/</span>
+
           <Link href="/blog/recentes" className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm">
             Recentes
           </Link>

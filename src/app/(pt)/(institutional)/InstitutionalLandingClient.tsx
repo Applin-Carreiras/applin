@@ -1,110 +1,109 @@
-
-
-import EditorialHeroFaixa from "@/components/landing/EditorialHeroFaixa";
-import QuickShortcutsBar from "@/components/landing/QuickShortcutsBar";
-import StartHereSection from "@/components/landing/StartHereSection";
-import NewsCompactFeedSection from "@/components/landing/NewsCompactFeedSection";
-import HowWeReportSection from "@/components/landing/HowWeReportSection";
-import EditorialHubsSection from "@/components/landing/EditorialHubsSection";
-import EditorialClosingSection, { type FaqItem } from "@/components/landing/EditorialClosingSection";
-import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
+import BlogCategoryFilterTabs, { type BlogSortOrder } from "@/components/blog/BlogCategoryFilterTabs";
+import BlogHeroSearch from "@/components/blog/BlogHeroSearch";
+import BlogArticleFeed from "@/components/blog/BlogArticleFeed";
+import {
+  normalizeCategoryQuery,
+  matchArticleCategory,
+  BLOG_CATEGORY_FILTERS,
+} from "@/lib/editorial/categories";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
+import { POSTS_PER_PAGE_RECENTES } from "@/lib/editorial/pagination";
 
-export const EDITORIAL_PORTAL_FAQ: FaqItem[] = [
-  {
-    question: "Como vencer o preconceito de idade (filtro etarista) na triagem de vagas?",
-    answer:
-      "Para contornar filtros automáticos de idade e valorizar sua bagagem, foque nos últimos 10 a 15 anos de trajetória profissional. Apresente um resumo inicial evidenciando pontualidade, estabilidade, capacidade de resolver problemas práticos e domínio das ferramentas da sua área. Não é obrigatório incluir datas de formação antiga ou idade no cabeçalho do documento.",
-  },
-  {
-    question: "Como colocar trabalho autônomo, diarista ou bicos no currículo?",
-    answer:
-      "Experiência prática sem carteira assinada tem valor real para os contratantes. Organize esse histórico sob o título 'Trabalhador Autônomo' ou 'Prestação de Serviços', informando o período de atuação, os tipos de clientes atendidos (como residências, lojas ou condomínios) e as principais tarefas executadas (manutenção, pintura, elétrica, cuidados ou transporte).",
-  },
-  {
-    question: "Como mandar mensagem educada e profissional para vagas no WhatsApp?",
-    answer:
-      "Envie uma mensagem curta e respeitosa: dê 'Bom dia' ou 'Boa tarde', apresente seu nome completo, cite o nome da vaga e onde viu a divulgação. Destaque em uma frase seus anos de experiência no ofício e envie seu currículo em formato PDF com seu nome no arquivo (por exemplo: Curriculo-Carlos-Silva.pdf).",
-  },
-  {
-    question: "Como enviar currículo em formato simples (Word ou PDF) sem ser travado por robôs (ATS)?",
-    answer:
-      "Sistemas de triagem como a Gupy leem com mais precisão arquivos limpos em formato Word (.docx) ou PDF de texto puro. Evite artes complexas feitas no Canva com caixas de texto sobrepostas, ícones gráficos no lugar de palavras ou fotos decorativas. Mantenha seções padrão: Dados de Contato, Objetivo, Experiência e Cursos.",
-  },
-  {
-    question: "O Applin cobra por modelos de currículo ou serviços de revisão?",
-    answer:
-      "Não. O Applin opera 100% como portal editorial gratuito e aberto. Não comercializamos serviços de elaboração de currículo, não fazemos cobranças por PIX ou cartão e todos os nossos modelos e guias estão disponíveis livremente para leitura e cópia.",
-  },
-];
+function parseArticleDate(article: BlogRegistryPost): number {
+  return Date.parse(article.updatedAt || article.publishedAt || "") || 0;
+}
+
+function parseReadingMinutes(article: BlogRegistryPost): number {
+  const match = (article.readingTime || "").match(/(\d+)/);
+  return match ? parseInt(match[1], 10) : 5;
+}
 
 interface InstitutionalLandingClientProps {
   posts?: readonly BlogRegistryPost[];
+  searchParams?: { categoria?: string; pagina?: string; ordem?: string };
 }
 
 export default function InstitutionalLandingClient({
   posts,
+  searchParams,
 }: InstitutionalLandingClientProps = {}) {
   const allPosts = posts ?? (blogPostsFromRegistry as readonly BlogRegistryPost[]);
-  const publishedPtPosts = allPosts.filter(
-    (p) => p.status === "published" && p.locale === "pt-BR"
-  );
+  const publishedPtPosts = allPosts
+    .filter((p) => p.status === "published" && p.locale === "pt-BR" && p.type !== "news")
+    .toSorted((first, second) => parseArticleDate(second) - parseArticleDate(first));
 
-  // Faixa 1: Destaque Principal (curriculo-ats-o-que-e) + 2 Secundárias
-  const featured =
-    publishedPtPosts.find((p) => p.slug === "curriculo-ats-o-que-e") ??
-    publishedPtPosts[0] ??
-    null;
+  const rawCategory = searchParams?.categoria;
+  const rawSort = searchParams?.ordem;
+  const activeSort: BlogSortOrder =
+    rawSort === "rapida" || rawSort === "az" ? rawSort : "recentes";
 
-  const secondaryCandidates = [
-    publishedPtPosts.find((p) => p.slug === "como-passar-na-gupy-dicas-curriculo"),
-    publishedPtPosts.find((p) => p.slug === "como-enviar-curriculo-pelo-whatsapp"),
-  ].filter((p): p is BlogRegistryPost => Boolean(p && p !== featured));
+  const activeCategoryId = normalizeCategoryQuery(rawCategory);
+  const currentPage = Math.max(1, Number(searchParams?.pagina) || 1);
 
-  if (secondaryCandidates.length < 2) {
-    const fallbacks = publishedPtPosts.filter(
-      (p) => p !== featured && !secondaryCandidates.includes(p) && p.type !== "news"
-    );
-    while (secondaryCandidates.length < 2 && fallbacks.length > 0) {
-      secondaryCandidates.push(fallbacks.shift()!);
-    }
+  // Contagem dinâmica por categoria
+  const articleCounts: Record<string, number> = {
+    todos: publishedPtPosts.length,
+    "oficios-praticos": publishedPtPosts.filter((art) => matchArticleCategory(art, "oficios-praticos")).length,
+    "maturidade-45": publishedPtPosts.filter((art) => matchArticleCategory(art, "maturidade-45")).length,
+    "trabalho-informal": publishedPtPosts.filter((art) => matchArticleCategory(art, "trabalho-informal")).length,
+    "whatsapp-abordagem": publishedPtPosts.filter((art) => matchArticleCategory(art, "whatsapp-abordagem")).length,
+  };
+
+  // Filtragem por Categoria
+  const filteredArticles =
+    activeCategoryId === "todos"
+      ? publishedPtPosts
+      : publishedPtPosts.filter((art) => matchArticleCategory(art, activeCategoryId));
+
+  // Ordenação
+  const sortedArticles = [...filteredArticles];
+  if (activeSort === "rapida") {
+    sortedArticles.sort((a, b) => parseReadingMinutes(a) - parseReadingMinutes(b));
+  } else if (activeSort === "az") {
+    sortedArticles.sort((a, b) => (a.title || "").localeCompare(b.title || "", "pt-BR"));
   }
 
+  // Quantidade inicial visível para Server-Side Rendering
+  const initialVisibleCount = Math.max(POSTS_PER_PAGE_RECENTES, currentPage * POSTS_PER_PAGE_RECENTES);
+
+  const activeFilter =
+    BLOG_CATEGORY_FILTERS.find((f) => f.id === activeCategoryId) ||
+    BLOG_CATEGORY_FILTERS[0];
+
   return (
-    <div className="relative flex flex-col overflow-hidden bg-background">
-      {/* Faixa 1: Destaque Principal + 2 Matérias Secundárias de carreira/currículo */}
-      <EditorialHeroFaixa featured={featured} secondary={secondaryCandidates} />
+    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
+      {/* HERO EDITORIAL IMERSIVO COM BUSCA INTEGRADA */}
+      <BlogHeroSearch />
 
-      {/* Faixa 2: Barra de atalhos rápidos com chips de alto contraste por ocupação */}
-      <QuickShortcutsBar />
+      {/* ABAS DE FILTRO POR CATEGORIA & SELETOR DE ORDENAÇÃO */}
+      <BlogCategoryFilterTabs
+        initialCategory={activeCategoryId}
+        articleCounts={articleCounts}
+        initialSort={activeSort}
+        basePath="/"
+      />
 
-      {/* Faixa 3: Bloco "Comece por Aqui" com os 5 guias-pilar */}
-      <StartHereSection />
-
-      {/* Faixa 4: Últimas Notícias e Análises em feed compacto e limpo */}
-      <NewsCompactFeedSection articles={publishedPtPosts} />
-
-      {/* Faixa 5: Box institucional "Como Apuramos" (E-E-A-T, transparência e link para /politica-editorial) */}
-      <HowWeReportSection />
-
-      {/* Faixa 6: Vitrines temáticas dos 5 Hubs (Currículo, Carreira, Emprego, Profissões, Mercado) */}
-      <EditorialHubsSection />
-
-      {/* Captura de Leads / Modelo Harvard */}
-      <section
-        id="captura-modelo-harvard"
-        aria-label="Modelo de Currículo Profissional Padrão Harvard"
-        className="container mx-auto max-w-screen-xl px-4 py-8 sm:px-8"
+      {/* CABEÇALHO DO GRID COM STATUS DA BUSCA / FILTRO */}
+      <div
+        id="blog-feed-title"
+        className="mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-3"
       >
-        <LeadCaptureCard
-          variant="resume_kit"
-          sourcePageType="blog_home"
-          sourceSlug="home-editorial"
+        <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+          {activeCategoryId === "todos" ? "Todos os Guias e Modelos" : activeFilter.label}
+        </h2>
+      </div>
+
+      {/* FEED DE ARTIGOS COM EXPANSÃO PROGRESSIVA */}
+      <section id="blog-articles-grid" aria-label="Lista de artigos do blog" className="mt-6">
+        <BlogArticleFeed
+          key={`${activeCategoryId}-${activeSort}`}
+          articles={sortedArticles}
+          initialVisible={initialVisibleCount}
+          pageSize={POSTS_PER_PAGE_RECENTES}
+          currentCategory={activeCategoryId}
+          currentSort={activeSort}
         />
       </section>
-
-      {/* Faixa 7: Bloco de encerramento sóbrio com link para Central de Ajuda e Contato da Redação */}
-      <EditorialClosingSection faqQuestions={EDITORIAL_PORTAL_FAQ} />
-    </div>
+    </main>
   );
 }

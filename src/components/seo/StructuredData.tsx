@@ -306,6 +306,56 @@ function buildDefaultImageObject(caption: string, url = `${SITE_URL}/opengraph-i
   };
 }
 
+function buildArticleImageObject(post: BlogPost): Record<string, unknown> {
+  const media = post.media;
+  if (!media?.coverHorizontal) {
+    return buildDefaultImageObject(media?.coverAlt || `${post.title} | Blog Applin`, getBlogArticleOgImageUrl(post));
+  }
+
+  const imageUrl = media.coverHorizontal.startsWith("http")
+    ? media.coverHorizontal
+    : `${SITE_URL}${media.coverHorizontal}`;
+
+  const creditText = media.photographer && media.provider
+    ? `${media.photographer} / ${media.provider}`
+    : media.photographer
+      ? media.photographer
+      : media.provider
+        ? media.provider
+        : "Applin";
+
+  const license = media.sourcePageUrl || `${SITE_URL}/politica-editorial`;
+  const acquireLicensePage = media.sourcePageUrl || `${SITE_URL}/politica-editorial`;
+
+  const creator = media.photographer
+    ? {
+        "@type": "Person",
+        name: media.photographer,
+      }
+    : {
+        "@type": "Organization",
+        name: media.provider || "Applin",
+        url: SITE_URL,
+      };
+
+  return {
+    "@type": "ImageObject",
+    "@id": `${imageUrl}#image`,
+    url: imageUrl,
+    contentUrl: imageUrl,
+    width: 1200,
+    height: 675,
+    caption: media.coverAlt || `${post.title} | Blog Applin`,
+    creditText,
+    creator,
+    copyrightHolder: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    license,
+    acquireLicensePage,
+  };
+}
+
 export function buildBlogPostingStructuredData(
   post: BlogPost,
   blocks?: readonly EditorialBlock[],
@@ -342,10 +392,7 @@ export function buildBlogPostingStructuredData(
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", ".hero-answer", "article > p:first-of-type"],
     },
-    image: isNews && post.media ? [
-      post.media.coverHorizontal ? (post.media.coverHorizontal.startsWith("http") ? post.media.coverHorizontal : `${SITE_URL}${post.media.coverHorizontal}`) : undefined, // 16:9
-      post.media.coverSquare ? (post.media.coverSquare.startsWith("http") ? post.media.coverSquare : `${SITE_URL}${post.media.coverSquare}`) : undefined // 1:1
-    ].filter((url): url is string => Boolean(url)) : buildDefaultImageObject(post.media?.coverAlt || `${post.title} | Blog Applin`, getBlogArticleOgImageUrl(post)),
+    image: buildArticleImageObject(post),
     author: {
       "@type": authorEntity.type || "Organization",
       "@id": authorId,

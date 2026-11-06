@@ -16,10 +16,12 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Cálculo de Rescisão Trabalhista: Direitos e Prazos CLT 2026",
         "type": "article",
         "media": {
-          "coverAlt": "Profissional de RH analisando documentos de rescisão trabalhista em mesa de escritório moderno",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt/cover-horizontal.jpg",
-          "provider": "antigravity"
+          "coverAlt": "Calculadora, caneta e documentos em mesa de trabalho para cálculo de rescisão trabalhista e verbas rescisórias CLT",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt/cover-square.webp",
+          "photographer": "jakeandlindsay",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Calculator_(5639214967).jpg"
         },
         "description": "Domine o cálculo de rescisão CLT em 2026: tabelas por tipo de desligamento, prazos, multas e exemplos práticos. Garanta todos os seus direitos.",
         "excerpt": "Guia completo com tabelas, exemplos e prazos atualizados para calcular sua rescisão trabalhista em 2026.",
@@ -43,7 +45,7 @@ export const BLOG_ARTICLES = [
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T17:00:00.478+00:00",
-        "updatedAt": "2026-11-05T23:04:58.750Z",
+        "updatedAt": "2026-11-06T17:12:23.261Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "O cálculo da rescisão CLT em 2026 soma saldo de salário, aviso prévio, férias vencidas e proporcionais, 13º proporcional, FGTS e multa de 40% (ou 20% no acordo). O pagamento deve ocorrer em até 10 dias corridos após o desligamento, com homologação eSocial e multa por atraso.",
@@ -76,10 +78,12 @@ export const BLOG_ARTICLES = [
         "seoTitle": "A Profissão que Mais Cresceu com IA: Por Que Eletricistas?",
         "type": "article",
         "media": {
-          "coverAlt": "Eletricistas trabalham em infraestrutura elétrica que atende à crescente demanda dos data centers movidos pela inteligência artificial",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-horizontal.jpg",
-          "provider": "antigravity"
+          "coverAlt": "Eletricista profissional trabalhando na manutenção e cabeamento de quadro elétrico e painel industrial",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-square.webp",
+          "photographer": "Sergeev Pavel",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Electrician_at_the_work.jpg"
         },
         "description": "Reportagem da Exame mostra que a profissão que mais cresceu com a IA é a de eletricista, impulsionada pela expansão dos data centers e da demanda por energia.",
         "excerpt": "Eletricistas lideram crescimento de profissões na era da IA, aponta reportagem da Exame.",
@@ -103,7 +107,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-10-07T02:00:02.864+00:00",
-        "updatedAt": "2026-11-05T23:04:59.412Z",
+        "updatedAt": "2026-11-06T17:12:35.320Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Segundo reportagem da Exame e levantamento do setor de infraestrutura, a profissão técnica que mais cresceu com a expansão da IA é a de eletricista industrial, impulsionada pela construção acelerada de data centers modernos e pela demanda contínua por conexões de energia de alta capacidade no Brasil e no exterior.",
@@ -137,10 +141,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkABUB8JQAAYuoZMTa6AAD+wGWzN8kcCHfZ91G3d+Ylevy72gqPjoMdN83MEin6D95iCER11ysADCLgAA==",
-          "coverAlt": "Profissional em entrevista de emprego respondendo perguntas comportamentais com método STAR",
+          "coverAlt": "Entrevista de emprego com diálogo profissional e avaliação comportamental",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/perguntas-comportamentais-entrevista-metodo-star/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/perguntas-comportamentais-entrevista-metodo-star/cover-square.webp",
-          "provider": "antigravity"
+          "photographer": "amtec_photos",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Woman_Conducting_an_Interview.jpg"
         },
         "description": "Domine as perguntas comportamentais mais difíceis com o método STAR. Exemplos reais, tabela comparativa e banco de histórias para passar na entrevista.",
         "excerpt": "Aprenda a estruturar respostas STAR para as perguntas comportamentais mais difíceis e aumente sua taxa de aprovação.",
@@ -164,7 +170,7 @@ export const BLOG_ARTICLES = [
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77"
         ],
         "publishedAt": "2026-10-07T18:00:15.791+00:00",
-        "updatedAt": "2026-11-05T23:04:56.388Z",
+        "updatedAt": "2026-11-06T18:48:03.553Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "As perguntas comportamentais em entrevistas de emprego avaliam resolução de conflitos, resiliência sob pressão e histórico de entregas. Estruture sua resposta aplicando o método STAR (Situação, Tarefa, Ação e Resultado), demonstrando competências práticas com métricas objetivas, aprendizados adquiridos e foco consistente em soluções que impactaram a empresa.",
@@ -197,10 +203,12 @@ export const BLOG_ARTICLES = [
         "seoTitle": "IA Vai Substituir Empregos? O que os Dados Revelam para 2026",
         "type": "article",
         "media": {
-          "coverAlt": "Profissionais brasileiros analisando dados em ambiente corporativo moderno para entender o impacto da IA no trabalho",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho/cover-horizontal.jpg",
-          "provider": "antigravity"
+          "coverAlt": "Linha de produção automatizada com braços robóticos industriais exemplificando o futuro do trabalho",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho/cover-square.webp",
+          "photographer": "KUKA Roboter GmbH, Bachmann",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Factory_Automation_Robotics_Palettizing_Bread.jpg"
         },
         "description": "Entenda o que os dados mostram sobre IA e empregos no Brasil, o impacto nos ATS e Gupy, exigências da CLT e como se qualificar profissionalmente.",
         "excerpt": "Entenda o que os dados mostram sobre IA e empregos e como se preparar para o futuro do trabalho.",
@@ -222,7 +230,7 @@ export const BLOG_ARTICLES = [
           "noticia-entrevistas-video-ia-processos-seletivos"
         ],
         "publishedAt": "2026-10-05T11:50:48.262+00:00",
-        "updatedAt": "2026-11-05T23:05:00.103Z",
+        "updatedAt": "2026-11-06T18:57:38.587Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Os dados indicam que a IA não substitui empregos em massa, mas transforma funções: tarefas repetitivas são automatizadas enquanto cresce a demanda por habilidades digitais, socioemocionais e de supervisão de sistemas. A preparação exige requalificação contínua, domínio de ferramentas como ATS e Gupy e adaptação às exigências da CLT e do MTE.",
@@ -255,9 +263,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoQAAkABUB8JZgCdACUiCcfAAD+wkloIGz2hu+ozqKdi3VE3kKPJWi6Q+uDSSbbNmDzj2v/oFqP+gbDfyWHXSFVCJQonZT7ApYAAA==",
-          "coverAlt": "Currículo para auxiliar administrativo: exemplos e habilidades",
+          "coverAlt": "Profissional administrativo atuando em mesa de escritório com computador e rotinas de organização",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-administrativo/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-administrativo/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-administrativo/cover-square.webp",
+          "photographer": "Kristin Bradley",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:US_Army_51408_Luis_Pagan-Arroyo,_duty_officer_at_the_U.S._Army_Garrison_Hohenfels_Installation_Operations_Center,_might_look_like_your_average_office_worker,_but_he_and_his_four_colleagues_are_the_garrison%27s_behind.jpg"
         },
         "description": "Veja como fazer currículo para auxiliar administrativo com objetivo, resumo, experiência, documentos, planilhas, atendimento e sistemas.",
         "excerpt": "Um guia para transformar rotinas administrativas comuns em experiências claras, específicas e verdadeiras no currículo.",
@@ -288,7 +299,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T18:57:16.371Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para auxiliar administrativo deve mostrar rotinas reais de escritório: documentos, planilhas, atendimento, agenda, cadastros, emissão e conferência de informações, suporte financeiro ou comercial e uso de sistemas. O segredo é trocar frases genéricas por tarefas específicas, sem inventar Excel avançado, ERP, idioma ou métrica.",
@@ -368,9 +379,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAkABUB8JQBOgBu1wCsVMkAAAP7Qvi5zoZyiC0uFzSvC5mL/7krv/FYrMD33iib3iHmbpWqvgAAA",
-          "coverAlt": "Como usar Inteligência Artificial para fazer currículo sem inventar dados",
+          "coverAlt": "Mãos digitando prompts em teclado de notebook ao lado de bloco de notas para estruturar currículo profissional com inteligência artificial",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-com-ia/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-com-ia/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-com-ia/cover-square.webp",
+          "photographer": "Pixel.la Free Stock Photos",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Hand-laptop-notebook-typing_(23698140194).jpg"
         },
         "description": "Descubra qual a melhor IA para fazer currículo e passar no ATS. Comparativo direto entre ChatGPT, Claude e Gemini com dicas práticas e modelos.",
         "excerpt": "Guia prático e comparativo direto entre ChatGPT, Claude e Gemini para elaborar currículos aprovados em triagens ATS sem alucinações ou vazamento de dados.",
@@ -404,7 +418,7 @@ export const BLOG_ARTICLES = [
           "palavras-chave-mais-buscadas-para-curriculo-administrativo"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T16:44:47.030Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A melhor IA para fazer currículo depende da prioridade: o Claude 3.5 Sonnet oferece a redação mais natural e sem exageros para organizar conquistas profissionais; o ChatGPT (GPT-4o) destaca-se em analisar os requisitos da vaga; e o Google Gemini é ágil no cruzamento de dados com o mercado de trabalho. Para aprovação nos computadores de seleção das empresas (como Gupy e Workday), nunca use a IA para gerar o arquivo final: use-a para organizar suas ideias e monte o documento em editores tradicionais (como Google Docs ou Word) em formato limpo de coluna única.",
@@ -490,9 +504,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAkABUB8JZwAAxWdP4wAAP7GwgWMueuXiMXKfa0Q6FvGn6AeFNQHL15WIVkrQAA=",
-          "coverAlt": "Comparativo técnico entre modelo de currículo visual do Canva e estrutura legível para robôs ATS",
+          "coverAlt": "Comparativo entre modelo gráfico do Canva e estrutura em coluna única legível para ATS",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/alternativa-ao-canva-para-curriculo-ats/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/alternativa-ao-canva-para-curriculo-ats/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/alternativa-ao-canva-para-curriculo-ats/cover-square.webp",
+          "photographer": "Redação Applin",
+          "provider": "Acervo Técnico Applin",
+          "sourcePageUrl": "https://applin.com.br/politica-editorial"
         },
         "description": "Descubra a melhor alternativa ao Canva para criar currículo compatível com ATS e Gupy. Compare diagramação, veja por que robôs reprovam e crie em PDF limpo.",
         "excerpt": "Entenda por que modelos visuais do Canva são rejeitados na triagem automatizada da Gupy e como criar um currículo em formato ATS aprovado por robôs.",
@@ -519,7 +536,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-10-16T15:47:03.279+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T18:58:34.733Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A melhor alternativa ao Canva para currículo compatível com ATS é utilizar um gerador focado em legibilidade de máquina, como o Applin. Enquanto o Canva prioriza estética visual com caixas flutuantes e múltiplas colunas que fragmentam a leitura da Gupy, um modelo ATS utiliza coluna única linear, cabeçalhos padronizados e texto vetorial pesquisável em PDF.",
@@ -618,9 +635,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkABUB8JaACdAC1SgJJIAAA/q+eGtJHWYj35aIhDZFbzXRR/5V4LOZilINMYZ+g+lA1Fw2OAAAA",
-          "coverAlt": "Currículo ATS: o que é e como preparar o seu para sistemas de recrutamento",
+          "coverAlt": "Estrutura esquemática de currículo formatado para triagem de sistemas ATS",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-ats-o-que-e/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-ats-o-que-e/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-ats-o-que-e/cover-square.webp",
+          "photographer": "Redação Applin",
+          "provider": "Acervo Técnico Applin",
+          "sourcePageUrl": "https://applin.com.br/politica-editorial"
         },
         "description": "Entenda o que é currículo ATS, como sistemas de recrutamento leem seu arquivo e como estruturá-lo com palavras-chave reais e formato visual limpo.",
         "excerpt": "Um guia introdutório para candidatos que precisam passar por filtros ATS sem exageros, promessas falsas ou otimização artificial.",
@@ -645,7 +665,7 @@ export const BLOG_ARTICLES = [
           "alternativa-ao-canva-para-curriculo-ats"
         ],
         "publishedAt": "2026-07-23T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:03:05.292Z",
+        "updatedAt": "2026-11-06T18:58:33.840Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Currículo ATS é um currículo escrito e formatado para ser lido com clareza por sistemas de recrutamento. A base é usar estrutura simples, termos compatíveis com a vaga e informações profissionais verdadeiras, sem esconder palavras-chave ou inventar experiências.",
@@ -761,9 +781,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Modelo de currículo para auxiliar de manutenção predial com ferramentas e normas técnicas",
+          "coverAlt": "Oficina de manutenção predial com ferramentas e bancada de trabalho para reparos industriais e prediais",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-manutencao-predial/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-manutencao-predial/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-manutencao-predial/cover-square.webp",
+          "photographer": "Christoph Braun",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Werkstatt_eines_Schiffszimmerers_im_Altonaer_Museum_IMG_5128_edit.jpg"
         },
         "description": "Aprenda como fazer currículo para auxiliar de manutenção predial: rotinas de hidráulica, elétrica básica, NR-10, NR-35, ferramentas e modelo pronto.",
         "excerpt": "Descubra como estruturar o currículo para auxiliar de manutenção predial: ferramentas essenciais, elétrica básica, hidráulica, NR-10, NR-35 e modelo prático.",
@@ -792,7 +815,7 @@ export const BLOG_ARTICLES = [
           "mechanic-maintenance-technician-resume"
         ],
         "publishedAt": "2026-11-04T18:07:14.554Z",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T17:35:43.952Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para auxiliar de manutenção predial deve comprovar atuação polivalente em elétrica básica, hidráulica, pintura e pequenos reparos civis. Especifique ferramentas dominadas, conformidade com normas regulamentadoras (NR-10 e NR-35) e capacidade de atendimento ágil a ordens de serviço preventivas e corretivas em condomínios, indústrias ou edifícios comerciais.",
@@ -877,9 +900,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACQAQCdASoQAAkABUB8JQBOgCHDMfAA/uLNbZ+KiO4zNDmwigJu0R/KFQVs7HtcAAA=",
-          "coverAlt": "Currículo para Transição de Carreira: como destacar habilidades transferíveis",
+          "coverAlt": "Planejamento de transição de carreira com anotações em mesa de escritório",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-transicao-de-carreira/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-transicao-de-carreira/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-transicao-de-carreira/cover-square.webp",
+          "photographer": "Pixel.la Free Stock Photos",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Hands-desk-office-working_(24326654535).jpg"
         },
         "description": "Aprenda a reestruturar seu currículo para mudar de profissão, destacando habilidades transferíveis e traduzindo experiências passadas.",
         "excerpt": "Estratégias para profissionais experientes apresentarem sua bagagem de forma atraente ao migrar de setor.",
@@ -905,7 +931,7 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:05:03.002Z",
+        "updatedAt": "2026-11-06T18:48:13.734Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para a transição de carreira, faça um resumo de perfil conectando sua bagagem anterior à nova área e reescreva a descrição dos cargos antigos usando o vocabulário e as competências transferíveis da nova profissão.",
@@ -961,9 +987,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JQAAW1VZPUAA/t6WhGdV1WUYKKfaxJIxPBKXq0Ze/cmScwdAAAAA",
-          "coverAlt": "Como explicar uma lacuna no currículo sem se expor demais",
+          "coverAlt": "Profissional fazendo anotações no caderno com relógio de pulso planejando linha do tempo do currículo",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-explicar-lacuna-no-curriculo/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-explicar-lacuna-no-curriculo/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-explicar-lacuna-no-curriculo/cover-square.webp",
+          "photographer": "Alejandro Escamilla",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Left-handed_writing_with_wristwatch.jpg"
         },
         "description": "Veja como explicar lacuna no currículo com honestidade, brevidade e exemplos para saúde, cuidado familiar, estudos, demissão e recolocação.",
         "excerpt": "Um guia prático para tratar períodos sem trabalhar no currículo, decidir o que escrever e preparar uma explicação segura para entrevista.",
@@ -995,7 +1024,7 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T18:57:24.389Z",
         "readingTime": "7 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para explicar uma lacuna no currículo, identifique o período, diga apenas o motivo necessário e destaque o que é relevante para a vaga atual. Use uma frase curta quando a pausa afetar a leitura das datas; deixe detalhes pessoais para a entrevista e não invente cursos, projetos ou empregos para preencher espaço.",
@@ -1063,9 +1092,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAQCdASoQAAkABUB8JQBOgBCE38AA/mZjbc/6sRWovRntWVUYqz+K8rNA2a1ALLUC6FNicJbKqPs8NVpM0/J4krT2LIaQAAA=",
-          "coverAlt": "Currículo para operador de caixa em supermercado",
+          "coverAlt": "Terminal de ponto de venda PDV com leitor de código de barras e caixa registradora para operador de caixa",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-operador-de-caixa/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-operador-de-caixa/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-operador-de-caixa/cover-square.webp",
+          "photographer": "Kanesue",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cash_register_Japan2007.JPG"
         },
         "description": "Organize abertura, fechamento, pagamentos, conferência, atendimento e sistemas no currículo de operador de caixa.",
         "excerpt": "Organize abertura, pagamentos, conferência e atendimento no currículo de operador de caixa.",
@@ -1096,7 +1128,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T17:36:43.955Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de operador de caixa deve mostrar as tarefas que você realmente executou, como abertura e fechamento, pagamentos, conferência, atendimento e uso de PDV. Inclua sangria, prevenção de perdas ou sistemas apenas quando fizeram parte da sua rotina.",
@@ -1156,9 +1188,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAQCdASoQAAkABUB8JZQAAZI7RQAA/rfmPXwB9I97oCd+ugFe92bJNhY8jOTlejzpRF6lSmTEPA9g1k1xwa7nLuILhUmkcQrgejhwAAA=",
-          "coverAlt": "Como colocar CNH no currículo com categoria e EAR para motoristas",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/driver-resume/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/driver-resume/cover-square.webp"
+          "coverAlt": "Documento oficial de Carteira Nacional de Habilitação CNH para comprovação profissional",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-colocar-cnh-no-curriculo/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-colocar-cnh-no-curriculo/cover-square.webp",
+          "photographer": "Elza Fiúza",
+          "provider": "Agência Brasil",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Novacnh2006.jpg"
         },
         "description": "Saiba como colocar CNH no currículo com tabela comparativa de categorias C, D e E, regras de EAR, exigências de exame toxicológico e normas NR-10 e NR-35.",
         "excerpt": "Veja onde e como colocar CNH no currículo, tabela de categorias C, D e E, regras de EAR e reciclagens obrigatórias das normas NR-10 e NR-35.",
@@ -1192,7 +1227,7 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-10-15T14:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T18:47:51.676Z",
         "readingTime": "7 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para colocar a CNH no currículo de forma estratégica, informe sua categoria e anotações como EAR no cabeçalho quando dirigir for o requisito principal da vaga. Para funções onde a condução é secundária, posicione a habilitação em Informações Adicionais, acompanhada de cursos do Contran e reciclagens válidas de NR-10 e NR-35.",
@@ -1262,15 +1297,17 @@ export const BLOG_ARTICLES = [
         "slug": "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
         "primaryTopicId": "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
         "status": "published",
-        "title": "Seção de habilidades para ATS: modelo pronto com 8 itens e 3 exemplos antes e depois",
-        "seoTitle": "Seção de Habilidades para ATS: Modelo Pronto e Exemplos",
+        "title": "Habilidades no Currículo ATS: Modelo Pronto com 8 Itens",
+        "seoTitle": "Habilidades no Currículo ATS: Modelo Pronto com 8 Itens",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
-          "coverAlt": "Profissional analisando currículo impresso ao lado do notebook em escritório corporativo iluminado por luz natural",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats/cover-horizontal.jpg",
-          "provider": "antigravity"
+          "coverAlt": "Pranchetas com canetas e checklist organizado para estruturação de habilidades no currículo",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats/cover-square.webp",
+          "photographer": "U.S. Marine Corps",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:USMC-100914-M-0646Q-45.jpg"
         },
         "description": "Aprenda a formatar a seção de habilidades do currículo para o ATS: termos exatos, modelo pronto, exemplos antes e depois e checklist final.",
         "excerpt": "Anatomia da leitura automatizada, palavras-chave certas e modelo pronto de seção de habilidades.",
@@ -1304,7 +1341,7 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
         "publishedAt": "2026-10-01T03:00:00.115+00:00",
-        "updatedAt": "2026-11-05T23:03:06.033Z",
+        "updatedAt": "2026-11-06T18:57:52.375Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Estruture a seção de habilidades em lista simples, coluna única, com título padrão ('Habilidades' ou 'Competências Técnicas') e termos idênticos aos do anúncio somados à nomenclatura da CBO, sempre com nível e evidência. Evite colunas, gráficos de estrelas e adjetivos soltos: o ATS compara termos e descarta o que não consegue ler.",
@@ -1384,11 +1421,11 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Perfil na Gupy: 3 Modelos Prontos para Passar nos Testes",
         "type": "article",
         "media": {
-          "coverAlt": "A woman working on a laptop from home, focusing on digital tasks and communication.",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-horizontal.png",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-horizontal.png",
+          "coverAlt": "Candidata utilizando notebook para preencher perfil profissional e testes de recrutamento na plataforma Gupy",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-square.webp",
           "photographer": "Atlantic Ambience",
-          "provider": "pexels",
+          "provider": "Pexels",
           "sourcePageUrl": "https://www.pexels.com/photo/woman-using-a-laptop-at-a-table-12932587/"
         },
         "description": "Aprenda como preencher perfil na Gupy para passar nos testes: campos que o ATS lê, palavras-chave, modelos prontos e checklist final.",
@@ -1421,7 +1458,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-10-01T03:00:06.963+00:00",
-        "updatedAt": "2026-11-05T23:03:04.761Z",
+        "updatedAt": "2026-11-06T17:11:43.359Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para passar nos testes da Gupy, preencha o perfil com palavras-chave exatas da vaga, dados verificáveis (CNH, CLT, certificações), experiências com verbos de ação e métricas, e mantenha o perfil 100% completo — é isso que o ATS lê antes de liberar a etapa de testes.",
@@ -1502,9 +1539,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Modelo pronto de currículo para zelador predial com rotinas de manutenção e liderança",
+          "coverAlt": "Bancada com ferramentas manuais de manutenção, reparo e conservação predial e condominial",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-zelador-predial/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-zelador-predial/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-zelador-predial/cover-square.webp",
+          "photographer": "Jorge Royan",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Vienna_-_Carpenter_workshop_tools_-_0027.jpg"
         },
         "description": "Aprenda como fazer currículo para zelador predial: manutenção de bombas, barriletes, NR-10, NR-35, liderança de portaria e modelo pronto.",
         "excerpt": "Descubra como estruturar o currículo para zelador predial: manutenção preventiva, barriletes, geradores, liderança de equipe, normas técnicas e modelo prático.",
@@ -1533,7 +1573,7 @@ export const BLOG_ARTICLES = [
           "electrician-resume"
         ],
         "publishedAt": "2026-11-04T18:16:47.553Z",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T17:35:30.511Z",
         "readingTime": "14 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para zelador predial deve comprovar domínio prático da manutenção preventiva (hidráulica, elétrica e barriletes), conformidade com normas técnicas (NR-10 e NR-35) e capacidade de liderança operacional da equipe de portaria e limpeza. Destaque o porte dos condomínios atendidos (número de torres e unidades), certificações técnicas e rotinas de fiscalização de fornecedores terceirizados.",
@@ -1625,9 +1665,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
-          "coverAlt": "Modelo de currículo para auxiliar de logística e estoque com destaque para WMS e coletor de dados RF",
+          "coverAlt": "Galpão logístico organizado com empilhadeira e sistema de porta-paletes para controle de estoque WMS",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-logistica-estoque/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-logistica-estoque/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-logistica-estoque/cover-square.webp",
+          "photographer": "Axisadman",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Modern_warehouse_with_pallet_rack_storage_system.jpg"
         },
         "description": "Guia prático e modelos de currículo para auxiliar de logística e estoque. Domine coletor RF, sistema WMS, picking, conferência cega e rotinas de CDs para 45+.",
         "excerpt": "Aprenda a estruturar um currículo de alto impacto para logística: operação de sistemas WMS, coletor RF, separação de pedidos (picking/packing), conferência cega, inventário e oportunidades para profissionais 45+.",
@@ -1649,7 +1692,7 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-04T18:25:59.660Z",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T17:33:59.217Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para auxiliar de logística e estoque deve comprovar experiência prática com coletores de radiofrequência (RF), operação de sistemas WMS (Warehouse Management System), conferência de notas fiscais e separação de pedidos (picking) com baixa taxa de avarias. Para o profissional maduro (45+), destaque a pontualidade britânica, disciplina operacional, rigor em inventários cíclicos e disponibilidade para turnos em centros de distribuição.",
@@ -1717,9 +1760,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
-          "coverAlt": "Modelo de currículo para recepcionista hospitalar e de clínica médica com foco em prontuário eletrônico e faturamento TISS",
+          "coverAlt": "Balcão de recepção e triagem de pacientes em hospital e clínica médica com sistema de prontuário e atendimento",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-recepcionista-hospitalar-clinica/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-recepcionista-hospitalar-clinica/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-recepcionista-hospitalar-clinica/cover-square.webp",
+          "photographer": "玄史生",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Linkou_CGMH_Admission_Center_and_SET_News_20180802.jpg"
         },
         "description": "Guia prático e modelos de currículo para recepcionista hospitalar e de clínica. Domine sistemas Tasy e MV, guias TISS/TUSS, prevenção de glosas e acolhimento 45+.",
         "excerpt": "Aprenda a estruturar um currículo atrativo para recepção em saúde: sistemas MV Soul e Tasy, faturamento de guias TISS/TUSS, prevenção de glosas, protocolos Manchester e acolhimento humanizado para candidatos 45+.",
@@ -1741,7 +1787,7 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-04T18:24:25.124Z",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T17:36:23.722Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para recepcionista hospitalar e de clínica médica deve comprovar domínio prático de sistemas de prontuário eletrônico (como MV Soul e Tasy), agilidade no faturamento de guias TISS/TUSS de convênios médicos e excelência em acolhimento humanizado. Destaque estabilidade emocional, discrição no tratamento de dados sensíveis sob a LGPD e experiência na gestão de fluxos de pronto atendimento ou consultas eletivas com foco em zero glosas.",
@@ -1808,10 +1854,12 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por RH",
         "type": "article",
         "media": {
-          "coverAlt": "Profissional analisando seu perfil no LinkedIn em um escritório moderno com iluminação natural",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-quem contrata-e-selecionadores de vagas/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-quem contrata-e-selecionadores de vagas/cover-horizontal.jpg",
-          "provider": "antigravity"
+          "coverAlt": "Notebook aberto em mesa de trabalho com interface web para gestão de contatos e perfil profissional no LinkedIn",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters/cover-square.webp",
+          "photographer": "Unsplash",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Desktop_with_laptop_and_calculator_(Unsplash).jpg"
         },
         "description": "Aprenda a otimizar seu perfil, usar palavras-chave e integrar com ATS para ser encontrado por quem contrata e selecionadores de vagas no LinkedIn. Guia prático 2026.",
         "excerpt": "Guia prático para otimizar seu perfil no LinkedIn e ser encontrado por quem contrata e selecionadores de vagas em 2026.",
@@ -1835,7 +1883,7 @@ export const BLOG_ARTICLES = [
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T18:00:12.183+00:00",
-        "updatedAt": "2026-11-05T23:04:57.272Z",
+        "updatedAt": "2026-11-06T17:13:59.932Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para ser encontrado por quem contrata e selecionadores de vagas no LinkedIn, otimize o título e a seção 'Sobre' com palavras-chave da sua área, ative o modo 'Aberto a Oportunidades', mantenha o perfil atualizado e integrado a ATS como Gupy e Kenoby, e participe de comunidades do seu setor.",
@@ -1868,10 +1916,12 @@ export const BLOG_ARTICLES = [
         "seoTitle": "6 Frases Educadas que Prejudicam sua Imagem no Trabalho",
         "type": "article",
         "media": {
-          "coverAlt": "Profissional se comunicando em reunião de trabalho com colegas em escritório moderno",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/cover-horizontal.jpg",
-          "provider": "antigravity"
+          "coverAlt": "Profissionais dialogando em reunião corporativa sobre comunicação interpessoal no trabalho",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/cover-square.webp",
+          "photographer": "Richter Frank-Jurgen",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Alan_Hassenfeld,_Chairman,_Hasbro,_in_discussion_with_Hubert_Burda,_Chairman,_Hubert_Burda_Media,_at_the_Horasis_Global_India_Business_Meeting_2009_-_Flickr_-_Horasis.jpg"
         },
         "description": "Descubra 6 frases que parecem educadas mas prejudicam sua imagem profissional. Veja alternativas práticas e exemplos para se comunicar melhor.",
         "excerpt": "Frases educadas podem esconder armadilhas de comunicação que afetam sua reputação. Veja como substituí-las.",
@@ -1893,7 +1943,7 @@ export const BLOG_ARTICLES = [
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d"
         ],
         "publishedAt": "2026-10-05T03:00:00.538+00:00",
-        "updatedAt": "2026-11-05T23:05:00.847Z",
+        "updatedAt": "2026-11-06T18:57:33.198Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Frases como 'desculpe incomodar', 'não sei se é minha obrigação' e 'só estou passando para avisar' parecem educadas, mas transmitem insegurança, falta de iniciativa ou passividade. Substitua-as por formulações diretas e propositivas que reforcem sua competência e profissionalismo.",
@@ -1925,10 +1975,12 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Como Encontrar Emprego Rápido: 5 Estratégias para 2026",
         "type": "article",
         "media": {
-          "coverAlt": "Profissional analisando candidaturas de emprego em laptop durante busca por recolocação no mercado de trabalho",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca/cover-horizontal.jpg",
-          "provider": "antigravity"
+          "coverAlt": "Candidatos e recrutadores dialogando em feira de empregos e oportunidades profissionais",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca/cover-square.webp",
+          "photographer": "German Embassy London",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Exhibitors_at_the_Career_Fair_(30983205220).jpg"
         },
         "description": "Descubra 5 estratégias práticas para encontrar emprego rápido em 2026: otimização para ATS, canais certos, direitos CLT e plano de ação. Comece agora!",
         "excerpt": "Estratégias atualizadas para acelerar sua busca por emprego no Brasil, com foco em ATS, canais digitais e direitos trabalhistas.",
@@ -1952,7 +2004,7 @@ export const BLOG_ARTICLES = [
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T18:00:04.461+00:00",
-        "updatedAt": "2026-11-05T23:04:58.001Z",
+        "updatedAt": "2026-11-06T18:57:29.028Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para encontrar emprego rápido em 2026, otimize seu currículo para sistemas ATS, diversifique canais de candidatura, prepare-se para entrevistas, ative sua rede de contatos e entenda seus direitos trabalhistas. Um plano de ação com metas diárias e prazos realistas acelera a recolocação.",
@@ -1980,13 +2032,17 @@ export const BLOG_ARTICLES = [
         "slug": "como-descrever-atividades-no-curriculo",
         "primaryTopicId": "atividades-desenvolvidas",
         "status": "published",
-        "title": "Seu cargo diz pouco? Descreva o que realmente fazia",
+        "title": "Como Descrever Atividades no Currículo: Guia em 5 Passos",
+        "seoTitle": "Como Descrever Atividades no Currículo: Guia em 5 Passos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAkABUB8JYwAAsaX3wm+hQAA/rcfC8Dvu5MoksPsJkoGKU/EPRO8j8aF8Js9cGD3h6o2NOc8GAUAAAA=",
-          "coverAlt": "Como descrever atividades reais no currículo",
+          "coverAlt": "Mãos digitando descrições de atividades profissionais em teclado iluminado de notebook",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-descrever-atividades-no-curriculo/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-descrever-atividades-no-curriculo/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-descrever-atividades-no-curriculo/cover-square.webp",
+          "photographer": "Colin",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg"
         },
         "description": "Aprenda a transformar um cargo genérico em uma descrição clara de tarefas, contexto e evidências verdadeiras no currículo.",
         "excerpt": "Aprenda a explicar tarefas de cargos genéricos com contexto e evidências verdadeiras.",
@@ -2016,7 +2072,7 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:03:00.647Z",
+        "updatedAt": "2026-11-06T18:57:43.480Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Quando o nome do cargo é genérico, descreva a função com tarefas, contexto, ferramentas, público, frequência e escopo que você consegue comprovar. O objetivo não é trocar o cargo registrado nem aumentar sua senioridade, mas ajudar o recrutador a entender o trabalho que você realmente fazia.",
@@ -2070,9 +2126,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoQAAkABUB8JQAAOZL55tYAAM4+Q3QYS6p24ssf9bhmN5tKwc9Kyw0G0KrhI4QPpw1VHKu6tgAAAA==",
-          "coverAlt": "Currículo para porteiro e controlador de acesso",
+          "coverAlt": "Bancada e recepção de controle de acesso de condomínio residencial e comercial para serviços de portaria",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-porteiro/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-porteiro/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-porteiro/cover-square.webp",
+          "photographer": "Averette",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Grand_Doubletree_concierge.jpg"
         },
         "description": "Copie modelo pronto de currículo para porteiro e controlador de acesso. Veja como destacar CFTV, atendimento, escalas e rotinas para passar na seleção.",
         "excerpt": "Modelo pronto de currículo para porteiro e controlador de acesso em PDF com funções de portaria, CFTV, controle de acesso e atendimento a moradores.",
@@ -2103,7 +2162,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T17:33:33.129Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para porteiro deve destacar o controle de acesso de moradores e visitantes, operação de sistemas de CFTV, registro de correspondências e disciplina em escalas de revezamento. Ao estruturar seu documento, diferencie claramente a portaria da vigilância armada e salve o arquivo em PDF para envio ágil no recrutamento.",
@@ -2169,9 +2228,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAQCdASoQAAkABUB8JZQAAZI7RQAA/rfmPXwB9I97oCd+ugFe92bJNhY8jOTlejzpRF6lSmTEPA9g1k1xwa7nLuILhUmkcQrgejhwAAA=",
-          "coverAlt": "Currículo para motorista: CNH, EAR e exemplos",
+          "coverAlt": "Motorista profissional ao volante em trânsito urbano com atenção à direção",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-motorista/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-motorista/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-motorista/cover-square.webp",
+          "photographer": "Feliciano Guimarães",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Taxi_driver_(1438884409).jpg"
         },
         "description": "Veja como fazer currículo para motorista com CNH, EAR, veículos, rotas, entregas e exemplos por perfil.",
         "excerpt": "Um guia prático para motoristas urbanos, rodoviários e de entregas apresentarem experiência real sem inventar cursos ou requisitos.",
@@ -2202,7 +2264,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T18:47:45.547Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para motorista deve mostrar categoria da CNH, EAR quando a atividade exigir e você realmente tiver, tipos de veículos conduzidos, rotas atendidas, entregas ou transporte realizado, atendimento ao cliente, histórico de segurança e cursos relevantes. A regra é simples: destaque requisitos da vaga sem inventar qualificações.",
@@ -2283,9 +2345,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Modelo pronto de currículo para cuidador de idosos e acompanhante hospitalar",
+          "coverAlt": "Cuidadora e profissional de saúde aferindo a pressão arterial de paciente idosa em atendimento domiciliar",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-cuidador-de-idosos/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-cuidador-de-idosos/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-cuidador-de-idosos/cover-square.webp",
+          "photographer": "Bill Branson",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Nurse_takes_a_patient%27s_blood_pressure.jpg"
         },
         "description": "Aprenda a fazer um currículo para cuidador de idosos e acompanhante hospitalar: rotinas de AVDs, sinais vitais, escalas 12x36, checklist e modelo pronto.",
         "excerpt": "Aprenda a estruturar o currículo para cuidador de idosos e acompanhante hospitalar: rotinas de AVDs, sinais vitais, escalas 12x36, prevenção de quedas e modelo pronto.",
@@ -2314,7 +2379,7 @@ export const BLOG_ARTICLES = [
           "mechanic-maintenance-technician-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T17:34:22.792Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo eficaz para cuidador de idosos e acompanhante hospitalar deve destacar o domínio de Atividades da Vida Diária (AVDs), monitoramento de sinais vitais, prevenção de quedas e lesões por pressão (LPP), e rigor no cumprimento de prescrições médicas. Apresente cursos de capacitação (mínimo 160 horas), histórico de escalas (12x36 ou diurno) e postura ética, transmitindo confiabilidade técnica e estabilidade emocional para famílias e instituições de saúde.",
@@ -2399,9 +2464,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkABUB8JQBOgB+OdGBHwADOMKKc9N0Gi+55fWr7rDnK8vUsOn5CsGOObFlNPpOOLCluB/B4ZJweK4AAAA==",
-          "coverAlt": "Currículo para eletricista: serviços, NR-10 e manutenção",
+          "coverAlt": "Eletricista profissional realizando manutenção de fiação e instalação elétrica com capacete e EPIs no Brasil",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-eletricista/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-eletricista/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-eletricista/cover-square.webp",
+          "photographer": "Andrevruas",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Eletricista_araxa.JPG"
         },
         "description": "Veja como fazer um currículo para eletricista com modelos prontos. Inclua NR-10, experiências prediais e industriais e trabalho autônomo.",
         "excerpt": "Um guia prático para eletricistas prediais, industriais e de manutenção mostrarem serviços, cursos e experiências com clareza.",
@@ -2431,7 +2499,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:03:02.904Z",
+        "updatedAt": "2026-11-06T17:34:42.795Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para eletricista deve mostrar o tipo de serviço realizado, ambiente de atuação, cursos verdadeiros como NR-10 e NR-35, ferramentas usadas e exemplos de instalação, diagnóstico ou manutenção. O foco é provar experiência real com segurança, clareza e palavras da vaga, sem inventar números ou certificações.",
@@ -2549,9 +2617,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JYwAAuHoSqQA/c6CWseV04E9v0XOMHKcNgLXeHVmB5r+mVlBQAAA",
-          "coverAlt": "Currículo para serviços gerais: exemplos prontos",
+          "coverAlt": "Profissional de serviços gerais e conservação predial realizando limpeza de piso em ambiente comercial",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/cover-square.webp",
+          "photographer": "Peter van der Sluijs",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cleaning_of_a_floor_in_company_Vietnam.jpg"
         },
         "description": "Copie modelos de currículo para serviços gerais e auxiliar de limpeza em PDF. Exemplos de objetivos, rotinas práticas e frases com ou sem experiência.",
         "excerpt": "Modelos prontos de currículo para serviços gerais e auxiliar de limpeza em PDF com objetivos, rotinas reais e exemplos práticos para copiar e preencher.",
@@ -2583,7 +2654,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T16:44:35.611Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais e salve o documento em formato PDF em coluna única para garantir leitura imediata por quem está contratando.",
@@ -2662,14 +2733,17 @@ export const BLOG_ARTICLES = [
         "slug": "como-passar-na-gupy-dicas-curriculo",
         "primaryTopicId": "gupy",
         "status": "published",
-        "title": "Como passar na Gupy: currículo com mais compatibilidade com a vaga para a triagem",
-        "seoTitle": "Como Passar na Gupy: Dicas para compatibilidade com a vaga na primeira seleção",
+        "title": "Como Passar na Gupy: 5 Dicas para Aumentar sua Aderência",
+        "seoTitle": "Como Passar na Gupy: 5 Dicas para Aumentar sua Aderência",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQAAkABUB8JZQAAoifi3gAAP5oQbamBxlFA8x4RlxZrWlABCcB0ajsQ51keE6W4wOWbH9mUsQKkcjOObW9SM0XVS8eIuQN0EWQiWujgAA=",
-          "coverAlt": "Como passar na Gupy: currículo com mais compatibilidade com a vaga para a triagem",
+          "coverAlt": "Painel de triagem e inteligência artificial da plataforma Gupy para candidatos",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-passar-na-gupy-dicas-curriculo/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-passar-na-gupy-dicas-curriculo/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-passar-na-gupy-dicas-curriculo/cover-square.webp",
+          "photographer": "Redação Applin",
+          "provider": "Acervo Técnico Applin",
+          "sourcePageUrl": "https://applin.com.br/politica-editorial"
         },
         "description": "Entenda como a Gupy ordena perfis, como melhorar compatibilidade com a vaga sem burlar o sistema e como preparar currículo e cadastro com palavras-chave reais.",
         "excerpt": "Dicas práticas para melhorar a leitura do currículo e o preenchimento do perfil na Gupy sem promessas falsas de aprovação automática.",
@@ -2694,7 +2768,7 @@ export const BLOG_ARTICLES = [
           "como-preencher-perfil-na-gupy-para-passar-nos-testes"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:03:03.926Z",
+        "updatedAt": "2026-11-06T18:58:34.346Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para melhorar sua compatibilidade com a vaga na Gupy, mantenha o perfil completo, use o mesmo idioma da vaga, descreva experiências com ferramentas e resultados, prefira estrutura simples e revise o arquivo importado. A Gupy organiza perfis por compatibilidade, mas a decisão final continua com pessoas recrutadoras.",
@@ -2748,9 +2822,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABUB8JZAC7AEPhQPNe1AA9HdwkaqICRnd4+xi3/bPQerzKv5hgqj8iA/ub4OeqcqI3Z6t1K5iaBGeD6Ude7n5CAAA",
-          "coverAlt": "Como resumir muita experiência no currículo",
+          "coverAlt": "Profissional maduro sênior 50+ analisando documentos e histórico de carreira em mesa de trabalho",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-resumir-muita-experiencia-no-curriculo/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-resumir-muita-experiencia-no-curriculo/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-resumir-muita-experiencia-no-curriculo/cover-square.webp",
+          "photographer": "Kakha K.",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:%E1%83%97%E1%83%90%E1%83%9B%E1%83%90%E1%83%96_%E1%83%AE%E1%83%9B%E1%83%94%E1%83%9A%E1%83%98%E1%83%AB%E1%83%94.jpg"
         },
         "description": "Aprenda como resumir 20 ou 30 anos de experiência no currículo com matriz de relevância, exemplos editáveis, carreira antiga agrupada e foco na vaga.",
         "excerpt": "Um método prático para reduzir currículo longo sem perder evidências importantes, sem inventar resultados e sem repetir toda a carreira.",
@@ -2780,7 +2857,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T18:57:19.726Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para resumir muita experiência no currículo, escolha primeiro a vaga-alvo, detalhe os cargos recentes e mais relevantes, agrupe experiências antigas e corte atividades repetidas. O currículo deve mostrar progressão e evidências verdadeiras, sem transformar 20 ou 30 anos de carreira em uma lista cronológica interminável.",
@@ -2880,9 +2957,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAQCdASoQAAkABUB8JZwAAeI+o3wAAP6+VKxYRC33/hToxnVm3Dm2W8EJ/o86j16NPT3FDZtjnnQreXqMxRGmF9IlfoKJfoAAAA==",
-          "coverAlt": "Currículo para mecânico e técnico de manutenção",
+          "coverAlt": "Técnico mecânico realizando manutenção preventiva em motor de veículo utilitário",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-mecanico-tecnico-manutencao/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-mecanico-tecnico-manutencao/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-mecanico-tecnico-manutencao/cover-square.webp",
+          "photographer": "UVATERV / Fortepan",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Commercial_vehicle,_mechanic,_car_repair_Fortepan_67.jpg"
         },
         "description": "Organize equipamentos, diagnóstico, manutenção preventiva e corretiva, ferramentas e segurança no currículo técnico.",
         "excerpt": "Mostre equipamentos, diagnóstico e manutenção preventiva ou corretiva com contexto.",
@@ -2913,7 +2993,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:03:01.489Z",
+        "updatedAt": "2026-11-06T18:47:56.969Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de mecânico ou técnico de manutenção deve mostrar quais equipamentos, processos e ferramentas você realmente conheceu. Organize diagnóstico, manutenção preventiva ou corretiva, ordens de serviço, leitura técnica e segurança por contexto, sem presumir que experiência elétrica ou industrial seja universal.",
@@ -2975,9 +3055,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoQAAkABUB8JYgC7AELZBQiImAA/tyXx6XeGPNps/qwJvo8XAAAAA==",
-          "coverAlt": "Candidato realizando entrevista em vídeo assíncrona com avaliação algorítmica por IA",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/entrevistas-video-ia-processos-seletivos/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/entrevistas-video-ia-processos-seletivos/cover-square.webp"
+          "coverAlt": "Candidata comunicando em entrevista por chamada de vídeo em notebook",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/entrevistas-video-ia-processos-seletivos/cover-horizontal-v2.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/entrevistas-video-ia-processos-seletivos/cover-square-v2.webp",
+          "photographer": "Shixart1985",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cheerful_woman_smiling_and_making_gestures_with_her_hands_while_talking_on_a_video_call_on_her_laptop.jpg"
         },
         "description": "Descubra como os motores de transcrição e análise por IA avaliam entrevistas gravadas no Brasil e veja técnicas práticas para ter aprovação.",
         "excerpt": "Plataformas de recrutamento expandem o uso de pitch em vídeo gravado com análise algorítmica de fala. Veja como estruturar respostas no método STAR e pontuar alto.",
@@ -3010,7 +3093,7 @@ export const BLOG_ARTICLES = [
           "career-change-resume"
         ],
         "publishedAt": "2026-09-22T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:05:02.247Z",
+        "updatedAt": "2026-11-06T02:44:25.449Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "As entrevistas em vídeo assíncronas avaliam a concisão, a compatibilidade com a vaga aos requisitos da vaga e a estruturação lógica das respostas por meio de transcrição automatizada. A melhor estratégia para conquistar a pontuação máxima consiste em aplicar a metodologia STAR em respostas cronometradas de até dois minutos, demonstrando resultados concretos de forma articulada.",
@@ -3066,9 +3149,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQAAkABUB8JYwC7AEDrMm4eAD+Tm5w+K3KnH/CNuTACzoAxhf2diKfjNTDPX/sRo5iYb3jhh3MKAdCzI3y2s5NAOYOHSvw6aZNAAAA",
-          "coverAlt": "Currículo para profissionais acima de 50 anos",
+          "coverAlt": "Profissional maduro participando de entrevista de emprego em mesa de escritório corporativo",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-profissionais-acima-de-50-anos/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-profissionais-acima-de-50-anos/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-profissionais-acima-de-50-anos/cover-square.webp",
+          "photographer": "Alan Cleaver",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Job_interview.jpg"
         },
         "description": "Aprenda a fazer um currículo para profissionais acima de 50 anos. Veja modelo funcional pronto, como colocar a idade e blindar seu CV contra filtros ATS.",
         "excerpt": "Modelo pronto e guia prático de currículo para profissionais acima de 50 anos: formato funcional, blindagem contra etarismo em ATS e valorização da trajetória.",
@@ -3105,7 +3191,7 @@ export const BLOG_ARTICLES = [
           "career-gap-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:09:53.078Z",
+        "updatedAt": "2026-11-06T16:45:24.435Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para profissionais acima de 50 anos deve focar nos últimos 10 a 15 anos de trajetória, destacando resultados práticos comprovados, facilidade de convivência e cursos recentes. Não coloque data de nascimento ou documentos por segurança, priorizando o que você sabe fazer hoje para garantir que seu currículo seja valorizado por quem está contratando.",
@@ -3229,15 +3315,15 @@ export const BLOG_ARTICLES = [
         "slug": "palavras-chave-mais-buscadas-para-curriculo-administrativo",
         "primaryTopicId": "palavras-chave-mais-buscadas-para-curriculo-administrativo",
         "status": "published",
-        "title": "7 Grupos de Palavras-chave para Currículo Administrativo com Modelos Prontos",
-        "seoTitle": "Palavras-Chave para Currículo Administrativo: Guia ATS 2026",
+        "title": "Currículo Administrativo: 7 Grupos de Palavras-Chave ATS",
+        "seoTitle": "Currículo Administrativo: 7 Grupos de Palavras-Chave ATS",
         "type": "article",
         "media": {
-          "coverAlt": "Crop anonymous female filling questionnaire when applying for job sitting in employer office",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-horizontal.jpg",
+          "coverAlt": "Candidata preenchendo formulário de candidatura a vaga administrativa no escritório da empresa",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-square.webp",
           "photographer": "Sora Shimazaki",
-          "provider": "pexels",
+          "provider": "Pexels",
           "sourcePageUrl": "https://www.pexels.com/photo/woman-filling-job-application-form-in-office-with-boss-5668858/"
         },
         "description": "Descubra as palavras-chave mais buscadas para currículo administrativo, organize por grupos e passe pela triagem do ATS com modelos prontos.",
@@ -3271,7 +3357,7 @@ export const BLOG_ARTICLES = [
           "career-gap-resume"
         ],
         "publishedAt": "2026-10-01T03:00:10.374+00:00",
-        "updatedAt": "2026-11-05T23:03:07.954Z",
+        "updatedAt": "2026-11-06T17:11:58.471Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "As palavras-chave mais buscadas para currículo administrativo são termos técnicos e operacionais que aparecem na descrição da vaga e nos filtros do ATS, como Pacote Office, Excel intermediário, rotinas administrativas, atendimento ao cliente, lançamento em ERP, emissão de notas fiscais, controle de planilhas, CLT, CNH e organização de arquivos. Elas precisam estar no título, no resumo e nas experiências, com contexto e métricas.",
@@ -3353,9 +3439,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQAAkABUB8JQBOgA7un/+AAP6KPKmBBOad2NRqcvwBo/G1D8PXe9B9FV+XxocKcUHbJwEyaHkHjfKVKsd7QcdoY9migxETqufkkXZTyAA=",
-          "coverAlt": "Currículo para auxiliar de produção",
+          "coverAlt": "Operário em linha de produção fabril realizando montagem e controle de qualidade de materiais",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-de-producao/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-de-producao/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-de-producao/cover-square.webp",
+          "photographer": "Mstyslav Chernov",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Handmade_cigar_production._Manufacture_worker._Tabacalera_de_Garcia_Factory._Casa_de_Campo,_La_Romana,_Dominican_Republic_(1).jpg"
         },
         "description": "Organize linha, máquinas, inspeção, embalagem, abastecimento, qualidade, 5S e segurança no currículo de auxiliar de produção.",
         "excerpt": "Apresente linha, processos, qualidade e segurança no currículo de auxiliar de produção.",
@@ -3386,7 +3475,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T17:34:11.431Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de auxiliar de produção deve mostrar em que etapa da operação você atuou e quais processos realmente conhecia. Linha, máquinas, inspeção, embalagem, abastecimento, 5S, qualidade e segurança podem aparecer quando fazem parte da experiência, sem inventar volume ou produtividade.",
@@ -3446,9 +3535,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAQCdASoQAAkABUB8JagCsABf5EgA/utYd6XO9GlsyPMsp5QGYvC9mtoe4lbwwrkXAiKO8f/fMDpQLN3UlZw9Q4aHTp49KcEtAAAA",
-          "coverAlt": "Currículo para recepcionista",
+          "coverAlt": "Balcão de recepção profissional com computador e telefone para recepcionista em hotel e empresa comercial",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-recepcionista/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-recepcionista/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-recepcionista/cover-square.webp",
+          "photographer": "Opera Cadet",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Reception,_front_desk_1_-_Paris_Opera_Cadet_Hotel.jpg"
         },
         "description": "Adapte o currículo de recepcionista para clínica, hotel, condomínio ou escritório usando canais, agenda, cadastro e sistemas reais.",
         "excerpt": "Adapte experiência de recepção para clínica, hotel, condomínio ou escritório.",
@@ -3479,7 +3571,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T17:37:58.223Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de recepcionista fica mais claro quando mostra o contexto da recepção e os canais usados na rotina. Informe atendimento presencial, telefone ou WhatsApp, agenda, cadastro, documentos, sistemas, caixa e idiomas somente quando essas tarefas fizeram parte da sua experiência.",
@@ -3533,9 +3625,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
-          "coverAlt": "Exemplo de mesa organizada com currículo e checklist de atividades evidenciando resultados profissionais sem números",
+          "coverAlt": "Metodologia de estruturação de realizações e impacto profissional sem métricas numéricas",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/resultados-no-curriculo-sem-numeros/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/resultados-no-curriculo-sem-numeros/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/resultados-no-curriculo-sem-numeros/cover-square.webp",
+          "photographer": "Redação Applin",
+          "provider": "Acervo Técnico Applin",
+          "sourcePageUrl": "https://applin.com.br/politica-editorial"
         },
         "description": "Aprenda a destacar resultados profissionais no currículo mesmo sem métricas numéricas. Veja 5 moedas de valor, fórmulas antes e depois e exemplos práticos para ATS.",
         "excerpt": "Descubra como comprovar impacto no currículo sem métricas quantitativas ou percentuais fictícios, usando evidências qualitativas e terminologia ATS.",
@@ -3557,7 +3652,7 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-03T14:34:40.524Z",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T18:58:34.989Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar resultados no currículo sem números, substitua porcentagens por cinco provas de valor prático: redução de retrabalho, padronização de rotinas, continuidade do trabalho, elogios formais e solução de problemas do dia a dia. Estruture cada linha de experiência com verbo de ação claro, o método aplicado e a evidência concreta do resultado alcançado.",
@@ -3638,9 +3733,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAkABUB8JQBOgBxLc1IuWAD+lEfqyjhtpanZNvOC90SUbIbfYSYBi50rt6BZ8lcEAZrz1WBxmxpz8XczGDsAAAA=",
-          "coverAlt": "Currículo para vendedor de loja",
+          "coverAlt": "Vendedor e clientes em loja de roupas no varejo analisando produtos e atendimento no comércio",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-vendedor-de-loja/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-vendedor-de-loja/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-vendedor-de-loja/cover-square.webp",
+          "photographer": "epSos .de",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Men_Shopping_for_Clothing_Accessories.jpg"
         },
         "description": "Mostre abordagem, atendimento, reposição, pós-venda e resultados reais no currículo de vendedor de loja sem inventar metas.",
         "excerpt": "Mostre atendimento, produtos, estoque e resultados reais no currículo de vendedor de loja.",
@@ -3670,7 +3768,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T17:37:14.820Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo de vendedor de loja deve explicar como você atendia, entendia necessidades, apresentava produtos, cuidava do estoque e acompanhava o pós-venda. Metas, ticket, CRM e resultados numéricos só entram quando você conhece os fatos e consegue explicá-los.",
@@ -3724,9 +3822,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAQAgCdASoQAAkABUB8JaACdAD2PDwTwBIAAP7SResKUvNEqjuet51Ag7djONJb0UfpGW5kzeAsAA==",
-          "coverAlt": "Currículo para voltar ao mercado de trabalho",
+          "coverAlt": "Profissional organizando currículo e busca de recolocação no mercado de trabalho em notebook",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-voltar-ao-mercado-de-trabalho/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-voltar-ao-mercado-de-trabalho/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-voltar-ao-mercado-de-trabalho/cover-square.webp",
+          "photographer": "Microbiz Mag",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Working_from_home_with_a_laptop_and_coffee.jpg"
         },
         "description": "Veja como montar um currículo para voltar ao mercado de trabalho após anos parado. Dicas para justificar pausas, cursos e resumo profissional.",
         "excerpt": "Um guia respeitoso para organizar experiência anterior, atualização recente e lacunas no currículo sem expor detalhes íntimos nem inventar histórico.",
@@ -3758,7 +3859,7 @@ export const BLOG_ARTICLES = [
           "self-employed-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T18:48:09.075Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para voltar ao mercado de trabalho deve mostrar a experiência anterior relevante, o que você fez para se atualizar e qual função busca agora. A pausa pode ser explicada de forma breve e honesta, sem expor detalhes íntimos, e sem preencher o período com cargos, datas ou resultados inventados.",
@@ -3832,9 +3933,12 @@ export const BLOG_ARTICLES = [
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Modelo de currículo para vigilante e segurança patrimonial com certificações da Polícia Federal",
+          "coverAlt": "Agentes de segurança patrimonial e vigilância realizando inspeção técnica de segurança e controle de acesso",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-vigilante-seguranca-patrimonial/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-vigilante-seguranca-patrimonial/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-vigilante-seguranca-patrimonial/cover-square.webp",
+          "photographer": "Robert Brazzell",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Coast_Guard_unit_conducts_security_checks_i_DVIDS1095482.jpg"
         },
         "description": "Aprenda como fazer currículo para vigilante patrimonial: curso CFV, reciclagem Polícia Federal, CNV, CFTV, controle de acesso e modelo pronto.",
         "excerpt": "Descubra como estruturar o currículo para vigilante e segurança patrimonial: CFV da Polícia Federal, reciclagem em dia, CFTV, bastão de ronda e modelo prático.",
@@ -3863,7 +3967,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-11-04T18:19:11.816Z",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T17:38:28.158Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para vigilante e profissional de segurança patrimonial deve destacar a regularidade do Curso de Formação de Vigilante (CFV) e a data da última reciclagem bienal registrada na Polícia Federal. Informe a posse da Carteira Nacional de Vigilante (CNV) ativa, cursos de extensão, domínio de CFTV e controle rigoroso de sinistros sem desvio de conduta.",
@@ -3943,13 +4047,17 @@ export const BLOG_ARTICLES = [
         "slug": "como-escolher-palavras-chave-da-vaga",
         "primaryTopicId": "palavras-chave-para-curriculo",
         "status": "published",
-        "title": "Escolha palavras-chave da vaga sem copiar tudo",
+        "title": "Palavras-Chave da Vaga no Currículo: Método em 5 Passos",
+        "seoTitle": "Palavras-Chave da Vaga no Currículo: Método em 5 Passos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAkABUB8JZQC7ACl/C3UwAD+o35SiCix948VAM5yOswg3ynRzvT77VvN+wqpDqsYTCBcTWkwG27AAAA=",
-          "coverAlt": "Como escolher palavras-chave da vaga para o currículo",
+          "coverAlt": "Marca-texto destacando termos e palavras-chave de requisitos de vaga em documento",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-escolher-palavras-chave-da-vaga/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-escolher-palavras-chave-da-vaga/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-escolher-palavras-chave-da-vaga/cover-square.webp",
+          "photographer": "Svdmolen",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Markeerstift-01_(xndr).jpg"
         },
         "description": "Aprenda a separar requisitos, atividades, ferramentas e comportamentos da vaga para adaptar o currículo com honestidade.",
         "excerpt": "Separe requisitos, atividades e ferramentas para adaptar o currículo sem copiar a vaga.",
@@ -3980,7 +4088,7 @@ export const BLOG_ARTICLES = [
           "palavras-chave-mais-buscadas-para-curriculo-administrativo"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:03:08.830Z",
+        "updatedAt": "2026-11-06T18:57:47.813Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Comece separando na descrição da vaga os requisitos, as atividades, as ferramentas e os comportamentos pedidos. Depois compare cada termo com sua experiência real e use apenas o que consegue demonstrar. Adaptar o currículo não significa copiar a vaga nem repetir palavras artificialmente.",
@@ -4028,9 +4136,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkABUB8JZgCdAEC1zbq50AA/vFsGG4+CyCXpw0V4smLf5MOe7pEXlyEAh3Cxs0EfEldNqtBVAAA",
-          "coverAlt": "Como colocar trabalho autônomo no currículo: exemplos práticos",
+          "coverAlt": "Comerciante e trabalhador autônomo organizando produtos e atendimento ao público no Mercado Municipal de São Paulo",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-autonomo-no-curriculo/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-autonomo-no-curriculo/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-autonomo-no-curriculo/cover-square.webp",
+          "photographer": "Wilfredor",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Municipal_Market_of_S%C3%A3o_Paulo_city.jpg"
         },
         "description": "Aprenda como colocar trabalho autônomo, bicos e MEI no currículo. Veja modelos prontos de frases e como passar na triagem de vagas formais sem vínculo CLT.",
         "excerpt": "Aprenda a colocar trabalho autônomo, bicos e atuação por conta própria no currículo com modelos prontos e termos profissionais aceitos por sistemas ATS.",
@@ -4067,7 +4178,7 @@ export const BLOG_ARTICLES = [
           "return-to-work-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T16:45:00.982Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar trabalho autônomo e bicos no currículo de forma profissional, registre a atividade na seção de Experiência Profissional identificando o cargo autônomo, período e rotinas reais. Detalhe tipos de clientes atendidos e ferramentas utilizadas, demonstrando responsabilidade prática sem forçar um vínculo formal de emprego.",
@@ -4182,9 +4293,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABUB8JZwAAvwkSiog6gAA/szUwb6KmPfVnWCt7VD1nBQLur67RZXhQ33o71gGGuuLk9pvCDrm46d49XW3ziqgIAAA",
-          "coverAlt": "Exemplo visual de mensagem pronta para enviar currículo em PDF pelo WhatsApp",
+          "coverAlt": "Pessoa segurando celular smartphone com aplicativo WhatsApp aberto redigindo mensagem profissional",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-square.webp",
+          "photographer": "Helar Lukats",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Whatsapp_texting.jpg"
         },
         "description": "Aprenda a enviar seu currículo em PDF pelo WhatsApp no celular. Copie modelos prontos de mensagens para vagas operacionais, comércio e zeladoria sem erros.",
         "excerpt": "Aprenda a enviar seu currículo em PDF pelo WhatsApp no celular e copie modelos prontos de mensagens para vagas operacionais, comércio e zeladoria.",
@@ -4220,7 +4334,7 @@ export const BLOG_ARTICLES = [
           "describe-actual-job-duties"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:01:25.704Z",
+        "updatedAt": "2026-11-06T16:43:54.822Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",
@@ -4355,11 +4469,11 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Transição de Carreira aos 40 Anos: 7 Passos e Modelo Pronto",
         "type": "article",
         "media": {
-          "coverAlt": "A man packing up his desk in an office setting with papers and a phone.",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-horizontal.jpg",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-horizontal.jpg",
+          "coverAlt": "Profissional organizando seus pertences em mesa de escritório ao planejar nova etapa e transição de carreira",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-square.webp",
           "photographer": "RDNE Stock project",
-          "provider": "pexels",
+          "provider": "Pexels",
           "sourcePageUrl": "https://www.pexels.com/photo/man-packing-up-his-desk-7581042/"
         },
         "description": "Passo a passo para transição de carreira aos 40 anos: diagnóstico, currículo para ATS, prazos e modelos prontos. Comece sua transição hoje.",
@@ -4389,7 +4503,7 @@ export const BLOG_ARTICLES = [
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats"
         ],
         "publishedAt": "2026-10-01T03:00:16.497+00:00",
-        "updatedAt": "2026-11-05T23:05:01.583Z",
+        "updatedAt": "2026-11-06T17:12:11.130Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A transição de carreira aos 40 anos funciona em 7 passos: diagnóstico de habilidades transferíveis, validação de mercado, planejamento financeiro de 6 a 12 meses, requalificação direcionada, currículo otimizado para ATS (Gupy, Kenoby, Catho), rede de contatos profissionais estratégico no LinkedIn e candidatura em vagas-ponte. O segredo é migrar competências, não começar do zero.",
@@ -4470,9 +4584,12 @@ export const BLOG_ARTICLES = [
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAkABUB8JZACdADJsdGqugAA/uN3650YxDt69OmYbLCfVqmf4bpqXx5jojTQlmzAiLtgApJ2yIqDioPC/pblII7tDcwdpZvEsYAA",
-          "coverAlt": "Currículo para motorista de caminhão",
+          "coverAlt": "Caminhões de carga pesada trafegando em rodovia brasileira para transporte rodoviário de mercadorias",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-motorista-de-caminhao/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-motorista-de-caminhao/cover-square.webp"
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-motorista-de-caminhao/cover-square.webp",
+          "photographer": "Senado Federal",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Divisa_entre_Distrito_Federal_e_Goi%C3%A1s_-_Movimento_em_estradas-_placas_de_sinaliza%C3%A7%C3%A3o,_movimento_de_caminh%C3%B5es_e_carros_(14998782281).jpg"
         },
         "description": "Aprenda a organizar cargas, veículos, rotas, documentação e segurança no currículo de motorista de caminhão sem inventar experiência.",
         "excerpt": "Organize caminhão, carga, documentação, checklist e segurança no currículo de motorista.",
@@ -4503,7 +4620,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-05T23:03:02.178Z",
+        "updatedAt": "2026-11-06T17:33:46.551Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de motorista de caminhão deve deixar claros o tipo de veículo, as cargas, as rotas, a documentação e os procedimentos de segurança que você realmente conhece. Categoria da CNH, EAR e MOPP só devem aparecer quando forem verdadeiros e relevantes para a vaga. Não invente quilometragem, carga, curso ou disponibilidade.",

@@ -20,12 +20,9 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     expect(home?.lastModified).toBeDefined();
     expect(home?.images).toContain("https://applin.com.br/opengraph-image");
 
+    // /blog consolidado via 301 para / e não consta no sitemap
     const blogHub = entries.find((e) => e.url === "https://applin.com.br/blog");
-    expect(blogHub).toBeDefined();
-    expect("priority" in (blogHub ?? {})).toBe(false);
-    expect("changeFrequency" in (blogHub ?? {})).toBe(false);
-    expect(blogHub?.lastModified).toBeDefined();
-
+    expect(blogHub).toBeUndefined();
     // /busca is noindexed and must never be in sitemap
     const busca = entries.find((e) => e.url === "https://applin.com.br/busca");
     expect(busca).toBeUndefined();

@@ -131,7 +131,7 @@ export default async function TopicPage({
   const posts = getBlogPostsByTopic(topic, "pt-BR", livePosts);
 
   if (posts.length === 0) {
-    redirect("/blog");
+    redirect("/");
   }
 
   const topicName = resolveTopicDisplayName(topic, livePosts);
@@ -171,12 +171,6 @@ export default async function TopicPage({
           {
             "@type": "ListItem",
             position: 2,
-            name: "Blog",
-            item: `${BLOG_SITE_URL}/blog`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
             name: `#${topicName}`,
             item: pageUrl,
           },
@@ -197,10 +191,7 @@ export default async function TopicPage({
             Início
           </Link>
           <span aria-hidden="true" className="text-zinc-400">/</span>
-          <Link href="/blog" className="font-medium hover:text-zinc-950 focus:outline-hidden focus:ring-2 focus:ring-emerald-700 rounded-sm">
-            Blog
-          </Link>
-          <span aria-hidden="true" className="text-zinc-400">/</span>
+
           <span aria-current="page" className="font-bold text-zinc-950">
             #{topicName}
           </span>
@@ -235,10 +226,10 @@ export default async function TopicPage({
 
         <div className="mt-16 border-t border-zinc-200 pt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <Link
-            href="/blog"
+            href="/#feed-artigos"
             className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg border border-zinc-300 bg-white text-sm font-semibold text-zinc-900 hover:bg-zinc-100 transition-colors shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-emerald-700"
           >
-            ← Voltar para o Blog
+            ← Voltar para todos os artigos
           </Link>
           <Link
             href="/blog/recentes"

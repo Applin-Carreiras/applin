@@ -23,7 +23,7 @@ export interface BlogHub {
 export const BLOG_HUBS: readonly BlogHub[] = [
   {
     id: "curriculo",
-    path: "/blog?categoria=curriculo",
+    path: "/?categoria=curriculo",
     label: "Currículo",
     title: "Currículo: guias práticos para conquistar sua próxima vaga",
     description: "Confira os guias do Blog Applin para criar, formatar e revisar seu currículo profissional com modelos prontos, palavras-chave e total compatibilidade com ATS.",
@@ -37,7 +37,7 @@ export const BLOG_HUBS: readonly BlogHub[] = [
   },
   {
     id: "carreira",
-    path: "/blog?categoria=carreira",
+    path: "/?categoria=carreira",
     label: "Carreira",
     title: "Carreira: decisões e próximos passos profissionais",
     description: "Explore conteúdos práticos do Blog Applin para planejar mudanças de área, conquistar seu primeiro emprego, estágio e acelerar sua trajetória profissional.",
@@ -79,7 +79,7 @@ export const BLOG_HUBS: readonly BlogHub[] = [
   },
   {
     id: "emprego",
-    path: "/blog?categoria=emprego",
+    path: "/?categoria=emprego",
     label: "Emprego",
     title: "Emprego: preparação para processos seletivos",
     description: "Acesse os guias do Blog Applin sobre triagem na Gupy, plataformas de vagas, testes seletivos e estratégias práticas para conquistar entrevistas de emprego.",
@@ -108,7 +108,7 @@ export const BLOG_HUBS: readonly BlogHub[] = [
   },
   {
     id: "profissoes",
-    path: "/blog?categoria=profissoes",
+    path: "/?categoria=profissoes",
     label: "Profissões",
     title: "Profissões: currículos e caminhos para diferentes áreas",
     description: "Descubra como estruturar seu currículo para diferentes profissões e ofícios com modelos prontos, competências essenciais e dicas práticas para o mercado.",
@@ -145,7 +145,7 @@ export const BLOG_HUBS: readonly BlogHub[] = [
   },
   {
     id: "mercado-de-trabalho",
-    path: "/blog?categoria=mercado-de-trabalho",
+    path: "/?categoria=mercado-de-trabalho",
     label: "Mercado de trabalho",
     title: "Mercado de trabalho: mudanças, oportunidades e experiência",
     description: "Acompanhe análises e dicas do Blog Applin sobre tendências de mercado, recolocação após os 50 anos, trabalho autônomo e novos caminhos de empregabilidade.",
@@ -159,81 +159,33 @@ export const BLOG_HUBS: readonly BlogHub[] = [
   },
 ] as const;
 
-export const BLOG_HUB_BY_ID = Object.fromEntries(BLOG_HUBS.map((hub) => [hub.id, hub])) as Record<BlogHubId, BlogHub>;
+export function getBlogHub(hubId: BlogHubId): BlogHub {
+  const hub = BLOG_HUBS.find((h) => h.id === hubId);
+  if (!hub) {
+    throw new Error(`Hub editorial não encontrado: ${hubId}`);
+  }
+  return hub;
+}
 
-export const CLUSTER_TO_HUB: Record<string, BlogHubId> = {
-  // curriculo
+export const CLUSTER_TO_HUB: Record<BlogCluster, BlogHubId> = {
   "ats-fundamentos": "curriculo",
   "formatacao-legibilidade": "curriculo",
   "palavras-chave": "curriculo",
-  curriculo: "curriculo",
-
-  // carreira
   carreira: "carreira",
   "primeiro-emprego-estagio": "carreira",
   "transicao-de-carreira": "carreira",
-
-  // emprego
   "plataformas-recrutamento": "emprego",
   "processos-seletivos": "emprego",
-  emprego: "emprego",
-
-  // profissoes
   "profissoes-oficios": "profissoes",
   "servicos-atendimento": "profissoes",
   "operacional-tecnico": "profissoes",
-  profissoes: "profissoes",
-
-  // mercado de trabalho
   "profissionais-50-plus": "mercado-de-trabalho",
   "experiencia-informal-autonomo": "mercado-de-trabalho",
   "retorno-mercado": "mercado-de-trabalho",
-  "mercado-de-trabalho": "mercado-de-trabalho",
 };
 
-const ARTICLE_SLUG_CLUSTER_OVERRIDE: Record<string, BlogCluster> = {
-  // Carreira -> Transição de carreira
-  "curriculo-para-quem-quer-mudar-de-area-profissional": "transicao-de-carreira",
-  "transicao-de-carreira-aos-40-anos-passo-a-passo": "transicao-de-carreira",
-
-  // Profissões -> Serviços e atendimento
-  "curriculo-operador-de-caixa": "servicos-atendimento",
-  "curriculo-para-recepcionista": "servicos-atendimento",
-  "curriculo-vendedor-de-loja": "servicos-atendimento",
-  "curriculo-auxiliar-administrativo": "servicos-atendimento",
-  "curriculo-cuidador-de-idosos": "servicos-atendimento",
-
-  // Profissões -> Funções técnicas e operacionais
-  "curriculo-para-porteiro": "operacional-tecnico",
-  "curriculo-para-motorista": "operacional-tecnico",
-  "curriculo-para-eletricista": "operacional-tecnico",
-  "curriculo-motorista-de-caminhao": "operacional-tecnico",
-  "curriculo-mecanico-tecnico-manutencao": "operacional-tecnico",
-  "curriculo-para-servicos-gerais": "operacional-tecnico",
-  "curriculo-auxiliar-de-producao": "operacional-tecnico",
-};
-
-export function resolveArticleCluster(articleSlugOrId: string, currentCluster: BlogCluster): BlogCluster {
-  return ARTICLE_SLUG_CLUSTER_OVERRIDE[articleSlugOrId] ?? currentCluster;
-}
-
-export function getBlogHubById(id: string): BlogHub | undefined {
-  return BLOG_HUB_BY_ID[id as BlogHubId];
-}
-
-export function getBlogHubForCluster(cluster?: string | null): BlogHub {
-  if (!cluster) {
-    return BLOG_HUB_BY_ID["carreira"];
-  }
-  const key = cluster.trim().toLowerCase();
-  const hubId = CLUSTER_TO_HUB[key];
-  if (hubId && BLOG_HUB_BY_ID[hubId]) {
-    return BLOG_HUB_BY_ID[hubId];
-  }
-  if (process.env.NODE_ENV !== "production") {
-    console.warn(
-      `[editorial/hubs] Unknown cluster "${cluster}" (normalized "${key}") not found in CLUSTER_TO_HUB; falling back to "carreira" hub.`,
-    );
-  }
-  return BLOG_HUB_BY_ID["carreira"];
+export function getBlogHubForCluster(cluster?: string): BlogHub {
+  const normalized = (cluster || "").toLowerCase() as BlogCluster;
+  const hubId = CLUSTER_TO_HUB[normalized] || "carreira";
+  return getBlogHub(hubId);
 }

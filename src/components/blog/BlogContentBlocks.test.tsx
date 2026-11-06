@@ -210,9 +210,9 @@ describe("BlogContentBlocks", () => {
       expect(articleHtml).toContain("Ver Guia ATS");
 
       const pathHtml = renderToStaticMarkup(
-        <BlogInlineLink href="/blog">Ir para Blog</BlogInlineLink>
+        <BlogInlineLink href="/#feed-artigos">Ir para Blog</BlogInlineLink>
       );
-      expect(pathHtml).toContain('href="/blog"');
+      expect(pathHtml).toContain('href="/#feed-artigos"');
       expect(pathHtml).toContain("Ir para Blog");
     });
 
