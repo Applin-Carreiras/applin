@@ -444,10 +444,10 @@ const rows = [
     'apoio ao trabalhador e elaboração de currículo',
     'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
     'sine.betim@betim.mg.gov.br',
-    'Enviado',
+    'Bounce (E-mail Inexistente)',
     '2026-11-06',
-    '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b25cecb027e1c). Orientação para retorno ao mercado e suporte ao trabalhador 45+ no SINE Betim - MG.'
+    '-',
+    'Bounce 550 5.1.1 retornado pelo servidor da Prefeitura de Betim (caixa sine.betim@betim.mg.gov.br não existe/desativada). Registro arquivado para substituição.'
   ],
   [
     '2026-11-06',
@@ -477,10 +477,10 @@ const rows = [
     'triagens automáticas e formatação de currículo para vagas',
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'carreiras@unicamp.br',
-    'Enviado',
+    'Recebido (Fila de Atendimento)',
     '2026-11-06',
-    '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b26044cccef0a). Estudo sobre robôs de triagem (ATS) e legibilidade de currículos para a Central de Carreiras da Unicamp.'
+    '2026-11-12',
+    'Recebido com sucesso pelo DEAPE/SAE Unicamp. Fila de triagem humana aberta com prazo médio de 4 dias úteis. Não responder para manter posição na fila.'
   ],
   [
     '2026-11-06',
