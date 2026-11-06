@@ -1,31 +1,31 @@
 export const OUTREACH_TARGETS = [
   {
-    id: 'ufsc-estagios',
-    batch: 9,
-    domain: 'ufsc.br',
+    id: 'usp-fea-estagios',
+    batch: 10,
+    domain: 'usp.br',
     type: 'Ecossistema Universitário (.br)',
-    dr: 81,
-    targetPage: 'https://estagios.ufsc.br',
+    dr: 91,
+    targetPage: 'https://www.fea.usp.br',
     brokenUrl: 'Sugestão de material técnico sobre triagens ATS',
     anchor: 'triagens automáticas e formatação de currículo para vagas',
     applinUrl: 'https://applin.com.br/blog/curriculo-ats-o-que-e',
-    contactEmail: 'estagios@contato.ufsc.br',
-    recipientName: 'Equipe do Departamento de Integração Acadêmica e Profissional (DIP) / UFSC',
-    subject: 'Sugestão de material técnico gratuito sobre triagens por robôs ATS para os alunos da UFSC',
-    body: `À equipe do Departamento de Integração Acadêmica e Profissional (DIP) da UFSC,
+    contactEmail: 'estagiosfea@usp.br',
+    recipientName: 'Comissão de Estágios / FEA-USP (Faculdade de Economia, Administração e Contabilidade)',
+    subject: 'Sugestão de material técnico gratuito sobre triagens por robôs ATS para os alunos da FEA-USP',
+    body: `À Comissão de Estágios e equipe de atendimento da FEA-USP,
 
-Espero que estejam bem.
+Tudo bem com vocês?
 
-Acompanho o trabalho fundamental da UFSC na formalização de estágios e na inserção dos estudantes catarinenses no mercado profissional e acadêmico.
+Acompanho a tradição e a excelência da FEA-USP na formação dos líderes econômicos e corporativos do país e na preparação de seus estudantes para concorridos processos de estágio, trainee e analista no mercado financeiro e de consultoria.
 
-Atualmente, praticamente todos os processos seletivos de grandes empresas e programas de estágio e trainee utilizam sistemas de triagem algorítmica (ATS - como Gupy, Kenoby e Workable). No entanto, muitos graduandos ainda utilizam formatos gráficos complexos (com colunas duplas, caixas de texto e tabelas), que frequentemente resultam em desclassificação precoce por erro de leitura dos robôs de triagem.
+Hoje, praticamente todos os processos seletivos de ponta utilizam plataformas de inteligência artificial e sistemas de triagem algorítmica (ATS - como Gupy, Kenoby e Workable). No entanto, muitos graduandos ainda utilizam modelos visuais complexos (tabelas, colunas duplas e gráficos gerados em ferramentas de design), que frequentemente acarretam desclassificação preliminar por erros de extração nos parsers de triagem.
 
-No Applin (https://applin.com.br), publicamos um estudo técnico desmistificando o funcionamento desses sistemas, detalhando os 4 erros estruturais que mais reprovam candidatos e orientando sobre padrões de formatação que garantem legibilidade aos algoritmos:
+No Applin (https://applin.com.br), publicamos um estudo técnico independente que desmistifica o funcionamento dos algoritmos de recrutamento, ensinando a estruturar currículos com legibilidade máxima para os robôs sem perda de densidade técnica:
 https://applin.com.br/blog/curriculo-ats-o-que-e
 
-O Applin é um portal 100% aberto, sem anúncios abusivos, sem venda de serviços e sem planos pagos. Compartilho o conteúdo com o DIP/UFSC como sugestão informativa gratuita de suporte aos acadêmicos da universidade.
+O portal Applin é 100% aberto, sem fins comerciais, sem cobrança de taxas e sem cadastros pagos. Compartilho o material com a equipe da FEA-USP como sugestão de recurso informativo público complementar de apoio aos alunos.
 
-Parabéns pela dedicação ao desenvolvimento profissional dos estudantes!
+Parabéns pelo constante suporte à comunidade acadêmica!
 
 Cordialmente,
 
@@ -34,32 +34,32 @@ Pesquisador de Ergonomia Digital & Editor do Applin
 contato@applin.com.br | https://applin.com.br`
   },
   {
-    id: 'unesp-bauru',
-    batch: 9,
-    domain: 'unesp.br',
+    id: 'ufmg-prograd',
+    batch: 10,
+    domain: 'ufmg.br',
     type: 'Ecossistema Universitário (.br)',
     dr: 81,
-    targetPage: 'https://www.feb.unesp.br',
+    targetPage: 'https://www.ufmg.br/prograd',
     brokenUrl: 'Sugestão de conteúdo técnico sobre sistemas de seleção',
-    anchor: 'formatação de currículo para processos seletivos automatizados',
+    anchor: 'formatação de currículo para sistemas de recrutamento',
     applinUrl: 'https://applin.com.br/blog/curriculo-ats-o-que-e',
-    contactEmail: 'estagio.feb@unesp.br',
-    recipientName: 'Seção Técnica de Graduação e Estágios / UNESP Bauru (FEB)',
-    subject: 'Sugestão de conteúdo técnico gratuito sobre formatação para robôs de triagem (ATS) - Estudantes UNESP',
-    body: `À equipe da Seção de Estágios e Integração Profissional da Faculdade de Engenharia de Bauru (UNESP),
+    contactEmail: 'estagio@prograd.ufmg.br',
+    recipientName: 'Coordenação Geral de Estágios / Pró-Reitoria de Graduação (Prograd) / UFMG',
+    subject: 'Sugestão de material técnico gratuito sobre formatação para robôs de triagem (ATS) - Estudantes UFMG',
+    body: `À Coordenação Geral de Estágios da Pró-Reitoria de Graduação da UFMG,
 
-Tudo bem com vocês?
+Espero que estejam bem.
 
-Parabenizo a UNESP pela formação técnica de ponta e pelo suporte constante aos estudantes de engenharia e tecnologia na conquista de estágios e programas de trainee de alta concorrência.
+Parabenizo a UFMG pelo papel histórico de liderança científica e pelo suporte constante aos estudantes na transição entre a universidade e as oportunidades profissionais em Minas Gerais e no Brasil.
 
-Sabemos que a etapa inicial da maioria das seleções corporativas é filtrada por inteligência artificial e sistemas ATS. Uma das maiores dúvidas dos formandos é como adequar o currículo para que suas habilidades técnicas e projetos acadêmicos sejam interpretados com fidelidade pelos sistemas automáticos de triagem.
+Com a consolidação de softwares de triagem automatizada (ATS) nos departamentos de recursos humanos, uma das maiores dúvidas dos formandos e estagiários é como formatar o currículo de modo que suas vivências acadêmicas, projetos de extensão e qualificações sejam interpretados com exatidão pelos sistemas de triagem.
 
-No Applin, elaboramos um guia técnico aprofundado, com linguagem direta e didática, ensinando a estruturar currículos que superam filtros algorítmicos sem perda de conteúdo:
+No Applin, elaboramos um guia técnico detalhado e acessível, que analisa os 4 principais erros estruturais que mais causam reprovação automática e indica modelos de diagramação ideais:
 https://applin.com.br/blog/curriculo-ats-o-que-e
 
-Disponibilizamos o material gratuitamente para a equipe da UNESP Bauru como sugestão de consulta útil para os universitários.
+O conteúdo é integralmente gratuito e de livre acesso. Deixo o guia à disposição da Coordenação de Estágios da UFMG como material de apoio informativo para os estudantes.
 
-Sucesso contínuo na formação dos futuros profissionais!
+Sucesso no trabalho junto à comunidade acadêmica!
 
 Atenciosamente,
 
@@ -68,37 +68,32 @@ Equipe Editorial Applin
 contato@applin.com.br | https://applin.com.br`
   },
   {
-    id: 'pontagrossa-sine',
-    batch: 9,
-    domain: 'pontagrossa.pr.gov.br',
+    id: 'avare-pat',
+    batch: 10,
+    domain: 'avare.sp.gov.br',
     type: 'Órgão Público (.gov.br)',
-    dr: 56,
-    targetPage: 'https://www.pontagrossa.pr.gov.br',
-    brokenUrl: 'Sugestão de material de utilidade pública para trabalhadores',
-    anchor: 'apoio ao trabalhador e recolocação no mercado',
-    applinUrl: 'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
-    contactEmail: 'sine@pontagrossa.pr.gov.br',
-    recipientName: 'Coordenação da Agência do Trabalhador / SINE Ponta Grossa - PR',
-    subject: 'Sugestão de material gratuito de apoio ao trabalhador atendido pela Agência de Ponta Grossa',
-    body: `À coordenação e equipe da Agência do Trabalhador / SINE de Ponta Grossa - PR,
+    dr: 85,
+    targetPage: 'https://www.avare.sp.gov.br',
+    brokenUrl: 'Sugestão de material de apoio ao trabalhador',
+    anchor: 'orientação para elaboração de currículo e recolocação',
+    applinUrl: 'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
+    contactEmail: 'patavare@sde.sp.gov.br',
+    recipientName: 'Equipe de Atendimento do PAT Avaré / Secretaria de Desenvolvimento Econômico de SP',
+    subject: 'Sugestão de material gratuito de apoio aos trabalhadores atendidos pelo PAT Avaré (Currículo)',
+    body: `À equipe de atendimento do Posto de Atendimento ao Trabalhador (PAT) de Avaré - SP,
 
-Espero que estejam bem.
+Tudo bem com vocês?
 
-Acompanho o trabalho fundamental da Agência do Trabalhador de Ponta Grossa na intermediação de vagas e qualificação profissional nos Campos Gerais.
+Acompanho o trabalho do PAT Avaré no suporte e intermediação de mão de obra para os trabalhadores da região sudoeste paulista.
 
-Muitos cidadãos atendidos presencialmente que estão em busca de retorno ao mercado encontram dificuldades para organizar suas experiências anteriores de forma objetiva, caindo com frequência em sites comerciais que cobram taxas ao final do preenchimento.
+Sabemos que grande parte do primeiro contato com empregadores locais ocorre por meio do celular via WhatsApp. Contudo, muitos munícipes atendidos têm dúvidas sobre qual mensagem redigir e como gerar um arquivo de currículo limpo e legível.
 
-No Applin (https://applin.com.br), desenvolvemos orientações didáticas 100% gratuitas, de acesso público e voltadas a trabalhadores operacionais e profissionais 45+:
-
-• Guia passo a passo para preenchimento de currículo e recolocação:
-https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho
-
-• Mensagens e formatação prática para envio pelo WhatsApp:
+No Applin (https://applin.com.br), desenvolvemos um guia prático com modelos de mensagens e regras de formatação para envio de currículo pelo celular, com acesso 100% gratuito e livre de qualquer cobrança de taxa:
 https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp
 
-Disponibilizamos esses conteúdos à equipe de Ponta Grossa como sugestão informativa de utilidade pública para os munícipes atendidos na agência.
+Disponibilizamos o material para a equipe do PAT Avaré como sugestão informativa de utilidade pública para os cidadãos atendidos no posto.
 
-Parabéns pelo trabalho em benefício dos trabalhadores paranaenses!
+Parabéns pelo trabalho em benefício dos munícipes!
 
 Cordialmente,
 
@@ -107,32 +102,32 @@ Equipe Editorial Applin
 contato@applin.com.br | https://applin.com.br`
   },
   {
-    id: 'assis-pat',
-    batch: 9,
-    domain: 'assis.sp.gov.br',
+    id: 'mirassol-pat',
+    batch: 10,
+    domain: 'mirassol.sp.gov.br',
     type: 'Órgão Público (.gov.br)',
     dr: 85,
-    targetPage: 'https://www.assis.sp.gov.br',
+    targetPage: 'https://www.mirassol.sp.gov.br',
     brokenUrl: 'Sugestão de recurso de utilidade pública para o trabalhador',
     anchor: 'orientação para busca de emprego e vagas',
-    applinUrl: 'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
-    contactEmail: 'patassis@sde.sp.gov.br',
-    recipientName: 'Equipe de Atendimento do PAT Assis / SDE SP',
-    subject: 'Sugestão de material público de apoio aos trabalhadores atendidos pelo PAT Assis (Currículo no WhatsApp)',
-    body: `À equipe do Posto de Atendimento ao Trabalhador (PAT) de Assis - SP,
+    applinUrl: 'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
+    contactEmail: 'patmirassol@sde.sp.gov.br',
+    recipientName: 'Equipe do PAT Mirassol / SDE SP',
+    subject: 'Sugestão de conteúdo gratuito de apoio ao trabalhador atendido pelo PAT Mirassol',
+    body: `À equipe do Posto de Atendimento ao Trabalhador (PAT) de Mirassol - SP,
 
-Tudo bem com vocês?
+Espero que estejam bem.
 
-Parabenizo o PAT Assis pelo acolhimento aos munícipes e pelas ações diárias de encaminhamento para vagas de emprego no centro-oeste paulista.
+Parabenizo o PAT Mirassol pelas ações de acolhimento aos trabalhadores e pelo encaminhamento contínuo para vagas na região metropolitana de São José do Rio Preto.
 
-Diante da ampla utilização do WhatsApp para candidaturas e contato direto com recrutadores locais, muitos trabalhadores enfrentam dúvidas práticas sobre como redigir um arquivo legível no smartphone e qual texto enviar sem parecer informal demais.
+No atendimento a pessoas que buscam recolocação profissional ou que estão afastadas do mercado há algum tempo, é frequente a dúvida sobre como estruturar o currículo de forma simples e direta, sem cair em plataformas que cobram assinaturas no final do preenchimento.
 
-No Applin, desenvolvemos um guia objetivo com modelos de mensagens e regras de formatação para envio de currículo pelo celular, com acesso 100% gratuito e livre de qualquer cobrança de taxa:
-https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp
+No Applin, criamos um guia passo a passo voltado a trabalhadores operacionais e profissionais 45+, com orientações claras para atualizar o currículo sem custos:
+https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho
 
-Disponibilizamos o material para a equipe do PAT Assis como sugestão de conteúdo complementar de utilidade pública para a população atendida no posto.
+O conteúdo é totalmente gratuito e de utilidade pública. Deixo à disposição da equipe do PAT Mirassol como material de apoio aos candidatos locais.
 
-Sucesso contínuo no suporte ao trabalhador assisense!
+Sucesso contínuo no suporte ao trabalhador mirassolense!
 
 Atenciosamente,
 
