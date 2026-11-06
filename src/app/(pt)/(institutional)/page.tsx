@@ -33,7 +33,13 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default async function HomePage() {
+interface HomePageProps {
+  searchParams?: Promise<{ categoria?: string; pagina?: string; ordem?: string }>;
+}
+
+export default async function HomePage(props: HomePageProps) {
+  const searchParams = props.searchParams ? await props.searchParams : undefined;
+
   let livePosts: readonly BlogRegistryPost[];
   try {
     livePosts = (await fetchLiveEditorialPosts()) as readonly BlogRegistryPost[];
@@ -44,7 +50,7 @@ export default async function HomePage() {
   return (
     <>
       <StructuredData data={buildInstitutionalHomeStructuredData(EDITORIAL_PORTAL_FAQ)} />
-      <InstitutionalLandingClient posts={livePosts} />
+      <InstitutionalLandingClient posts={livePosts} searchParams={searchParams} />
     </>
   );
 }

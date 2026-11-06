@@ -6,6 +6,7 @@ interface BlogQueryPaginationProps {
   totalPages: number;
   currentCategory?: string;
   currentSort?: string;
+  basePath?: string;
   ariaLabel?: string;
 }
 
@@ -14,7 +15,8 @@ export default function BlogQueryPagination({
   totalPages,
   currentCategory,
   currentSort,
-  ariaLabel = "Navegação entre páginas do blog",
+  basePath = "/blog",
+  ariaLabel = "Navegação entre páginas de artigos",
 }: BlogQueryPaginationProps) {
   if (totalPages <= 1) return null;
 
@@ -30,7 +32,9 @@ export default function BlogQueryPagination({
       params.set("pagina", String(page));
     }
     const query = params.toString();
-    return query ? `/blog?${query}#blog-feed-title` : "/blog#blog-feed-title";
+    const cleanBase = basePath.endsWith("/") && basePath.length > 1 ? basePath.slice(0, -1) : basePath;
+    const pathWithQuery = query ? `${cleanBase}?${query}` : cleanBase;
+    return `${pathWithQuery}#feed-artigos`;
   }
 
   const pages: number[] = [];
@@ -41,7 +45,7 @@ export default function BlogQueryPagination({
   return (
     <nav
       aria-label={ariaLabel}
-      className="mt-12 flex flex-wrap items-center justify-center gap-2 border-t border-zinc-200 dark:border-zinc-800 pt-8"
+      className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-2 border-t border-zinc-200 dark:border-zinc-800 pt-8"
     >
       {/* Botão Anterior */}
       {currentPage > 1 ? (

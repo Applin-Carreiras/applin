@@ -1,14 +1,10 @@
-
-
-import EditorialHeroFaixa from "@/components/landing/EditorialHeroFaixa";
-import QuickShortcutsBar from "@/components/landing/QuickShortcutsBar";
-import StartHereSection from "@/components/landing/StartHereSection";
-import NewsCompactFeedSection from "@/components/landing/NewsCompactFeedSection";
-import HowWeReportSection from "@/components/landing/HowWeReportSection";
-import EditorialHubsSection from "@/components/landing/EditorialHubsSection";
-import EditorialClosingSection, { type FaqItem } from "@/components/landing/EditorialClosingSection";
-import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
+import HeroSearch from "@/components/landing/HeroSearch";
+import PostFeedGrid from "@/components/landing/PostFeedGrid";
+import ConversionBanner from "@/components/landing/ConversionBanner";
+import { type FaqItem } from "@/components/landing/EditorialClosingSection";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
+import { matchArticleCategory } from "@/app/(pt)/(editorial)/blog/page";
+import { normalizeCategoryQuery } from "@/lib/editorial/categories";
 
 export const EDITORIAL_PORTAL_FAQ: FaqItem[] = [
   {
@@ -38,73 +34,92 @@ export const EDITORIAL_PORTAL_FAQ: FaqItem[] = [
   },
 ];
 
+function parseArticleDate(article: BlogRegistryPost): number {
+  return Date.parse(article.updatedAt || article.publishedAt || "") || 0;
+}
+
+function parseReadingMinutes(article: BlogRegistryPost): number {
+  const match = (article.readingTime || "").match(/(\d+)/);
+  return match ? parseInt(match[1], 10) : 5;
+}
+
 interface InstitutionalLandingClientProps {
   posts?: readonly BlogRegistryPost[];
+  searchParams?: { categoria?: string; pagina?: string; ordem?: string };
 }
 
 export default function InstitutionalLandingClient({
   posts,
+  searchParams,
 }: InstitutionalLandingClientProps = {}) {
   const allPosts = posts ?? (blogPostsFromRegistry as readonly BlogRegistryPost[]);
-  const publishedPtPosts = allPosts.filter(
-    (p) => p.status === "published" && p.locale === "pt-BR"
-  );
+  const publishedPtPosts = allPosts
+    .filter((p) => p.status === "published" && p.locale === "pt-BR" && p.type !== "news")
+    .toSorted((first, second) => parseArticleDate(second) - parseArticleDate(first));
 
-  // Faixa 1: Destaque Principal (curriculo-ats-o-que-e) + 2 Secundárias
-  const featured =
-    publishedPtPosts.find((p) => p.slug === "curriculo-ats-o-que-e") ??
-    publishedPtPosts[0] ??
-    null;
+  const rawCategory = searchParams?.categoria;
+  const activeCategoryId = normalizeCategoryQuery(rawCategory);
+  const rawSort = searchParams?.ordem;
+  const activeSort = rawSort === "rapida" || rawSort === "az" ? rawSort : "recentes";
+  const currentPage = Math.max(1, Number(searchParams?.pagina) || 1);
 
-  const secondaryCandidates = [
-    publishedPtPosts.find((p) => p.slug === "como-passar-na-gupy-dicas-curriculo"),
-    publishedPtPosts.find((p) => p.slug === "como-enviar-curriculo-pelo-whatsapp"),
-  ].filter((p): p is BlogRegistryPost => Boolean(p && p !== featured));
+  // Filtragem por Categoria
+  const filteredArticles =
+    activeCategoryId === "todos"
+      ? publishedPtPosts
+      : publishedPtPosts.filter((art) => matchArticleCategory(art, activeCategoryId));
 
-  if (secondaryCandidates.length < 2) {
-    const fallbacks = publishedPtPosts.filter(
-      (p) => p !== featured && !secondaryCandidates.includes(p) && p.type !== "news"
-    );
-    while (secondaryCandidates.length < 2 && fallbacks.length > 0) {
-      secondaryCandidates.push(fallbacks.shift()!);
-    }
+  // Ordenação
+  const sortedArticles = [...filteredArticles];
+  if (activeSort === "rapida") {
+    sortedArticles.sort((a, b) => parseReadingMinutes(a) - parseReadingMinutes(b));
+  } else if (activeSort === "az") {
+    sortedArticles.sort((a, b) => (a.title || "").localeCompare(b.title || "", "pt-BR"));
   }
 
+  // Destaque Mobile
+  const heroArticle =
+    publishedPtPosts.find((art) => art.slug.includes("whatsapp")) ||
+    publishedPtPosts[0];
+
+  const rankedCandidates = publishedPtPosts.filter(
+    (art) => art.slug !== heroArticle?.slug
+  );
+
+  const top1 =
+    rankedCandidates.find((art) => art.slug.includes("50-anos")) ||
+    rankedCandidates[0];
+  const top2 =
+    rankedCandidates.find((art) => art.slug.includes("autonomo") || art.slug.includes("bico")) ||
+    rankedCandidates[1];
+  const top3 =
+    rankedCandidates.find((art) => art.slug.includes("logistica") || art.slug.includes("porteiro")) ||
+    rankedCandidates[2];
+
+  const topRankedArticles = [top1, top2, top3].filter(Boolean) as BlogRegistryPost[];
+
   return (
-    <div className="relative flex flex-col overflow-hidden bg-background">
-      {/* Faixa 1: Destaque Principal + 2 Matérias Secundárias de carreira/currículo */}
-      <EditorialHeroFaixa featured={featured} secondary={secondaryCandidates} />
+    <main className="container mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 space-y-8 sm:space-y-10">
+      {/* COMPONENTE 1: HERO SEARCH COM BUSCA, ATALHOS RÁPIDOS E FILTROS */}
+      <HeroSearch
+        activeCategory={activeCategoryId}
+        activeSort={activeSort}
+        totalArticles={publishedPtPosts.length}
+      />
 
-      {/* Faixa 2: Barra de atalhos rápidos com chips de alto contraste por ocupação */}
-      <QuickShortcutsBar />
+      {/* COMPONENTE 2: POST FEED GRID (COM DESTAQUE MOBILE, 3 COLS DESKTOP E PAGINAÇÃO) */}
+      <PostFeedGrid
+        articles={sortedArticles}
+        currentPage={currentPage}
+        activeCategory={activeCategoryId}
+        activeSort={activeSort}
+        heroArticle={heroArticle}
+        topRankedArticles={topRankedArticles}
+        showConversionBanner={false}
+      />
 
-      {/* Faixa 3: Bloco "Comece por Aqui" com os 5 guias-pilar */}
-      <StartHereSection />
-
-      {/* Faixa 4: Últimas Notícias e Análises em feed compacto e limpo */}
-      <NewsCompactFeedSection articles={publishedPtPosts} />
-
-      {/* Faixa 5: Box institucional "Como Apuramos" (E-E-A-T, transparência e link para /politica-editorial) */}
-      <HowWeReportSection />
-
-      {/* Faixa 6: Vitrines temáticas dos 5 Hubs (Currículo, Carreira, Emprego, Profissões, Mercado) */}
-      <EditorialHubsSection />
-
-      {/* Captura de Leads / Modelo Harvard */}
-      <section
-        id="captura-modelo-harvard"
-        aria-label="Modelo de Currículo Profissional Padrão Harvard"
-        className="container mx-auto max-w-screen-xl px-4 py-8 sm:px-8"
-      >
-        <LeadCaptureCard
-          variant="resume_kit"
-          sourcePageType="blog_home"
-          sourceSlug="home-editorial"
-        />
-      </section>
-
-      {/* Faixa 7: Bloco de encerramento sóbrio com link para Central de Ajuda e Contato da Redação */}
-      <EditorialClosingSection faqQuestions={EDITORIAL_PORTAL_FAQ} />
-    </div>
+      {/* COMPONENTE 3: CONVERSION BANNER (ESTEIRA GRATUITA DO MODELO HARVARD) */}
+      <ConversionBanner />
+    </main>
   );
 }
