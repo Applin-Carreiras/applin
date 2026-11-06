@@ -136,18 +136,35 @@ Todo artigo deve atingir entre **2.000 e 3.500 palavras**, estruturado com a seg
 
 ---
 
-### Etapa 4: Imagem de Capa e Upload S3/CDN
-1. **Geração da Capa com o subagente `image-generator`:**
-   * **Prompt padrão:**
-     > *"Editorial corporate cover photo, wide 16:9 aspect ratio, clean aesthetic workspace with a desk, organized documents and resume, modern neutral interior, soft natural light, warm highlights with subtle turquoise (#00b4d8) and dark slate (#0f172a) accents. High-end editorial magazine photography, sharp focus, 8k resolution, photorealistic. NO text, NO logos, NO letters."*
-2. **Upload Automatizado no S3 + Cloudflare CDN:**
+### Etapa 4: Curadoria Visual, Imagem de Capa e Upload S3/CDN
+> Consulte o manual detalhado em `.agents/skills/applin-editorial-images/SKILL.md`.
+
+1. **Busca de Fotojornalismo Aberto (Agência Brasil, EBC, Wikimedia Commons):**
    ```bash
-   npm run blog:upload-cover -- --slug <slug-do-artigo> --file "<caminho-local-da-imagem>" --alt "<Descricao rica para SEO e acessibilidade>"
+   npm run blog:search-image -- "<termo de busca>" --slug "<slug-do-artigo>" --limit 5
    ```
-   * O script processa a imagem com `sharp` para WebP 16:9 (1200×675) e 1:1 (800×800) e envia diretamente para o bucket S3 público `gb-core-blog-images-public-prod-genildoburgos`.
+2. **Upload Automatizado no S3 + Cloudflare CDN (com Metadados E-E-A-T):**
+   * Usando URL remota encontrada pela busca:
+     ```bash
+     node scripts/editorial-upload-cover.mjs \
+       --slug "<slug-do-artigo>" \
+       --url "<url-da-foto-em-alta>" \
+       --alt "<Descricao rica para SEO e acessibilidade>" \
+       --photographer "<Nome do Fotografo>" \
+       --provider "<Agência Brasil | Wikimedia Commons>" \
+       --source-url "<Link da pagina oficial da foto>"
+     ```
+   * Ou usando arquivo local:
+     ```bash
+     npm run blog:upload-cover -- --slug <slug-do-artigo> --file "<caminho-local-da-imagem>" --alt "<Descricao>"
+     ```
+   * O script processa a imagem com `sharp` para WebP 16:9 (1200×675) e 1:1 (800×800), envia diretamente para o bucket S3 público `gb-core-blog-images-public-prod-genildoburgos` e atualiza o DynamoDB com créditos clicáveis.
    * URLs canônicas resultantes:
      - `https://cdn.applin.com.br/blog/articles/<slug>/cover-horizontal.webp`
      - `https://cdn.applin.com.br/blog/articles/<slug>/cover-square.webp`
+
+3. **Geração por IA (Apenas quando não houver foto de arquivo aberta):**
+   * Use o subagente `image-generator` com prompt documental realista (veja template em `applin-editorial-images`). Proibido visual 3D plastificado ou cartazes com texto.
 
 ---
 

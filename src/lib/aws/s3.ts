@@ -56,6 +56,7 @@ export interface UploadArticleMediaOptions {
   imageBuffer: Buffer;
   coverAlt?: string;
   bucket?: string;
+  version?: string | number;
 }
 
 export interface UploadArticleMediaResult {
@@ -79,7 +80,7 @@ export interface UploadArticleMediaResult {
 export async function uploadArticleMedia(
   options: UploadArticleMediaOptions
 ): Promise<UploadArticleMediaResult> {
-  const { slug, imageBuffer, bucket = S3_BUCKET_NAME } = options;
+  const { slug, imageBuffer, bucket = S3_BUCKET_NAME, version } = options;
   const cleanSlug = slug.trim().toLowerCase();
 
   if (!cleanSlug) {
@@ -109,8 +110,9 @@ export async function uploadArticleMedia(
     .webp({ quality: 85, effort: 6 })
     .toBuffer();
 
-  const keyHorizontal = `blog/articles/${cleanSlug}/cover-horizontal.webp`;
-  const keySquare = `blog/articles/${cleanSlug}/cover-square.webp`;
+  const suffix = version ? `-${version}` : "";
+  const keyHorizontal = `blog/articles/${cleanSlug}/cover-horizontal${suffix}.webp`;
+  const keySquare = `blog/articles/${cleanSlug}/cover-square${suffix}.webp`;
 
   // 3. Upload horizontal no S3
   await s3.send(
