@@ -4,15 +4,18 @@ import type { BlogLocale, BlogPost } from "@/lib/seo/blog";
 import { getBlogPostUrl, getPublishedBlogPosts } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 
+// Slugs mais acessados segundo dados consolidados do Google Search Console
 const TOP_EVERGREEN_SLUGS = [
-  "curriculo-com-ia",
-  "curriculo-ats-o-que-e",
-  "como-preencher-perfil-na-gupy-para-passar-nos-testes",
-  "como-explicar-lacuna-no-curriculo",
-  "perguntas-comportamentais-entrevista-metodo-star",
-  "curriculo-auxiliar-administrativo",
+  "curriculo-para-profissionais-acima-de-50-anos",
+  "como-enviar-curriculo-pelo-whatsapp",
+  "como-colocar-trabalho-autonomo-no-curriculo",
+  "curriculo-para-servicos-gerais",
+  "como-passar-na-gupy-dicas-curriculo",
   "como-colocar-cnh-no-curriculo",
-  "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
+  "como-colocar-trabalho-informal-no-curriculo",
+  "curriculo-com-ia",
+  "curriculo-para-voltar-ao-mercado-de-trabalho",
+  "curriculo-ats-o-que-e",
 ] as const;
 
 export interface MostReadArticlesSectionProps {
