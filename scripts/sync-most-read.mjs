@@ -3,6 +3,8 @@ import crypto from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
+import { DynamoDBDocumentClient, PutCommand } from '@aws-sdk/lib-dynamodb';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -28,7 +30,53 @@ function loadEnv() {
 
 loadEnv();
 
-const { saveMostReadToDynamo, isDynamoConfigured } = await import('../src/lib/db/dynamo.ts');
+function isDynamoConfigured() {
+  return Boolean(
+    (process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY) ||
+      process.env.AWS_EXECUTION_ENV ||
+      process.env.AWS_LAMBDA_FUNCTION_NAME
+  );
+}
+
+function getDynamoDocClient() {
+  const accessKeyId = process.env.AWS_ACCESS_KEY_ID?.trim();
+  const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY?.trim();
+  const region = process.env.AWS_REGION?.trim() || 'us-east-2';
+
+  const baseClient = new DynamoDBClient({
+    region,
+    ...(accessKeyId && secretAccessKey
+      ? { credentials: { accessKeyId, secretAccessKey } }
+      : {}),
+  });
+
+  return DynamoDBDocumentClient.from(baseClient, {
+    marshallOptions: {
+      removeUndefinedValues: true,
+      convertEmptyValues: true,
+    },
+  });
+}
+
+async function saveMostReadToDynamo(data) {
+  const docClient = getDynamoDocClient();
+  const tableName = process.env.DYNAMODB_TABLE_NAME?.trim() || 'applin_editorial';
+  const now = new Date().toISOString();
+  await docClient.send(
+    new PutCommand({
+      TableName: tableName,
+      Item: {
+        PK: 'CONFIG#EDITORIAL',
+        SK: 'MOST_READ',
+        slugs: data.slugs,
+        items: data.items || [],
+        days: data.days || 28,
+        source: 'google_search_console',
+        updatedAt: now,
+      },
+    })
+  );
+}
 
 const DEFAULT_FALLBACK_SLUGS = [
   'curriculo-para-profissionais-acima-de-50-anos',
@@ -283,7 +331,6 @@ async function main() {
     }
   }
 
-  // Salvaguarda: completa com DEFAULT_FALLBACK_SLUGS se necessário
   if (selectedSlugs.length < 5) {
     for (const slug of DEFAULT_FALLBACK_SLUGS) {
       if ((validSlugs.size === 0 || validSlugs.has(slug)) && !selectedSlugs.includes(slug)) {
