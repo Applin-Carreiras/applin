@@ -4,6 +4,7 @@ import {
   getArticleFromDynamo,
   listArticlesFromDynamo,
   saveArticleToDynamo,
+  getMostReadFromDynamo,
 } from "@/lib/db/dynamo";
 import type { TocItem } from "@/components/blog/BlogTableOfContents";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
@@ -673,3 +674,24 @@ export async function publishRemoteArticle(
     };
   }
 }
+
+/**
+ * Busca a lista dos slugs mais lidos:
+ * 1. Tenta buscar no DynamoDB (CONFIG#EDITORIAL / MOST_READ) sincronizado pelo GSC.
+ * 2. Em caso de falha ou offline, utiliza o fallback resiliente.
+ */
+export const fetchMostReadSlugs = cache(
+  async function fetchMostReadSlugs(fallbackSlugs: readonly string[] = []): Promise<string[]> {
+    if (isDynamoConfigured()) {
+      try {
+        const record = await getMostReadFromDynamo();
+        if (record && Array.isArray(record.slugs) && record.slugs.length > 0) {
+          return record.slugs;
+        }
+      } catch (err) {
+        console.warn("[articleService] Falha ao consultar mais lidos no DynamoDB:", err);
+      }
+    }
+    return [...fallbackSlugs];
+  }
+);

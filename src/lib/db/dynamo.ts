@@ -148,6 +148,24 @@ export interface DynamoRevisionRecord {
   createdAt: string;
 }
 
+export interface DynamoMostReadItem {
+  slug: string;
+  clicks: number;
+  impressions: number;
+  ctr: number;
+  position: number;
+}
+
+export interface DynamoMostReadRecord {
+  PK: string;
+  SK: string;
+  slugs: string[];
+  items?: DynamoMostReadItem[];
+  source: string;
+  updatedAt: string;
+  days?: number;
+}
+
 export interface DynamoLeadRecord {
   PK: string;
   SK: string;
@@ -533,4 +551,53 @@ export async function recordLeadWhatsAppClickInDynamo(
   });
 
   return true;
+}
+
+/**
+ * Busca a relação de artigos mais lidos consolidada no DynamoDB (CONFIG#EDITORIAL / MOST_READ).
+ */
+export async function getMostReadFromDynamo(): Promise<DynamoMostReadRecord | null> {
+  if (!isDynamoConfigured()) return null;
+  try {
+    const docClient = getDynamoDocClient();
+    const result = await docClient.send(
+      new GetCommand({
+        TableName: DYNAMO_TABLE_NAME,
+        Key: {
+          PK: "CONFIG#EDITORIAL",
+          SK: "MOST_READ",
+        },
+      })
+    );
+    return (result.Item as DynamoMostReadRecord) || null;
+  } catch (error) {
+    console.warn("[dynamo] Erro ao buscar CONFIG#EDITORIAL / MOST_READ:", error);
+    return null;
+  }
+}
+
+/**
+ * Salva a lista de artigos mais lidos e métricas do GSC no DynamoDB.
+ */
+export async function saveMostReadToDynamo(data: {
+  slugs: string[];
+  items?: DynamoMostReadItem[];
+  days?: number;
+}): Promise<void> {
+  const docClient = getDynamoDocClient();
+  const now = new Date().toISOString();
+  await docClient.send(
+    new PutCommand({
+      TableName: DYNAMO_TABLE_NAME,
+      Item: {
+        PK: "CONFIG#EDITORIAL",
+        SK: "MOST_READ",
+        slugs: data.slugs,
+        items: data.items || [],
+        days: data.days || 28,
+        source: "google_search_console",
+        updatedAt: now,
+      },
+    })
+  );
 }

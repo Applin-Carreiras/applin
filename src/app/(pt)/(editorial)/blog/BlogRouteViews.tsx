@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 import BlogBlockRenderer from "@/components/blog/BlogBlockRenderer";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
-import { resolveArticleBySlug } from "@/lib/editorial/articleService";
+import { resolveArticleBySlug, fetchMostReadSlugs } from "@/lib/editorial/articleService";
 import type { BlogLocale, BlogPostSlug } from "@/lib/seo/blog";
 import {
   BLOG_SITE_URL,
@@ -81,7 +81,10 @@ export async function buildBlogArticleRouteMetadata(locale: BlogLocale, slug: st
 }
 
 export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; slug: BlogPostSlug }) {
-  const resolved = await resolveArticleBySlug(locale, slug);
+  const [resolved, mostReadSlugs] = await Promise.all([
+    resolveArticleBySlug(locale, slug),
+    fetchMostReadSlugs(),
+  ]);
 
   if (!resolved || resolved.post.status !== "published") {
     notFound();
@@ -96,6 +99,7 @@ export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; s
         post={{ ...resolved.post, slug }}
         Content={Content}
         tocItems={resolved.tocItems}
+        mostReadSlugs={mostReadSlugs}
       />
     </>
   );
