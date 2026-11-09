@@ -17,6 +17,34 @@ const SITE_URL = "https://applin.com.br";
 
 export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
   {
+    id: "genildo-burgos",
+    slug: "genildo-burgos",
+    name: "Genildo Burgos",
+    type: "Person",
+    jobTitle: "Pesquisador de Ergonomia Digital e Editor do Applin",
+    bio: "Pesquisador de ergonomia digital, especialista em arquitetura de software e tecnologia de recrutamento (sistemas ATS), e editor do Applin. Com sólida experiência no desenvolvimento de soluções escaláveis de ponta a ponta (Java Spring Boot, Next.js, Node.js e nuvem AWS), pesquisa os impactos de algoritmos de triagem automatizada (Gupy, Kenoby, Workable) e projeta orientações que simplificam a empregabilidade no Brasil. Autor e articulista convidado em portais de referência em Recursos Humanos e Carreira, incluindo o portal RH Pra Você (Grupo TopRH), alia visão computacional e desenho de processos para orientar profissionais de todos os níveis a superarem barreiras tecnológicas nos processos seletivos.",
+    metaDescription: "Conheça Genildo Burgos, pesquisador de ergonomia digital, especialista em sistemas ATS e editor do Applin. Artigos práticos e análises de mercado.",
+    shortBio: "Pesquisador de ergonomia digital, especialista em sistemas ATS e editor do Applin. Articulista convidado no RH Pra Você (Grupo TopRH).",
+    image: "/testimonials/prova-applin/Genildo-Burgos-Analista-De-Automacao.png",
+    sameAs: [
+      "https://www.linkedin.com/in/genildo-burgos/",
+      "https://github.com/genildoburgos",
+      "https://applin.com.br/politica-editorial",
+      "https://rhpravoce.com.br/colab/erros-em-curriculos-no-ats-e-triagem-por-ia",
+    ],
+    knowsAbout: [
+      "Sistemas ATS e Algoritmos de Recrutamento",
+      "Ergonomia Digital e Acessibilidade",
+      "Formatação de Currículo para IA",
+      "Engenharia de Software e Nuvem AWS",
+      "Mercado de Trabalho e Empregabilidade",
+    ],
+    socialLinks: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/genildo-burgos/" },
+      { label: "GitHub", href: "https://github.com/genildoburgos" },
+    ],
+  },
+  {
     id: "applin-editorial",
     slug: "applin-editorial",
     name: "Applin Editorial",
@@ -118,7 +146,8 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
 export const EDITORIAL_AUTHORS_BY_SLUG: Readonly<Record<string, EditorialAuthorEntity>> =
   Object.fromEntries(EDITORIAL_AUTHORS.map((author) => [author.slug, author]));
 
-export const DEFAULT_AUTHOR = EDITORIAL_AUTHORS[0];
+export const DEFAULT_AUTHOR =
+  EDITORIAL_AUTHORS.find((a) => a.slug === "applin-editorial") || EDITORIAL_AUTHORS[0];
 
 /**
  * Normaliza uma string de nome em slug URL-friendly
@@ -133,7 +162,6 @@ export function normalizeAuthorSlug(rawName: string): string {
     .replace(/^-+|-+$/g, "");
 
   if (
-    slug === "genildo-burgos" ||
     slug === "equipe-editorial-applin" ||
     slug === "equipe-editorial" ||
     slug === "redacao-applin" ||
@@ -153,13 +181,12 @@ export function resolveAuthorEntity(authorNameOrSlug?: string | null): Editorial
   const normalized = normalizeAuthorSlug(authorNameOrSlug);
   if (
     normalized === "applin-editorial" ||
-    normalized === "genildo-burgos" ||
     normalized === "equipe-editorial-applin" ||
     normalized === "equipe-editorial" ||
     normalized === "redacao-applin" ||
     normalized === "redacao"
   ) {
-    return EDITORIAL_AUTHORS[0];
+    return DEFAULT_AUTHOR;
   }
 
   if (EDITORIAL_AUTHORS_BY_SLUG[normalized]) {

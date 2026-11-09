@@ -200,7 +200,7 @@ const rows = [
     'PUBLICADO NO AR! 🎉',
     '2026-11-09',
     '-',
-    'Artigo publicado no ar em 09/11/2026: https://rhpravoce.com.br/colab/erros-em-curriculos-no-ats-e-triagem-por-ia. Foto de perfil e bio completa de Genildo Burgos com citação da marca Applin (Brand Mention / E-E-A-T) e link para LinkedIn.'
+    'Artigo publicado no ar em 09/11/2026: https://rhpravoce.com.br/colab/erros-em-curriculos-no-ats-e-triagem-por-ia. Foto e bio de Genildo Burgos com citação da marca Applin (Brand Mention / E-E-A-T). Resposta enviada em 09/11 solicitando inserção de link em Applin.'
   ],
 
   // LOTE 4 (DISPARADOS EM 06/11/2026)

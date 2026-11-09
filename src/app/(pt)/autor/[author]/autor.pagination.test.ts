@@ -10,7 +10,7 @@ describe("Author pagination and static routes", () => {
     const params = generateRootAuthorStaticParams();
     expect(params.length).toBeGreaterThan(0);
     expect(params.some((p) => p.author === "applin-editorial")).toBe(true);
-    expect(params.some((p) => p.author === "genildo-burgos")).toBe(false);
+    expect(params.some((p) => p.author === "genildo-burgos")).toBe(true);
   });
 
   it("generates paginated static params for authors with multiple pages", async () => {
@@ -29,6 +29,21 @@ describe("Author pagination and static routes", () => {
 
     expect(meta.title).toContain("Applin Editorial");
     expect(meta.alternates?.canonical).toBe("https://applin.com.br/autor/applin-editorial");
+    expect(meta.description?.length).toBeGreaterThanOrEqual(140);
+    expect(meta.description?.length).toBeLessThanOrEqual(160);
+    expect(meta.robots).toMatchObject({
+      index: true,
+      follow: true,
+    });
+  });
+
+  it("builds consistent metadata for Genildo Burgos author page", async () => {
+    const meta = await generateRootAuthorMetadata({
+      params: Promise.resolve({ author: "genildo-burgos" }),
+    });
+
+    expect(meta.title).toContain("Genildo Burgos");
+    expect(meta.alternates?.canonical).toBe("https://applin.com.br/autor/genildo-burgos");
     expect(meta.description?.length).toBeGreaterThanOrEqual(140);
     expect(meta.description?.length).toBeLessThanOrEqual(160);
     expect(meta.robots).toMatchObject({

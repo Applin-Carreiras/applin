@@ -3,13 +3,18 @@ import { renderToStaticMarkup } from "react-dom/server";
 import BlogAuthorCard from "./BlogAuthorCard";
 
 describe("BlogAuthorCard", () => {
-  it("renders compact author card mapping Genildo Burgos to Applin Editorial", () => {
+  it("renders compact author card for Genildo Burgos with credentials and photo", () => {
     const html = renderToStaticMarkup(<BlogAuthorCard authorName="Genildo Burgos" locale="pt-BR" compact />);
+    expect(html).toContain("Genildo Burgos");
+    expect(html).toContain("Genildo-Burgos-Analista-De-Automacao.png");
+    expect(html).toContain("Pesquisador de Ergonomia Digital");
+    expect(html).not.toContain("https://applin.com.br/testimonials");
+  });
+
+  it("renders compact author card for Applin Editorial", () => {
+    const html = renderToStaticMarkup(<BlogAuthorCard authorName="Applin Editorial" locale="pt-BR" compact />);
     expect(html).toContain("Applin Editorial");
     expect(html).toContain("logo-full.png");
-    expect(html).not.toContain("Genildo-Burgos-Analista-De-Automacao.png");
-    // Ensures no unconfigured host prefix in src
-    expect(html).not.toContain("https://applin.com.br/testimonials");
   });
 
   it("renders expanded author card with bio and credentials", () => {

@@ -28,7 +28,7 @@ export async function generateStaticParams(): Promise<
   const registeredAuthors = EDITORIAL_AUTHORS.map((author) => author.slug);
   const uniqueSlugs = [
     ...new Set([...dynamicAuthors, ...registeredAuthors]),
-  ].filter((slug) => slug !== "genildo-burgos");
+  ];
 
   const params: Array<{ author: string; page: string }> = [];
 

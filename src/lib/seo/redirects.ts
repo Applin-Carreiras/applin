@@ -38,7 +38,6 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/blog/emprego", destination: "/?categoria=emprego", statusCode: 301 },
   { source: "/blog/profissoes", destination: "/?categoria=profissoes", statusCode: 301 },
   { source: "/blog/mercado-de-trabalho", destination: "/?categoria=mercado-de-trabalho", statusCode: 301 },
-  { source: "/autor/genildo-burgos", destination: "/autor/applin-editorial", statusCode: 301 },
   { source: "/curriculo-com-ia", destination: "/blog/curriculo-com-ia", statusCode: 301 },
   { source: "/modelos", destination: "/blog/como-enviar-curriculo-pelo-whatsapp", statusCode: 301 },
   { source: "/lp/template-gratis", destination: "/blog/curriculo-com-ia", statusCode: 301 },
