@@ -67,36 +67,19 @@ export default function BlogAuthorCard({
           />
         )}
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
-                <Link
-                  href={getBlogAuthorUrl(author.name)}
-                  className="blog-link text-zinc-900 dark:text-zinc-100 hover:text-emerald-700 dark:hover:text-emerald-400 hover:underline"
-                >
-                  {author.name}
-                </Link>
+          <div>
+            <p className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              <Link
+                href={getBlogAuthorUrl(author.name)}
+                className="blog-link text-zinc-900 dark:text-zinc-100 hover:text-emerald-700 dark:hover:text-emerald-400 hover:underline"
+              >
+                {author.name}
+              </Link>
+            </p>
+            {author.jobTitle && (
+              <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300 mt-0.5">
+                {author.jobTitle}
               </p>
-              {author.jobTitle && (
-                <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300 mt-0.5">
-                  {author.jobTitle}
-                </p>
-              )}
-            </div>
-            {author.socialLinks && author.socialLinks.length > 0 && (
-              <div className="flex items-center gap-2">
-                {author.socialLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[36px] items-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-1.5 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors shadow-2xs"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
             )}
           </div>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
