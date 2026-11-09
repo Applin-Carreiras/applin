@@ -38,6 +38,22 @@ describe("MostRecentArticlesSection (Benchmark G1)", () => {
     expect(html).not.toContain(forbiddenTarget);
   });
 
+  it("excludes all slugs passed in excludeSlugs array", () => {
+    const excludeSlugs = ["curriculo-com-ia", "como-enviar-curriculo-pelo-whatsapp"];
+    const resolved = resolveMostRecentArticles(undefined, "pt-BR", undefined, 5, excludeSlugs);
+
+    for (const slug of excludeSlugs) {
+      expect(resolved.some((p) => p.slug === slug)).toBe(false);
+    }
+
+    const html = renderToStaticMarkup(
+      <MostRecentArticlesSection excludeSlugs={excludeSlugs} />
+    );
+    for (const slug of excludeSlugs) {
+      expect(html).not.toContain(`/blog/${slug}`);
+    }
+  });
+
   it("sorts articles in descending chronological order (newest first)", () => {
     const resolved = resolveMostRecentArticles();
     for (let i = 0; i < resolved.length - 1; i++) {
