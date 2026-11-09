@@ -197,10 +197,10 @@ const rows = [
     'triagem com IA e sistemas ATS',
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'comunidade@rhpravoce.com.br',
-    'ARTIGO ENVIADO PARA REVISÃO (Paulo Pimenta)',
-    '2026-11-06',
-    '2026-11-11',
-    'Artigo exclusivo (826 palavras) no Google Docs + foto de Genildo Burgos enviados na thread oficial de Paulo Pimenta (Msg ID: 1a1b258281647e19). Aguardando publicação!'
+    'PUBLICADO NO AR! 🎉',
+    '2026-11-09',
+    '-',
+    'Artigo publicado no ar em 09/11/2026: https://rhpravoce.com.br/colab/erros-em-curriculos-no-ats-e-triagem-por-ia. Foto de perfil e bio completa de Genildo Burgos com citação da marca Applin (Brand Mention / E-E-A-T) e link para LinkedIn.'
   ],
 
   // LOTE 4 (DISPARADOS EM 06/11/2026)
