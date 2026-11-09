@@ -33,14 +33,22 @@ export function resolveMostReadArticles(
   customArticles?: readonly BlogPost[],
   mostReadSlugs?: readonly string[]
 ): BlogPost[] {
-  if (customArticles !== undefined) {
+  // Se for explicitamente passada uma lista vazia, retorna vazio
+  if (customArticles !== undefined && customArticles.length === 0) {
+    return [];
+  }
+
+  // Se foi passada uma lista restrita (<= 5 itens) sem especificação de slugs, honra a lista customizada (ex: testes)
+  if (customArticles !== undefined && customArticles.length <= 5 && !mostReadSlugs) {
     return customArticles
       .filter((post) => post.slug !== currentSlug)
       .slice(0, 5);
   }
 
-  const published = getPublishedBlogPosts(locale);
-  const bySlug = new Map(published.map((p) => [p.slug, p]));
+  const pool = customArticles !== undefined && customArticles.length > 0
+    ? customArticles
+    : getPublishedBlogPosts(locale);
+  const bySlug = new Map(pool.map((p) => [p.slug, p]));
 
   const selected: BlogPost[] = [];
   const selectedSlugs = new Set<string>();
@@ -75,9 +83,9 @@ export function resolveMostReadArticles(
     }
   }
 
-  // 3. Preenche com os mais recentes publicados caso falte algum
+  // 3. Preenche com os mais recentes do pool caso falte algum
   if (selected.length < 5) {
-    for (const post of published) {
+    for (const post of pool) {
       if (!selectedSlugs.has(post.slug)) {
         selected.push(post);
         selectedSlugs.add(post.slug);

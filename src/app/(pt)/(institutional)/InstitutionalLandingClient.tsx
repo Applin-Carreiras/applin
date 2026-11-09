@@ -1,6 +1,10 @@
 import BlogCategoryFilterTabs, { type BlogSortOrder } from "@/components/blog/BlogCategoryFilterTabs";
 import BlogHeroSearch from "@/components/blog/BlogHeroSearch";
 import BlogArticleFeed from "@/components/blog/BlogArticleFeed";
+import MostReadArticlesSection from "@/components/editorial/MostReadArticlesSection";
+import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
+import HowWeReportSection from "@/components/landing/HowWeReportSection";
+import type { BlogPost } from "@/lib/seo/blog";
 import {
   normalizeCategoryQuery,
   matchArticleCategory,
@@ -20,11 +24,13 @@ function parseReadingMinutes(article: BlogRegistryPost): number {
 
 interface InstitutionalLandingClientProps {
   posts?: readonly BlogRegistryPost[];
+  mostReadSlugs?: readonly string[];
   searchParams?: { categoria?: string; pagina?: string; ordem?: string };
 }
 
 export default function InstitutionalLandingClient({
   posts,
+  mostReadSlugs,
   searchParams,
 }: InstitutionalLandingClientProps = {}) {
   const allPosts = posts ?? (blogPostsFromRegistry as readonly BlogRegistryPost[]);
@@ -71,9 +77,30 @@ export default function InstitutionalLandingClient({
     BLOG_CATEGORY_FILTERS[0];
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
       {/* HERO EDITORIAL IMERSIVO COM BUSCA INTEGRADA */}
       <BlogHeroSearch />
+
+      {/* SEÇÕES EM 2 COLUNAS: MAIS LIDOS & RECÉM-PUBLICADOS (VISÍVEL NO FEED GERAL) */}
+      {activeCategoryId === "todos" && currentPage === 1 && (
+        <section
+          aria-label="Destaques e Atualizações"
+          className="my-10 sm:my-14 border-t border-zinc-200 dark:border-zinc-800 pt-8 sm:pt-10"
+        >
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
+            <MostReadArticlesSection
+              articles={publishedPtPosts as unknown as BlogPost[]}
+              mostReadSlugs={mostReadSlugs}
+              className="border-t-0 pt-0 sm:pt-0"
+            />
+            <MostRecentArticlesSection
+              articles={publishedPtPosts as unknown as BlogPost[]}
+              className="border-t-0 pt-0 sm:pt-0"
+              showAllLink={false}
+            />
+          </div>
+        </section>
+      )}
 
       {/* ABAS DE FILTRO POR CATEGORIA & SELETOR DE ORDENAÇÃO */}
       <section id="feed-artigos" aria-label="Guias e Modelos" className="scroll-mt-20">
@@ -106,6 +133,11 @@ export default function InstitutionalLandingClient({
           />
         </div>
       </section>
-    </main>
+
+      {/* RIGOR METODOLÓGICO, FONTES OFICIAIS E E-E-A-T */}
+      <div className="mt-14 sm:mt-20">
+        <HowWeReportSection />
+      </div>
+    </div>
   );
 }
