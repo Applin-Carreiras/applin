@@ -1,0 +1,1563 @@
+================================================================================
+                   APPLIN (applin.com.br) — RELATÓRIO DE EVENTOS
+                        FONTE DE DADOS: POSTHOG TELEMETRY
+Data de Extração: 09/11/2026, 17:40:12 (Horário de Brasília)
+Período Analisado: Últimos 14 dias (Novembro/2026)
+================================================================================
+
+--------------------------------------------------------------------------------
+1. RESUMO EXECUTIVO DE SESSÕES IDENTIFICADAS
+--------------------------------------------------------------------------------
+* Total de Sessões Analisadas: 82
+* Google Orgânico: 4 sessão(ões) confirmada(s)
+* Yahoo Brasil Orgânico: 5 sessão(ões) confirmada(s)
+* Bing Orgânico (Featured Snippet): 2 sessão(ões) confirmada(s)
+* Inteligência Artificial (ChatGPT Citações): 3 sessão(ões) confirmada(s)
+* Acesso Direto / Favoritos / Navegação Interna: 61 sessão(ões)
+* Referrals (GitHub, links externos): 7 sessão(ões)
+
+
+--------------------------------------------------------------------------------
+2. SESSÕES ORGÂNICAS EM DESTAQUE (CRUZAMENTO GOOGLE SEARCH CONSOLE + POSTHOG)
+--------------------------------------------------------------------------------
+
+>>> [CLIQUE 1 DO GOOGLE SEARCH CONSOLE] ARTIGO: COMO COLOCAR CNH NO CURRÍCULO
+* URL Acessada: https://applin.com.br/blog/como-colocar-cnh-no-curriculo
+* Data e Hora Local (BRT): 2026-11-08T13:54:52.765000-03:00 (UTC: 2026-11-08T16:54:52.765000Z)
+* Origem / Referrer: Google Busca Orgânica (https://www.google.com/)
+* Cidade / UF / País: Curitiba, Paraná, Brazil
+* Dispositivo: Desktop (Windows 10)
+* Navegador: Google Chrome 156.0
+* Resolução de Tela: 1536x864 (Viewport: 1536x695)
+* Tempo Estimado na Página: ~20 segundos
+* Métricas Web Vitals & Ergonomia:
+  - INP (Interaction to Next Paint): 8 ms (Resposta imediata ao toque/clique)
+  - CLS (Cumulative Layout Shift): 0.0097 (Layout totalmente estável)
+  - LCP / FCP: 1.356 ms (1,35s - velocidade excelente)
+* Comportamento do Usuário: Leitura direta e objetiva para sanar dúvida de formatação de CNH.
+
+
+>>> [CLIQUE 2 DO GOOGLE SEARCH CONSOLE] ARTIGO: COMO COLOCAR TRABALHO AUTÔNOMO NO CURRÍCULO
+* URL Acessada: https://applin.com.br/blog/como-colocar-trabalho-autonomo-no-curriculo
+* Data e Hora Local (BRT): 2026-11-07T12:19:17.210000-03:00 (UTC: 2026-11-07T15:19:17.210000Z)
+* Origem / Referrer: Google Busca Orgânica (https://www.google.com/)
+* Cidade / UF / País: São Luís, Maranhão, Brazil
+* Dispositivo: Mobile (Android 10)
+* Navegador: Google Chrome 156.0
+* Resolução de Tela: 360x800 (Viewport: 360x673)
+* Tempo de Leitura: 9 minutos e 26 segundos (566s de engajamento contínuo)
+* Métricas Web Vitals & Ergonomia:
+  - INP (Interaction to Next Paint): 120 ms (Múltiplas interações na tela de rolagem/toque)
+  - CLS (Cumulative Layout Shift): 0.0023 (Estabilidade visual mobile perfeita)
+  - LCP / FCP: 3.360 ms (3,36s em conexão móvel 4G)
+* Comportamento do Usuário: Estudo aprofundado do guia prático de trabalho autônomo.
+
+
+--------------------------------------------------------------------------------
+3. REGISTRO CRONOLÓGICO DE TODAS AS SESSÕES (DECRESCENTE)
+--------------------------------------------------------------------------------
+
+================================================================================
+[SESSÃO #1] ID DA SESSÃO: 01a1c1d0-b734-7052-bf90-0885141dbdce
+* Início: 2026-11-09T16:37:25.881000-03:00 BRT | Fim: 2026-11-09T16:37:29.377000-03:00 BRT
+* Duração Total da Sessão: 4s
+* Origem / Referrer: br.search.yahoo.com | Canal: Organic Search
+* Localização Geográfica: Praia Grande, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 155.0
+* Resolução: Tela 1536.0x864.0 | Viewport Útil: 1536.0x730.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho']
+* >>> NOTA: Usuário veio de busca orgânica do Yahoo Brasil
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-09T16:37:29.377000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho [CLS: 0.0]
+    [2] 2026-11-09T16:37:25.881000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho [FCP: 876.0ms]
+
+
+================================================================================
+[SESSÃO #2] ID DA SESSÃO: 01a1c1a1-243f-75f1-b9d6-f1bd46dba208
+* Início: 2026-11-09T15:45:28.014000-03:00 BRT | Fim: 2026-11-09T15:45:30.046000-03:00 BRT
+* Duração Total da Sessão: 2s
+* Origem / Referrer: br.search.yahoo.com | Canal: Organic Search
+* Localização Geográfica: Praia Grande, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 155.0
+* Resolução: Tela 1536.0x864.0 | Viewport Útil: 1536.0x730.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho']
+* >>> NOTA: Usuário veio de busca orgânica do Yahoo Brasil
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-09T15:45:30.046000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho [LCP: 1840.0ms | CLS: 0.0]
+    [2] 2026-11-09T15:45:28.014000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho [FCP: 1840.0ms]
+
+
+================================================================================
+[SESSÃO #3] ID DA SESSÃO: 01a1c189-1a9b-76c3-989e-a6b64ccb71fa
+* Início: 2026-11-09T15:19:15.176000-03:00 BRT | Fim: 2026-11-09T15:29:23.296000-03:00 BRT
+* Duração Total da Sessão: 10min 8s (608s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: São Paulo, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 156.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x911.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/', 'https://applin.com.br/blog/curriculo-auxiliar-administrativo', 'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp', 'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho']
+* Eventos de Telemetria Detalhados (13 registros):
+    [1] 2026-11-09T15:29:23.296000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho [CLS: 0.0 | INP: 0.0ms]
+    [2] 2026-11-09T15:29:04.090000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho [LCP: 400.0ms]
+    [3] 2026-11-09T15:28:55.746000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho [FCP: 400.0ms]
+    [4] 2026-11-09T15:26:32.855000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho [LCP: 1032.0ms | CLS: 0.0]
+    [5] 2026-11-09T15:26:32.843000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho [FCP: 1032.0ms]
+    [6] 2026-11-09T15:23:42.225000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho [LCP: 572.0ms | CLS: 0.0]
+    [7] 2026-11-09T15:23:37.859000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho [FCP: 572.0ms]
+    [8] 2026-11-09T15:23:21.096000-03:00 | Evento: $pageview | URL: https://applin.com.br/ [Permanência: 7.523s | Profundidade de Scroll: 35%]
+    [9] 2026-11-09T15:23:15.096000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [CLS: 0.0010885307098093158 | INP: 8.0ms]
+    [10] 2026-11-09T15:23:13.572000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/curriculo-auxiliar-administrativo [Permanência: 39.347s | Profundidade de Scroll: 27%]
+    [11] 2026-11-09T15:22:34.230000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp [Permanência: 10.884s | Profundidade de Scroll: 8%]
+    [12] 2026-11-09T15:22:23.348000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/curriculo-auxiliar-administrativo
+    [13] 2026-11-09T15:19:15.176000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 1552.0ms | LCP: 1552.0ms | CLS: 0.0]
+
+
+================================================================================
+[SESSÃO #4] ID DA SESSÃO: 01a1c17a-d4b1-761b-b828-4df24c93b4f1
+* Início: 2026-11-09T15:03:42.339000-03:00 BRT | Fim: 2026-11-09T15:11:29.303000-03:00 BRT
+* Duração Total da Sessão: 7min 47s (467s)
+* Origem / Referrer: br.search.yahoo.com | Canal: Organic Search
+* Localização Geográfica: Praia Grande, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 155.0
+* Resolução: Tela 1536.0x864.0 | Viewport Útil: 1536.0x730.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho']
+* >>> NOTA: Usuário veio de busca orgânica do Yahoo Brasil
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-09T15:11:29.303000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho [INP: 8.0ms]
+    [2] 2026-11-09T15:03:42.339000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho [FCP: 6588.0ms | LCP: 6588.0ms | CLS: 0.0]
+
+
+================================================================================
+[SESSÃO #5] ID DA SESSÃO: 01a1c08c-c85f-722a-82c8-2a07a9b1ef3e
+* Início: 2026-11-09T10:44:52.288000-03:00 BRT | Fim: 2026-11-09T10:44:52.288000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: github.com | Canal: Referral
+* Localização Geográfica: São Luís, Maranhão, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 154.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1344.0x801.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats']
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-09T10:44:52.288000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats [INP: 56.0ms]
+
+
+================================================================================
+[SESSÃO #6] ID DA SESSÃO: 01a1c06d-ba5e-7b13-bb8f-adf8fa0501ff
+* Início: 2026-11-09T10:08:36.001000-03:00 BRT | Fim: 2026-11-09T10:09:11.035000-03:00 BRT
+* Duração Total da Sessão: 35s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Sorocaba, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 139.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x911.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho']
+* Eventos de Telemetria Detalhados (3 registros):
+    [1] 2026-11-09T10:09:11.035000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho [CLS: 0.0 | INP: 0.0ms]
+    [2] 2026-11-09T10:08:42.389000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho [LCP: 1828.0ms]
+    [3] 2026-11-09T10:08:36.001000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho [FCP: 1828.0ms]
+
+
+================================================================================
+[SESSÃO #7] ID DA SESSÃO: 01a1c029-f3c9-71c3-9cc8-b7078fd8c132
+* Início: 2026-11-09T08:55:42.809000-03:00 BRT | Fim: 2026-11-09T09:19:51.440000-03:00 BRT
+* Duração Total da Sessão: 24min 9s (1449s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Bauru, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 158.0
+* Resolução: Tela 1600.0x900.0 | Viewport Útil: 1600.0x731.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp', 'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho']
+* Eventos de Telemetria Detalhados (4 registros):
+    [1] 2026-11-09T09:19:51.440000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho [INP: 0.0ms]
+    [2] 2026-11-09T09:14:32.840000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp
+    [3] 2026-11-09T08:59:19.546000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho [LCP: 2016.0ms | CLS: 0.00932588751810759]
+    [4] 2026-11-09T08:55:42.809000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho [FCP: 2016.0ms]
+
+
+================================================================================
+[SESSÃO #8] ID DA SESSÃO: 01a1c01b-4e55-7681-8932-56d0ba61230a
+* Início: 2026-11-09T08:39:40.016000-03:00 BRT | Fim: 2026-11-09T08:39:40.017000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: github.com | Canal: Referral
+* Localização Geográfica: Feira de Santana, Bahia, Brazil
+* Dispositivo: Desktop | SO: Mac OS X | Navegador: Chrome 157.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1512.0x862.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-ats-o-que-e
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-ats-o-que-e']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-09T08:39:40.017000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-ats-o-que-e [LCP: 2344.0ms | CLS: 0.0]
+    [2] 2026-11-09T08:39:40.016000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-ats-o-que-e [FCP: 1844.0ms]
+
+
+================================================================================
+[SESSÃO #9] ID DA SESSÃO: 01a1bd65-f73f-74a1-880e-7e6699fee817
+* Início: 2026-11-08T20:02:25.252000-03:00 BRT | Fim: 2026-11-08T20:07:17.819000-03:00 BRT
+* Duração Total da Sessão: 4min 52s (292s)
+* Origem / Referrer: br.search.yahoo.com | Canal: Organic Search
+* Localização Geográfica: Praia Grande, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 155.0
+* Resolução: Tela 1536.0x864.0 | Viewport Útil: 1536.0x730.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho']
+* >>> NOTA: Usuário veio de busca orgânica do Yahoo Brasil
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-08T20:07:17.819000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho [LCP: 1720.0ms | CLS: 0.0]
+    [2] 2026-11-08T20:02:25.252000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho [FCP: 1720.0ms]
+
+
+================================================================================
+[SESSÃO #10] ID DA SESSÃO: 01a1bc89-d880-75d5-9f9b-746cd552f948
+* Início: 2026-11-08T16:01:58.384000-03:00 BRT | Fim: 2026-11-08T16:02:11.485000-03:00 BRT
+* Duração Total da Sessão: 13s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Santos, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 156.0
+* Resolução: Tela 2560.0x1080.0 | Viewport Útil: 2560.0x911.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-08T16:02:11.485000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [CLS: 0.0 | INP: 40.0ms]
+    [2] 2026-11-08T16:01:58.384000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 1276.0ms | LCP: 1276.0ms]
+
+
+================================================================================
+[SESSÃO #11] ID DA SESSÃO: 01a1bc88-c698-7752-bb18-3415a062d197
+* Início: 2026-11-08T16:00:48.283000-03:00 BRT | Fim: 2026-11-08T16:00:57.682000-03:00 BRT
+* Duração Total da Sessão: 9s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Santos, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 157.0
+* Resolução: Tela 2560.0x1080.0 | Viewport Útil: 1894.0x884.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-08T16:00:57.682000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [LCP: 1456.0ms | CLS: 0.0]
+    [2] 2026-11-08T16:00:48.283000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 1456.0ms]
+
+
+================================================================================
+[SESSÃO #12] ID DA SESSÃO: 01a1bc15-2b3f-7883-ad7a-fa071da2d751
+* Início: 2026-11-08T13:54:32.999000-03:00 BRT | Fim: 2026-11-08T13:54:52.765000-03:00 BRT
+* Duração Total da Sessão: 20s
+* Origem / Referrer: www.google.com | Canal: Organic Search
+* Localização Geográfica: Curitiba, Paraná, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 156.0
+* Resolução: Tela 1536.0x864.0 | Viewport Útil: 1536.0x695.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/como-colocar-cnh-no-curriculo
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/como-colocar-cnh-no-curriculo']
+* >>> NOTA: Usuário veio de busca orgânica do Google
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-08T13:54:52.765000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/como-colocar-cnh-no-curriculo [LCP: 1356.0ms | CLS: 0.00967889984857179 | INP: 8.0ms]
+    [2] 2026-11-08T13:54:32.999000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/como-colocar-cnh-no-curriculo [FCP: 1356.0ms]
+
+
+================================================================================
+[SESSÃO #13] ID DA SESSÃO: 01a1bbb1-e635-79f8-8a63-209f47562a6a
+* Início: 2026-11-08T12:06:05.940000-03:00 BRT | Fim: 2026-11-08T12:07:24.472000-03:00 BRT
+* Duração Total da Sessão: 1min 19s (79s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: São Luís, Maranhão, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 154.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1680.0x1001.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/', 'https://applin.com.br/busca?q=Porteiro', 'https://applin.com.br/#feed-artigos', 'https://applin.com.br/busca?q=recrutador', 'https://applin.com.br/?categoria=oficios-praticos']
+* Eventos de Telemetria Detalhados (13 registros):
+    [1] 2026-11-08T12:07:24.472000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [CLS: 0.0 | INP: 48.0ms]
+    [2] 2026-11-08T12:07:08.106000-03:00 | Evento: $pageview | URL: https://applin.com.br/?categoria=oficios-praticos [Permanência: 2.949s | Profundidade de Scroll: 4%]
+    [3] 2026-11-08T12:07:05.170000-03:00 | Evento: $pageview | URL: https://applin.com.br/#feed-artigos
+    [4] 2026-11-08T12:06:49.538000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [LCP: 804.0ms]
+    [5] 2026-11-08T12:06:34.504000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 804.0ms]
+    [6] 2026-11-08T12:06:29.105000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/busca?q=recrutador [LCP: 468.0ms | CLS: 0.0 | INP: 0.0ms]
+    [7] 2026-11-08T12:06:29.098000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/busca?q=recrutador [FCP: 468.0ms]
+    [8] 2026-11-08T12:06:27.833000-03:00 | Evento: $pageview | URL: https://applin.com.br/busca?q=recrutador
+    [9] 2026-11-08T12:06:27.457000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [CLS: 0.0 | INP: 64.0ms]
+    [10] 2026-11-08T12:06:22.370000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [LCP: 1732.0ms]
+    [11] 2026-11-08T12:06:21.097000-03:00 | Evento: $pageview | URL: https://applin.com.br/ [Permanência: 3.3810000000000002s | Profundidade de Scroll: 100%]
+    [12] 2026-11-08T12:06:17.716000-03:00 | Evento: $pageview | URL: https://applin.com.br/busca?q=Porteiro
+    [13] 2026-11-08T12:06:05.940000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 1732.0ms]
+
+
+================================================================================
+[SESSÃO #14] ID DA SESSÃO: 01a1babc-4b9e-7a05-a532-60260e797ff5
+* Início: 2026-11-08T07:37:49.445000-03:00 BRT | Fim: 2026-11-08T07:38:06.611000-03:00 BRT
+* Duração Total da Sessão: 17s
+* Origem / Referrer: www.google.com | Canal: Organic Search
+* Localização Geográfica: São Luís, Maranhão, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 156.0
+* Resolução: Tela 1317.0x823.0 | Viewport Útil: 1316.0x688.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-com-ia
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-com-ia']
+* >>> NOTA: Usuário veio de busca orgânica do Google
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-08T07:38:06.611000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-com-ia [LCP: 2320.0ms | CLS: 0.0006063917011616445]
+    [2] 2026-11-08T07:37:49.445000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-com-ia [FCP: 2320.0ms]
+
+
+================================================================================
+[SESSÃO #15] ID DA SESSÃO: 01a1b9ea-ca77-70de-93b8-3a8f4116b841
+* Início: 2026-11-08T03:48:59.671000-03:00 BRT | Fim: 2026-11-08T03:49:04.984000-03:00 BRT
+* Duração Total da Sessão: 5s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Ashburn, Virginia, United States
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 157.0
+* Resolução: Tela 1920.0x10000.0 | Viewport Útil: 1920.0x10000.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-08T03:49:04.984000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [LCP: 1528.0ms | CLS: 0.0]
+    [2] 2026-11-08T03:48:59.671000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 1528.0ms]
+
+
+================================================================================
+[SESSÃO #16] ID DA SESSÃO: 01a1b68e-ddf0-776d-95aa-cf1533efbc71
+* Início: 2026-11-07T12:09:51.641000-03:00 BRT | Fim: 2026-11-07T12:19:17.210000-03:00 BRT
+* Duração Total da Sessão: 9min 26s (566s)
+* Origem / Referrer: www.google.com | Canal: Organic Search
+* Localização Geográfica: São Luís, Maranhão, Brazil
+* Dispositivo: Mobile | SO: Android | Navegador: Chrome 156.0
+* Resolução: Tela 360.0x800.0 | Viewport Útil: 360.0x673.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/como-colocar-trabalho-autonomo-no-curriculo
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/como-colocar-trabalho-autonomo-no-curriculo']
+* >>> NOTA: Usuário veio de busca orgânica do Google
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-07T12:19:17.210000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/como-colocar-trabalho-autonomo-no-curriculo [LCP: 3360.0ms | CLS: 0.0023365668089290904 | INP: 120.0ms]
+    [2] 2026-11-07T12:09:51.641000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/como-colocar-trabalho-autonomo-no-curriculo [FCP: 3360.0ms]
+
+
+================================================================================
+[SESSÃO #17] ID DA SESSÃO: 01a1b4e0-839a-78b9-a473-69f4c76b8620
+* Início: 2026-11-07T04:19:36.320000-03:00 BRT | Fim: 2026-11-07T04:21:34.321000-03:00 BRT
+* Duração Total da Sessão: 1min 58s (118s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Boardman, Oregon, United States
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 151.0
+* Resolução: Tela 1280.0x800.0 | Viewport Útil: 1280.0x800.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/', 'https://applin.com.br/blog/curriculo-recepcionista-hospitalar-clinica', 'https://applin.com.br/blog/recentes', 'https://applin.com.br/politica-editorial', 'https://applin.com.br/blog/curriculo-auxiliar-logistica-estoque', 'https://applin.com.br/busca?q=50+anos', 'https://applin.com.br/quem-somos', 'https://applin.com.br/busca?q=WhatsApp', 'https://applin.com.br/contato-redacao', 'https://applin.com.br/ajuda']
+* Eventos de Telemetria Detalhados (19 registros):
+    [1] 2026-11-07T04:21:34.321000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/busca?q=50+anos [FCP: 200.0ms]
+    [2] 2026-11-07T04:21:29.687000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/busca?q=WhatsApp [LCP: 212.0ms | CLS: 0.0]
+    [3] 2026-11-07T04:21:29.663000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/busca?q=WhatsApp [FCP: 212.0ms]
+    [4] 2026-11-07T04:21:23.775000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/politica-editorial [LCP: 132.0ms | CLS: 0.0]
+    [5] 2026-11-07T04:21:23.744000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/politica-editorial [FCP: 132.0ms]
+    [6] 2026-11-07T04:21:18.701000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/quem-somos [LCP: 168.0ms | CLS: 0.0]
+    [7] 2026-11-07T04:21:18.686000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/quem-somos [FCP: 168.0ms]
+    [8] 2026-11-07T04:21:13.684000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ajuda [LCP: 188.0ms | CLS: 0.0]
+    [9] 2026-11-07T04:21:13.651000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ajuda [FCP: 188.0ms]
+    [10] 2026-11-07T04:21:09.715000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/recentes [LCP: 596.0ms | CLS: 0.0]
+    [11] 2026-11-07T04:21:09.683000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/recentes [FCP: 596.0ms]
+    [12] 2026-11-07T04:21:03.575000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-recepcionista-hospitalar-clinica [LCP: 580.0ms | CLS: 0.0]
+    [13] 2026-11-07T04:21:03.491000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-recepcionista-hospitalar-clinica [FCP: 580.0ms]
+    [14] 2026-11-07T04:20:50.945000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/contato-redacao [LCP: 160.0ms | CLS: 0.0]
+    [15] 2026-11-07T04:20:50.751000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/contato-redacao [FCP: 160.0ms]
+    [16] 2026-11-07T04:20:36.583000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-auxiliar-logistica-estoque [LCP: 316.0ms | CLS: 0.0]
+    [17] 2026-11-07T04:20:36.516000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-auxiliar-logistica-estoque [FCP: 316.0ms]
+    [18] 2026-11-07T04:19:36.324000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [LCP: 2332.0ms | CLS: 0.016099142026901245]
+    [19] 2026-11-07T04:19:36.320000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 2332.0ms]
+
+
+================================================================================
+[SESSÃO #18] ID DA SESSÃO: 01a1b263-aef7-77ed-9d75-93eb7521f746
+* Início: 2026-11-06T16:44:02.105000-03:00 BRT | Fim: 2026-11-06T16:44:10.129000-03:00 BRT
+* Duração Total da Sessão: 8s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Campinas, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 152.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x1080.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/Y29tby1lbn
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/Y29tby1lbn', 'https://applin.com.br/']
+* Eventos de Telemetria Detalhados (4 registros):
+    [1] 2026-11-06T16:44:10.129000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [LCP: 4932.0ms | CLS: 0.0001576180930139638]
+    [2] 2026-11-06T16:44:10.126000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/Y29tby1lbn [LCP: 4040.0ms | CLS: 0.0]
+    [3] 2026-11-06T16:44:04.298000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 4932.0ms]
+    [4] 2026-11-06T16:44:02.105000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/Y29tby1lbn [FCP: 4040.0ms]
+
+
+================================================================================
+[SESSÃO #19] ID DA SESSÃO: 01a1b262-02e8-7d60-bfaa-d059c706b9af
+* Início: 2026-11-06T16:42:12.715000-03:00 BRT | Fim: 2026-11-06T16:42:20.147000-03:00 BRT
+* Duração Total da Sessão: 8s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Campinas, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 154.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x1080.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/Y29tby1lbn
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/Y29tby1lbn', 'https://applin.com.br/']
+* Eventos de Telemetria Detalhados (4 registros):
+    [1] 2026-11-06T16:42:20.147000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/Y29tby1lbn [LCP: 7436.0ms | CLS: 0.0]
+    [2] 2026-11-06T16:42:20.133000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [LCP: 7640.0ms | CLS: 0.05943294641939078]
+    [3] 2026-11-06T16:42:13.801000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 7640.0ms]
+    [4] 2026-11-06T16:42:12.715000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/Y29tby1lbn [FCP: 7436.0ms]
+
+
+================================================================================
+[SESSÃO #20] ID DA SESSÃO: 01a1b261-7420-767b-a646-744edfee19b5
+* Início: 2026-11-06T16:41:35.758000-03:00 BRT | Fim: 2026-11-06T16:41:40.298000-03:00 BRT
+* Duração Total da Sessão: 5s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Campinas, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 153.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x1080.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/Y3VycmljdW
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/Y3VycmljdW']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-06T16:41:40.298000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/Y3VycmljdW [LCP: 3564.0ms | CLS: 0.0]
+    [2] 2026-11-06T16:41:35.758000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/Y3VycmljdW [FCP: 3564.0ms]
+
+
+================================================================================
+[SESSÃO #21] ID DA SESSÃO: 01a1b25d-56e7-7bfd-ac5b-f8ef85490a3e
+* Início: 2026-11-06T16:37:06.107000-03:00 BRT | Fim: 2026-11-06T16:37:16.365000-03:00 BRT
+* Duração Total da Sessão: 10s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: San Jose, California, United States
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 153.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x1080.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/Y3VycmljdW
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/Y3VycmljdW', 'https://applin.com.br/']
+* Eventos de Telemetria Detalhados (5 registros):
+    [1] 2026-11-06T16:37:16.365000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/Y3VycmljdW [INP: 328.0ms]
+    [2] 2026-11-06T16:37:13.143000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [LCP: 2948.0ms | CLS: 0.0001576180930139638]
+    [3] 2026-11-06T16:37:11.575000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/Y3VycmljdW [LCP: 2620.0ms | CLS: 0.0]
+    [4] 2026-11-06T16:37:08.884000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 2948.0ms]
+    [5] 2026-11-06T16:37:06.107000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/Y3VycmljdW [FCP: 2620.0ms]
+
+
+================================================================================
+[SESSÃO #22] ID DA SESSÃO: 01a1b24b-e21d-7665-a6a6-5bbb7a481fac
+* Início: 2026-11-06T16:18:02.242000-03:00 BRT | Fim: 2026-11-06T16:18:07.002000-03:00 BRT
+* Duração Total da Sessão: 5s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Campinas, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 155.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x1080.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/Y3VycmljdW
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/Y3VycmljdW']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-06T16:18:07.002000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/Y3VycmljdW [LCP: 4420.0ms | CLS: 0.0]
+    [2] 2026-11-06T16:18:02.242000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/Y3VycmljdW [FCP: 4420.0ms]
+
+
+================================================================================
+[SESSÃO #23] ID DA SESSÃO: 01a1b248-0c53-767a-8af6-8925eafdca4d
+* Início: 2026-11-06T16:13:54.492000-03:00 BRT | Fim: 2026-11-06T16:15:53.698000-03:00 BRT
+* Duração Total da Sessão: 1min 59s (119s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Catende, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 156.0
+* Resolução: Tela 1366.0x768.0 | Viewport Útil: 1034.0x549.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp', 'https://applin.com.br/', 'https://applin.com.br/blog/como-colocar-cnh-no-curriculo']
+* Eventos de Telemetria Detalhados (5 registros):
+    [1] 2026-11-06T16:15:53.698000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp [FCP: 8912.0ms]
+    [2] 2026-11-06T16:15:39.909000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/como-colocar-cnh-no-curriculo [LCP: 720.0ms | CLS: 0.0]
+    [3] 2026-11-06T16:14:44-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/como-colocar-cnh-no-curriculo [FCP: 720.0ms]
+    [4] 2026-11-06T16:14:38.480000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [LCP: 1264.0ms | CLS: 0.0]
+    [5] 2026-11-06T16:13:54.492000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 1264.0ms]
+
+
+================================================================================
+[SESSÃO #24] ID DA SESSÃO: 01a1b240-6baa-7713-aea7-608101bac593
+* Início: 2026-11-06T16:09:34.164000-03:00 BRT | Fim: 2026-11-06T16:09:34.164000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: www.bing.com | Canal: Organic Search
+* Localização Geográfica: Mariana, Minas Gerais, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Microsoft Edge 156.0
+* Resolução: Tela 1366.0x768.0 | Viewport Útil: 1358.0x636.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/como-preencher-perfil-na-gupy-para-passar-nos-testes
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/como-preencher-perfil-na-gupy-para-passar-nos-testes']
+* >>> NOTA: Usuário veio de busca orgânica do Microsoft Bing
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-06T16:09:34.164000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/como-preencher-perfil-na-gupy-para-passar-nos-testes [INP: 32.0ms]
+
+
+================================================================================
+[SESSÃO #25] ID DA SESSÃO: 01a1b1fe-e6d3-7cff-9c24-10ac25e1c3b0
+* Início: 2026-11-06T14:54:00.135000-03:00 BRT | Fim: 2026-11-06T14:54:00.135000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Nova Iguaçu, Rio de Janeiro, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 156.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x911.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/']
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-06T14:54:00.135000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 1600.0ms | LCP: 1612.0ms | CLS: 0.0]
+
+
+================================================================================
+[SESSÃO #26] ID DA SESSÃO: 01a1b1d1-e7fd-751f-8088-d9fa489cdce1
+* Início: 2026-11-06T14:04:47.912000-03:00 BRT | Fim: 2026-11-06T14:04:47.912000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Fortaleza, Ceará, Brazil
+* Dispositivo: Mobile | SO: iOS | Navegador: Mobile Safari 16.6
+* Resolução: Tela 375.0x667.0 | Viewport Útil: 375.0x548.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-auxiliar-logistica-estoque
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-auxiliar-logistica-estoque']
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-06T14:04:47.912000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/curriculo-auxiliar-logistica-estoque
+
+
+================================================================================
+[SESSÃO #27] ID DA SESSÃO: 01a1b165-d44d-73f5-8a42-847ab74ee3a8
+* Início: 2026-11-06T12:06:48.458000-03:00 BRT | Fim: 2026-11-06T12:07:04.472000-03:00 BRT
+* Duração Total da Sessão: 16s
+* Origem / Referrer: $direct | Canal: AI
+* Localização Geográfica: São João de Meriti, Rio de Janeiro, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 156.0
+* Resolução: Tela 1680.0x1050.0 | Viewport Útil: 1680.0x881.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog?utm_source=chatgpt.com
+* Lista de URLs Navegadas: ['https://applin.com.br/blog?utm_source=chatgpt.com']
+* >>> NOTA: Usuário veio de recomendação gerada pelo ChatGPT (AEO / IA)
+* Eventos de Telemetria Detalhados (4 registros):
+    [1] 2026-11-06T12:07:04.472000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog?utm_source=chatgpt.com [LCP: 1764.0ms | CLS: 0.0025347999624006617]
+    [2] 2026-11-06T12:07:04.279000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog?utm_source=chatgpt.com [FCP: 1764.0ms]
+    [3] 2026-11-06T12:06:52.160000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog?utm_source=chatgpt.com [LCP: 3216.0ms | CLS: 0.0]
+    [4] 2026-11-06T12:06:48.458000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog?utm_source=chatgpt.com [FCP: 3216.0ms]
+
+
+================================================================================
+[SESSÃO #28] ID DA SESSÃO: 01a1b082-665c-7d7e-b60f-be31d7264f4b
+* Início: 2026-11-06T07:58:18.687000-03:00 BRT | Fim: 2026-11-06T07:58:18.687000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Mobile | SO: iOS | Navegador: Mobile Safari 16.6
+* Resolução: Tela 375.0x667.0 | Viewport Útil: 375.0x548.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-auxiliar-logistica-estoque
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-auxiliar-logistica-estoque']
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-06T07:58:18.687000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-auxiliar-logistica-estoque [FCP: 2062.0ms]
+
+
+================================================================================
+[SESSÃO #29] ID DA SESSÃO: 01a1aeb9-8c6c-7c3b-8222-eb36db2d51ef
+* Início: 2026-11-05T23:39:23.463000-03:00 BRT | Fim: 2026-11-05T23:42:00.579000-03:00 BRT
+* Duração Total da Sessão: 2min 37s (157s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 152.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 300.0x150.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/entrevistas-video-ia-processos-seletivos
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/entrevistas-video-ia-processos-seletivos']
+* Eventos de Telemetria Detalhados (3 registros):
+    [1] 2026-11-05T23:42:00.579000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/entrevistas-video-ia-processos-seletivos [CLS: 0.0]
+    [2] 2026-11-05T23:39:54.222000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/entrevistas-video-ia-processos-seletivos [LCP: 1228.0ms]
+    [3] 2026-11-05T23:39:23.463000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/entrevistas-video-ia-processos-seletivos [FCP: 1028.0ms]
+
+
+================================================================================
+[SESSÃO #30] ID DA SESSÃO: 01a1aea8-4fe6-7a5c-b525-37dfb42c3183
+* Início: 2026-11-05T23:20:33.961000-03:00 BRT | Fim: 2026-11-05T23:43:14.482000-03:00 BRT
+* Duração Total da Sessão: 22min 41s (1361s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 145.0
+* Resolução: Tela 1080.0x1080.0 | Viewport Útil: 1080.0x1080.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog?pagina=4
+* Lista de URLs Navegadas: ['https://applin.com.br/blog?pagina=4']
+* Eventos de Telemetria Detalhados (4 registros):
+    [1] 2026-11-05T23:43:14.482000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog?pagina=4 [LCP: 30252.0ms | CLS: 0.0]
+    [2] 2026-11-05T23:25:27.122000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog?pagina=4 [FCP: 30252.0ms]
+    [3] 2026-11-05T23:24:52.559000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog?pagina=4 [LCP: 1032.0ms | CLS: 0.0]
+    [4] 2026-11-05T23:20:33.961000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog?pagina=4 [FCP: 1032.0ms]
+
+
+================================================================================
+[SESSÃO #31] ID DA SESSÃO: 01a1aea6-1d75-780c-b604-8c498a2b5dc2
+* Início: 2026-11-05T23:18:05.047000-03:00 BRT | Fim: 2026-11-05T23:22:57.360000-03:00 BRT
+* Duração Total da Sessão: 4min 52s (292s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1760.0x990.0 | Viewport Útil: 1760.0x842.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog
+* Lista de URLs Navegadas: ['https://applin.com.br/blog?pagina=3', 'https://applin.com.br/', 'https://applin.com.br/blog?pagina=2', 'https://applin.com.br/blog?pagina=4', 'https://applin.com.br/blog/entrevistas-video-ia-processos-seletivos', 'https://applin.com.br/blog/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters', 'https://applin.com.br/blog']
+* Eventos de Telemetria Detalhados (10 registros):
+    [1] 2026-11-05T23:22:57.360000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/entrevistas-video-ia-processos-seletivos [Permanência: 243.033s | Profundidade de Scroll: 66%]
+    [2] 2026-11-05T23:20:45.402000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [INP: 368.0ms]
+    [3] 2026-11-05T23:18:54.330000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog?pagina=4 [Permanência: 3.945s | Profundidade de Scroll: 100%]
+    [4] 2026-11-05T23:18:50.388000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog?pagina=3 [Permanência: 11.564s | Profundidade de Scroll: 89%]
+    [5] 2026-11-05T23:18:38.835000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog?pagina=2 [Permanência: 8.469s | Profundidade de Scroll: 86%]
+    [6] 2026-11-05T23:18:30.412000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog [Permanência: 6.14s | Profundidade de Scroll: 4%]
+    [7] 2026-11-05T23:18:29.570000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [LCP: 1622.0ms]
+    [8] 2026-11-05T23:18:24.219000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters [Permanência: 19.632s | Profundidade de Scroll: 16%]
+    [9] 2026-11-05T23:18:10.045000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 1622.0ms]
+    [10] 2026-11-05T23:18:05.047000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog
+
+
+================================================================================
+[SESSÃO #32] ID DA SESSÃO: 01a1aea0-b543-75b9-a2f9-1a3225b68bb3
+* Início: 2026-11-05T23:12:10.799000-03:00 BRT | Fim: 2026-11-05T23:44:56.982000-03:00 BRT
+* Duração Total da Sessão: 32min 46s (1966s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 145.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 547.0x949.0
+* Página de Entrada (Landing Page): http://localhost:3001/blog
+* Lista de URLs Navegadas: ['http://localhost:3001/blog', 'http://localhost:3001/blog?pagina=3']
+* Eventos de Telemetria Detalhados (4 registros):
+    [1] 2026-11-05T23:44:56.982000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog?pagina=3 [CLS: 1.0 | INP: 8.0ms]
+    [2] 2026-11-05T23:30:01.752000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 339.682s | Profundidade de Scroll: 0%]
+    [3] 2026-11-05T23:24:22.073000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 731.631s | Profundidade de Scroll: 0%]
+    [4] 2026-11-05T23:12:10.799000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 7926.885s | Profundidade de Scroll: 0%]
+
+
+================================================================================
+[SESSÃO #33] ID DA SESSÃO: 01a1ae9e-634b-79ef-8d8d-d1418e91b359
+* Início: 2026-11-05T23:10:03.329000-03:00 BRT | Fim: 2026-11-05T23:30:05.423000-03:00 BRT
+* Duração Total da Sessão: 20min 2s (1202s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 555.0x918.0
+* Página de Entrada (Landing Page): http://localhost:3001/blog?pagina=3
+* Lista de URLs Navegadas: ['http://localhost:3001/blog?pagina=2', 'http://localhost:3001/blog?pagina=3']
+* Eventos de Telemetria Detalhados (4 registros):
+    [1] 2026-11-05T23:30:05.423000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog?pagina=3 [Permanência: 338.421s | Profundidade de Scroll: 0%]
+    [2] 2026-11-05T23:24:27.174000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog?pagina=3
+    [3] 2026-11-05T23:10:55.794000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog?pagina=2 [INP: 192.0ms]
+    [4] 2026-11-05T23:10:03.329000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog?pagina=3 [Permanência: 7801.881s | Profundidade de Scroll: 95%]
+
+
+================================================================================
+[SESSÃO #34] ID DA SESSÃO: 01a1adff-59d3-7d91-8375-4f1ff5b5f6e9
+* Início: 2026-11-05T20:16:01.017000-03:00 BRT | Fim: 2026-11-05T21:00:01.450000-03:00 BRT
+* Duração Total da Sessão: 44min 0s (2640s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x918.0
+* Página de Entrada (Landing Page): http://localhost:3001/blog
+* Lista de URLs Navegadas: ['http://localhost:3001/blog', 'http://localhost:3001/blog?pagina=2']
+* Eventos de Telemetria Detalhados (11 registros):
+    [1] 2026-11-05T21:00:01.450000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog?pagina=2 [Permanência: 31.682s | Profundidade de Scroll: 0%]
+    [2] 2026-11-05T20:59:29.772000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog?pagina=2 [Permanência: 9.521s | Profundidade de Scroll: 0%]
+    [3] 2026-11-05T20:59:20.520000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog?pagina=2
+    [4] 2026-11-05T20:55:41.927000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog?pagina=2 [INP: 144.0ms]
+    [5] 2026-11-05T20:48:37.864000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog [INP: 328.0ms]
+    [6] 2026-11-05T20:48:28.475000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog?pagina=2 [Permanência: 115.376s | Profundidade de Scroll: 70%]
+    [7] 2026-11-05T20:46:33.305000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 409.867s | Profundidade de Scroll: 0%]
+    [8] 2026-11-05T20:39:43.449000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 638.028s | Profundidade de Scroll: 0%]
+    [9] 2026-11-05T20:29:05.458000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog
+    [10] 2026-11-05T20:16:10.305000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog [LCP: 2861.0ms | INP: 40.0ms]
+    [11] 2026-11-05T20:16:01.017000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog [FCP: 2861.0ms]
+
+
+================================================================================
+[SESSÃO #35] ID DA SESSÃO: 01a1adb7-be90-7dd1-9c1a-5c3dbce3c004
+* Início: 2026-11-05T18:57:43.448000-03:00 BRT | Fim: 2026-11-05T21:00:03.332000-03:00 BRT
+* Duração Total da Sessão: 122min 20s (7340s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 145.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 547.0x949.0
+* Página de Entrada (Landing Page): http://localhost:3001/blog/curriculo-ats-o-que-e
+* Lista de URLs Navegadas: ['http://localhost:3001/blog?categoria=oficios-praticos', 'http://localhost:3001/blog', 'http://localhost:3001/blog?pagina=2', 'http://localhost:3001/blog/curriculo-auxiliar-administrativo', 'http://localhost:3001/blog?pagina=3', 'http://localhost:3001/blog/curriculo-ats-o-que-e', 'http://localhost:3001/', 'http://localhost:3001/blog/curriculo-para-vigilante-seguranca-patrimonial', 'http://localhost:3001/blog/perguntas-comportamentais-entrevista-metodo-star']
+* Eventos de Telemetria Detalhados (47 registros):
+    [1] 2026-11-05T21:00:03.332000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 33.489s | Profundidade de Scroll: 0%]
+    [2] 2026-11-05T20:59:29.836000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 9.038s | Profundidade de Scroll: 0%]
+    [3] 2026-11-05T20:59:20.796000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 351.998s | Profundidade de Scroll: 100%]
+    [4] 2026-11-05T20:53:29.253000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 11.578s | Profundidade de Scroll: 16%]
+    [5] 2026-11-05T20:53:18.502000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog?pagina=3 [LCP: 15016.0ms]
+    [6] 2026-11-05T20:53:17.220000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog?categoria=oficios-praticos
+    [7] 2026-11-05T20:52:46.187000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog?pagina=3 [FCP: 15016.0ms]
+    [8] 2026-11-05T20:52:30.427000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog?pagina=2 [CLS: 0.07400189792225045 | INP: 504.0ms]
+    [9] 2026-11-05T20:51:00.777000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog?pagina=2 [LCP: 266580.0ms]
+    [10] 2026-11-05T20:50:55.557000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog?pagina=3
+    [11] 2026-11-05T20:50:37.989000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog?pagina=2 [FCP: 266580.0ms]
+    [12] 2026-11-05T20:46:01.897000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog [CLS: 0.02203207109825316 | INP: 336.0ms]
+    [13] 2026-11-05T20:44:14.477000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog [LCP: 8740.0ms]
+    [14] 2026-11-05T20:44:09.396000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog?pagina=2
+    [15] 2026-11-05T20:39:39.382000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog [FCP: 8740.0ms]
+    [16] 2026-11-05T20:39:22.909000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog [CLS: 0.0]
+    [17] 2026-11-05T20:29:06.290000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 814.468s | Profundidade de Scroll: 0%]
+    [18] 2026-11-05T20:15:48.480000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog [LCP: 5684.0ms]
+    [19] 2026-11-05T20:15:31.373000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 493.73s | Profundidade de Scroll: 8%]
+    [20] 2026-11-05T20:07:17.630000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 148.545s | Profundidade de Scroll: 0%]
+    [21] 2026-11-05T20:04:49.092000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog
+    [22] 2026-11-05T20:03:22.703000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog [FCP: 5684.0ms]
+    [23] 2026-11-05T20:03:14.661000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog [CLS: 0.2801215399003813 | INP: 80.0ms]
+    [24] 2026-11-05T20:03:13.364000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 393.749s | Profundidade de Scroll: 100%]
+    [25] 2026-11-05T19:56:39.365000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 6.272s | Profundidade de Scroll: 2%]
+    [26] 2026-11-05T19:56:33.143000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog/curriculo-para-vigilante-seguranca-patrimonial [Permanência: 51.75s | Profundidade de Scroll: 17%]
+    [27] 2026-11-05T19:55:41.388000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog [Permanência: 6.7620000000000005s | Profundidade de Scroll: 9%]
+    [28] 2026-11-05T19:55:37.023000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog [LCP: 10176.0ms]
+    [29] 2026-11-05T19:55:34.583000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog?categoria=oficios-praticos [Permanência: 8.094s | Profundidade de Scroll: 0%]
+    [30] 2026-11-05T19:55:26.486000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog
+    [31] 2026-11-05T19:53:54.040000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog [FCP: 9544.0ms]
+    [32] 2026-11-05T19:53:41.674000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog/perguntas-comportamentais-entrevista-metodo-star [CLS: 0.0 | INP: 56.0ms]
+    [33] 2026-11-05T19:49:26.679000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog/perguntas-comportamentais-entrevista-metodo-star
+    [34] 2026-11-05T19:41:49.405000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/blog/perguntas-comportamentais-entrevista-metodo-star [FCP: 2860.0ms | LCP: 2876.0ms]
+    [35] 2026-11-05T19:41:42.777000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/ [CLS: 0.0 | INP: 168.0ms]
+    [36] 2026-11-05T19:35:25.771000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog/perguntas-comportamentais-entrevista-metodo-star [Permanência: 149.224s | Profundidade de Scroll: 100%]
+    [37] 2026-11-05T19:32:56.529000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog/curriculo-auxiliar-administrativo [Permanência: 435.584s | Profundidade de Scroll: 50%]
+    [38] 2026-11-05T19:25:40.952000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog/curriculo-auxiliar-administrativo [Permanência: 26.2s | Profundidade de Scroll: 2%]
+    [39] 2026-11-05T19:25:14.753000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog/curriculo-auxiliar-administrativo [Permanência: 404.58s | Profundidade de Scroll: 4%]
+    [40] 2026-11-05T19:18:30.181000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog/curriculo-auxiliar-administrativo [Permanência: 202.175s | Profundidade de Scroll: 5%]
+    [41] 2026-11-05T19:15:07.984000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog/curriculo-auxiliar-administrativo [Permanência: 816.501s | Profundidade de Scroll: 97%]
+    [42] 2026-11-05T19:01:31.500000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog/curriculo-auxiliar-administrativo [Permanência: 28.894s | Profundidade de Scroll: 5%]
+    [43] 2026-11-05T19:01:02.583000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog/curriculo-auxiliar-administrativo [Permanência: 162.703s | Profundidade de Scroll: 99%]
+    [44] 2026-11-05T18:58:19.879000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog/curriculo-auxiliar-administrativo [Permanência: 36.724s | Profundidade de Scroll: 81%]
+    [45] 2026-11-05T18:57:56.741000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/ [LCP: 5708.0ms]
+    [46] 2026-11-05T18:57:47.719000-03:00 | Evento: $web_vitals | URL: http://localhost:3001/ [FCP: 5708.0ms]
+    [47] 2026-11-05T18:57:43.448000-03:00 | Evento: $pageview | URL: http://localhost:3001/blog/curriculo-ats-o-que-e
+
+
+================================================================================
+[SESSÃO #36] ID DA SESSÃO: 01a1ad02-9e80-717c-a879-81f0e47f5fbb
+* Início: 2026-11-05T15:39:57.526000-03:00 BRT | Fim: 2026-11-05T15:39:57.526000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: United States
+* Dispositivo: Mobile | SO: Android | Navegador: Chrome 153.0
+* Resolução: Tela 412.0x823.0 | Viewport Útil: 412.0x823.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-com-ia
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-com-ia']
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-05T15:39:57.526000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-com-ia [FCP: 1476.0ms]
+
+
+================================================================================
+[SESSÃO #37] ID DA SESSÃO: 01a1acfa-4240-7e88-be83-cb104dc12613
+* Início: 2026-11-05T15:30:46.374000-03:00 BRT | Fim: 2026-11-05T15:30:50.345000-03:00 BRT
+* Duração Total da Sessão: 4s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Recife, Pernambuco, Brazil
+* Dispositivo: Mobile | SO: iOS | Navegador: Mobile Safari 16.6
+* Resolução: Tela 375.0x667.0 | Viewport Útil: 375.0x626.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-auxiliar-logistica-estoque', 'https://applin.com.br/', 'https://applin.com.br/blog']
+* Eventos de Telemetria Detalhados (3 registros):
+    [1] 2026-11-05T15:30:50.345000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/curriculo-auxiliar-logistica-estoque [Permanência: 4.233s | Profundidade de Scroll: 9%]
+    [2] 2026-11-05T15:30:49.752000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 1129.0ms]
+    [3] 2026-11-05T15:30:46.374000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog
+
+
+================================================================================
+[SESSÃO #38] ID DA SESSÃO: 01a1accf-37f8-79d4-a44e-3312fd0ded7b
+* Início: 2026-11-05T15:01:26.983000-03:00 BRT | Fim: 2026-11-05T15:27:44.767000-03:00 BRT
+* Duração Total da Sessão: 26min 18s (1578s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Catende, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 152.0
+* Resolução: Tela 1366.0x768.0 | Viewport Útil: 385.0x542.0
+* Página de Entrada (Landing Page): http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos
+* Lista de URLs Navegadas: ['http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos', 'http://localhost:3000/blog', 'http://localhost:3000/']
+* Eventos de Telemetria Detalhados (14 registros):
+    [1] 2026-11-05T15:27:44.767000-03:00 | Evento: $pageview | URL: http://localhost:3000/ [Permanência: 341.012s | Profundidade de Scroll: 0%]
+    [2] 2026-11-05T15:27:42.035000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog [Permanência: 338.151s | Profundidade de Scroll: 97%]
+    [3] 2026-11-05T15:23:52.054000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog [CLS: 1.2225050365667296 | INP: 8.0ms]
+    [4] 2026-11-05T15:23:52.051000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [CLS: 0.0 | INP: 16.0ms]
+    [5] 2026-11-05T15:23:52.050000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [CLS: 0.40783567733937504 | INP: 48.0ms]
+    [6] 2026-11-05T15:22:03.869000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog
+    [7] 2026-11-05T15:22:03.753000-03:00 | Evento: $pageview | URL: http://localhost:3000/
+    [8] 2026-11-05T15:22:02.643000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos
+    [9] 2026-11-05T15:18:44.603000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [LCP: 10084.0ms]
+    [10] 2026-11-05T15:18:37.651000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [FCP: 10032.0ms]
+    [11] 2026-11-05T15:08:15.499000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog [LCP: 2220.0ms]
+    [12] 2026-11-05T15:07:55.712000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog [FCP: 2220.0ms]
+    [13] 2026-11-05T15:05:44.405000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [LCP: 1364.0ms]
+    [14] 2026-11-05T15:01:26.983000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [FCP: 1364.0ms]
+
+
+================================================================================
+[SESSÃO #39] ID DA SESSÃO: 01a1acc0-7e0c-78ce-949b-b5aa22f50f31
+* Início: 2026-11-05T14:27:42.532000-03:00 BRT | Fim: 2026-11-05T14:27:42.532000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: $direct | Canal: AI
+* Localização Geográfica: Belo Horizonte, Minas Gerais, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 156.0
+* Resolução: Tela 1920.0x1200.0 | Viewport Útil: 1920.0x1073.0
+* Página de Entrada (Landing Page): https://applin.com.br/?utm_source=chatgpt.com
+* Lista de URLs Navegadas: ['https://applin.com.br/?utm_source=chatgpt.com']
+* >>> NOTA: Usuário veio de recomendação gerada pelo ChatGPT (AEO / IA)
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-05T14:27:42.532000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/?utm_source=chatgpt.com [FCP: 1304.0ms | LCP: 1304.0ms | CLS: 0.0]
+
+
+================================================================================
+[SESSÃO #40] ID DA SESSÃO: 01a1acb4-5cca-78bb-bbb3-6ed2a8dca570
+* Início: 2026-11-05T14:14:24.916000-03:00 BRT | Fim: 2026-11-05T14:14:40.155000-03:00 BRT
+* Duração Total da Sessão: 16s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Catende, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 156.0
+* Resolução: Tela 1366.0x768.0 | Viewport Útil: 1034.0x549.0
+* Página de Entrada (Landing Page): http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos
+* Lista de URLs Navegadas: ['http://localhost:3000/blog', 'http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-05T14:14:40.155000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog [FCP: 15608.0ms]
+    [2] 2026-11-05T14:14:24.916000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [LCP: 19312.0ms | CLS: 0.05552268917958065]
+
+
+================================================================================
+[SESSÃO #41] ID DA SESSÃO: 01a1ac3f-590a-7a3b-aa40-4bf3b56a8752
+* Início: 2026-11-05T12:06:41.076000-03:00 BRT | Fim: 2026-11-05T13:16:06.197000-03:00 BRT
+* Duração Total da Sessão: 69min 25s (4165s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Catende, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 156.0
+* Resolução: Tela 1366.0x768.0 | Viewport Útil: 1034.0x549.0
+* Página de Entrada (Landing Page): http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos
+* Lista de URLs Navegadas: ['http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos']
+* Eventos de Telemetria Detalhados (11 registros):
+    [1] 2026-11-05T13:16:06.197000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [FCP: 19312.0ms]
+    [2] 2026-11-05T13:06:31.558000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos
+    [3] 2026-11-05T13:03:39.632000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos
+    [4] 2026-11-05T12:55:20.563000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [LCP: 13508.0ms | CLS: 0.0]
+    [5] 2026-11-05T12:50:49.864000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [Permanência: 0.057s]
+    [6] 2026-11-05T12:50:49.807000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos
+    [7] 2026-11-05T12:45:45.662000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [FCP: 13508.0ms]
+    [8] 2026-11-05T12:27:48.022000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [FCP: 1628.0ms]
+    [9] 2026-11-05T12:18:27.550000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [FCP: 1888.0ms]
+    [10] 2026-11-05T12:07:12.658000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [LCP: 2208.0ms]
+    [11] 2026-11-05T12:06:41.076000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [FCP: 2208.0ms]
+
+
+================================================================================
+[SESSÃO #42] ID DA SESSÃO: 01a1ac3a-18a6-7cf4-a71e-93a7db9abc59
+* Início: 2026-11-05T12:00:51.868000-03:00 BRT | Fim: 2026-11-05T13:06:31.605000-03:00 BRT
+* Duração Total da Sessão: 65min 40s (3940s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Catende, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 152.0
+* Resolução: Tela 1366.0x768.0 | Viewport Útil: 302.0x542.0
+* Página de Entrada (Landing Page): http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos
+* Lista de URLs Navegadas: ['http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos']
+* Eventos de Telemetria Detalhados (18 registros):
+    [1] 2026-11-05T13:06:31.605000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos
+    [2] 2026-11-05T13:03:39.573000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos
+    [3] 2026-11-05T12:50:50.312000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [Permanência: 0.104s]
+    [4] 2026-11-05T12:50:50.208000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [Permanência: 553.866s | Profundidade de Scroll: 89%]
+    [5] 2026-11-05T12:41:35.967000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [Permanência: 279.685s | Profundidade de Scroll: 89%]
+    [6] 2026-11-05T12:36:56.251000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [Permanência: 24.81s | Profundidade de Scroll: 91%]
+    [7] 2026-11-05T12:36:31.439000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [Permanência: 225.544s | Profundidade de Scroll: 91%]
+    [8] 2026-11-05T12:32:45.892000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [Permanência: 36.938s | Profundidade de Scroll: 91%]
+    [9] 2026-11-05T12:32:08.957000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [Permanência: 13.61s | Profundidade de Scroll: 92%]
+    [10] 2026-11-05T12:31:55.641000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos
+    [11] 2026-11-05T12:12:22.182000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [LCP: 1516.0ms]
+    [12] 2026-11-05T12:10:57.560000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [FCP: 1516.0ms]
+    [13] 2026-11-05T12:05:08.262000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [Permanência: 116.543s | Profundidade de Scroll: 54%]
+    [14] 2026-11-05T12:03:11.715000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [Permanência: 10.894s | Profundidade de Scroll: 54%]
+    [15] 2026-11-05T12:03:00.821000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [Permanência: 129.245s | Profundidade de Scroll: 54%]
+    [16] 2026-11-05T12:01:08.041000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [LCP: 1728.0ms]
+    [17] 2026-11-05T12:00:56.739000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [FCP: 1728.0ms]
+    [18] 2026-11-05T12:00:51.868000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos
+
+
+================================================================================
+[SESSÃO #43] ID DA SESSÃO: 01a1ac2e-5fc5-785a-ad06-9fc8896193d2
+* Início: 2026-11-05T11:48:08.169000-03:00 BRT | Fim: 2026-11-05T11:48:25.127000-03:00 BRT
+* Duração Total da Sessão: 17s
+* Origem / Referrer: $direct | Canal: AI
+* Localização Geográfica: Sorocaba, São Paulo, Brazil
+* Dispositivo: Mobile | SO: iOS | Navegador: Mobile Safari 27.0
+* Resolução: Tela 390.0x844.0 | Viewport Útil: 390.0x651.0
+* Página de Entrada (Landing Page): https://applin.com.br/?utm_source=chatgpt.com
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp', 'https://applin.com.br/?utm_source=chatgpt.com']
+* >>> NOTA: Usuário veio de recomendação gerada pelo ChatGPT (AEO / IA)
+* Eventos de Telemetria Detalhados (4 registros):
+    [1] 2026-11-05T11:48:25.127000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/?utm_source=chatgpt.com [INP: 40.0ms]
+    [2] 2026-11-05T11:48:23.190000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/?utm_source=chatgpt.com [LCP: 2168.0ms]
+    [3] 2026-11-05T11:48:18.246000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp
+    [4] 2026-11-05T11:48:08.169000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/?utm_source=chatgpt.com [FCP: 1874.0ms]
+
+
+================================================================================
+[SESSÃO #44] ID DA SESSÃO: 01a1ab4e-4e7c-7ae5-9dd2-7d2b0301fdff
+* Início: 2026-11-05T07:43:23.653000-03:00 BRT | Fim: 2026-11-05T07:44:25.294000-03:00 BRT
+* Duração Total da Sessão: 1min 2s (62s)
+* Origem / Referrer: www.bing.com | Canal: Organic Search
+* Localização Geográfica: São João da Boa Vista, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Microsoft Edge 156.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1912.0x948.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-para-servicos-gerais#:~:text=O%20objetivo%20servi%C3%A7os%20gerais%20deve%20indicar%20o%20cargo,e%20apoio%20operacional.%20Busco%20oportunidade%20para%20qualquer%20fun%C3%A7%C3%A3o.
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-para-servicos-gerais#:~:text=O%20objetivo%20servi%C3%A7os%20gerais%20deve%20indicar%20o%20cargo,e%20apoio%20operacional.%20Busco%20oportunidade%20para%20qualquer%20fun%C3%A7%C3%A3o.']
+* >>> NOTA: Usuário veio de busca orgânica do Microsoft Bing
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-05T07:44:25.294000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-servicos-gerais#:~:text=O%20objetivo%20servi%C3%A7os%20gerais%20deve%20indicar%20o%20cargo,e%20apoio%20operacional.%20Busco%20oportunidade%20para%20qualquer%20fun%C3%A7%C3%A3o. [LCP: 2564.0ms | CLS: 0.0]
+    [2] 2026-11-05T07:43:23.653000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-servicos-gerais#:~:text=O%20objetivo%20servi%C3%A7os%20gerais%20deve%20indicar%20o%20cargo,e%20apoio%20operacional.%20Busco%20oportunidade%20para%20qualquer%20fun%C3%A7%C3%A3o. [FCP: 2332.0ms]
+
+
+================================================================================
+[SESSÃO #45] ID DA SESSÃO: 01a1a7c3-369a-798a-a8a5-c03430bc44b5
+* Início: 2026-11-04T15:12:36.334000-03:00 BRT | Fim: 2026-11-04T15:30:21.536000-03:00 BRT
+* Duração Total da Sessão: 17min 45s (1065s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 145.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x897.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-auxiliar-manutencao-predial
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-para-zelador-predial', 'https://applin.com.br/blog/curriculo-recepcionista-hospitalar-clinica', 'https://applin.com.br/blog/curriculo-para-vigilante-seguranca-patrimonial', 'https://applin.com.br/blog/curriculo-auxiliar-manutencao-predial', 'https://applin.com.br/blog/curriculo-auxiliar-logistica-estoque']
+* Eventos de Telemetria Detalhados (8 registros):
+    [1] 2026-11-04T15:30:21.536000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-auxiliar-logistica-estoque [FCP: 784.0ms]
+    [2] 2026-11-04T15:30:14.209000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-recepcionista-hospitalar-clinica [LCP: 732.0ms | CLS: 0.0]
+    [3] 2026-11-04T15:30:13.635000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-recepcionista-hospitalar-clinica [FCP: 732.0ms]
+    [4] 2026-11-04T15:30:07.127000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-vigilante-seguranca-patrimonial [LCP: 2072.0ms | CLS: 0.0]
+    [5] 2026-11-04T15:30:04.388000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-vigilante-seguranca-patrimonial [FCP: 756.0ms]
+    [6] 2026-11-04T15:29:58.188000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-zelador-predial [LCP: 2192.0ms | CLS: 0.0]
+    [7] 2026-11-04T15:29:56.821000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-zelador-predial [FCP: 2192.0ms]
+    [8] 2026-11-04T15:12:36.334000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-auxiliar-manutencao-predial [FCP: 852.0ms]
+
+
+================================================================================
+[SESSÃO #46] ID DA SESSÃO: 01a1a310-838a-7f3c-a73b-3de22fe79362
+* Início: 2026-11-03T17:18:56.220000-03:00 BRT | Fim: 2026-11-03T17:18:56.220000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: United States
+* Dispositivo: Desktop | SO: Mac OS X | Navegador: Chrome 153.0
+* Resolução: Tela 800.0x600.0 | Viewport Útil: 1350.0x940.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/']
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-03T17:18:56.220000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 584.0ms]
+
+
+================================================================================
+[SESSÃO #47] ID DA SESSÃO: 01a1a30e-29a8-7476-94ac-c6c9b06f446c
+* Início: 2026-11-03T17:16:14.848000-03:00 BRT | Fim: 2026-11-03T17:16:19.973000-03:00 BRT
+* Duração Total da Sessão: 5s
+* Origem / Referrer: lp.applin.com.br | Canal: Referral
+* Localização Geográfica: Maceió, Alagoas, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 152.0
+* Resolução: Tela 1366.0x768.0 | Viewport Útil: 597.0x542.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/']
+* Eventos de Telemetria Detalhados (4 registros):
+    [1] 2026-11-03T17:16:19.973000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 204.0ms]
+    [2] 2026-11-03T17:16:17.625000-03:00 | Evento: $pageview | URL: https://applin.com.br/
+    [3] 2026-11-03T17:16:15.679000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 1640.0ms]
+    [4] 2026-11-03T17:16:14.848000-03:00 | Evento: $pageview | URL: https://applin.com.br/
+
+
+================================================================================
+[SESSÃO #48] ID DA SESSÃO: 01a1a29d-9484-7029-9bbf-30c005855669
+* Início: 2026-11-03T15:13:23.925000-03:00 BRT | Fim: 2026-11-03T15:13:23.943000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Boardman, Oregon, United States
+* Dispositivo: Mobile | SO: Android | Navegador: Chrome 156.0
+* Resolução: Tela 360.0x780.0 | Viewport Útil: 360.0x780.0
+* Página de Entrada (Landing Page): https://dev.applin.com.br/
+* Lista de URLs Navegadas: ['https://dev.applin.com.br/']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-03T15:13:23.943000-03:00 | Evento: $web_vitals | URL: https://dev.applin.com.br/ [LCP: 1052.0ms | CLS: 0.0]
+    [2] 2026-11-03T15:13:23.925000-03:00 | Evento: $web_vitals | URL: https://dev.applin.com.br/ [FCP: 1000.0ms]
+
+
+================================================================================
+[SESSÃO #49] ID DA SESSÃO: 01a1a20d-1afe-7fed-a87c-a715d6d229c5
+* Início: 2026-11-03T12:35:30.326000-03:00 BRT | Fim: 2026-11-03T12:35:36.377000-03:00 BRT
+* Duração Total da Sessão: 6s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: United States
+* Dispositivo: Mobile | SO: Android | Navegador: Chrome 153.0
+* Resolução: Tela 412.0x823.0 | Viewport Útil: 412.0x823.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-03T12:35:36.377000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 2296.0ms]
+    [2] 2026-11-03T12:35:30.326000-03:00 | Evento: $pageview | URL: https://applin.com.br/
+
+
+================================================================================
+[SESSÃO #50] ID DA SESSÃO: 01a1a20d-1798-724c-b1fb-b37a8a38de0c
+* Início: 2026-11-03T12:35:29.510000-03:00 BRT | Fim: 2026-11-03T12:35:35.141000-03:00 BRT
+* Duração Total da Sessão: 6s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: United States
+* Dispositivo: Desktop | SO: Mac OS X | Navegador: Chrome 153.0
+* Resolução: Tela 800.0x600.0 | Viewport Útil: 1350.0x940.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-03T12:35:35.141000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 852.0ms]
+    [2] 2026-11-03T12:35:29.510000-03:00 | Evento: $pageview | URL: https://applin.com.br/
+
+
+================================================================================
+[SESSÃO #51] ID DA SESSÃO: 01a1a1e9-6593-7c82-840b-92aaa36c85b9
+* Início: 2026-11-03T11:56:30.551000-03:00 BRT | Fim: 2026-11-03T11:56:36.010000-03:00 BRT
+* Duração Total da Sessão: 6s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Recife, Pernambuco, Brazil
+* Dispositivo: Mobile | SO: iOS | Navegador: Mobile Safari 16.6
+* Resolução: Tela 375.0x667.0 | Viewport Útil: 375.0x626.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/resultados-no-curriculo-sem-numeros
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/resultados-no-curriculo-sem-numeros']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-03T11:56:36.010000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/resultados-no-curriculo-sem-numeros [FCP: 959.0ms]
+    [2] 2026-11-03T11:56:30.551000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/resultados-no-curriculo-sem-numeros
+
+
+================================================================================
+[SESSÃO #52] ID DA SESSÃO: 01a1a1cc-11db-7382-8e25-8c78c0cd3343
+* Início: 2026-11-03T11:24:28.490000-03:00 BRT | Fim: 2026-11-03T11:24:28.490000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Frankfurt am Main, Hesse, Germany
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 154.0
+* Resolução: Tela 800.0x600.0 | Viewport Útil: 784.0x505.0
+* Página de Entrada (Landing Page): https://www.genildoburgos.tech/
+* Lista de URLs Navegadas: ['https://www.genildoburgos.tech/']
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-03T11:24:28.490000-03:00 | Evento: $pageview | URL: https://www.genildoburgos.tech/
+
+
+================================================================================
+[SESSÃO #53] ID DA SESSÃO: 01a1a107-670b-724c-a756-daadb03442d6
+* Início: 2026-11-03T07:49:39.693000-03:00 BRT | Fim: 2026-11-03T07:49:41.922000-03:00 BRT
+* Duração Total da Sessão: 2s
+* Origem / Referrer: applin.com.br | Canal: Referral
+* Localização Geográfica: Recife, Pernambuco, Brazil
+* Dispositivo: Mobile | SO: iOS | Navegador: Mobile Safari 16.6
+* Resolução: Tela 375.0x667.0 | Viewport Útil: 375.0x548.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog
+* Lista de URLs Navegadas: ['https://applin.com.br/blog']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-03T07:49:41.922000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog [FCP: 2952.0ms]
+    [2] 2026-11-03T07:49:39.693000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog
+
+
+================================================================================
+[SESSÃO #54] ID DA SESSÃO: 01a19f91-8901-7646-946c-16c31893f858
+* Início: 2026-11-03T01:01:17.725000-03:00 BRT | Fim: 2026-11-03T01:01:22.419000-03:00 BRT
+* Duração Total da Sessão: 5s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: New York, New York, United States
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 154.0
+* Resolução: Tela 1600.0x1200.0 | Viewport Útil: 1600.0x1200.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-03T01:01:22.419000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [LCP: 1232.0ms | CLS: 0.0]
+    [2] 2026-11-03T01:01:17.725000-03:00 | Evento: $pageview | URL: https://applin.com.br/
+
+
+================================================================================
+[SESSÃO #55] ID DA SESSÃO: 01a19f6a-8077-7841-9831-0b5437a49da7
+* Início: 2026-11-03T00:18:42.948000-03:00 BRT | Fim: 2026-11-03T00:18:42.948000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: United States
+* Dispositivo: Desktop | SO: Windows | Navegador: Microsoft Edge 153.0
+* Resolução: Tela 1024.0x898.0 | Viewport Útil: 1024.0x768.0
+* Página de Entrada (Landing Page): https://dev.applin.com.br/
+* Lista de URLs Navegadas: ['https://dev.applin.com.br/']
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-03T00:18:42.948000-03:00 | Evento: $pageview | URL: https://dev.applin.com.br/
+
+
+================================================================================
+[SESSÃO #56] ID DA SESSÃO: 01a19f6a-6edc-728b-a2d2-dbad3fc62191
+* Início: 2026-11-03T00:18:37.932000-03:00 BRT | Fim: 2026-11-03T00:18:37.932000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Tokyo, Tokyo, Japan
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 152.0
+* Resolução: Tela 1024.0x898.0 | Viewport Útil: 1024.0x768.0
+* Página de Entrada (Landing Page): https://dev.applin.com.br/
+* Lista de URLs Navegadas: ['https://dev.applin.com.br/']
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-03T00:18:37.932000-03:00 | Evento: $pageview | URL: https://dev.applin.com.br/
+
+
+================================================================================
+[SESSÃO #57] ID DA SESSÃO: 01a19f36-95a1-7972-b6cb-d267d4c9b780
+* Início: 2026-11-02T23:21:57.272000-03:00 BRT | Fim: 2026-11-02T23:21:57.272000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: www.iconseeker.com | Canal: Referral
+* Localização Geográfica: Phoenix, Arizona, United States
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 96.0
+* Resolução: Tela 390.0x664.0 | Viewport Útil: 390.0x664.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/']
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-02T23:21:57.272000-03:00 | Evento: $pageview | URL: https://applin.com.br/
+
+
+================================================================================
+[SESSÃO #58] ID DA SESSÃO: 01a19de0-56dd-7248-8c82-cc583b5807bd
+* Início: 2026-11-02T17:08:08.316000-03:00 BRT | Fim: 2026-11-02T17:15:06.685000-03:00 BRT
+* Duração Total da Sessão: 6min 58s (418s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Mobile | SO: iOS | Navegador: Mobile Safari 16.6
+* Resolução: Tela 375.0x667.0 | Viewport Útil: 375.0x548.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/blog?categoria=mercado-de-trabalho', 'https://applin.com.br/blog/curriculo-para-profissionais-acima-de-50-anos', 'https://applin.com.br/', 'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp', 'https://applin.com.br/blog?categoria=maturidade-45', 'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho', 'https://applin.com.br/blog/perguntas-comportamentais-entrevista-metodo-star', 'https://applin.com.br/blog/como-usar-o-linkedin-para-ser-encon...truncated
+* Eventos de Telemetria Detalhados (18 registros):
+    [1] 2026-11-02T17:15:06.685000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog [Permanência: 5.0s | Profundidade de Scroll: 21%]
+    [2] 2026-11-02T17:15:01.521000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog?categoria=mercado-de-trabalho [Permanência: 2.623s | Profundidade de Scroll: 2%]
+    [3] 2026-11-02T17:14:58.898000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho [Permanência: 8.513s | Profundidade de Scroll: 5%]
+    [4] 2026-11-02T17:14:50.493000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog?categoria=mercado-de-trabalho [Permanência: 95.78s | Profundidade de Scroll: 100%]
+    [5] 2026-11-02T17:13:14.595000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/curriculo-para-profissionais-acima-de-50-anos [Permanência: 1.984s | Profundidade de Scroll: 3%]
+    [6] 2026-11-02T17:13:13.463000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog [FCP: 1378.0ms]
+    [7] 2026-11-02T17:13:12.611000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog?categoria=maturidade-45 [Permanência: 4.114s | Profundidade de Scroll: 2%]
+    [8] 2026-11-02T17:13:08.634000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog
+    [9] 2026-11-02T17:12:59.738000-03:00 | Evento: $pageview | URL: https://applin.com.br/ [Permanência: 1.5350000000000001s | Profundidade de Scroll: 0%]
+    [10] 2026-11-02T17:12:58.203000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/perguntas-comportamentais-entrevista-metodo-star [Permanência: 1.143s | Profundidade de Scroll: 73%]
+    [11] 2026-11-02T17:12:57.060000-03:00 | Evento: $pageview | URL: https://applin.com.br/ [Permanência: 14.384s | Profundidade de Scroll: 100%]
+    [12] 2026-11-02T17:12:42.835000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/perguntas-comportamentais-entrevista-metodo-star [Permanência: 3.568s | Profundidade de Scroll: 67%]
+    [13] 2026-11-02T17:12:39.372000-03:00 | Evento: $pageview | URL: https://applin.com.br/ [Permanência: 80.481s | Profundidade de Scroll: 71%]
+    [14] 2026-11-02T17:11:18.910000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters [Permanência: 1.524s | Profundidade de Scroll: 42%]
+    [15] 2026-11-02T17:11:17.386000-03:00 | Evento: $pageview | URL: https://applin.com.br/ [Permanência: 152.237s | Profundidade de Scroll: 27%]
+    [16] 2026-11-02T17:08:45.028000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp [Permanência: 37.049s | Profundidade de Scroll: 20%]
+    [17] 2026-11-02T17:08:14.304000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 955.0ms]
+    [18] 2026-11-02T17:08:08.316000-03:00 | Evento: $pageview | URL: https://applin.com.br/
+
+
+================================================================================
+[SESSÃO #59] ID DA SESSÃO: 01a19dd9-85d1-707c-a45e-203f5617fd49
+* Início: 2026-11-02T17:00:42.821000-03:00 BRT | Fim: 2026-11-02T17:06:45.313000-03:00 BRT
+* Duração Total da Sessão: 6min 3s (363s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x918.0
+* Página de Entrada (Landing Page): https://dev.applin.com.br/
+* Lista de URLs Navegadas: ['https://dev.applin.com.br/', 'https://dev.applin.com.br/blog']
+* Eventos de Telemetria Detalhados (4 registros):
+    [1] 2026-11-02T17:06:45.313000-03:00 | Evento: $web_vitals | URL: https://dev.applin.com.br/ [INP: 96.0ms]
+    [2] 2026-11-02T17:00:47.847000-03:00 | Evento: $web_vitals | URL: https://dev.applin.com.br/ [FCP: 1108.0ms | LCP: 1108.0ms]
+    [3] 2026-11-02T17:00:44.869000-03:00 | Evento: $pageview | URL: https://dev.applin.com.br/blog [Permanência: 2.049s | Profundidade de Scroll: 0%]
+    [4] 2026-11-02T17:00:42.821000-03:00 | Evento: $pageview | URL: https://dev.applin.com.br/
+
+
+================================================================================
+[SESSÃO #60] ID DA SESSÃO: 01a19dd2-a5a3-7be1-a1ab-183638a757fb
+* Início: 2026-11-02T16:53:10.618000-03:00 BRT | Fim: 2026-11-02T16:53:15.944000-03:00 BRT
+* Duração Total da Sessão: 5s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 145.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1788.0x765.0
+* Página de Entrada (Landing Page): https://dev.applin.com.br/blog/curriculo-para-eletricista
+* Lista de URLs Navegadas: ['https://dev.applin.com.br/blog/curriculo-para-eletricista']
+* Eventos de Telemetria Detalhados (3 registros):
+    [1] 2026-11-02T16:53:15.944000-03:00 | Evento: $web_vitals | URL: https://dev.applin.com.br/blog/curriculo-para-eletricista [LCP: 1840.0ms | CLS: 0.0]
+    [2] 2026-11-02T16:53:15.943000-03:00 | Evento: $web_vitals | URL: https://dev.applin.com.br/blog/curriculo-para-eletricista [FCP: 1840.0ms]
+    [3] 2026-11-02T16:53:10.618000-03:00 | Evento: $pageview | URL: https://dev.applin.com.br/blog/curriculo-para-eletricista
+
+
+================================================================================
+[SESSÃO #61] ID DA SESSÃO: 01a19dad-2a88-7ce1-9e45-d53d709b9f2f
+* Início: 2026-11-02T16:12:14.121000-03:00 BRT | Fim: 2026-11-02T16:12:19.592000-03:00 BRT
+* Duração Total da Sessão: 5s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: United States
+* Dispositivo: Mobile | SO: iOS | Navegador: Chrome iOS 144.0
+* Resolução: Tela 390.0x844.0 | Viewport Útil: 390.0x844.0
+* Página de Entrada (Landing Page): https://dev.applin.com.br/
+* Lista de URLs Navegadas: ['https://dev.applin.com.br/']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-02T16:12:19.592000-03:00 | Evento: $web_vitals | URL: https://dev.applin.com.br/ [FCP: 1736.0ms]
+    [2] 2026-11-02T16:12:14.121000-03:00 | Evento: $pageview | URL: https://dev.applin.com.br/
+
+
+================================================================================
+[SESSÃO #62] ID DA SESSÃO: 01a19d9b-9ad6-781e-b015-e916fba3aa5b
+* Início: 2026-11-02T15:53:03.309000-03:00 BRT | Fim: 2026-11-02T15:53:03.309000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Groningen, Groningen, The Netherlands
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 153.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x1080.0
+* Página de Entrada (Landing Page): https://dev.applin.com.br/
+* Lista de URLs Navegadas: ['https://dev.applin.com.br/']
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-02T15:53:03.309000-03:00 | Evento: $pageview | URL: https://dev.applin.com.br/
+
+
+================================================================================
+[SESSÃO #63] ID DA SESSÃO: 01a19d8f-b934-7460-b629-12bed3fd8dc9
+* Início: 2026-11-02T15:40:04.769000-03:00 BRT | Fim: 2026-11-02T15:55:47.645000-03:00 BRT
+* Duração Total da Sessão: 15min 43s (943s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x918.0
+* Página de Entrada (Landing Page): https://dev.applin.com.br/
+* Lista de URLs Navegadas: ['https://dev.applin.com.br/', 'https://dev.applin.com.br/blog']
+* Eventos de Telemetria Detalhados (5 registros):
+    [1] 2026-11-02T15:55:47.645000-03:00 | Evento: $pageview | URL: https://dev.applin.com.br/ [Permanência: 26.596s | Profundidade de Scroll: 97%]
+    [2] 2026-11-02T15:55:21.046000-03:00 | Evento: $pageview | URL: https://dev.applin.com.br/blog [Permanência: 916.594s | Profundidade de Scroll: 36%]
+    [3] 2026-11-02T15:40:54.705000-03:00 | Evento: $web_vitals | URL: https://dev.applin.com.br/ [INP: 688.0ms]
+    [4] 2026-11-02T15:40:10.667000-03:00 | Evento: $web_vitals | URL: https://dev.applin.com.br/ [FCP: 822.0ms | LCP: 1312.0ms]
+    [5] 2026-11-02T15:40:04.769000-03:00 | Evento: $pageview | URL: https://dev.applin.com.br/
+
+
+================================================================================
+[SESSÃO #64] ID DA SESSÃO: 01a19d7d-8f8e-77a0-af47-9256f2396f8c
+* Início: 2026-11-02T15:20:14.547000-03:00 BRT | Fim: 2026-11-02T15:20:39.682000-03:00 BRT
+* Duração Total da Sessão: 25s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x918.0
+* Página de Entrada (Landing Page): https://applin-j53x6rzjd-genildoburgos-projects.vercel.app/
+* Lista de URLs Navegadas: ['https://applin-j53x6rzjd-genildoburgos-projects.vercel.app/']
+* Eventos de Telemetria Detalhados (3 registros):
+    [1] 2026-11-02T15:20:39.682000-03:00 | Evento: $web_vitals | URL: https://applin-j53x6rzjd-genildoburgos-projects.vercel.app/ [INP: 64.0ms]
+    [2] 2026-11-02T15:20:19.287000-03:00 | Evento: $web_vitals | URL: https://applin-j53x6rzjd-genildoburgos-projects.vercel.app/ [FCP: 771.0ms | LCP: 844.0ms]
+    [3] 2026-11-02T15:20:14.547000-03:00 | Evento: $pageview | URL: https://applin-j53x6rzjd-genildoburgos-projects.vercel.app/
+
+
+================================================================================
+[SESSÃO #65] ID DA SESSÃO: 01a19d7a-36a4-79bb-9234-00cb901c6dd5
+* Início: 2026-11-02T15:16:34.997000-03:00 BRT | Fim: 2026-11-02T15:17:43.942000-03:00 BRT
+* Duração Total da Sessão: 1min 9s (69s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 145.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1788.0x765.0
+* Página de Entrada (Landing Page): https://applin-j53x6rzjd-genildoburgos-projects.vercel.app/
+* Lista de URLs Navegadas: ['https://applin-j53x6rzjd-genildoburgos-projects.vercel.app/']
+* Eventos de Telemetria Detalhados (3 registros):
+    [1] 2026-11-02T15:17:43.942000-03:00 | Evento: $web_vitals | URL: https://applin-j53x6rzjd-genildoburgos-projects.vercel.app/ [LCP: 2628.0ms]
+    [2] 2026-11-02T15:16:41.095000-03:00 | Evento: $web_vitals | URL: https://applin-j53x6rzjd-genildoburgos-projects.vercel.app/ [FCP: 2628.0ms]
+    [3] 2026-11-02T15:16:34.997000-03:00 | Evento: $pageview | URL: https://applin-j53x6rzjd-genildoburgos-projects.vercel.app/
+
+
+================================================================================
+[SESSÃO #66] ID DA SESSÃO: 01a19d79-0604-7ad4-89f2-4e319b786505
+* Início: 2026-11-02T15:15:17.005000-03:00 BRT | Fim: 2026-11-02T15:18:23.870000-03:00 BRT
+* Duração Total da Sessão: 3min 6s (186s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x918.0
+* Página de Entrada (Landing Page): https://applin-j722s8si1-genildoburgos-projects.vercel.app/
+* Lista de URLs Navegadas: ['https://applin-j722s8si1-genildoburgos-projects.vercel.app/']
+* Eventos de Telemetria Detalhados (4 registros):
+    [1] 2026-11-02T15:18:23.870000-03:00 | Evento: $web_vitals | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/ [INP: 656.0ms]
+    [2] 2026-11-02T15:15:30.049000-03:00 | Evento: $web_vitals | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/ [LCP: 874.0ms]
+    [3] 2026-11-02T15:15:21.924000-03:00 | Evento: $web_vitals | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/ [FCP: 784.0ms]
+    [4] 2026-11-02T15:15:17.005000-03:00 | Evento: $pageview | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/
+
+
+================================================================================
+[SESSÃO #67] ID DA SESSÃO: 01a19d66-6754-78fc-92cd-b8e7d51e9e2d
+* Início: 2026-11-02T14:54:56.720000-03:00 BRT | Fim: 2026-11-02T15:14:43.270000-03:00 BRT
+* Duração Total da Sessão: 19min 47s (1187s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x918.0
+* Página de Entrada (Landing Page): https://applin-j722s8si1-genildoburgos-projects.vercel.app/
+* Lista de URLs Navegadas: ['https://applin-j722s8si1-genildoburgos-projects.vercel.app/', 'https://applin-j722s8si1-genildoburgos-projects.vercel.app/blog']
+* Eventos de Telemetria Detalhados (14 registros):
+    [1] 2026-11-02T15:14:43.270000-03:00 | Evento: $web_vitals | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/ [INP: 344.0ms]
+    [2] 2026-11-02T15:13:50.771000-03:00 | Evento: $web_vitals | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/ [FCP: 385.0ms | LCP: 385.0ms]
+    [3] 2026-11-02T15:13:45.721000-03:00 | Evento: $pageview | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/
+    [4] 2026-11-02T15:13:45.441000-03:00 | Evento: $web_vitals | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/ [LCP: 420.0ms]
+    [5] 2026-11-02T15:13:45.405000-03:00 | Evento: $web_vitals | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/ [FCP: 420.0ms]
+    [6] 2026-11-02T15:13:43.222000-03:00 | Evento: $pageview | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/
+    [7] 2026-11-02T15:13:42.918000-03:00 | Evento: $web_vitals | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/blog [INP: 352.0ms]
+    [8] 2026-11-02T15:13:35.127000-03:00 | Evento: $pageview | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/ [Permanência: 887.796s | Profundidade de Scroll: 0%]
+    [9] 2026-11-02T14:58:47.553000-03:00 | Evento: $pageview | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/blog
+    [10] 2026-11-02T14:55:41.329000-03:00 | Evento: $web_vitals | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/blog [INP: 576.0ms]
+    [11] 2026-11-02T14:55:26.364000-03:00 | Evento: $web_vitals | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/blog [FCP: 1038.0ms | LCP: 1265.0ms]
+    [12] 2026-11-02T14:55:21.291000-03:00 | Evento: $pageview | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/blog
+    [13] 2026-11-02T14:55:06.587000-03:00 | Evento: $web_vitals | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/ [INP: 280.0ms]
+    [14] 2026-11-02T14:54:56.720000-03:00 | Evento: $pageview | URL: https://applin-j722s8si1-genildoburgos-projects.vercel.app/
+
+
+================================================================================
+[SESSÃO #68] ID DA SESSÃO: 01a19d5c-cdc3-7952-9f3a-b01cc1335ed9
+* Início: 2026-11-02T14:44:27.707000-03:00 BRT | Fim: 2026-11-02T15:13:32.600000-03:00 BRT
+* Duração Total da Sessão: 29min 5s (1745s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x918.0
+* Página de Entrada (Landing Page): http://localhost:3000/
+* Lista de URLs Navegadas: ['http://localhost:3000/', 'http://localhost:3000/blog/curriculo-ats-o-que-e']
+* Eventos de Telemetria Detalhados (15 registros):
+    [1] 2026-11-02T15:13:32.600000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-ats-o-que-e [INP: 352.0ms]
+    [2] 2026-11-02T15:13:11.260000-03:00 | Evento: $pageview | URL: http://localhost:3000/ [Permanência: 599.158s | Profundidade de Scroll: 0%]
+    [3] 2026-11-02T15:03:12.096000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-ats-o-que-e
+    [4] 2026-11-02T15:02:55.359000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-ats-o-que-e [Permanência: 346.766s | Profundidade de Scroll: 0%]
+    [5] 2026-11-02T14:58:42.801000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [INP: 704.0ms]
+    [6] 2026-11-02T14:57:08.378000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-ats-o-que-e [Permanência: 13.915s | Profundidade de Scroll: 0%]
+    [7] 2026-11-02T14:56:54.440000-03:00 | Evento: $pageview | URL: http://localhost:3000/ [Permanência: 5.714s | Profundidade de Scroll: 0%]
+    [8] 2026-11-02T14:56:48.730000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-ats-o-que-e [Permanência: 11.452s | Profundidade de Scroll: 0%]
+    [9] 2026-11-02T14:56:42.324000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [FCP: 8310.0ms | LCP: 8310.0ms]
+    [10] 2026-11-02T14:56:37.277000-03:00 | Evento: $pageview | URL: http://localhost:3000/
+    [11] 2026-11-02T14:45:14.542000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/curriculo-ats-o-que-e [FCP: 1960.0ms | LCP: 2010.0ms]
+    [12] 2026-11-02T14:45:09.920000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-ats-o-que-e
+    [13] 2026-11-02T14:44:59.272000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [LCP: 6871.0ms | INP: 8.0ms]
+    [14] 2026-11-02T14:44:32.470000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [FCP: 6585.0ms]
+    [15] 2026-11-02T14:44:27.707000-03:00 | Evento: $pageview | URL: http://localhost:3000/
+
+
+================================================================================
+[SESSÃO #69] ID DA SESSÃO: 01a19d5a-fed9-71bd-89a3-83749761ed77
+* Início: 2026-11-02T14:42:29.106000-03:00 BRT | Fim: 2026-11-02T14:54:52.331000-03:00 BRT
+* Duração Total da Sessão: 12min 23s (743s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x918.0
+* Página de Entrada (Landing Page): https://applin-bay.vercel.app/
+* Lista de URLs Navegadas: ['https://applin-bay.vercel.app/blog/curriculo-para-programador-junior', 'https://applin-bay.vercel.app/']
+* Eventos de Telemetria Detalhados (10 registros):
+    [1] 2026-11-02T14:54:52.331000-03:00 | Evento: $web_vitals | URL: https://applin-bay.vercel.app/ [INP: 472.0ms]
+    [2] 2026-11-02T14:54:22.092000-03:00 | Evento: $web_vitals | URL: https://applin-bay.vercel.app/ [FCP: 589.0ms | LCP: 589.0ms]
+    [3] 2026-11-02T14:54:17.265000-03:00 | Evento: $pageview | URL: https://applin-bay.vercel.app/
+    [4] 2026-11-02T14:46:23.664000-03:00 | Evento: $web_vitals | URL: https://applin-bay.vercel.app/ [INP: 312.0ms]
+    [5] 2026-11-02T14:45:20.426000-03:00 | Evento: $pageview | URL: https://applin-bay.vercel.app/blog/curriculo-para-programador-junior [Permanência: 161.406s | Profundidade de Scroll: 0%]
+    [6] 2026-11-02T14:43:21.108000-03:00 | Evento: $web_vitals | URL: https://applin-bay.vercel.app/ [INP: 232.0ms]
+    [7] 2026-11-02T14:42:39.021000-03:00 | Evento: $pageview | URL: https://applin-bay.vercel.app/ [Permanência: 4.432s | Profundidade de Scroll: 0%]
+    [8] 2026-11-02T14:42:34.996000-03:00 | Evento: $web_vitals | URL: https://applin-bay.vercel.app/ [FCP: 1078.0ms | LCP: 1141.0ms]
+    [9] 2026-11-02T14:42:34.594000-03:00 | Evento: $pageview | URL: https://applin-bay.vercel.app/blog/curriculo-para-programador-junior [Permanência: 5.718s | Profundidade de Scroll: 0%]
+    [10] 2026-11-02T14:42:29.106000-03:00 | Evento: $pageview | URL: https://applin-bay.vercel.app/
+
+
+================================================================================
+[SESSÃO #70] ID DA SESSÃO: 01a19d0c-7983-7a6f-bd61-084dc6844ec0
+* Início: 2026-11-02T13:16:43.188000-03:00 BRT | Fim: 2026-11-02T13:16:46.870000-03:00 BRT
+* Duração Total da Sessão: 3s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1760.0x990.0 | Viewport Útil: 1760.0x842.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-ats-o-que-e
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-ats-o-que-e']
+* Eventos de Telemetria Detalhados (3 registros):
+    [1] 2026-11-02T13:16:46.870000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-ats-o-que-e [FCP: 1520.0ms]
+    [2] 2026-11-02T13:16:46.861000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-ats-o-que-e [LCP: 1520.0ms]
+    [3] 2026-11-02T13:16:43.188000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/curriculo-ats-o-que-e
+
+
+================================================================================
+[SESSÃO #71] ID DA SESSÃO: 01a19cde-d080-7438-9874-f85cc7738e34
+* Início: 2026-11-02T12:26:50.950000-03:00 BRT | Fim: 2026-11-02T12:31:05.234000-03:00 BRT
+* Duração Total da Sessão: 4min 15s (255s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x918.0
+* Página de Entrada (Landing Page): http://localhost:3000/
+* Lista de URLs Navegadas: ['http://localhost:3000/blog/alternativa-ao-canva-para-curriculo-ats', 'http://localhost:3000/', 'http://localhost:3000/blog/curriculo-ats-o-que-e', 'http://localhost:3000/blog?categoria=curriculo', 'http://localhost:3000/blog?categoria=maturidade-45', 'http://localhost:3000/blog?categoria=oficios-praticos']
+* Eventos de Telemetria Detalhados (12 registros):
+    [1] 2026-11-02T12:31:05.234000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog?categoria=oficios-praticos [Permanência: 5.691s | Profundidade de Scroll: 17%]
+    [2] 2026-11-02T12:30:59.546000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog?categoria=maturidade-45 [Permanência: 26.651s | Profundidade de Scroll: 5%]
+    [3] 2026-11-02T12:30:55.360000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog?categoria=curriculo [INP: 24.0ms]
+    [4] 2026-11-02T12:30:32.896000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog?categoria=curriculo
+    [5] 2026-11-02T12:30:26.461000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/alternativa-ao-canva-para-curriculo-ats [INP: 8.0ms]
+    [6] 2026-11-02T12:29:39.344000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/blog/alternativa-ao-canva-para-curriculo-ats [FCP: 1567.0ms | LCP: 1858.0ms]
+    [7] 2026-11-02T12:29:34.300000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/alternativa-ao-canva-para-curriculo-ats
+    [8] 2026-11-02T12:27:13.530000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [INP: 584.0ms]
+    [9] 2026-11-02T12:27:08.135000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [LCP: 15488.0ms]
+    [10] 2026-11-02T12:27:07.118000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-ats-o-que-e [Permanência: 15.366s | Profundidade de Scroll: 0%]
+    [11] 2026-11-02T12:26:55.601000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [FCP: 15207.0ms]
+    [12] 2026-11-02T12:26:50.950000-03:00 | Evento: $pageview | URL: http://localhost:3000/
+
+
+================================================================================
+[SESSÃO #72] ID DA SESSÃO: 01a19c49-8d77-79e9-8268-4631b5b31ab8
+* Início: 2026-11-02T09:43:48.964000-03:00 BRT | Fim: 2026-11-02T10:09:08.356000-03:00 BRT
+* Duração Total da Sessão: 25min 20s (1520s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 2880.0x1620.0 | Viewport Útil: 2880.0x1377.0
+* Página de Entrada (Landing Page): http://localhost:3000/
+* Lista de URLs Navegadas: ['http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos', 'http://localhost:3000/contato-redacao', 'http://localhost:3000/', 'http://localhost:3000/blog/como-enviar-curriculo-pelo-whatsapp', 'http://localhost:3000/blog', 'http://localhost:3000/recursos-gratuitos']
+* Eventos de Telemetria Detalhados (25 registros):
+    [1] 2026-11-02T10:09:08.356000-03:00 | Evento: $pageview | URL: http://localhost:3000/
+    [2] 2026-11-02T10:04:19.851000-03:00 | Evento: $pageview | URL: http://localhost:3000/ [Permanência: 13.432s | Profundidade de Scroll: 0%]
+    [3] 2026-11-02T10:04:15.900000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/recursos-gratuitos [INP: 536.0ms]
+    [4] 2026-11-02T10:04:06.413000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog [Permanência: 6.346s | Profundidade de Scroll: 0%]
+    [5] 2026-11-02T10:04:00.067000-03:00 | Evento: $pageview | URL: http://localhost:3000/contato-redacao [Permanência: 55.29s | Profundidade de Scroll: 100%]
+    [6] 2026-11-02T10:03:05.071000-03:00 | Evento: $pageview | URL: http://localhost:3000/recursos-gratuitos [Permanência: 193.006s | Profundidade de Scroll: 0%]
+    [7] 2026-11-02T09:59:51.768000-03:00 | Evento: $pageview | URL: http://localhost:3000/recursos-gratuitos [Permanência: 11.689s | Profundidade de Scroll: 0%]
+    [8] 2026-11-02T09:59:40.412000-03:00 | Evento: $pageview | URL: http://localhost:3000/recursos-gratuitos
+    [9] 2026-11-02T09:52:50.652000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [INP: 720.0ms]
+    [10] 2026-11-02T09:52:42.394000-03:00 | Evento: $pageview | URL: http://localhost:3000/recursos-gratuitos [Permanência: 27.268s | Profundidade de Scroll: 22%]
+    [11] 2026-11-02T09:52:15.133000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog [Permanência: 12.536s | Profundidade de Scroll: 7%]
+    [12] 2026-11-02T09:52:10.761000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [INP: 24.0ms]
+    [13] 2026-11-02T09:52:02.873000-03:00 | Evento: $pageview | URL: http://localhost:3000/
+    [14] 2026-11-02T09:47:01.234000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [INP: 8.0ms]
+    [15] 2026-11-02T09:46:02.682000-03:00 | Evento: $pageview | URL: http://localhost:3000/ [Permanência: 3.178s | Profundidade de Scroll: 0%]
+    [16] 2026-11-02T09:45:59.502000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-para-profissionais-acima-de-50-anos [Permanência: 2.354s | Profundidade de Scroll: 13%]
+    [17] 2026-11-02T09:45:57.196000-03:00 | Evento: $pageview | URL: http://localhost:3000/ [Permanência: 1.862s | Profundidade de Scroll: 0%]
+    [18] 2026-11-02T09:45:55.334000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/como-enviar-curriculo-pelo-whatsapp [Permanência: 71.212s | Profundidade de Scroll: 15%]
+    [19] 2026-11-02T09:45:37.015000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [LCP: 7894.0ms]
+    [20] 2026-11-02T09:44:49.111000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [FCP: 7894.0ms]
+    [21] 2026-11-02T09:44:44.077000-03:00 | Evento: $pageview | URL: http://localhost:3000/
+    [22] 2026-11-02T09:44:43.615000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [INP: 24.0ms]
+    [23] 2026-11-02T09:44:18.103000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [LCP: 15611.0ms]
+    [24] 2026-11-02T09:43:54.226000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [FCP: 15463.0ms]
+    [25] 2026-11-02T09:43:48.964000-03:00 | Evento: $pageview | URL: http://localhost:3000/
+
+
+================================================================================
+[SESSÃO #73] ID DA SESSÃO: 01a19af3-2c95-76e6-80d2-41427552eeaa
+* Início: 2026-11-02T03:29:54.269000-03:00 BRT | Fim: 2026-11-02T03:29:58.762000-03:00 BRT
+* Duração Total da Sessão: 4s
+* Origem / Referrer: applin.com.br | Canal: Referral
+* Localização Geográfica: Araruama, Rio de Janeiro, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 156.0
+* Resolução: Tela 1280.0x720.0 | Viewport Útil: 1280.0x632.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-para-servicos-gerais
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-para-servicos-gerais']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-02T03:29:58.762000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-servicos-gerais [FCP: 3220.0ms]
+    [2] 2026-11-02T03:29:54.269000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/curriculo-para-servicos-gerais
+
+
+================================================================================
+[SESSÃO #74] ID DA SESSÃO: 01a19af2-a87a-7181-9c56-ef4276bb8fab
+* Início: 2026-11-02T03:29:17.684000-03:00 BRT | Fim: 2026-11-02T03:29:17.684000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Hanoi, Hanoi, Vietnam
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 142.0
+* Resolução: Tela 2560.0x1600.0 | Viewport Útil: 375.0x812.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-para-servicos-gerais
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-para-servicos-gerais']
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-02T03:29:17.684000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/curriculo-para-servicos-gerais
+
+
+================================================================================
+[SESSÃO #75] ID DA SESSÃO: 01a19af2-a4c6-7750-82d3-a0d5b628987e
+* Início: 2026-11-02T03:29:17.489000-03:00 BRT | Fim: 2026-11-02T03:29:17.489000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Taoyuan, Taoyuan, Taiwan
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 140.0
+* Resolução: Tela 2560.0x1600.0 | Viewport Útil: 375.0x812.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-para-servicos-gerais
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-para-servicos-gerais']
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-02T03:29:17.489000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/curriculo-para-servicos-gerais
+
+
+================================================================================
+[SESSÃO #76] ID DA SESSÃO: 01a19a1c-6c00-7699-a270-da50add22329
+* Início: 2026-11-01T23:35:16.684000-03:00 BRT | Fim: 2026-11-01T23:38:23.802000-03:00 BRT
+* Duração Total da Sessão: 3min 7s (187s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x918.0
+* Página de Entrada (Landing Page): http://localhost:3000/
+* Lista de URLs Navegadas: ['http://localhost:3000/', 'http://localhost:3000/blog/curriculo-ats-o-que-e', 'http://localhost:3000/autor/applin-editorial', 'http://localhost:3000/blog/como-passar-na-gupy-dicas-curriculo', 'http://localhost:3000/blog/confianca-no-trabalho-menor-nivel-historia']
+* Eventos de Telemetria Detalhados (10 registros):
+    [1] 2026-11-01T23:38:23.802000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/confianca-no-trabalho-menor-nivel-historia [Permanência: 43.151s | Profundidade de Scroll: 33%]
+    [2] 2026-11-01T23:37:40.650000-03:00 | Evento: $pageview | URL: http://localhost:3000/ [Permanência: 69.654s | Profundidade de Scroll: 100%]
+    [3] 2026-11-01T23:36:38.865000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [INP: 8.0ms]
+    [4] 2026-11-01T23:36:30.998000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/como-passar-na-gupy-dicas-curriculo [Permanência: 5.689s | Profundidade de Scroll: 86%]
+    [5] 2026-11-01T23:36:25.308000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-ats-o-que-e [Permanência: 5.269s | Profundidade de Scroll: 17%]
+    [6] 2026-11-01T23:36:20.038000-03:00 | Evento: $pageview | URL: http://localhost:3000/autor/applin-editorial [Permanência: 33.954s | Profundidade de Scroll: 79%]
+    [7] 2026-11-01T23:35:49.247000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [LCP: 10527.0ms]
+    [8] 2026-11-01T23:35:46.084000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-ats-o-que-e [Permanência: 29.676s | Profundidade de Scroll: 100%]
+    [9] 2026-11-01T23:35:21.437000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [FCP: 10404.0ms]
+    [10] 2026-11-01T23:35:16.684000-03:00 | Evento: $pageview | URL: http://localhost:3000/
+
+
+================================================================================
+[SESSÃO #77] ID DA SESSÃO: 01a19a01-8bab-70e3-9bdf-bd57e75a0659
+* Início: 2026-11-01T23:05:55.555000-03:00 BRT | Fim: 2026-11-01T23:08:18.927000-03:00 BRT
+* Duração Total da Sessão: 2min 23s (143s)
+* Origem / Referrer: www.google.com | Canal: Organic Search
+* Localização Geográfica: São Paulo, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 156.0
+* Resolução: Tela 1280.0x800.0 | Viewport Útil: 1280.0x665.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-para-profissionais-acima-de-50-anos
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-para-profissionais-acima-de-50-anos']
+* >>> NOTA: Usuário veio de busca orgânica do Google
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-01T23:08:18.927000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/blog/curriculo-para-profissionais-acima-de-50-anos [INP: 0.0ms]
+    [2] 2026-11-01T23:05:55.555000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/curriculo-para-profissionais-acima-de-50-anos
+
+
+================================================================================
+[SESSÃO #78] ID DA SESSÃO: 01a199a3-bc33-70c8-b7d4-32d905247284
+* Início: 2026-11-01T21:23:27.352000-03:00 BRT | Fim: 2026-11-01T21:49:29.998000-03:00 BRT
+* Duração Total da Sessão: 26min 2s (1562s)
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1120.0x630.0 | Viewport Útil: 1120.0x536.0
+* Página de Entrada (Landing Page): http://localhost:3000/
+* Lista de URLs Navegadas: ['http://localhost:3000/']
+* Eventos de Telemetria Detalhados (8 registros):
+    [1] 2026-11-01T21:49:29.998000-03:00 | Evento: $pageview | URL: http://localhost:3000/ [Permanência: 8.64s | Profundidade de Scroll: 0%]
+    [2] 2026-11-01T21:49:21.359000-03:00 | Evento: $pageview | URL: http://localhost:3000/ [Permanência: 6.693s | Profundidade de Scroll: 0%]
+    [3] 2026-11-01T21:49:14.667000-03:00 | Evento: $pageview | URL: http://localhost:3000/ [Permanência: 75.73s | Profundidade de Scroll: 0%]
+    [4] 2026-11-01T21:47:59.198000-03:00 | Evento: $pageview | URL: http://localhost:3000/ [Permanência: 1133.66s | Profundidade de Scroll: 0%]
+    [5] 2026-11-01T21:29:05.292000-03:00 | Evento: $pageview | URL: http://localhost:3000/
+    [6] 2026-11-01T21:29:01.397000-03:00 | Evento: $pageview | URL: http://localhost:3000/
+    [7] 2026-11-01T21:23:31.610000-03:00 | Evento: $web_vitals | URL: http://localhost:3000/ [FCP: 5411.0ms | LCP: 5564.0ms]
+    [8] 2026-11-01T21:23:27.352000-03:00 | Evento: $pageview | URL: http://localhost:3000/
+
+
+================================================================================
+[SESSÃO #79] ID DA SESSÃO: 01a19946-5551-749a-bc05-5f9ac49d3928
+* Início: 2026-11-01T19:41:26.771000-03:00 BRT | Fim: 2026-11-01T19:41:26.771000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: r.search.yahoo.com | Canal: Organic Search
+* Localização Geográfica: São Paulo, São Paulo, Brazil
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 145.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1920.0x953.0
+* Página de Entrada (Landing Page): https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho
+* Lista de URLs Navegadas: ['https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho']
+* >>> NOTA: Usuário veio de busca orgânica do Yahoo Brasil
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-01T19:41:26.771000-03:00 | Evento: $pageview | URL: https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho
+
+
+================================================================================
+[SESSÃO #80] ID DA SESSÃO: 01a197f7-7ebe-77ec-8a7e-8a174877d978
+* Início: 2026-11-01T13:35:42.261000-03:00 BRT | Fim: 2026-11-01T13:35:42.261000-03:00 BRT
+* Duração Total da Sessão: 0s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Frankfurt am Main, Hesse, Germany
+* Dispositivo: Desktop | SO: Windows | Navegador: Chrome 154.0
+* Resolução: Tela 800.0x600.0 | Viewport Útil: 784.0x505.0
+* Página de Entrada (Landing Page): https://www.genildoburgos.tech/
+* Lista de URLs Navegadas: ['https://www.genildoburgos.tech/']
+* Eventos de Telemetria Detalhados (1 registros):
+    [1] 2026-11-01T13:35:42.261000-03:00 | Evento: $pageview | URL: https://www.genildoburgos.tech/
+
+
+================================================================================
+[SESSÃO #81] ID DA SESSÃO: 01a1950e-8111-7c5d-8278-169dc794b875
+* Início: 2026-11-01T00:01:58.764000-03:00 BRT | Fim: 2026-11-01T00:02:04.353000-03:00 BRT
+* Duração Total da Sessão: 6s
+* Origem / Referrer: $direct | Canal: Direct
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Chrome 145.0
+* Resolução: Tela 1920.0x1080.0 | Viewport Útil: 1876.0x853.0
+* Página de Entrada (Landing Page): https://applin.com.br/
+* Lista de URLs Navegadas: ['https://applin.com.br/']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-11-01T00:02:04.353000-03:00 | Evento: $web_vitals | URL: https://applin.com.br/ [FCP: 1136.0ms]
+    [2] 2026-11-01T00:01:58.764000-03:00 | Evento: $pageview | URL: https://applin.com.br/
+
+
+================================================================================
+[SESSÃO #82] ID DA SESSÃO: 01a19508-ee77-73ad-8dd5-96ce353ff9d9
+* Início: 2026-10-31T23:55:53.278000-03:00 BRT | Fim: 2026-10-31T23:58:58-03:00 BRT
+* Duração Total da Sessão: 3min 5s (185s)
+* Origem / Referrer: localhost:3000 | Canal: Referral
+* Localização Geográfica: Garanhuns, Pernambuco, Brazil
+* Dispositivo: Desktop | SO: Linux | Navegador: Firefox 148.0
+* Resolução: Tela 1120.0x630.0 | Viewport Útil: 1120.0x536.0
+* Página de Entrada (Landing Page): http://localhost:3000/blog/curriculo-ats-o-que-e
+* Lista de URLs Navegadas: ['http://localhost:3000/blog/curriculo-ats-o-que-e']
+* Eventos de Telemetria Detalhados (2 registros):
+    [1] 2026-10-31T23:58:58-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-ats-o-que-e
+    [2] 2026-10-31T23:55:53.278000-03:00 | Evento: $pageview | URL: http://localhost:3000/blog/curriculo-ats-o-que-e
+
