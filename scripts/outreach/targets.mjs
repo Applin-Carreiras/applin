@@ -1,70 +1,99 @@
 export const OUTREACH_TARGETS = [
   {
-    id: 'pucpr-carreiras',
-    batch: 4,
-    domain: 'pucpr.br',
-    type: 'Universidade Privada de Ponta (.br)',
-    dr: 70,
-    targetPage: 'https://carreiras.pucpr.br',
-    brokenUrl: 'Sugestão de material de apoio para estudantes',
-    anchor: 'elaboração de currículo e processos seletivos',
+    id: 'usp-fea-estagios',
+    batch: 10,
+    domain: 'usp.br',
+    type: 'Ecossistema Universitário (.br)',
+    dr: 91,
+    targetPage: 'https://www.fea.usp.br',
+    brokenUrl: 'Sugestão de material técnico sobre triagens ATS',
+    anchor: 'triagens automáticas e formatação de currículo para vagas',
     applinUrl: 'https://applin.com.br/blog/curriculo-ats-o-que-e',
-    contactEmail: 'puc.carreiras@pucpr.br',
-    recipientName: 'Coordenação e Equipe PUCPR Carreiras',
-    subject: 'Sugestão de recurso complementar gratuito sobre triagens ATS para os estudantes da PUCPR',
-    body: `À equipe e coordenação do PUCPR Carreiras,
+    contactEmail: 'estagiosfea@usp.br',
+    recipientName: 'Comissão de Estágios / FEA-USP (Faculdade de Economia, Administração e Contabilidade)',
+    subject: 'Sugestão de material técnico gratuito sobre triagens por robôs ATS para os alunos da FEA-USP',
+    body: `À Comissão de Estágios e equipe de atendimento da FEA-USP,
 
 Tudo bem com vocês?
 
-Acompanho o trabalho de excelência que o PUCPR Carreiras desenvolve no suporte à empregabilidade, orientação de estágios e inserção profissional dos estudantes e egressos.
+Acompanho a tradição e a excelência da FEA-USP na formação dos líderes econômicos e corporativos do país e na preparação de seus estudantes para concorridos processos de estágio, trainee e analista no mercado financeiro e de consultoria.
 
-Com a migração acelerada dos processos seletivos de estágio e trainee para plataformas com inteligência artificial e triagem automática (sistemas ATS como Gupy, Kenoby e Workable), muitos alunos enfrentam dúvidas técnicas sobre por que currículos visualmente bonitos (como os feitos no Canva) são reprovados pelos leitores automáticos.
+Hoje, praticamente todos os processos seletivos de ponta utilizam plataformas de inteligência artificial e sistemas de triagem algorítmica (ATS - como Gupy, Kenoby e Workable). No entanto, muitos graduandos ainda utilizam modelos visuais complexos (tabelas, colunas duplas e gráficos gerados em ferramentas de design), que frequentemente acarretam desclassificação preliminar por erros de extração nos parsers de triagem.
 
-No Applin (https://applin.com.br), desenvolvemos um guia didático e 100% gratuito que explica a mecânica dos sistemas ATS, apontando exatamente quais formatações os robôs conseguem ler e disponibilizando modelos limpos e acessíveis:
+No Applin (https://applin.com.br), publicamos um estudo técnico independente que desmistifica o funcionamento dos algoritmos de recrutamento, ensinando a estruturar currículos com legibilidade máxima para os robôs sem perda de densidade técnica:
 https://applin.com.br/blog/curriculo-ats-o-que-e
 
-O Applin é um projeto editorial totalmente gratuito, sem cobrança de taxas e sem comercialização de serviços. Deixo esse conteúdo como sugestão de material complementar para o portal ou oficinas de orientação do PUCPR Carreiras.
+O portal Applin é 100% aberto, sem fins comerciais, sem cobrança de taxas e sem cadastros pagos. Compartilho o material com a equipe da FEA-USP como sugestão de recurso informativo público complementar de apoio aos alunos.
 
-Parabéns pelo trabalho na trajetória dos futuros profissionais!
+Parabéns pelo constante suporte à comunidade acadêmica!
 
-Um abraço,
+Cordialmente,
 
 Genildo Burgos
-Equipe Editorial Applin
-https://applin.com.br`
+Pesquisador de Ergonomia Digital & Editor do Applin
+contato@applin.com.br | https://applin.com.br`
   },
   {
-    id: 'santo-andre-cpetr',
-    batch: 4,
-    domain: 'santoandre.sp.gov.br',
-    type: 'Órgão Público (.gov.br)',
-    dr: 57,
-    targetPage: 'https://www.santoandre.sp.gov.br/cpetr',
-    brokenUrl: 'Sugestão de material de utilidade pública',
-    anchor: 'apoio ao trabalhador andreense e currículo',
-    applinUrl: 'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
-    contactEmail: 'cpetr@santoandre.sp.gov.br',
-    recipientName: 'Coordenação do CPETR / Casa do Trabalhador Andreense',
-    subject: 'Sugestão de conteúdo gratuito de apoio ao trabalhador de Santo André (Elaboração de Currículo)',
-    body: `À coordenação do CPETR / Casa do Trabalhador de Santo André - SP,
+    id: 'ufmg-prograd',
+    batch: 10,
+    domain: 'ufmg.br',
+    type: 'Ecossistema Universitário (.br)',
+    dr: 81,
+    targetPage: 'https://www.ufmg.br/prograd',
+    brokenUrl: 'Sugestão de conteúdo técnico sobre sistemas de seleção',
+    anchor: 'formatação de currículo para sistemas de recrutamento',
+    applinUrl: 'https://applin.com.br/blog/curriculo-ats-o-que-e',
+    contactEmail: 'estagio@prograd.ufmg.br',
+    recipientName: 'Coordenação Geral de Estágios / Pró-Reitoria de Graduação (Prograd) / UFMG',
+    subject: 'Sugestão de material técnico gratuito sobre formatação para robôs de triagem (ATS) - Estudantes UFMG',
+    body: `À Coordenação Geral de Estágios da Pró-Reitoria de Graduação da UFMG,
 
 Espero que estejam bem.
 
-Parabenizo a equipe do CPETR pelas iniciativas de atendimento e intermediação de vagas para os munícipes andreenses.
+Parabenizo a UFMG pelo papel histórico de liderança científica e pelo suporte constante aos estudantes na transição entre a universidade e as oportunidades profissionais em Minas Gerais e no Brasil.
 
-Muitos munícipes que buscam atendimento presencial têm dúvidas básicas sobre como estruturar suas experiências de trabalho em um documento limpo, ou acabam contratando serviços pagos na internet que cobram para gerar um arquivo simples.
+Com a consolidação de softwares de triagem automatizada (ATS) nos departamentos de recursos humanos, uma das maiores dúvidas dos formandos e estagiários é como formatar o currículo de modo que suas vivências acadêmicas, projetos de extensão e qualificações sejam interpretados com exatidão pelos sistemas de triagem.
 
-Gostaria de apresentar o Applin (https://applin.com.br), um portal editorial 100% gratuito, sem anúncios invasivos e sem planos pagos. Criamos guias acessíveis e com modelos prontos, especialmente voltados a trabalhadores operacionais e profissionais com mais de 40/50 anos:
+No Applin, elaboramos um guia técnico detalhado e acessível, que analisa os 4 principais erros estruturais que mais causam reprovação automática e indica modelos de diagramação ideais:
+https://applin.com.br/blog/curriculo-ats-o-que-e
 
-• Guia passo a passo para preenchimento de currículo e retorno ao mercado:
-https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho
+O conteúdo é integralmente gratuito e de livre acesso. Deixo o guia à disposição da Coordenação de Estágios da UFMG como material de apoio informativo para os estudantes.
 
-• Mensagens e formatação prática para envio por WhatsApp:
+Sucesso no trabalho junto à comunidade acadêmica!
+
+Atenciosamente,
+
+Genildo Burgos
+Equipe Editorial Applin
+contato@applin.com.br | https://applin.com.br`
+  },
+  {
+    id: 'avare-pat',
+    batch: 10,
+    domain: 'avare.sp.gov.br',
+    type: 'Órgão Público (.gov.br)',
+    dr: 85,
+    targetPage: 'https://www.avare.sp.gov.br',
+    brokenUrl: 'Sugestão de material de apoio ao trabalhador',
+    anchor: 'orientação para elaboração de currículo e recolocação',
+    applinUrl: 'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
+    contactEmail: 'patavare@sde.sp.gov.br',
+    recipientName: 'Equipe de Atendimento do PAT Avaré / Secretaria de Desenvolvimento Econômico de SP',
+    subject: 'Sugestão de material gratuito de apoio aos trabalhadores atendidos pelo PAT Avaré (Currículo)',
+    body: `À equipe de atendimento do Posto de Atendimento ao Trabalhador (PAT) de Avaré - SP,
+
+Tudo bem com vocês?
+
+Acompanho o trabalho do PAT Avaré no suporte e intermediação de mão de obra para os trabalhadores da região sudoeste paulista.
+
+Sabemos que grande parte do primeiro contato com empregadores locais ocorre por meio do celular via WhatsApp. Contudo, muitos munícipes atendidos têm dúvidas sobre qual mensagem redigir e como gerar um arquivo de currículo limpo e legível.
+
+No Applin (https://applin.com.br), desenvolvemos um guia prático com modelos de mensagens e regras de formatação para envio de currículo pelo celular, com acesso 100% gratuito e livre de qualquer cobrança de taxa:
 https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp
 
-Colocamos esse material à disposição do CPETR como indicação gratuita de orientação para os cidadãos de Santo André.
+Disponibilizamos o material para a equipe do PAT Avaré como sugestão informativa de utilidade pública para os cidadãos atendidos no posto.
 
-Ficamos à disposição.
+Parabéns pelo trabalho em benefício dos munícipes!
 
 Cordialmente,
 
@@ -73,69 +102,37 @@ Equipe Editorial Applin
 contato@applin.com.br | https://applin.com.br`
   },
   {
-    id: 'sjc-pat',
-    batch: 4,
-    domain: 'sjc.sp.gov.br',
+    id: 'mirassol-pat',
+    batch: 10,
+    domain: 'mirassol.sp.gov.br',
     type: 'Órgão Público (.gov.br)',
-    dr: 59,
-    targetPage: 'https://servicos.sjc.sp.gov.br/servico/posto-de-atendimento-ao-trabalhador-pat',
-    brokenUrl: 'Sugestão de recurso gratuito para o munícipe',
-    anchor: 'orientação para busca de emprego e Banco de Profissionais',
-    applinUrl: 'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
-    contactEmail: 'prefeitura@sjc.sp.gov.br',
-    recipientName: 'Prefeitura de São José dos Campos / Coordenação do PAT',
-    subject: 'Sugestão de material educativo gratuito de apoio ao trabalhador de São José dos Campos',
-    body: `À Prefeitura de São José dos Campos e Coordenação do Posto de Atendimento ao Trabalhador (PAT),
+    dr: 85,
+    targetPage: 'https://www.mirassol.sp.gov.br',
+    brokenUrl: 'Sugestão de recurso de utilidade pública para o trabalhador',
+    anchor: 'orientação para busca de emprego e vagas',
+    applinUrl: 'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
+    contactEmail: 'patmirassol@sde.sp.gov.br',
+    recipientName: 'Equipe do PAT Mirassol / SDE SP',
+    subject: 'Sugestão de conteúdo gratuito de apoio ao trabalhador atendido pelo PAT Mirassol',
+    body: `À equipe do Posto de Atendimento ao Trabalhador (PAT) de Mirassol - SP,
 
-Tudo bem?
+Espero que estejam bem.
 
-Acompanho as iniciativas da Prefeitura de São José dos Campos e do PAT na intermediação de vagas e apoio aos profissionais de toda a região do Vale do Paraíba.
+Parabenizo o PAT Mirassol pelas ações de acolhimento aos trabalhadores e pelo encaminhamento contínuo para vagas na região metropolitana de São José do Rio Preto.
 
-Com a digitalização do contato entre empresas e candidatos, a principal dificuldade relatada por trabalhadores que buscam recolocação é saber como redigir um currículo legível no smartphone e como abordar os recrutadores de forma profissional pelo WhatsApp.
+No atendimento a pessoas que buscam recolocação profissional ou que estão afastadas do mercado há algum tempo, é frequente a dúvida sobre como estruturar o currículo de forma simples e direta, sem cair em plataformas que cobram assinaturas no final do preenchimento.
 
-Desenvolvemos no Applin um guia didático com orientações práticas e mensagens prontas para envio, totalmente gratuito e de acesso aberto:
-https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp
+No Applin, criamos um guia passo a passo voltado a trabalhadores operacionais e profissionais 45+, com orientações claras para atualizar o currículo sem custos:
+https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho
 
-Disponibilizamos o material como sugestão de consulta e link útil gratuito para inclusão nas orientações ao munícipe joseense.
+O conteúdo é totalmente gratuito e de utilidade pública. Deixo à disposição da equipe do PAT Mirassol como material de apoio aos candidatos locais.
 
-Sucesso na condução dos serviços públicos de trabalho e renda!
+Sucesso contínuo no suporte ao trabalhador mirassolense!
 
 Atenciosamente,
 
 Genildo Burgos
 Applin — Guias Práticos de Carreira
-https://applin.com.br`
-  },
-  {
-    id: 'sorocaba-pat',
-    batch: 4,
-    domain: 'sorocaba.sp.gov.br',
-    type: 'Órgão Público (.gov.br)',
-    dr: 56,
-    targetPage: 'https://www.sorocaba.sp.gov.br/trabalho',
-    brokenUrl: 'Sugestão de material para trabalhadores atendidos',
-    anchor: 'apoio ao trabalhador e recolocação no mercado',
-    applinUrl: 'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
-    contactEmail: 'captacao.vagas@sorocaba.sp.gov.br',
-    recipientName: 'Secretaria de Relações do Trabalho de Sorocaba / PAT Central',
-    subject: 'Sugestão de recurso gratuito de apoio ao trabalhador atendido pelo PAT de Sorocaba',
-    body: `À Secretaria de Relações do Trabalho e Qualificação Profissional de Sorocaba / PAT Central,
-
-Espero que estejam bem.
-
-Parabenizo a Sert e o PAT Central de Sorocaba pelo suporte contínuo na captação de vagas e atendimento aos munícipes sorocabanos.
-
-Sabemos que muitos trabalhadores que utilizam os computadores da Casa do Trabalhador para preparar seus currículos necessitam de modelos objetivos e sem custos ocultos para estruturar suas experiências.
-
-No portal Applin (https://applin.com.br), disponibilizamos um guia completo e 100% gratuito voltado ao trabalhador em recolocação, com exemplos claros de preenchimento para vagas operacionais e técnicas:
-https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho
-
-Deixo o conteúdo à disposição como sugestão de link útil e material de apoio para os munícipes atendidos em Sorocaba.
-
-Um abraço,
-
-Genildo Burgos
-Equipe Editorial Applin
 https://applin.com.br`
   }
 ];

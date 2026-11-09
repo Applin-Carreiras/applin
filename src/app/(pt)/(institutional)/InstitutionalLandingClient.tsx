@@ -76,33 +76,35 @@ export default function InstitutionalLandingClient({
       <BlogHeroSearch />
 
       {/* ABAS DE FILTRO POR CATEGORIA & SELETOR DE ORDENAÇÃO */}
-      <BlogCategoryFilterTabs
-        initialCategory={activeCategoryId}
-        articleCounts={articleCounts}
-        initialSort={activeSort}
-        basePath="/"
-      />
-
-      {/* CABEÇALHO DO GRID COM STATUS DA BUSCA / FILTRO */}
-      <div
-        id="blog-feed-title"
-        className="mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-3"
-      >
-        <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-          {activeCategoryId === "todos" ? "Todos os Guias e Modelos" : activeFilter.label}
-        </h2>
-      </div>
-
-      {/* FEED DE ARTIGOS COM EXPANSÃO PROGRESSIVA */}
-      <section id="blog-articles-grid" aria-label="Lista de artigos do blog" className="mt-6">
-        <BlogArticleFeed
-          key={`${activeCategoryId}-${activeSort}`}
-          articles={sortedArticles}
-          initialVisible={initialVisibleCount}
-          pageSize={POSTS_PER_PAGE_RECENTES}
-          currentCategory={activeCategoryId}
-          currentSort={activeSort}
+      <section id="feed-artigos" aria-label="Guias e Modelos" className="scroll-mt-20">
+        <BlogCategoryFilterTabs
+          initialCategory={activeCategoryId}
+          articleCounts={articleCounts}
+          initialSort={activeSort}
+          basePath="/"
         />
+
+        {/* CABEÇALHO DO GRID COM STATUS DA BUSCA / FILTRO */}
+        <div
+          id="blog-feed-title"
+          className="mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-3"
+        >
+          <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+            {activeCategoryId === "todos" ? "Todos os Guias e Modelos" : activeFilter.label}
+          </h2>
+        </div>
+
+        {/* FEED DE ARTIGOS COM EXPANSÃO PROGRESSIVA */}
+        <div id="blog-articles-grid" aria-label="Lista de artigos do blog" className="mt-6">
+          <BlogArticleFeed
+            key={`${activeCategoryId}-${activeSort}`}
+            articles={sortedArticles}
+            initialVisible={initialVisibleCount}
+            pageSize={POSTS_PER_PAGE_RECENTES}
+            currentCategory={activeCategoryId}
+            currentSort={activeSort}
+          />
+        </div>
       </section>
     </main>
   );

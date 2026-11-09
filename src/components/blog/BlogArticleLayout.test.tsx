@@ -19,6 +19,7 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
   it("renders clean minimalist byline with Applin Editorial without reviewer citation (Issue #136)", () => {
     const postWithReviewer = {
       ...basePost,
+      authorName: "Applin Editorial",
       reviewerName: "Genildo Burgos",
       reviewedAt: "2026-09-22T14:00:00Z",
     };
@@ -37,9 +38,21 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     const html = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
+    const headerHtml = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
 
-    expect(html).not.toContain("Genildo-Burgos-Analista-De-Automacao.png");
-    expect(html).not.toContain("Especialista em Sistemas ATS e Recrutamento Corporativo");
+    expect(headerHtml).not.toContain("Genildo-Burgos-Analista-De-Automacao.png");
+    expect(headerHtml).not.toContain("Pesquisador de Ergonomia Digital");
+  });
+
+  it("renders byline and author card for author Genildo Burgos", () => {
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout post={basePost} Content={DummyContent} />
+    );
+
+    expect(html).toContain("Genildo Burgos");
+    expect(html).toContain("/autor/genildo-burgos");
+    expect(html).toContain("Genildo-Burgos-Analista-De-Automacao.png");
+    expect(html).toContain("Pesquisador de Ergonomia Digital");
   });
 
   it("renders transparency note with links to editorial, corrections and contact pages", () => {

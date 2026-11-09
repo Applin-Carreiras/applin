@@ -13,7 +13,7 @@ function toAbsoluteUrl(pathOrUrl?: string): string | undefined {
 }
 
 const socialProfiles = [
-  "https://www.linkedin.com/company/applin-ia",
+  "https://www.linkedin.com/in/genildoburgos/",
   "https://www.instagram.com/applin.ia/",
   "https://www.tiktok.com/@applin.ia",
   "https://www.youtube.com/@applin_ia",

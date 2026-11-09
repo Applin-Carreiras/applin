@@ -75,9 +75,19 @@ export default function QuemSomos() {
           </section>
 
           <section>
+            <h2 className="mb-2 text-xl font-semibold text-[var(--editorial-body-text)]">Fundador e Editor Responsável</h2>
+            <p>
+              O Applin foi fundado e é editado por <strong>Genildo Burgos</strong>, pesquisador de ergonomia digital, especialista em arquitetura de software e tecnologia de recrutamento (sistemas ATS), e articulista convidado em portais de referência em Recursos Humanos e Carreira, incluindo o portal RH Pra Você (Grupo TopRH). Conheça sua trajetória e artigos na{" "}
+              <Link href="/autor/genildo-burgos" className="font-semibold text-primary underline underline-offset-2">
+                página do autor
+              </Link>.
+            </p>
+          </section>
+
+          <section>
             <h2 className="mb-2 text-xl font-semibold text-[var(--editorial-body-text)]">Equipe Editorial e Autoria</h2>
             <p>
-              As publicações do Applin são produzidas e consolidadas sob a chancela institucional da <strong>Applin Editorial</strong>, com apuração técnica fundamentada em normas do Ministério do Trabalho e Emprego (MTE) e dados públicos de empregabilidade. Conheça nossa linha e acervo na{" "}
+              As publicações do Applin contam com a apuração técnica da <strong>Applin Editorial</strong> e de especialistas convidados, com fundamentação em normas do Ministério do Trabalho e Emprego (MTE) e dados públicos de empregabilidade. Conheça nossa linha e acervo na{" "}
               <Link href="/autor/applin-editorial" className="font-semibold text-primary underline underline-offset-2">
                 página de autoria editorial
               </Link>.

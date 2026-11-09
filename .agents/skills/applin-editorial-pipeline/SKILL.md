@@ -129,6 +129,13 @@ Todo artigo deve atingir entre **2.000 e 3.500 palavras**, estruturado com a seg
 12. **Fontes Oficiais:** CBO/MTE, Harvard FAS Career Services, ABRH Brasil e normas regulamentadoras.
 
 **Guardrails de Redação:**
+* **Métricas Editoriais de Legibilidade & GEO (Padrão Yoast / Semrush / RH Pra Você):**
+  * **Voz Passiva $\le$ 10% (Voz Ativa $\ge$ 90%):** Frases diretas com o sujeito executando a ação.
+  * **Palavras de Transição $\ge$ 25% (Ideal 30% a 40%):** Conectivos lógicos amarrando as frases (*portanto, além disso, dessa forma, no entanto, por exemplo*).
+  * **Ritmo Médio de Frases (18 a 25 palavras):** Proibido frases labirínticas acima de 30 palavras que asfixiam o leitor no celular.
+  * **GEO (Generative Engine Optimization):** Hero Answer atômica (35-55 palavras), código CBO oficial e frameworks nomeados para citação direta por ChatGPT, Perplexity e Gemini.
+  * **Ineditismo Absoluto & Zero Menção Comercial:** Conteúdo 100% exclusivo e focado em utilidade pública.
+  *(Consulte o manual: `.agents/skills/applin-humanized-content/references/editorial-readability-geo-metrics.md`)*
 * **Zero Jargões de IA:** O linter (`scripts/validate-blog-articles.mjs`) bloqueia frases como *"no cenário atual"*, *"divisor de águas"*, *"de suma importância"*, *"navegar pelas complexidades"*, *"sem mais delongas"*.
 * **Categoria Válida (Obrigatória):** `'Carreira & Nichos'`, `'Currículo ATS'`, `'Experiência profissional'`, `'Formatação & Modelos'`, `'Formatação e legibilidade'`, `'Gupy & Plataformas'`, `'Otimização & IA'`, `'Palavras-chave'`, `'Profissões e ofícios'`, `'Profissionais 50+''`, `'Retorno ao mercado'`.
 * **Zero IDs Órfãos em `relatedArticleIds`:** Todo ID deve ser um UUID ativo e existente no acervo.

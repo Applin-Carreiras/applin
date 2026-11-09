@@ -52,6 +52,7 @@ Applin operates on a **Serverless Headless CMS** architecture:
   - `applin-humanized-content`: Protocolo de linguagem acolhedora, erradicação de jargões técnicos em inglês de RH/ATS e foco na persona madura (45+) e operacional.
   - `applin-frontend-portal`: Arquitetura Next.js 16 (App Router), React 19, Server Components, On-Demand ISR, Vercel lifecycle e CI.
   - `applin-design-system`: Padrão visual com Tailwind v4, acessibilidade WCAG 2.2 AAA para público sênior (50+), IHC e ritmo editorial.
+  - `applin-backlinks-outreach`: Esteira de aquisição de backlinks de alta autoridade (DR 35-75+), prospecção institucional (.gov.br/.edu.br), broken link building, parcerias editoriais (TopRH/guest posting), integração com Gmail API (OAuth 2.0 Desktop) e CRM no Google Sheets.
 
 ## Generated files — DO NOT hand-edit
 

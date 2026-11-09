@@ -97,7 +97,7 @@ export default function ContatoRedacaoPage() {
             <ul className="mt-3 list-disc list-inside space-y-1">
               <li>
                 <a
-                  href="https://www.linkedin.com/in/genildoburgos"
+                  href="https://www.linkedin.com/in/genildoburgos/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-medium text-primary hover:underline"

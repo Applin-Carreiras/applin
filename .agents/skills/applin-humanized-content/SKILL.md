@@ -92,7 +92,50 @@ Sempre reforce no artigo:
 
 ---
 
-## 🛠️ 5. Protocolo de Manutenção e Correção de Artigos Existentes
+## 📐 5. As Métricas Editoriais de Alta Performance (Legibilidade, Ritmo e GEO)
+
+Para garantir que o conteúdo do Applin atinja a nota máxima de aprovação em qualquer ferramenta de auditoria editorial (Yoast SEO, Semrush Writing Assistant) e seja citado com destaque por motores de busca com IA (Google Gemini, Perplexity, ChatGPT), todo texto deve cumprir 4 métricas matemáticas inegociáveis:
+
+```mermaid
+flowchart LR
+    M1["Voz Passiva <= 10%\n(Voz Ativa >= 90%)"] --> OK["Excelência Editorial Applin"]
+    M2["Palavras de Transição >= 25%\n(Conectivos Lógicos)"] --> OK
+    M3["Ritmo Médio de Frases:\n18 a 25 palavras/frase"] --> OK
+    M4["GEO & E-E-A-T:\nFontes CBO, CLT e Zero Comercial"] --> OK
+```
+
+### 5.1. Até 10% de Voz Passiva (Voz Ativa Direta $\ge$ 90%)
+* **A regra:** Menos de 1 a cada 10 frases pode estar em voz passiva. As demais devem ser de voz ativa direta com o agente executando a ação.
+* **Por que é vital:** A voz passiva é lenta e burocrática, cansando a visão de leitores maduros.
+* **Exemplo:**
+  * ❌ *Voz Passiva:* *"O currículo foi descartado pelo sistema de seleção."*
+  * ✅ *Voz Ativa Direta:* *"O sistema de seleção descartou o currículo."*
+
+### 5.2. Mais de 25% de Palavras de Transição (Fluidez e Conectivos)
+* **A regra:** Pelo menos **1 a cada 4 frases** deve começar ou conter um conectivo lógico que amarre o raciocínio à frase anterior.
+* **O objetivo:** Evitar o efeito de "lista solta de tópicos" e garantir uma leitura fluida como um tobogã.
+* **Conectivos prioritários:** *Além disso*, *Por isso*, *Dessa forma*, *Portanto*, *No entanto*, *Contudo*, *Por exemplo*, *Na prática*, *Consequentemente*, *Em resumo*.
+
+### 5.3. Comprimento Médio de Frase de 18 a 25 Palavras (Ritmo sem Asfixia)
+* **A regra:** Frases com mais de 30 palavras geram fadiga cognitiva imediata. Mantenha a média entre 18 e 25 palavras por frase, alternando frases curtas de impacto (8-12 palavras) com frases médias explicativas (16-22 palavras).
+* **Exemplo de Reescrita:**
+  * ❌ *Labirinto (42 palavras):* *"Quando o trabalhador com mais de cinquenta anos decide voltar ao mercado formal após anos prestando serviços autônomos sem carteira assinada ele muitas vezes acredita que seu tempo de experiência não possui nenhum valor para os processos de seleção atuais."*
+  * ✅ *Ritmo Perfeito (2 frases, 17 palavras na média):* *"Quem tem mais de 50 anos costuma ter receio de voltar ao mercado após anos no trabalho autônomo. **No entanto**, essa bagagem prática tem enorme valor quando apresentada com clareza no currículo."*
+
+### 5.4. GEO (Generative Engine Optimization): Otimização para IA
+* **Definição:** Preparação estrutural para que robôs generativos (Google AI Overviews, Perplexity, ChatGPT, Claude) compreendam e citem o Applin nominalmente como autoridade.
+* **Requisitos:**
+  1. **Hero Answer imediata:** Responda à pergunta central sob o H2 logo no primeiro parágrafo (35 a 55 palavras).
+  2. **Fontes oficiais primárias:** Cite sempre o código da CBO (MTE), artigos da CLT e Normas Regulamentadoras (NRs).
+  3. **Frameworks proprietários com nome:** Dê nomes claros aos métodos práticos ensinados (ex: *Método das 5 Moedas Não Numéricas do Applin*).
+  4. **Tabelas comparativas em Markdown:** Forneça a matriz *Antes (Fraco) vs. Depois (Correto)*.
+
+> 📄 **Consulte o Guia Completo com Fórmulas e Dicionário de Conectivos:**  
+> `.agents/skills/applin-humanized-content/references/editorial-readability-geo-metrics.md`
+
+---
+
+## 🛠️ 6. Protocolo de Manutenção e Correção de Artigos Existentes
 
 Se você foi acionado para revisar, atualizar ou corrigir um artigo do Applin que contenha jargões ou termos frios, siga este runbook determinístico:
 
@@ -126,7 +169,8 @@ node .agents/skills/applin-humanized-content/scripts/audit-humanize-article.mjs 
 
 ---
 
-## 📚 6. Referências e Recursos Adicionais
+## 📚 7. Referências e Recursos Adicionais
+* **Manual de Métricas Editoriais, Sintaxe Ativa e GEO:** `.agents/skills/applin-humanized-content/references/editorial-readability-geo-metrics.md`
 * **Dicionário Expandido com Casos Reais:** `.agents/skills/applin-humanized-content/references/humanization-dictionary.md`
 * **Especificação de Acessibilidade Sênior (WCAG 2.2 AAA):** `.agents/skills/applin-design-system/SKILL.md`
 * **Esteira de Publicação na AWS:** `.agents/skills/applin-editorial-pipeline/SKILL.md`

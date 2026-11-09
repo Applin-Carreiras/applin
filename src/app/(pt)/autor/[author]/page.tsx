@@ -16,7 +16,7 @@ export function generateStaticParams() {
   const dynamicAuthors = getBlogAuthors().map((author) => ({ author: getBlogAuthorSlug(author) }));
   const registeredAuthors = EDITORIAL_AUTHORS.map((author) => ({ author: author.slug }));
   const uniqueSlugs = [...new Set([...dynamicAuthors, ...registeredAuthors].map((item) => item.author))]
-    .filter((slug) => slug !== "genildo-burgos");
+    ;
   return uniqueSlugs.map((author) => ({ author }));
 }
 

@@ -300,8 +300,23 @@ call_mcp_tool(
 )
 ```
 
-### 6.2 AI Visibility & GEO (Generative Engine Optimization)
-O tráfego de busca está evoluindo para mecanismos de IA (SearchGPT, ChatGPT, Perplexity, Google AI Overviews). O OpenSEO monitora se o Applin é referenciado nessas respostas:
+### 6.2 AI Visibility & GEO (Generative Engine Optimization) — Métricas de Citação por IA
+O tráfego de busca evoluiu para mecanismos generativos de IA (SearchGPT, ChatGPT, Perplexity, Google Gemini, Google AI Overviews). 
+
+Para que o Applin seja citado nominalmente como fonte primária por esses motores e atinja nota máxima em validadores de redação profissional (Yoast SEO, Semrush Writing Assistant), todo artigo deve seguir os **padrões matemáticos de legibilidade e engenharia de GEO**:
+
+#### Diretrizes Sintáticas e Métricas de Redação para GEO:
+1. **Voz Passiva $\le$ 10% (Voz Ativa $\ge$ 90%):** O sujeito executa a ação diretamente (*"O recrutador analisou o documento"*, nunca *"O documento foi analisado"*). Aumenta a velocidade de processamento dos modelos e evita lentidão burocrática.
+2. **Palavras de Transição $\ge$ 25% (Ideal 30% a 40%):** Pelo menos 1 a cada 4 frases deve conter conectivos lógicos (*além disso*, *por isso*, *dessa forma*, *portanto*, *no entanto*, *por exemplo*), criando um fluxo contínuo sem solavancos.
+3. **Média de 18 a 25 Palavras por Frase:** Frases acima de 30 palavras são penalizadas em legibilidade e desestruturam o resumo de IA. Alternar frases curtas de impacto com frases médias.
+4. **Hero Answer Atômica (35 a 55 palavras):** Resposta imediata sob o H2 sem introduções ocas (*"No mercado de trabalho atual..."*), pronta para extração direta como *Featured Snippet* ou citação de IA.
+5. **Entidades Nominais e Fontes Primárias:** Citação obrigatória de códigos da CBO (MTE), normas regulamentadoras (NRs) e artigos da CLT.
+6. **Ineditismo Absoluto & Zero Menção Comercial:** Conteúdo 100% original, focado na dignidade e orientação do trabalhador, sem qualquer viés comercial disfarçado.
+
+> 📄 **Consulte o Manual Completo de Legibilidade e GEO:**  
+> `.agents/skills/applin-humanized-content/references/editorial-readability-geo-metrics.md`
+
+#### Monitoramento de Visibilidade com OpenSEO:
 
 ```json
 // 1. Pesquisar prompts e tópicos onde IAs respondem dúvidas de carreira

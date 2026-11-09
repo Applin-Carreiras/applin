@@ -90,7 +90,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
   const socialLinks = [
     { icon: InstagramIcon, href: "https://www.instagram.com/applin.ia/", label: "Instagram" },
     { icon: FacebookIcon, href: "https://www.facebook.com/applin.ia/", label: "Facebook" },
-    { icon: LinkedinIcon, href: "https://www.linkedin.com/company/applin-ia", label: "LinkedIn" },
+    { icon: LinkedinIcon, href: "https://www.linkedin.com/in/genildoburgos/", label: "LinkedIn" },
     { icon: TikTokIcon, href: "https://www.tiktok.com/@applin.ia", label: "TikTok" },
     { icon: YoutubeIcon, href: "https://www.youtube.com/@applin_ia", label: "YouTube" },
   ];
