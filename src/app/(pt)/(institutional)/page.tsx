@@ -3,7 +3,7 @@ import InstitutionalLandingClient from "./InstitutionalLandingClient";
 import StructuredData, {
   buildEditorialHomeStructuredData,
 } from "@/components/seo/StructuredData";
-import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
+import { fetchLiveEditorialPosts, fetchMostReadSlugs } from "@/lib/editorial/articleService";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 
 export const revalidate = 3600;
@@ -43,8 +43,14 @@ export default async function HomePage(props: HomePageProps) {
   const searchParams = props.searchParams ? await props.searchParams : undefined;
 
   let livePosts: readonly BlogRegistryPost[];
+  let mostReadSlugs: string[] = [];
   try {
-    livePosts = (await fetchLiveEditorialPosts()) as readonly BlogRegistryPost[];
+    const [postsResult, mostReadResult] = await Promise.all([
+      fetchLiveEditorialPosts(),
+      fetchMostReadSlugs(),
+    ]);
+    livePosts = postsResult as readonly BlogRegistryPost[];
+    mostReadSlugs = mostReadResult;
   } catch {
     livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
   }
@@ -56,7 +62,7 @@ export default async function HomePage(props: HomePageProps) {
   return (
     <>
       <StructuredData data={buildEditorialHomeStructuredData(published.slice(0, 10))} />
-      <InstitutionalLandingClient posts={livePosts} searchParams={searchParams} />
+      <InstitutionalLandingClient posts={livePosts} mostReadSlugs={mostReadSlugs} searchParams={searchParams} />
     </>
   );
 }

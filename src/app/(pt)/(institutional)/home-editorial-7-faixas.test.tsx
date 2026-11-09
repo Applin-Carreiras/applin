@@ -23,6 +23,13 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(html).toContain("WhatsApp");
   });
 
+  it("renders MostReadArticlesSection and MostRecentArticlesSection in general view", () => {
+    expect(html).toContain("Mais lidos no Applin");
+    expect(html).toContain("Em alta");
+    expect(html).toContain("Mais recentes no Applin");
+    expect(html).toContain("Recém-publicados");
+  });
+
   it("renders BlogCategoryFilterTabs with category tabs and order selector", () => {
     expect(html).toContain("Filtrar e ordenar artigos por categoria");
     expect(html).toContain("Todos");
@@ -38,6 +45,31 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(html).toContain("Carregar mais");
   });
 
+  it("renders HowWeReportSection with official sources and editorial rigor", () => {
+    expect(html).toContain("Como apuramos e produzimos nossos guias");
+    expect(html).toContain("Rigor &amp; Transparência");
+    expect(html).toContain("Fontes Primárias Oficiais");
+    expect(html).toContain("/politica-editorial");
+    expect(html).toContain("/politica-de-correcoes");
+    expect(html).toContain("/contato-redacao");
+  });
+
+
+  it("renders MostReadArticlesSection with real GSC leaders when mostReadSlugs are provided", () => {
+    const mostReadSlugs = [
+      "como-enviar-curriculo-pelo-whatsapp",
+      "curriculo-para-profissionais-acima-de-50-anos",
+      "como-colocar-trabalho-autonomo-no-curriculo",
+      "curriculo-para-servicos-gerais",
+      "curriculo-com-ia",
+    ];
+    const customHtml = renderToStaticMarkup(
+      <InstitutionalLandingClient mostReadSlugs={mostReadSlugs} />
+    );
+    expect(customHtml).toContain("/blog/como-enviar-curriculo-pelo-whatsapp");
+    expect(customHtml).toContain("/blog/curriculo-para-profissionais-acima-de-50-anos");
+    expect(customHtml).toContain("/blog/como-colocar-trabalho-autonomo-no-curriculo");
+  });
   it("enforces editorial invariants: zero commercial residual blocks", () => {
     expect(html).not.toContain("BeforeAfterComparison");
     expect(html).not.toContain("TestimonialsSection");
