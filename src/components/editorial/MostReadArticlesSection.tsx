@@ -5,7 +5,7 @@ import { getBlogPostUrl, getPublishedBlogPosts } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 
 // Slugs mais acessados segundo dados consolidados do Google Search Console
-const TOP_EVERGREEN_SLUGS = [
+export const TOP_EVERGREEN_SLUGS = [
   "curriculo-para-profissionais-acima-de-50-anos",
   "como-enviar-curriculo-pelo-whatsapp",
   "como-colocar-trabalho-autonomo-no-curriculo",
@@ -22,6 +22,7 @@ export interface MostReadArticlesSectionProps {
   currentSlug?: string;
   locale?: BlogLocale;
   articles?: readonly BlogPost[];
+  mostReadSlugs?: readonly string[];
   heading?: string;
   className?: string;
 }
@@ -29,7 +30,8 @@ export interface MostReadArticlesSectionProps {
 export function resolveMostReadArticles(
   currentSlug?: string,
   locale: BlogLocale = "pt-BR",
-  customArticles?: readonly BlogPost[]
+  customArticles?: readonly BlogPost[],
+  mostReadSlugs?: readonly string[]
 ): BlogPost[] {
   if (customArticles !== undefined) {
     return customArticles
@@ -47,8 +49,12 @@ export function resolveMostReadArticles(
     selectedSlugs.add(currentSlug);
   }
 
-  // 1. Prioriza os slugs evergreen consagrados
-  for (const slug of TOP_EVERGREEN_SLUGS) {
+  // 1. Prioriza os slugs do ranking real do GSC/DynamoDB (se disponíveis)
+  const candidateSlugs = (mostReadSlugs && mostReadSlugs.length > 0)
+    ? mostReadSlugs
+    : TOP_EVERGREEN_SLUGS;
+
+  for (const slug of candidateSlugs) {
     const post = bySlug.get(slug);
     if (post && !selectedSlugs.has(post.slug)) {
       selected.push(post);
@@ -57,7 +63,19 @@ export function resolveMostReadArticles(
     }
   }
 
-  // 2. Preenche com os mais recentes publicados caso falte algum
+  // 2. Se a lista dinâmica tiver menos de 5, recorre aos TOP_EVERGREEN_SLUGS como salvaguarda
+  if (selected.length < 5 && candidateSlugs !== TOP_EVERGREEN_SLUGS) {
+    for (const slug of TOP_EVERGREEN_SLUGS) {
+      const post = bySlug.get(slug);
+      if (post && !selectedSlugs.has(post.slug)) {
+        selected.push(post);
+        selectedSlugs.add(post.slug);
+        if (selected.length === 5) break;
+      }
+    }
+  }
+
+  // 3. Preenche com os mais recentes publicados caso falte algum
   if (selected.length < 5) {
     for (const post of published) {
       if (!selectedSlugs.has(post.slug)) {
@@ -75,10 +93,11 @@ export default function MostReadArticlesSection({
   currentSlug,
   locale = "pt-BR",
   articles: customArticles,
+  mostReadSlugs,
   heading = "Mais lidos no Applin",
   className = "",
 }: MostReadArticlesSectionProps) {
-  const posts = resolveMostReadArticles(currentSlug, locale, customArticles);
+  const posts = resolveMostReadArticles(currentSlug, locale, customArticles, mostReadSlugs);
 
   if (posts.length === 0) {
     return null;

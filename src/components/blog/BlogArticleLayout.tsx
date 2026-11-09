@@ -121,6 +121,7 @@ interface BlogArticleLayoutProps {
   post: BlogPost & { slug: BlogPostSlug };
   Content: ComponentType;
   tocItems?: TocItem[];
+  mostReadSlugs?: readonly string[];
 }
 
 function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly string[] }): boolean {
@@ -154,7 +155,7 @@ function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly s
   return sensitiveKeywords.some((keyword) => textToSearch.includes(keyword));
 }
 
-export default function BlogArticleLayout({ post, Content, tocItems: customTocItems }: BlogArticleLayoutProps) {
+export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs }: BlogArticleLayoutProps) {
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);
   const tocItems = customTocItems ?? getBlogArticleToc(post.articleId);
@@ -366,7 +367,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             sourceCategory={breadcrumb.label}
           />
 
-          <MostReadArticlesSection currentSlug={post.slug} locale={post.locale} />
+          <MostReadArticlesSection currentSlug={post.slug} locale={post.locale} mostReadSlugs={mostReadSlugs} />
 
           <footer aria-label="Transparência editorial" className="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-6 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             <p className="font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">Nota de transparência editorial</p>

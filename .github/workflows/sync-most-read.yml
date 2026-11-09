@@ -1,0 +1,41 @@
+name: Sync Most Read Articles (GSC to DynamoDB)
+
+on:
+  schedule:
+    # Executa todo domingo às 03:00 UTC (00:00 BRT)
+    - cron: "0 3 * * 0"
+  workflow_dispatch: # Permite disparo manual sob demanda no GitHub Actions
+
+concurrency:
+  group: sync-most-read
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    name: Sync GSC Leaders to DynamoDB
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch GSC Search Analytics and Update DynamoDB
+        env:
+          GSC_KEY_FILE_CONTENT: ${{ secrets.GSC_KEY_FILE_CONTENT }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ secrets.AWS_REGION || 'us-east-2' }}
+          DYNAMODB_TABLE_NAME: ${{ secrets.DYNAMODB_TABLE_NAME || 'applin_editorial' }}
+          NEXT_PUBLIC_SITE_URL: "https://applin.com.br"
+          REVALIDATION_SECRET: ${{ secrets.REVALIDATION_SECRET }}
+        run: node ./scripts/sync-most-read.mjs --revalidate
