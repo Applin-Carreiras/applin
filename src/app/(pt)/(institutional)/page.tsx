@@ -33,6 +33,11 @@ export const metadata: Metadata = {
     images: ["https://applin.com.br/opengraph-image"],
   },
   robots: { index: true, follow: true },
+  verification: {
+    other: {
+      "msvalidate.01": "4BDACA152F36BE52B03A2483FF157688",
+    },
+  },
 };
 
 interface HomePageProps {
