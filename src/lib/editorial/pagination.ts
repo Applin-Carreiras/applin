@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BLOG_SITE_URL, buildIndexableRobots } from "@/lib/seo/blog";
+import { BLOG_SITE_URL, buildIndexableRobots, RSS_FEED_ALTERNATE_TYPES } from "@/lib/seo/blog";
 
 export const POSTS_PER_PAGE_RECENTES = 12;
 export const POSTS_PER_PAGE_HUB = 8;
@@ -54,6 +54,7 @@ export function buildPaginatedMetadata({
     description,
     alternates: {
       canonical: canonicalUrl,
+      types: RSS_FEED_ALTERNATE_TYPES,
     },
     robots: buildIndexableRobots(true),
     openGraph: {

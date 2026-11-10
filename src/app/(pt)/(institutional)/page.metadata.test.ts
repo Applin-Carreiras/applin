@@ -11,4 +11,14 @@ describe("home metadata", () => {
     expect(metadata.title).toBe("Applin — Guias Práticos de Currículo e Emprego");
     expect((metadata.title as string).length).toBeLessThanOrEqual(60);
   });
+
+  it("configures Bing Webmaster Tools site verification", () => {
+    const other = metadata.verification?.other as Record<string, string> | undefined;
+    expect(other?.["msvalidate.01"]).toBe("4BDACA152F36BE52B03A2483FF157688");
+  });
+
+  it("configures RSS feed auto-discovery alternate link", () => {
+    const types = metadata.alternates?.types as Record<string, string> | undefined;
+    expect(types?.["application/rss+xml"]).toBe("https://applin.com.br/feed.xml");
+  });
 });

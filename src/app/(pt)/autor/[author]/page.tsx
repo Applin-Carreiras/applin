@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import BlogArchiveGrid from "@/components/blog/BlogArchiveGrid";
 import StructuredData from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
-import { BLOG_SITE_URL, buildIndexableRobots, getBlogAuthorSlug, getBlogAuthors, getBlogPostsByAuthor, getPublishedBlogPosts } from "@/lib/seo/blog";
+import { BLOG_SITE_URL, buildIndexableRobots, getBlogAuthorSlug, getBlogAuthors, getBlogPostsByAuthor, getPublishedBlogPosts, RSS_FEED_ALTERNATE_TYPES } from "@/lib/seo/blog";
 import BlogPaginationNav from "@/components/blog/BlogPaginationNav";
 import { paginateItems, POSTS_PER_PAGE_AUTHOR } from "@/lib/editorial/pagination";
 import { resolveAuthorEntity, EDITORIAL_AUTHORS, getAuthorAbsoluteImageUrl } from "@/lib/editorial/authors";
@@ -39,7 +39,10 @@ export async function generateMetadata({ params }: { params: Promise<{ author: s
     metadataBase: new URL(BLOG_SITE_URL),
     title,
     description,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      types: RSS_FEED_ALTERNATE_TYPES,
+    },
     robots: buildIndexableRobots(canIndex),
     openGraph: {
       title,

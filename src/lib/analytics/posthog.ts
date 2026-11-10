@@ -14,13 +14,31 @@ declare global {
 }
 
 /**
+ * Verifica se o hostname atual corresponde a ambiente local ou de homologação/desenvolvimento.
+ */
+export function isInternalHost(hostname?: string): boolean {
+  if (!hostname) return false;
+  return (
+    hostname === 'localhost' ||
+    hostname === '127.0.0.1' ||
+    hostname === '0.0.0.0' ||
+    hostname.endsWith('.local') ||
+    hostname.includes('dev.applin.com.br')
+  );
+}
+
+/**
  * Dispara evento personalizado no PostHog se inicializado no cliente.
+ * Ignora silenciosamente em ambiente de desenvolvimento ou hosts de teste para evitar poluição de dados e poupar cota.
  */
 export function capturePostHogEvent(
   eventName: string,
   properties?: Record<string, unknown>
 ): void {
   if (typeof window === 'undefined') return;
+  if (process.env.NODE_ENV === 'development') return;
+  if (isInternalHost(window.location.hostname)) return;
+
   const posthog = window.posthog;
   if (posthog && typeof posthog.capture === 'function') {
     try {

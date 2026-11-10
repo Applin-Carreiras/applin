@@ -72,6 +72,9 @@ export function buildInstitutionalMetadata(routeId: InstitutionalRouteId, locale
     ...(content.keywords ? { keywords: content.keywords } : {}),
     alternates: {
       canonical: canonicalUrl,
+      types: {
+        "application/rss+xml": "https://applin.com.br/feed.xml",
+      },
     },
     robots: {
       index: true,

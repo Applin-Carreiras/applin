@@ -8,7 +8,12 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://applin.com.br"),
   title: "Política de Correções e Retificações | Applin",
   description: "Nossa política de correções, erratas, transparência e rigor factual em conformidade com a Lei 13.188/2015.",
-  alternates: { canonical: pageUrl },
+  alternates: {
+    canonical: pageUrl,
+    types: {
+      "application/rss+xml": "https://applin.com.br/feed.xml",
+    },
+  },
   openGraph: {
     title: "Política de Correções e Retificações | Applin",
     description: "Nossa política de correções, erratas, transparência e rigor factual em conformidade com a Lei 13.188/2015.",

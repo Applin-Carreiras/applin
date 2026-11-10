@@ -9,6 +9,7 @@ import { isNoindexSlug } from "@/lib/seo/noindex";
 function expectAbsoluteMetadata(metadata: Record<string, unknown>) {
   expect(String(metadata.metadataBase)).toBe("https://applin.com.br/");
   expect(String((metadata.alternates as { canonical?: string }).canonical)).toMatch(/^https:\/\/applin\.com\.br\//);
+  expect((metadata.alternates as { types?: Record<string, string> })?.types?.["application/rss+xml"]).toBe("https://applin.com.br/feed.xml");
   const openGraph = metadata.openGraph as { url?: string; images?: Array<{ url?: string }> };
   expect(openGraph.url).toMatch(/^https:\/\/applin\.com\.br\//);
   // OG images may be served from applin.com.br or the CDN (cdn.applin.com.br)
@@ -24,6 +25,7 @@ describe("public metadata", () => {
     expect(rootLayout).toContain('metadataBase: new URL("https://applin.com.br")');
     expect(rootLayout).toContain('url: "https://applin.com.br/"');
     expect(rootLayout).toContain('url: "https://applin.com.br/opengraph-image"');
+    expect(rootLayout).toContain('"application/rss+xml": "https://applin.com.br/feed.xml"');
     expectAbsoluteMetadata(buildBlogHubMetadata("pt-BR") as unknown as Record<string, unknown>);
     expectAbsoluteMetadata(buildInstitutionalMetadata("ajuda", "pt") as unknown as Record<string, unknown>);
     const samplePost = getPublishedBlogPosts().find((p) => !isNoindexSlug(p.slug))!;
