@@ -11,6 +11,7 @@ export function parseArticleDate(article: Pick<BlogPost, "publishedAt" | "update
 
 export interface MostRecentArticlesSectionProps {
   currentSlug?: string;
+  excludeSlugs?: readonly string[];
   locale?: BlogLocale;
   articles?: readonly BlogPost[];
   limit?: number;
@@ -24,18 +25,28 @@ export function resolveMostRecentArticles(
   currentSlug?: string,
   locale: BlogLocale = "pt-BR",
   customArticles?: readonly BlogPost[],
-  limit: number = 5
+  limit: number = 5,
+  excludeSlugs?: readonly string[]
 ): BlogPost[] {
+  const excluded = new Set<string>();
+  if (currentSlug) excluded.add(currentSlug);
+  if (excludeSlugs) {
+    for (const slug of excludeSlugs) {
+      excluded.add(slug);
+    }
+  }
+
   const source = customArticles !== undefined ? customArticles : getPublishedBlogPosts(locale);
 
   return [...source]
-    .filter((post) => post.slug !== currentSlug && (post.status === undefined || post.status === "published"))
+    .filter((post) => !excluded.has(post.slug) && (post.status === undefined || post.status === "published"))
     .sort((a, b) => parseArticleDate(b) - parseArticleDate(a))
     .slice(0, limit);
 }
 
 export default function MostRecentArticlesSection({
   currentSlug,
+  excludeSlugs,
   locale = "pt-BR",
   articles: customArticles,
   limit = 5,
@@ -44,7 +55,7 @@ export default function MostRecentArticlesSection({
   showAllLink = false,
   className = "",
 }: MostRecentArticlesSectionProps) {
-  const posts = resolveMostRecentArticles(currentSlug, locale, customArticles, limit);
+  const posts = resolveMostRecentArticles(currentSlug, locale, customArticles, limit, excludeSlugs);
 
   if (posts.length === 0) {
     return null;

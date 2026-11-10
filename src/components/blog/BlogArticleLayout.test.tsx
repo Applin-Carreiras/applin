@@ -136,6 +136,25 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     );
   });
 
+  it("renders MostRecentArticlesSection after MostReadArticlesSection and before transparency note with deduplicated slugs", () => {
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout post={basePost} Content={DummyContent} />
+    );
+
+    expect(html).toContain('id="most-recent-heading"');
+    expect(html).toContain("Mais recentes no Applin");
+    expect(html).toContain("Recém-publicados");
+    expect(html).toContain("Ver arquivo completo →");
+
+    // MostRecentArticlesSection fica entre MostReadArticlesSection e a nota de transparência
+    expect(html.indexOf('id="most-read-heading"')).toBeLessThan(
+      html.indexOf('id="most-recent-heading"')
+    );
+    expect(html.indexOf('id="most-recent-heading"')).toBeLessThan(
+      html.indexOf("Nota de transparência editorial")
+    );
+  });
+
   it("renders single-column layout without sidebar grid (Issue #138)", () => {
     const postWithTakeaways: BlogPost & { slug: BlogPostSlug } = {
       ...basePost,

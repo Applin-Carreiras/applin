@@ -24,7 +24,8 @@ import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBo
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
 import { getBlogHubForCluster } from "@/lib/editorial/hubs";
 import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
-import MostReadArticlesSection from "@/components/editorial/MostReadArticlesSection";
+import MostReadArticlesSection, { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
+import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
 
 function textContent(node: ReactNode): string {
   return Children.toArray(node)
@@ -162,6 +163,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const isSensitive = isSensitiveTopic(post);
   const targetHub = getBlogHubForCluster(post.cluster);
   const authorEntity = resolveAuthorEntity(post.authorName);
+  const mostReadPosts = resolveMostReadArticles(post.slug, post.locale, undefined, mostReadSlugs);
+  const excludedRecentSlugs = [post.slug, ...mostReadPosts.map((p) => p.slug)];
 
   return (
     <article className="blog-layout mx-auto my-6 max-w-3xl px-4 sm:px-6 pb-12 pt-8 md:my-10 md:pb-20 md:pt-14">
@@ -368,6 +371,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           />
 
           <MostReadArticlesSection currentSlug={post.slug} locale={post.locale} mostReadSlugs={mostReadSlugs} />
+
+          <MostRecentArticlesSection excludeSlugs={excludedRecentSlugs} locale={post.locale} showAllLink={true} />
 
           <footer aria-label="Transparência editorial" className="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-6 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             <p className="font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">Nota de transparência editorial</p>
