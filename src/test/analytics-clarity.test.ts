@@ -11,7 +11,7 @@ describe("Microsoft Clarity integration", () => {
     expect(layout).toContain('id="microsoft-clarity"');
     expect(layout).toContain('strategy="lazyOnload"');
     expect(layout).toContain("https://www.clarity.ms/tag/");
-    expect(layout).toContain("zbmi63zmax");
+    expect(layout).toContain("zbmzcblxka");
     expect(layout).toContain("window.location.hostname==='localhost'");
   });
 });
