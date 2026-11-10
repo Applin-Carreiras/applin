@@ -8,7 +8,12 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://applin.com.br"),
   title: "Quem Somos | Applin",
   description: "Conheça a Applin, plataforma de tecnologia para carreira e empregabilidade e portal editorial de apoio ao candidato no mercado de trabalho.",
-  alternates: { canonical: pageUrl },
+  alternates: {
+    canonical: pageUrl,
+    types: {
+      "application/rss+xml": "https://applin.com.br/feed.xml",
+    },
+  },
   openGraph: {
     title: "Quem Somos | Applin",
     description: "Conheça a Applin, plataforma de tecnologia para carreira e empregabilidade e portal editorial de apoio ao candidato no mercado de trabalho.",

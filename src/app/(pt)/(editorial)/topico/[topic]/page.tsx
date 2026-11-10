@@ -8,6 +8,7 @@ import {
   BLOG_SITE_URL,
   buildIndexableRobots,
   getBlogPostUrl,
+  RSS_FEED_ALTERNATE_TYPES,
   type BlogPost,
 } from "@/lib/seo/blog";
 import {
@@ -86,7 +87,10 @@ export async function generateMetadata({
     metadataBase: new URL(BLOG_SITE_URL),
     title,
     description,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      types: RSS_FEED_ALTERNATE_TYPES,
+    },
     robots: buildIndexableRobots(isIndexable),
     openGraph: {
       title,

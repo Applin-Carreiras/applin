@@ -64,6 +64,10 @@ export interface BlogPost {
 
 const SITE_URL = "https://applin.com.br";
 export const BLOG_SITE_URL = SITE_URL;
+export const RSS_FEED_URL = `${SITE_URL}/feed.xml`;
+export const RSS_FEED_ALTERNATE_TYPES = {
+  "application/rss+xml": RSS_FEED_URL,
+} as const;
 
 export function buildIndexableRobots(index = true): NonNullable<Metadata["robots"]> {
   return {
@@ -315,7 +319,10 @@ export function buildBlogArticleMetadata(post: BlogPost): Metadata {
     metadataBase: new URL(SITE_URL),
     title: post.seoTitle || post.title,
     description: post.description,
-    alternates: { canonical: getAbsoluteBlogPostUrl(post) },
+    alternates: {
+      canonical: getAbsoluteBlogPostUrl(post),
+      types: RSS_FEED_ALTERNATE_TYPES,
+    },
     robots: buildIndexableRobots(canIndex),
     openGraph: {
       title: post.title,

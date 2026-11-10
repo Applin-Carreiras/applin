@@ -12,6 +12,7 @@ import {
   getBlogHubPath,
   getBlogOpenGraphLocale,
   getBlogStaticParams,
+  RSS_FEED_ALTERNATE_TYPES,
 } from "@/lib/seo/blog";
 
 const ogImage = {
@@ -46,6 +47,7 @@ export function buildBlogHubMetadata(locale: BlogLocale): Metadata {
     description: content.description,
     alternates: {
       canonical: `${BLOG_SITE_URL}${path}`,
+      types: RSS_FEED_ALTERNATE_TYPES,
     },
     robots: buildIndexableRobots(true),
     openGraph: {

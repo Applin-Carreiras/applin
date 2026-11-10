@@ -13,6 +13,11 @@ export const defaultMetadata: Metadata = {
   metadataBase: new URL("https://applin.com.br"),
   title: "Applin — Currículo com IA para a Vaga que Você Quer",
   description: "Adapte seu currículo para cada vaga com inteligência artificial. Gere uma versão otimizada, veja seu score ATS e baixe em PDF ou DOCX.",
+  alternates: {
+    types: {
+      "application/rss+xml": "https://applin.com.br/feed.xml",
+    },
+  },
   openGraph: { title: "Applin — Currículo com IA para a Vaga que Você Quer", description: "Adapte seu currículo para cada vaga com inteligência artificial.", url: "https://applin.com.br/", type: "website", siteName: "Applin", locale: "pt_BR", images: [defaultOgImage] },
   twitter: { card: "summary_large_image", title: "Applin — Currículo com IA para a Vaga que Você Quer", description: "Adapte seu currículo para cada vaga com inteligência artificial.", images: [defaultOgImage] },
   verification: {

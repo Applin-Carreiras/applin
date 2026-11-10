@@ -8,7 +8,12 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://applin.com.br"),
   title: "Política Editorial | Applin",
   description: "Diretrizes de apuração, critérios editoriais, uso ético de inteligência artificial e transparência da Applin.",
-  alternates: { canonical: pageUrl },
+  alternates: {
+    canonical: pageUrl,
+    types: {
+      "application/rss+xml": "https://applin.com.br/feed.xml",
+    },
+  },
   openGraph: {
     title: "Política Editorial | Applin",
     description: "Diretrizes de apuração, critérios editoriais, uso ético de inteligência artificial e transparência da Applin.",

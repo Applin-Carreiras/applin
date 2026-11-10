@@ -16,7 +16,12 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://applin.com.br"),
   title,
   description,
-  alternates: { canonical: "https://applin.com.br/" },
+  alternates: {
+    canonical: "https://applin.com.br/",
+    types: {
+      "application/rss+xml": "https://applin.com.br/feed.xml",
+    },
+  },
   openGraph: {
     title,
     description,
