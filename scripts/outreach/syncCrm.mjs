@@ -300,7 +300,7 @@ const rows = [
     'Respondido Positivamente (PAT Jundiaí)',
     '2026-11-10',
     '2026-11-17',
-    'Equipe do PAT Jundiaí respondeu hoje (10/11) agradecendo o contato e a disponibilização do material de apoio aos trabalhadores. Acolhimento institucional confirmado.'
+    'Equipe do PAT respondeu agradecendo o material. Tréplica cordial enviada em 10/11 sugerindo a inclusão do link útil na página de serviços do portal da Prefeitura de Jundiaí.'
   ],
   [
     '2026-11-06',
