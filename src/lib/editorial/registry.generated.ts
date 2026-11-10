@@ -1573,7 +1573,7 @@ export const BLOG_ARTICLES = [
           "electrician-resume"
         ],
         "publishedAt": "2026-11-04T18:16:47.553Z",
-        "updatedAt": "2026-11-10T15:33:23.246Z",
+        "updatedAt": "2026-11-10T19:31:29.025Z",
         "readingTime": "14 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para zelador predial deve comprovar domínio prático da manutenção preventiva (hidráulica, elétrica e barriletes), conformidade com normas técnicas (NR-10 e NR-35) e capacidade de liderança operacional da equipe de portaria e limpeza. Destaque o porte dos condomínios atendidos (número de torres e unidades), certificações técnicas e rotinas de fiscalização de fornecedores terceirizados.",
@@ -1790,7 +1790,7 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-11-10T17:21:12.061Z",
-        "updatedAt": "2026-11-10T17:21:12.061Z",
+        "updatedAt": "2026-11-10T19:19:51.338Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para passar na triagem de auxiliar de limpeza, organize seu currículo em uma única página destacando ambientes atendidos (escritórios, condomínios ou clínicas), técnicas de desinfecção, diluição correta de produtos químicos e uso de EPIs. Evite termos genéricos como \"dedicado\" e comprove sua pontualidade através de rotinas e referências de confiança.",
@@ -2273,7 +2273,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T17:33:33.129Z",
+        "updatedAt": "2026-11-10T19:28:31.112Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para porteiro deve destacar o controle de acesso de moradores e visitantes, operação de sistemas de CFTV, registro de correspondências e disciplina em escalas de revezamento. Ao estruturar seu documento, diferencie claramente a portaria da vigilância armada e salve o arquivo em PDF para envio ágil no recrutamento.",
@@ -2717,6 +2717,92 @@ export const BLOG_ARTICLES = [
     }
   },
   {
+    "articleId": "foto-no-curriculo-e-obrigatorio",
+    "translations": {
+      "pt-BR": {
+        "slug": "foto-no-curriculo-e-obrigatorio",
+        "primaryTopicId": "profissionais-50-plus",
+        "status": "published",
+        "title": "Foto no Currículo: É Obrigatório? O Que Diz a Lei e o Mercado",
+        "seoTitle": "Foto no Currículo: É Obrigatório? O Que Diz a Lei e o Mercado",
+        "type": "guide",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Foto no Currículo: É Obrigatório? O Que Diz a Lei e o Mercado",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/foto-no-curriculo-e-obrigatorio/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/foto-no-curriculo-e-obrigatorio/cover-square.webp"
+        },
+        "description": "Descubra se foto e idade no currículo são obrigatórios segundo a CLT e a Lei 9.029/95, quando evitar para não ser barrado em sistemas ATS e 3 modelos prontos.",
+        "excerpt": "A legislação brasileira e os sistemas de triagem ATS dispensam fotos no currículo. Saiba como estruturar seus dados com segurança e profissionalismo.",
+        "category": "Profissionais 50+",
+        "cluster": "profissionais-50-plus",
+        "searchIntent": "informational",
+        "primaryQuestion": "É obrigatório colocar foto ou idade no currículo segundo a CLT?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "Foto no Currículo: É Obrigatório? O Que Diz a Lei e o Mercado",
+          "secondaryKeywords": [],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [
+          "older-worker-resume",
+          "long-experience-resume",
+          "ats-resume-basics",
+          "send-resume-by-whatsapp",
+          "retail-salesperson-resume"
+        ],
+        "publishedAt": "2026-11-10T20:00:20.509Z",
+        "updatedAt": "2026-11-10T20:00:20.509Z",
+        "readingTime": "9 min",
+        "authorName": "Equipe Editorial Applin",
+        "heroAnswer": "Não. A legislação trabalhista brasileira (CLT Art. 373-A e Lei 9.029/95) proíbe expressamente a exigência de foto, idade ou estado civil em anúncios de emprego e triagens iniciais. Além disso, sistemas ATS como Gupy e Kenoby descartam fotos em PDF, gerando erros de leitura e rejeição técnica imediata.",
+        "tags": [
+          "profissionais-50-plus",
+          "formatacao-curriculo",
+          "direitos-trabalhistas",
+          "curriculo-sem-foto",
+          "comercio-varejo"
+        ],
+        "sources": [
+          {
+            "accessedAt": "2026-11-10",
+            "isPrimary": true,
+            "publisher": "Presidência da República (Planalto)",
+            "title": "Decreto-Lei nº 5.452/1943 (CLT) - Artigo 373-A sobre Não Discriminação no Trabalho",
+            "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm"
+          },
+          {
+            "accessedAt": "2026-11-10",
+            "isPrimary": true,
+            "publisher": "Presidência da República (Planalto)",
+            "title": "Lei nº 9.029/1995 - Proibição de Práticas Discriminatórias em Relações Empregatícias",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l9029.htm"
+          },
+          {
+            "accessedAt": "2026-11-10",
+            "isPrimary": true,
+            "publisher": "Presidência da República (Planalto)",
+            "title": "Lei nº 10.741/2003 (Estatuto da Pessoa Idosa) - Artigo 27 sobre Critérios de Admissão Profissional",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm"
+          },
+          {
+            "accessedAt": "2026-11-10",
+            "isPrimary": false,
+            "publisher": "Ministério do Trabalho e Emprego",
+            "title": "Portaria MTE nº 3.714/2023 sobre Igualdade de Oportunidades e Não Discriminação",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
+          }
+        ]
+      }
+    }
+  },
+  {
     "articleId": "general-services-resume",
     "translations": {
       "pt-BR": {
@@ -2765,7 +2851,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T16:44:35.611Z",
+        "updatedAt": "2026-11-10T19:31:28.382Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais e salve o documento em formato PDF em coluna única para garantir leitura imediata por quem está contratando.",
@@ -4289,7 +4375,7 @@ export const BLOG_ARTICLES = [
           "return-to-work-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-10T15:27:00.667Z",
+        "updatedAt": "2026-11-10T19:29:29.194Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar trabalho autônomo e bicos no currículo de forma profissional, registre a atividade na seção de Experiência Profissional identificando o cargo autônomo, período e rotinas reais. Detalhe tipos de clientes atendidos e ferramentas utilizadas, demonstrando responsabilidade prática sem forçar um vínculo formal de emprego.",
@@ -4445,7 +4531,7 @@ export const BLOG_ARTICLES = [
           "describe-actual-job-duties"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-10T15:33:23.246Z",
+        "updatedAt": "2026-11-10T19:30:21.471Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",
