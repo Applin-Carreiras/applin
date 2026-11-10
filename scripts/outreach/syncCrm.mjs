@@ -297,10 +297,10 @@ const rows = [
     'apoio ao trabalhador e recolocação profissional',
     'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
     'pat@jundiai.sp.gov.br',
-    'Enviado',
-    '2026-11-06',
-    '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b24070424acbf). Modelos de currículo e envio por WhatsApp para o PAT Jundiaí.'
+    'Respondido Positivamente (PAT Jundiaí)',
+    '2026-11-10',
+    '2026-11-17',
+    'Equipe do PAT Jundiaí respondeu hoje (10/11) agradecendo o contato e a disponibilização do material de apoio aos trabalhadores. Acolhimento institucional confirmado.'
   ],
   [
     '2026-11-06',
