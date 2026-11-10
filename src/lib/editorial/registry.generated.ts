@@ -1790,7 +1790,7 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-11-10T17:21:12.061Z",
-        "updatedAt": "2026-11-10T17:21:12.061Z",
+        "updatedAt": "2026-11-10T19:19:51.338Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para passar na triagem de auxiliar de limpeza, organize seu currículo em uma única página destacando ambientes atendidos (escritórios, condomínios ou clínicas), técnicas de desinfecção, diluição correta de produtos químicos e uso de EPIs. Evite termos genéricos como \"dedicado\" e comprove sua pontualidade através de rotinas e referências de confiança.",
