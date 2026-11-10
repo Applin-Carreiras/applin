@@ -1573,7 +1573,7 @@ export const BLOG_ARTICLES = [
           "electrician-resume"
         ],
         "publishedAt": "2026-11-04T18:16:47.553Z",
-        "updatedAt": "2026-11-10T15:33:23.246Z",
+        "updatedAt": "2026-11-10T19:31:29.025Z",
         "readingTime": "14 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para zelador predial deve comprovar domínio prático da manutenção preventiva (hidráulica, elétrica e barriletes), conformidade com normas técnicas (NR-10 e NR-35) e capacidade de liderança operacional da equipe de portaria e limpeza. Destaque o porte dos condomínios atendidos (número de torres e unidades), certificações técnicas e rotinas de fiscalização de fornecedores terceirizados.",
@@ -2273,7 +2273,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T17:33:33.129Z",
+        "updatedAt": "2026-11-10T19:28:31.112Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para porteiro deve destacar o controle de acesso de moradores e visitantes, operação de sistemas de CFTV, registro de correspondências e disciplina em escalas de revezamento. Ao estruturar seu documento, diferencie claramente a portaria da vigilância armada e salve o arquivo em PDF para envio ágil no recrutamento.",
@@ -2765,7 +2765,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T16:44:35.611Z",
+        "updatedAt": "2026-11-10T19:31:28.382Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais e salve o documento em formato PDF em coluna única para garantir leitura imediata por quem está contratando.",
@@ -4289,7 +4289,7 @@ export const BLOG_ARTICLES = [
           "return-to-work-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-10T15:27:00.667Z",
+        "updatedAt": "2026-11-10T19:29:29.194Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar trabalho autônomo e bicos no currículo de forma profissional, registre a atividade na seção de Experiência Profissional identificando o cargo autônomo, período e rotinas reais. Detalhe tipos de clientes atendidos e ferramentas utilizadas, demonstrando responsabilidade prática sem forçar um vínculo formal de emprego.",
@@ -4445,7 +4445,7 @@ export const BLOG_ARTICLES = [
           "describe-actual-job-duties"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-10T15:33:23.246Z",
+        "updatedAt": "2026-11-10T19:30:21.471Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",
