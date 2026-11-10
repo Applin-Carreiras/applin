@@ -198,9 +198,9 @@ const rows = [
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'comunidade@rhpravoce.com.br',
     'PUBLICADO NO AR! 🎉',
-    '2026-11-09',
+    '2026-11-10',
     '-',
-    'Artigo publicado no ar em 09/11/2026: https://rhpravoce.com.br/colab/erros-em-curriculos-no-ats-e-triagem-por-ia. Foto e bio de Genildo Burgos com citação da marca Applin (Brand Mention / E-E-A-T). Resposta enviada em 09/11 solicitando inserção de link em Applin.'
+    'Artigo no ar: https://rhpravoce.com.br/colab/erros-em-curriculos-no-ats-e-triagem-por-ia. Foto e bio de Genildo Burgos com citação da marca Applin (Brand Mention / E-E-A-T) e link LinkedIn. Editor confirmou diretriz que veda links corporativos externos em colabs.'
   ],
 
   // LOTE 4 (DISPARADOS EM 06/11/2026)
