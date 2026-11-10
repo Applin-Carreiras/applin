@@ -198,9 +198,9 @@ const rows = [
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'comunidade@rhpravoce.com.br',
     'PUBLICADO NO AR! 🎉',
-    '2026-11-09',
+    '2026-11-10',
     '-',
-    'Artigo publicado no ar em 09/11/2026: https://rhpravoce.com.br/colab/erros-em-curriculos-no-ats-e-triagem-por-ia. Foto e bio de Genildo Burgos com citação da marca Applin (Brand Mention / E-E-A-T). Resposta enviada em 09/11 solicitando inserção de link em Applin.'
+    'Artigo no ar: https://rhpravoce.com.br/colab/erros-em-curriculos-no-ats-e-triagem-por-ia. Foto e bio de Genildo Burgos com citação da marca Applin (Brand Mention / E-E-A-T) e link LinkedIn. Editor confirmou diretriz que veda links corporativos externos em colabs.'
   ],
 
   // LOTE 4 (DISPARADOS EM 06/11/2026)
@@ -297,10 +297,10 @@ const rows = [
     'apoio ao trabalhador e recolocação profissional',
     'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
     'pat@jundiai.sp.gov.br',
-    'Enviado',
-    '2026-11-06',
-    '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b24070424acbf). Modelos de currículo e envio por WhatsApp para o PAT Jundiaí.'
+    'Respondido Positivamente (PAT Jundiaí)',
+    '2026-11-10',
+    '2026-11-17',
+    'Equipe do PAT respondeu agradecendo o material. Tréplica cordial enviada em 10/11 sugerindo a inclusão do link útil na página de serviços do portal da Prefeitura de Jundiaí.'
   ],
   [
     '2026-11-06',

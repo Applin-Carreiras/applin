@@ -45,7 +45,7 @@ export const BLOG_ARTICLES = [
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T17:00:00.478+00:00",
-        "updatedAt": "2026-11-06T17:12:23.261Z",
+        "updatedAt": "2026-11-10T15:25:12.677Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "O cálculo da rescisão CLT em 2026 soma saldo de salário, aviso prévio, férias vencidas e proporcionais, 13º proporcional, FGTS e multa de 40% (ou 20% no acordo). O pagamento deve ocorrer em até 10 dias corridos após o desligamento, com homologação eSocial e multa por atraso.",
@@ -170,7 +170,7 @@ export const BLOG_ARTICLES = [
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77"
         ],
         "publishedAt": "2026-10-07T18:00:15.791+00:00",
-        "updatedAt": "2026-11-06T18:48:03.553Z",
+        "updatedAt": "2026-11-10T15:25:12.677Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "As perguntas comportamentais em entrevistas de emprego avaliam resolução de conflitos, resiliência sob pressão e histórico de entregas. Estruture sua resposta aplicando o método STAR (Situação, Tarefa, Ação e Resultado), demonstrando competências práticas com métricas objetivas, aprendizados adquiridos e foco consistente em soluções que impactaram a empresa.",
@@ -230,7 +230,7 @@ export const BLOG_ARTICLES = [
           "noticia-entrevistas-video-ia-processos-seletivos"
         ],
         "publishedAt": "2026-10-05T11:50:48.262+00:00",
-        "updatedAt": "2026-11-06T18:57:38.587Z",
+        "updatedAt": "2026-11-10T15:25:12.677Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Os dados indicam que a IA não substitui empregos em massa, mas transforma funções: tarefas repetitivas são automatizadas enquanto cresce a demanda por habilidades digitais, socioemocionais e de supervisão de sistemas. A preparação exige requalificação contínua, domínio de ferramentas como ATS e Gupy e adaptação às exigências da CLT e do MTE.",
@@ -536,7 +536,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-10-16T15:47:03.279+00:00",
-        "updatedAt": "2026-11-06T18:58:34.733Z",
+        "updatedAt": "2026-11-10T15:25:12.677Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A melhor alternativa ao Canva para currículo compatível com ATS é utilizar um gerador focado em legibilidade de máquina, como o Applin. Enquanto o Canva prioriza estética visual com caixas flutuantes e múltiplas colunas que fragmentam a leitura da Gupy, um modelo ATS utiliza coluna única linear, cabeçalhos padronizados e texto vetorial pesquisável em PDF.",
@@ -665,7 +665,7 @@ export const BLOG_ARTICLES = [
           "alternativa-ao-canva-para-curriculo-ats"
         ],
         "publishedAt": "2026-07-23T00:00:00+00:00",
-        "updatedAt": "2026-11-06T18:58:33.840Z",
+        "updatedAt": "2026-11-10T15:25:12.677Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Currículo ATS é um currículo escrito e formatado para ser lido com clareza por sistemas de recrutamento. A base é usar estrutura simples, termos compatíveis com a vaga e informações profissionais verdadeiras, sem esconder palavras-chave ou inventar experiências.",
@@ -815,7 +815,7 @@ export const BLOG_ARTICLES = [
           "mechanic-maintenance-technician-resume"
         ],
         "publishedAt": "2026-11-04T18:07:14.554Z",
-        "updatedAt": "2026-11-06T19:28:54.993Z",
+        "updatedAt": "2026-11-10T15:33:23.246Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para auxiliar de manutenção predial deve comprovar atuação polivalente em elétrica básica, hidráulica, pintura e pequenos reparos civis. Especifique ferramentas dominadas, conformidade com normas regulamentadoras (NR-10 e NR-35) e capacidade de atendimento ágil a ordens de serviço preventivas e corretivas em condomínios, indústrias ou edifícios comerciais.",
@@ -1573,7 +1573,7 @@ export const BLOG_ARTICLES = [
           "electrician-resume"
         ],
         "publishedAt": "2026-11-04T18:16:47.553Z",
-        "updatedAt": "2026-11-06T19:28:51.203Z",
+        "updatedAt": "2026-11-10T15:33:23.246Z",
         "readingTime": "14 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para zelador predial deve comprovar domínio prático da manutenção preventiva (hidráulica, elétrica e barriletes), conformidade com normas técnicas (NR-10 e NR-35) e capacidade de liderança operacional da equipe de portaria e limpeza. Destaque o porte dos condomínios atendidos (número de torres e unidades), certificações técnicas e rotinas de fiscalização de fornecedores terceirizados.",
@@ -1692,7 +1692,7 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-04T18:25:59.660Z",
-        "updatedAt": "2026-11-06T17:33:59.217Z",
+        "updatedAt": "2026-11-10T15:36:26.990Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para auxiliar de logística e estoque deve comprovar experiência prática com coletores de radiofrequência (RF), operação de sistemas WMS (Warehouse Management System), conferência de notas fiscais e separação de pedidos (picking) com baixa taxa de avarias. Para o profissional maduro (45+), destaque a pontualidade britânica, disciplina operacional, rigor em inventários cíclicos e disponibilidade para turnos em centros de distribuição.",
@@ -1749,6 +1749,117 @@ export const BLOG_ARTICLES = [
     }
   },
   {
+    "articleId": "curriculo-para-auxiliar-de-limpeza",
+    "translations": {
+      "pt-BR": {
+        "slug": "curriculo-para-auxiliar-de-limpeza",
+        "primaryTopicId": "profissoes-oficios",
+        "status": "published",
+        "title": "Currículo para Auxiliar de Limpeza: Modelo Pronto em 5 Passos",
+        "seoTitle": "Currículo para Auxiliar de Limpeza: Modelo Pronto em 5 Passos 2026",
+        "type": "guide",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Equipamento profissional de lavagem de pisos e conservação predial em corredor comercial",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-auxiliar-de-limpeza/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-auxiliar-de-limpeza/cover-square.webp"
+        },
+        "description": "Modelo pronto de currículo para auxiliar de limpeza em Word e PDF. Exemplos para condomínio, hospital e comércio com rotinas, diluição e EPIs.",
+        "excerpt": "Guia prático com modelos prontos de currículo para auxiliar de limpeza, rotinas de higienização, diluição de químicos, EPIs e dicas para passar na triagem.",
+        "category": "Profissões e ofícios",
+        "cluster": "profissoes-oficios",
+        "searchIntent": "practical",
+        "primaryQuestion": "Como montar um currículo para auxiliar de limpeza que passe na triagem de empresas e prestadoras de serviços?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "Currículo para Auxiliar de Limpeza: Modelo Pronto em 5 Passos",
+          "secondaryKeywords": [],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [
+          "general-services-resume",
+          "doorman-access-controller-resume",
+          "building-maintenance-assistant-resume",
+          "self-employed-resume",
+          "send-resume-by-whatsapp"
+        ],
+        "publishedAt": "2026-11-10T17:21:12.061Z",
+        "updatedAt": "2026-11-10T17:21:12.061Z",
+        "readingTime": "12 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "Para passar na triagem de auxiliar de limpeza, organize seu currículo em uma única página destacando ambientes atendidos (escritórios, condomínios ou clínicas), técnicas de desinfecção, diluição correta de produtos químicos e uso de EPIs. Evite termos genéricos como \"dedicado\" e comprove sua pontualidade através de rotinas e referências de confiança.",
+        "tags": [
+          "curriculo-auxiliar-limpeza",
+          "profissoes-oficios",
+          "curriculo-pronto",
+          "limpeza-conservacao",
+          "servicos-gerais",
+          "trabalho-operacional"
+        ],
+        "keyTakeaways": [
+          "Destaque equipamentos reais (mop líquido, lavadora de piso, enceradeira) e normas de segurança (NR-06 e NR-32) em vez de adjetivos genéricos.",
+          "Trabalhadores autônomos e diaristas devem formalizar seus atendimentos como prestação de serviços residenciais e comerciais com rotinas claras.",
+          "Apresente sempre o objetivo profissional com o cargo exato e a área de preferência para facilitar a leitura dos robôs ATS e encarregados.",
+          "Utilize a fórmula sintática de três partes para transformar tarefas comuns em comprovações técnicas de competência operacional."
+        ],
+        "faq": [
+          {
+            "answer": "Sim, com certeza. Empresas terceirizadas e comércios valorizam muito a prática de quem atuou como diarista, ajudante de obras ou na manutenção doméstica. O segredo é listar essas experiências na seção de histórico profissional detalhando os tipos de ambientes limpos (casas, pequenos escritórios, reformas pós-obra), o manuseio de produtos de higienização e o cumprimento rigoroso de horários.",
+            "question": "Quem nunca trabalhou com carteira assinada pode concorrer a vagas de auxiliar de limpeza?"
+          },
+          {
+            "answer": "O código oficial na Classificação Brasileira de Ocupações é o CBO 5143-20 (Faxineiro / Auxiliar de Limpeza) ou CBO 5143-10 (Auxiliar de Manutenção Predial). Você não precisa colocar o número do CBO no topo do currículo, mas deve usar a nomenclatura exata 'Auxiliar de Limpeza' ou 'Auxiliar de Limpeza Hospitalar' no campo de Objetivo para garantir correspondência com a vaga cadastrada no sistema.",
+            "question": "Qual é o CBO correto para colocar no currículo de auxiliar de limpeza?"
+          },
+          {
+            "answer": "Não é estritamente obrigatório por lei, mas ter cursos livres de biossegurança, NR-32 ou controle de infecção hospitalar coloca o candidato no topo da fila. Em clínicas e hospitais, saber descartar lixo infectante e conhecer as regras de desinfecção terminal e concorrente é o maior diferencial competitivo.",
+            "question": "É obrigatório ter curso profissionalizante para conseguir vaga de limpeza em hospital ou clínica?"
+          },
+          {
+            "answer": "Nunca coloque RG, CPF, número de carteira de trabalho ou certidões no currículo. Esses dados só devem ser entregues no momento da contratação após a aprovação formal. A foto só deve ser incluída se o anúncio da vaga exigir expressamente; fora disso, o padrão moderno brasileiro dispensa foto para proteger sua privacidade.",
+            "question": "Devo colocar fotos ou números de documentos como RG e CPF no currículo?"
+          }
+        ],
+        "sources": [
+          {
+            "accessedAt": "2026-11-10",
+            "isPrimary": true,
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Classificação Brasileira de Ocupações (CBO 5143-20 - Trabalhadores nos serviços de manutenção de edifícios e limpeza)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo"
+          },
+          {
+            "accessedAt": "2026-11-10",
+            "isPrimary": true,
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Norma Regulamentadora NR-06 — Equipamentos de Proteção Individual (EPI)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadoras/normas-regulamentadoras-vigentes/norma-regulamentadora-no-6-nr-6"
+          },
+          {
+            "accessedAt": "2026-11-10",
+            "isPrimary": false,
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Norma Regulamentadora NR-32 — Segurança e Saúde no Trabalho em Serviços de Saúde",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadoras/normas-regulamentadoras-vigentes/norma-regulamentadora-no-32-nr-32"
+          },
+          {
+            "accessedAt": "2026-11-10",
+            "isPrimary": false,
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Consolidação das Leis do Trabalho (CLT) — Artigo 456-A sobre Vestimentas e Proteção",
+            "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm"
+          }
+        ]
+      }
+    }
+  },
+  {
     "articleId": "curriculo-recepcionista-hospitalar-clinica",
     "translations": {
       "pt-BR": {
@@ -1787,7 +1898,7 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-04T18:24:25.124Z",
-        "updatedAt": "2026-11-06T17:36:23.722Z",
+        "updatedAt": "2026-11-10T15:33:23.246Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para recepcionista hospitalar e de clínica médica deve comprovar domínio prático de sistemas de prontuário eletrônico (como MV Soul e Tasy), agilidade no faturamento de guias TISS/TUSS de convênios médicos e excelência em acolhimento humanizado. Destaque estabilidade emocional, discrição no tratamento de dados sensíveis sob a LGPD e experiência na gestão de fluxos de pronto atendimento ou consultas eletivas com foco em zero glosas.",
@@ -2004,7 +2115,7 @@ export const BLOG_ARTICLES = [
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T18:00:04.461+00:00",
-        "updatedAt": "2026-11-06T18:57:29.028Z",
+        "updatedAt": "2026-11-10T15:34:32.116Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para encontrar emprego rápido em 2026, otimize seu currículo para sistemas ATS, diversifique canais de candidatura, prepare-se para entrevistas, ative sua rede de contatos e entenda seus direitos trabalhistas. Um plano de ação com metas diárias e prazos realistas acelera a recolocação.",
@@ -2379,7 +2490,7 @@ export const BLOG_ARTICLES = [
           "mechanic-maintenance-technician-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T17:34:22.792Z",
+        "updatedAt": "2026-11-10T15:33:23.246Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo eficaz para cuidador de idosos e acompanhante hospitalar deve destacar o domínio de Atividades da Vida Diária (AVDs), monitoramento de sinais vitais, prevenção de quedas e lesões por pressão (LPP), e rigor no cumprimento de prescrições médicas. Apresente cursos de capacitação (mínimo 160 horas), histórico de escalas (12x36 ou diurno) e postura ética, transmitindo confiabilidade técnica e estabilidade emocional para famílias e instituições de saúde.",
@@ -2768,7 +2879,7 @@ export const BLOG_ARTICLES = [
           "como-preencher-perfil-na-gupy-para-passar-nos-testes"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T18:58:34.346Z",
+        "updatedAt": "2026-11-10T15:25:12.677Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para melhorar sua compatibilidade com a vaga na Gupy, mantenha o perfil completo, use o mesmo idioma da vaga, descreva experiências com ferramentas e resultados, prefira estrutura simples e revise o arquivo importado. A Gupy organiza perfis por compatibilidade, mas a decisão final continua com pessoas recrutadoras.",
@@ -3652,7 +3763,7 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-03T14:34:40.524Z",
-        "updatedAt": "2026-11-06T18:58:34.989Z",
+        "updatedAt": "2026-11-10T15:33:23.246Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar resultados no currículo sem números, substitua porcentagens por cinco provas de valor prático: redução de retrabalho, padronização de rotinas, continuidade do trabalho, elogios formais e solução de problemas do dia a dia. Estruture cada linha de experiência com verbo de ação claro, o método aplicado e a evidência concreta do resultado alcançado.",
@@ -3967,7 +4078,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-11-04T18:19:11.816Z",
-        "updatedAt": "2026-11-06T19:28:43.343Z",
+        "updatedAt": "2026-11-10T15:34:31.455Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para vigilante e profissional de segurança patrimonial deve destacar a regularidade do Curso de Formação de Vigilante (CFV) e a data da última reciclagem bienal registrada na Polícia Federal. Informe a posse da Carteira Nacional de Vigilante (CNV) ativa, cursos de extensão, domínio de CFTV e controle rigoroso de sinistros sem desvio de conduta.",
@@ -4178,7 +4289,7 @@ export const BLOG_ARTICLES = [
           "return-to-work-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T16:45:00.982Z",
+        "updatedAt": "2026-11-10T15:27:00.667Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar trabalho autônomo e bicos no currículo de forma profissional, registre a atividade na seção de Experiência Profissional identificando o cargo autônomo, período e rotinas reais. Detalhe tipos de clientes atendidos e ferramentas utilizadas, demonstrando responsabilidade prática sem forçar um vínculo formal de emprego.",
@@ -4334,7 +4445,7 @@ export const BLOG_ARTICLES = [
           "describe-actual-job-duties"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T16:43:54.822Z",
+        "updatedAt": "2026-11-10T15:33:23.246Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",

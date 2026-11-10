@@ -12,6 +12,7 @@ import {
   getBlogAuthors,
   getBlogPostsByAuthor,
   getPublishedBlogPosts,
+  RSS_FEED_ALTERNATE_TYPES,
   type BlogPost,
 } from "@/lib/seo/blog";
 import { resolveAuthorEntity, EDITORIAL_AUTHORS, getAuthorAbsoluteImageUrl } from "@/lib/editorial/authors";
@@ -90,7 +91,10 @@ export async function generateMetadata({
     metadataBase: new URL(BLOG_SITE_URL),
     title,
     description,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      types: RSS_FEED_ALTERNATE_TYPES,
+    },
     robots: buildIndexableRobots(canIndex),
     openGraph: {
       title,

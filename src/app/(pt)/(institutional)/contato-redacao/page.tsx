@@ -8,7 +8,12 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://applin.com.br'),
   title: 'Contato da Redação | Applin',
   description: 'Canal oficial de atendimento editorial da Applin para assessorias de imprensa, órgãos públicos, fontes e leitores.',
-  alternates: { canonical: 'https://applin.com.br/contato-redacao' },
+  alternates: {
+    canonical: 'https://applin.com.br/contato-redacao',
+    types: {
+      'application/rss+xml': 'https://applin.com.br/feed.xml',
+    },
+  },
   openGraph: {
     title: 'Contato da Redação | Applin',
     description: 'Canal oficial de atendimento editorial da Applin para assessorias de imprensa, órgãos públicos, fontes e leitores.',

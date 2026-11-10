@@ -31,7 +31,12 @@ export async function generateMetadata({
       title: "Buscar no Applin | Portal de Carreira e Empregabilidade",
       description:
         "Busque artigos, notícias e guias sobre currículo, carreira, emprego e empregabilidade no Applin.",
-      alternates: { canonical: `${SITE_URL}/busca` },
+      alternates: {
+        canonical: `${SITE_URL}/busca`,
+        types: {
+          "application/rss+xml": `${SITE_URL}/feed.xml`,
+        },
+      },
       robots: { index: false, follow: true },
     };
   }
@@ -40,7 +45,12 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     title: `Busca: "${query}" | Applin`,
     description: `Resultados da busca por "${query}" em artigos, notícias e guias do Applin.`,
-    alternates: { canonical: `${SITE_URL}/busca` },
+    alternates: {
+      canonical: `${SITE_URL}/busca`,
+      types: {
+        "application/rss+xml": `${SITE_URL}/feed.xml`,
+      },
+    },
     robots: { index: false, follow: true },
   };
 }
