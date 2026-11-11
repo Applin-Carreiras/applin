@@ -2840,8 +2840,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-servicos-gerais",
         "primaryTopicId": "curriculo-para-servicos-gerais",
         "status": "published",
-        "title": "Currículo para Serviços Gerais: Modelo Pronto para Copiar",
-        "seoTitle": "Currículo para Serviços Gerais: Modelo Pronto para Copiar",
+        "title": "Currículo para Serviços Gerais: 3 Modelos Prontos e CBO",
+        "seoTitle": "Currículo para Serviços Gerais: 3 Modelos Prontos e CBO",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JYwAAuHoSqQA/c6CWseV04E9v0XOMHKcNgLXeHVmB5r+mVlBQAAA",
@@ -2852,8 +2852,8 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cleaning_of_a_floor_in_company_Vietnam.jpg"
         },
-        "description": "Copie modelos de currículo para serviços gerais e limpeza com códigos CBO. Exemplos de rotinas, trabalho informal sem carteira e frases prontas para ATS.",
-        "excerpt": "Modelos prontos de currículo para serviços gerais e auxiliar de limpeza em PDF com códigos CBO oficiais, rotinas reais e exemplos para quem trabalhou sem carteira assinada.",
+        "description": "Modelos prontos de currículo para serviços gerais e limpeza com códigos CBO oficiais. Exemplos para copiar, rotinas de trabalho e dicas para passar no ATS.",
+        "excerpt": "3 modelos prontos de currículo para serviços gerais com códigos CBO oficiais, exemplos de rotinas operacionais e guia prático para aprovação no ATS.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
         "searchIntent": "informational",
@@ -2887,7 +2887,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-11T15:27:25.277Z",
+        "updatedAt": "2026-11-11T18:41:36.347Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais com a nomenclatura formal da CBO (MTE) e salve o documento em formato PDF em coluna única para garantir leitura imediata por quem está contratando.",
@@ -2904,7 +2904,7 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "A Classificação Brasileira de Ocupações (MTE) não possui o termo genérico faz-tudo, mas classifica as funções operacionais por especialidade: CBO 5143-25 para Trabalhador de Manutenção de Edificações / Auxiliar de Serviços Gerais, CBO 5143-20 para Faxineiro e Auxiliar de Limpeza, e CBO 7170-20 para Servente de Obras. No currículo, informe a nomenclatura formal das rotinas que você mais executava para facilitar a triagem nos sistemas de recrutamento.",
+            "answer": "A Classificação Brasileira de Ocupações (MTE) prevê códigos específicos para cada atividade de serviços gerais: CBO 5143-25 para Trabalhador de Manutenção de Edificações / Auxiliar de Serviços Gerais, CBO 5143-20 para Faxineiro / Auxiliar de Limpeza e Conservação, CBO 5142-25 para Trabalhador de Conservação de Vias e CBO 5143-10 para Auxiliar de Manutenção Predial. No currículo, mencione o CBO exato para garantir pontuação máxima nos filtros do ATS.",
             "question": "Qual é o código CBO de Serviços Gerais para colocar no currículo?"
           },
           {
