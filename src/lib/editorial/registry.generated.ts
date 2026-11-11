@@ -4340,12 +4340,12 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Municipal_Market_of_S%C3%A3o_Paulo_city.jpg"
         },
-        "description": "Aprenda como colocar trabalho autônomo, bicos e MEI no currículo. Veja modelos prontos de frases e como passar na triagem de vagas formais sem vínculo CLT.",
-        "excerpt": "Aprenda a colocar trabalho autônomo, bicos e atuação por conta própria no currículo com modelos prontos e termos profissionais aceitos por sistemas ATS.",
+        "description": "Aprenda como colocar trabalho autônomo, bicos e experiência sem carteira assinada no currículo. Veja modelos com CBO, frases prontas e como passar no ATS.",
+        "excerpt": "Aprenda a colocar trabalho autônomo, bicos e experiência sem carteira assinada no currículo com modelos práticos, códigos CBO e termos aceitos por sistemas ATS.",
         "category": "Experiência profissional",
         "cluster": "experiencia-informal-autonomo",
         "searchIntent": "informational",
-        "primaryQuestion": "Como colocar trabalho autônomo no currículo de forma profissional?",
+        "primaryQuestion": "Como colocar trabalho autônomo e experiência sem carteira assinada no currículo?",
         "editorial": {
           "source": "internal",
           "priority": "B",
@@ -4358,7 +4358,11 @@ export const BLOG_ARTICLES = [
             "prestador de serviço currículo",
             "trabalho autônomo ATS",
             "objetivo profissional autônomo",
-            "como colocar trabalho informal no curriculo"
+            "como colocar trabalho informal no curriculo",
+            "como colocar experiencia sem carteira assinada no curriculo",
+            "como colocar trabalho sem registro no curriculo",
+            "trabalho informal curriculo",
+            "comprovar experiencia sem carteira"
           ],
           "contentRole": "satellite",
           "parentPillarId": "send-resume-by-whatsapp",
@@ -4375,10 +4379,10 @@ export const BLOG_ARTICLES = [
           "return-to-work-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-10T19:29:29.194Z",
+        "updatedAt": "2026-11-11T15:18:32.789Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para colocar trabalho autônomo e bicos no currículo de forma profissional, registre a atividade na seção de Experiência Profissional identificando o cargo autônomo, período e rotinas reais. Detalhe tipos de clientes atendidos e ferramentas utilizadas, demonstrando responsabilidade prática sem forçar um vínculo formal de emprego.",
+        "heroAnswer": "Para colocar trabalho autônomo, bicos e experiência sem carteira assinada no currículo, registre a atividade na seção de Experiência com a função real (ex: Prestador de Serviços, Diarista ou Eletricista Autônomo), indicando período e rotinas executadas. Detalhe volume de entregas, ferramentas dominadas e contatos para referências comerciais, demonstrando responsabilidade prática e transparência técnica sem simular vínculo CLT.",
         "tags": [
           "trabalho autônomo",
           "MEI no currículo",
@@ -4397,7 +4401,11 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Sim. A experiência prática autônoma é totalmente válida e deve ser informada em 'Experiência Profissional'. Use um título formal (ex: 'Eletricista Autônomo' ou 'Técnico de Manutenção Independente'), informe o período de atuação e descreva as principais atividades e tipos de clientes atendidos.",
+            "answer": "Registre a função na seção de Experiência Profissional com a ocupação real (ex: Auxiliar de Cozinha ou Prestador de Serviços Gerais), o período trabalhado e as responsabilidades executadas. No campo da empresa, identifique como Atuação Sem Vínculo Empregatício ou Prestação de Serviços Particulares. Jamais simule registro CLT; destaque seu volume de entregas, pontualidade e forneça contatos de clientes que confirmem seu bom desempenho.",
+            "question": "Como colocar experiência sem carteira assinada no currículo?"
+          },
+          {
+            "answer": "Sim. A experiência prática autônoma é totalmente válida e deve ser informada em Experiência Profissional. Use um título formal (ex: Eletricista Autônomo ou Técnico de Manutenção Independente), informe o período de atuação e descreva as principais atividades e tipos de clientes atendidos.",
             "question": "Posso colocar trabalho autônomo na seção de experiência profissional?"
           },
           {
@@ -4405,16 +4413,16 @@ export const BLOG_ARTICLES = [
             "question": "Preciso ter MEI ou CNPJ para colocar trabalho autônomo no currículo?"
           },
           {
-            "answer": "Para passar pelo leitor do ATS, preencha o campo de empresa com termos claros como 'Prestador de Serviço Autônomo' ou 'Atuação Autônoma'. No cargo, use a nomenclatura exata da vaga concorrida para garantir correspondência no filtro automático.",
-            "question": "Como o robô ATS da Gupy lê a experiência autônoma?"
+            "answer": "Para passar pelo leitor do ATS, preencha o campo de empresa com termos claros como Prestador de Serviço Autônomo ou Atuação Autônoma. No cargo, use a nomenclatura formal exata da vaga concorrida para garantir correspondência no filtro automático de palavras-chave.",
+            "question": "Como o robô ATS da Gupy lê a experiência autônoma e informal?"
           },
           {
-            "answer": "Agrupe serviços esporádicos sob uma ocupação profissional estruturada, como 'Prestação de Serviços Operacionais Autônomos' ou 'Apoio Comercial Independente', informando os meses ou anos de atuação e as rotinas desempenhadas.",
+            "answer": "Agrupe serviços esporádicos sob uma ocupação profissional estruturada, como Prestação de Serviços Operacionais Autônomos ou Apoio Comercial Independente, informando os meses ou anos de atuação e as rotinas desempenhadas.",
             "question": "Como colocar bicos no currículo sem parecer desorganizado?"
           },
           {
-            "answer": "Apresente referências de clientes habituais que autorizaram contato, fotos do serviço realizado quando cabível, recibos ou explique com riqueza de detalhes técnicos o método e as ferramentas que você utilizava no dia a dia.",
-            "question": "Como comprovar trabalho autônomo durante a entrevista?"
+            "answer": "Apresente referências de clientes habituais que autorizaram contato telefônico, fotos dos serviços concluídos quando cabível (como reformas, marcenaria ou elétrica), recibos simples de pagamento autônomo (RPA) ou explique com detalhes técnicos as ferramentas e rotinas que você dominava.",
+            "question": "Como comprovar trabalho autônomo ou informal durante a entrevista?"
           }
         ],
         "sources": [
