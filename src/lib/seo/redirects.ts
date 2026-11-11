@@ -28,6 +28,11 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/servicos/retorno", destination: "/", statusCode: 301, basePath: false },
   { source: "/reembolso", destination: "/termos", statusCode: 301, basePath: false },
   { source: "/recursos-gratuitos", destination: "/", statusCode: 301 },
+  { source: "/curriculos", destination: "/", statusCode: 301 },
+  { source: "/curriculos/login", destination: "/", statusCode: 301 },
+  { source: "/curriculos/cadastro", destination: "/", statusCode: 301 },
+  { source: "/curriculo-ats-gupy", destination: "/blog/como-passar-na-gupy-dicas-curriculo", statusCode: 301 },
+  { source: "/curriculo-transicao-de-carreira", destination: "/blog/curriculo-para-transicao-de-carreira", statusCode: 301 },
   // Consolidação editorial: /blog, /artigo e /artigos unificados na Home (/)
   { source: "/blog", destination: "/", statusCode: 301 },
   { source: "/artigo", destination: "/", statusCode: 301 },

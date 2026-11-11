@@ -115,7 +115,7 @@ function createGoneResponse(): NextResponse {
     <div class="badge">HTTP 410 — Gone</div>
     <h1>Publicação Descontinuada</h1>
     <p>Este conteúdo foi arquivado e removido permanentemente do acervo editorial do Applin em conformidade com as diretrizes editoriais do portal.</p>
-    <a href="/blog">Explorar Guias do Blog</a>
+    <a href="/">Explorar Guias do Applin</a>
   </div>
 </body>
 </html>`;

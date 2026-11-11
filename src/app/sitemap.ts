@@ -24,11 +24,11 @@ const siteUrl = "https://applin.com.br";
 export const STATIC_PAGE_LAST_MODIFIED: Record<string, string> = {
   "/politica-editorial": "2026-10-21T00:00:00.000Z",
   "/politica-de-correcoes": "2026-09-24T00:00:00.000Z",
-  "/quem-somos": "2026-10-15T00:00:00.000Z",
+  "/quem-somos": "2026-11-11T00:00:00.000Z",
   "/contato-redacao": "2026-10-15T00:00:00.000Z",
-  "/ajuda": "2026-10-01T00:00:00.000Z",
-  "/termos": "2026-04-28T00:00:00.000Z",
-  "/privacidade": "2026-04-28T00:00:00.000Z",
+  "/ajuda": "2026-11-11T00:00:00.000Z",
+  "/termos": "2026-11-11T00:00:00.000Z",
+  "/privacidade": "2026-11-11T00:00:00.000Z",
 };
 
 export const staticRoutes = [

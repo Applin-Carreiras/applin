@@ -10,7 +10,7 @@ export const blogArticleOpenGraphImageSize = {
 const fallbackText = {
   "pt-BR": {
     title: "Applin",
-    subtitle: "Currículo com IA e Score ATS",
+    subtitle: "Guias Práticos de Currículo e Emprego",
   },
 } as const satisfies Record<BlogLocale, { title: string; subtitle: string }>;
 

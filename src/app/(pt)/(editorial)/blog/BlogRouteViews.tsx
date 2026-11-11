@@ -19,7 +19,7 @@ const ogImage = {
   url: `${BLOG_SITE_URL}/opengraph-image`,
   width: 1200,
   height: 630,
-  alt: "Applin - Currículo com IA e Score ATS",
+  alt: "Applin — Blog Editorial de Carreira e Currículo ATS",
 };
 
 const hubMetadata = {
