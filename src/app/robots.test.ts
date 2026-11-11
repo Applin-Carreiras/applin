@@ -21,4 +21,27 @@ describe("Robots.txt Rules (robots.ts)", () => {
     expect(disallowList).toContain("/v1/");
     expect(disallowList).toContain("/drafts/");
   });
+
+  it("explicitly allows AI search and crawler bots for GEO readiness", () => {
+    const config = robots();
+    const rulesList = Array.isArray(config.rules) ? config.rules : [config.rules];
+    const aiRule = rulesList.find(
+      (r) => Array.isArray(r.userAgent) && r.userAgent.includes("OAI-SearchBot")
+    );
+
+    expect(aiRule).toBeDefined();
+    expect(aiRule?.allow).toBe("/");
+    expect(aiRule?.userAgent).toEqual(
+      expect.arrayContaining([
+        "Googlebot",
+        "Bingbot",
+        "OAI-SearchBot",
+        "GPTBot",
+        "PerplexityBot",
+        "ClaudeBot",
+        "Claude-SearchBot",
+        "Claude-User",
+      ])
+    );
+  });
 });
