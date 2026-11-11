@@ -374,8 +374,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-com-ia",
         "primaryTopicId": "curriculo-com-ia",
         "status": "published",
-        "title": "Criar Currículo com IA: 5 Prompts Prontos para o ATS",
-        "seoTitle": "Criar Currículo com IA: 5 Prompts Prontos para o ATS",
+        "title": "Currículo com IA: 5 Prompts para Passar na Gupy e ATS",
+        "seoTitle": "Currículo com IA: 5 Prompts para Passar na Gupy e ATS",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAkABUB8JQBOgBu1wCsVMkAAAP7Qvi5zoZyiC0uFzSvC5mL/7krv/FYrMD33iib3iHmbpWqvgAAA",
@@ -386,8 +386,8 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Hand-laptop-notebook-typing_(23698140194).jpg"
         },
-        "description": "Descubra qual a melhor IA para fazer currículo e passar no ATS. Comparativo direto entre ChatGPT, Claude e Gemini com dicas práticas e modelos.",
-        "excerpt": "Guia prático e comparativo direto entre ChatGPT, Claude e Gemini para elaborar currículos aprovados em triagens ATS sem alucinações ou vazamento de dados.",
+        "description": "Aprenda a criar currículo com IA para passar na triagem da Gupy e robôs ATS. 5 prompts prontos, regras anti-alucinação, proteção LGPD e modelos práticos.",
+        "excerpt": "Aprenda como usar inteligência artificial (ChatGPT, Claude e Gemini) para criar currículos aprovados na Gupy e no ATS com 5 prompts prontos e seguros.",
         "category": "Otimização & IA",
         "cluster": "palavras-chave",
         "searchIntent": "practical",
@@ -418,7 +418,7 @@ export const BLOG_ARTICLES = [
           "palavras-chave-mais-buscadas-para-curriculo-administrativo"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T16:44:47.030Z",
+        "updatedAt": "2026-11-11T20:14:29.412Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A melhor IA para fazer currículo depende da prioridade: o Claude 3.5 Sonnet oferece a redação mais natural e sem exageros para organizar conquistas profissionais; o ChatGPT (GPT-4o) destaca-se em analisar os requisitos da vaga; e o Google Gemini é ágil no cruzamento de dados com o mercado de trabalho. Para aprovação nos computadores de seleção das empresas (como Gupy e Workday), nunca use a IA para gerar o arquivo final: use-a para organizar suas ideias e monte o documento em editores tradicionais (como Google Docs ou Word) em formato limpo de coluna única.",
@@ -437,7 +437,7 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Para organizar e melhorar as frases com vocabulário natural e sem exageros, o Claude 3.5 Sonnet é uma excelente alternativa. Para analisar o anúncio da vaga e separar as palavras importantes, o ChatGPT apresenta ótimo desempenho. Porém, nenhuma inteligência artificial deve montar o seu arquivo final: os programas de seleção de empresas exigem texto limpo em coluna única, montado preferencialmente no Word ou Google Docs e salvo em PDF.",
+            "answer": "Para passar na triagem da Gupy e outros sistemas ATS, use o ChatGPT ou Claude para analisar os requisitos do anúncio e identificar palavras-chave obrigatórias. Depois, insira esses termos no contexto real de suas experiências passadas e monte o documento em formato simples de coluna única no Word ou Google Docs, salvando em PDF com texto selecionável.",
             "question": "Qual a melhor IA para fazer currículo e passar na triagem ATS?"
           },
           {
