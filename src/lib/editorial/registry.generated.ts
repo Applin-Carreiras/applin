@@ -1697,7 +1697,7 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-04T18:25:59.660Z",
-        "updatedAt": "2026-11-10T15:36:26.990Z",
+        "updatedAt": "2026-11-11T17:26:03.975Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para auxiliar de logística e estoque deve comprovar experiência prática com coletores de radiofrequência (RF), operação de sistemas WMS (Warehouse Management System), conferência de notas fiscais e separação de pedidos (picking) com baixa taxa de avarias. Para o profissional maduro (45+), destaque a pontualidade britânica, disciplina operacional, rigor em inventários cíclicos e disponibilidade para turnos em centros de distribuição.",
@@ -1795,7 +1795,7 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-11-10T17:21:12.061Z",
-        "updatedAt": "2026-11-10T19:19:51.338Z",
+        "updatedAt": "2026-11-11T17:25:41.039Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para passar na triagem de auxiliar de limpeza, organize seu currículo em uma única página destacando ambientes atendidos (escritórios, condomínios ou clínicas), técnicas de desinfecção, diluição correta de produtos químicos e uso de EPIs. Evite termos genéricos como \"dedicado\" e comprove sua pontualidade através de rotinas e referências de confiança.",
@@ -2270,7 +2270,9 @@ export const BLOG_ARTICLES = [
           "targetMarket": "BR"
         },
         "commercialTarget": "/",
-        "recommendedOn": [],
+        "recommendedOn": [
+          "/"
+        ],
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
           "general-services-resume",
@@ -2278,7 +2280,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-10T19:28:31.112Z",
+        "updatedAt": "2026-11-11T17:25:52.666Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para porteiro deve destacar o controle de acesso de moradores e visitantes, operação de sistemas de CFTV, registro de correspondências e disciplina em escalas de revezamento. Ao estruturar seu documento, diferencie claramente a portaria da vigilância armada e salve o arquivo em PDF para envio ágil no recrutamento.",
