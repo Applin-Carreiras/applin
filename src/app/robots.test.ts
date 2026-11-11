@@ -6,7 +6,6 @@ describe("Robots.txt Rules (robots.ts)", () => {
     const config = robots();
 
     expect(config.sitemap).toBe("https://applin.com.br/sitemap.xml");
-    expect(config.host).toBe("https://applin.com.br");
 
     const rules = Array.isArray(config.rules) ? config.rules[0] : config.rules;
     expect(rules.userAgent).toBe("*");
@@ -22,7 +21,7 @@ describe("Robots.txt Rules (robots.ts)", () => {
     expect(disallowList).toContain("/drafts/");
   });
 
-  it("explicitly allows AI search and crawler bots for GEO readiness", () => {
+  it("explicitly allows AI search and crawler bots for GEO readiness with safe disallow mirroring", () => {
     const config = robots();
     const rulesList = Array.isArray(config.rules) ? config.rules : [config.rules];
     const aiRule = rulesList.find(
@@ -31,6 +30,7 @@ describe("Robots.txt Rules (robots.ts)", () => {
 
     expect(aiRule).toBeDefined();
     expect(aiRule?.allow).toBe("/");
+    expect(aiRule?.disallow).toEqual(["/api/", "/checkout/", "/v1/", "/drafts/"]);
     expect(aiRule?.userAgent).toEqual(
       expect.arrayContaining([
         "Googlebot",

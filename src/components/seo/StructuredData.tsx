@@ -12,8 +12,7 @@ function toAbsoluteUrl(pathOrUrl?: string): string | undefined {
   return `${SITE_URL}${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`;
 }
 
-const socialProfiles = [
-  "https://www.linkedin.com/in/genildoburgos/",
+const applinSocialProfiles = [
   "https://www.instagram.com/applin.ia/",
   "https://www.tiktok.com/@applin.ia",
   "https://www.youtube.com/@applin_ia",
@@ -38,8 +37,21 @@ function buildApplinOrganization() {
     "@id": `${SITE_URL}/#organization`,
     name: "Applin",
     url: SITE_URL,
+    description: SITE_DESCRIPTION,
+    publishingPrinciples: `${SITE_URL}/politica-editorial`,
+    founder: {
+      "@type": "Person",
+      "@id": `${SITE_URL}/autor/genildo-burgos#person`,
+      name: "Genildo Burgos",
+      url: `${SITE_URL}/autor/genildo-burgos`,
+      jobTitle: "Fundador e Editor",
+      sameAs: [
+        "https://www.linkedin.com/in/genildo-burgos/",
+        "https://github.com/genildoburgos",
+      ],
+    },
     logo: { "@type": "ImageObject", url: LOGO_URL },
-    sameAs: socialProfiles,
+    sameAs: applinSocialProfiles,
   };
 }
 
