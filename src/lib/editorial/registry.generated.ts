@@ -1192,8 +1192,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-colocar-cnh-no-curriculo",
         "primaryTopicId": "como-colocar-cnh-no-curriculo",
         "status": "published",
-        "title": "Como Colocar CNH no Currículo: 3 Posições Certas e EAR",
-        "seoTitle": "Como Colocar CNH no Currículo: 3 Posições Certas e EAR",
+        "title": "Onde Colocar CNH no Currículo: 3 Posições Certas e EAR",
+        "seoTitle": "Onde Colocar CNH no Currículo: 3 Posições Certas e EAR",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAQCdASoQAAkABUB8JZQAAZI7RQAA/rfmPXwB9I97oCd+ugFe92bJNhY8jOTlejzpRF6lSmTEPA9g1k1xwa7nLuILhUmkcQrgejhwAAA=",
@@ -1204,22 +1204,22 @@ export const BLOG_ARTICLES = [
           "provider": "Agência Brasil",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Novacnh2006.jpg"
         },
-        "description": "Saiba como colocar CNH no currículo com tabela comparativa de categorias C, D e E, regras de EAR, exigências de exame toxicológico e normas NR-10 e NR-35.",
-        "excerpt": "Veja onde e como colocar CNH no currículo, tabela de categorias C, D e E, regras de EAR e reciclagens obrigatórias das normas NR-10 e NR-35.",
+        "description": "Descubra onde colocar CNH no currículo: regras para cabeçalho, rodapé ou omitir, categoria correta, anotação EAR, veículo próprio e segurança LGPD.",
+        "excerpt": "Veja onde colocar CNH no currículo com 3 regras de posicionamento (topo vs rodapé vs omitir), anotação EAR, veículo próprio e regras de LGPD.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
         "searchIntent": "informational",
-        "primaryQuestion": "Como colocar CNH no currículo?",
+        "primaryQuestion": "Onde colocar CNH no currículo?",
         "editorial": {
           "source": "internal",
           "priority": "A",
-          "primaryKeyword": "como colocar cnh no curriculo",
+          "primaryKeyword": "onde colocar cnh no curriculo",
           "secondaryKeywords": [
+            "como colocar cnh no curriculo",
             "cnh no curriculo",
-            "onde colocar cnh no curriculo",
             "categoria cnh curriculo",
             "cnh ear no curriculo",
-            "curriculo motorista cnh"
+            "cnh no topo ou rodape"
           ],
           "contentRole": "pillar",
           "targetMarket": "BR"
@@ -1236,14 +1236,14 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-10-15T14:00:00+00:00",
-        "updatedAt": "2026-11-06T18:47:51.676Z",
+        "updatedAt": "2026-11-11T17:05:40.995Z",
         "readingTime": "7 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Para colocar a CNH no currículo de forma estratégica, informe sua categoria e anotações como EAR no cabeçalho quando dirigir for o requisito principal da vaga. Para funções onde a condução é secundária, posicione a habilitação em Informações Adicionais, acompanhada de cursos do Contran e reciclagens válidas de NR-10 e NR-35.",
+        "heroAnswer": "Para saber onde colocar a CNH no currículo, siga três regras diretas: 1) Posicione no Cabeçalho (topo) quando dirigir for o requisito principal da função (motorista, entregador, técnico volante); 2) Posicione em Informações Adicionais (rodapé) quando a condução for secundária ou opcional (vendas, administrativo); 3) Omita se a vaga for interna sem deslocamento. Informe apenas a categoria (A, B, C, D ou E), anotação EAR se remunerado e disponibilidade de veículo próprio, nunca inserindo o número do registro por segurança LGPD.",
         "tags": [
           "cnh no curriculo",
+          "onde colocar cnh no curriculo",
           "categoria cnh",
-          "habilitacao curriculo",
           "ear no curriculo",
           "curriculo motorista"
         ],
@@ -1256,23 +1256,19 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Se a vaga exige direção como atividade principal (motorista, entregador), coloque a categoria da CNH logo abaixo do telefone e e-mail no cabeçalho ou no resumo profissional. Se for apenas um diferencial secundário, informe na seção de Informações Adicionais.",
-            "question": "Como colocar CNH no currículo de forma correta?"
+            "answer": "Coloque no cabeçalho (topo do currículo) se a vaga exigir direção como atividade principal (motoristas, motoboys, técnicos volantes). Se for um requisito secundário ou diferencial, coloque em Informações Adicionais (no final do currículo). Se o cargo for 100% interno de escritório, você pode omitir a CNH.",
+            "question": "Onde colocar CNH no currículo?"
           },
           {
-            "answer": "Informe a categoria exata no cabeçalho ou resumo profissional acompanhada da sigla EAR e dos cursos do Contran, como MOPP ou Transporte Coletivo: por exemplo, 'CNH Categoria D com EAR e Curso de Passageiros atualizado'.",
-            "question": "Como colocar CNH C, D ou E no currículo?"
+            "answer": "Não. Por segurança e conformidade com a LGPD, nunca insira o número de registro da CNH, código de segurança ou CPF no currículo. Esses dados devem ser entregues apenas na fase final de contratação com o RH.",
+            "question": "Preciso colocar o número da CNH no currículo?"
           },
           {
-            "answer": "EAR significa Exerce Atividade Remunerada. Trata-se de uma anotação obrigatória para quem presta serviços remunerados de transporte de pessoas ou cargas, concedida após exame psicológico no Detran. Só inclua no currículo se ela já constar na sua habilitação emitida pelo Detran.",
+            "answer": "EAR significa Exerce Atividade Remunerada. É uma anotação oficial do Detran para quem trabalha profissionalmente com transporte de cargas ou passageiros. Só inclua no currículo se você já concluiu a avaliação psicológica no Detran e a sigla consta na sua Carteira Digital de Trânsito.",
             "question": "O que significa EAR e quando devo colocar na CNH?"
           },
           {
-            "answer": "Cite as certificações na seção de Cursos e Qualificações informando a data da última reciclagem bienal. Para eletricistas volantes e motoristas operacionais, ter NR-10 e NR-35 válidas somadas à CNH B ou C acelera a contratação imediata.",
-            "question": "Como destacar cursos de NR-10 e NR-35 junto com a CNH?"
-          },
-          {
-            "answer": "Sim. Você pode informar 'CNH Categoria B (Permissão para Dirigir regular)'. Para cargos de apoio operacional ou entregadores leves, a PPD é aceita perfeitamente pela grande maioria das empresas, exceto se o anúncio exigir explicitamente habilitação definitiva.",
+            "answer": "Sim. Você pode informar 'CNH Categoria B (Permissão para Dirigir regular)'. Para cargos de entregas leves e comércio, a PPD é amplamente aceita, a menos que o anúncio da vaga especifique CNH definitiva.",
             "question": "Posso colocar CNH provisória (PPD) no currículo?"
           }
         ],
