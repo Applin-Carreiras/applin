@@ -590,10 +590,10 @@ const rows = [
     'orientação para busca de emprego e vagas',
     'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
     'patassis@sde.sp.gov.br',
-    'Enviado',
-    '2026-11-06',
-    '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b262aa298bc6e). Guia de envio de currículo por WhatsApp para a equipe do PAT Assis / SDE SP.'
+    'Respondido Positivamente (PAT Assis)',
+    '2026-11-11',
+    '2026-11-18',
+    'Marcos Samponi (responsável pelo PAT de Assis) respondeu hoje (11/11) acolhendo o material e colocando o posto à disposição. Validação institucional confirmada.'
   ],
   // LOTE 10 (DISPARADOS EM 06/11/2026 - FECHAMENTO DA 1ª ONDA)
   [
