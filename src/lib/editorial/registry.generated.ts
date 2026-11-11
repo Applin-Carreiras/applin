@@ -2579,8 +2579,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-eletricista",
         "primaryTopicId": "manutencao-eletrica",
         "status": "published",
-        "title": "Currículo para Eletricista: 3 Modelos Prontos com NR-10",
-        "seoTitle": "Currículo para Eletricista: 3 Modelos Prontos com NR-10",
+        "title": "Currículo de Eletricista: 3 Modelos Prontos, CBO e NR-10",
+        "seoTitle": "Currículo de Eletricista: 3 Modelos Prontos, CBO e NR-10",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkABUB8JQBOgB+OdGBHwADOMKKc9N0Gi+55fWr7rDnK8vUsOn5CsGOObFlNPpOOLCluB/B4ZJweK4AAAA==",
@@ -2591,8 +2591,8 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Eletricista_araxa.JPG"
         },
-        "description": "Veja como fazer um currículo para eletricista com modelos prontos. Inclua NR-10, experiências prediais e industriais e trabalho autônomo.",
-        "excerpt": "Um guia prático para eletricistas prediais, industriais e de manutenção mostrarem serviços, cursos e experiências com clareza.",
+        "description": "Modelos prontos de currículo para eletricista predial e industrial em PDF. Veja códigos CBO do MTE, como incluir NR-10 e NR-35 e dicas para passar no ATS.",
+        "excerpt": "Modelos de currículo para eletricista predial e industrial: códigos CBO oficiais, certificações NR-10 e NR-35, rotinas de manutenção e modelos para ATS.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
         "searchIntent": "informational",
@@ -2619,7 +2619,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T17:34:42.795Z",
+        "updatedAt": "2026-11-11T20:05:11.858Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para eletricista deve mostrar o tipo de serviço realizado, ambiente de atuação, cursos verdadeiros como NR-10 e NR-35, ferramentas usadas e exemplos de instalação, diagnóstico ou manutenção. O foco é provar experiência real com segurança, clareza e palavras da vaga, sem inventar números ou certificações.",
@@ -2643,7 +2643,7 @@ export const BLOG_ARTICLES = [
             "question": "Eletricista precisa colocar foto no currículo?"
           },
           {
-            "answer": "Inclua NR-10 na seção de cursos ou certificações com nome do curso, instituição e ano. Se a vaga exigir atuação específica, mencione a aplicação real da norma em experiências verdadeiras.",
+            "answer": "A NR-10 tem validade bienal (2 anos). No currículo, informe a data da formação inicial e da reciclagem mais recente (ex: NR-10 Básico 40h — Senai, Reciclagem concluída em 10/2025). Caso esteja vencida, informe que está com o curso em fase de renovação para demonstrar compromisso com a segurança do trabalho.",
             "question": "Como colocar NR-10 no currículo?"
           },
           {
@@ -2659,7 +2659,7 @@ export const BLOG_ARTICLES = [
             "question": "É melhor enviar currículo de eletricista em PDF ou Word?"
           },
           {
-            "answer": "Somente se você fez o curso; informe instituição e ano quando puder comprovar.",
+            "answer": "A NR-10 tem validade bienal (2 anos). No currículo, informe a data da formação inicial e da reciclagem mais recente (ex: NR-10 Básico 40h — Senai, Reciclagem concluída em 10/2025). Caso esteja vencida, informe que está com o curso em fase de renovação para demonstrar compromisso com a segurança do trabalho.",
             "question": "Preciso colocar NR-10?"
           },
           {
@@ -2667,7 +2667,7 @@ export const BLOG_ARTICLES = [
             "question": "Como incluir experiência informal?"
           },
           {
-            "answer": "Nomeie o ambiente e os equipamentos: painéis, motores, maquinário e linhas de produção apontam para indústria (CBO 7156-10); circuitos, fiação, quadros e instalações de edifícios caracterizam atuação predial (CBO 7156-15).",
+            "answer": "Diferencie pelo ambiente e pelo código CBO: eletricistas prediais (CBO 7156-15) citam baixa tensão, quadros de distribuição, fiação e edifícios; eletricistas industriais (CBO 7156-10) destacam motores trifásicos, comandos elétricos, painéis de automação, inversores e normas NR-10 e NR-12.",
             "question": "Como diferenciar experiência industrial e predial no currículo?"
           }
         ],
