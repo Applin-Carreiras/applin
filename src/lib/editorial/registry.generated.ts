@@ -4541,8 +4541,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-enviar-curriculo-pelo-whatsapp",
         "primaryTopicId": "como-enviar-curriculo-pelo-whatsapp",
         "status": "published",
-        "title": "Currículo pelo WhatsApp: 7 Mensagens Prontas para Enviar",
-        "seoTitle": "Currículo pelo WhatsApp: 7 Mensagens Prontas para Enviar",
+        "title": "Como Enviar Currículo pelo WhatsApp: 7 Textos Prontos",
+        "seoTitle": "Como Enviar Currículo pelo WhatsApp: 7 Textos Prontos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABUB8JZwAAvwkSiog6gAA/szUwb6KmPfVnWCt7VD1nBQLur67RZXhQ33o71gGGuuLk9pvCDrm46d49XW3ziqgIAAA",
@@ -4553,8 +4553,8 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Whatsapp_texting.jpg"
         },
-        "description": "Aprenda a enviar seu currículo em PDF pelo WhatsApp no celular. Copie modelos prontos de mensagens para vagas operacionais, comércio e zeladoria sem erros.",
-        "excerpt": "Aprenda a enviar seu currículo em PDF pelo WhatsApp no celular e copie modelos prontos de mensagens para vagas operacionais, comércio e zeladoria.",
+        "description": "Aprenda como enviar currículo pelo WhatsApp no celular: 7 modelos prontos para copiar, horários certos (08h às 18h), envio em PDF e checklist anti-golpe.",
+        "excerpt": "Guia prático com 7 modelos prontos de mensagens para enviar currículo pelo WhatsApp no celular, regras de horário comercial e envio seguro em PDF.",
         "category": "Formatação e legibilidade",
         "cluster": "formatacao-legibilidade",
         "searchIntent": "informational",
@@ -4592,7 +4592,7 @@ export const BLOG_ARTICLES = [
           "describe-actual-job-duties"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-11T15:42:52.077Z",
+        "updatedAt": "2026-11-11T19:33:59.420Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",
