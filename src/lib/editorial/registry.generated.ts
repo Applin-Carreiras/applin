@@ -2821,8 +2821,8 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cleaning_of_a_floor_in_company_Vietnam.jpg"
         },
-        "description": "Copie modelos de currículo para serviços gerais e auxiliar de limpeza em PDF. Exemplos de objetivos, rotinas práticas e frases com ou sem experiência.",
-        "excerpt": "Modelos prontos de currículo para serviços gerais e auxiliar de limpeza em PDF com objetivos, rotinas reais e exemplos práticos para copiar e preencher.",
+        "description": "Copie modelos de currículo para serviços gerais e limpeza com códigos CBO. Exemplos de rotinas, trabalho informal sem carteira e frases prontas para ATS.",
+        "excerpt": "Modelos prontos de currículo para serviços gerais e auxiliar de limpeza em PDF com códigos CBO oficiais, rotinas reais e exemplos para quem trabalhou sem carteira assinada.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
         "searchIntent": "informational",
@@ -2838,23 +2838,28 @@ export const BLOG_ARTICLES = [
             "currículo auxiliar de limpeza",
             "objetivo serviços gerais",
             "habilidades serviços gerais currículo",
-            "experiência com limpeza currículo"
+            "experiência com limpeza currículo",
+            "cbo servicos gerais curriculo",
+            "cbo auxiliar de limpeza e servicos gerais",
+            "como colocar ajudante geral no curriculo",
+            "trabalho informal servicos gerais",
+            "experiencia sem carteira servicos gerais"
           ],
           "contentRole": "satellite",
           "parentPillarId": "send-resume-by-whatsapp",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
           "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-10T19:31:28.382Z",
+        "updatedAt": "2026-11-11T15:27:25.277Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais e salve o documento em formato PDF em coluna única para garantir leitura imediata por quem está contratando.",
+        "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais com a nomenclatura formal da CBO (MTE) e salve o documento em formato PDF em coluna única para garantir leitura imediata por quem está contratando.",
         "tags": [
           "currículo para serviços gerais",
           "auxiliar de limpeza",
@@ -2868,24 +2873,28 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Destaque sua pontualidade, disposição para aprender, rotinas de organização doméstica ou trabalhos informais e cursos básicos de conservação e limpeza. Use um objetivo direto como 'Auxiliar de Serviços Gerais'.",
+            "answer": "A Classificação Brasileira de Ocupações (MTE) não possui o termo genérico faz-tudo, mas classifica as funções operacionais por especialidade: CBO 5143-25 para Trabalhador de Manutenção de Edificações / Auxiliar de Serviços Gerais, CBO 5143-20 para Faxineiro e Auxiliar de Limpeza, e CBO 7170-20 para Servente de Obras. No currículo, informe a nomenclatura formal das rotinas que você mais executava para facilitar a triagem nos sistemas de recrutamento.",
+            "question": "Qual é o código CBO de Serviços Gerais para colocar no currículo?"
+          },
+          {
+            "answer": "Destaque sua pontualidade, disposição para aprender, rotinas de organização doméstica ou trabalhos informais e cursos básicos de conservação e limpeza. Use um objetivo direto como Auxiliar de Serviços Gerais.",
             "question": "Como fazer um currículo para serviços gerais sem experiência?"
           },
           {
-            "answer": "Coloque o cargo desejado de forma clara e objetiva, como: 'Auxiliar de Serviços Gerais — Limpeza, Conservação Predial e Apoio Operacional'.",
+            "answer": "Coloque o cargo desejado de forma clara e objetiva, como: Auxiliar de Serviços Gerais — Limpeza, Conservação Predial e Apoio Operacional.",
             "question": "O que colocar no objetivo de currículo para serviços gerais?"
+          },
+          {
+            "answer": "Nem sempre. Muitas vagas aproximam as funções, mas serviços gerais pode incluir apoio operacional e pequenos reparos além da limpeza. Leia o anúncio e descreva as rotinas que você realmente domina.",
+            "question": "Serviços gerais e auxiliar de limpeza são a mesma coisa?"
+          },
+          {
+            "answer": "Indique o período e descreva como Prestação de Serviços Autônomos de Limpeza e Conservação ou Apoio Operacional em Estabelecimentos Comerciais. Destaque pontualidade, volume de tarefas cumpridas e disponibilize telefones de comerciantes ou clientes que possam confirmar sua conduta.",
+            "question": "Como descrever experiência informal ou sem carteira assinada em serviços gerais?"
           },
           {
             "answer": "O melhor formato é o PDF com texto selecionável em coluna única, sem gráficos ou tabelas complexas, pronto para ser enviado por WhatsApp ou e-mail sem desformatar.",
             "question": "Qual o melhor formato de currículo para serviços gerais?"
-          },
-          {
-            "answer": "Nem sempre. Muitas vagas aproximam as funções, mas serviços gerais pode incluir apoio operacional além da limpeza. Leia o anúncio e descreva as rotinas que você realmente domina.",
-            "question": "Serviços gerais e auxiliar de limpeza são a mesma coisa?"
-          },
-          {
-            "answer": "Indique o período e descreva como 'Prestação de serviços autônomos de limpeza e conservação em residências e estabelecimentos comerciais', citando pontualidade e referências se tiver.",
-            "question": "Como descrever experiência informal de faxina ou limpeza no currículo?"
           }
         ],
         "sources": [
