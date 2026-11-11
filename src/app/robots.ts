@@ -20,10 +20,9 @@ export default function robots(): MetadataRoute.Robots {
           "Claude-User",
         ],
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/checkout/", "/v1/", "/drafts/"],
       },
     ],
     sitemap: "https://applin.com.br/sitemap.xml",
-    host: "https://applin.com.br",
   };
 }
