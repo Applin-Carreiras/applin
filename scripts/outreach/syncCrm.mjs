@@ -593,7 +593,7 @@ const rows = [
     'Respondido Positivamente (PAT Assis)',
     '2026-11-11',
     '2026-11-18',
-    'Marcos Samponi (responsável pelo PAT de Assis) respondeu hoje (11/11) acolhendo o material e colocando o posto à disposição. Validação institucional confirmada.'
+    'Marcos Samponi (responsável pelo PAT de Assis) acolheu o material. Tréplica enviada em 11/11 sugerindo a inserção do link do guia na página de serviços ao trabalhador do município.'
   ],
   // LOTE 10 (DISPARADOS EM 06/11/2026 - FECHAMENTO DA 1ª ONDA)
   [
