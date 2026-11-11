@@ -987,8 +987,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-explicar-lacuna-no-curriculo",
         "primaryTopicId": "retorno-ao-mercado",
         "status": "published",
-        "title": "Lacuna no Currículo: 3 Formas de Justificar sem se Expor",
-        "seoTitle": "Lacuna no Currículo: 3 Formas de Justificar sem se Expor",
+        "title": "Lacuna no Currículo: 5 Formas de Justificar sem se Expor",
+        "seoTitle": "Lacuna no Currículo: 5 Formas de Justificar sem se Expor",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JQAAW1VZPUAA/t6WhGdV1WUYKKfaxJIxPBKXq0Ze/cmScwdAAAAA",
@@ -999,8 +999,8 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Left-handed_writing_with_wristwatch.jpg"
         },
-        "description": "Veja como explicar lacuna no currículo com honestidade, brevidade e exemplos para saúde, cuidado familiar, estudos, demissão e recolocação.",
-        "excerpt": "Um guia prático para tratar períodos sem trabalhar no currículo, decidir o que escrever e preparar uma explicação segura para entrevista.",
+        "description": "Veja como explicar lacuna no currículo com honestidade, brevidade e os 5 motivos aceitos pelo RH: saúde, família, estudos, bicos e recolocação.",
+        "excerpt": "Guia prático para justificar períodos sem trabalhar no currículo, os 5 motivos aceitos pelo RH e o roteiro do Método STAR para a entrevista.",
         "category": "Retorno ao mercado",
         "cluster": "retorno-mercado",
         "searchIntent": "informational",
@@ -1013,6 +1013,7 @@ export const BLOG_ARTICLES = [
             "período sem trabalhar currículo",
             "buraco no currículo",
             "pausa na carreira currículo",
+            "como justificar anos sem trabalhar no currículo",
             "como justificar desemprego no currículo"
           ],
           "contentRole": "satellite",
@@ -1020,7 +1021,9 @@ export const BLOG_ARTICLES = [
           "targetMarket": "BR"
         },
         "commercialTarget": "/",
-        "recommendedOn": [],
+        "recommendedOn": [
+          "/"
+        ],
         "persona": "transicao",
         "relatedArticleIds": [
           "self-employed-resume",
@@ -1029,15 +1032,16 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T18:57:24.389Z",
+        "updatedAt": "2026-11-11T16:55:19.962Z",
         "readingTime": "7 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para explicar uma lacuna no currículo, identifique o período, diga apenas o motivo necessário e destaque o que é relevante para a vaga atual. Use uma frase curta quando a pausa afetar a leitura das datas; deixe detalhes pessoais para a entrevista e não invente cursos, projetos ou empregos para preencher espaço.",
+        "heroAnswer": "Para justificar anos sem trabalhar ou explicar uma lacuna no currículo, seja breve, transparente e apoie-se nos 5 motivos legítimos aceitos pelo mercado: estudos e transição, cuidados familiares, tratamento de saúde concluído, empreendedorismo e bicos, ou período sabático. No documento, registre apenas o período e o motivo geral em uma linha discreta; na entrevista, use a estrutura STAR (Situação, Atividade, Ação e Retomada) para evidenciar sua disponibilidade imediata e preparo prático para a vaga.",
         "tags": [
           "lacuna no currículo",
           "retorno ao mercado",
           "currículo profissional",
-          "entrevista"
+          "anos sem trabalhar",
+          "entrevista de emprego"
         ],
         "keyTakeaways": [
           "Nem toda pausa precisa virar experiência profissional; algumas precisam apenas de contexto breve.",
@@ -1046,20 +1050,20 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Só quando a pausa cria dúvida importante na leitura da trajetória. Em muitos casos, basta organizar datas e preparar uma explicação curta para a entrevista.",
+            "answer": "Apenas se a pausa for superior a um ano e puder gerar dúvidas sobre a continuidade da sua linha do tempo. Para intervalos curtos de até 6 meses, basta organizar as datas e falar do motivo com calma apenas se for questionado na entrevista.",
             "question": "Preciso colocar o motivo da lacuna no currículo?"
           },
           {
-            "answer": "Use uma formulação discreta, como pausa por motivo de saúde, apenas se for necessário explicar o período. Você não precisa revelar diagnóstico, tratamento ou detalhes pessoais.",
-            "question": "Como falar de problema de saúde no currículo?"
+            "answer": "Utilize uma formulação neutra e objetiva, como 'Intervalo para tratamento de saúde (concluído)'. Não é necessário informar diagnóstico, CID ou tratamentos específicos; foque em demonstrar que possui alta médica e aptidão plena para trabalhar.",
+            "question": "Como justificar anos sem trabalhar no currículo por motivo de saúde?"
           },
           {
-            "answer": "Não trate busca por emprego como cargo. Se nesse período houve curso, voluntariado, projeto ou trabalho real, descreva apenas o que aconteceu de verdade.",
-            "question": "Posso colocar busca por recolocação como experiência?"
+            "answer": "Não. A busca por recolocação não deve ser registrada como cargo no histórico profissional. Se você fez cursos, trabalho voluntário ou prestou serviços autônomos no período, registre essas atividades pelo que elas realmente foram.",
+            "question": "Posso colocar busca por recolocação como se fosse cargo?"
           },
           {
-            "answer": "Ajuda quando foi uma atividade real, relevante para a vaga e possível de explicar. Nesse caso, registre como trabalho informal ou serviço prestado, sem fingir vínculo formal.",
-            "question": "Trabalho informal ajuda a explicar lacuna?"
+            "answer": "Use a metodologia narrativa STAR: cite o motivo da pausa em uma frase serena, mencione o que fez para manter a rotina ou estudar, e conclua ressaltando que sua disponibilidade é imediata e seu foco está 100% voltado para a oportunidade em aberto.",
+            "question": "O que falar na entrevista quando perguntarem sobre o tempo parado?"
           }
         ],
         "sources": [
