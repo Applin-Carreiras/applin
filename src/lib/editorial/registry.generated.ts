@@ -630,8 +630,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-ats-o-que-e",
         "primaryTopicId": "curriculo-ats",
         "status": "published",
-        "title": "Currículo ATS: Como Funciona a Triagem e Modelos Prontos",
-        "seoTitle": "Currículo ATS: Como Funciona a Triagem e Modelos Prontos",
+        "title": "Currículo ATS: Word ou PDF, Como Funciona e Modelos",
+        "seoTitle": "Currículo ATS: Word ou PDF, Como Funciona e Modelos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkABUB8JaACdAC1SgJJIAAA/q+eGtJHWYj35aIhDZFbzXRR/5V4LOZilINMYZ+g+lA1Fw2OAAAA",
@@ -642,8 +642,8 @@ export const BLOG_ARTICLES = [
           "provider": "Acervo Técnico Applin",
           "sourcePageUrl": "https://applin.com.br/politica-editorial"
         },
-        "description": "Entenda como funciona a triagem ATS, a leitura por robôs e como estruturar seu currículo com palavras-chave reais, coluna única e formato legível.",
-        "excerpt": "Guia técnico e prático sobre a triagem ATS: entenda como softwares como Gupy e Kenoby leem currículos, evite erros de layout e use modelos aprovados.",
+        "description": "Word ou PDF no ATS? Entenda como funciona a triagem da Gupy e Kenoby, aplique o Teste do Bloco de Notas em 3 etapas e use modelos prontos aprovados.",
+        "excerpt": "Guia definitivo sobre currículo ATS: descubra se é melhor Word ou PDF, faça o Teste do Bloco de Notas em 3 etapas e garanta leitura 100% pelo robô.",
         "category": "Currículo ATS",
         "cluster": "ats-fundamentos",
         "searchIntent": "informational",
@@ -666,7 +666,9 @@ export const BLOG_ARTICLES = [
           "targetMarket": "BR"
         },
         "commercialTarget": "/",
-        "recommendedOn": [],
+        "recommendedOn": [
+          "/"
+        ],
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
           "gupy-resume-screening",
@@ -674,7 +676,7 @@ export const BLOG_ARTICLES = [
           "alternativa-ao-canva-para-curriculo-ats"
         ],
         "publishedAt": "2026-07-23T00:00:00+00:00",
-        "updatedAt": "2026-11-11T15:35:33.115Z",
+        "updatedAt": "2026-11-11T18:48:57.325Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A triagem ATS (Applicant Tracking System) funciona através de softwares que extraem o texto do currículo (parsing), organizam as seções e calculam um índice de afinidade (score) baseado na correspondência de palavras-chave, formação e competências exigidas na vaga. Para ser aprovado, o documento deve ter coluna única, texto selecionável em PDF/Word e correspondência semântica com os requisitos reais da empresa, evitando elementos visuais complexos que travam a leitura automática.",
@@ -708,7 +710,7 @@ export const BLOG_ARTICLES = [
             "question": "Por que formatos de duas colunas e caixas de texto reprovam no ATS?"
           },
           {
-            "answer": "Tanto o PDF quanto o Word (.docx) funcionam perfeitamente, desde que o PDF possua camada de texto selecionável (gerado a partir de um editor de texto como Google Docs ou Word). Evite PDFs escaneados, salvos como imagem chapada ou montados no Canva com elementos sobrepostos.",
+            "answer": "Tanto o PDF quanto o Word (.docx) são aceitos pelos robôs de ATS modernos (Gupy, Kenoby, Workable). A regra de ouro é: utilize PDF gerado diretamente de editor de texto (Word ou Google Docs) com texto 100% selecionável. O Word é indicado apenas quando a vaga exigir expressamente a extensão .docx. Evite PDFs de imagem gerados no Canva, pois eles não possuem camada de texto legível para o robô.",
             "question": "Qual formato de arquivo é melhor para ATS: PDF ou Word?"
           },
           {
@@ -716,7 +718,7 @@ export const BLOG_ARTICLES = [
             "question": "Dados de contato podem ficar no cabeçalho ou rodapé do arquivo?"
           },
           {
-            "answer": "O teste mais simples e confiável é o Teste do Bloco de Notas: abra seu currículo, selecione todo o texto com Ctrl+A, copie (Ctrl+C) e cole (Ctrl+V) em um arquivo de Bloco de Notas (.txt). Se o texto aparecer com ordem cronológica lógica, dados de contato íntegros e sem caracteres corrompidos, o leitor ATS conseguirá indexá-lo com sucesso.",
+            "answer": "O método mais eficaz é o Teste do Bloco de Notas: abra seu currículo, selecione tudo (Ctrl+A), copie (Ctrl+C) e cole (Ctrl+V) no Bloco de Notas (Notepad). Se o texto colar na ordem cronológica correta, com contatos íntegros e sem embaralhar seções, seu currículo será perfeitamente indexado por qualquer sistema ATS.",
             "question": "Como saber se meu currículo passou na leitura do robô ATS?"
           }
         ],
