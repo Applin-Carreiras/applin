@@ -7,7 +7,7 @@ const pageUrl = "https://applin.com.br/quem-somos";
 export const metadata: Metadata = {
   metadataBase: new URL("https://applin.com.br"),
   title: "Quem Somos | Applin",
-  description: "Conheça a Applin, plataforma de tecnologia para carreira e empregabilidade e portal editorial de apoio ao candidato no mercado de trabalho.",
+  description: "Conheça o Applin, portal editorial independente dedicado a guias práticos de carreira, empregabilidade e formatação de currículo para sistemas ATS no Brasil.",
   alternates: {
     canonical: pageUrl,
     types: {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Quem Somos | Applin",
-    description: "Conheça a Applin, plataforma de tecnologia para carreira e empregabilidade e portal editorial de apoio ao candidato no mercado de trabalho.",
+    description: "Conheça o Applin, portal editorial independente dedicado a guias práticos de carreira, empregabilidade e formatação de currículo para sistemas ATS no Brasil.",
     url: pageUrl,
     type: "website",
     siteName: "Applin",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Quem Somos | Applin",
-    description: "Conheça a Applin, plataforma de tecnologia para carreira e empregabilidade e portal editorial de apoio ao candidato.",
+    description: "Conheça o Applin, portal editorial independente de carreira, empregabilidade e currículo ATS.",
     images: ["https://applin.com.br/opengraph-image"],
   },
   robots: {
@@ -47,7 +47,7 @@ export default function QuemSomos() {
           "@id": `${pageUrl}#webpage`,
           url: pageUrl,
           name: "Quem Somos | Applin",
-          description: "Conheça a Applin, plataforma de tecnologia para carreira e empregabilidade e portal editorial de apoio ao candidato no mercado de trabalho.",
+          description: "Conheça o Applin, portal editorial independente dedicado a guias práticos de carreira, empregabilidade e formatação de currículo para sistemas ATS no Brasil.",
           isPartOf: { "@id": "https://applin.com.br/#website" },
           publisher: { "@id": "https://applin.com.br/#organization" },
         }}
@@ -58,7 +58,7 @@ export default function QuemSomos() {
           Quem Somos
         </h1>
         <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
-          A Applin é uma iniciativa de tecnologia e portal editorial voltada para empregabilidade e desenvolvimento de carreira no mercado de trabalho privado. Publicamos análises, pesquisas e guias práticos sobre triagem automatizada (ATS) para que profissionais alcancem mais entrevistas e oportunidades reais.
+          O Applin é um portal editorial independente voltado para empregabilidade, desenvolvimento de carreira e orientação prática no mercado de trabalho privado brasileiro. Publicamos análises, pesquisas e guias práticos sobre triagem automatizada (ATS) para que profissionais de diferentes gerações e ofícios alcancem mais entrevistas e oportunidades reais.
         </p>
 
         <div className="mt-12 space-y-8 text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -108,7 +108,7 @@ export default function QuemSomos() {
 
           <section className="pt-4 border-t border-[var(--editorial-card-border,#e5e7eb)]">
             <p className="text-xs text-muted-foreground">
-              A Applin é uma plataforma independente de tecnologia e conteúdo editorial. Todas as nossas iniciativas e publicações editoriais operam em conformidade com as leis vigentes de proteção de dados (LGPD) e diretrizes éticas de transparência ao consumidor.
+              O Applin é uma publicação editorial independente dedicada à orientação de carreira, empregabilidade e tecnologia de recrutamento. Todas as nossas iniciativas e publicações editoriais operam em conformidade com as leis vigentes de proteção de dados (LGPD) e diretrizes éticas de transparência e livre acesso ao público.
             </p>
           </section>
         </div>
