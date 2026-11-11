@@ -630,8 +630,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-ats-o-que-e",
         "primaryTopicId": "curriculo-ats",
         "status": "published",
-        "title": "Currículo ATS: 3 Modelos Prontos para Vencer a Triagem",
-        "seoTitle": "Currículo ATS: 3 Modelos Prontos para Vencer a Triagem",
+        "title": "Currículo ATS: Como Funciona a Triagem e Modelos Prontos",
+        "seoTitle": "Currículo ATS: Como Funciona a Triagem e Modelos Prontos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkABUB8JaACdAC1SgJJIAAA/q+eGtJHWYj35aIhDZFbzXRR/5V4LOZilINMYZ+g+lA1Fw2OAAAA",
@@ -642,17 +642,26 @@ export const BLOG_ARTICLES = [
           "provider": "Acervo Técnico Applin",
           "sourcePageUrl": "https://applin.com.br/politica-editorial"
         },
-        "description": "Entenda o que é currículo ATS, como sistemas de recrutamento leem seu arquivo e como estruturá-lo com palavras-chave reais e formato visual limpo.",
-        "excerpt": "Um guia introdutório para candidatos que precisam passar por filtros ATS sem exageros, promessas falsas ou otimização artificial.",
+        "description": "Entenda como funciona a triagem ATS, a leitura por robôs e como estruturar seu currículo com palavras-chave reais, coluna única e formato legível.",
+        "excerpt": "Guia técnico e prático sobre a triagem ATS: entenda como softwares como Gupy e Kenoby leem currículos, evite erros de layout e use modelos aprovados.",
         "category": "Currículo ATS",
         "cluster": "ats-fundamentos",
         "searchIntent": "informational",
-        "primaryQuestion": "O que é currículo ATS e como preparar um currículo para sistemas de recrutamento?",
+        "primaryQuestion": "Como funciona a triagem ATS e como formatar um currículo para ser aprovado por sistemas de recrutamento?",
         "editorial": {
           "source": "internal",
           "priority": "A",
           "primaryKeyword": "curriculo ats",
-          "secondaryKeywords": [],
+          "secondaryKeywords": [
+            "como funciona a triagem ats",
+            "o que e triagem ats",
+            "parser de curriculo como funciona",
+            "como passar no filtro ats",
+            "gupy triagem automatica curriculo",
+            "leitura automatizada de curriculo",
+            "curriculo compativel com ats",
+            "palavras chave ats curriculo"
+          ],
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
@@ -665,10 +674,10 @@ export const BLOG_ARTICLES = [
           "alternativa-ao-canva-para-curriculo-ats"
         ],
         "publishedAt": "2026-07-23T00:00:00+00:00",
-        "updatedAt": "2026-11-10T15:25:12.677Z",
+        "updatedAt": "2026-11-11T15:35:33.115Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Currículo ATS é um currículo escrito e formatado para ser lido com clareza por sistemas de recrutamento. A base é usar estrutura simples, termos compatíveis com a vaga e informações profissionais verdadeiras, sem esconder palavras-chave ou inventar experiências.",
+        "heroAnswer": "A triagem ATS (Applicant Tracking System) funciona através de softwares que extraem o texto do currículo (parsing), organizam as seções e calculam um índice de afinidade (score) baseado na correspondência de palavras-chave, formação e competências exigidas na vaga. Para ser aprovado, o documento deve ter coluna única, texto selecionável em PDF/Word e correspondência semântica com os requisitos reais da empresa, evitando elementos visuais complexos que travam a leitura automática.",
         "tags": [
           "currículo ATS",
           "palavras-chave currículo",
@@ -687,32 +696,28 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Não necessariamente. O ponto principal é manter hierarquia clara, texto selecionável e seções fáceis de interpretar por sistemas e quem contrata.",
-            "question": "Currículo ATS precisa ser sem design?"
+            "answer": "O software ATS realiza três etapas automáticas: primeiro, o parsing (extração e limpeza do texto bruto do arquivo); segundo, a categorização de entidades (identificação de cargos, datas, escolaridade e ferramentas); e terceiro, o cálculo de afinidade (ranking de compatibilidade entre as palavras-chave do candidato e os requisitos da vaga).",
+            "question": "Como funciona a triagem ATS na prática?"
           },
           {
-            "answer": "Sim, desde que elas descrevam competências e experiências reais. Repetição artificial pode prejudicar a leitura humana e a credibilidade do candidato.",
-            "question": "Posso repetir palavras-chave da vaga no currículo?"
+            "answer": "A inteligência artificial da Gupy não opera apenas como um filtro booleano eliminatório por repetição de palavras. O sistema calcula uma pontuação de afinidade baseada em similaridade semântica de todo o perfil e das respostas aos testes. Porém, requisitos eliminatórios prévios (como CNH obrigatória, escolaridade mínima ou localização) podem desclassificar o candidato antes mesmo da avaliação do texto.",
+            "question": "A Gupy elimina currículos automaticamente por palavras-chave?"
           },
           {
-            "answer": "PDF costuma funcionar quando o texto é selecionável e a estrutura é simples. Arquivos escaneados ou com texto em imagem podem dificultar a extração automática.",
-            "question": "PDF funciona em ATS?"
+            "answer": "A maioria dos algoritmos de extração (parsers) lê o documento linha por linha, da esquerda para a direita. Em layouts de duas colunas ou caixas de texto flutuantes, o robô mistura informações de blocos distintos (por exemplo, colando o nome de uma empresa com as habilidades de outra), gerando um texto ilegível que derruba a pontuação do candidato.",
+            "question": "Por que formatos de duas colunas e caixas de texto reprovam no ATS?"
           },
           {
-            "answer": "Os dois funcionam se o PDF tiver texto selecionável (gerado de um editor, não escaneado). O .docx costuma ser mais seguro porque mantém a estrutura de parágrafos e títulos. Evite PDFs gerados por imagem, Canva com camadas ou arquivos protegidos. Se a vaga pede um formato específico, siga a instrução.",
+            "answer": "Tanto o PDF quanto o Word (.docx) funcionam perfeitamente, desde que o PDF possua camada de texto selecionável (gerado a partir de um editor de texto como Google Docs ou Word). Evite PDFs escaneados, salvos como imagem chapada ou montados no Canva com elementos sobrepostos.",
             "question": "Qual formato de arquivo é melhor para ATS: PDF ou Word?"
           },
           {
-            "answer": "Não é recomendado. A maioria dos parsers lê o texto da esquerda para a direita e de cima para baixo, misturando colunas e embaralhando informações. Prefira formato visual de coluna única com seções bem definidas. Se quiser um design mais limpo, use apenas negrito e espaçamento, sem caixas de texto.",
-            "question": "Posso usar duas colunas no currículo para ATS?"
+            "answer": "Não. Muitos parsers de recrutamento ignoram completamente a área de cabeçalho e rodapé nativa do Word ou do PDF para economizar processamento. Coloque seu nome, telefone, e-mail, cidade e link do LinkedIn no corpo principal do texto, logo no início da página.",
+            "question": "Dados de contato podem ficar no cabeçalho ou rodapé do arquivo?"
           },
           {
-            "answer": "Não há um selo de aprovação. O sinal indireto é receber convites para entrevista ou testes. Para diagnosticar, copie o texto do seu currículo e cole em um bloco de notas: se a ordem das seções e os dados de contato aparecerem corretamente, a leitura tende a ser boa. Ferramentas como Gupy, Kenoby e Catho fazem a triagem e podem rejeitar automaticamente por falta de palavras-chave.",
-            "question": "Como saber se meu currículo passou no ATS?"
-          },
-          {
-            "answer": "Sim, quando forem requisitos da vaga. CNH categoria B, disponibilidade para viagens, turnos e mudança são filtros comuns em ATS. Coloque essas informações em uma seção de 'Informações Adicionais' ou no resumo, com termos exatos: 'CNH B', 'disponibilidade para mudança', 'disponibilidade para viagens'.",
-            "question": "Preciso colocar CNH e disponibilidade de mudança no currículo?"
+            "answer": "O teste mais simples e confiável é o Teste do Bloco de Notas: abra seu currículo, selecione todo o texto com Ctrl+A, copie (Ctrl+C) e cole (Ctrl+V) em um arquivo de Bloco de Notas (.txt). Se o texto aparecer com ordem cronológica lógica, dados de contato íntegros e sem caracteres corrompidos, o leitor ATS conseguirá indexá-lo com sucesso.",
+            "question": "Como saber se meu currículo passou na leitura do robô ATS?"
           }
         ],
         "sources": [
