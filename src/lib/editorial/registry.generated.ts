@@ -630,8 +630,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-ats-o-que-e",
         "primaryTopicId": "curriculo-ats",
         "status": "published",
-        "title": "Currículo ATS: 3 Modelos Prontos para Vencer a Triagem",
-        "seoTitle": "Currículo ATS: 3 Modelos Prontos para Vencer a Triagem",
+        "title": "Currículo ATS: Como Funciona a Triagem e Modelos Prontos",
+        "seoTitle": "Currículo ATS: Como Funciona a Triagem e Modelos Prontos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkABUB8JaACdAC1SgJJIAAA/q+eGtJHWYj35aIhDZFbzXRR/5V4LOZilINMYZ+g+lA1Fw2OAAAA",
@@ -642,17 +642,26 @@ export const BLOG_ARTICLES = [
           "provider": "Acervo Técnico Applin",
           "sourcePageUrl": "https://applin.com.br/politica-editorial"
         },
-        "description": "Entenda o que é currículo ATS, como sistemas de recrutamento leem seu arquivo e como estruturá-lo com palavras-chave reais e formato visual limpo.",
-        "excerpt": "Um guia introdutório para candidatos que precisam passar por filtros ATS sem exageros, promessas falsas ou otimização artificial.",
+        "description": "Entenda como funciona a triagem ATS, a leitura por robôs e como estruturar seu currículo com palavras-chave reais, coluna única e formato legível.",
+        "excerpt": "Guia técnico e prático sobre a triagem ATS: entenda como softwares como Gupy e Kenoby leem currículos, evite erros de layout e use modelos aprovados.",
         "category": "Currículo ATS",
         "cluster": "ats-fundamentos",
         "searchIntent": "informational",
-        "primaryQuestion": "O que é currículo ATS e como preparar um currículo para sistemas de recrutamento?",
+        "primaryQuestion": "Como funciona a triagem ATS e como formatar um currículo para ser aprovado por sistemas de recrutamento?",
         "editorial": {
           "source": "internal",
           "priority": "A",
           "primaryKeyword": "curriculo ats",
-          "secondaryKeywords": [],
+          "secondaryKeywords": [
+            "como funciona a triagem ats",
+            "o que e triagem ats",
+            "parser de curriculo como funciona",
+            "como passar no filtro ats",
+            "gupy triagem automatica curriculo",
+            "leitura automatizada de curriculo",
+            "curriculo compativel com ats",
+            "palavras chave ats curriculo"
+          ],
           "contentRole": "pillar",
           "targetMarket": "BR"
         },
@@ -665,10 +674,10 @@ export const BLOG_ARTICLES = [
           "alternativa-ao-canva-para-curriculo-ats"
         ],
         "publishedAt": "2026-07-23T00:00:00+00:00",
-        "updatedAt": "2026-11-10T15:25:12.677Z",
+        "updatedAt": "2026-11-11T15:35:33.115Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Currículo ATS é um currículo escrito e formatado para ser lido com clareza por sistemas de recrutamento. A base é usar estrutura simples, termos compatíveis com a vaga e informações profissionais verdadeiras, sem esconder palavras-chave ou inventar experiências.",
+        "heroAnswer": "A triagem ATS (Applicant Tracking System) funciona através de softwares que extraem o texto do currículo (parsing), organizam as seções e calculam um índice de afinidade (score) baseado na correspondência de palavras-chave, formação e competências exigidas na vaga. Para ser aprovado, o documento deve ter coluna única, texto selecionável em PDF/Word e correspondência semântica com os requisitos reais da empresa, evitando elementos visuais complexos que travam a leitura automática.",
         "tags": [
           "currículo ATS",
           "palavras-chave currículo",
@@ -687,32 +696,28 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Não necessariamente. O ponto principal é manter hierarquia clara, texto selecionável e seções fáceis de interpretar por sistemas e quem contrata.",
-            "question": "Currículo ATS precisa ser sem design?"
+            "answer": "O software ATS realiza três etapas automáticas: primeiro, o parsing (extração e limpeza do texto bruto do arquivo); segundo, a categorização de entidades (identificação de cargos, datas, escolaridade e ferramentas); e terceiro, o cálculo de afinidade (ranking de compatibilidade entre as palavras-chave do candidato e os requisitos da vaga).",
+            "question": "Como funciona a triagem ATS na prática?"
           },
           {
-            "answer": "Sim, desde que elas descrevam competências e experiências reais. Repetição artificial pode prejudicar a leitura humana e a credibilidade do candidato.",
-            "question": "Posso repetir palavras-chave da vaga no currículo?"
+            "answer": "A inteligência artificial da Gupy não opera apenas como um filtro booleano eliminatório por repetição de palavras. O sistema calcula uma pontuação de afinidade baseada em similaridade semântica de todo o perfil e das respostas aos testes. Porém, requisitos eliminatórios prévios (como CNH obrigatória, escolaridade mínima ou localização) podem desclassificar o candidato antes mesmo da avaliação do texto.",
+            "question": "A Gupy elimina currículos automaticamente por palavras-chave?"
           },
           {
-            "answer": "PDF costuma funcionar quando o texto é selecionável e a estrutura é simples. Arquivos escaneados ou com texto em imagem podem dificultar a extração automática.",
-            "question": "PDF funciona em ATS?"
+            "answer": "A maioria dos algoritmos de extração (parsers) lê o documento linha por linha, da esquerda para a direita. Em layouts de duas colunas ou caixas de texto flutuantes, o robô mistura informações de blocos distintos (por exemplo, colando o nome de uma empresa com as habilidades de outra), gerando um texto ilegível que derruba a pontuação do candidato.",
+            "question": "Por que formatos de duas colunas e caixas de texto reprovam no ATS?"
           },
           {
-            "answer": "Os dois funcionam se o PDF tiver texto selecionável (gerado de um editor, não escaneado). O .docx costuma ser mais seguro porque mantém a estrutura de parágrafos e títulos. Evite PDFs gerados por imagem, Canva com camadas ou arquivos protegidos. Se a vaga pede um formato específico, siga a instrução.",
+            "answer": "Tanto o PDF quanto o Word (.docx) funcionam perfeitamente, desde que o PDF possua camada de texto selecionável (gerado a partir de um editor de texto como Google Docs ou Word). Evite PDFs escaneados, salvos como imagem chapada ou montados no Canva com elementos sobrepostos.",
             "question": "Qual formato de arquivo é melhor para ATS: PDF ou Word?"
           },
           {
-            "answer": "Não é recomendado. A maioria dos parsers lê o texto da esquerda para a direita e de cima para baixo, misturando colunas e embaralhando informações. Prefira formato visual de coluna única com seções bem definidas. Se quiser um design mais limpo, use apenas negrito e espaçamento, sem caixas de texto.",
-            "question": "Posso usar duas colunas no currículo para ATS?"
+            "answer": "Não. Muitos parsers de recrutamento ignoram completamente a área de cabeçalho e rodapé nativa do Word ou do PDF para economizar processamento. Coloque seu nome, telefone, e-mail, cidade e link do LinkedIn no corpo principal do texto, logo no início da página.",
+            "question": "Dados de contato podem ficar no cabeçalho ou rodapé do arquivo?"
           },
           {
-            "answer": "Não há um selo de aprovação. O sinal indireto é receber convites para entrevista ou testes. Para diagnosticar, copie o texto do seu currículo e cole em um bloco de notas: se a ordem das seções e os dados de contato aparecerem corretamente, a leitura tende a ser boa. Ferramentas como Gupy, Kenoby e Catho fazem a triagem e podem rejeitar automaticamente por falta de palavras-chave.",
-            "question": "Como saber se meu currículo passou no ATS?"
-          },
-          {
-            "answer": "Sim, quando forem requisitos da vaga. CNH categoria B, disponibilidade para viagens, turnos e mudança são filtros comuns em ATS. Coloque essas informações em uma seção de 'Informações Adicionais' ou no resumo, com termos exatos: 'CNH B', 'disponibilidade para mudança', 'disponibilidade para viagens'.",
-            "question": "Preciso colocar CNH e disponibilidade de mudança no currículo?"
+            "answer": "O teste mais simples e confiável é o Teste do Bloco de Notas: abra seu currículo, selecione todo o texto com Ctrl+A, copie (Ctrl+C) e cole (Ctrl+V) em um arquivo de Bloco de Notas (.txt). Se o texto aparecer com ordem cronológica lógica, dados de contato íntegros e sem caracteres corrompidos, o leitor ATS conseguirá indexá-lo com sucesso.",
+            "question": "Como saber se meu currículo passou na leitura do robô ATS?"
           }
         ],
         "sources": [
@@ -2821,8 +2826,8 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cleaning_of_a_floor_in_company_Vietnam.jpg"
         },
-        "description": "Copie modelos de currículo para serviços gerais e auxiliar de limpeza em PDF. Exemplos de objetivos, rotinas práticas e frases com ou sem experiência.",
-        "excerpt": "Modelos prontos de currículo para serviços gerais e auxiliar de limpeza em PDF com objetivos, rotinas reais e exemplos práticos para copiar e preencher.",
+        "description": "Copie modelos de currículo para serviços gerais e limpeza com códigos CBO. Exemplos de rotinas, trabalho informal sem carteira e frases prontas para ATS.",
+        "excerpt": "Modelos prontos de currículo para serviços gerais e auxiliar de limpeza em PDF com códigos CBO oficiais, rotinas reais e exemplos para quem trabalhou sem carteira assinada.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
         "searchIntent": "informational",
@@ -2838,23 +2843,28 @@ export const BLOG_ARTICLES = [
             "currículo auxiliar de limpeza",
             "objetivo serviços gerais",
             "habilidades serviços gerais currículo",
-            "experiência com limpeza currículo"
+            "experiência com limpeza currículo",
+            "cbo servicos gerais curriculo",
+            "cbo auxiliar de limpeza e servicos gerais",
+            "como colocar ajudante geral no curriculo",
+            "trabalho informal servicos gerais",
+            "experiencia sem carteira servicos gerais"
           ],
           "contentRole": "satellite",
           "parentPillarId": "send-resume-by-whatsapp",
           "targetMarket": "BR"
         },
-        "commercialTarget": null,
+        "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
           "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-10T19:31:28.382Z",
+        "updatedAt": "2026-11-11T15:27:25.277Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais e salve o documento em formato PDF em coluna única para garantir leitura imediata por quem está contratando.",
+        "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais com a nomenclatura formal da CBO (MTE) e salve o documento em formato PDF em coluna única para garantir leitura imediata por quem está contratando.",
         "tags": [
           "currículo para serviços gerais",
           "auxiliar de limpeza",
@@ -2868,24 +2878,28 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Destaque sua pontualidade, disposição para aprender, rotinas de organização doméstica ou trabalhos informais e cursos básicos de conservação e limpeza. Use um objetivo direto como 'Auxiliar de Serviços Gerais'.",
+            "answer": "A Classificação Brasileira de Ocupações (MTE) não possui o termo genérico faz-tudo, mas classifica as funções operacionais por especialidade: CBO 5143-25 para Trabalhador de Manutenção de Edificações / Auxiliar de Serviços Gerais, CBO 5143-20 para Faxineiro e Auxiliar de Limpeza, e CBO 7170-20 para Servente de Obras. No currículo, informe a nomenclatura formal das rotinas que você mais executava para facilitar a triagem nos sistemas de recrutamento.",
+            "question": "Qual é o código CBO de Serviços Gerais para colocar no currículo?"
+          },
+          {
+            "answer": "Destaque sua pontualidade, disposição para aprender, rotinas de organização doméstica ou trabalhos informais e cursos básicos de conservação e limpeza. Use um objetivo direto como Auxiliar de Serviços Gerais.",
             "question": "Como fazer um currículo para serviços gerais sem experiência?"
           },
           {
-            "answer": "Coloque o cargo desejado de forma clara e objetiva, como: 'Auxiliar de Serviços Gerais — Limpeza, Conservação Predial e Apoio Operacional'.",
+            "answer": "Coloque o cargo desejado de forma clara e objetiva, como: Auxiliar de Serviços Gerais — Limpeza, Conservação Predial e Apoio Operacional.",
             "question": "O que colocar no objetivo de currículo para serviços gerais?"
+          },
+          {
+            "answer": "Nem sempre. Muitas vagas aproximam as funções, mas serviços gerais pode incluir apoio operacional e pequenos reparos além da limpeza. Leia o anúncio e descreva as rotinas que você realmente domina.",
+            "question": "Serviços gerais e auxiliar de limpeza são a mesma coisa?"
+          },
+          {
+            "answer": "Indique o período e descreva como Prestação de Serviços Autônomos de Limpeza e Conservação ou Apoio Operacional em Estabelecimentos Comerciais. Destaque pontualidade, volume de tarefas cumpridas e disponibilize telefones de comerciantes ou clientes que possam confirmar sua conduta.",
+            "question": "Como descrever experiência informal ou sem carteira assinada em serviços gerais?"
           },
           {
             "answer": "O melhor formato é o PDF com texto selecionável em coluna única, sem gráficos ou tabelas complexas, pronto para ser enviado por WhatsApp ou e-mail sem desformatar.",
             "question": "Qual o melhor formato de currículo para serviços gerais?"
-          },
-          {
-            "answer": "Nem sempre. Muitas vagas aproximam as funções, mas serviços gerais pode incluir apoio operacional além da limpeza. Leia o anúncio e descreva as rotinas que você realmente domina.",
-            "question": "Serviços gerais e auxiliar de limpeza são a mesma coisa?"
-          },
-          {
-            "answer": "Indique o período e descreva como 'Prestação de serviços autônomos de limpeza e conservação em residências e estabelecimentos comerciais', citando pontualidade e referências se tiver.",
-            "question": "Como descrever experiência informal de faxina ou limpeza no currículo?"
           }
         ],
         "sources": [
@@ -3371,7 +3385,12 @@ export const BLOG_ARTICLES = [
             "currículo profissional experiente",
             "recolocação profissional 50+",
             "como atualizar currículo antigo",
-            "curriculo 50 anos"
+            "curriculo 50 anos",
+            "curriculo depois dos 50 anos",
+            "como fazer curriculo 50 anos",
+            "curriculo profissional maduro",
+            "etarismo no curriculo como evitar",
+            "curriculo acima de 50 anos modelo"
           ],
           "contentRole": "satellite",
           "parentPillarId": "send-resume-by-whatsapp",
@@ -3383,12 +3402,13 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
+          "self-employed-resume",
           "long-experience-resume",
           "return-to-work-resume",
           "career-gap-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T16:45:24.435Z",
+        "updatedAt": "2026-11-11T15:42:40.877Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para profissionais acima de 50 anos deve focar nos últimos 10 a 15 anos de trajetória, destacando resultados práticos comprovados, facilidade de convivência e cursos recentes. Não coloque data de nascimento ou documentos por segurança, priorizando o que você sabe fazer hoje para garantir que seu currículo seja valorizado por quem está contratando.",
@@ -4340,12 +4360,12 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Municipal_Market_of_S%C3%A3o_Paulo_city.jpg"
         },
-        "description": "Aprenda como colocar trabalho autônomo, bicos e MEI no currículo. Veja modelos prontos de frases e como passar na triagem de vagas formais sem vínculo CLT.",
-        "excerpt": "Aprenda a colocar trabalho autônomo, bicos e atuação por conta própria no currículo com modelos prontos e termos profissionais aceitos por sistemas ATS.",
+        "description": "Aprenda como colocar trabalho autônomo, bicos e experiência sem carteira assinada no currículo. Veja modelos com CBO, frases prontas e como passar no ATS.",
+        "excerpt": "Aprenda a colocar trabalho autônomo, bicos e experiência sem carteira assinada no currículo com modelos práticos, códigos CBO e termos aceitos por sistemas ATS.",
         "category": "Experiência profissional",
         "cluster": "experiencia-informal-autonomo",
         "searchIntent": "informational",
-        "primaryQuestion": "Como colocar trabalho autônomo no currículo de forma profissional?",
+        "primaryQuestion": "Como colocar trabalho autônomo e experiência sem carteira assinada no currículo?",
         "editorial": {
           "source": "internal",
           "priority": "B",
@@ -4358,7 +4378,11 @@ export const BLOG_ARTICLES = [
             "prestador de serviço currículo",
             "trabalho autônomo ATS",
             "objetivo profissional autônomo",
-            "como colocar trabalho informal no curriculo"
+            "como colocar trabalho informal no curriculo",
+            "como colocar experiencia sem carteira assinada no curriculo",
+            "como colocar trabalho sem registro no curriculo",
+            "trabalho informal curriculo",
+            "comprovar experiencia sem carteira"
           ],
           "contentRole": "satellite",
           "parentPillarId": "send-resume-by-whatsapp",
@@ -4375,10 +4399,10 @@ export const BLOG_ARTICLES = [
           "return-to-work-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-10T19:29:29.194Z",
+        "updatedAt": "2026-11-11T15:18:32.789Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para colocar trabalho autônomo e bicos no currículo de forma profissional, registre a atividade na seção de Experiência Profissional identificando o cargo autônomo, período e rotinas reais. Detalhe tipos de clientes atendidos e ferramentas utilizadas, demonstrando responsabilidade prática sem forçar um vínculo formal de emprego.",
+        "heroAnswer": "Para colocar trabalho autônomo, bicos e experiência sem carteira assinada no currículo, registre a atividade na seção de Experiência com a função real (ex: Prestador de Serviços, Diarista ou Eletricista Autônomo), indicando período e rotinas executadas. Detalhe volume de entregas, ferramentas dominadas e contatos para referências comerciais, demonstrando responsabilidade prática e transparência técnica sem simular vínculo CLT.",
         "tags": [
           "trabalho autônomo",
           "MEI no currículo",
@@ -4397,7 +4421,11 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Sim. A experiência prática autônoma é totalmente válida e deve ser informada em 'Experiência Profissional'. Use um título formal (ex: 'Eletricista Autônomo' ou 'Técnico de Manutenção Independente'), informe o período de atuação e descreva as principais atividades e tipos de clientes atendidos.",
+            "answer": "Registre a função na seção de Experiência Profissional com a ocupação real (ex: Auxiliar de Cozinha ou Prestador de Serviços Gerais), o período trabalhado e as responsabilidades executadas. No campo da empresa, identifique como Atuação Sem Vínculo Empregatício ou Prestação de Serviços Particulares. Jamais simule registro CLT; destaque seu volume de entregas, pontualidade e forneça contatos de clientes que confirmem seu bom desempenho.",
+            "question": "Como colocar experiência sem carteira assinada no currículo?"
+          },
+          {
+            "answer": "Sim. A experiência prática autônoma é totalmente válida e deve ser informada em Experiência Profissional. Use um título formal (ex: Eletricista Autônomo ou Técnico de Manutenção Independente), informe o período de atuação e descreva as principais atividades e tipos de clientes atendidos.",
             "question": "Posso colocar trabalho autônomo na seção de experiência profissional?"
           },
           {
@@ -4405,16 +4433,16 @@ export const BLOG_ARTICLES = [
             "question": "Preciso ter MEI ou CNPJ para colocar trabalho autônomo no currículo?"
           },
           {
-            "answer": "Para passar pelo leitor do ATS, preencha o campo de empresa com termos claros como 'Prestador de Serviço Autônomo' ou 'Atuação Autônoma'. No cargo, use a nomenclatura exata da vaga concorrida para garantir correspondência no filtro automático.",
-            "question": "Como o robô ATS da Gupy lê a experiência autônoma?"
+            "answer": "Para passar pelo leitor do ATS, preencha o campo de empresa com termos claros como Prestador de Serviço Autônomo ou Atuação Autônoma. No cargo, use a nomenclatura formal exata da vaga concorrida para garantir correspondência no filtro automático de palavras-chave.",
+            "question": "Como o robô ATS da Gupy lê a experiência autônoma e informal?"
           },
           {
-            "answer": "Agrupe serviços esporádicos sob uma ocupação profissional estruturada, como 'Prestação de Serviços Operacionais Autônomos' ou 'Apoio Comercial Independente', informando os meses ou anos de atuação e as rotinas desempenhadas.",
+            "answer": "Agrupe serviços esporádicos sob uma ocupação profissional estruturada, como Prestação de Serviços Operacionais Autônomos ou Apoio Comercial Independente, informando os meses ou anos de atuação e as rotinas desempenhadas.",
             "question": "Como colocar bicos no currículo sem parecer desorganizado?"
           },
           {
-            "answer": "Apresente referências de clientes habituais que autorizaram contato, fotos do serviço realizado quando cabível, recibos ou explique com riqueza de detalhes técnicos o método e as ferramentas que você utilizava no dia a dia.",
-            "question": "Como comprovar trabalho autônomo durante a entrevista?"
+            "answer": "Apresente referências de clientes habituais que autorizaram contato telefônico, fotos dos serviços concluídos quando cabível (como reformas, marcenaria ou elétrica), recibos simples de pagamento autônomo (RPA) ou explique com detalhes técnicos as ferramentas e rotinas que você dominava.",
+            "question": "Como comprovar trabalho autônomo ou informal durante a entrevista?"
           }
         ],
         "sources": [
@@ -4516,7 +4544,11 @@ export const BLOG_ARTICLES = [
             "como mandar curriculo pelo whatsapp",
             "texto pronto para pedir emprego por whatsapp",
             "mensagem para enviar curriculo no whatsapp",
-            "mensagem curta para enviar curriculo no whatsapp"
+            "mensagem curta para enviar curriculo no whatsapp",
+            "texto pronto para enviar curriculo whatsapp",
+            "curriculo em pdf pelo whatsapp",
+            "mensagem de apresentacao whatsapp emprego",
+            "como acompanhar curriculo enviado por whatsapp"
           ],
           "contentRole": "satellite",
           "parentPillarId": "send-resume-by-whatsapp",
@@ -4525,13 +4557,14 @@ export const BLOG_ARTICLES = [
         "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "alternativa-ao-canva-para-curriculo-ats",
-          "ats-resume-basics",
           "older-worker-resume",
+          "self-employed-resume",
+          "ats-resume-basics",
+          "general-services-resume",
           "describe-actual-job-duties"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-10T19:30:21.471Z",
+        "updatedAt": "2026-11-11T15:42:52.077Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",
@@ -4571,6 +4604,10 @@ export const BLOG_ARTICLES = [
           {
             "answer": "Aguarde de 3 a 5 dias úteis antes de qualquer contato para saber notícias. Se não houver retorno, envie uma única mensagem curta e educada perguntando se o documento foi recebido e reafirmando seu interesse na vaga.",
             "question": "Quanto tempo devo esperar para cobrar retorno no WhatsApp?"
+          },
+          {
+            "answer": "O prazo recomendado é aguardar de 3 a 5 dias úteis. Caso não receba retorno, envie uma mensagem educada em horário comercial perguntando se o processo seletivo continua aberto e confirmando se o arquivo PDF foi aberto sem problemas, sem demonstrar ansiedade ou cobrança excessiva.",
+            "question": "Qual o prazo ideal para mandar mensagem de acompanhamento após enviar o currículo pelo WhatsApp?"
           }
         ],
         "sources": [
