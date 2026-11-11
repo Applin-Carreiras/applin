@@ -3385,7 +3385,12 @@ export const BLOG_ARTICLES = [
             "currículo profissional experiente",
             "recolocação profissional 50+",
             "como atualizar currículo antigo",
-            "curriculo 50 anos"
+            "curriculo 50 anos",
+            "curriculo depois dos 50 anos",
+            "como fazer curriculo 50 anos",
+            "curriculo profissional maduro",
+            "etarismo no curriculo como evitar",
+            "curriculo acima de 50 anos modelo"
           ],
           "contentRole": "satellite",
           "parentPillarId": "send-resume-by-whatsapp",
@@ -3397,12 +3402,13 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
+          "self-employed-resume",
           "long-experience-resume",
           "return-to-work-resume",
           "career-gap-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T16:45:24.435Z",
+        "updatedAt": "2026-11-11T15:42:40.877Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para profissionais acima de 50 anos deve focar nos últimos 10 a 15 anos de trajetória, destacando resultados práticos comprovados, facilidade de convivência e cursos recentes. Não coloque data de nascimento ou documentos por segurança, priorizando o que você sabe fazer hoje para garantir que seu currículo seja valorizado por quem está contratando.",
@@ -4538,7 +4544,11 @@ export const BLOG_ARTICLES = [
             "como mandar curriculo pelo whatsapp",
             "texto pronto para pedir emprego por whatsapp",
             "mensagem para enviar curriculo no whatsapp",
-            "mensagem curta para enviar curriculo no whatsapp"
+            "mensagem curta para enviar curriculo no whatsapp",
+            "texto pronto para enviar curriculo whatsapp",
+            "curriculo em pdf pelo whatsapp",
+            "mensagem de apresentacao whatsapp emprego",
+            "como acompanhar curriculo enviado por whatsapp"
           ],
           "contentRole": "satellite",
           "parentPillarId": "send-resume-by-whatsapp",
@@ -4547,13 +4557,14 @@ export const BLOG_ARTICLES = [
         "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "alternativa-ao-canva-para-curriculo-ats",
-          "ats-resume-basics",
           "older-worker-resume",
+          "self-employed-resume",
+          "ats-resume-basics",
+          "general-services-resume",
           "describe-actual-job-duties"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-10T19:30:21.471Z",
+        "updatedAt": "2026-11-11T15:42:52.077Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",
@@ -4593,6 +4604,10 @@ export const BLOG_ARTICLES = [
           {
             "answer": "Aguarde de 3 a 5 dias úteis antes de qualquer contato para saber notícias. Se não houver retorno, envie uma única mensagem curta e educada perguntando se o documento foi recebido e reafirmando seu interesse na vaga.",
             "question": "Quanto tempo devo esperar para cobrar retorno no WhatsApp?"
+          },
+          {
+            "answer": "O prazo recomendado é aguardar de 3 a 5 dias úteis. Caso não receba retorno, envie uma mensagem educada em horário comercial perguntando se o processo seletivo continua aberto e confirmando se o arquivo PDF foi aberto sem problemas, sem demonstrar ansiedade ou cobrança excessiva.",
+            "question": "Qual o prazo ideal para mandar mensagem de acompanhamento após enviar o currículo pelo WhatsApp?"
           }
         ],
         "sources": [
