@@ -2737,17 +2737,23 @@ export const BLOG_ARTICLES = [
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/foto-no-curriculo-e-obrigatorio/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/foto-no-curriculo-e-obrigatorio/cover-square.webp"
         },
-        "description": "Descubra se foto e idade no currículo são obrigatórios segundo a CLT e a Lei 9.029/95, quando evitar para não ser barrado em sistemas ATS e 3 modelos prontos.",
-        "excerpt": "A legislação brasileira e os sistemas de triagem ATS dispensam fotos no currículo. Saiba como estruturar seus dados com segurança e profissionalismo.",
+        "description": "Descubra se foto no currículo é obrigatório no Brasil segundo a CLT e a Lei 9.029/95, por que os robôs ATS rejeitam e quando a imagem é aceitável.",
+        "excerpt": "Entenda por que a foto no currículo não é obrigatória no Brasil, o que diz a CLT, os erros em sistemas ATS e as únicas exceções em que a foto é aceitável.",
         "category": "Profissionais 50+",
         "cluster": "profissionais-50-plus",
         "searchIntent": "informational",
-        "primaryQuestion": "É obrigatório colocar foto ou idade no currículo segundo a CLT?",
+        "primaryQuestion": "Foto no currículo é obrigatório no Brasil?",
         "editorial": {
           "source": "internal",
           "priority": "B",
-          "primaryKeyword": "Foto no Currículo: É Obrigatório? O Que Diz a Lei e o Mercado",
-          "secondaryKeywords": [],
+          "primaryKeyword": "foto no curriculo e obrigatorio",
+          "secondaryKeywords": [
+            "precisa de foto no curriculo",
+            "colocar foto no curriculo clt",
+            "quando colocar foto no curriculo",
+            "curriculo com foto ou sem foto",
+            "foto no curriculo brasil"
+          ],
           "contentRole": "satellite",
           "targetMarket": "BR"
         },
@@ -2763,16 +2769,34 @@ export const BLOG_ARTICLES = [
           "retail-salesperson-resume"
         ],
         "publishedAt": "2026-11-10T20:00:20.509Z",
-        "updatedAt": "2026-11-10T20:00:20.509Z",
+        "updatedAt": "2026-11-11T17:16:28.407Z",
         "readingTime": "9 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Não. A legislação trabalhista brasileira (CLT Art. 373-A e Lei 9.029/95) proíbe expressamente a exigência de foto, idade ou estado civil em anúncios de emprego e triagens iniciais. Além disso, sistemas ATS como Gupy e Kenoby descartam fotos em PDF, gerando erros de leitura e rejeição técnica imediata.",
+        "heroAnswer": "Não, a foto no currículo não é obrigatória no Brasil e a regra geral de RH e recrutamento é não colocar. A legislação trabalhista (CLT Art. 373-A e Lei 9.029/95) veda exigências de imagem e idade para evitar discriminação, e robôs ATS descartam fotos em PDF por erros de leitura. As únicas exceções legítimas ocorrem quando o anúncio da vaga solicita a foto expressamente ou para profissões em que a imagem é parte central da função (como modelos, atores e recepção de eventos), caso em que se deve usar retrato sóbrio estilo 3x4 com fundo neutro.",
         "tags": [
           "profissionais-50-plus",
           "formatacao-curriculo",
           "direitos-trabalhistas",
           "curriculo-sem-foto",
           "comercio-varejo"
+        ],
+        "faq": [
+          {
+            "answer": "Não. A CLT (Art. 373-A) e a Lei Federal 9.029/95 proíbem a exigência de fotos e dados discriminatórios em anúncios de emprego. Para a grande maioria das vagas, o currículo deve conter apenas texto limpo.",
+            "question": "Foto no currículo é obrigatório no Brasil?"
+          },
+          {
+            "answer": "A inclusão de foto só é recomendada em duas situações: quando a empresa exige expressamente no anúncio de contratação ou para carreiras onde a imagem pessoal é inerente à atividade (atores, modelos, recepcionistas de eventos).",
+            "question": "Quando é aceitável ou necessário colocar foto no currículo?"
+          },
+          {
+            "answer": "Utilize o formato 3x4 (dos ombros para cima), iluminação natural clara, fundo neutro (parede branca ou bege) e roupas profissionais sóbrias. Evite selfies, óculos escuros, roupas de festa ou filtros de redes sociais.",
+            "question": "Como tirar uma foto adequada caso a vaga exija?"
+          },
+          {
+            "answer": "Na grande maioria das vezes, não. Recrutadores e comerciantes priorizam pontualidade, disposição e clareza nas experiências anteriores. Um documento sem foto e bem formatado passa maior credibilidade profissional.",
+            "question": "Colocar foto ajuda a me destacar se a vaga for no comércio local?"
+          }
         ],
         "sources": [
           {
