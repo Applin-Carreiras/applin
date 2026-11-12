@@ -16,6 +16,7 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Cálculo de Rescisão Trabalhista: Direitos e Prazos CLT 2026",
         "type": "article",
         "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
           "coverAlt": "Calculadora, caneta e documentos em mesa de trabalho para cálculo de rescisão trabalhista e verbas rescisórias CLT",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt/cover-square.webp",
@@ -26,7 +27,7 @@ export const BLOG_ARTICLES = [
         "description": "Domine o cálculo de rescisão CLT em 2026: tabelas por tipo de desligamento, prazos, multas e exemplos práticos. Garanta todos os seus direitos.",
         "excerpt": "Guia completo com tabelas, exemplos e prazos atualizados para calcular sua rescisão trabalhista em 2026.",
         "category": "Currículo ATS",
-        "cluster": "processos-seletivos",
+        "cluster": "carreira",
         "searchIntent": "informational",
         "primaryQuestion": "Como calcular a rescisão trabalhista em 2026 e quais são os direitos e prazos conforme a CLT?",
         "editorial": {
@@ -45,7 +46,7 @@ export const BLOG_ARTICLES = [
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T17:00:00.478+00:00",
-        "updatedAt": "2026-11-10T15:25:12.677Z",
+        "updatedAt": "2026-11-12T17:24:30.654Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "O cálculo da rescisão CLT em 2026 soma saldo de salário, aviso prévio, férias vencidas e proporcionais, 13º proporcional, FGTS e multa de 40% (ou 20% no acordo). O pagamento deve ocorrer em até 10 dias corridos após o desligamento, com homologação eSocial e multa por atraso.",
@@ -54,6 +55,24 @@ export const BLOG_ARTICLES = [
           "guia de calculo de rescisao trabalhista direitos e prazos clt",
           "carreira",
           "mercado de trabalho"
+        ],
+        "faq": [
+          {
+            "answer": "Pelo artigo 477 da CLT, a empresa tem o prazo improrrogável de até 10 dias corridos após o término do contrato de trabalho para pagar todas as verbas rescisórias, independentemente de o aviso prévio ter sido trabalhado ou indenizado. O atraso no pagamento gera multa equivalente a um salário integral do empregado.",
+            "question": "Qual é o prazo legal para a empresa pagar a rescisão trabalhista?"
+          },
+          {
+            "answer": "Você tem direito ao saldo de salário dos dias trabalhados, aviso prévio (trabalhado ou indenizado proporcional), 13º salário proporcional, férias vencidas e proporcionais com acréscimo de um terço, saque do saldo do FGTS com a multa rescisória de 40% e as guias para dar entrada no seguro-desemprego.",
+            "question": "Quais verbas rescisórias eu recebo se for demitido sem justa causa?"
+          },
+          {
+            "answer": "Ao pedir demissão, o trabalhador não recebe a multa de 40% do FGTS, não tem autorização para sacar o saldo retido da conta vinculada do FGTS e não tem direito ao seguro-desemprego. Recebe apenas o saldo de salário, o 13º salário proporcional e as férias proporcionais com o terço constitucional.",
+            "question": "O que o trabalhador perde ao pedir demissão por conta própria?"
+          },
+          {
+            "answer": "Pela Lei nº 12.506/2011, todo trabalhador tem direito a 30 dias de aviso prévio no primeiro ano de empresa, sendo somados 3 dias adicionais para cada ano completo de trabalho na mesma organização, até atingir o limite máximo de 90 dias (para quem tem 20 ou mais anos de casa).",
+            "question": "Como funciona o aviso prévio proporcional ao tempo de serviço?"
+          }
         ],
         "sources": [
           {
@@ -78,6 +97,7 @@ export const BLOG_ARTICLES = [
         "seoTitle": "A Profissão que Mais Cresceu com IA: Por Que Eletricistas?",
         "type": "article",
         "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
           "coverAlt": "Eletricista profissional trabalhando na manutenção e cabeamento de quadro elétrico e painel industrial",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-square.webp",
@@ -88,7 +108,7 @@ export const BLOG_ARTICLES = [
         "description": "Reportagem da Exame mostra que a profissão que mais cresceu com a IA é a de eletricista, impulsionada pela expansão dos data centers e da demanda por energia.",
         "excerpt": "Eletricistas lideram crescimento de profissões na era da IA, aponta reportagem da Exame.",
         "category": "Carreira & Nichos",
-        "cluster": "retorno-mercado",
+        "cluster": "profissoes-oficios",
         "searchIntent": "informational",
         "primaryQuestion": "Qual é a profissão que mais cresceu com a inteligência artificial?",
         "editorial": {
@@ -107,7 +127,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-10-07T02:00:02.864+00:00",
-        "updatedAt": "2026-11-06T17:12:35.320Z",
+        "updatedAt": "2026-11-12T17:24:38.478Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Segundo reportagem da Exame e levantamento do setor de infraestrutura, a profissão técnica que mais cresceu com a expansão da IA é a de eletricista industrial, impulsionada pela construção acelerada de data centers modernos e pela demanda contínua por conexões de energia de alta capacidade no Brasil e no exterior.",
@@ -116,6 +136,20 @@ export const BLOG_ARTICLES = [
           "A profissão que mais cresceu com a IA é justamente a que ninguém previa",
           "carreira",
           "mercado de trabalho"
+        ],
+        "faq": [
+          {
+            "answer": "Os sistemas de inteligência artificial dependem de grandes centros de processamento de dados (data centers) e redes de energia de alta capacidade para operar. Isso ampliou a necessidade física de eletricistas especializados em montagem de subestações, infraestrutura de energia ininterrupta e manutenção preventiva que softwares não conseguem executar.",
+            "question": "Por que a inteligência artificial impulsionou a demanda por eletricistas?"
+          },
+          {
+            "answer": "Não. O trabalho do eletricista envolve atuação em locais imprevisíveis, espaços confinados, reformas prediais antigas, risco de arco elétrico e tomada de decisão manual em campo com normas de segurança (como a NR-10). Essas tarefas exigem destreza física humana e adaptação constante ao ambiente real.",
+            "question": "O trabalho de eletricista corre risco de ser substituído por robôs nos próximos anos?"
+          },
+          {
+            "answer": "Além da formação técnica básica de eletricista instalador e comandos elétricos, é fundamental manter a certificação da NR-10 (Segurança em Instalações e Serviços em Eletricidade) e NR-35 (Trabalho em Altura) atualizadas, buscando especializações em energia solar fotovoltaica, quadros de distribuição e automação predial.",
+            "question": "Quais cursos um eletricista deve fazer para aproveitar essa valorização do mercado?"
+          }
         ],
         "sources": [
           {
@@ -170,7 +204,7 @@ export const BLOG_ARTICLES = [
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77"
         ],
         "publishedAt": "2026-10-07T18:00:15.791+00:00",
-        "updatedAt": "2026-11-10T15:25:12.677Z",
+        "updatedAt": "2026-11-12T17:25:06.740Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "As perguntas comportamentais em entrevistas de emprego avaliam resolução de conflitos, resiliência sob pressão e histórico de entregas. Estruture sua resposta aplicando o método STAR (Situação, Tarefa, Ação e Resultado), demonstrando competências práticas com métricas objetivas, aprendizados adquiridos e foco consistente em soluções que impactaram a empresa.",
@@ -179,6 +213,20 @@ export const BLOG_ARTICLES = [
           "perguntas comportamentais mais dificeis na entrevista e como responder com metodo star",
           "carreira",
           "mercado de trabalho"
+        ],
+        "faq": [
+          {
+            "answer": "STAR é uma fórmula simples para estruturar respostas contando histórias reais de trabalho: Situação (o cenário ou problema que você encontrou), Tarefa (qual era a sua responsabilidade direta), Ação (o que você fez na prática para resolver) e Resultado (o desfecho positivo alcançado).",
+            "question": "O que significa a sigla STAR nas entrevistas de emprego?"
+          },
+          {
+            "answer": "Escolha um erro real de trabalho antigo, mas que não envolva conduta ética ou prejuízo financeiro grave. Explique rapidamente o equívoco, assuma a responsabilidade sem culpar terceiros e dê ênfase total à solução rápida que você aplicou e ao aprendizado que evitou que o erro acontecesse novamente.",
+            "question": "O que responder quando o entrevistador pergunta \"Conte sobre um erro que você cometeu\"?"
+          },
+          {
+            "answer": "Treine três histórias do seu histórico profissional com antecedência (uma sobre trabalho em equipe, uma sobre entrega sob pressão e outra sobre atendimento difícil). Na hora da pergunta, respire fundo, agradeça a questão para ganhar alguns segundos de reflexão e siga o roteiro do método STAR de forma calma e natural.",
+            "question": "Como responder a perguntas difíceis se eu fico muito nervoso na hora da entrevista?"
+          }
         ],
         "sources": [
           {
@@ -203,6 +251,7 @@ export const BLOG_ARTICLES = [
         "seoTitle": "IA Vai Substituir Empregos? O que os Dados Revelam para 2026",
         "type": "article",
         "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
           "coverAlt": "Linha de produção automatizada com braços robóticos industriais exemplificando o futuro do trabalho",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho/cover-square.webp",
@@ -230,7 +279,7 @@ export const BLOG_ARTICLES = [
           "noticia-entrevistas-video-ia-processos-seletivos"
         ],
         "publishedAt": "2026-10-05T11:50:48.262+00:00",
-        "updatedAt": "2026-11-10T15:25:12.677Z",
+        "updatedAt": "2026-11-12T17:24:56.540Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Os dados indicam que a IA não substitui empregos em massa, mas transforma funções: tarefas repetitivas são automatizadas enquanto cresce a demanda por habilidades digitais, socioemocionais e de supervisão de sistemas. A preparação exige requalificação contínua, domínio de ferramentas como ATS e Gupy e adaptação às exigências da CLT e do MTE.",
@@ -238,6 +287,20 @@ export const BLOG_ARTICLES = [
           "carreira",
           "IA vai substituir empregos? O que os dados mostram (e como se preparar para o futuro do trabalho)",
           "mercado de trabalho"
+        ],
+        "faq": [
+          {
+            "answer": "Profissões que exigem intervenção manual e física em ambientes variados (eletricistas, encanadores, mecânicos, cuidadores de idosos, técnicos de enfermagem e motoristas de transporte público) e funções que dependem de empatia direta, negociação presencial e cuidado humano apresentam baixíssimo risco de substituição.",
+            "question": "Quais profissões estão mais protegidas da substituição por inteligência artificial?"
+          },
+          {
+            "answer": "Os dados econômicos do Ministério do Trabalho e da Organização Internacional do Trabalho mostram que essas funções estão sendo transformadas, e não extintas. Tarefas mecânicas e repetitivas de digitação diminuem, mas cresce a demanda por profissionais que saibam operar sistemas digitais, conferir documentos, tirar dúvidas de clientes com cordialidade e resolver exceções.",
+            "question": "A inteligência artificial vai acabar com vagas de escritório e atendimento?"
+          },
+          {
+            "answer": "Valorizando sua maturidade, inteligência emocional e histórico de confiabilidade. Aprenda o uso básico de ferramentas digitais do seu setor (aplicativos de celular, WhatsApp de trabalho, planilhas simples) e destaque no currículo sua capacidade de resolver imprevistos, pontualidade e facilidade de convivência em equipe.",
+            "question": "Como profissionais com mais de 45 ou 50 anos podem se proteger das mudanças tecnológicas?"
+          }
         ],
         "sources": [
           {
@@ -1972,6 +2035,7 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por RH",
         "type": "article",
         "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
           "coverAlt": "Notebook aberto em mesa de trabalho com interface web para gestão de contatos e perfil profissional no LinkedIn",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters/cover-square.webp",
@@ -1982,7 +2046,7 @@ export const BLOG_ARTICLES = [
         "description": "Aprenda a otimizar seu perfil, usar palavras-chave e integrar com ATS para ser encontrado por quem contrata e selecionadores de vagas no LinkedIn. Guia prático 2026.",
         "excerpt": "Guia prático para otimizar seu perfil no LinkedIn e ser encontrado por quem contrata e selecionadores de vagas em 2026.",
         "category": "Currículo ATS",
-        "cluster": "plataformas-recrutamento",
+        "cluster": "palavras-chave",
         "searchIntent": "informational",
         "primaryQuestion": "Como usar o LinkedIn para ser encontrado por quem contrata e selecionadores de vagas?",
         "editorial": {
@@ -2001,7 +2065,7 @@ export const BLOG_ARTICLES = [
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T18:00:12.183+00:00",
-        "updatedAt": "2026-11-06T17:13:59.932Z",
+        "updatedAt": "2026-11-12T17:24:12.484Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para ser encontrado por quem contrata e selecionadores de vagas no LinkedIn, otimize o título e a seção 'Sobre' com palavras-chave da sua área, ative o modo 'Aberto a Oportunidades', mantenha o perfil atualizado e integrado a ATS como Gupy e Kenoby, e participe de comunidades do seu setor.",
@@ -2010,6 +2074,20 @@ export const BLOG_ARTICLES = [
           "como usar o linkedin para ser encontrado por quem contrata e selecionadores de vagas",
           "carreira",
           "mercado de trabalho"
+        ],
+        "faq": [
+          {
+            "answer": "Coloque seu cargo exato ou especialidade de atuação (como Operador de Caixa, Auxiliar Administrativo ou Eletricista de Manutenção) acompanhado de suas principais rotinas. Evite termos vagos como \"em busca de recolocação\" ou \"aberto a desafios\", pois as equipes de seleção buscam pelo nome da função e ferramentas reais de trabalho.",
+            "question": "O que devo colocar no título do LinkedIn para aparecer nas buscas de vagas?"
+          },
+          {
+            "answer": "Sim, o selo ajuda os algoritmos a priorizarem seu perfil nas ferramentas de contratação. Caso você já esteja trabalhando e queira manter a discrição, é possível escolher a opção que torna seu interesse visível apenas para quem busca candidatos com contas corporativas de recrutamento, sem exibir o selo público na foto.",
+            "question": "Vale a pena ativar o selo verde \"Open to Work\" no perfil?"
+          },
+          {
+            "answer": "Foque na sua prática profissional e pontualidade. Escreva de dois a três parágrafos curtos contando seus anos de experiência, os setores onde já atuou, os tipos de sistemas ou equipamentos que opera no dia a dia e sua disponibilidade de turnos ou viagens. O setor de contratação valoriza estabilidade e execução prática.",
+            "question": "Como preencher a seção \"Sobre\" se eu não tenho formação universitária?"
+          }
         ],
         "sources": [
           {
@@ -2034,6 +2112,7 @@ export const BLOG_ARTICLES = [
         "seoTitle": "6 Frases Educadas que Prejudicam sua Imagem no Trabalho",
         "type": "article",
         "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
           "coverAlt": "Profissionais dialogando em reunião corporativa sobre comunicação interpessoal no trabalho",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho/cover-square.webp",
@@ -2061,7 +2140,7 @@ export const BLOG_ARTICLES = [
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d"
         ],
         "publishedAt": "2026-10-05T03:00:00.538+00:00",
-        "updatedAt": "2026-11-06T18:57:33.198Z",
+        "updatedAt": "2026-11-12T17:24:21.759Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Frases como 'desculpe incomodar', 'não sei se é minha obrigação' e 'só estou passando para avisar' parecem educadas, mas transmitem insegurança, falta de iniciativa ou passividade. Substitua-as por formulações diretas e propositivas que reforcem sua competência e profissionalismo.",
@@ -2069,6 +2148,20 @@ export const BLOG_ARTICLES = [
           "carreira",
           "6 frases que parecem educadas, mas podem prejudicar sua imagem no trabalho",
           "mercado de trabalho"
+        ],
+        "faq": [
+          {
+            "answer": "O pedido frequente de desculpas para tarefas normais da rotina (como tirar uma dúvida necessária ou entregar uma demanda no prazo) pode transmitir insegurança involuntária e enfraquecer sua autoridade profissional. O ideal é substituir \"desculpe o incômodo\" por uma expressão de apreço, como \"obrigado pelo tempo e apoio\".",
+            "question": "Por que pedir desculpas em excesso no trabalho pode ser prejudicial?"
+          },
+          {
+            "answer": "Em vez de responder de forma negativa com \"não é da minha área\" ou \"não sei fazer\", declare prontidão para aprender com alinhamento de prioridades: \"Vou me informar sobre o procedimento correto e trago um retorno até a tarde\" ou \"Posso verificar o passo a passo com a equipe para realizar\".",
+            "question": "O que responder quando não sei fazer uma tarefa solicitada pelo gestor?"
+          },
+          {
+            "answer": "Use fatos, registros e perguntas colaborativas. Troque \"você está errado\" por \"com base nos registros do mês anterior, observei outro comportamento nos pedidos; que tal compararmos os dados?\". Isso foca a conversa no problema prático e preserva a harmonia da equipe de trabalho.",
+            "question": "Como me posicionar de forma educada e firme em reuniões sem parecer agressivo?"
+          }
         ],
         "sources": [
           {
@@ -2093,6 +2186,7 @@ export const BLOG_ARTICLES = [
         "seoTitle": "Como Encontrar Emprego Rápido: 5 Estratégias para 2026",
         "type": "article",
         "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
           "coverAlt": "Candidatos e recrutadores dialogando em feira de empregos e oportunidades profissionais",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca/cover-square.webp",
@@ -2122,7 +2216,7 @@ export const BLOG_ARTICLES = [
           "336fd513-4e09-4957-98cd-5ec59670c101"
         ],
         "publishedAt": "2026-10-07T18:00:04.461+00:00",
-        "updatedAt": "2026-11-10T15:34:32.116Z",
+        "updatedAt": "2026-11-12T17:24:46.862Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para encontrar emprego rápido em 2026, otimize seu currículo para sistemas ATS, diversifique canais de candidatura, prepare-se para entrevistas, ative sua rede de contatos e entenda seus direitos trabalhistas. Um plano de ação com metas diárias e prazos realistas acelera a recolocação.",
@@ -2130,6 +2224,20 @@ export const BLOG_ARTICLES = [
           "carreira",
           "Como encontrar emprego rápido: 5 estratégias para acelerar sua busca",
           "mercado de trabalho"
+        ],
+        "faq": [
+          {
+            "answer": "Enviar 10 currículos personalizados traz muito mais entrevistas. Os sistemas de triagem eletrônica e as equipes de seleção descartam currículos genéricos que não contêm as palavras exatas da vaga. Ajustar o título e destacar três ou quatro experiências práticas compatíveis com o anúncio multiplica suas chances.",
+            "question": "O que é mais eficaz: enviar 100 currículos genéricos ou 10 currículos personalizados?"
+          },
+          {
+            "answer": "Sim, especialmente para vagas no comércio de bairro, construção civil, oficinas, condomínios e restaurantes. Peça educadamente para falar com o gerente ou encarregado no início da manhã, entregue uma folha limpa e bem impressa, apresentando-se com simpatia e disponibilidade para início imediato.",
+            "question": "Vale a pena entregar currículo impresso pessoalmente no comércio e empresas?"
+          },
+          {
+            "answer": "O formato PDF é a opção recomendada. Ele mantém a formatação intacta tanto na tela do celular quanto no computador do selecionador, sem desalinhar margens ou fontes. Salve o arquivo com seu nome e cargo, por exemplo: Curriculo-Carlos-Silva-Motorista.pdf.",
+            "question": "Qual o melhor formato de arquivo para enviar currículo por e-mail ou WhatsApp?"
+          }
         ],
         "sources": [
           {
