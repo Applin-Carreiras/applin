@@ -2842,8 +2842,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-servicos-gerais",
         "primaryTopicId": "curriculo-para-servicos-gerais",
         "status": "published",
-        "title": "Currículo para Serviços Gerais: 3 Modelos Prontos e CBO",
-        "seoTitle": "Currículo para Serviços Gerais: 3 Modelos Prontos e CBO",
+        "title": "Currículo para Serviços Gerais: 3 Modelos Prontos e Objetivo",
+        "seoTitle": "Currículo para Serviços Gerais: 3 Modelos Prontos e Objetivo",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JYwAAuHoSqQA/c6CWseV04E9v0XOMHKcNgLXeHVmB5r+mVlBQAAA",
@@ -2854,7 +2854,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cleaning_of_a_floor_in_company_Vietnam.jpg"
         },
-        "description": "Modelos prontos de currículo para serviços gerais e limpeza com códigos CBO oficiais. Exemplos para copiar, rotinas de trabalho e dicas para passar no ATS.",
+        "description": "Veja modelos prontos de currículo para serviços gerais e limpeza com frases de objetivo, rotinas reais e CBO oficial. Exemplos simples para copiar em PDF.",
         "excerpt": "3 modelos prontos de currículo para serviços gerais com códigos CBO oficiais, exemplos de rotinas operacionais e guia prático para aprovação no ATS.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -2889,7 +2889,7 @@ export const BLOG_ARTICLES = [
           "ats-resume-basics"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-11T18:41:36.347Z",
+        "updatedAt": "2026-11-12T14:08:22.391Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais com a nomenclatura formal da CBO (MTE) e salve o documento em formato PDF em coluna única para garantir leitura imediata por quem está contratando.",
@@ -4541,8 +4541,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-enviar-curriculo-pelo-whatsapp",
         "primaryTopicId": "como-enviar-curriculo-pelo-whatsapp",
         "status": "published",
-        "title": "Como Enviar Currículo pelo WhatsApp: 7 Textos Prontos",
-        "seoTitle": "Como Enviar Currículo pelo WhatsApp: 7 Textos Prontos",
+        "title": "Como Enviar Currículo pelo WhatsApp: 7 Textos Prontos em PDF",
+        "seoTitle": "Como Enviar Currículo pelo WhatsApp: 7 Textos Prontos em PDF",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABUB8JZwAAvwkSiog6gAA/szUwb6KmPfVnWCt7VD1nBQLur67RZXhQ33o71gGGuuLk9pvCDrm46d49XW3ziqgIAAA",
@@ -4553,7 +4553,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Whatsapp_texting.jpg"
         },
-        "description": "Aprenda como enviar currículo pelo WhatsApp no celular: 7 modelos prontos para copiar, horários certos (08h às 18h), envio em PDF e checklist anti-golpe.",
+        "description": "Copie 7 textos prontos e simples para enviar currículo por WhatsApp em PDF. Modelos curtos para celular, horários certos (8h às 18h) e mensagem educada.",
         "excerpt": "Guia prático com 7 modelos prontos de mensagens para enviar currículo pelo WhatsApp no celular, regras de horário comercial e envio seguro em PDF.",
         "category": "Formatação e legibilidade",
         "cluster": "formatacao-legibilidade",
@@ -4592,7 +4592,7 @@ export const BLOG_ARTICLES = [
           "describe-actual-job-duties"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-11T19:33:59.420Z",
+        "updatedAt": "2026-11-12T14:08:10.064Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",
