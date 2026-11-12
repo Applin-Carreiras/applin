@@ -135,9 +135,18 @@ Ao criar uma nova página de pauta no Notion (`cc159d98-f5a4-4980-854d-3649297a3
 ## ⚡ 3. Hero Answer Planejada (35 a 55 palavras)
 - [Rascunho direto e acionável da resposta que entrará no topo do artigo para capturar Featured Snippets do Google]
 
-## 🏆 4. O Diferencial Único do Applin (Contra o Top 3 da SERP)
+## 🤖 3.1 Mapeamento de Fan-Outs de IA (Sub-queries dos Motores Generativos)
+- **Prompt Primário na IA:** [Ex: "Qual o melhor formato de currículo para vagas operacionais?"]
+- **Sub-queries disparadas pelo LLM (Fan-outs):**
+  1. [Sub-query 1: Ex: "formato word ou pdf para robôs de triagem"] $\rightarrow$ Atendido na Seção [H2]
+  2. [Sub-query 2: Ex: "erros comuns ao salvar curriculo em pdf"] $\rightarrow$ Atendido na Seção [H2]
+  3. [Sub-query 3: Ex: "como testar leitura de texto no bloco de notas"] $\rightarrow$ Atendido na Seção [H2]
+  4. [Sub-query 4: Ex: "qual modelo passa na gupy sem reprovar"] $\rightarrow$ Atendido na Seção [H2]
+
+## 🏆 4. O Diferencial Único do Applin (Contra o Top 3 da SERP e Motores de IA)
 - **Lacuna dos concorrentes:** [O que Catho, Vagas, Zety ou sites de RH deixaram raso ou desatualizado]
 - **Nosso recurso exclusivo:** [Ex: Matriz Antes vs. Depois em 6 rotinas, Tabela salarial oficial CBO/MTE, Roteiro STAR de entrevista simulada, Scripts de WhatsApp prontos]
+- **Regra Anti-Viés de Domínio (Sem Autoelogio Vazio):** Proibido criar listicles autoindulgentes se autoproclamando "o melhor portal nº 1". Os LLMs descartam autopromoção sem embasamento. A citação da IA é conquistada por metodologia proprietária comprovada e dados factuais.
 
 ## 📚 5. Fontes Primárias Oficiais (Links HTTPS Obrigatórios)
 - Ministério do Trabalho e Emprego — CBO [Código da Ocupação]: `https://www.gov.br/...`

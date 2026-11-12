@@ -89,7 +89,27 @@ $$\text{Título} = [\text{Palavra-Chave à Esquerda}] + \text{": "} + [\text{Nú
 
 ---
 
-## 🛠️ 5. Protocolo de Manutenção e Otimização de Títulos (GSC)
+## 🤖 5. Engenharia de Títulos para GEO & Mecanismos de IA (SearchGPT, Claude, Gemini)
+
+As inteligências artificiais decompõem buscas em *fan-outs* de linguagem natural. Para que o título seja selecionado pelos LLMs nas etapas de RAG (*Retrieval-Augmented Generation*), adote os seguintes aceleradores de GEO:
+
+### 1. O Poder do Superlativo de Decisão ("Melhor" / "Qual o Melhor")
+* **Por que funciona:** Usuários perguntam à IA: *"Qual o melhor formato de currículo para a Gupy?"* ou *"Qual o melhor modelo para primeiro emprego?"*.
+* Títulos que contêm **"Melhor"**, **"Ideal"** ou **"Definitivo"** capturam essas intenções de alta conversão sem custo adicional de SEO.
+* **Exemplo:** `Melhor Formato de Currículo para ATS: Word ou PDF?` *(51 chars)*
+
+### 2. Formatos Favoritos dos LLMs no Título:
+* **"Guia Passo a Passo":** Sinaliza processo estruturado e atrai sub-queries de método.
+* **"Comparativo" / "Vs":** Captura intenção de decisão entre ferramentas (`Canva vs ATS`, `Word vs PDF`).
+* **"Prompts Prontos" / "Mensagens Prontas":** Captura o público que busca automação prática sem alucinação.
+* **Exemplo:** `Currículo com IA: 5 Prompts para Passar na Gupy e ATS` *(52 chars)*
+
+### 3. Menção Explícita de Plataformas Dominantes (Gupy, WhatsApp, ATS):
+* A inclusão das marcas e sistemas onde os processos seletivos realmente acontecem valida a especificidade do artigo tanto para o algoritmo clássico do Google quanto para as buscas semânticas dos robôs de IA.
+
+---
+
+## 🛠️ 6. Protocolo de Manutenção e Otimização de Títulos (GSC)
 
 Quando um agente for acionado para otimizar artigos existentes, siga este passo a passo cirúrgico:
 

@@ -301,17 +301,49 @@ call_mcp_tool(
 ```
 
 ### 6.2 AI Visibility & GEO (Generative Engine Optimization) — Métricas de Citação por IA
-O tráfego de busca evoluiu para mecanismos generativos de IA (SearchGPT, ChatGPT, Perplexity, Google Gemini, Google AI Overviews). 
+O tráfego de busca evoluiu para mecanismos generativos de IA (SearchGPT, ChatGPT Search, Perplexity, Claude Web Search, Google Gemini e Google AI Overviews). 
 
-Para que o Applin seja citado nominalmente como fonte primária por esses motores e atinja nota máxima em validadores de redação profissional (Yoast SEO, Semrush Writing Assistant), todo artigo deve seguir os **padrões matemáticos de legibilidade e engenharia de GEO**:
+> **A Invariante Definitiva de GEO:**  
+> *"GEO é SEO. A única diferença real é que você precisa ranquear nos rankings dos outros, não apenas nos seus próprios."*  
+> Os LLMs constroem respostas por síntese de consenso da web. Se múltiplos domínios independentes e de autoridade citam o Applin, a IA consolida a recomendação.
 
-#### Diretrizes Sintáticas e Métricas de Redação para GEO:
+#### 1. A Dinâmica de "Fan-Outs" (Sub-Consultas Paralelas dos LLMs)
+Quando um usuário digita um prompt em linguagem natural (ex: *"Qual o melhor formato de currículo para passar na Gupy?"*), os motores generativos não fazem uma busca simples. Eles realizam um **Fan-out**, decompondo o prompt em 5 a 15 sub-consultas paralelas na web:
+* Sub-query 1: *"melhor formato curriculo gupy word ou pdf"*
+* Sub-query 2: *"gupy reprova curriculo canva em duas colunas"*
+* Sub-query 3: *"teste do bloco de notas curriculo ats"*
+* Sub-query 4: *"erros que reprovam na gupy"*
+
+**Diretriz Operacional do Applin:**
+* Escolha de 5 a 10 prompts-alvo prioritários por cluster temático. Cada um desdobra ~10 sub-queries, gerando 50 a 100 intenções a serem atendidas.
+* Audite a trilha de busca (*search trail*) da IA e garanta que haja uma resposta direta no artigo (ou em parceiros externos) para cada ramo do fan-out.
+* **Ranquear #1 no Google Clássico para as sub-consultas:** A IA extrai o contexto dos primeiros resultados orgânicos. Se o Applin estiver no topo do Google para a sub-query, a IA o cita como fonte primária no RAG.
+
+#### 2. Os 5 Formatos Prediletos que os LLMs Mais Raspam e Citam:
+1. **Comparações Diretas e Superlativos Práticos:** Artigos e blocos com *"Melhor X para Y"* (ex: *Melhor formato para ATS: Word ou PDF*).
+2. **Guias Práticos Aprofundados Passo a Passo:** Tutoriais long-form (>2.000 palavras) com etapas numeradas e respostas atômicas logo sob o H2.
+3. **Estudos de Caso e Avaliações Reais:** Demonstrações práticas (ex: *teste de leitura ATS no Bloco de Notas*, *exemplos reais de CBO*).
+4. **Fóruns e Comunidades:** Tópicos do Reddit, comunidades de candidatos e discussões reais citadas como evidência.
+5. **Imprensa, Pesquisa e Portais de Notícias:** Dados oficiais (MTE, IBGE, CBO) que validam factualmente a tese.
+
+#### 3. Erradicação de Listicles Autoindulgentes & Foco em Digital PR:
+* **Zero autoelogio vazio:** A IA identifica viés de domínio (*self-serving bias*). Artigos próprios que se auto-elegem "a melhor solução nº 1" sem diferenciais metodológicos são descartados pelos LLMs.
+* **Metodologias Proprietárias:** Crie termos e frameworks próprios protegidos por autoria clara (ex: *Teste do Bloco de Notas*, *Método STAR narrativo*, *Regra das 4 Mensagens de WhatsApp*).
+* **Auditoria de Concorrentes Citados:** Inspecione quem a IA cita nas consultas-alvo. Esses domínios são a lista prioritária de parcerias editoriais e outreach (veja skill `applin-backlinks-outreach`).
+
+#### 4. Métrica Real de GEO: Share of Voice (Taxa de Citação)
+* No GEO não existe "posição 1 fixa", pois as respostas dos LLMs variam conforme o contexto do usuário.
+* Meça a **Taxa de Citação (Share of Voice)**: em 10 execuções do mesmo prompt, em quantas o Applin é citado nominalmente como fonte recomendada.
+* Registre as rodadas de teste no relatório versionado `reports/geo-baseline-YYYY-MM-DD.csv`.
+
+#### 5. Diretrizes Sintáticas e Métricas de Redação para GEO:
 1. **Voz Passiva $\le$ 10% (Voz Ativa $\ge$ 90%):** O sujeito executa a ação diretamente (*"O recrutador analisou o documento"*, nunca *"O documento foi analisado"*). Aumenta a velocidade de processamento dos modelos e evita lentidão burocrática.
 2. **Palavras de Transição $\ge$ 25% (Ideal 30% a 40%):** Pelo menos 1 a cada 4 frases deve conter conectivos lógicos (*além disso*, *por isso*, *dessa forma*, *portanto*, *no entanto*, *por exemplo*), criando um fluxo contínuo sem solavancos.
 3. **Média de 18 a 25 Palavras por Frase:** Frases acima de 30 palavras são penalizadas em legibilidade e desestruturam o resumo de IA. Alternar frases curtas de impacto com frases médias.
 4. **Hero Answer Atômica (35 a 55 palavras):** Resposta imediata sob o H2 sem introduções ocas (*"No mercado de trabalho atual..."*), pronta para extração direta como *Featured Snippet* ou citação de IA.
 5. **Entidades Nominais e Fontes Primárias:** Citação obrigatória de códigos da CBO (MTE), normas regulamentadoras (NRs) e artigos da CLT.
-6. **Ineditismo Absoluto & Zero Menção Comercial:** Conteúdo 100% original, focado na dignidade e orientação do trabalhador, sem qualquer viés comercial disfarçado.
+6. **Entidade Única e Consistência Global:** Mesma identidade de marca em Schema.org (`Organization`), perfil do autor (`Person`), links sociais e páginas institucionais.
+7. **Ineditismo Absoluto & Zero Menção Comercial:** Conteúdo 100% original, focado na dignidade e orientação do trabalhador, sem qualquer viés comercial disfarçado.
 
 > 📄 **Consulte o Manual Completo de Legibilidade e GEO:**  
 > `.agents/skills/applin-humanized-content/references/editorial-readability-geo-metrics.md`

@@ -104,6 +104,15 @@ O Applin não compra backlinks, não utiliza redes de blogs privadas (PBN) e rej
 
 ---
 
+### Pilar 4: GEO & Citação por IA ("Rank in Other People's Rankings")
+* **A Regra de Ouro do GEO:** Em mecanismos generativos (SearchGPT, ChatGPT Search, Claude, Gemini, Perplexity), a IA valida relevância por **consenso entre múltiplos domínios independentes**.
+* **Como montar a lista de prospecção via GEO:**
+  1. Consulte o arquivo versionado `reports/geo-baseline-YYYY-MM-DD.csv` na coluna `Concorrentes Citados`.
+  2. Os domínios que continuam aparecendo sistematicamente nas respostas da IA para os prompts de carreira (`catho.com.br`, `guiadacarreira.com.br`, `meucurriculoperfeito.com.br`, `gupy.io`, `vagas.com.br`, `cvaudit.com.br`) formam a **lista de inteligência de co-citação**.
+  3. Proponha co-produção editorial, oferecimento de estudos com fontes primárias (CBO/MTE) ou parcerias institucionais para que o Applin seja citado dentro desses ecossistemas que os LLMs usam para síntese de RAG.
+
+---
+
 ## ⚙️ 3. A Infraestrutura Técnica Local (`scripts/outreach/`)
 
 A operação de outreach está implementada nativamente no repositório do Applin:
