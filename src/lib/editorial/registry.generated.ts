@@ -2239,8 +2239,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-porteiro",
         "primaryTopicId": "curriculo-para-porteiro",
         "status": "published",
-        "title": "Currículo para Porteiro: Guia em 5 Passos e Modelo Pronto",
-        "seoTitle": "Currículo para Porteiro: Guia em 5 Passos e Modelo Pronto",
+        "title": "Currículo para Porteiro: 3 Modelos Prontos em PDF e CBO",
+        "seoTitle": "Currículo para Porteiro: 3 Modelos Prontos em PDF e CBO",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoQAAkABUB8JQAAOZL55tYAAM4+Q3QYS6p24ssf9bhmN5tKwc9Kyw0G0KrhI4QPpw1VHKu6tgAAAA==",
@@ -2251,7 +2251,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Grand_Doubletree_concierge.jpg"
         },
-        "description": "Copie modelo pronto de currículo para porteiro e controlador de acesso. Veja como destacar CFTV, atendimento, escalas e rotinas para passar na seleção.",
+        "description": "Copie modelos prontos de currículo para porteiro e controlador de acesso em PDF. Veja CBO 5174, escala 12x36, operação de CFTV e frases para copiar.",
         "excerpt": "Modelo pronto de currículo para porteiro e controlador de acesso em PDF com funções de portaria, CFTV, controle de acesso e atendimento a moradores.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -2282,7 +2282,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-11T17:25:52.666Z",
+        "updatedAt": "2026-11-12T14:24:22.087Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para porteiro deve destacar o controle de acesso de moradores e visitantes, operação de sistemas de CFTV, registro de correspondências e disciplina em escalas de revezamento. Ao estruturar seu documento, diferencie claramente a portaria da vigilância armada e salve o arquivo em PDF para envio ágil no recrutamento.",
