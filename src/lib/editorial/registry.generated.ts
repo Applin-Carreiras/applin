@@ -1001,7 +1001,7 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-12T15:41:28.649Z",
+        "updatedAt": "2026-11-12T17:32:03.202Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para fazer um currículo de transição de carreira eficiente, estruture um resumo profissional conectando sua bagagem prática anterior à nova área e reescreva as experiências anteriores destacando competências transferíveis e o vocabulário da nova profissão.",
@@ -1018,8 +1018,16 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Não apague. Reformule as descrições para enfatizar as atividades e habilidades que possuem relevância no novo setor.",
-            "question": "Devo apagar minhas experiências antigas ao mudar de área?"
+            "answer": "Use um resumo profissional claro no topo da página conectando a experiência anterior às demandas da nova área. Destaque competências transferíveis como organização de processos, resolução de problemas, pontualidade e atendimento a pessoas, mostrando que sua bagagem acumulada é uma vantagem competitiva.",
+            "question": "Como justificar uma transição de carreira no currículo sem parecer indeciso?"
+          },
+          {
+            "answer": "Não apague. Longos períodos em branco geram desconfiança na triagem. Mantenha os cargos e empresas anteriores de forma resumida, mas reescreva as atividades destacando rotinas que também sejam úteis na nova profissão (como relatórios, controles, trabalho em equipe e normas de segurança).",
+            "question": "Devo apagar empregos antigos que não têm relação com a nova área?"
+          },
+          {
+            "answer": "Crie uma seção de \"Cursos e Certificações\" logo abaixo do resumo profissional ou da formação acadêmica. Informe o nome do curso, instituição e carga horária. Se o curso estiver em andamento, inclua \"em andamento\" com a previsão de conclusão.",
+            "question": "Como colocar cursos novos no currículo durante a mudança de área?"
           }
         ],
         "sources": [
