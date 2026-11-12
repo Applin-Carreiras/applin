@@ -299,7 +299,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T19:28:39.283Z",
+        "updatedAt": "2026-11-12T15:40:57.421Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para auxiliar administrativo deve mostrar rotinas reais de escritório: documentos, planilhas, atendimento, agenda, cadastros, emissão e conferência de informações, suporte financeiro ou comercial e uso de sistemas. O segredo é trocar frases genéricas por tarefas específicas, sem inventar Excel avançado, ERP, idioma ou métrica.",
@@ -938,10 +938,10 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T18:48:13.734Z",
+        "updatedAt": "2026-11-12T15:41:28.649Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para a transição de carreira, faça um resumo de perfil conectando sua bagagem anterior à nova área e reescreva a descrição dos cargos antigos usando o vocabulário e as competências transferíveis da nova profissão.",
+        "heroAnswer": "Para fazer um currículo de transição de carreira eficiente, estruture um resumo profissional conectando sua bagagem prática anterior à nova área e reescreva as experiências anteriores destacando competências transferíveis e o vocabulário da nova profissão.",
         "tags": [
           "transição de carreira",
           "mudar de área",
@@ -1110,7 +1110,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Senado_Federal_do_Brasil_Fotos_produzidas_pelo_Senado_(15714453119).jpg"
         },
-        "description": "Organize abertura, fechamento, pagamentos, conferência, atendimento e sistemas no currículo de operador de caixa.",
+        "description": "Copie modelos prontos de currículo para operador de caixa em PDF. Veja abertura e fechamento de caixa, conferência, meios de pagamento e CBO 4211.",
         "excerpt": "Organize abertura, pagamentos, conferência e atendimento no currículo de operador de caixa.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -1139,7 +1139,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T19:28:34.857Z",
+        "updatedAt": "2026-11-12T15:41:45.464Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de operador de caixa deve mostrar as tarefas que você realmente executou, como abertura e fechamento, pagamentos, conferência, atendimento e uso de PDV. Inclua sangria, prevenção de perdas ou sistemas apenas quando fizeram parte da sua rotina.",
@@ -2355,7 +2355,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Taxi_driver_(1438884409).jpg"
         },
-        "description": "Veja como fazer currículo para motorista com CNH, EAR, veículos, rotas, entregas e exemplos por perfil.",
+        "description": "Copie modelos prontos de currículo para motorista (categorias B, C, D e E). Destaque CNH, EAR, rotas, direção defensiva, cuidados com a carga e CBO 7823.",
         "excerpt": "Um guia prático para motoristas urbanos, rodoviários e de entregas apresentarem experiência real sem inventar cursos ou requisitos.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -2384,7 +2384,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T18:47:45.547Z",
+        "updatedAt": "2026-11-12T15:41:37.906Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para motorista deve mostrar categoria da CNH, EAR quando a atividade exigir e você realmente tiver, tipos de veículos conduzidos, rotas atendidas, entregas ou transporte realizado, atendimento ao cliente, histórico de segurança e cursos relevantes. A regra é simples: destaque requisitos da vaga sem inventar qualificações.",
@@ -3203,7 +3203,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Commercial_vehicle,_mechanic,_car_repair_Fortepan_67.jpg"
         },
-        "description": "Organize equipamentos, diagnóstico, manutenção preventiva e corretiva, ferramentas e segurança no currículo técnico.",
+        "description": "Modelos prontos de currículo para mecânico e técnico de manutenção em PDF. Destaque manutenção preventiva e corretiva, ferramentas, NR-12 e CBO oficial.",
         "excerpt": "Mostre equipamentos, diagnóstico e manutenção preventiva ou corretiva com contexto.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -3232,7 +3232,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T18:47:56.969Z",
+        "updatedAt": "2026-11-12T15:41:57.952Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de mecânico ou técnico de manutenção deve mostrar quais equipamentos, processos e ferramentas você realmente conheceu. Organize diagnóstico, manutenção preventiva ou corretiva, ordens de serviço, leitura técnica e segurança por contexto, sem presumir que experiência elétrica ou industrial seja universal.",
