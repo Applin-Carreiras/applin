@@ -173,4 +173,5 @@ node .agents/skills/applin-humanized-content/scripts/audit-humanize-article.mjs 
 * **Manual de Métricas Editoriais, Sintaxe Ativa e GEO:** `.agents/skills/applin-humanized-content/references/editorial-readability-geo-metrics.md`
 * **Dicionário Expandido com Casos Reais:** `.agents/skills/applin-humanized-content/references/humanization-dictionary.md`
 * **Especificação de Acessibilidade Sênior (WCAG 2.2 AAA):** `.agents/skills/applin-design-system/SKILL.md`
+* **Telemetria Comportamental de Leitura (Microsoft Clarity MCP):** Consultar gravações de sessão e profundidade de rolagem (`list-session-recordings` e `query-analytics-dashboard` na skill `applin-seo-growth`) para identificar parágrafos onde o leitor abandona ou demonstra fadiga visual.
 * **Esteira de Publicação na AWS:** `.agents/skills/applin-editorial-pipeline/SKILL.md`

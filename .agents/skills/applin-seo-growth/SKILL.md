@@ -43,6 +43,7 @@ flowchart LR
 | Ferramenta | Responsabilidade Primária | Capacidades Utilizadas |
 |---|---|---|
 | **`gsc` (MCP)** | Performance e Rastreamento Oficial | `quick_wins`, `ctr_opportunities`, `cannibalization_check`, `traffic_drops`, `content_decay`, `site_snapshot`, `submit_url`, `submit_batch`, `submit_sitemap` |
+| **`clarity` (MCP)** | Auditoria de UX, CRO & Gravações de Sessão | `query-analytics-dashboard`, `list-session-recordings`, `query-documentation-resources` |
 | **`playwright` (MCP)** | Inspeção DOM & Auditoria Visual ao Vivo | `browser_navigate`, `browser_snapshot`, `browser_find`, `browser_evaluate` |
 | **Scripts Locais (`scripts/`)** | Auditoria de Sinais de Página e Hreflangs | `page-signals.mjs` (extração de canonical, robots, OG, schema), `hreflang-check.mjs` |
 | **Esteira CLI (`npm run`)** | Orquestração & Quality Gates | `npm run blog:validate`, `npm run validate:links`, `npm run validate:redirects`, `npm run seo:reindex`, `npm run seo:bofu` |
@@ -403,4 +404,59 @@ call_mcp_tool(
   }
 )
 ```
+
+---
+
+## 7. Microsoft Clarity MCP — Auditoria Comportamental de UX, CRO & Gravações de Sessão
+
+O **Microsoft Clarity MCP** (`ServerName="clarity"`) conecta o AGY diretamente à telemetria comportamental de usuários reais no portal Applin (heatmaps, gravações de tela, *rage clicks*, *dead clicks* e profundidade de rolagem).
+
+* **Project ID Oficial:** `zbmzcblxka`
+* **Painel Web:** `https://clarity.microsoft.com/projects/view/zbmzcblxka`
+* **Finalidade no AGY:** Diagnosticar se a diagramação, densidade de texto e botões de modelos estão funcionando para o público sênior (45+) e leitores móveis sem fricção tecnológica.
+
+### 7.1 Consultas de Métricas no Dashboard (Linguagem Natural)
+Utilize `query-analytics-dashboard` com perguntas focadas em uma única métrica ou período:
+
+```json
+call_mcp_tool(
+  ServerName="clarity",
+  ToolName="query-analytics-dashboard",
+  Arguments={
+    "query": "Page views count for the last 3 days"
+  }
+)
+```
+
+Outros exemplos práticos:
+* `"Average scroll depth on mobile devices this week"`
+* `"Top javascript errors on PC in the last 3 days"`
+* `"Session duration for users from Google search this week"`
+
+### 7.2 Inspecionar Gravações de Sessão e Comportamento Real
+Utilize `list-session-recordings` para recuperar links de player (`clarity.microsoft.com/player/...`) e a linha do tempo de eventos (cliques em botões de modelo, seleção de texto, tempos de leitura):
+
+```json
+call_mcp_tool(
+  ServerName="clarity",
+  ToolName="list-session-recordings",
+  Arguments={
+    "filters": {
+      "date": {
+        "start": "2026-11-09T00:00:00.000Z",
+        "end": "2026-11-12T23:59:59.999Z"
+      },
+      "deviceType": ["Mobile"]
+    },
+    "count": 5,
+    "sortBy": "SessionStart_DESC"
+  }
+)
+```
+
+### 7.3 Verificação de Heurísticas de Usabilidade para a Persona 45+
+1. **Dead Clicks:** Se um elemento textual ou card não clicável recebe cliques repetidos, transforme-o em link ou destaque sem ambiguidade.
+2. **Rage Clicks:** Identifica frustração em botões de "Copiar Modelo" ou links externos. Avalie tempo de resposta e feedback visual instantâneo.
+3. **Scroll Depth < 40% em Artigos Longos:** Sinal de que a Hero Answer ou introdução está prolixa. Aplicar corte editorial e adiantar o sumário navegável.
+
 

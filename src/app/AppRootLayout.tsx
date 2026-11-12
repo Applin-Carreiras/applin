@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { GoogleAnalyticsTracker } from "@/components/providers/GoogleAnalyticsTracker";
 import { PostHogTracker } from "@/components/providers/PostHogTracker";
+import { ClarityTracker } from "@/components/providers/ClarityTracker";
 import type { RouteHtmlLang } from "@/lib/seo/route-locale";
 
 const geistSans = Geist({ variable: "--font-sans", subsets: ["latin"] });
@@ -67,6 +68,7 @@ export default function AppRootLayout({ children, htmlLang }: { children: React.
       )}
       <GoogleAnalyticsTracker />
       {shouldEnablePostHog && <PostHogTracker />}
+      {shouldEnableClarity && <ClarityTracker />}
       {children}
     </body>
   </html>;

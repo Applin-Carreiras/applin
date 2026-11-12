@@ -155,3 +155,31 @@ Padrões de layout para guias analíticos e artigos longos (1.500 a 3.500 palavr
     </div>
   </details>
   ```
+
+---
+
+## 📌 Módulo 5: Auditoria Contínua de UX e CRO com Microsoft Clarity MCP
+
+O portal Applin integra o **Microsoft Clarity** via script assíncrono em `src/app/AppRootLayout.tsx`, helper tipado em `src/lib/analytics/clarity.ts` e rastreador de rotas em `src/components/providers/ClarityTracker.tsx`.
+
+Através do MCP `@microsoft/clarity-mcp-server` (`ServerName="clarity"`), agentes devem auditar a usabilidade real:
+
+### 5.1 Heurísticas Comportamentais de Usabilidade (IHC)
+1. **Rage Clicks (Cliques de Raiva):**
+   - Ocorre quando o usuário clica repetidamente no mesmo botão em curto intervalo.
+   - Diagnóstico: Botões de "Copiar Modelo Completo" sem feedback visual imediato (ex.: alteração do ícone para *Check* e rótulo "Copiado!").
+   - Ação corretiva: Assegurar `navigator.clipboard` com confirmação visual táctil e sem atraso na UI.
+
+2. **Dead Clicks (Cliques Mortos):**
+   - Usuário clica em elementos de texto, badges, caixas de exemplo ou imagens acreditando que são interativos.
+   - Ação corretiva: Se um elemento parece clicável mas não é, remova pistas visuais de botão (cursores incorretos, sombras excessivas) ou transforme-o em link funcional.
+
+3. **Excessive Scrolling / Quick Backs:**
+   - Rolagem rápida para cima e para baixo ou retorno imediato para a busca (dwell time < 10 segundos).
+   - Diagnóstico: O leitor não encontrou a resposta rápida no topo da página.
+   - Ação corretiva: Fortalecer a *Hero Answer* sob o H1 e antecipar o Sumário Navegável (TOC).
+
+### 5.2 Privacidade e Mascaramento LGPD no Design
+- Todo campo de formulário ou dado inserido por usuários deve conter o atributo `data-clarity-mask="true"`.
+- O portal Applin prioriza a privacidade: nunca exiba ou colete dados sensíveis sem proteção visual em gravações.
+

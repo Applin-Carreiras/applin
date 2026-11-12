@@ -68,3 +68,17 @@ Centralizados em `src/components/seo/StructuredData.tsx`. O Applin opera estrita
 * **Links Internos e Silos:**
   * No mínimo 5 links internos contextuais em cada artigo apontando para guias correlatos.
   * Ao final dos artigos, a caixa de recomendação temática direciona o leitor para o Hub do respectivo cluster para reter o usuário e circular PageRank.
+
+---
+
+## 6. Telemetria Comportamental e UX (Microsoft Clarity & PostHog)
+
+A experiência do usuário (UX) e o tempo de permanência são fatores determinantes para o ranqueamento sustentável e sinais de utilidade (Helpful Content):
+
+* **Microsoft Clarity (`zbmzcblxka`):**
+  * Instrumentado via `src/app/AppRootLayout.tsx` e `src/components/providers/ClarityTracker.tsx`.
+  * Utilitário tipado em `src/lib/analytics/clarity.ts` (`setClarityTag`, `captureClarityEvent`, `identifyClarityUser`).
+  * Bloqueio automático em ambientes de desenvolvimento (`localhost`, `127.0.0.1`, `dev.applin.com.br`) para poupar cota e evitar ruído.
+  * Monitora Core Web Vitals reais de campo (LCP, CLS, FID), mapas de calor (heatmaps), gravações de sessão, *rage clicks* em botões de modelos e taxa de rolagem (scroll depth).
+  * **MCP Oficial no AGY:** O servidor MCP `@microsoft/clarity-mcp-server` (`ServerName="clarity"`) permite que agentes consultem métricas de engajamento (`query-analytics-dashboard`) e gravações (`list-session-recordings`) diretamente em linguagem natural.
+

@@ -13,5 +13,6 @@ describe("Microsoft Clarity integration", () => {
     expect(layout).toContain("https://www.clarity.ms/tag/");
     expect(layout).toContain("zbmzcblxka");
     expect(layout).toContain("window.location.hostname==='localhost'");
+    expect(layout).toContain("<ClarityTracker />");
   });
 });
