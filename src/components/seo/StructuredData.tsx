@@ -112,27 +112,63 @@ export function buildHowToNode(
     url: string;
   }> = [];
 
+  let customHowToName: string | undefined;
+  let customHowToDescription: string | undefined;
+
   // 1. Extração estruturada a partir de blocos AST
   if (blocks && Array.isArray(blocks) && blocks.length > 0) {
-    // Prioridade A: bloco checklist
-    const checklistBlock = blocks.find(
-      (b): b is Extract<EditorialBlock, { type: "checklist" }> =>
-        b.type === "checklist" && Array.isArray(b.items) && b.items.length >= 2
+    // Prioridade 0: Metodologia proprietária com passos explícitos (ex: Teste do Bloco de Notas)
+    const methodologyBox = blocks.find(
+      (b): b is Extract<EditorialBlock, { type: "example_box" }> =>
+        b.type === "example_box" &&
+        Boolean(
+          b.title?.toLowerCase().includes("teste do bloco de notas") ||
+          b.title?.toLowerCase().includes("bloco de notas")
+        ) &&
+        Array.isArray(b.paragraphs) &&
+        b.paragraphs.length >= 2
     );
-    if (checklistBlock) {
-      checklistBlock.items.forEach((item: string, idx: number) => {
-        const cleaned = cleanTextForSchema(item);
+
+    if (methodologyBox) {
+      customHowToName = "Como Fazer o Teste do Bloco de Notas para Validar Currículo ATS";
+      customHowToDescription =
+        "Metodologia proprietária do Applin para simular o parser de sistemas ATS em 3 etapas com Ctrl+A, Ctrl+C e Ctrl+V no Bloco de Notas.";
+      methodologyBox.paragraphs.forEach((p: string, idx: number) => {
+        const cleaned = cleanTextForSchema(p);
         if (cleaned) {
-          const shortName = cleaned.split(/[.:-]/)[0].trim().slice(0, 70);
+          const shortName = cleaned.split(/[.:—–-]/)[0].trim().slice(0, 70);
           steps.push({
             "@type": "HowToStep",
             position: idx + 1,
-            name: `Passo ${idx + 1}: ${shortName || `Etapa ${idx + 1}`}`,
+            name: shortName || `Etapa ${idx + 1}`,
             text: cleaned,
             url: `${pageUrl}#step-${idx + 1}`,
           });
         }
       });
+    }
+
+    // Prioridade A: bloco checklist
+    if (steps.length === 0) {
+      const checklistBlock = blocks.find(
+        (b): b is Extract<EditorialBlock, { type: "checklist" }> =>
+          b.type === "checklist" && Array.isArray(b.items) && b.items.length >= 2
+      );
+      if (checklistBlock) {
+        checklistBlock.items.forEach((item: string, idx: number) => {
+          const cleaned = cleanTextForSchema(item);
+          if (cleaned) {
+            const shortName = cleaned.split(/[.:-]/)[0].trim().slice(0, 70);
+            steps.push({
+              "@type": "HowToStep",
+              position: idx + 1,
+              name: `Passo ${idx + 1}: ${shortName || `Etapa ${idx + 1}`}`,
+              text: cleaned,
+              url: `${pageUrl}#step-${idx + 1}`,
+            });
+          }
+        });
+      }
     }
 
     // Prioridade B: lista numerada/ordenada (ordered list)
@@ -215,8 +251,8 @@ export function buildHowToNode(
   return {
     "@type": "HowTo",
     "@id": `${pageUrl}#howto`,
-    name: post.title,
-    description: post.description,
+    name: customHowToName || post.title,
+    description: customHowToDescription || post.description,
     inLanguage: post.locale,
     isPartOf: {
       "@id": webPageId,

@@ -226,6 +226,40 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(steps[0].text).toBe("Defina seu objetivo profissional de forma sucinta");
     });
 
+    it("prioritizes proprietary methodology (Teste do Bloco de Notas) example_box into HowTo steps", () => {
+      const blocks: EditorialBlock[] = [
+        {
+          type: "checklist",
+          items: [
+            "Cabeçalho com dados de contato",
+            "Resumo profissional objetivo",
+          ],
+        },
+        {
+          type: "example_box",
+          title: "Passo a Passo: Como Executar o Teste do Bloco de Notas",
+          paragraphs: [
+            "**Etapa 1 — Selecionar Tudo (Ctrl+A):** Abra o arquivo e pressione Ctrl+A.",
+            "**Etapa 2 — Copiar para a Memória (Ctrl+C):** Pressione Ctrl+C para copiar.",
+            "**Etapa 3 — Colar no Bloco de Notas (Ctrl+V):** Abra o Bloco de Notas e cole.",
+          ],
+        },
+      ];
+
+      const result = buildHowToNode(basePost, "https://applin.com.br/blog/curriculo-ats-o-que-e", "https://applin.com.br/blog/curriculo-ats-o-que-e#webpage", blocks);
+      expect(result).not.toBeNull();
+      expect(result?.name).toBe("Como Fazer o Teste do Bloco de Notas para Validar Currículo ATS");
+      expect(result?.description).toContain("Metodologia proprietária do Applin");
+      const steps = result?.step as HowToStep[];
+      expect(steps).toHaveLength(3);
+      expect(steps[0].name).toContain("Etapa 1");
+      expect(steps[0].text).toContain("Ctrl+A");
+      expect(steps[1].name).toContain("Etapa 2");
+      expect(steps[1].text).toContain("Ctrl+C");
+      expect(steps[2].name).toContain("Etapa 3");
+      expect(steps[2].text).toContain("Ctrl+V");
+    });
+
     it("returns null when post is not a guide and has fewer than 2 steps", () => {
       const nonGuidePost: BlogPost = {
         ...basePost,
