@@ -6,7 +6,6 @@ import BlogBreadcrumb from "@/components/blog/BlogBreadcrumb";
 const SITE_URL = "https://applin.com.br";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
   title: "Artigos e Guias Salvos | Applin",
   description:
     "Acesse e consulte rapidamente os guias, modelos de currículo e tutoriais que você salvou no Applin.",
