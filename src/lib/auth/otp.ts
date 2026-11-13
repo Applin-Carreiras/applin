@@ -7,14 +7,16 @@ import {
 } from "@/lib/mail/templates/magicLink";
 import { DEFAULT_WEBSITE_URL } from "@/lib/mail/constants";
 import {
+  isDynamoConfigured,
+  saveUserToDynamo,
+} from "@/lib/db/dynamo";
+import {
   saveOtpToDynamo,
   getOtpFromDynamo,
   updateOtpAttemptsInDynamo,
   deleteOtpFromDynamo,
-  isDynamoConfigured,
   type DynamoOtpRecord,
-  saveUserToDynamo,
-} from "@/lib/db/dynamo";
+} from "@/lib/db/dynamoOtp";
 import { createMagicLinkToken } from "@/lib/auth/magicLink";
 import type { UserProfile } from "@/lib/auth/authStore";
 
