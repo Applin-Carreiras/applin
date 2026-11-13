@@ -1,6 +1,11 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { verifyMagicLinkToken } from "@/lib/auth/magicLink";
-import { saveUserToDynamo } from "@/lib/db/dynamo";
+import {
+  isDynamoConfigured,
+  saveUserToDynamo,
+  getUserFromDynamo,
+  listUserSavedArticlesFromDynamo,
+} from "@/lib/db/dynamo";
 import type { UserProfile } from "@/lib/auth/authStore";
 
 export const dynamic = "force-dynamic";
@@ -31,12 +36,25 @@ export async function POST(request: NextRequest) {
     const safeEmailKey = payload.email.toLowerCase().replace(/[^a-zA-Z0-9]/g, "_");
     const userId = `email-${safeEmailKey}`;
 
+    let existing = null;
+    let savedSlugs: string[] = [];
+    if (isDynamoConfigured()) {
+      try {
+        existing = await getUserFromDynamo(userId);
+        const savedRecords = await listUserSavedArticlesFromDynamo(userId);
+        savedSlugs = savedRecords.map((r) => r.slug);
+      } catch (err) {
+        console.warn("[api/auth/verify] Erro ao consultar dados no DynamoDB:", err);
+      }
+    }
+
     const userProfile: UserProfile = {
       id: userId,
-      name: payload.name || payload.email.split("@")[0],
+      name: payload.name || existing?.name || payload.email.split("@")[0],
       email: payload.email,
-      state: payload.state,
-      city: payload.city,
+      state: payload.state || existing?.state,
+      city: payload.city || existing?.city,
+      avatarUrl: existing?.avatarUrl,
       provider: "email",
     };
 
@@ -47,6 +65,7 @@ export async function POST(request: NextRequest) {
       email: userProfile.email,
       state: userProfile.state,
       city: userProfile.city,
+      avatarUrl: userProfile.avatarUrl,
       provider: "email",
     }).catch((err) => {
       console.warn("[api/auth/verify] Aviso ao salvar usuário no DynamoDB:", err);
@@ -55,6 +74,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       user: userProfile,
+      savedSlugs,
+      hasLocation: Boolean(userProfile.state && userProfile.city),
     });
   } catch (error) {
     console.error("[api/auth/verify] Erro ao verificar token:", error);

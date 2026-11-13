@@ -35,7 +35,7 @@ export default function AuthConfirmClient() {
         const data = await response.json();
 
         if (response.ok && data.success && data.user) {
-          loginWithEmailProfile(data.user);
+          loginWithEmailProfile(data.user, data.savedSlugs);
           setUser(data.user);
           setStatus("success");
           showApplinToast(`✓ Acesso liberado! Bem-vindo(a), ${data.user.name}.`, "success");

@@ -1,5 +1,10 @@
 import { useSyncExternalStore } from "react";
 import { parseGoogleCredential } from "@/lib/auth/googleAuth";
+import {
+  setLocalSavedSlugs,
+  clearSavedArticlesCache,
+  syncSavedArticlesWithServer,
+} from "@/lib/editorial/savedArticles";
 
 /**
  * Store de sessão de usuário para o portal Applin (Etapa 2 - Interface & Casca de Login).
@@ -56,6 +61,30 @@ function notifyAuthChange() {
   }
 }
 
+/**
+ * Inicializa a sessão do usuário com perfil completo e sincronização imediata dos artigos salvos.
+ */
+export function loginWithFullProfile(
+  profile: UserProfile,
+  savedSlugs?: string[]
+): UserProfile {
+  if (typeof window !== "undefined") {
+    const serialized = JSON.stringify(profile);
+    window.localStorage.setItem(STORAGE_KEY, serialized);
+    cachedRaw = serialized;
+    cachedUser = profile;
+    notifyAuthChange();
+
+    if (Array.isArray(savedSlugs)) {
+      setLocalSavedSlugs(savedSlugs);
+    } else {
+      syncSavedArticlesWithServer(profile.id).catch(() => {});
+    }
+  }
+
+  return profile;
+}
+
 export function loginWithGoogleMock(customProfile?: Partial<UserProfile>): UserProfile {
   const profile: UserProfile = {
     id: customProfile?.id || "google-user-1029384756",
@@ -65,37 +94,7 @@ export function loginWithGoogleMock(customProfile?: Partial<UserProfile>): UserP
     provider: "google",
   };
 
-  if (typeof window !== "undefined") {
-    const serialized = JSON.stringify(profile);
-    window.localStorage.setItem(STORAGE_KEY, serialized);
-    cachedRaw = serialized;
-    cachedUser = profile;
-    notifyAuthChange();
-
-    // Sincronização em segundo plano com a tabela do DynamoDB
-    if (typeof fetch !== "undefined") {
-      try {
-        const rawSaved = window.localStorage.getItem("applin_saved_articles_v1");
-        const localSlugs = rawSaved ? JSON.parse(rawSaved) : [];
-        fetch("/api/user/saved", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            userId: profile.id,
-            action: "sync",
-            localSlugs,
-            userProfile: profile,
-          }),
-        }).catch(() => {
-          // offline
-        });
-      } catch {
-        // storage restrito
-      }
-    }
-  }
-
-  return profile;
+  return loginWithFullProfile(profile);
 }
 
 /**
@@ -115,79 +114,19 @@ export function loginWithGoogleCredential(credential: string): UserProfile | nul
     provider: "google",
   };
 
-  if (typeof window !== "undefined") {
-    const serialized = JSON.stringify(profile);
-    window.localStorage.setItem(STORAGE_KEY, serialized);
-    cachedRaw = serialized;
-    cachedUser = profile;
-    notifyAuthChange();
-
-    // Sincronização em segundo plano com a tabela do DynamoDB
-    if (typeof fetch !== "undefined") {
-      try {
-        const rawSaved = window.localStorage.getItem("applin_saved_articles_v1");
-        const localSlugs = rawSaved ? JSON.parse(rawSaved) : [];
-        fetch("/api/user/saved", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            userId: profile.id,
-            action: "sync",
-            localSlugs,
-            userProfile: profile,
-          }),
-        }).catch(() => {
-          // offline
-        });
-      } catch {
-        // storage restrito
-      }
-    }
-  }
-
-  return profile;
+  return loginWithFullProfile(profile);
 }
 
 /**
  * Conecta e inicializa a sessão via Magic Link por e-mail com sincronização em nuvem.
  */
-export function loginWithEmailProfile(profile: UserProfile): UserProfile {
+export function loginWithEmailProfile(profile: UserProfile, savedSlugs?: string[]): UserProfile {
   const normalizedProfile: UserProfile = {
     ...profile,
     provider: "email",
   };
 
-  if (typeof window !== "undefined") {
-    const serialized = JSON.stringify(normalizedProfile);
-    window.localStorage.setItem(STORAGE_KEY, serialized);
-    cachedRaw = serialized;
-    cachedUser = normalizedProfile;
-    notifyAuthChange();
-
-    // Sincronização em segundo plano dos artigos salvos com o DynamoDB
-    if (typeof fetch !== "undefined") {
-      try {
-        const rawSaved = window.localStorage.getItem("applin_saved_articles_v1");
-        const localSlugs = rawSaved ? JSON.parse(rawSaved) : [];
-        fetch("/api/user/saved", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            userId: normalizedProfile.id,
-            action: "sync",
-            localSlugs,
-            userProfile: normalizedProfile,
-          }),
-        }).catch(() => {
-          // offline
-        });
-      } catch {
-        // storage restrito
-      }
-    }
-  }
-
-  return normalizedProfile;
+  return loginWithFullProfile(normalizedProfile, savedSlugs);
 }
 
 /**
@@ -239,13 +178,12 @@ export function updateUserProfile(partial: Partial<UserProfile>): UserProfile | 
 export function logout(): void {
   if (typeof window !== "undefined") {
     window.localStorage.removeItem(STORAGE_KEY);
-    window.localStorage.removeItem("applin_saved_articles_v1");
     window.localStorage.removeItem("applin_reading_history_v1");
     cachedRaw = null;
     cachedUser = null;
+    clearSavedArticlesCache();
     notifyAuthChange();
     try {
-      window.dispatchEvent(new CustomEvent("applin:saved-articles-changed"));
       window.dispatchEvent(new CustomEvent("applin:reading-history-changed"));
     } catch {
       // safe fallback

@@ -196,6 +196,25 @@ export async function syncSavedArticlesWithServer(userId: string): Promise<strin
 }
 
 /**
+ * Atualiza os slugs salvos localmente e notifica a aplicação inteira.
+ * Utilizado após autenticação bem-sucedida para carregar imediatamente os favoritos do leitor.
+ */
+export function setLocalSavedSlugs(slugs: string[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    const valid = Array.isArray(slugs)
+      ? slugs.filter((s): s is string => typeof s === "string" && s.trim().length > 0)
+      : EMPTY_SLUGS;
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(valid));
+    cachedRaw = JSON.stringify(valid);
+    cachedParsed = valid;
+    notifyChange();
+  } catch {
+    // storage restrito
+  }
+}
+
+/**
  * Limpa o cache local de artigos salvos (utilizado no logout).
  */
 export function clearSavedArticlesCache(): void {

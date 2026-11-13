@@ -9,6 +9,7 @@ import { DEFAULT_WEBSITE_URL } from "@/lib/mail/constants";
 import {
   isDynamoConfigured,
   saveUserToDynamo,
+  getUserFromDynamo,
 } from "@/lib/db/dynamo";
 import {
   saveOtpToDynamo,
@@ -185,14 +186,23 @@ export async function verifyOtp(
 
   const safeEmailKey = cleanEmail.replace(/[^a-zA-Z0-9]/g, "_");
   const userId = `email-${safeEmailKey}`;
-  const userName = record.name || cleanEmail.split("@")[0];
+
+  let existing = null;
+  if (isDynamoConfigured()) {
+    existing = await getUserFromDynamo(userId);
+  }
+
+  const userName = record.name || existing?.name || cleanEmail.split("@")[0];
+  const userState = record.state || existing?.state;
+  const userCity = record.city || existing?.city;
 
   const userProfile: UserProfile = {
     id: userId,
     name: userName,
     email: cleanEmail,
-    state: record.state,
-    city: record.city,
+    state: userState,
+    city: userCity,
+    avatarUrl: existing?.avatarUrl,
     provider: "email",
   };
 
@@ -203,6 +213,7 @@ export async function verifyOtp(
     email: userProfile.email,
     state: userProfile.state,
     city: userProfile.city,
+    avatarUrl: userProfile.avatarUrl,
     provider: "email",
   }).catch((err) => {
     console.warn("[otp/verify] Aviso ao atualizar dados do usuário no DynamoDB:", err);

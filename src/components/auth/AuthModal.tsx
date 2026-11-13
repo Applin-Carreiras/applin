@@ -18,7 +18,7 @@ import {
   type UserProfile,
   loginWithGoogleMock,
   loginWithGoogleCredential,
-  loginWithEmailProfile,
+  loginWithFullProfile,
   updateUserProfile,
 } from "@/lib/auth/authStore";
 import { getGoogleClientId, isGoogleAuthAvailable } from "@/lib/auth/googleAuth";
@@ -155,20 +155,50 @@ export default function AuthModal({
 
       window.google.accounts.id.initialize({
         client_id: clientId,
-        callback: (response: { credential: string }) => {
-          const user = loginWithGoogleCredential(response.credential);
-          if (user) {
-            // Se o usuário ainda não tiver estado ou cidade cadastrados, avança para onboarding amigável
-            if (!user.state || !user.city) {
-              setAuthenticatedUser(user);
-              setName(user.name || "");
-              setState(user.state || "");
-              setCity(user.city || "");
-              setModalStep("complete_profile");
+        callback: async (response: { credential: string }) => {
+          setLoading(true);
+          setErrorMessage("");
+          try {
+            const apiRes = await fetch("/api/auth/google", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ credential: response.credential }),
+            });
+            const data = await apiRes.json();
+            if (apiRes.ok && data.success && data.user) {
+              loginWithFullProfile(data.user, data.savedSlugs);
+
+              // Se o usuário ainda não tiver estado ou cidade cadastrados, avança para onboarding amigável
+              if (!data.user.state || !data.user.city) {
+                setAuthenticatedUser(data.user);
+                setName(data.user.name || "");
+                setState(data.user.state || "");
+                setCity(data.user.city || "");
+                setModalStep("complete_profile");
+              } else {
+                showApplinToast(`✓ Bem-vindo(a) de volta, ${data.user.name}!`, "success");
+                onClose();
+              }
             } else {
-              showApplinToast(`Bem-vindo(a), ${user.name}! Seus artigos estão salvos.`, "success");
-              onClose();
+              setErrorMessage(data.error || "Não foi possível autenticar com o Google.");
             }
+          } catch (err) {
+            console.error("[AuthModal] Erro ao sincronizar com Google:", err);
+            const user = loginWithGoogleCredential(response.credential);
+            if (user) {
+              if (!user.state || !user.city) {
+                setAuthenticatedUser(user);
+                setName(user.name || "");
+                setState(user.state || "");
+                setCity(user.city || "");
+                setModalStep("complete_profile");
+              } else {
+                showApplinToast(`Bem-vindo(a), ${user.name}! Seus artigos estão salvos.`, "success");
+                onClose();
+              }
+            }
+          } finally {
+            setLoading(false);
           }
         },
       });
@@ -209,18 +239,60 @@ export default function AuthModal({
   if (!isOpen) return null;
 
   // Fallback seguro para ambiente de desenvolvimento sem chave do Google
-  const handleFallbackSignIn = () => {
-    const user = loginWithGoogleMock();
-    if (!user.state || !user.city) {
-      setAuthenticatedUser(user);
-      setName(user.name || "");
-      setState(user.state || "");
-      setCity(user.city || "");
-      setModalStep("complete_profile");
-    } else {
-      const actionMsg = activeTab === "register" ? "Conta criada e conectada" : "Conectado";
-      showApplinToast(`Modo demonstração: ${actionMsg} como ${user.name}.`, "info");
-      onClose();
+  const handleFallbackSignIn = async () => {
+    setLoading(true);
+    setErrorMessage("");
+    try {
+      const mock = {
+        id: "google-user-1029384756",
+        name: "Genildo Burgos",
+        email: "genildinho12@gmail.com",
+      };
+      const apiRes = await fetch("/api/auth/google", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mockProfile: mock }),
+      });
+      const data = await apiRes.json();
+      if (apiRes.ok && data.success && data.user) {
+        loginWithFullProfile(data.user, data.savedSlugs);
+        if (!data.user.state || !data.user.city) {
+          setAuthenticatedUser(data.user);
+          setName(data.user.name || "");
+          setState(data.user.state || "");
+          setCity(data.user.city || "");
+          setModalStep("complete_profile");
+        } else {
+          showApplinToast(`Modo demonstração: Conectado como ${data.user.name}.`, "info");
+          onClose();
+        }
+      } else {
+        const user = loginWithGoogleMock();
+        if (!user.state || !user.city) {
+          setAuthenticatedUser(user);
+          setName(user.name || "");
+          setState(user.state || "");
+          setCity(user.city || "");
+          setModalStep("complete_profile");
+        } else {
+          showApplinToast(`Modo demonstração: Conectado como ${user.name}.`, "info");
+          onClose();
+        }
+      }
+    } catch {
+      const user = loginWithGoogleMock();
+      if (!user.state || !user.city) {
+        setAuthenticatedUser(user);
+        setName(user.name || "");
+        setState(user.state || "");
+        setCity(user.city || "");
+        setModalStep("complete_profile");
+      } else {
+        showApplinToast(`Modo demonstração: Conectado como ${user.name}.`, "info");
+        onClose();
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -289,7 +361,7 @@ export default function AuthModal({
       const data = await response.json();
 
       if (response.ok && data.success && data.user) {
-        loginWithEmailProfile(data.user);
+        loginWithFullProfile(data.user, data.savedSlugs);
 
         // Se o usuário ainda não tiver nome ou região definidos, avança para onboarding amigável
         const isProfileIncomplete =
