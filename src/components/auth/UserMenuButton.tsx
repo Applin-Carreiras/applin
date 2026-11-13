@@ -2,8 +2,9 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { User, Bookmark, LogOut, ChevronDown } from "lucide-react";
+import { User, Bookmark, LogOut, ChevronDown, MapPin, Settings } from "lucide-react";
 import { useCurrentUser, logout } from "@/lib/auth/authStore";
+import ProfileEditModal from "./ProfileEditModal";
 
 interface UserMenuButtonProps {
   onOpenAuthModal: () => void;
@@ -16,6 +17,7 @@ export default function UserMenuButton({
 }: UserMenuButtonProps) {
   const user = useCurrentUser();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const handleClose = useCallback(() => {
@@ -105,10 +107,43 @@ export default function UserMenuButton({
             <p className="text-xs text-zinc-500 dark:text-zinc-400 truncate" data-clarity-mask="true">
               {user.email}
             </p>
+            {user.city || user.state ? (
+              <div className="flex items-center gap-1.5 mt-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
+                <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span className="truncate">
+                  {[user.city, user.state].filter(Boolean).join(", ")}
+                </span>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setProfileModalOpen(true);
+                  handleClose();
+                }}
+                className="flex items-center gap-1.5 mt-1.5 text-xs text-zinc-500 hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400 transition-colors cursor-pointer"
+              >
+                <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>Adicionar localização</span>
+              </button>
+            )}
           </div>
 
           {/* Links do Menu */}
           <div className="py-1">
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setProfileModalOpen(true);
+                handleClose();
+              }}
+              className="w-full flex min-h-[44px] items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer text-left"
+            >
+              <Settings className="h-4 w-4 text-zinc-500 dark:text-zinc-400 shrink-0" aria-hidden="true" />
+              <span>Meu Perfil</span>
+            </button>
+
             <Link
               href="/salvos"
               rel="nofollow"
@@ -127,7 +162,7 @@ export default function UserMenuButton({
                 logout();
                 handleClose();
               }}
-              className="w-full flex min-h-[44px] items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer"
+              className="w-full flex min-h-[44px] items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer text-left"
             >
               <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Sair da conta</span>
@@ -135,6 +170,12 @@ export default function UserMenuButton({
           </div>
         </div>
       )}
+
+      {/* Modal de Edição de Perfil */}
+      <ProfileEditModal
+        isOpen={profileModalOpen}
+        onClose={() => setProfileModalOpen(false)}
+      />
     </div>
   );
 }
