@@ -4,6 +4,7 @@ import {
   GetCommand,
   QueryCommand,
   PutCommand,
+  DeleteCommand,
   type QueryCommandInput,
 } from "@aws-sdk/lib-dynamodb";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
@@ -600,4 +601,214 @@ export async function saveMostReadToDynamo(data: {
       },
     })
   );
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * MÓDULO DE USUÁRIOS & ARTIGOS SALVOS (Opção A - Sincronização em Nuvem)
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+export interface DynamoUserRecord {
+  PK: string; // USER#<userId>
+  SK: string; // PROFILE
+  id: string;
+  name: string;
+  email: string;
+  avatarUrl?: string;
+  provider: "google" | "local";
+  createdAt: string;
+  lastLoginAt: string;
+}
+
+export interface DynamoSavedArticleRecord {
+  PK: string; // USER#<userId>
+  SK: string; // SAVED#<slug>
+  userId: string;
+  slug: string;
+  title?: string;
+  savedAt: string;
+}
+
+/**
+ * Salva ou atualiza os dados cadastrais do usuário no DynamoDB.
+ */
+export async function saveUserToDynamo(
+  user: Omit<DynamoUserRecord, "PK" | "SK" | "createdAt" | "lastLoginAt"> & {
+    createdAt?: string;
+    lastLoginAt?: string;
+  }
+): Promise<DynamoUserRecord | null> {
+  if (!isDynamoConfigured()) return null;
+
+  const now = new Date().toISOString();
+  const existing = await getUserFromDynamo(user.id);
+
+  const record: DynamoUserRecord = {
+    PK: `USER#${user.id}`,
+    SK: "PROFILE",
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    avatarUrl: user.avatarUrl,
+    provider: user.provider,
+    createdAt: existing?.createdAt || user.createdAt || now,
+    lastLoginAt: now,
+  };
+
+  try {
+    const docClient = getDynamoDocClient();
+    await docClient.send(
+      new PutCommand({
+        TableName: DYNAMO_TABLE_NAME,
+        Item: record,
+      })
+    );
+    return record;
+  } catch (error) {
+    console.warn("[dynamo] Erro ao salvar usuário no DynamoDB:", error);
+    return null;
+  }
+}
+
+/**
+ * Recupera o perfil do usuário no DynamoDB pelo seu identificador único.
+ */
+export async function getUserFromDynamo(userId: string): Promise<DynamoUserRecord | null> {
+  if (!isDynamoConfigured() || !userId) return null;
+
+  try {
+    const docClient = getDynamoDocClient();
+    const result = await docClient.send(
+      new GetCommand({
+        TableName: DYNAMO_TABLE_NAME,
+        Key: {
+          PK: `USER#${userId}`,
+          SK: "PROFILE",
+        },
+      })
+    );
+    return (result.Item as DynamoUserRecord) || null;
+  } catch (error) {
+    console.warn("[dynamo] Erro ao obter perfil do usuário no DynamoDB:", error);
+    return null;
+  }
+}
+
+/**
+ * Salva um artigo favorito do usuário no DynamoDB (USER#<userId> / SAVED#<slug>).
+ */
+export async function saveUserSavedArticleToDynamo(
+  userId: string,
+  slug: string,
+  title?: string
+): Promise<DynamoSavedArticleRecord | null> {
+  if (!isDynamoConfigured() || !userId || !slug) return null;
+
+  const now = new Date().toISOString();
+  const record: DynamoSavedArticleRecord = {
+    PK: `USER#${userId}`,
+    SK: `SAVED#${slug}`,
+    userId,
+    slug,
+    title,
+    savedAt: now,
+  };
+
+  try {
+    const docClient = getDynamoDocClient();
+    await docClient.send(
+      new PutCommand({
+        TableName: DYNAMO_TABLE_NAME,
+        Item: record,
+      })
+    );
+    return record;
+  } catch (error) {
+    console.warn("[dynamo] Erro ao salvar artigo favorito no DynamoDB:", error);
+    return null;
+  }
+}
+
+/**
+ * Remove um artigo favorito do usuário no DynamoDB.
+ */
+export async function removeUserSavedArticleFromDynamo(
+  userId: string,
+  slug: string
+): Promise<boolean> {
+  if (!isDynamoConfigured() || !userId || !slug) return false;
+
+  try {
+    const docClient = getDynamoDocClient();
+    await docClient.send(
+      new DeleteCommand({
+        TableName: DYNAMO_TABLE_NAME,
+        Key: {
+          PK: `USER#${userId}`,
+          SK: `SAVED#${slug}`,
+        },
+      })
+    );
+    return true;
+  } catch (error) {
+    console.warn("[dynamo] Erro ao remover artigo favorito do DynamoDB:", error);
+    return false;
+  }
+}
+
+/**
+ * Lista todos os artigos favoritos guardados na conta do usuário no DynamoDB.
+ */
+export async function listUserSavedArticlesFromDynamo(
+  userId: string
+): Promise<DynamoSavedArticleRecord[]> {
+  if (!isDynamoConfigured() || !userId) return [];
+
+  try {
+    const docClient = getDynamoDocClient();
+    const result = await docClient.send(
+      new QueryCommand({
+        TableName: DYNAMO_TABLE_NAME,
+        KeyConditionExpression: "PK = :pk AND begins_with(SK, :skPrefix)",
+        ExpressionAttributeValues: {
+          ":pk": `USER#${userId}`,
+          ":skPrefix": "SAVED#",
+        },
+      })
+    );
+    return (result.Items as DynamoSavedArticleRecord[]) || [];
+  } catch (error) {
+    console.warn("[dynamo] Erro ao listar artigos salvos do usuário no DynamoDB:", error);
+    return [];
+  }
+}
+
+/**
+ * Realiza o merge/sincronização dos artigos locais com os artigos remotos no DynamoDB.
+ * Retorna a lista unificada de todos os slugs salvos do usuário.
+ */
+export async function syncUserSavedArticlesInDynamo(
+  userId: string,
+  localSlugs: string[]
+): Promise<string[]> {
+  if (!userId) return localSlugs;
+  if (!isDynamoConfigured()) return localSlugs;
+
+  try {
+    // 1. Busca os artigos já registrados na nuvem
+    const remoteItems = await listUserSavedArticlesFromDynamo(userId);
+    const remoteSlugSet = new Set(remoteItems.map((item) => item.slug));
+
+    // 2. Grava no DynamoDB os slugs locais que ainda não estão no banco
+    const missingInRemote = localSlugs.filter((slug) => !remoteSlugSet.has(slug));
+    await Promise.all(
+      missingInRemote.map((slug) => saveUserSavedArticleToDynamo(userId, slug))
+    );
+
+    // 3. Retorna a união ordenada de slugs (remotos + locais)
+    const combinedSet = new Set([...remoteSlugSet, ...localSlugs]);
+    return Array.from(combinedSet);
+  } catch (error) {
+    console.warn("[dynamo] Falha durante sincronização com DynamoDB:", error);
+    return localSlugs;
+  }
 }

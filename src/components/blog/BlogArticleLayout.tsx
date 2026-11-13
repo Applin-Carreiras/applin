@@ -17,6 +17,10 @@ import BlogAuthorCard from "@/components/blog/BlogAuthorCard";
 import BlogBreadcrumb from "@/components/blog/BlogBreadcrumb";
 import EditorialCorrectionNotice from "@/components/blog/EditorialCorrectionNotice";
 import BlogShareBar from "@/components/blog/BlogShareBar";
+import SaveArticleButton from "@/components/blog/SaveArticleButton";
+import ArticleCommentsSection from "@/components/blog/ArticleCommentsSection";
+import ArticleHistoryTracker from "@/components/blog/ArticleHistoryTracker";
+import CopyKeyTakeawaysButton from "@/components/blog/CopyKeyTakeawaysButton";
 import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOfContents";
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
@@ -168,6 +172,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
   return (
     <article className="blog-layout mx-auto my-6 max-w-3xl px-4 sm:px-6 pb-12 pt-8 md:my-10 md:pb-20 md:pt-14">
+      <ArticleHistoryTracker slug={post.slug} title={post.title} />
       <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
       {/* ARTICLE HEADER */}
@@ -199,9 +204,10 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             <span>{post.readingTime} de leitura</span>
           </div>
 
-          {/* Faixa Editorial de Compartilhamento Acessível (Padrão G1) */}
-          <div className="pt-1">
+          {/* Faixa Editorial de Compartilhamento e Ações Acessíveis (Padrão G1) */}
+          <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
             <BlogShareBar title={post.title} locale={post.locale} />
+            <SaveArticleButton slug={post.slug} title={post.title} variant="header" />
           </div>
         </div>
       </header>
@@ -241,6 +247,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                   <li key={takeaway}>{takeaway}</li>
                 ))}
               </ul>
+              <CopyKeyTakeawaysButton title={post.title} takeaways={post.keyTakeaways} slug={post.slug} />
             </div>
           </details>
         )}
@@ -303,8 +310,9 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                 Envie diretamente para amigos ou familiares pelo WhatsApp, Facebook ou copie o link.
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80">
+            <div className="mt-4 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <BlogShareBar title={post.title} locale={post.locale} />
+              <SaveArticleButton slug={post.slug} title={post.title} variant="header" />
             </div>
           </section>
 
@@ -373,6 +381,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           <MostReadArticlesSection currentSlug={post.slug} locale={post.locale} mostReadSlugs={mostReadSlugs} />
 
           <MostRecentArticlesSection excludeSlugs={excludedRecentSlugs} locale={post.locale} showAllLink={true} />
+
+          <ArticleCommentsSection articleSlug={post.slug} articleTitle={post.title} />
 
           <footer aria-label="Transparência editorial" className="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-6 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             <p className="font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">Nota de transparência editorial</p>

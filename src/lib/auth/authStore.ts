@@ -1,0 +1,123 @@
+import { useSyncExternalStore } from "react";
+
+/**
+ * Store de sessão de usuário para o portal Applin (Etapa 2 - Interface & Casca de Login).
+ * Utiliza o localStorage do navegador e useSyncExternalStore do React 19 para permitir
+ * transição instantânea de estado visual antes da amarração final com OAuth 2.0 no backend.
+ */
+
+export interface UserProfile {
+  id: string;
+  name: string;
+  email: string;
+  avatarUrl?: string;
+  provider: "google" | "local";
+}
+
+const STORAGE_KEY = "applin_user_session_v1";
+export const AUTH_CHANGED_EVENT = "applin:auth-session-changed";
+
+let cachedRaw: string | null = null;
+let cachedUser: UserProfile | null = null;
+
+export function getCurrentUser(): UserProfile | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      cachedRaw = null;
+      cachedUser = null;
+      return null;
+    }
+    if (raw === cachedRaw) {
+      return cachedUser;
+    }
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object" && typeof parsed.email === "string") {
+      cachedRaw = raw;
+      cachedUser = parsed as UserProfile;
+      return cachedUser;
+    }
+  } catch {
+    // falha silenciosa
+  }
+  return null;
+}
+
+function notifyAuthChange() {
+  if (typeof window === "undefined") return;
+  try {
+    window.dispatchEvent(new CustomEvent(AUTH_CHANGED_EVENT));
+  } catch {
+    // navegadores legados
+  }
+}
+
+export function loginWithGoogleMock(customProfile?: Partial<UserProfile>): UserProfile {
+  const profile: UserProfile = {
+    id: customProfile?.id || "google-user-1029384756",
+    name: customProfile?.name || "Genildo Burgos",
+    email: customProfile?.email || "genildinho12@gmail.com",
+    avatarUrl: customProfile?.avatarUrl,
+    provider: "google",
+  };
+
+  if (typeof window !== "undefined") {
+    const serialized = JSON.stringify(profile);
+    window.localStorage.setItem(STORAGE_KEY, serialized);
+    cachedRaw = serialized;
+    cachedUser = profile;
+    notifyAuthChange();
+
+    // Sincronização em segundo plano com a tabela do DynamoDB
+    if (typeof fetch !== "undefined") {
+      try {
+        const rawSaved = window.localStorage.getItem("applin_saved_articles_v1");
+        const localSlugs = rawSaved ? JSON.parse(rawSaved) : [];
+        fetch("/api/user/saved", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: profile.id,
+            action: "sync",
+            localSlugs,
+            userProfile: profile,
+          }),
+        }).catch(() => {
+          // offline
+        });
+      } catch {
+        // storage restrito
+      }
+    }
+  }
+
+  return profile;
+}
+
+export function logout(): void {
+  if (typeof window !== "undefined") {
+    window.localStorage.removeItem(STORAGE_KEY);
+    cachedRaw = null;
+    cachedUser = null;
+    notifyAuthChange();
+  }
+}
+
+export function subscribeAuth(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener(AUTH_CHANGED_EVENT, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(AUTH_CHANGED_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+export function useCurrentUser(): UserProfile | null {
+  return useSyncExternalStore(
+    subscribeAuth,
+    getCurrentUser,
+    () => null
+  );
+}
