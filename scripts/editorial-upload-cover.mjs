@@ -115,7 +115,7 @@ async function fetchImageFromUrl(url) {
   console.log(`🌐 Baixando imagem da URL remota: ${url}`);
   const response = await fetch(url, {
     headers: {
-      'User-Agent': 'ApplinEditorialBot/1.0 (https://applin.com.br; contato@applin.com.br)',
+      'User-Agent': 'ApplinEditorialBot/1.0 (https://applin.com.br; gnldburgos@gmail.com)',
       'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
     },
   });

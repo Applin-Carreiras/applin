@@ -73,10 +73,10 @@ export default function PrivacidadeClient() {
           <p>
             {t("privacidade.s6Text")}{" "}
             <a
-              href="mailto:suporte@applin.com.br"
+              href="mailto:gnldburgos@gmail.com"
               className="font-medium text-foreground underline transition-colors hover:text-brand"
             >
-              suporte@applin.com.br
+              gnldburgos@gmail.com
             </a>
             {" "}ou acesse a nossa página de{" "}
             <Link

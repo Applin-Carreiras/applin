@@ -347,10 +347,10 @@ const rows = [
     'orientação para elaboração de currículo e recolocação',
     'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
     'sine.uberlandia@social.mg.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b248fe0c0c05a). Apresentação do Applin ao SINE Uberlândia / Praça Tubal Vilela.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b248fe0c0c05a). Apresentação do Applin ao SINE Uberlândia / Praça Tubal Vilela.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -363,10 +363,10 @@ const rows = [
     'orientação para busca de emprego e vagas',
     'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
     'blumenau@sine.sc.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b24900d26412d). Modelos de currículo e formatação para o SINE Blumenau - SC.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b24900d26412d). Modelos de currículo e formatação para o SINE Blumenau - SC.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -379,10 +379,10 @@ const rows = [
     'apoio ao trabalhador e recolocação no mercado',
     'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
     'vagascaxias@fgtas.rs.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b24902e00594f). Material gratuito de apoio ao trabalhador para o SINE / FGTAS Caxias do Sul - RS.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b24902e00594f). Material gratuito de apoio ao trabalhador para o SINE / FGTAS Caxias do Sul - RS.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -395,10 +395,10 @@ const rows = [
     'triagens automáticas e formatação de currículo',
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'contato@animaeducacao.com.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b2490405df996). Estudo prático de triagens ATS para os alunos e estagiários do ecossistema Ânima / Anhembi Morumbi.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b2490405df996). Estudo prático de triagens ATS para os alunos e estagiários do ecossistema Ânima / Anhembi Morumbi.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   // LOTE 7 (DISPARADOS EM 06/11/2026)
   [
@@ -412,10 +412,10 @@ const rows = [
     'orientação para elaboração de currículo e recolocação',
     'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
     'trabalho@piracicaba.sp.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b25ce9487f827). Modelos de envio pelo WhatsApp e orientações para a SEMTRE Piracicaba - SP.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b25ce9487f827). Modelos de envio pelo WhatsApp e orientações para a SEMTRE Piracicaba - SP.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -428,10 +428,10 @@ const rows = [
     'orientação para busca de emprego e recolocação',
     'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
     'empregabauru@bauru.sp.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b25cea26a0cd8). Guia de recolocação profissional gratuito para o programa Emprega Bauru / Sedecon.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b25cea26a0cd8). Guia de recolocação profissional gratuito para o programa Emprega Bauru / Sedecon.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -460,10 +460,10 @@ const rows = [
     'triagens automáticas e formatação de currículo para vagas',
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'carreiras@mackenzie.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b25ceec2a283f). Estudo técnico desmistificando ATS (Gupy/Kenoby) para a Central de Carreiras do Mackenzie.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b25ceec2a283f). Estudo técnico desmistificando ATS (Gupy/Kenoby) para a Central de Carreiras do Mackenzie.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   // LOTE 8 (DISPARADOS EM 06/11/2026)
   [
@@ -493,10 +493,10 @@ const rows = [
     'formatação de currículo para sistemas de recrutamento',
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'estagio@ufpr.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b260468c794a0). Guia desmistificando ATS para a Coordenação de Estágios da Universidade Federal do Paraná (UFPR).'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b260468c794a0). Guia desmistificando ATS para a Coordenação de Estágios da Universidade Federal do Paraná (UFPR).; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -509,10 +509,10 @@ const rows = [
     'apoio ao trabalhador e recolocação no mercado',
     'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
     'sine.contagem@contagem.mg.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b26049e4ee570). Material público gratuito de recolocação e modelos de WhatsApp para o SINE Contagem - MG.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b26049e4ee570). Material público gratuito de recolocação e modelos de WhatsApp para o SINE Contagem - MG.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -525,10 +525,10 @@ const rows = [
     'orientação para busca de emprego e vagas',
     'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
     'patatibaia@sde.sp.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b2604bf8b493c). Guia de envio de currículo por WhatsApp para o PAT Atibaia / Secretaria de Desenvolvimento Econômico de SP.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b2604bf8b493c). Guia de envio de currículo por WhatsApp para o PAT Atibaia / Secretaria de Desenvolvimento Econômico de SP.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   // LOTE 9 (DISPARADOS EM 06/11/2026)
   [
@@ -542,10 +542,10 @@ const rows = [
     'triagens automáticas e formatação de currículo para vagas',
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'estagios@contato.ufsc.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b262a4dc85c54). Estudo técnico desmistificando robôs ATS para o DIP / Estágios da Universidade Federal de Santa Catarina (UFSC).'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b262a4dc85c54). Estudo técnico desmistificando robôs ATS para o DIP / Estágios da Universidade Federal de Santa Catarina (UFSC).; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -558,10 +558,10 @@ const rows = [
     'formatação de currículo para processos seletivos automatizados',
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'estagio.feb@unesp.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b262a6f1503a9). Formatação e regras de legibilidade em ATS para a Seção de Estágios da UNESP Bauru (FEB).'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b262a6f1503a9). Formatação e regras de legibilidade em ATS para a Seção de Estágios da UNESP Bauru (FEB).; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -574,10 +574,10 @@ const rows = [
     'apoio ao trabalhador e recolocação no mercado',
     'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
     'sine@pontagrossa.pr.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b262a85a008e6). Orientações didáticas de currículo e recolocação para a Agência do Trabalhador / SINE Ponta Grossa - PR.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b262a85a008e6). Orientações didáticas de currículo e recolocação para a Agência do Trabalhador / SINE Ponta Grossa - PR.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -607,10 +607,10 @@ const rows = [
     'triagens automáticas e formatação de currículo para vagas',
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'estagiosfea@usp.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b2661879cd021). Estudo técnico de triagens ATS e modelos de currículo legíveis para a FEA-USP.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b2661879cd021). Estudo técnico de triagens ATS e modelos de currículo legíveis para a FEA-USP.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -623,10 +623,10 @@ const rows = [
     'formatação de currículo para sistemas de recrutamento',
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'estagio@prograd.ufmg.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b2661b59b3ffb). Guia de formatação para robôs de triagem para a Coordenação de Estágios da UFMG (Prograd).'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b2661b59b3ffb). Guia de formatação para robôs de triagem para a Coordenação de Estágios da UFMG (Prograd).; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -639,10 +639,10 @@ const rows = [
     'orientação para elaboração de currículo e recolocação',
     'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
     'patavare@sde.sp.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b2661d9eb6145). Modelos de envio pelo celular e WhatsApp para a equipe do PAT Avaré / SDE SP.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b2661d9eb6145). Modelos de envio pelo celular e WhatsApp para a equipe do PAT Avaré / SDE SP.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -655,10 +655,10 @@ const rows = [
     'orientação para busca de emprego e vagas',
     'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
     'patmirassol@sde.sp.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b2661f888e502). Guia gratuito de recolocação profissional para a equipe do PAT Mirassol / SDE SP.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b2661f888e502). Guia gratuito de recolocação profissional para a equipe do PAT Mirassol / SDE SP.; Follow-up 1 enviado em 13/11 na thread original.'
   ]
 ];
 

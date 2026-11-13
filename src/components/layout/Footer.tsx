@@ -74,15 +74,25 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
       links: [
         { label: "Início", href: "/" },
         { label: "Guias & Artigos", href: "/#feed-artigos" },
+        { label: "Artigos Salvos", href: "/salvos" },
         { label: "Política Editorial", href: "/politica-editorial" },
       ],
     },
     {
       title: "Redação & Suporte",
       links: [
-        { label: "Central de Ajuda", href: helpHref },
         { label: "Contato da Redação", href: "/contato-redacao" },
+        { label: "Central de Ajuda", href: helpHref },
         { label: "Política de Correções", href: "/politica-de-correcoes" },
+        { label: "gnldburgos@gmail.com", href: "mailto:gnldburgos@gmail.com", external: true },
+      ],
+    },
+    {
+      title: "Transparência",
+      links: [
+        { label: "Termos de Uso", href: termsHref },
+        { label: "Política de Privacidade", href: privacyHref },
+        { label: "Diretrizes de IA", href: "/politica-editorial#inteligencia-artificial" },
       ],
     },
   ];
@@ -97,110 +107,134 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
 
   return (
     <footer style={{ backgroundColor: COLORS.footerBg, color: COLORS.footerText }}>
-      {/* ─── Columns Grid (2 Clean Columns: Editorial & Redação) ─── */}
-      <div className="mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 max-w-2xl">
-          {columns.map((col) => (
-            <div key={col.title}>
-              <h3
-                className="mb-4 text-sm font-bold"
-                style={{ color: COLORS.footerText }}
+      {/* ─── Main Footer Content: 4 Distributed Columns on Desktop, 2x2 on Mobile ─── */}
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* Brand & Editorial Mission Column */}
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-5">
+            <div className="space-y-4">
+              <Link href="/" aria-label="Applin - Página inicial" className="inline-flex items-center">
+                <Logo
+                  variant="applin"
+                  locale={routeLocale}
+                  className="h-8 w-auto sm:h-9"
+                  style={{ color: COLORS.footerText }}
+                />
+              </Link>
+              <p
+                className="text-sm leading-relaxed max-w-sm sm:max-w-md font-normal"
+                style={{ color: COLORS.footerMuted }}
               >
-                {col.title}
-              </h3>
-              <ul className="space-y-2.5">
-                {col.links.map((link) => {
-                  const linkProps = link.external
-                    ? { target: "_blank" as const, rel: "noopener noreferrer" }
-                    : {};
-                  return (
-                    <li key={link.label}>
-                      {link.external ? (
-                        <a
-                          href={link.href}
-                          {...linkProps}
-                          className="text-sm transition-colors hover:underline"
-                          style={{ color: COLORS.footerMuted }}
-                        >
-                          {link.label}
-                        </a>
-                      ) : (
-                        <Link
-                          href={link.href}
-                          className="text-sm transition-colors hover:underline"
-                          style={{ color: COLORS.footerMuted }}
-                        >
-                          {link.label}
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
+                O portal editorial e blog da Applin é mantido pela <strong>Applin</strong>, publicação independente dedicada à análise de carreira, empregabilidade e formatação de currículo para sistemas de triagem automatizada (ATS).
+              </p>
             </div>
-          ))}
+
+            {/* Social Icons with accessible touch targets (>=44px) */}
+            <div className="pt-2">
+              <p className="text-xs font-semibold uppercase tracking-wider mb-2.5 text-white/70">
+                Acompanhe o Applin
+              </p>
+              <div className="flex items-center gap-1.5 -ml-2">
+                {socialLinks.map(({ icon: Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2.5 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 cursor-pointer"
+                    style={{ color: COLORS.footerMuted }}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Navigation Columns (Grid on right side) */}
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+            {columns.map((col) => (
+              <div key={col.title} className="space-y-3.5">
+                <h3
+                  className="text-xs font-bold uppercase tracking-wider"
+                  style={{ color: COLORS.footerText }}
+                >
+                  {col.title}
+                </h3>
+                <ul className="space-y-2">
+                  {col.links.map((link) => {
+                    const linkProps = link.external
+                      ? { target: "_blank" as const, rel: "noopener noreferrer" }
+                      : {};
+                    return (
+                      <li key={link.label}>
+                        {link.external ? (
+                          <a
+                            href={link.href}
+                            {...linkProps}
+                            className="inline-flex min-h-[36px] items-center text-sm transition-colors hover:underline hover:text-white"
+                            style={{ color: COLORS.footerMuted }}
+                          >
+                            {link.label}
+                          </a>
+                        ) : (
+                          <Link
+                            href={link.href}
+                            className="inline-flex min-h-[36px] items-center text-sm transition-colors hover:underline hover:text-white"
+                            style={{ color: COLORS.footerMuted }}
+                          >
+                            {link.label}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* ─── Bottom Bar (logo + social icons + legal links + copyright) ─── */}
+      {/* ─── Bottom Bar: Copyright & Editorial Transparency Note ─── */}
       <div
         className="border-t"
         style={{ borderColor: COLORS.footerBorder }}
       >
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-6 sm:px-6 md:flex-row md:justify-between lg:px-8">
-          {/* Logo */}
-          <Logo
-            variant="applin"
-            locale={routeLocale}
-            className="h-7 w-auto"
-            style={{ color: COLORS.footerText }}
-          />
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 pb-24 sm:pb-8">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+            <p className="text-xs" style={{ color: COLORS.footerMuted }}>
+              {t("footer.rights")}
+            </p>
 
-          {/* Social Icons Row */}
-          <div className="flex items-center gap-4">
-            {socialLinks.map(({ icon: Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="rounded-full p-1.5 transition-colors hover:bg-white/10"
-                style={{ color: COLORS.footerMuted }}
-              >
-                <Icon className="h-5 w-5" />
-              </a>
-            ))}
-          </div>
-
-          {/* Legal Links & Copyright */}
-          <div className="flex flex-col items-center md:items-end gap-1.5 text-xs" style={{ color: COLORS.footerMuted }}>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link href={termsHref} className="hover:underline" style={{ color: COLORS.footerMuted }}>
+            <div className="flex flex-wrap justify-center gap-4 text-xs" style={{ color: COLORS.footerMuted }}>
+              <Link href={termsHref} className="hover:underline hover:text-white">
                 Termos de Uso
               </Link>
               <span aria-hidden="true">·</span>
-              <Link href={privacyHref} className="hover:underline" style={{ color: COLORS.footerMuted }}>
+              <Link href={privacyHref} className="hover:underline hover:text-white">
                 Política de Privacidade
               </Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/politica-editorial" className="hover:underline hover:text-white">
+                Política Editorial
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/politica-de-correcoes" className="hover:underline hover:text-white">
+                Política de Correções
+              </Link>
             </div>
-            <p className="text-xs text-center md:text-right" style={{ color: COLORS.footerMuted }}>
-              {t("footer.rights")}
-            </p>
           </div>
-        </div>
 
-        {/* Editorial transparency disclosure */}
-        <p className="mx-auto max-w-7xl px-4 pb-4 text-center text-xs leading-relaxed sm:px-6 lg:px-8" style={{ color: COLORS.footerMuted }}>
-          O portal editorial e blog da Applin é mantido pela <strong>Applin</strong>, publicação independente dedicada à análise de carreira, empregabilidade e formatação de currículo para sistemas de triagem automatizada (ATS). Nossos conteúdos utilizam inteligência artificial exclusivamente como ferramenta auxiliar de pesquisa e passam por rigorosa apuração e revisão humana. Conheça nossa{" "}
-          <Link href="/politica-editorial" className="underline hover:text-foreground" style={{ color: COLORS.footerText }}>
-            Política Editorial
-          </Link>{" "}
-          e nossa{" "}
-          <Link href="/politica-de-correcoes" className="underline hover:text-foreground" style={{ color: COLORS.footerText }}>
-            Política de Correções
-          </Link>.
-        </p>
+          {/* AI Disclosure Note */}
+          <p
+            className="mt-4 text-center text-[11px] sm:text-xs leading-relaxed max-w-4xl mx-auto"
+            style={{ color: COLORS.footerMuted }}
+          >
+            Nossos conteúdos utilizam inteligência artificial exclusivamente como ferramenta auxiliar de pesquisa e passam por rigorosa apuração e revisão humana antes da publicação.
+          </p>
+        </div>
       </div>
     </footer>
   );

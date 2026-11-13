@@ -20,6 +20,26 @@ export const ONDA_1_TARGETS = [
   { domain: 'unicesumar.edu.br', email: 'convenios.ead@unicesumar.edu.br', type: 'university' }
 ];
 
+export const ONDA_2_TARGETS = [
+  { domain: 'uberlandia.mg.gov.br', email: 'sine.uberlandia@social.mg.gov.br', type: 'public-agency' },
+  { domain: 'blumenau.sc.gov.br', email: 'blumenau@sine.sc.gov.br', type: 'public-agency' },
+  { domain: 'caxias.rs.gov.br', email: 'vagascaxias@fgtas.rs.gov.br', type: 'public-agency' },
+  { domain: 'anhembi.br', email: 'contato@animaeducacao.com.br', type: 'university' },
+  { domain: 'piracicaba.sp.gov.br', email: 'trabalho@piracicaba.sp.gov.br', type: 'public-agency' },
+  { domain: 'bauru.sp.gov.br', email: 'empregabauru@bauru.sp.gov.br', type: 'public-agency' },
+  { domain: 'mackenzie.br', email: 'carreiras@mackenzie.br', type: 'university' },
+  { domain: 'ufpr.br', email: 'estagio@ufpr.br', type: 'university' },
+  { domain: 'contagem.mg.gov.br', email: 'sine.contagem@contagem.mg.gov.br', type: 'public-agency' },
+  { domain: 'atibaia.sp.gov.br', email: 'patatibaia@sde.sp.gov.br', type: 'public-agency' },
+  { domain: 'ufsc.br', email: 'estagios@contato.ufsc.br', type: 'university' },
+  { domain: 'unesp.br', email: 'estagio.feb@unesp.br', type: 'university' },
+  { domain: 'pontagrossa.pr.gov.br', email: 'sine@pontagrossa.pr.gov.br', type: 'public-agency' },
+  { domain: 'usp.br', email: 'estagiosfea@usp.br', type: 'university' },
+  { domain: 'ufmg.br', email: 'estagio@prograd.ufmg.br', type: 'university' },
+  { domain: 'avare.sp.gov.br', email: 'patavare@sde.sp.gov.br', type: 'public-agency' },
+  { domain: 'mirassol.sp.gov.br', email: 'patmirassol@sde.sp.gov.br', type: 'public-agency' }
+];
+
 function getFollowupBody(type) {
   if (type === 'university') {
     return `Olá! Tudo bem?
@@ -55,7 +75,8 @@ contato@applin.com.br | https://applin.com.br`;
 
 Passando apenas para saber se a equipe teve a oportunidade de avaliar a indicação do nosso guia gratuito de apoio ao trabalhador e recolocação, que compartilhamos na última semana.
 
-O conteúdo segue à inteira disposição caso queiram utilizá-lo como material informativo de apoio aos munícipes atendidos no posto.
+O conteúdo segue à inteira disposição caso queiram utilizá-lo como material informativo de apoio aos munícipes atendidos no posto:
+https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho
 
 Um abraço e um excelente final de semana!
 
@@ -156,5 +177,9 @@ export async function runFollowup(targets) {
 }
 
 if (process.argv[1].endsWith('runFollowup.mjs')) {
-  runFollowup(ONDA_1_TARGETS).catch(console.error);
+  const waveArg = process.argv.find(arg => arg.startsWith('--wave=')) || '--wave=2';
+  const wave = waveArg.includes('1') ? 1 : 2;
+  const targetList = wave === 1 ? ONDA_1_TARGETS : ONDA_2_TARGETS;
+  console.log(`Executando onda selecionada: Onda ${wave}`);
+  runFollowup(targetList).catch(console.error);
 }
