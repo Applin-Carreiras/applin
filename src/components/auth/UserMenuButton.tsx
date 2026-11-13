@@ -55,7 +55,8 @@ export default function UserMenuButton({
         aria-label="Entrar ou criar conta no Applin"
       >
         <User className="h-4 w-4 shrink-0" aria-hidden="true" />
-        <span>Entrar</span>
+        <span className="hidden sm:inline">Entrar ou Cadastrar</span>
+        <span className="sm:hidden">Entrar</span>
       </button>
     );
   }
