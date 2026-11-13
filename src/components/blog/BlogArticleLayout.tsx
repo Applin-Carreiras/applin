@@ -17,7 +17,6 @@ import BlogAuthorCard from "@/components/blog/BlogAuthorCard";
 import BlogBreadcrumb from "@/components/blog/BlogBreadcrumb";
 import EditorialCorrectionNotice from "@/components/blog/EditorialCorrectionNotice";
 import BlogShareBar from "@/components/blog/BlogShareBar";
-import SaveArticleButton from "@/components/blog/SaveArticleButton";
 import ArticleCommentsSection from "@/components/blog/ArticleCommentsSection";
 import ArticleHistoryTracker from "@/components/blog/ArticleHistoryTracker";
 import CopyKeyTakeawaysButton from "@/components/blog/CopyKeyTakeawaysButton";
@@ -214,10 +213,9 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             </a>
           </div>
 
-          {/* Faixa Editorial de Compartilhamento e Ações Acessíveis (Padrão G1) */}
-          <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
-            <BlogShareBar title={post.title} locale={post.locale} />
-            <SaveArticleButton slug={post.slug} title={post.title} variant="header" />
+          {/* Faixa Editorial de Ações Rápidas em Linha Única (Padrão 4 Colunas) */}
+          <div className="pt-1">
+            <BlogShareBar title={post.title} locale={post.locale} postSlug={post.slug} />
           </div>
         </div>
       </header>
@@ -320,9 +318,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                 Envie diretamente para amigos ou familiares pelo WhatsApp, Facebook ou copie o link.
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <BlogShareBar title={post.title} locale={post.locale} />
-              <SaveArticleButton slug={post.slug} title={post.title} variant="header" />
+            <div className="mt-4 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80">
+              <BlogShareBar title={post.title} locale={post.locale} postSlug={post.slug} />
             </div>
           </section>
 
