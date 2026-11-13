@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { dispatchMagicLinkEmail } from "@/lib/auth/magicLink";
+import { dispatchOtpAndMagicLink } from "@/lib/auth/otp";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     const proto = request.headers.get("x-forwarded-proto") || (host.startsWith("localhost") ? "http" : "https");
     const origin = request.headers.get("origin") || (host ? `${proto}://${host}` : undefined);
 
-    const result = await dispatchMagicLinkEmail({
+    const result = await dispatchOtpAndMagicLink({
       email,
       name,
       state,

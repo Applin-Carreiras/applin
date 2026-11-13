@@ -18,6 +18,7 @@ import {
   type UserProfile,
   loginWithGoogleMock,
   loginWithGoogleCredential,
+  loginWithEmailProfile,
   updateUserProfile,
 } from "@/lib/auth/authStore";
 import { getGoogleClientId, isGoogleAuthAvailable } from "@/lib/auth/googleAuth";
@@ -306,6 +307,45 @@ export default function AuthModal({
     onClose();
   };
 
+  // Verificação instantânea do código OTP de 6 dígitos
+  const handleVerifyOtp = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const cleanDigits = otpCode.replace(/\D/g, "");
+    if (cleanDigits.length < 6) {
+      setErrorMessage("Por favor, digite os 6 números do código de acesso.");
+      return;
+    }
+
+    setLoading(true);
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/auth/otp/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          code: cleanDigits,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success && data.user) {
+        loginWithEmailProfile(data.user);
+        showApplinToast(`✓ Bem-vindo(a), ${data.user.name}! Acesso liberado.`, "success");
+        onClose();
+      } else {
+        setErrorMessage(data.error || "Código incorreto ou expirado. Tente novamente.");
+      }
+    } catch (err) {
+      console.error("[AuthModal] Erro ao validar código OTP:", err);
+      setErrorMessage("Erro de conexão. Verifique sua internet e tente novamente.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const title =
     customTitle ??
     (activeTab === "register" ? "Crie sua conta no Applin" : "Acesse sua conta no Applin");
@@ -472,7 +512,7 @@ export default function AuthModal({
             </div>
 
             {/* Input de Código Formatado (Acessível para Mobile & 45+) */}
-            <div className="space-y-3 pt-1">
+            <form onSubmit={handleVerifyOtp} className="space-y-3 pt-1">
               <div>
                 <label
                   htmlFor="auth-otp-code"
@@ -502,20 +542,20 @@ export default function AuthModal({
               )}
 
               <button
-                type="button"
-                onClick={() => {
-                  if (otpCode.length < 6) {
-                    setErrorMessage("Por favor, digite os 6 números do código de acesso.");
-                    return;
-                  }
-                  showApplinToast("Verificando código de acesso...", "info");
-                }}
+                type="submit"
                 disabled={otpCode.length < 6 || loading}
                 className="w-full inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 px-5 py-3 text-sm sm:text-base font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:opacity-50 transition-colors shadow-2xs cursor-pointer focus-visible:outline-2 focus-visible:outline-zinc-900"
               >
-                <span>Confirmar Código e Entrar</span>
+                {loading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    <span>Verificando código...</span>
+                  </>
+                ) : (
+                  <span>Confirmar Código e Entrar</span>
+                )}
               </button>
-            </div>
+            </form>
 
             {/* Ações Secundárias */}
             <div className="pt-2 flex items-center justify-center gap-4 text-xs text-zinc-500 dark:text-zinc-400">
