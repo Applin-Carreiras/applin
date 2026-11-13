@@ -33,10 +33,10 @@ const rows = [
     'resumo profissional',
     'https://applin.com.br/blog/como-resumir-muita-experiencia-no-curriculo',
     'contato@rhportal.com.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'E-mail de outreach enviado via Gmail (gnldburgos@gmail.com). Proposta de substituição do 404 pelo guia do Applin. Aguardando retorno da redação.'
+    '2026-11-20',
+    'E-mail de outreach enviado via Gmail (gnldburgos@gmail.com). Proposta de substituição do 404 pelo guia do Applin. Aguardando retorno da redação.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -49,10 +49,10 @@ const rows = [
     'E não custa nada manter uma versão do currículo em Word',
     'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
     'contato@portoenoticias.com.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'E-mail de outreach enviado via Gmail (gnldburgos@gmail.com). Sugestão de atualização do link inativo para o guia de formatos e WhatsApp do Applin.'
+    '2026-11-20',
+    'E-mail de outreach enviado via Gmail (gnldburgos@gmail.com). Sugestão de atualização do link inativo para o guia de formatos e WhatsApp do Applin.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -65,10 +65,10 @@ const rows = [
     'orientação para elaboração de currículo',
     'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
     'ouvidoria@novaesperanca.pr.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'E-mail institucional enviado via Gmail (gnldburgos@gmail.com). Apresentação do Applin como recurso 100% gratuito de apoio aos munícipes e trabalhadores desempregados.'
+    '2026-11-20',
+    'E-mail institucional enviado via Gmail (gnldburgos@gmail.com). Apresentação do Applin como recurso 100% gratuito de apoio aos munícipes e trabalhadores desempregados.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
 
   // LOTE 2 (DISPARADOS EM 06/11/2026)
@@ -83,10 +83,10 @@ const rows = [
     'modelos de currículo para munícipes',
     'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
     'ouvidoria@quintana.sp.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b234a3a7ee9be). Apresentação do Applin como ferramenta gratuita para os cidadãos de Quintana/SP.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b234a3a7ee9be). Apresentação do Applin como ferramenta gratuita para os cidadãos de Quintana/SP.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -99,10 +99,10 @@ const rows = [
     'como montar um currículo atraente',
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'contato@kultivi.com',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b234a52338f26). Sugestão de apoio editorial para os alunos dos cursos profissionalizantes.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b234a52338f26). Sugestão de apoio editorial para os alunos dos cursos profissionalizantes.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -115,10 +115,10 @@ const rows = [
     'aplicativos e ferramentas para currículo',
     'https://applin.com.br/blog/curriculo-com-ia',
     'contato@estagioonline.com',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b234a7f04a969). Sugestão de inserção na lista de ferramentas gratuitas para estagiários.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b234a7f04a969). Sugestão de inserção na lista de ferramentas gratuitas para estagiários.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -131,10 +131,10 @@ const rows = [
     'curadoria de currículo online',
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'contato@institutobtg.org',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b234ab36f0a6a). Sugestão de citação editorial como material complementar sobre sistemas ATS.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b234ab36f0a6a). Sugestão de citação editorial como material complementar sobre sistemas ATS.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
 
   // LOTE 3 (DISPARADOS EM 06/11/2026)
@@ -149,10 +149,10 @@ const rows = [
     'apoio ao trabalhador e recolocação profissional',
     'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
     'secretaria.trabalhoerenda@campinas.sp.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b236fc1e91813). Apresentação do Applin à Secretaria de Trabalho e Renda de Campinas / CPAT.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b236fc1e91813). Apresentação do Applin à Secretaria de Trabalho e Renda de Campinas / CPAT.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -165,10 +165,10 @@ const rows = [
     'orientação para elaboração de currículo e SINE',
     'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
     'secretaria.trabalho@londrina.pr.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b236fe6169426). Apresentação do Applin à Secretaria Municipal do Trabalho de Londrina / SINE.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b236fe6169426). Apresentação do Applin à Secretaria Municipal do Trabalho de Londrina / SINE.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -181,10 +181,10 @@ const rows = [
     'orientação para busca de emprego e vagas',
     'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
     'agenciadotrabalhador@maringa.pr.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b237007fba047). Modelos de currículo e envio por WhatsApp para a Agência do Trabalhador de Maringá.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b237007fba047). Modelos de currículo e envio por WhatsApp para a Agência do Trabalhador de Maringá.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -215,10 +215,10 @@ const rows = [
     'elaboração de currículo e processos seletivos',
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'puc.carreiras@pucpr.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b23c5da75c576). Sugestão de recurso complementar gratuito sobre triagens ATS para os estudantes da PUCPR Carreiras.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b23c5da75c576). Sugestão de recurso complementar gratuito sobre triagens ATS para os estudantes da PUCPR Carreiras.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -231,10 +231,10 @@ const rows = [
     'apoio ao trabalhador andreense e currículo',
     'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
     'cpetr@santoandre.sp.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b23c5fac6ce07). Sugestão de conteúdo gratuito de apoio ao trabalhador de Santo André (CPETR / Casa do Trabalhador).'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b23c5fac6ce07). Sugestão de conteúdo gratuito de apoio ao trabalhador de Santo André (CPETR / Casa do Trabalhador).; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -247,10 +247,10 @@ const rows = [
     'orientação para busca de emprego e Banco de Profissionais',
     'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
     'prefeitura@sjc.sp.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b23c61b14c3c9). Apresentação do Applin para apoio aos munícipes do PAT de São José dos Campos.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b23c61b14c3c9). Apresentação do Applin para apoio aos munícipes do PAT de São José dos Campos.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -263,10 +263,10 @@ const rows = [
     'apoio ao trabalhador e recolocação no mercado',
     'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
     'captacao.vagas@sorocaba.sp.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b23c624ff7fb2). Sugestão de recurso gratuito de apoio ao trabalhador atendido pelo PAT Central de Sorocaba.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b23c624ff7fb2). Sugestão de recurso gratuito de apoio ao trabalhador atendido pelo PAT Central de Sorocaba.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
 
   // LOTE 5 (DISPARADOS EM 06/11/2026)
@@ -281,10 +281,10 @@ const rows = [
     'auxílio na elaboração e cadastro de currículos',
     'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
     'cpetvagas@santos.sp.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b2406f237c709). Apresentação do Applin ao CPET Santos (Resolve Aqui / Poupatempo).'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b2406f237c709). Apresentação do Applin ao CPET Santos (Resolve Aqui / Poupatempo).; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -313,10 +313,10 @@ const rows = [
     'orientação para busca de emprego e vagas',
     'https://applin.com.br/blog/curriculo-para-voltar-ao-mercado-de-trabalho',
     'cepat.imo@joinville.sc.gov.br',
-    'Enviado',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Enviado via API do Gmail (Msg ID: 1a1b24072a635963). Apresentação do Applin para apoio ao trabalhador atendido pelo CEPAT Joinville / SINE.'
+    '2026-11-20',
+    'Enviado via API do Gmail (Msg ID: 1a1b24072a635963). Apresentação do Applin para apoio ao trabalhador atendido pelo CEPAT Joinville / SINE.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
   [
     '2026-11-06',
@@ -329,10 +329,10 @@ const rows = [
     'triagens automáticas e formatação de currículo',
     'https://applin.com.br/blog/curriculo-ats-o-que-e',
     'convenios.ead@unicesumar.edu.br',
-    'Auto-resposta Recebida',
-    '2026-11-06',
+    'Follow-up 1 Enviado',
     '2026-11-13',
-    'Auto-resposta recebida com menu de direcionamento para o portal de convênios/estágios.'
+    '2026-11-20',
+    'Auto-resposta recebida com menu de direcionamento para o portal de convênios/estágios.; Follow-up 1 enviado em 13/11 na thread original.'
   ],
 
   // LOTE 6 (DISPARADOS EM 06/11/2026)
