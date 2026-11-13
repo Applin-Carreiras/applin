@@ -1,11 +1,16 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   createMagicLinkToken,
   verifyMagicLinkToken,
   dispatchMagicLinkEmail,
 } from "./magicLink";
+import * as sesClientModule from "@/lib/mail/sesClient";
 
 describe("Magic Link - Autenticação Segura sem Senha", () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("cria e valida com sucesso um token de Magic Link legítimo", () => {
     const email = "maria.silva@outlook.com";
     const name = "Maria Silva";
@@ -44,19 +49,37 @@ describe("Magic Link - Autenticação Segura sem Senha", () => {
     expect(verifyMagicLinkToken("a.b.c")).toBeNull();
   });
 
-  it("despacha link no modo de homologação (simulado) quando SES não está ativo", async () => {
+  it("despacha e-mail real via SES com link de confirmação e sem atalhos de demonstração", async () => {
+    vi.spyOn(sesClientModule, "isSesConfigured").mockReturnValue(true);
+    const sendMailSpy = vi.spyOn(sesClientModule, "sendMail").mockResolvedValue({
+      success: true,
+      messageId: "ses-msg-12345",
+    });
+
     const result = await dispatchMagicLinkEmail({
-      email: "teste@leitor.com",
-      name: "Leitor Teste",
-      origin: "http://localhost:3000",
+      email: "leitor@applin.com.br",
+      name: "Leitor",
+      origin: "https://applin.com.br",
       redirectUrl: "/salvos",
     });
 
     expect(result.success).toBe(true);
-    expect(result.simulated).toBe(true);
-    expect(result.previewUrl).toBeDefined();
-    expect(result.previewUrl).toContain("/auth/confirm?token=");
-    expect(result.previewUrl).toContain("&redirect=%2Fsalvos");
+    expect(result.messageId).toBe("ses-msg-12345");
+    expect("previewUrl" in result).toBe(false);
+    expect("simulated" in result).toBe(false);
+    expect(sendMailSpy).toHaveBeenCalledTimes(1);
+    expect(sendMailSpy.mock.calls[0][0].to).toBe("leitor@applin.com.br");
+  });
+
+  it("retorna erro caso o SES não esteja disponível", async () => {
+    vi.spyOn(sesClientModule, "isSesConfigured").mockReturnValue(false);
+
+    const result = await dispatchMagicLinkEmail({
+      email: "teste@leitor.com",
+    });
+
+    expect(result.success).toBe(false);
+    expect(result.error).toContain("indisponível");
   });
 
   it("rejeita e-mails inválidos no despacho", async () => {

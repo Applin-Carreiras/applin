@@ -108,12 +108,11 @@ export interface DispatchMagicLinkResult {
   success: boolean;
   messageId?: string;
   error?: string;
-  simulated?: boolean;
-  previewUrl?: string;
 }
 
 /**
- * Gera o token e despacha o e-mail transacional via Amazon SES (ou modo homologação).
+ * Gera o token e despacha o e-mail transacional via Amazon SES.
+ * O acesso só é liberado para quem abrir o link real enviado para a caixa postal.
  */
 export async function dispatchMagicLinkEmail(
   input: DispatchMagicLinkInput
@@ -129,11 +128,10 @@ export async function dispatchMagicLinkEmail(
   const magicLinkUrl = `${baseUrl.replace(/\/$/, "")}/auth/confirm?token=${encodeURIComponent(token)}${redirectParam}`;
 
   if (!isSesConfigured()) {
-    console.info(`[MagicLink] SES não configurado. Modo homologação ativo para ${cleanEmail}. Link gerado: ${magicLinkUrl}`);
+    console.error(`[MagicLink] Tentativa de envio para ${cleanEmail}, porém Amazon SES não está configurado.`);
     return {
-      success: true,
-      simulated: true,
-      previewUrl: magicLinkUrl,
+      success: false,
+      error: "Serviço de envio de e-mails temporariamente indisponível no servidor.",
     };
   }
 
@@ -164,6 +162,5 @@ export async function dispatchMagicLinkEmail(
   return {
     success: true,
     messageId: sesResult.messageId,
-    previewUrl: process.env.NODE_ENV !== "production" ? magicLinkUrl : undefined,
   };
 }

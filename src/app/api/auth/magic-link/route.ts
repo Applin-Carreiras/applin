@@ -38,8 +38,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message: "Link de acesso enviado com sucesso para seu e-mail!",
-      simulated: result.simulated,
-      previewUrl: result.previewUrl,
     });
   } catch (error) {
     console.error("[api/auth/magic-link] Erro inesperado:", error);

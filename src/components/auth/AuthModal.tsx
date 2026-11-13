@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useCallback, useState } from "react";
-import { X, ShieldCheck, Bookmark, MessageSquare, Mail, Loader2, ArrowRight } from "lucide-react";
+import { X, ShieldCheck, Bookmark, MessageSquare, Mail, Loader2 } from "lucide-react";
 import { loginWithGoogleMock, loginWithGoogleCredential } from "@/lib/auth/authStore";
 import { getGoogleClientId, isGoogleAuthAvailable } from "@/lib/auth/googleAuth";
 import { showApplinToast } from "@/lib/ui/toast";
@@ -56,7 +56,6 @@ export default function AuthModal({
   const [email, setEmail] = useState("");
   const [emailLoading, setEmailLoading] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
-  const [simulatedPreviewUrl, setSimulatedPreviewUrl] = useState<string | null>(null);
   const [emailError, setEmailError] = useState("");
   const isAvailable = isGoogleAuthAvailable();
   const clientId = getGoogleClientId();
@@ -64,7 +63,6 @@ export default function AuthModal({
   const handleTabSwitch = (tab: "register" | "login") => {
     setActiveTab(tab);
     setEmailSent(false);
-    setSimulatedPreviewUrl(null);
     setEmailError("");
   };
 
@@ -183,9 +181,6 @@ export default function AuthModal({
 
       if (response.ok && data.success) {
         setEmailSent(true);
-        if (data.previewUrl) {
-          setSimulatedPreviewUrl(data.previewUrl);
-        }
         showApplinToast("✓ Link de acesso enviado para seu e-mail!", "success");
       } else {
         setEmailError(data.error || "Não foi possível enviar o link. Tente novamente.");
@@ -306,24 +301,11 @@ export default function AuthModal({
               </p>
             </div>
 
-            {simulatedPreviewUrl && (
-              <div className="pt-2">
-                <a
-                  href={simulatedPreviewUrl}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs sm:text-sm transition-colors cursor-pointer shadow-xs"
-                >
-                  <span>Entrar agora (Modo Demonstração)</span>
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              </div>
-            )}
-
-            <div className="pt-2 flex items-center justify-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+            <div className="pt-1 flex items-center justify-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
               <button
                 type="button"
                 onClick={() => {
                   setEmailSent(false);
-                  setSimulatedPreviewUrl(null);
                 }}
                 className="underline hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
               >

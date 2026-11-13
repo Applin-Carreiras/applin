@@ -1,10 +1,15 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { POST as magicLinkHandler } from "./magic-link/route";
 import { POST as verifyHandler } from "./verify/route";
 import { NextRequest } from "next/server";
 import { createMagicLinkToken } from "@/lib/auth/magicLink";
+import * as sesClientModule from "@/lib/mail/sesClient";
 
 describe("API Routes - Magic Link Auth Flow", () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("POST /api/auth/magic-link rejeita requisição sem e-mail válido", async () => {
     const req = new NextRequest("http://localhost:3000/api/auth/magic-link", {
       method: "POST",
@@ -18,6 +23,12 @@ describe("API Routes - Magic Link Auth Flow", () => {
   });
 
   it("POST /api/auth/magic-link gera e envia o link para e-mail legítimo", async () => {
+    vi.spyOn(sesClientModule, "isSesConfigured").mockReturnValue(true);
+    vi.spyOn(sesClientModule, "sendMail").mockResolvedValue({
+      success: true,
+      messageId: "ses-12345",
+    });
+
     const req = new NextRequest("http://localhost:3000/api/auth/magic-link", {
       method: "POST",
       body: JSON.stringify({ email: "genildo.leitor@gmail.com", redirectUrl: "/salvos" }),
@@ -27,7 +38,8 @@ describe("API Routes - Magic Link Auth Flow", () => {
     expect(res.status).toBe(200);
     const data = await res.json();
     expect(data.success).toBe(true);
-    expect(data.previewUrl || data.message).toBeDefined();
+    expect(data.message).toBe("Link de acesso enviado com sucesso para seu e-mail!");
+    expect(data.previewUrl).toBeUndefined();
   });
 
   it("POST /api/auth/verify valida token assinado e retorna perfil do usuário", async () => {
