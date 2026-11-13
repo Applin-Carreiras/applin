@@ -1,14 +1,44 @@
 "use client";
 
-import { useEffect, useRef, useCallback } from "react";
-import { X, ShieldCheck, Bookmark, MessageSquare } from "lucide-react";
-import { loginWithGoogleMock } from "@/lib/auth/authStore";
+import { useEffect, useRef, useCallback, useState } from "react";
+import { X, ShieldCheck, Bookmark, MessageSquare, AlertCircle } from "lucide-react";
+import { loginWithGoogleMock, loginWithGoogleCredential } from "@/lib/auth/authStore";
+import { getGoogleClientId, isGoogleAuthAvailable } from "@/lib/auth/googleAuth";
+import { showApplinToast } from "@/lib/ui/toast";
 
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
   title?: string;
   description?: string;
+}
+
+declare global {
+  interface Window {
+    google?: {
+      accounts?: {
+        id?: {
+          initialize: (config: {
+            client_id: string;
+            callback: (response: { credential: string }) => void;
+            auto_select?: boolean;
+          }) => void;
+          renderButton: (
+            parent: HTMLElement,
+            options: {
+              theme?: "outline" | "filled_blue" | "filled_black";
+              size?: "large" | "medium" | "small";
+              text?: "signin_with" | "signup_with" | "continue_with" | "signin";
+              shape?: "rectangular" | "pill" | "circle" | "square";
+              width?: number | string;
+              locale?: string;
+            }
+          ) => void;
+          prompt: () => void;
+        };
+      };
+    };
+  }
 }
 
 export default function AuthModal({
@@ -18,6 +48,10 @@ export default function AuthModal({
   description = "Conecte sua conta gratuitamente para guardar seus roteiros de carreira, sincronizar artigos entre seus aparelhos e participar dos comentários.",
 }: AuthModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
+  const googleBtnRef = useRef<HTMLDivElement>(null);
+  const [isGsiLoaded, setIsGsiLoaded] = useState(false);
+  const isAvailable = isGoogleAuthAvailable();
+  const clientId = getGoogleClientId();
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -28,6 +62,7 @@ export default function AuthModal({
     [onClose]
   );
 
+  // Trava scroll e gerencia acessibilidade ESC
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -41,10 +76,64 @@ export default function AuthModal({
     };
   }, [isOpen, handleKeyDown]);
 
+  // Carrega e inicializa o script oficial do Google Identity Services (GSI)
+  useEffect(() => {
+    if (!isOpen || !isAvailable) return;
+
+    const setupGoogleGsi = () => {
+      if (!window.google?.accounts?.id || !googleBtnRef.current) return;
+
+      window.google.accounts.id.initialize({
+        client_id: clientId,
+        callback: (response: { credential: string }) => {
+          const user = loginWithGoogleCredential(response.credential);
+          if (user) {
+            showApplinToast(`Bem-vindo(a), ${user.name}! Seus artigos estão salvos.`, "success");
+            onClose();
+          }
+        },
+      });
+
+      // Renderiza o botão nativo seguro do Google
+      googleBtnRef.current.innerHTML = "";
+      window.google.accounts.id.renderButton(googleBtnRef.current, {
+        theme: "outline",
+        size: "large",
+        text: "continue_with",
+        shape: "rectangular",
+        width: 320,
+        locale: "pt-BR",
+      });
+
+      setIsGsiLoaded(true);
+    };
+
+    if (window.google?.accounts?.id) {
+      setupGoogleGsi();
+      return;
+    }
+
+    const scriptId = "google-gsi-script";
+    let script = document.getElementById(scriptId) as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement("script");
+      script.id = scriptId;
+      script.src = "https://accounts.google.com/gsi/client";
+      script.async = true;
+      script.defer = true;
+      script.onload = () => setupGoogleGsi();
+      document.body.appendChild(script);
+    } else {
+      script.addEventListener("load", setupGoogleGsi);
+    }
+  }, [isOpen, isAvailable, clientId, onClose]);
+
   if (!isOpen) return null;
 
-  const handleGoogleSignIn = () => {
-    loginWithGoogleMock();
+  // Fallback para desenvolvimento / ambiente sem Client ID definitivo
+  const handleFallbackSignIn = () => {
+    const user = loginWithGoogleMock();
+    showApplinToast(`Modo demonstração: conectado como ${user.name}.`, "info");
     onClose();
   };
 
@@ -105,34 +194,57 @@ export default function AuthModal({
           </div>
         </div>
 
-        {/* Botão Oficial Google Sign-In */}
+        {/* Área de Autenticação */}
         <div className="space-y-3 pt-1">
-          <button
-            type="button"
-            onClick={handleGoogleSignIn}
-            className="w-full inline-flex min-h-[48px] items-center justify-center gap-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-5 py-3 text-base font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-750 transition-colors shadow-2xs cursor-pointer focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100"
-          >
-            {/* SVG Oficial Google */}
-            <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="#4285F4"
-                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.15z"
-              />
-              <path
-                fill="#34A853"
-                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.24v3.15C3.26 21.36 7.33 24 12 24z"
-              />
-              <path
-                fill="#FBBC05"
-                d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.24C.45 8.15 0 9.99 0 12s.45 3.85 1.24 5.42l4.04-3.15z"
-              />
-              <path
-                fill="#EA4335"
-                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.24 6.58l4.04 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-              />
-            </svg>
-            <span>Continuar com o Google</span>
-          </button>
+          {isAvailable ? (
+            <div className="flex flex-col items-center justify-center w-full min-h-[48px]">
+              {/* Contêiner onde o SDK do Google renderiza o botão oficial */}
+              <div ref={googleBtnRef} className="flex justify-center w-full" />
+              {!isGsiLoaded && (
+                <div className="text-xs text-zinc-500 animate-pulse py-2">
+                  Carregando conexão segura com Google...
+                </div>
+              )}
+            </div>
+          ) : (
+            <>
+              {/* Botão de Demonstração / Homologação antes da chave do GCP */}
+              <button
+                type="button"
+                onClick={handleFallbackSignIn}
+                aria-label="Entrar ou criar conta no Applin"
+                className="w-full inline-flex min-h-[48px] items-center justify-center gap-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-5 py-3 text-base font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-750 transition-colors shadow-2xs cursor-pointer focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100"
+              >
+                {/* SVG Oficial Google */}
+                <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="#4285F4"
+                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.15z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.24v3.15C3.26 21.36 7.33 24 12 24z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.24C.45 8.15 0 9.99 0 12s.45 3.85 1.24 5.42l4.04-3.15z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.24 6.58l4.04 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
+                  />
+                </svg>
+                <span>Continuar com o Google</span>
+              </button>
+
+              <div className="flex items-center gap-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800/60 p-2.5 text-xs text-zinc-600 dark:text-zinc-400">
+                <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                <span>
+                  Ambiente pronto: aguardando configuração do <code>NEXT_PUBLIC_GOOGLE_CLIENT_ID</code>.
+                </span>
+              </div>
+            </>
+          )}
 
           <p className="text-center text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed px-2">
             Ao continuar, você concorda com os Termos de Uso e Política de Privacidade do Applin.

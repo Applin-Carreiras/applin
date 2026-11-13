@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { parseGoogleCredential } from "@/lib/auth/googleAuth";
 
 /**
  * Store de sessão de usuário para o portal Applin (Etapa 2 - Interface & Casca de Login).
@@ -59,6 +60,56 @@ export function loginWithGoogleMock(customProfile?: Partial<UserProfile>): UserP
     name: customProfile?.name || "Genildo Burgos",
     email: customProfile?.email || "genildinho12@gmail.com",
     avatarUrl: customProfile?.avatarUrl,
+    provider: "google",
+  };
+
+  if (typeof window !== "undefined") {
+    const serialized = JSON.stringify(profile);
+    window.localStorage.setItem(STORAGE_KEY, serialized);
+    cachedRaw = serialized;
+    cachedUser = profile;
+    notifyAuthChange();
+
+    // Sincronização em segundo plano com a tabela do DynamoDB
+    if (typeof fetch !== "undefined") {
+      try {
+        const rawSaved = window.localStorage.getItem("applin_saved_articles_v1");
+        const localSlugs = rawSaved ? JSON.parse(rawSaved) : [];
+        fetch("/api/user/saved", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: profile.id,
+            action: "sync",
+            localSlugs,
+            userProfile: profile,
+          }),
+        }).catch(() => {
+          // offline
+        });
+      } catch {
+        // storage restrito
+      }
+    }
+  }
+
+  return profile;
+}
+
+/**
+ * Realiza o login real com a credencial JWT retornada pelo Google Identity Services (GSI).
+ */
+export function loginWithGoogleCredential(credential: string): UserProfile | null {
+  const payload = parseGoogleCredential(credential);
+  if (!payload || !payload.email || !payload.sub) {
+    return null;
+  }
+
+  const profile: UserProfile = {
+    id: `google-${payload.sub}`,
+    name: payload.name || payload.email.split("@")[0],
+    email: payload.email,
+    avatarUrl: payload.picture,
     provider: "google",
   };
 
