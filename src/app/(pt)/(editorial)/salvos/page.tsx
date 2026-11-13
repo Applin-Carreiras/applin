@@ -34,7 +34,7 @@ export default function SalvosPage() {
           Seus Guias e Modelos Salvos
         </h1>
         <p className="mt-2 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl">
-          Consulte a qualquer momento os tutoriais, roteiros de entrevista e modelos de currículo que você guardou neste aparelho.
+          Consulte a qualquer momento os tutoriais, roteiros de entrevista e modelos de currículo salvos na sua conta.
         </p>
       </header>
 

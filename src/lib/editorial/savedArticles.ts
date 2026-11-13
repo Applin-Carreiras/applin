@@ -2,10 +2,9 @@ import { useSyncExternalStore } from "react";
 import { getCurrentUser } from "@/lib/auth/authStore";
 
 /**
- * Gerenciamento local-first com sincronização em nuvem (DynamoDB)
- * de artigos salvos (favoritos) no Applin.
- * Utiliza o localStorage do navegador com suporte nativo a useSyncExternalStore (React 19)
- * e integração assíncrona com o DynamoDB.
+ * Gerenciamento de artigos salvos (favoritos) restrito a leitores cadastrados.
+ * Não armazena dados para usuários deslogados / anônimos.
+ * Leitores autenticados têm seus favoritos sincronizados com o DynamoDB.
  */
 
 const STORAGE_KEY = "applin_saved_articles_v1";
@@ -17,6 +16,15 @@ let cachedParsed: string[] = EMPTY_SLUGS;
 
 export function getSavedArticleSlugs(): string[] {
   if (typeof window === "undefined") return EMPTY_SLUGS;
+
+  // Bloqueio estrito: usuários deslogados não possuem artigos salvos
+  const currentUser = getCurrentUser();
+  if (!currentUser) {
+    cachedRaw = null;
+    cachedParsed = EMPTY_SLUGS;
+    return EMPTY_SLUGS;
+  }
+
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
@@ -44,6 +52,8 @@ export function getSavedArticleSlugs(): string[] {
 
 export function isArticleSaved(slug: string): boolean {
   if (!slug || typeof window === "undefined") return false;
+  const currentUser = getCurrentUser();
+  if (!currentUser) return false;
   const slugs = getSavedArticleSlugs();
   return slugs.includes(slug);
 }
@@ -58,10 +68,18 @@ function notifyChange() {
 }
 
 /**
- * Salva um slug localmente e, se houver usuário conectado, sincroniza em nuvem no DynamoDB.
+ * Salva um slug nos favoritos.
+ * Bloqueado para usuários deslogados — requer autenticação.
  */
 export function saveArticleSlug(slug: string): boolean {
   if (!slug || typeof window === "undefined") return false;
+
+  const user = getCurrentUser();
+  if (!user) {
+    // Bloqueio estrito: não salva nada localmente para usuários anônimos
+    return false;
+  }
+
   try {
     const slugs = getSavedArticleSlugs();
     if (!slugs.includes(slug)) {
@@ -71,9 +89,8 @@ export function saveArticleSlug(slug: string): boolean {
       cachedParsed = updated;
       notifyChange();
 
-      // Sincronização assíncrona em background com DynamoDB
-      const user = getCurrentUser();
-      if (user && typeof fetch !== "undefined") {
+      // Sincronização em nuvem no DynamoDB
+      if (typeof fetch !== "undefined") {
         fetch("/api/user/saved", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -83,7 +100,7 @@ export function saveArticleSlug(slug: string): boolean {
             slug,
           }),
         }).catch(() => {
-          // Mantém resiliência caso o usuário esteja offline
+          // Mantém resiliência caso o usuário esteja temporariamente offline
         });
       }
 
@@ -96,10 +113,15 @@ export function saveArticleSlug(slug: string): boolean {
 }
 
 /**
- * Remove um slug localmente e, se houver usuário conectado, remove do DynamoDB.
+ * Remove um slug dos favoritos.
+ * Bloqueado para usuários deslogados.
  */
 export function removeSavedArticleSlug(slug: string): boolean {
   if (!slug || typeof window === "undefined") return false;
+
+  const user = getCurrentUser();
+  if (!user) return false;
+
   try {
     const slugs = getSavedArticleSlugs();
     if (slugs.includes(slug)) {
@@ -109,9 +131,8 @@ export function removeSavedArticleSlug(slug: string): boolean {
       cachedParsed = updated;
       notifyChange();
 
-      // Exclusão assíncrona em background no DynamoDB
-      const user = getCurrentUser();
-      if (user && typeof fetch !== "undefined") {
+      // Exclusão no DynamoDB
+      if (typeof fetch !== "undefined") {
         fetch("/api/user/saved", {
           method: "DELETE",
           headers: { "Content-Type": "application/json" },
@@ -133,6 +154,9 @@ export function removeSavedArticleSlug(slug: string): boolean {
 }
 
 export function toggleSaveArticleSlug(slug: string): boolean {
+  const user = getCurrentUser();
+  if (!user) return false;
+
   if (isArticleSaved(slug)) {
     removeSavedArticleSlug(slug);
     return false;
@@ -142,32 +166,26 @@ export function toggleSaveArticleSlug(slug: string): boolean {
 }
 
 /**
- * Sincroniza em lote os artigos locais com o acervo em nuvem do DynamoDB.
+ * Busca e sincroniza os artigos salvos do usuário diretamente do DynamoDB.
  */
 export async function syncSavedArticlesWithServer(userId: string): Promise<string[]> {
-  if (typeof window === "undefined" || !userId) return getSavedArticleSlugs();
+  if (typeof window === "undefined" || !userId) return EMPTY_SLUGS;
 
   try {
-    const localSlugs = getSavedArticleSlugs();
-    const response = await fetch("/api/user/saved", {
-      method: "POST",
+    const response = await fetch(`/api/user/saved?userId=${encodeURIComponent(userId)}`, {
+      method: "GET",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        userId,
-        action: "sync",
-        localSlugs,
-      }),
     });
 
     if (response.ok) {
       const data = await response.json();
       if (data.success && Array.isArray(data.slugs)) {
-        const mergedSlugs: string[] = data.slugs;
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedSlugs));
-        cachedRaw = JSON.stringify(mergedSlugs);
-        cachedParsed = mergedSlugs;
+        const serverSlugs: string[] = data.slugs;
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(serverSlugs));
+        cachedRaw = JSON.stringify(serverSlugs);
+        cachedParsed = serverSlugs;
         notifyChange();
-        return mergedSlugs;
+        return serverSlugs;
       }
     }
   } catch {
@@ -175,6 +193,21 @@ export async function syncSavedArticlesWithServer(userId: string): Promise<strin
   }
 
   return getSavedArticleSlugs();
+}
+
+/**
+ * Limpa o cache local de artigos salvos (utilizado no logout).
+ */
+export function clearSavedArticlesCache(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+    cachedRaw = null;
+    cachedParsed = EMPTY_SLUGS;
+    notifyChange();
+  } catch {
+    // storage restrito
+  }
 }
 
 export function subscribeToSavedArticles(callback: () => void): () => void {

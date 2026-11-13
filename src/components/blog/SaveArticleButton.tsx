@@ -6,6 +6,8 @@ import {
   useIsArticleSaved,
   toggleSaveArticleSlug,
 } from "@/lib/editorial/savedArticles";
+import { useCurrentUser } from "@/lib/auth/authStore";
+import AuthModal from "@/components/auth/AuthModal";
 import { showApplinToast } from "@/lib/ui/toast";
 
 interface SaveArticleButtonProps {
@@ -22,9 +24,17 @@ export default function SaveArticleButton({
   className = "",
 }: SaveArticleButtonProps) {
   const isSaved = useIsArticleSaved(slug);
+  const currentUser = useCurrentUser();
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [justToggled, setJustToggled] = useState(false);
 
   const handleToggle = useCallback(() => {
+    // Bloqueio de login: leitor deslogado abre modal de cadastro/login
+    if (!currentUser) {
+      setIsAuthModalOpen(true);
+      return;
+    }
+
     const nextSaved = toggleSaveArticleSlug(slug);
     setJustToggled(true);
     if (nextSaved) {
@@ -34,7 +44,7 @@ export default function SaveArticleButton({
     }
     const timer = setTimeout(() => setJustToggled(false), 2400);
     return () => clearTimeout(timer);
-  }, [slug]);
+  }, [slug, currentUser]);
 
   if (variant === "footer") {
     return (
@@ -67,10 +77,17 @@ export default function SaveArticleButton({
             className="text-center text-xs font-medium text-emerald-800 dark:text-emerald-300 animate-fade-in"
           >
             {isSaved
-              ? "✓ Salvo na memória deste aparelho! Acesse quando quiser pelo menu Salvos."
+              ? "✓ Salvo na sua conta Applin! Acesse quando quiser pelo menu Salvos."
               : "Removido da sua lista de artigos salvos."}
           </p>
         )}
+
+        <AuthModal
+          isOpen={isAuthModalOpen}
+          onClose={() => setIsAuthModalOpen(false)}
+          title="Crie sua conta para salvar guias"
+          description="Cadastre-se gratuitamente para salvar tutoriais de currículo, modelos para sistemas ATS e tabelas salariais em qualquer aparelho."
+        />
       </div>
     );
   }
@@ -98,16 +115,15 @@ export default function SaveArticleButton({
         ) : (
           <Bookmark className="h-4 w-4 shrink-0 text-zinc-600 dark:text-zinc-400" aria-hidden="true" />
         )}
-        <span>{isSaved ? "Guia Salvo" : "Salvar Guia"}</span>
+        <span>{isSaved ? "Salvo" : "Salvar Guia"}</span>
       </button>
-      {justToggled && (
-        <span
-          role="status"
-          className="absolute -bottom-7 left-0 whitespace-nowrap text-xs font-semibold text-emerald-700 dark:text-emerald-400"
-        >
-          {isSaved ? "✓ Salvo neste aparelho" : "Removido"}
-        </span>
-      )}
+
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        title="Crie sua conta para salvar guias"
+        description="Cadastre-se gratuitamente para salvar tutoriais de currículo, modelos para sistemas ATS e tabelas salariais em qualquer aparelho."
+      />
     </div>
   );
 }

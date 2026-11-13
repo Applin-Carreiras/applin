@@ -1,9 +1,16 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import BlogShareBar from "./BlogShareBar";
+import * as authStoreModule from "@/lib/auth/authStore";
 
-describe("BlogShareBar (Padrão Editorial G1 & Acessibilidade WCAG 2.2 AAA)", () => {
+describe("BlogShareBar (Padrão Editorial G1, Bloqueio de Salvar & WCAG 2.2 AAA)", () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("renders 3 accessible share buttons (Facebook, WhatsApp and General Share)", () => {
+    vi.spyOn(authStoreModule, "useCurrentUser").mockReturnValue(null);
+
     const html = renderToStaticMarkup(
       <BlogShareBar title="Currículo para Mais de 50 Anos" locale="pt-BR" />
     );
@@ -25,5 +32,40 @@ describe("BlogShareBar (Padrão Editorial G1 & Acessibilidade WCAG 2.2 AAA)", ()
 
     // Touch target generoso (min-h-[48px])
     expect(html).toContain("min-h-[48px]");
+  });
+
+  it("renderiza botão de Salvar indicando necessidade de login para leitores anônimos", () => {
+    vi.spyOn(authStoreModule, "useCurrentUser").mockReturnValue(null);
+
+    const html = renderToStaticMarkup(
+      <BlogShareBar
+        title="Currículo para Mais de 50 Anos"
+        locale="pt-BR"
+        postSlug="curriculo-50-anos"
+      />
+    );
+
+    expect(html).toContain("Salvar");
+    expect(html).toContain('title="Conecte sua conta para salvar este guia"');
+  });
+
+  it("renderiza status de salvar ativo quando conectado", () => {
+    vi.spyOn(authStoreModule, "useCurrentUser").mockReturnValue({
+      id: "user-1",
+      name: "Genildo Barros",
+      email: "genildo@applin.com.br",
+      provider: "google",
+    });
+
+    const html = renderToStaticMarkup(
+      <BlogShareBar
+        title="Currículo para Mais de 50 Anos"
+        locale="pt-BR"
+        postSlug="curriculo-50-anos"
+      />
+    );
+
+    expect(html).toContain("Salvar");
+    expect(html).toContain('title="Salvar guia para ler depois"');
   });
 });

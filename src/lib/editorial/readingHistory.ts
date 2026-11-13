@@ -1,9 +1,10 @@
 import { useSyncExternalStore } from "react";
+import { getCurrentUser } from "@/lib/auth/authStore";
 
 /**
- * Gerenciamento local-first do Histórico de Leitura do Applin.
- * Registra de forma silenciosa e privada os artigos abertos pelo leitor no navegador
- * com suporte nativo a useSyncExternalStore (React 19).
+ * Gerenciamento do Histórico de Leitura do Applin restrito a leitores cadastrados.
+ * Não armazena dados para usuários deslogados / anônimos.
+ * Leitores autenticados acompanham os artigos abertos no navegador.
  */
 
 export interface ReadingHistoryItem {
@@ -22,6 +23,15 @@ let cachedParsed: ReadingHistoryItem[] = EMPTY_HISTORY;
 
 export function getReadingHistory(): ReadingHistoryItem[] {
   if (typeof window === "undefined") return EMPTY_HISTORY;
+
+  // Bloqueio estrito: usuários deslogados não possuem histórico acumulado
+  const currentUser = getCurrentUser();
+  if (!currentUser) {
+    cachedRaw = null;
+    cachedParsed = EMPTY_HISTORY;
+    return EMPTY_HISTORY;
+  }
+
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
@@ -59,9 +69,17 @@ function notifyHistoryChange() {
 
 /**
  * Registra um artigo visualizado no histórico recente.
+ * Bloqueado para usuários deslogados.
  */
 export function recordArticleRead(slug: string, title: string): void {
   if (!slug || typeof window === "undefined") return;
+
+  const currentUser = getCurrentUser();
+  if (!currentUser) {
+    // Bloqueio estrito: não armazena nada para anônimos
+    return;
+  }
+
   try {
     const current = getReadingHistory();
     const filtered = current.filter((item) => item.slug !== slug);
@@ -89,6 +107,10 @@ export function recordArticleRead(slug: string, title: string): void {
  */
 export function removeReadingHistoryItem(slug: string): void {
   if (!slug || typeof window === "undefined") return;
+
+  const currentUser = getCurrentUser();
+  if (!currentUser) return;
+
   try {
     const current = getReadingHistory();
     const updated = current.filter((item) => item.slug !== slug);
@@ -103,7 +125,7 @@ export function removeReadingHistoryItem(slug: string): void {
 }
 
 /**
- * Limpa todo o histórico de leitura do aparelho.
+ * Limpa todo o histórico de leitura do leitor.
  */
 export function clearReadingHistory(): void {
   if (typeof window === "undefined") return;
@@ -117,7 +139,7 @@ export function clearReadingHistory(): void {
   }
 }
 
-export function subscribeReadingHistory(callback: () => void): () => void {
+export function subscribeToReadingHistory(callback: () => void): () => void {
   if (typeof window === "undefined") return () => {};
   window.addEventListener(READING_HISTORY_EVENT, callback);
   window.addEventListener("storage", callback);
@@ -129,7 +151,7 @@ export function subscribeReadingHistory(callback: () => void): () => void {
 
 export function useReadingHistory(): ReadingHistoryItem[] {
   return useSyncExternalStore(
-    subscribeReadingHistory,
+    subscribeToReadingHistory,
     getReadingHistory,
     () => EMPTY_HISTORY
   );

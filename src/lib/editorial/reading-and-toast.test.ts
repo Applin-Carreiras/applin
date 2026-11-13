@@ -5,15 +5,25 @@ import {
   removeReadingHistoryItem,
   clearReadingHistory,
 } from "./readingHistory";
+import { loginWithGoogleMock, logout } from "@/lib/auth/authStore";
 import { showApplinToast, clearApplinToast, useApplinToast } from "@/lib/ui/toast";
 
 describe("Reading History & Toast Notifications", () => {
   beforeEach(() => {
+    logout();
     clearReadingHistory();
     clearApplinToast();
   });
 
-  it("registra artigos no histórico e previne duplicatas mantendo o mais recente no topo", () => {
+  it("bloqueia armazenamento de histórico para usuários anônimos / deslogados", () => {
+    recordArticleRead("artigo-anonimo", "Título Anônimo");
+    const history = getReadingHistory();
+    expect(history).toEqual([]);
+  });
+
+  it("registra artigos no histórico para leitores conectados e previne duplicatas", () => {
+    loginWithGoogleMock({ id: "user-1", name: "Leitor Conectado", email: "leitor@applin.com.br" });
+
     recordArticleRead("artigo-1", "Título 1");
     recordArticleRead("artigo-2", "Título 2");
     recordArticleRead("artigo-1", "Título 1 Atualizado");
@@ -25,7 +35,9 @@ describe("Reading History & Toast Notifications", () => {
     expect(history[1].slug).toBe("artigo-2");
   });
 
-  it("remove itens individuais e permite limpar todo o histórico", () => {
+  it("remove itens individuais e permite limpar todo o histórico quando conectado", () => {
+    loginWithGoogleMock({ id: "user-1", name: "Leitor Conectado", email: "leitor@applin.com.br" });
+
     recordArticleRead("artigo-1", "Título 1");
     recordArticleRead("artigo-2", "Título 2");
 

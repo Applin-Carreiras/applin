@@ -5,6 +5,8 @@ import { Check, Share2, Bookmark, BookmarkCheck } from "lucide-react";
 import type { BlogLocale } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS } from "@/lib/seo/blog";
 import { useIsArticleSaved, toggleSaveArticleSlug } from "@/lib/editorial/savedArticles";
+import { useCurrentUser } from "@/lib/auth/authStore";
+import AuthModal from "@/components/auth/AuthModal";
 import { showApplinToast } from "@/lib/ui/toast";
 
 // Ícone Oficial do Facebook (Vetor com 'f' clássico)
@@ -40,18 +42,27 @@ export default function BlogShareBar({
   className = "",
 }: BlogShareBarProps) {
   const [copied, setCopied] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const currentUser = useCurrentUser();
   const isSaved = useIsArticleSaved(postSlug ?? "");
   const labels = BLOG_LOCALE_HUB_LABELS[locale];
 
   const handleToggleSave = useCallback(() => {
     if (!postSlug) return;
+
+    // Bloqueio de login para salvar: leitor deslogado abre modal de cadastro/login
+    if (!currentUser) {
+      setIsAuthModalOpen(true);
+      return;
+    }
+
     const nextSaved = toggleSaveArticleSlug(postSlug);
     if (nextSaved) {
       showApplinToast("✓ Guia salvo nos seus favoritos!");
     } else {
       showApplinToast("Guia removido dos salvos.", "info");
     }
-  }, [postSlug]);
+  }, [postSlug, currentUser]);
 
   const handleShareFacebook = () => {
     const url = encodeURIComponent(window.location.href);
@@ -177,7 +188,13 @@ export default function BlogShareBar({
                 ? `Remover guia "${title}" dos seus artigos salvos`
                 : `Salvar guia "${title}" para consultar depois`
             }
-            title={isSaved ? "Guia salvo nos favoritos" : "Salvar guia para ler depois"}
+            title={
+              !currentUser
+                ? "Conecte sua conta para salvar este guia"
+                : isSaved
+                ? "Guia salvo nos favoritos"
+                : "Salvar guia para ler depois"
+            }
             className={`inline-flex min-h-[48px] sm:min-h-[50px] w-full items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl border transition-colors shadow-2xs focus:outline-none focus-visible:ring-2 cursor-pointer active:scale-[0.99] ${
               isSaved
                 ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 focus-visible:ring-emerald-600"
@@ -207,6 +224,14 @@ export default function BlogShareBar({
       <div aria-live="polite" className="sr-only">
         {copied ? labels.copied : ""}
       </div>
+
+      {/* Modal de Autenticação / Cadastro para Salvar */}
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        title="Crie sua conta para salvar guias"
+        description="Cadastre-se gratuitamente para salvar tutoriais de currículo, modelos para sistemas ATS e tabelas salariais em qualquer aparelho."
+      />
     </div>
   );
 }

@@ -239,9 +239,17 @@ export function updateUserProfile(partial: Partial<UserProfile>): UserProfile | 
 export function logout(): void {
   if (typeof window !== "undefined") {
     window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem("applin_saved_articles_v1");
+    window.localStorage.removeItem("applin_reading_history_v1");
     cachedRaw = null;
     cachedUser = null;
     notifyAuthChange();
+    try {
+      window.dispatchEvent(new CustomEvent("applin:saved-articles-changed"));
+      window.dispatchEvent(new CustomEvent("applin:reading-history-changed"));
+    } catch {
+      // safe fallback
+    }
   }
 }
 

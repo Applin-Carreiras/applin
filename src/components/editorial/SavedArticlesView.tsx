@@ -1,22 +1,24 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import {
   Bookmark,
   Trash2,
   ArrowRight,
   BookOpen,
-  AlertCircle,
   ShieldCheck,
   History,
   RotateCcw,
+  LogIn,
+  Sparkles,
 } from "lucide-react";
 import type { BlogRegistryPost } from "@/lib/editorial/registry";
 import ArticleCard from "@/components/editorial/ArticleCard";
 import {
   useSavedArticleSlugs,
   removeSavedArticleSlug,
+  syncSavedArticlesWithServer,
 } from "@/lib/editorial/savedArticles";
 import {
   useReadingHistory,
@@ -24,6 +26,7 @@ import {
   removeReadingHistoryItem,
 } from "@/lib/editorial/readingHistory";
 import { useCurrentUser } from "@/lib/auth/authStore";
+import AuthModal from "@/components/auth/AuthModal";
 import { showApplinToast } from "@/lib/ui/toast";
 
 interface SavedArticlesViewProps {
@@ -32,9 +35,17 @@ interface SavedArticlesViewProps {
 
 export default function SavedArticlesView({ allArticles }: SavedArticlesViewProps) {
   const [activeTab, setActiveTab] = useState<"saved" | "history">("saved");
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const currentUser = useCurrentUser();
   const savedSlugs = useSavedArticleSlugs();
   const historyItems = useReadingHistory();
-  const currentUser = useCurrentUser();
+
+  // Sincroniza em nuvem os artigos salvos do usuário ao abrir a tela
+  useEffect(() => {
+    if (currentUser?.id) {
+      syncSavedArticlesWithServer(currentUser.id);
+    }
+  }, [currentUser?.id]);
 
   const handleRemoveSaved = (slug: string) => {
     removeSavedArticleSlug(slug);
@@ -60,7 +71,7 @@ export default function SavedArticlesView({ allArticles }: SavedArticlesViewProp
     return map;
   }, [allArticles]);
 
-  // Artigos Salvos (Favoritos)
+  // Artigos Salvos (Favoritos) do usuário autenticado
   const savedArticles = useMemo(() => {
     if (savedSlugs.length === 0) return [];
     return savedSlugs
@@ -68,7 +79,7 @@ export default function SavedArticlesView({ allArticles }: SavedArticlesViewProp
       .filter((article): article is BlogRegistryPost => Boolean(article));
   }, [savedSlugs, articleMap]);
 
-  // Artigos do Histórico de Leitura
+  // Artigos do Histórico de Leitura do usuário autenticado
   const historyArticles = useMemo(() => {
     if (historyItems.length === 0) return [];
     return historyItems
@@ -79,26 +90,85 @@ export default function SavedArticlesView({ allArticles }: SavedArticlesViewProp
       .filter((item): item is BlogRegistryPost & { readAt: string } => Boolean(item));
   }, [historyItems, articleMap]);
 
+  // ─── GATE DE LOGIN / CADASTRO PARA USUÁRIOS DESLOGADOS ─────────────────────
+  if (!currentUser) {
+    return (
+      <div className="py-8 sm:py-12">
+        <div className="mx-auto max-w-xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-10 shadow-lg text-center space-y-6">
+          <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 mx-auto">
+            <Bookmark className="h-8 w-8" aria-hidden="true" />
+          </div>
+
+          <div className="space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+              Crie sua conta para acessar seus guias salvos
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Área exclusiva para leitores cadastrados. Guarde modelos de currículo, roteiros de entrevista e tabelas salariais para consultar quando quiser em qualquer aparelho.
+            </p>
+          </div>
+
+          {/* Benefícios Claros de Conversão */}
+          <div className="space-y-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/60 p-4 border border-zinc-200/80 dark:border-zinc-800 text-left text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
+            <div className="flex items-center gap-2.5">
+              <Sparkles className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+              <span>Salve guias e modelos de currículo para suas entrevistas</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <History className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+              <span>Acompanhe seu histórico de leitura em qualquer celular ou computador</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+              <span>100% gratuito, sem senhas complicadas e sem spam</span>
+            </div>
+          </div>
+
+          <div className="space-y-3 pt-2">
+            <button
+              type="button"
+              onClick={() => setIsAuthModalOpen(true)}
+              className="w-full inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 px-6 py-3.5 text-base font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors shadow-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-zinc-900"
+            >
+              <LogIn className="h-5 w-5" aria-hidden="true" />
+              <span>Conectar ou Criar Conta Gratuita</span>
+            </button>
+
+            <div>
+              <Link
+                href="/#feed-artigos"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors"
+              >
+                <span>Explorar Guias e Artigos no Portal</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <AuthModal
+          isOpen={isAuthModalOpen}
+          onClose={() => setIsAuthModalOpen(false)}
+          title="Crie sua conta no Applin"
+          description="Cadastre-se gratuitamente para salvar modelos de currículo, guias salariais e sincronizar seus artigos."
+        />
+      </div>
+    );
+  }
+
+  // ─── VISUALIZAÇÃO COMPLETA PARA LEITORES AUTENTICADOS ──────────────────────
   return (
     <div className="space-y-8 py-6 sm:py-8">
-      {/* Aviso educativo de privacidade / Estado de Conexão */}
+      {/* Aviso informativo de conta conectada */}
       <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 sm:p-5">
         <div className="flex items-start gap-3">
-          {currentUser ? (
-            <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400 mt-0.5" aria-hidden="true" />
-          ) : (
-            <AlertCircle className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400 mt-0.5" aria-hidden="true" />
-          )}
+          <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400 mt-0.5" aria-hidden="true" />
           <div className="space-y-1 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
             <p className="font-semibold text-zinc-900 dark:text-zinc-100">
-              {currentUser
-                ? `Conta conectada com sucesso (${currentUser.email})`
-                : "Seus guias e histórico ficam guardados com segurança na memória deste aparelho"}
+              Conta conectada com sucesso ({currentUser.email})
             </p>
             <p>
-              {currentUser
-                ? "Seus roteiros e artigos favoritos estão vinculados à sua conta Applin para consulta fácil em qualquer dispositivo."
-                : "Você não precisa de senha para usar. Quando desejar sincronizar seus guias entre o celular e o computador, basta clicar em 'Entrar' no topo da página."}
+              Seus roteiros e artigos favoritos estão vinculados à sua conta Applin para consulta fácil em qualquer dispositivo.
             </p>
           </div>
         </div>
@@ -205,7 +275,7 @@ export default function SavedArticlesView({ allArticles }: SavedArticlesViewProp
         <div className="space-y-6">
           <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800/80 pb-3">
             <span className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">
-              Últimos {historyArticles.length} {historyArticles.length === 1 ? "artigo visualizado" : "artigos visualizados"} neste navegador
+              Últimos {historyArticles.length} {historyArticles.length === 1 ? "artigo visualizado" : "artigos visualizados"} na sua conta
             </span>
 
             {historyArticles.length > 0 && (
