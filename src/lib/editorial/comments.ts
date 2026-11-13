@@ -24,19 +24,43 @@ export interface NewCommentInput {
   text: string;
 }
 
-const FORBIDDEN_WORDS = [
-  "viagra",
-  "cassino",
-  "bet365",
-  "blaze",
-  "apostas",
-  "cripto",
-  "bitcoin",
-  "forex",
-  "empréstimo fácil",
-  "hackear",
-  "spyware",
-  "whatsapp clonado",
+export interface CommentValidationInput {
+  authorName: string;
+  authorEmail?: string;
+  authorId?: string;
+  text: string;
+  articleSlug: string;
+}
+
+/**
+ * Expressões regulares para detecção de dados sensíveis (LGPD / PII).
+ * Impede que candidatos exponham CPF ou telefone em fórum público.
+ */
+const CPF_REGEX = /\b\d{3}\.?\d{3}\.?\d{3}[-\s]?\d{2}\b/;
+const PHONE_REGEX = /(?:\+?55\s?)?(?:\(?([1-9]{2})\)?\s?)(?:9\s?[1-9]\d{3}|[2-8]\d{3})[-\s]?\d{4}\b/;
+
+/**
+ * Expressões regulares para detecção e bloqueio estrito de links externos e encurtadores.
+ */
+const LINK_PATTERNS = [
+  /https?:\/\/[^\s]+/i,
+  /\bwww\.[a-z0-9-]+\.[a-z]{2,}/i,
+  /\b(bit\.ly|t\.me|wa\.me|tinyurl\.com|cutt\.ly|linktr\.ee)\/[^\s]+/i,
+  /\b[a-z0-9-]+\.(com|com\.br|net|org|xyz|io|site|online)\/[^\s]*/i,
+];
+
+/**
+ * Padrões proibidos de apostas, cassinos, fraudes financeiras e leetspeak.
+ */
+const FORBIDDEN_PATTERNS = [
+  /\b(viagra|cialis)\b/i,
+  /\b(bet365|blaze|betfair|betano|sportingbet|pixbet|kto|estrelabet|1xbet)\b/i,
+  /\b(tigrinho|jogo do tigre|fortune tiger|fortune ox|fortune mouse)\b/i,
+  /\b(cassino|casino|roleta|caça-níquel|slots?|apostas? online)\b/i,
+  /\b(cripto|bitcoin|forex|lucro garantido|renda extra fácil|renda passiva garantida)\b/i,
+  /\b(hackear|spyware|whatsapp clonado|clonar whatsapp|clonar celular)\b/i,
+  /c[\s._-]*a[\s._-]*s[\s._-]*s[\s._-]*i[\s._-]*n[\s._-]*o/i,
+  /t[\s._-]*i[\s._-]*g[\s._-]*r[\s._-]*i[\s._-]*n[\s._-]*h[\s._-]*o/i,
 ];
 
 /**
@@ -64,13 +88,17 @@ export function sanitizeAuthorName(raw: string): string {
 }
 
 /**
- * Validador anti-spam para comentários de leitores.
+ * Validador rigoroso e instantâneo para comentários de leitores.
+ * Garante:
+ * 1. Autenticação obrigatória (leitor precisa estar conectado)
+ * 2. Proteção LGPD contra vazamento de CPF ou telefone
+ * 3. Zero links externos (blindagem anti-link farming)
+ * 4. Bloqueio determinístico de spam, apostas e leetspeak
+ * 5. Qualidade mínima textual e anti-flood
  */
-export function validateCommentSubmission(input: {
-  authorName: string;
-  text: string;
-  articleSlug: string;
-}): { valid: boolean; error?: string } {
+export function validateCommentSubmission(
+  input: CommentValidationInput
+): { valid: boolean; error?: string } {
   const sanitizedAuthor = sanitizeAuthorName(input.authorName);
   const sanitizedText = sanitizeCommentText(input.text);
 
@@ -78,27 +106,70 @@ export function validateCommentSubmission(input: {
     return { valid: false, error: "Artigo inválido ou não informado." };
   }
 
+  // 1. Exige autenticação
+  const email = (input.authorEmail || "").trim();
+  const authorId = (input.authorId || "").trim();
+  if (!email && !authorId) {
+    return {
+      valid: false,
+      error: "É necessário acessar sua conta para publicar um comentário no Applin.",
+    };
+  }
+
   if (sanitizedAuthor.length < 2) {
     return { valid: false, error: "O nome deve ter pelo menos 2 caracteres." };
   }
 
-  if (sanitizedText.length < 5) {
-    return { valid: false, error: "O comentário deve ter pelo menos 5 caracteres." };
+  // 2. Comprimento e relevância mínima
+  if (sanitizedText.length < 15) {
+    return {
+      valid: false,
+      error: "O comentário deve ter pelo menos 15 caracteres para contextualizar sua dúvida.",
+    };
   }
 
-  const lower = sanitizedText.toLowerCase();
+  // 3. Anti-Flood: Repetição exagerada de caracteres (ex: 'aaaaaaa', 'kkkkkkk')
+  if (/(.)\1{5,}/.test(sanitizedText)) {
+    return {
+      valid: false,
+      error: "O comentário contém repetições excessivas de caracteres.",
+    };
+  }
 
-  // Verifica palavras estritamente proibidas
-  for (const word of FORBIDDEN_WORDS) {
-    if (lower.includes(word)) {
-      return { valid: false, error: "O comentário contém termos não permitidos." };
+  // 4. Proteção LGPD / PII: Detecção de CPF
+  if (CPF_REGEX.test(sanitizedText)) {
+    return {
+      valid: false,
+      error: "Por segurança e privacidade (LGPD), não é permitido divulgar CPF nos comentários.",
+    };
+  }
+
+  // 5. Proteção LGPD / PII: Detecção de número de telefone / WhatsApp
+  if (PHONE_REGEX.test(sanitizedText)) {
+    return {
+      valid: false,
+      error: "Por motivos de segurança, não divulgue números de telefone ou WhatsApp nos comentários.",
+    };
+  }
+
+  // 6. Zero Links Externos: Bloqueio estrito de URLs e encurtadores
+  for (const pattern of LINK_PATTERNS) {
+    if (pattern.test(sanitizedText)) {
+      return {
+        valid: false,
+        error: "Por segurança, links ou endereços de sites externos não são permitidos nos comentários.",
+      };
     }
   }
 
-  // Verifica excesso de links (máximo 1 link permitido para evitar link farms)
-  const urlMatches = sanitizedText.match(/https?:\/\/[^\s]+/gi) || [];
-  if (urlMatches.length > 1) {
-    return { valid: false, error: "Não são permitidos múltiplos links no comentário." };
+  // 7. Termos proibidos: Apostas, cassinos, fraudes, pornografia, leetspeak
+  for (const pattern of FORBIDDEN_PATTERNS) {
+    if (pattern.test(sanitizedText)) {
+      return {
+        valid: false,
+        error: "O comentário contém termos promocionais ou não permitidos pelas diretrizes editoriais.",
+      };
+    }
   }
 
   return { valid: true };

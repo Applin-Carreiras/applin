@@ -51,13 +51,20 @@ export async function POST(
     const validation = validateCommentSubmission({
       articleSlug: slug,
       authorName,
+      authorEmail,
+      authorId,
       text,
     });
 
     if (!validation.valid) {
+      const isAuthError = !authorEmail && !authorId;
       return NextResponse.json(
-        { error: validation.error || "Dados do comentário inválidos" },
-        { status: 400 }
+        {
+          approved: false,
+          error: validation.error || "Dados do comentário inválidos.",
+          requireAuth: isAuthError,
+        },
+        { status: isAuthError ? 401 : 422 }
       );
     }
 
@@ -70,16 +77,19 @@ export async function POST(
     });
 
     if (!saved) {
-      // Retorna sucesso com status pendente caso o DynamoDB esteja em fallback offline
+      // Retorna sucesso aprovado caso o DynamoDB esteja em fallback offline/local
       return NextResponse.json(
         {
+          approved: true,
           comment: {
             id: `local-${Date.now()}`,
             articleSlug: slug,
             authorName,
+            authorEmail,
+            authorId,
             text,
             createdAt: new Date().toISOString(),
-            status: "pending",
+            status: "approved",
           },
           fallback: true,
         },
@@ -95,7 +105,10 @@ export async function POST(
       }
     }
 
-    return NextResponse.json({ comment: saved }, { status: 201 });
+    return NextResponse.json(
+      { approved: true, comment: saved },
+      { status: 201 }
+    );
   } catch (err) {
     console.error("[api/comments] Erro ao processar comentário:", err);
     return NextResponse.json(

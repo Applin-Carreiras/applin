@@ -929,10 +929,9 @@ export async function saveArticleCommentInDynamo(
   const sanitizedAuthor = sanitizeAuthorName(input.authorName);
   const sanitizedText = sanitizeCommentText(input.text);
 
-  // Comentários sem links externos são aprovados automaticamente para enriquecer o SEO;
-  // Comentários com links ficam pendentes para evitar link farming.
-  const hasLink = /https?:\/\//i.test(sanitizedText);
-  const status: "approved" | "pending" = hasLink ? "pending" : "approved";
+  // Comentários que passam na esteira de moderação automática (autenticados,
+  // sem links, sem PII e sem spam) são aprovados instantaneamente para exibição e SEO.
+  const status: "approved" | "pending" = "approved";
 
   const commentRecord: DynamoCommentRecord = {
     PK: `ARTICLE#${input.articleSlug}`,

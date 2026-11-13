@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useEffect, useSyncExternalStore, type FormEvent } from "react";
-import { MessageSquare, Send, CheckCircle2, User, ShieldCheck } from "lucide-react";
+import { MessageSquare, Send, CheckCircle2, User, ShieldCheck, AlertCircle, LogIn } from "lucide-react";
 import { useCurrentUser } from "@/lib/auth/authStore";
 import { showApplinToast } from "@/lib/ui/toast";
 import type { ArticleComment } from "@/lib/editorial/comments";
+import AuthModal from "@/components/auth/AuthModal";
 
 interface CommentItem {
   id: string;
@@ -102,12 +103,11 @@ export default function ArticleCommentsSection({
     () => baselineComments
   );
 
-  const [authorName, setAuthorName] = useState("");
   const [commentText, setCommentText] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedSuccess, setSubmittedSuccess] = useState(false);
-
-  const effectiveAuthor = currentUser ? currentUser.name : authorName;
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
   // Sincroniza em segundo plano os comentários remotos mais recentes do DynamoDB
   useEffect(() => {
@@ -159,55 +159,73 @@ export default function ArticleCommentsSection({
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!commentText.trim() || !effectiveAuthor.trim()) return;
+    setErrorMessage(null);
+
+    if (!currentUser) {
+      setIsAuthModalOpen(true);
+      return;
+    }
+
+    if (!commentText.trim()) return;
 
     setIsSubmitting(true);
 
-    const localId = `local-${Date.now()}`;
-    const newComment: CommentItem = {
-      id: localId,
-      authorName: effectiveAuthor.trim(),
-      date: "Agora mesmo",
-      text: commentText.trim(),
-      isPendingModeration: true,
-    };
-
-    const updated = [newComment, ...comments];
-
     try {
-      window.localStorage.setItem(storageKey, JSON.stringify(updated));
-      cachedCommentsRaw = JSON.stringify(updated);
-      cachedCommentsParsed = updated;
-      window.dispatchEvent(new CustomEvent(COMMENTS_CHANGED_EVENT));
-    } catch {
-      // ignore
-    }
-
-    // Dispara sincronização em nuvem via API Route (com DynamoDB)
-    try {
-      await fetch(`/api/articles/${articleSlug}/comments`, {
+      const response = await fetch(`/api/articles/${articleSlug}/comments`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          authorName: effectiveAuthor.trim(),
+          authorName: currentUser.name,
+          authorEmail: currentUser.email,
+          authorId: currentUser.id,
           text: commentText.trim(),
-          authorEmail: currentUser?.email,
-          authorId: currentUser?.id,
         }),
       });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.approved) {
+        if (response.status === 401 || data.requireAuth) {
+          setIsAuthModalOpen(true);
+          setErrorMessage("Faça login com sua conta para poder publicar seu comentário.");
+        } else {
+          setErrorMessage(data.error || "O comentário não atende às diretrizes editoriais.");
+        }
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Comentário aprovado instantaneamente pelo sistema
+      const approvedComment: CommentItem = {
+        id: data.comment?.id || `local-${Date.now()}`,
+        authorName: currentUser.name,
+        date: "Agora mesmo",
+        text: commentText.trim(),
+        isPendingModeration: false,
+      };
+
+      const updated = [approvedComment, ...comments];
+
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(updated));
+        cachedCommentsRaw = JSON.stringify(updated);
+        cachedCommentsParsed = updated;
+        window.dispatchEvent(new CustomEvent(COMMENTS_CHANGED_EVENT));
+      } catch {
+        // ignore
+      }
+
+      showApplinToast("Comentário aprovado e publicado com sucesso!", "success");
+      setCommentText("");
+      setErrorMessage(null);
+      setSubmittedSuccess(true);
+      setTimeout(() => setSubmittedSuccess(false), 5000);
     } catch (err) {
-      console.warn("[comments] Envio assíncrono falhou, preservado localmente:", err);
+      console.warn("[comments] Erro ao enviar comentário:", err);
+      setErrorMessage("Erro de conexão ao enviar comentário. Tente novamente.");
+    } finally {
+      setIsSubmitting(false);
     }
-
-    showApplinToast(
-      "Dúvida enviada com sucesso para a equipe editorial!",
-      "success"
-    );
-
-    setCommentText("");
-    setIsSubmitting(false);
-    setSubmittedSuccess(true);
-    setTimeout(() => setSubmittedSuccess(false), 5000);
   };
 
   return (
@@ -249,65 +267,97 @@ export default function ArticleCommentsSection({
             required
             rows={3}
             value={commentText}
-            onChange={(e) => setCommentText(e.target.value)}
-            placeholder="Escreva sua dúvida com clareza. Evite incluir números de documentos ou dados pessoais..."
+            onChange={(e) => {
+              setCommentText(e.target.value);
+              if (errorMessage) setErrorMessage(null);
+            }}
+            placeholder="Escreva sua dúvida com clareza. Evite incluir números de documentos, telefones ou links..."
             className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3.5 sm:p-4 text-base text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:border-zinc-900 dark:focus:border-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 shadow-2xs resize-y"
           />
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="w-full sm:w-72">
+          <div className="w-full sm:w-auto">
             {currentUser ? (
               <div className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300 py-1">
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white text-xs font-bold">
                   {currentUser.name.slice(0, 2).toUpperCase()}
                 </div>
-                <span className="font-semibold truncate">{currentUser.name}</span>
+                <span className="font-semibold truncate max-w-[200px]">{currentUser.name}</span>
                 <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-label="Conta conectada" />
               </div>
             ) : (
-              <div>
-                <label htmlFor="comment-author" className="sr-only">
-                  Seu nome ou apelido
-                </label>
-                <input
-                  id="comment-author"
-                  type="text"
-                  required
-                  value={authorName}
-                  onChange={(e) => setAuthorName(e.target.value)}
-                  placeholder="Seu nome ou apelido *"
-                  className="w-full min-h-[44px] rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2 text-sm sm:text-base text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:border-zinc-900 dark:focus:border-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 shadow-2xs"
-                />
-              </div>
+              <button
+                type="button"
+                onClick={() => setIsAuthModalOpen(true)}
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 transition-colors cursor-pointer"
+              >
+                <LogIn className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Conectar conta para comentar</span>
+              </button>
             )}
           </div>
 
           <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
             <span className="text-xs text-zinc-500 dark:text-zinc-400">
-              🔒 Moderação prévia contra spam
+              ⚡ Aprovação instantânea
             </span>
-            <button
-              type="submit"
-              disabled={isSubmitting || !commentText.trim() || !effectiveAuthor.trim()}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-2 text-sm sm:text-base font-semibold text-white transition-colors hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 shadow-xs"
-            >
-              <Send className="h-4 w-4" aria-hidden="true" />
-              <span>{isSubmitting ? "Enviando..." : "Enviar Dúvida"}</span>
-            </button>
+
+            {!currentUser ? (
+              <button
+                type="button"
+                onClick={() => setIsAuthModalOpen(true)}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-2 text-sm sm:text-base font-semibold text-white transition-colors hover:bg-zinc-800 cursor-pointer dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 shadow-xs"
+              >
+                <LogIn className="h-4 w-4" aria-hidden="true" />
+                <span>Entrar para Comentar</span>
+              </button>
+            ) : (
+              <button
+                type="submit"
+                disabled={isSubmitting || !commentText.trim()}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-2 text-sm sm:text-base font-semibold text-white transition-colors hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 shadow-xs"
+              >
+                <Send className="h-4 w-4" aria-hidden="true" />
+                <span>{isSubmitting ? "Publicando..." : "Publicar Comentário"}</span>
+              </button>
+            )}
           </div>
         </div>
 
+        {/* Alerta de Recusa Imediata com Motivo (Sem perda de texto) */}
+        {errorMessage && (
+          <div
+            role="alert"
+            className="flex items-start gap-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 p-3 text-sm font-medium text-rose-900 dark:text-rose-200 mt-2"
+          >
+            <AlertCircle className="h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400 mt-0.5" />
+            <div className="flex-1">
+              <p className="font-semibold">Comentário não aprovado:</p>
+              <p className="mt-0.5 text-xs sm:text-sm font-normal text-rose-800 dark:text-rose-300">{errorMessage}</p>
+            </div>
+          </div>
+        )}
+
+        {/* Feedback de Sucesso Instantâneo */}
         {submittedSuccess && (
           <div
             role="status"
             className="flex items-center gap-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 p-3 text-sm font-medium text-emerald-900 dark:text-emerald-200 mt-2"
           >
             <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400" />
-            <span>Sua pergunta foi salva e enviada para a fila de moderação da equipe editorial!</span>
+            <span>Comentário aprovado e publicado com sucesso!</span>
           </div>
         )}
       </form>
+
+      {/* Modal de Autenticação para Comentários */}
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        title="Acesse sua conta para comentar"
+        description="Conecte sua conta gratuitamente para participar da conversa, tirar dúvidas com a equipe editorial e sincronizar artigos salvos."
+      />
 
       {/* Lista Limpa de Dúvidas da Comunidade (Estilo Thread Aberta, Sem Cards Fechados) */}
       {comments.length > 0 && (
@@ -328,12 +378,6 @@ export default function ArticleCommentsSection({
                     </span>
                     <time className="text-xs text-zinc-500 dark:text-zinc-400">{comment.date}</time>
                   </div>
-
-                  {comment.isPendingModeration && (
-                    <span className="rounded-md bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 px-2 py-0.5 text-xs font-medium text-amber-800 dark:text-amber-300">
-                      Enviado para moderação
-                    </span>
-                  )}
                 </div>
 
                 <p className="text-base leading-relaxed text-zinc-800 dark:text-zinc-200 whitespace-pre-line pl-9">
