@@ -49,10 +49,10 @@ const rows = [
     'E não custa nada manter uma versão do currículo em Word',
     'https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp',
     'contato@portoenoticias.com.br',
-    'Follow-up 1 Enviado',
+    'Recusado (Exige Pagamento)',
     '2026-11-13',
-    '2026-11-20',
-    'E-mail de outreach enviado via Gmail (gnldburgos@gmail.com). Sugestão de atualização do link inativo para o guia de formatos e WhatsApp do Applin.; Follow-up 1 enviado em 13/11 na thread original.'
+    '-',
+    'Marco Jean (EVTE Marketing / Porto & Notícias) respondeu em 13/11 informando que só realizam inserções pagas. Encerrado, cumprindo a diretriz de zero compra de links.'
   ],
   [
     '2026-11-06',
