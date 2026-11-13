@@ -412,6 +412,7 @@ export interface ArticleStructuredComment {
   dateCreated?: string;
   upvoteCount?: number;
   status?: string;
+  isEditorial?: boolean;
 }
 
 export function buildBlogPostingStructuredData(
@@ -489,6 +490,11 @@ export function buildBlogPostingStructuredData(
     const approvedComments = comments.filter((c) => !c.status || c.status === "approved");
     if (approvedComments.length > 0) {
       articleNode.commentCount = approvedComments.length;
+      articleNode.interactionStatistic = {
+        "@type": "InteractionCounter",
+        interactionType: "https://schema.org/CommentAction",
+        userInteractionCount: approvedComments.length,
+      };
       articleNode.comment = approvedComments.map((comment) => ({
         "@type": "Comment",
         "@id": `${pageUrl}#comment-${comment.id}`,
@@ -497,10 +503,16 @@ export function buildBlogPostingStructuredData(
         ...(typeof comment.upvoteCount === "number" && comment.upvoteCount > 0
           ? { upvoteCount: comment.upvoteCount }
           : {}),
-        author: {
-          "@type": "Person",
-          name: comment.authorName,
-        },
+        author: comment.isEditorial
+          ? {
+              "@type": "Organization",
+              name: "Equipe Editorial Applin",
+              url: SITE_URL,
+            }
+          : {
+              "@type": "Person",
+              name: comment.authorName,
+            },
       }));
     }
   }

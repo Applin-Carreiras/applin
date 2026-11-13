@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, MessageSquare } from "lucide-react";
 import type { BlogPost, BlogPostSlug, BlogLocale, BlogSource } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 import { formatBlogDate } from "@/lib/seo/date";
@@ -204,6 +204,14 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             </span>
             <span aria-hidden="true">·</span>
             <span>{post.readingTime} de leitura</span>
+            <span aria-hidden="true">·</span>
+            <a
+              href="#comentarios"
+              className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
+            >
+              <MessageSquare className="size-3.5" aria-hidden="true" />
+              <span>{initialComments?.length ?? 0} {initialComments?.length === 1 ? "dúvida" : "dúvidas"}</span>
+            </a>
           </div>
 
           {/* Faixa Editorial de Compartilhamento e Ações Acessíveis (Padrão G1) */}

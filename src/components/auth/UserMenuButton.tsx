@@ -111,6 +111,7 @@ export default function UserMenuButton({
           <div className="py-1">
             <Link
               href="/salvos"
+              rel="nofollow"
               role="menuitem"
               onClick={handleClose}
               className="flex min-h-[44px] items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"

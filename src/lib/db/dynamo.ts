@@ -5,6 +5,7 @@ import {
   QueryCommand,
   PutCommand,
   DeleteCommand,
+  ScanCommand,
   type QueryCommandInput,
 } from "@aws-sdk/lib-dynamodb";
 
@@ -971,6 +972,53 @@ export async function saveArticleCommentInDynamo(
   } catch (error) {
     console.warn(`[dynamo] Erro ao salvar comentário para '${input.articleSlug}':`, error);
     return null;
+  }
+}
+
+/**
+ * Lista todos os comentários do DynamoDB (para moderação e esteira CLI de mineração de dúvidas).
+ */
+export async function fetchAllCommentsFromDynamo(options?: {
+  status?: "approved" | "pending" | "rejected";
+  limit?: number;
+}): Promise<ArticleComment[]> {
+  if (!isDynamoConfigured()) return [];
+
+  try {
+    const docClient = getDynamoDocClient();
+    const result = await docClient.send(
+      new ScanCommand({
+        TableName: DYNAMO_TABLE_NAME,
+        FilterExpression: "begins_with(SK, :skPrefix)",
+        ExpressionAttributeValues: {
+          ":skPrefix": "COMMENT#",
+        },
+        Limit: options?.limit || 100,
+      })
+    );
+
+    const items = (result.Items as DynamoCommentRecord[]) || [];
+    let mapped = items.map((item) => ({
+      id: item.id,
+      articleSlug: item.articleSlug || (item.PK ? item.PK.replace(/^ARTICLE#/, "") : ""),
+      authorName: item.authorName,
+      authorEmail: item.authorEmail,
+      authorId: item.authorId,
+      text: item.text,
+      createdAt: item.createdAt,
+      status: (item.status || "approved") as "approved" | "pending" | "rejected",
+      upvoteCount: item.upvoteCount || 0,
+      isEditorial: item.isEditorial,
+    }));
+
+    if (options?.status) {
+      mapped = mapped.filter((c) => c.status === options.status);
+    }
+
+    return mapped.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  } catch (error) {
+    console.warn("[dynamo] Erro ao escanear comentários:", error);
+    return [];
   }
 }
 

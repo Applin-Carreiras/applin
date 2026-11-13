@@ -472,7 +472,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(faqNode?.mainEntity?.[0].acceptedAnswer?.text).toContain("Descreva como Autônomo");
     });
 
-    it("adiciona nós de schema Comment e commentCount no BlogPosting quando há comentários aprovados", () => {
+    it("adiciona nós de schema Comment, commentCount e interactionStatistic no BlogPosting quando há comentários aprovados", () => {
       const mockComments = [
         {
           id: "c-101",
@@ -484,10 +484,11 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
         },
         {
           id: "c-102",
-          authorName: "João Souza",
+          authorName: "Equipe Editorial Applin",
           text: "Qual a melhor dica para quem busca primeiro emprego aos 18 anos?",
           dateCreated: "2026-11-12T19:30:00.000Z",
           status: "approved",
+          isEditorial: true,
         },
         {
           id: "c-103",
@@ -503,12 +504,17 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
 
       expect(articleNode).toBeDefined();
       expect(articleNode?.commentCount).toBe(2); // apenas os aprovados
+      expect(articleNode?.interactionStatistic).toEqual({
+        "@type": "InteractionCounter",
+        interactionType: "https://schema.org/CommentAction",
+        userInteractionCount: 2,
+      });
 
       const comments = articleNode?.comment as Array<Record<string, unknown>> | undefined;
       expect(comments).toBeDefined();
       expect(comments).toHaveLength(2);
 
-      // Comentário 1
+      // Comentário 1 (Leitor)
       expect(comments?.[0]["@type"]).toBe("Comment");
       expect(comments?.[0]["@id"]).toContain("#comment-c-101");
       expect(comments?.[0].text).toBe("Ótimo guia! O modelo cronológico me ajudou muito."); // sem link markdown
@@ -519,17 +525,18 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
         name: "Mariana Silva",
       });
 
-      // Comentário 2
+      // Comentário 2 (Editorial / E-E-A-T)
       expect(comments?.[1]["@type"]).toBe("Comment");
       expect(comments?.[1]["@id"]).toContain("#comment-c-102");
-      expect(comments?.[1].upvoteCount).toBeUndefined(); // não adiciona upvoteCount quando não informado
+      expect(comments?.[1].upvoteCount).toBeUndefined();
       expect(comments?.[1].author).toEqual({
-        "@type": "Person",
-        name: "João Souza",
+        "@type": "Organization",
+        name: "Equipe Editorial Applin",
+        url: "https://applin.com.br",
       });
     });
 
-    it("omite commentCount e comment quando não há comentários aprovados", () => {
+    it("omite commentCount, comment e interactionStatistic quando não há comentários aprovados", () => {
       const result = buildBlogPostingStructuredData(basePost, undefined, []);
       const graph = result["@graph"] as Array<Record<string, unknown>>;
       const articleNode = graph.find((n) => n["@type"] === "BlogPosting") as Record<string, unknown> | undefined;
@@ -537,6 +544,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(articleNode).toBeDefined();
       expect(articleNode?.commentCount).toBeUndefined();
       expect(articleNode?.comment).toBeUndefined();
+      expect(articleNode?.interactionStatistic).toBeUndefined();
     });
   });
 });

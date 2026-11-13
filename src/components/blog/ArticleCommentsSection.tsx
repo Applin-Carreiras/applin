@@ -13,6 +13,7 @@ interface CommentItem {
   date: string;
   text: string;
   isPendingModeration?: boolean;
+  isEditorial?: boolean;
 }
 
 interface ArticleCommentsSectionProps {
@@ -94,6 +95,7 @@ export default function ArticleCommentsSection({
           date: formatCommentDate(c.createdAt),
           text: c.text,
           isPendingModeration: c.status === "pending",
+          isEditorial: c.isEditorial,
         }))
       : [];
 
@@ -123,6 +125,7 @@ export default function ArticleCommentsSection({
           date: formatCommentDate(c.createdAt),
           text: c.text,
           isPendingModeration: false,
+          isEditorial: c.isEditorial,
         }));
 
         try {
@@ -230,8 +233,9 @@ export default function ArticleCommentsSection({
 
   return (
     <section
+      id="comentarios"
       aria-labelledby="article-comments-heading"
-      className="pt-8 pb-4 border-t border-zinc-200 dark:border-zinc-800"
+      className="pt-8 pb-4 border-t border-zinc-200 dark:border-zinc-800 scroll-mt-20"
     >
       {/* Cabeçalho da seção */}
       <div className="flex items-center justify-between gap-3 mb-2">
@@ -366,25 +370,57 @@ export default function ArticleCommentsSection({
             Perguntas dos Leitores ({comments.length})
           </h3>
           <div className="divide-y divide-zinc-100 dark:divide-zinc-800/80">
-            {comments.map((comment) => (
-              <article key={comment.id} className="py-4 space-y-1.5 first:pt-1">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-semibold">
-                      {comment.authorName ? comment.authorName.slice(0, 2).toUpperCase() : <User className="h-3.5 w-3.5" />}
-                    </div>
-                    <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                      {comment.authorName}
-                    </span>
-                    <time className="text-xs text-zinc-500 dark:text-zinc-400">{comment.date}</time>
-                  </div>
-                </div>
+            {comments.map((comment) => {
+              const isEditorial =
+                Boolean(comment.isEditorial) ||
+                comment.authorName.toLowerCase().includes("editorial") ||
+                comment.authorName.toLowerCase().includes("applin");
 
-                <p className="text-base leading-relaxed text-zinc-800 dark:text-zinc-200 whitespace-pre-line pl-9">
-                  {comment.text}
-                </p>
-              </article>
-            ))}
+              return (
+                <article
+                  key={comment.id}
+                  id={`comment-${comment.id}`}
+                  className={`py-4 space-y-1.5 first:pt-1 scroll-mt-24 transition-colors ${
+                    isEditorial
+                      ? "rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/60 p-4 -mx-1 sm:-mx-2"
+                      : ""
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <div
+                        className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold ${
+                          isEditorial
+                            ? "bg-emerald-700 text-white"
+                            : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                        }`}
+                      >
+                        {isEditorial ? (
+                          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                        ) : comment.authorName ? (
+                          comment.authorName.slice(0, 2).toUpperCase()
+                        ) : (
+                          <User className="h-3.5 w-3.5" />
+                        )}
+                      </div>
+                      <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+                        {comment.authorName}
+                      </span>
+                      {isEditorial && (
+                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+                          Resposta Oficial
+                        </span>
+                      )}
+                      <time className="text-xs text-zinc-500 dark:text-zinc-400">{comment.date}</time>
+                    </div>
+                  </div>
+
+                  <p className="text-base leading-relaxed text-zinc-800 dark:text-zinc-200 whitespace-pre-line pl-9">
+                    {comment.text}
+                  </p>
+                </article>
+              );
+            })}
           </div>
         </div>
       )}

@@ -110,6 +110,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                 <Link
                   key={link.href}
                   href={link.href}
+                  rel={link.href === "/salvos" ? "nofollow" : undefined}
                   onClick={(e) => handleNavClick(e, link.href)}
                   aria-current={isActive ? "page" : undefined}
                   className={`flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm sm:text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
@@ -242,6 +243,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    rel={link.href === "/salvos" ? "nofollow" : undefined}
                     onClick={(e) => {
                       closeDrawer();
                       handleNavClick(e, link.href);
