@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useState, useEffect, useSyncExternalStore, type FormEvent } from "react";
 import { MessageSquare, Send, CheckCircle2, User, ShieldCheck } from "lucide-react";
 import { useCurrentUser } from "@/lib/auth/authStore";
 import { showApplinToast } from "@/lib/ui/toast";
@@ -115,6 +115,54 @@ export default function ArticleCommentsSection({
   const [submittedSuccess, setSubmittedSuccess] = useState(false);
 
   const effectiveAuthor = currentUser ? currentUser.name : authorName;
+
+  // Sincroniza em segundo plano os comentários remotos mais recentes do DynamoDB
+  useEffect(() => {
+    let isCancelled = false;
+    fetch(`/api/articles/${articleSlug}/comments`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (isCancelled || !data?.comments || !Array.isArray(data.comments) || data.comments.length === 0) return;
+
+        const remoteMapped: CommentItem[] = data.comments.map((c: ArticleComment) => ({
+          id: c.id,
+          authorName: c.authorName,
+          date: formatCommentDate(c.createdAt),
+          text: c.text,
+          isPendingModeration: false,
+        }));
+
+        try {
+          const raw = window.localStorage.getItem(storageKey);
+          const localList: CommentItem[] = raw ? JSON.parse(raw) : [];
+          const localPending = localList.filter((c) => c.isPendingModeration);
+
+          const seen = new Set<string>();
+          const unified: CommentItem[] = [];
+
+          for (const item of [...localPending, ...remoteMapped]) {
+            if (!seen.has(item.id)) {
+              seen.add(item.id);
+              unified.push(item);
+            }
+          }
+
+          if (unified.length > 0) {
+            window.localStorage.setItem(storageKey, JSON.stringify(unified));
+            cachedCommentsRaw = JSON.stringify(unified);
+            cachedCommentsParsed = unified;
+            window.dispatchEvent(new CustomEvent(COMMENTS_CHANGED_EVENT));
+          }
+        } catch {
+          // ignore
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [articleSlug, storageKey]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();

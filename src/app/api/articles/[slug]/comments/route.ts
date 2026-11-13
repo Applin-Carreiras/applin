@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import {
   fetchApprovedArticleComments,
   saveArticleCommentInDynamo,
@@ -84,6 +85,14 @@ export async function POST(
         },
         { status: 201 }
       );
+    }
+
+    if (saved && saved.status === "approved") {
+      try {
+        revalidatePath(`/blog/${slug}`);
+      } catch {
+        // revalidação silenciosa
+      }
     }
 
     return NextResponse.json({ comment: saved }, { status: 201 });
