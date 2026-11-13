@@ -20,8 +20,10 @@ Construído sob uma arquitetura **Serverless Headless CMS**, o portal consome co
 - **Testes:** [Vitest](https://vitest.dev/) & React Testing Library
 - **Linter & Formatter:** ESLint 9 & TypeScript 5 (Strict Mode, Zero `any`)
 - **Infraestrutura Serverless:** AWS DynamoDB, Amazon S3, Amazon SES e IndexNow
+- **Autenticação & Identidade:** Passwordless com Google Identity Services (GSI) OAuth 2.0, OTP (6 dígitos) e Magic Link via Amazon SES
+- **Engajamento & SEO:** Comentários moderados com Schema.org `Comment` UGC e `interactionStatistic`, área de artigos salvos (`/salvos`) sincronizada no DynamoDB
 - **CDN de Mídia:** Cloudflare CDN com cache edge e imagens WebP no Amazon S3
-- **Deploy:** Vercel (Edge & Serverless Functions com revalidação On-Demand)
+- **Deploy:** Vercel (Produção em `applin.com.br` e Staging em `dev.applin.com.br` com revalidação On-Demand ISR)
 
 ---
 
