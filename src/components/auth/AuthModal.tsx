@@ -5,7 +5,6 @@ import {
   X,
   ShieldCheck,
   Bookmark,
-  MessageSquare,
   Mail,
   Loader2,
   MapPin,
@@ -13,6 +12,7 @@ import {
   ArrowRight,
   ChevronDown,
   Sparkles,
+  User,
 } from "lucide-react";
 import {
   type UserProfile,
@@ -78,9 +78,9 @@ export default function AuthModal({
   const [activeTab, setActiveTab] = useState<"register" | "login">(initialTab);
   const [isGsiLoaded, setIsGsiLoaded] = useState(false);
 
-  // Campos do formulário de cadastro / login
-  const [name, setName] = useState("");
+  // Campos do fluxo progressivo em etapas
   const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
   const [state, setState] = useState("");
   const [city, setCity] = useState("");
   const [otpCode, setOtpCode] = useState("");
@@ -90,8 +90,8 @@ export default function AuthModal({
   const [errorMessage, setErrorMessage] = useState("");
   const [resendCooldown, setResendCooldown] = useState(0);
 
-  // Usuário temporário para completar localização no pós-login do Google
-  const [tempUser, setTempUser] = useState<UserProfile | null>(null);
+  // Usuário autenticado para onboarding de perfil no passo final
+  const [authenticatedUser, setAuthenticatedUser] = useState<UserProfile | null>(null);
 
   const isAvailable = isGoogleAuthAvailable();
   const clientId = getGoogleClientId();
@@ -106,7 +106,7 @@ export default function AuthModal({
     }
   }, [isOpen, initialTab]);
 
-  // Contagem regressiva do botão de reenvio
+  // Contagem regressiva do botão de reenvio do OTP
   useEffect(() => {
     if (resendCooldown <= 0) return;
     const timer = setInterval(() => {
@@ -130,7 +130,7 @@ export default function AuthModal({
     [onClose]
   );
 
-  // Trava scroll e gerencia acessibilidade ESC
+  // Trava scroll da página e gerencia acessibilidade ESC
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -158,9 +158,12 @@ export default function AuthModal({
         callback: (response: { credential: string }) => {
           const user = loginWithGoogleCredential(response.credential);
           if (user) {
-            // Se o usuário ainda não tiver estado ou cidade cadastrados, solicita complemento amigável
+            // Se o usuário ainda não tiver estado ou cidade cadastrados, avança para onboarding amigável
             if (!user.state || !user.city) {
-              setTempUser(user);
+              setAuthenticatedUser(user);
+              setName(user.name || "");
+              setState(user.state || "");
+              setCity(user.city || "");
               setModalStep("complete_profile");
             } else {
               showApplinToast(`Bem-vindo(a), ${user.name}! Seus artigos estão salvos.`, "success");
@@ -205,11 +208,14 @@ export default function AuthModal({
 
   if (!isOpen) return null;
 
-  // Fallback seguro para ambiente local de desenvolvimento
+  // Fallback seguro para ambiente de desenvolvimento sem chave do Google
   const handleFallbackSignIn = () => {
     const user = loginWithGoogleMock();
     if (!user.state || !user.city) {
-      setTempUser(user);
+      setAuthenticatedUser(user);
+      setName(user.name || "");
+      setState(user.state || "");
+      setCity(user.city || "");
       setModalStep("complete_profile");
     } else {
       const actionMsg = activeTab === "register" ? "Conta criada e conectada" : "Conectado";
@@ -218,31 +224,14 @@ export default function AuthModal({
     }
   };
 
-  // Envio de e-mail com código OTP / Magic Link
+  // Etapa 1: Envio do código de acesso por e-mail (apenas e-mail necessário)
   const handleSubmitEmailFlow = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     const cleanEmail = email.trim().toLowerCase();
-    const cleanName = name.trim();
-    const cleanCity = city.trim();
 
     if (!cleanEmail || !cleanEmail.includes("@") || !cleanEmail.includes(".")) {
       setErrorMessage("Por favor, digite um e-mail válido.");
       return;
-    }
-
-    if (activeTab === "register") {
-      if (!cleanName || cleanName.length < 2) {
-        setErrorMessage("Por favor, digite seu nome completo.");
-        return;
-      }
-      if (!state) {
-        setErrorMessage("Por favor, selecione seu estado (UF).");
-        return;
-      }
-      if (!cleanCity || cleanCity.length < 2) {
-        setErrorMessage("Por favor, informe sua cidade.");
-        return;
-      }
     }
 
     setLoading(true);
@@ -254,9 +243,6 @@ export default function AuthModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: cleanEmail,
-          name: activeTab === "register" ? cleanName : undefined,
-          state: activeTab === "register" ? state : undefined,
-          city: activeTab === "register" ? cleanCity : undefined,
           redirectUrl: typeof window !== "undefined" ? window.location.pathname : "/",
         }),
       });
@@ -278,36 +264,7 @@ export default function AuthModal({
     }
   };
 
-  // Salvar complemento de perfil pós-login Google
-  const handleCompleteGoogleProfile = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!state) {
-      setErrorMessage("Por favor, selecione o seu estado (UF).");
-      return;
-    }
-    if (!city.trim() || city.trim().length < 2) {
-      setErrorMessage("Por favor, digite sua cidade.");
-      return;
-    }
-
-    updateUserProfile({
-      state,
-      city: city.trim(),
-    });
-
-    showApplinToast(
-      `Perfil configurado com sucesso! Bem-vindo(a), ${tempUser?.name || "Leitor"}.`,
-      "success"
-    );
-    onClose();
-  };
-
-  const handleSkipProfileCompletion = () => {
-    showApplinToast(`Bem-vindo(a), ${tempUser?.name || "Leitor"}!`, "success");
-    onClose();
-  };
-
-  // Verificação instantânea do código OTP de 6 dígitos
+  // Etapa 2: Validação do código OTP de 6 dígitos
   const handleVerifyOtp = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     const cleanDigits = otpCode.replace(/\D/g, "");
@@ -333,8 +290,24 @@ export default function AuthModal({
 
       if (response.ok && data.success && data.user) {
         loginWithEmailProfile(data.user);
-        showApplinToast(`✓ Bem-vindo(a), ${data.user.name}! Acesso liberado.`, "success");
-        onClose();
+
+        // Se o usuário ainda não tiver nome ou região definidos, avança para onboarding amigável
+        const isProfileIncomplete =
+          !data.user.name ||
+          data.user.name === "Leitor" ||
+          !data.user.state ||
+          !data.user.city;
+
+        if (isProfileIncomplete) {
+          setAuthenticatedUser(data.user);
+          setName(data.user.name && data.user.name !== "Leitor" ? data.user.name : "");
+          setState(data.user.state || "");
+          setCity(data.user.city || "");
+          setModalStep("complete_profile");
+        } else {
+          showApplinToast(`✓ Bem-vindo(a), ${data.user.name}! Acesso liberado.`, "success");
+          onClose();
+        }
       } else {
         setErrorMessage(data.error || "Código incorreto ou expirado. Tente novamente.");
       }
@@ -344,6 +317,67 @@ export default function AuthModal({
     } finally {
       setLoading(false);
     }
+  };
+
+  // Etapa 3: Personalização e Boas-Vindas Pós-Validação (Nome + Região)
+  const handleCompleteProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanName = name.trim();
+    const cleanCity = city.trim();
+
+    if (!cleanName || cleanName.length < 2) {
+      setErrorMessage("Por favor, digite seu nome completo.");
+      return;
+    }
+
+    setLoading(true);
+    setErrorMessage("");
+
+    try {
+      if (authenticatedUser?.id) {
+        await fetch("/api/user/profile", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: authenticatedUser.id,
+            name: cleanName,
+            state: state || undefined,
+            city: cleanCity || undefined,
+          }),
+        });
+      }
+
+      updateUserProfile({
+        name: cleanName,
+        state: state || undefined,
+        city: cleanCity || undefined,
+      });
+
+      showApplinToast(
+        `✓ Perfil configurado com sucesso! Bem-vindo(a), ${cleanName}.`,
+        "success"
+      );
+      onClose();
+    } catch (err) {
+      console.error("[AuthModal] Erro ao sincronizar perfil:", err);
+      // Salva localmente para não bloquear a experiência do leitor
+      updateUserProfile({
+        name: cleanName,
+        state: state || undefined,
+        city: cleanCity || undefined,
+      });
+      showApplinToast(`Bem-vindo(a), ${cleanName}!`, "success");
+      onClose();
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Pular o passo de personalização
+  const handleSkipProfileCompletion = () => {
+    const displayName = authenticatedUser?.name || "Leitor";
+    showApplinToast(`Bem-vindo(a), ${displayName}!`, "success");
+    onClose();
   };
 
   const title =
@@ -380,11 +414,11 @@ export default function AuthModal({
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        {/* ─── TELA 1: COMPLETAR PERFIL PÓS-LOGIN SOCIAL ──────────────────────── */}
+        {/* ─── ETAPA 3: PERSONALIZAÇÃO E BOAS-VINDAS PÓS-VALIDAÇÃO ──────────── */}
         {modalStep === "complete_profile" && (
           <div className="space-y-4 pt-1 animate-fade-in">
             <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400">
-              <MapPin className="h-6 w-6" aria-hidden="true" />
+              <Sparkles className="h-6 w-6" aria-hidden="true" />
             </div>
 
             <div className="space-y-1.5">
@@ -392,29 +426,60 @@ export default function AuthModal({
                 id="auth-modal-title"
                 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50"
               >
-                Qual é a sua região?
+                Complete seu perfil no Applin
               </h2>
               <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                Olá, <strong className="text-zinc-900 dark:text-zinc-100">{tempUser?.name}</strong>!
-                Personalizamos tabelas salariais (CBO/MTE) e oportunidades de acordo com seu estado.
+                Personalizamos tabelas salariais (CBO/MTE) e oportunidades de carreira de acordo com seu estado.
               </p>
             </div>
 
-            <form onSubmit={handleCompleteGoogleProfile} className="space-y-3.5 pt-1">
+            <form onSubmit={handleCompleteProfile} className="space-y-3.5 pt-1">
+              {/* Campo: Nome Completo */}
+              <div>
+                <label
+                  htmlFor="auth-complete-name"
+                  className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1"
+                >
+                  Como podemos te chamar? <span className="text-rose-600">*</span>
+                </label>
+                <div className="relative">
+                  <input
+                    id="auth-complete-name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (errorMessage) setErrorMessage("");
+                    }}
+                    placeholder="Ex: Ana Souza ou Carlos Lima"
+                    className="w-full min-h-[46px] rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 pl-10 pr-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-900 dark:focus:border-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100 transition-colors"
+                  />
+                  <User
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400"
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+
+              {/* Grid: Estado (UF) e Cidade */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-1">
                   <label
-                    htmlFor="google-state"
+                    htmlFor="auth-complete-state"
                     className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1"
                   >
-                    Estado (UF) <span className="text-rose-600">*</span>
+                    Estado (UF)
                   </label>
                   <div className="relative">
                     <select
-                      id="google-state"
-                      required
+                      id="auth-complete-state"
                       value={state}
-                      onChange={(e) => setState(e.target.value)}
+                      onChange={(e) => {
+                        setState(e.target.value);
+                        if (errorMessage) setErrorMessage("");
+                      }}
                       className="w-full min-h-[46px] appearance-none rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2.5 text-sm font-medium text-zinc-900 dark:text-zinc-100 focus:border-zinc-900 dark:focus:border-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100 cursor-pointer"
                     >
                       <option value="">UF</option>
@@ -433,33 +498,47 @@ export default function AuthModal({
 
                 <div className="sm:col-span-2">
                   <label
-                    htmlFor="google-city"
+                    htmlFor="auth-complete-city"
                     className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1"
                   >
-                    Sua Cidade <span className="text-rose-600">*</span>
+                    Sua Cidade
                   </label>
                   <input
-                    id="google-city"
+                    id="auth-complete-city"
                     type="text"
-                    required
                     value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                    placeholder="Ex: Salvador, Campinas, Curitiba"
-                    className="w-full min-h-[46px] rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-900 dark:focus:border-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100"
+                    onChange={(e) => {
+                      setCity(e.target.value);
+                      if (errorMessage) setErrorMessage("");
+                    }}
+                    placeholder="Ex: Salvador, Curitiba"
+                    className="w-full min-h-[46px] rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-900 dark:focus:border-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100 transition-colors"
                   />
                 </div>
               </div>
 
               {errorMessage && (
-                <p className="text-xs text-rose-600 dark:text-rose-400">{errorMessage}</p>
+                <p className="text-xs text-rose-600 dark:text-rose-400" role="alert">
+                  {errorMessage}
+                </p>
               )}
 
               <button
                 type="submit"
-                className="w-full inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 px-5 py-3 text-sm sm:text-base font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors shadow-2xs cursor-pointer focus-visible:outline-2 focus-visible:outline-zinc-900"
+                disabled={loading}
+                className="w-full inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 px-5 py-3 text-sm sm:text-base font-semibold text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:opacity-60 transition-colors shadow-2xs cursor-pointer focus-visible:outline-2 focus-visible:outline-zinc-900"
               >
-                <span>Concluir e Acessar o Portal</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                {loading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    <span>Salvando...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Concluir e Acessar o Portal</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </>
+                )}
               </button>
 
               <div className="text-center pt-1">
@@ -475,7 +554,7 @@ export default function AuthModal({
           </div>
         )}
 
-        {/* ─── TELA 2: VERIFICAÇÃO DE CÓDIGO OTP / LINK ────────────────────────── */}
+        {/* ─── ETAPA 2: VERIFICAÇÃO DO CÓDIGO OTP DE 6 DÍGITOS ─────────────────── */}
         {modalStep === "verify_code" && (
           <div className="space-y-4 pt-1 animate-fade-in text-center">
             <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 mx-auto">
@@ -495,18 +574,18 @@ export default function AuthModal({
               </p>
             </div>
 
-            {/* Caixa Informativa Amigável Dual-Mode */}
+            {/* Caixa Informativa Dual-Mode */}
             <div className="rounded-xl bg-zinc-50 dark:bg-zinc-950/60 p-4 border border-zinc-200 dark:border-zinc-800 space-y-3 text-left">
               <div className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" aria-hidden="true" />
                 <span>
-                  <strong>No celular ou computador:</strong> Basta tocar no botão verde dentro do e-mail para entrar sem precisar de senha.
+                  <strong>No celular:</strong> Você pode tocar no botão direto dentro do e-mail para entrar sem precisar de senha.
                 </span>
               </div>
               <div className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
                 <Sparkles className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" aria-hidden="true" />
                 <span>
-                  <strong>Acesso rápido:</strong> Caso prefira, digite o código de 6 dígitos que enviamos no e-mail.
+                  <strong>Ou digite o código de 6 dígitos:</strong> enviado para sua caixa de entrada.
                 </span>
               </div>
             </div>
@@ -538,7 +617,9 @@ export default function AuthModal({
               </div>
 
               {errorMessage && (
-                <p className="text-xs text-rose-600 dark:text-rose-400">{errorMessage}</p>
+                <p className="text-xs text-rose-600 dark:text-rose-400" role="alert">
+                  {errorMessage}
+                </p>
               )}
 
               <button
@@ -582,7 +663,7 @@ export default function AuthModal({
           </div>
         )}
 
-        {/* ─── TELA 0: FORMULÁRIO PRINCIPAL (LOGIN OU CADASTRO) ────────────────── */}
+        {/* ─── ETAPA 1: ENTRADA MÍNIMA (GOOGLE 1-CLIQUE OU APENAS E-MAIL) ────── */}
         {modalStep === "form" && (
           <>
             {/* Abas Alternáveis: Criar Conta vs Já tenho conta */}
@@ -624,15 +705,15 @@ export default function AuthModal({
               </p>
             </div>
 
-            {/* Benefícios Claros (IHC / Ergonomia Cognitiva Sênior) */}
+            {/* Benefícios Claros & Compactos (IHC / Ergonomia Cognitiva Sênior) */}
             <div className="space-y-2 rounded-xl bg-zinc-50 dark:bg-zinc-950/60 p-3.5 border border-zinc-200/80 dark:border-zinc-800 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
               <div className="flex items-center gap-2">
                 <Bookmark className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
                 <span>Guarde modelos de currículo e acesse em qualquer celular</span>
               </div>
               <div className="flex items-center gap-2">
-                <MessageSquare className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-                <span>Tire dúvidas diretamente com nossa equipe editorial</span>
+                <MapPin className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+                <span>Consulte tabelas salariais oficiais da sua região</span>
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
@@ -690,95 +771,12 @@ export default function AuthModal({
               <div className="relative my-3 flex items-center justify-center">
                 <span className="absolute inset-x-0 h-px bg-zinc-200 dark:bg-zinc-800" />
                 <span className="relative bg-white dark:bg-zinc-900 px-3 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  ou cadastre-se com seu e-mail
+                  ou continue com seu e-mail
                 </span>
               </div>
 
-              {/* Formulário de Cadastro / Login por E-mail */}
+              {/* Formulário de Etapa 1: Apenas o campo de e-mail (Zero atrito) */}
               <form onSubmit={handleSubmitEmailFlow} className="space-y-3">
-                {/* Campos adicionais no Cadastro: Nome, Estado e Cidade */}
-                {activeTab === "register" && (
-                  <>
-                    <div>
-                      <label
-                        htmlFor="auth-name"
-                        className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1"
-                      >
-                        Seu nome completo <span className="text-rose-600">*</span>
-                      </label>
-                      <input
-                        id="auth-name"
-                        type="text"
-                        autoComplete="name"
-                        required
-                        value={name}
-                        onChange={(e) => {
-                          setName(e.target.value);
-                          if (errorMessage) setErrorMessage("");
-                        }}
-                        placeholder="Ex: Ana Souza ou Carlos Lima"
-                        className="w-full min-h-[46px] rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-900 dark:focus:border-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100 transition-colors"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                      <div className="sm:col-span-1">
-                        <label
-                          htmlFor="auth-state"
-                          className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1"
-                        >
-                          Estado <span className="text-rose-600">*</span>
-                        </label>
-                        <div className="relative">
-                          <select
-                            id="auth-state"
-                            required
-                            value={state}
-                            onChange={(e) => {
-                              setState(e.target.value);
-                              if (errorMessage) setErrorMessage("");
-                            }}
-                            className="w-full min-h-[46px] appearance-none rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2.5 text-sm font-medium text-zinc-900 dark:text-zinc-100 focus:border-zinc-900 dark:focus:border-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100 cursor-pointer"
-                          >
-                            <option value="">UF</option>
-                            {BRAZIL_STATES.map((st) => (
-                              <option key={st.uf} value={st.uf}>
-                                {st.uf}
-                              </option>
-                            ))}
-                          </select>
-                          <ChevronDown
-                            className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500"
-                            aria-hidden="true"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="sm:col-span-2">
-                        <label
-                          htmlFor="auth-city"
-                          className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1"
-                        >
-                          Cidade <span className="text-rose-600">*</span>
-                        </label>
-                        <input
-                          id="auth-city"
-                          type="text"
-                          required
-                          value={city}
-                          onChange={(e) => {
-                            setCity(e.target.value);
-                            if (errorMessage) setErrorMessage("");
-                          }}
-                          placeholder="Ex: Rio de Janeiro"
-                          className="w-full min-h-[46px] rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-900 dark:focus:border-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100 transition-colors"
-                        />
-                      </div>
-                    </div>
-                  </>
-                )}
-
-                {/* Campo de E-mail */}
                 <div>
                   <label
                     htmlFor="auth-email"
@@ -798,10 +796,10 @@ export default function AuthModal({
                       if (errorMessage) setErrorMessage("");
                     }}
                     placeholder="exemplo: seuemail@gmail.com"
-                    className="w-full min-h-[46px] rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-900 dark:focus:border-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100 transition-colors"
+                    className="w-full min-h-[48px] rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-900 dark:focus:border-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100 transition-colors"
                   />
                   {errorMessage && (
-                    <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
+                    <p className="mt-1 text-xs text-rose-600 dark:text-rose-400" role="alert">
                       {errorMessage}
                     </p>
                   )}
@@ -822,7 +820,7 @@ export default function AuthModal({
                       <Mail className="h-4 w-4" aria-hidden="true" />
                       <span>
                         {activeTab === "register"
-                          ? "Cadastrar e receber código de acesso"
+                          ? "Continuar e receber código de acesso"
                           : "Entrar com e-mail"}
                       </span>
                     </>
