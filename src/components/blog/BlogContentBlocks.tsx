@@ -129,7 +129,7 @@ export function BlogExampleBox({
     if (!el || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver((entries) => {
       for (const entry of entries) {
-        if (entry.target.scrollHeight > 260) {
+        if (entry.target.scrollHeight > 480) {
           setCanCollapse(true);
         }
       }
@@ -158,9 +158,9 @@ export function BlogExampleBox({
   };
 
   return (
-    <section className="my-8 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-900/50 p-5 sm:p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
-        <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
+    <section className="my-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-4 sm:p-5 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200/80 dark:border-zinc-800 pb-3">
+        <h3 className="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight">
           {title}
         </h3>
         <button
@@ -171,7 +171,7 @@ export function BlogExampleBox({
               ? "Exemplo copiado para a área de transferência"
               : "Copiar exemplo para a área de transferência"
           }
-          className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm sm:text-base font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100 focus-visible:ring-offset-2 disabled:opacity-50 ${
+          className={`inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100 focus-visible:ring-offset-2 disabled:opacity-50 ${
             copied
               ? "bg-emerald-700 text-white shadow-xs"
               : "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 shadow-xs"
@@ -183,47 +183,47 @@ export function BlogExampleBox({
             </span>
           ) : (
             <span className="inline-flex items-center gap-2">
-              <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{copyLabel}</span>
             </span>
           )}
         </button>
       </div>
 
-      <div className="relative mt-4">
+      <div className="relative mt-3">
         <div
           ref={contentRef}
-          className={`space-y-3.5 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 transition-[max-height] duration-300 ease-in-out ${
-            canCollapse && !isExpanded ? "max-h-[240px] overflow-hidden" : ""
+          className={`space-y-2.5 text-[15px] sm:text-base leading-relaxed text-zinc-800 dark:text-zinc-200 transition-[max-height] duration-300 ease-in-out ${
+            canCollapse && !isExpanded ? "max-h-[360px] overflow-hidden" : ""
           }`}
         >
           {children}
         </div>
         {canCollapse && !isExpanded && (
           <div
-            className="pointer-events-none absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-zinc-50/95 dark:from-zinc-900/95 via-zinc-50/70 dark:via-zinc-900/70 to-transparent"
+            className="pointer-events-none absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-zinc-50/95 dark:from-zinc-900/95 via-zinc-50/70 dark:via-zinc-900/70 to-transparent"
             aria-hidden="true"
           />
         )}
       </div>
 
       {canCollapse && (
-        <div className="mt-3 pt-2 text-center border-t border-zinc-200/80 dark:border-zinc-800">
+        <div className="mt-2.5 pt-2 text-center border-t border-zinc-200/80 dark:border-zinc-800">
           <button
             type="button"
             onClick={() => setIsExpanded((prev) => !prev)}
             aria-expanded={isExpanded}
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors focus-visible:outline-2 focus-visible:outline-zinc-900"
+            className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors focus-visible:outline-2 focus-visible:outline-zinc-900"
           >
             {isExpanded ? (
               <>
                 <span>Recolher modelo</span>
-                <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
               </>
             ) : (
               <>
                 <span>Mostrar modelo completo</span>
-                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
               </>
             )}
           </button>

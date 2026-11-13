@@ -326,6 +326,12 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
           <BlogTopicTags tags={post.tags} />
 
+          <ArticleCommentsSection
+            articleSlug={post.slug}
+            articleTitle={post.title}
+            initialComments={initialComments}
+          />
+
           <div className="pt-4">
             <RelatedBlogPosts currentPost={post} />
           </div>
@@ -383,12 +389,6 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           <MostReadArticlesSection currentSlug={post.slug} locale={post.locale} mostReadSlugs={mostReadSlugs} />
 
           <MostRecentArticlesSection excludeSlugs={excludedRecentSlugs} locale={post.locale} showAllLink={true} />
-
-          <ArticleCommentsSection
-            articleSlug={post.slug}
-            articleTitle={post.title}
-            initialComments={initialComments}
-          />
 
           <footer aria-label="Transparência editorial" className="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-6 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             <p className="font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">Nota de transparência editorial</p>

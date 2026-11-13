@@ -54,45 +54,45 @@ export default function WhatsAppMessageCopyBox({
   return (
     <section
       aria-label={title}
-      className={`my-8 rounded-2xl border-2 border-emerald-700/30 bg-emerald-50/40 p-5 sm:p-7 dark:border-emerald-500/30 dark:bg-emerald-950/20 shadow-xs ${className}`}
+      className={`my-5 rounded-xl border border-emerald-600/30 bg-emerald-50/30 p-4 sm:p-5 dark:border-emerald-500/25 dark:bg-emerald-950/20 shadow-xs ${className}`}
     >
-      <div className="flex items-start gap-3 sm:gap-4">
+      <div className="flex items-center gap-3">
         <div
-          className="mt-1 flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-xs dark:bg-emerald-600"
+          className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-700 text-white shadow-xs dark:bg-emerald-600"
           aria-hidden="true"
         >
-          <MessageSquare className="h-5 w-5 sm:h-6 sm:w-6" />
+          <MessageSquare className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
         </div>
         <div className="min-w-0 flex-1">
           {roleContext && (
-            <span className="inline-block text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
               {roleContext}
             </span>
           )}
-          <h3 className="mt-0.5 text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h3 className="text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
             {title}
           </h3>
           {instructions && (
-            <p className="mt-1 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+            <p className="mt-0.5 text-xs sm:text-sm leading-normal text-zinc-600 dark:text-zinc-400">
               {instructions}
             </p>
           )}
         </div>
       </div>
 
-      {/* Caixa de visualização da mensagem com tipografia confortável (>= 18px) e alto contraste (AAA) */}
-      <div className="mt-5 rounded-xl border border-zinc-300 bg-white p-4 sm:p-5 dark:border-zinc-700 dark:bg-zinc-900 shadow-inner">
-        <div className="font-sans text-lg sm:text-xl leading-relaxed text-zinc-900 dark:text-zinc-100 whitespace-pre-wrap break-words select-all">
+      {/* Caixa de visualização da mensagem com tipografia confortável e alto contraste (AAA) */}
+      <div className="mt-3.5 rounded-lg border border-zinc-200/90 bg-white p-3.5 sm:p-4 dark:border-zinc-800 dark:bg-zinc-900 shadow-2xs">
+        <div className="font-sans text-base sm:text-lg leading-relaxed text-zinc-900 dark:text-zinc-100 whitespace-pre-wrap break-words select-all">
           {messageText}
         </div>
       </div>
 
       {/* Botão ergonômico acessível (alvo de toque generoso >= 48px) */}
-      <div className="mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={handleCopy}
-          className={`inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-base sm:text-lg font-semibold transition-all duration-200 cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 ${
+          className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm sm:text-base font-semibold transition-all duration-200 cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 ${
             copied
               ? "bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-700"
               : "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
@@ -101,12 +101,12 @@ export default function WhatsAppMessageCopyBox({
         >
           {copied ? (
             <>
-              <Check className="h-5 w-5 text-emerald-200 dark:text-emerald-100" aria-hidden="true" />
+              <Check className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-200 dark:text-emerald-100" aria-hidden="true" />
               <span>Mensagem Copiada!</span>
             </>
           ) : (
             <>
-              <Copy className="h-5 w-5" aria-hidden="true" />
+              <Copy className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               <span>Copiar Mensagem Pronta</span>
             </>
           )}
@@ -116,7 +116,7 @@ export default function WhatsAppMessageCopyBox({
         <div
           role="status"
           aria-live="polite"
-          className="text-sm sm:text-base font-medium text-emerald-800 dark:text-emerald-300 min-h-[24px] flex items-center"
+          className="text-xs sm:text-sm font-medium text-emerald-800 dark:text-emerald-300 min-h-[20px] flex items-center"
         >
           {copied && <span>Mensagem copiada para o seu celular! Abra seu WhatsApp e cole.</span>}
         </div>
