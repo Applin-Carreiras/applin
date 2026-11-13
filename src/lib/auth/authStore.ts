@@ -12,7 +12,7 @@ export interface UserProfile {
   name: string;
   email: string;
   avatarUrl?: string;
-  provider: "google" | "local";
+  provider: "google" | "local" | "email";
 }
 
 const STORAGE_KEY = "applin_user_session_v1";
@@ -144,6 +144,48 @@ export function loginWithGoogleCredential(credential: string): UserProfile | nul
   }
 
   return profile;
+}
+
+/**
+ * Conecta e inicializa a sessão via Magic Link por e-mail com sincronização em nuvem.
+ */
+export function loginWithEmailProfile(profile: UserProfile): UserProfile {
+  const normalizedProfile: UserProfile = {
+    ...profile,
+    provider: "email",
+  };
+
+  if (typeof window !== "undefined") {
+    const serialized = JSON.stringify(normalizedProfile);
+    window.localStorage.setItem(STORAGE_KEY, serialized);
+    cachedRaw = serialized;
+    cachedUser = normalizedProfile;
+    notifyAuthChange();
+
+    // Sincronização em segundo plano dos artigos salvos com o DynamoDB
+    if (typeof fetch !== "undefined") {
+      try {
+        const rawSaved = window.localStorage.getItem("applin_saved_articles_v1");
+        const localSlugs = rawSaved ? JSON.parse(rawSaved) : [];
+        fetch("/api/user/saved", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: normalizedProfile.id,
+            action: "sync",
+            localSlugs,
+            userProfile: normalizedProfile,
+          }),
+        }).catch(() => {
+          // offline
+        });
+      } catch {
+        // storage restrito
+      }
+    }
+  }
+
+  return normalizedProfile;
 }
 
 export function logout(): void {

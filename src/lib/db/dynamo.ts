@@ -655,7 +655,7 @@ export interface DynamoUserRecord {
   name: string;
   email: string;
   avatarUrl?: string;
-  provider: "google" | "local";
+  provider: "google" | "local" | "email";
   createdAt: string;
   lastLoginAt: string;
 }
