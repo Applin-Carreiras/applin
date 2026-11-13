@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, MessageSquare } from "lucide-react";
 import type { BlogPost, BlogPostSlug, BlogLocale, BlogSource } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 import { formatBlogDate } from "@/lib/seo/date";
@@ -17,6 +17,9 @@ import BlogAuthorCard from "@/components/blog/BlogAuthorCard";
 import BlogBreadcrumb from "@/components/blog/BlogBreadcrumb";
 import EditorialCorrectionNotice from "@/components/blog/EditorialCorrectionNotice";
 import BlogShareBar from "@/components/blog/BlogShareBar";
+import ArticleCommentsSection from "@/components/blog/ArticleCommentsSection";
+import ArticleHistoryTracker from "@/components/blog/ArticleHistoryTracker";
+import CopyKeyTakeawaysButton from "@/components/blog/CopyKeyTakeawaysButton";
 import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOfContents";
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
@@ -26,6 +29,7 @@ import { getBlogHubForCluster } from "@/lib/editorial/hubs";
 import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import MostReadArticlesSection, { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
+import type { ArticleComment } from "@/lib/editorial/comments";
 
 function textContent(node: ReactNode): string {
   return Children.toArray(node)
@@ -123,6 +127,7 @@ interface BlogArticleLayoutProps {
   Content: ComponentType;
   tocItems?: TocItem[];
   mostReadSlugs?: readonly string[];
+  initialComments?: readonly ArticleComment[];
 }
 
 function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly string[] }): boolean {
@@ -156,7 +161,7 @@ function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly s
   return sensitiveKeywords.some((keyword) => textToSearch.includes(keyword));
 }
 
-export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs }: BlogArticleLayoutProps) {
+export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs, initialComments }: BlogArticleLayoutProps) {
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);
   const tocItems = customTocItems ?? getBlogArticleToc(post.articleId);
@@ -168,6 +173,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
   return (
     <article className="blog-layout mx-auto my-6 max-w-3xl px-4 sm:px-6 pb-12 pt-8 md:my-10 md:pb-20 md:pt-14">
+      <ArticleHistoryTracker slug={post.slug} title={post.title} />
       <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
       {/* ARTICLE HEADER */}
@@ -197,11 +203,19 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             </span>
             <span aria-hidden="true">·</span>
             <span>{post.readingTime} de leitura</span>
+            <span aria-hidden="true">·</span>
+            <a
+              href="#comentarios"
+              className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
+            >
+              <MessageSquare className="size-3.5" aria-hidden="true" />
+              <span>{initialComments?.length ?? 0} {initialComments?.length === 1 ? "dúvida" : "dúvidas"}</span>
+            </a>
           </div>
 
-          {/* Faixa Editorial de Compartilhamento Acessível (Padrão G1) */}
+          {/* Faixa Editorial de Ações Rápidas em Linha Única (Padrão 4 Colunas) */}
           <div className="pt-1">
-            <BlogShareBar title={post.title} locale={post.locale} />
+            <BlogShareBar title={post.title} locale={post.locale} postSlug={post.slug} />
           </div>
         </div>
       </header>
@@ -241,6 +255,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                   <li key={takeaway}>{takeaway}</li>
                 ))}
               </ul>
+              <CopyKeyTakeawaysButton title={post.title} takeaways={post.keyTakeaways} slug={post.slug} />
             </div>
           </details>
         )}
@@ -304,7 +319,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80">
-              <BlogShareBar title={post.title} locale={post.locale} />
+              <BlogShareBar title={post.title} locale={post.locale} postSlug={post.slug} />
             </div>
           </section>
 
@@ -315,6 +330,12 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           <EditorialCorrectionNotice />
 
           <BlogTopicTags tags={post.tags} />
+
+          <ArticleCommentsSection
+            articleSlug={post.slug}
+            articleTitle={post.title}
+            initialComments={initialComments}
+          />
 
           <div className="pt-4">
             <RelatedBlogPosts currentPost={post} />

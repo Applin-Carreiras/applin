@@ -14,7 +14,8 @@ describe("editorial navigation", () => {
     expect(MAIN_NAV_LINKS.length).toBeGreaterThanOrEqual(3);
     expect(MAIN_NAV_LINKS.map((item) => item.href)).toContain("/");
     expect(MAIN_NAV_LINKS.map((item) => item.href)).toContain("/#feed-artigos");
-    expect(MAIN_NAV_LINKS.map((item) => item.href)).toContain("/contato-redacao");
+    expect(MAIN_NAV_LINKS.map((item) => item.href)).toContain("/salvos");
+    expect(MAIN_NAV_LINKS.map((item) => item.href)).not.toContain("/contato-redacao");
     expect(MAIN_NAV_LINKS.map((item) => item.href)).not.toContain("/recursos-gratuitos");
   });
 
@@ -22,9 +23,10 @@ describe("editorial navigation", () => {
     const paths = MOBILE_DRAWER_LINKS.map((item) => item.href);
     expect(paths).toContain("/");
     expect(paths).toContain("/#feed-artigos");
-    expect(paths).toContain("/contato-redacao");
+    expect(paths).toContain("/salvos");
     expect(paths).toContain("/ajuda");
     expect(paths).toContain("/politica-editorial");
+    expect(paths).not.toContain("/contato-redacao");
     expect(paths).not.toContain("/recursos-gratuitos");
   });
 

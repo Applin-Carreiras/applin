@@ -43,10 +43,10 @@ export default function AjudaClient() {
         </p>
         {t("ajuda.stillNeedHelpText")}{" "}
         <a
-          href="mailto:suporte@applin.com.br"
+          href="mailto:gnldburgos@gmail.com"
           className="font-medium text-foreground underline transition-colors hover:text-brand"
         >
-          suporte@applin.com.br
+          gnldburgos@gmail.com
         </a>
         {t("ajuda.replyTime")}{" "}
         <Link

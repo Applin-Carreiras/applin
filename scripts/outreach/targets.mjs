@@ -31,7 +31,7 @@ Cordialmente,
 
 Genildo Burgos
 Pesquisador de Ergonomia Digital & Editor do Applin
-contato@applin.com.br | https://applin.com.br`
+gnldburgos@gmail.com | https://applin.com.br`
   },
   {
     id: 'ufmg-prograd',
@@ -65,7 +65,7 @@ Atenciosamente,
 
 Genildo Burgos
 Equipe Editorial Applin
-contato@applin.com.br | https://applin.com.br`
+gnldburgos@gmail.com | https://applin.com.br`
   },
   {
     id: 'avare-pat',
@@ -99,7 +99,7 @@ Cordialmente,
 
 Genildo Burgos
 Equipe Editorial Applin
-contato@applin.com.br | https://applin.com.br`
+gnldburgos@gmail.com | https://applin.com.br`
   },
   {
     id: 'mirassol-pat',

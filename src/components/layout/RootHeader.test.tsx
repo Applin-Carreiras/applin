@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import RootHeader from "./RootHeader";
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/contato-redacao",
+  usePathname: () => "/salvos",
 }));
 
 describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
@@ -13,13 +13,15 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
     // Direct nav links present
     expect(html).toContain('href="/"');
     expect(html).toContain('href="/#feed-artigos"');
-    expect(html).toContain('href="/contato-redacao"');
+    expect(html).toContain('href="/salvos"');
+    expect(html).not.toContain('href="/contato-redacao"');
     expect(html).not.toContain("recursos-gratuitos");
 
     // Labels
     expect(html).toContain("Início");
     expect(html).toContain("Guias &amp; Artigos");
-    expect(html).toContain("Contato");
+    expect(html).toContain("Salvos");
+    expect(html).not.toContain("Contato");
     expect(html).not.toContain("Recursos Gratuitos");
 
     // No mega menu markup
@@ -41,12 +43,13 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
     // Accessible search and menu buttons
     expect(html).toContain('aria-label="Buscar artigos, guias e tópicos"');
     expect(html).toContain('aria-label="Abrir menu"');
+    expect(html).toContain(">Menu</span>");
   });
 
   it("marks the active link based on current pathname", () => {
     const html = renderToStaticMarkup(<RootHeader />);
-    // Current pathname is '/contato-redacao'
+    // Current pathname is '/salvos'
     expect(html).toContain('aria-current="page"');
-    expect(html).toContain('href="/contato-redacao"');
+    expect(html).toContain('href="/salvos"');
   });
 });

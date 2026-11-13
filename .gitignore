@@ -33,6 +33,7 @@ tmp/
 temp/
 .tmp/
 .temp/
+scratch/
 *.pid
 *.pid.lock
 

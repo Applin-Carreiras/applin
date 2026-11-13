@@ -208,7 +208,7 @@ Cada e-mail deve soar como uma correspondência profissional genuína escrita po
    ```text
    Genildo Burgos
    Pesquisador de Ergonomia Digital & Editor do Applin
-   contato@applin.com.br | https://applin.com.br
+   gnldburgos@gmail.com | https://applin.com.br
    ```
 
 ---

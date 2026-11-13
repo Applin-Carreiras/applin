@@ -3,13 +3,17 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Search, ChevronRight } from "lucide-react";
+import { Menu, X, Search, ChevronRight, User } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useSafeTranslation } from "@/hooks/useSafeTranslation";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
 import type { RouteUiLanguage } from "@/lib/seo/route-locale";
 import dynamic from "next/dynamic";
 import { MAIN_NAV_LINKS, MOBILE_DRAWER_LINKS } from "@/lib/editorial/navigation";
+import UserMenuButton from "@/components/auth/UserMenuButton";
+import AuthModal from "@/components/auth/AuthModal";
+import HeaderSavedBadge from "@/components/layout/HeaderSavedBadge";
+import { useCurrentUser, logout } from "@/lib/auth/authStore";
 
 const SearchOverlay = dynamic(() => import("@/components/editorial/SearchOverlay"), { ssr: false });
 
@@ -31,6 +35,8 @@ export interface RootHeaderProps {
 export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const user = useCurrentUser();
   const { t } = useSafeTranslation();
   const pathname = usePathname();
   const routeLocale: RouteUiLanguage = "pt";
@@ -71,18 +77,24 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
         style={{ backgroundColor: COLORS.headerBg }}
       >
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Left: Mobile Drawer Trigger + Brand Logo */}
-          <div className="flex items-center gap-3">
+          {/* Mobile Left: Menu Hambúrguer com Rótulo Textual (IHC anti-ícone misterioso) */}
+          <div className="flex items-center md:hidden">
             <button
               onClick={() => setDrawerOpen(!drawerOpen)}
-              className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-lg p-2 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 md:hidden"
+              className="flex min-h-[48px] min-w-[48px] flex-col items-center justify-center rounded-lg p-1.5 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
               aria-label={drawerOpen ? t("header.closeMenu") : t("header.openMenu")}
               aria-expanded={drawerOpen}
               style={{ color: COLORS.headerText }}
             >
-              {drawerOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              <span className="text-[10px] font-bold uppercase tracking-wider leading-none mt-0.5 opacity-90">
+                Menu
+              </span>
             </button>
+          </div>
 
+          {/* Desktop Left / Mobile Center: Brand Logo */}
+          <div className="flex items-center">
             <Link href={homeHref} aria-label={t("header.homeLabel")} className="flex shrink-0 items-center">
               <Logo
                 variant="applin"
@@ -94,7 +106,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           </div>
 
           {/* Center: Direct Navigation Links (Desktop) */}
-          <nav className="hidden items-center gap-1 lg:gap-2 md:flex" aria-label="Navegação principal">
+          <nav className="hidden items-center gap-1.5 lg:gap-3 md:flex" aria-label="Navegação principal">
             {MAIN_NAV_LINKS.map((link) => {
               const isActive =
                 link.href === "/"
@@ -104,34 +116,54 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                 <Link
                   key={link.href}
                   href={link.href}
+                  rel={link.href === "/salvos" ? "nofollow" : undefined}
                   onClick={(e) => handleNavClick(e, link.href)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm sm:text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+                  className={`flex min-h-[44px] items-center rounded-lg px-3.5 lg:px-4 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
                     isActive
-                      ? "text-white font-semibold bg-white/15"
+                      ? "text-white font-semibold bg-white/15 shadow-xs"
                       : "text-white/85 hover:text-white hover:bg-white/10"
                   }`}
                   style={{ color: COLORS.headerText }}
                 >
-                  {link.label}
+                  <span className="flex items-center gap-2">
+                    <span>{link.label}</span>
+                    {link.href === "/salvos" && <HeaderSavedBadge />}
+                  </span>
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right: Search trigger */}
-          <div className="flex items-center gap-2">
+          {/* Right: Search trigger (Desktop) & User Account */}
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex min-h-[44px] h-10 w-36 sm:w-56 md:w-64 cursor-pointer items-center justify-between rounded-full border border-white/20 bg-white/10 px-3.5 text-left text-xs sm:text-sm text-white/80 transition-all hover:border-white/35 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              className="hidden md:flex min-h-[44px] h-11 w-64 lg:w-80 cursor-pointer items-center justify-between rounded-full border border-white/25 bg-white/10 px-4 text-left text-sm text-white/85 transition-all hover:border-white/40 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               style={{ color: COLORS.headerText }}
               aria-label="Buscar artigos, guias e tópicos"
             >
-              <span className="truncate opacity-80">Buscar artigos...</span>
+              <span className="truncate opacity-80">Buscar artigos, guias e temas...</span>
               <Search className="h-4 w-4 shrink-0 opacity-70" aria-hidden="true" />
             </button>
+
+            <UserMenuButton onOpenAuthModal={() => setAuthModalOpen(true)} />
           </div>
+        </div>
+
+        {/* ─── Mobile Line 2: Dedicated Search Bar (Quick Win 45+) ─── */}
+        <div className="px-4 pb-3 pt-0.5 md:hidden">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="flex min-h-[46px] w-full cursor-pointer items-center justify-between rounded-xl border border-white/20 bg-white/10 px-4 text-left text-sm text-white/85 transition-all hover:border-white/35 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            style={{ color: COLORS.headerText }}
+            aria-label="Buscar artigos, guias e tópicos"
+          >
+            <span className="truncate opacity-80">Buscar artigos, guias e temas...</span>
+            <Search className="h-4 w-4 shrink-0 opacity-70" aria-hidden="true" />
+          </button>
         </div>
       </header>
 
@@ -159,6 +191,45 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           >
             <X className="h-5 w-5" />
           </button>
+        </div>
+
+        {/* Drawer User Account Section */}
+        <div className="border-b border-white/10 px-4 py-3">
+          {!user ? (
+            <button
+              type="button"
+              onClick={() => {
+                closeDrawer();
+                setAuthModalOpen(true);
+              }}
+              className="flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-white/15 px-4 py-3 text-base font-semibold text-white transition-colors hover:bg-white/20 cursor-pointer"
+            >
+              <User className="h-5 w-5" aria-hidden="true" />
+              <span>Entrar com o Google</span>
+            </button>
+          ) : (
+            <div className="flex items-center justify-between gap-2 rounded-xl bg-white/10 p-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 font-bold text-white text-xs">
+                  {user.name.slice(0, 2).toUpperCase()}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-white truncate">{user.name}</p>
+                  <p className="text-xs text-white/70 truncate" data-clarity-mask="true">
+                    {user.email}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => logout()}
+                className="rounded-lg p-2 text-xs font-semibold text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                aria-label="Sair da conta"
+              >
+                Sair
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Drawer Search */}
@@ -192,6 +263,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    rel={link.href === "/salvos" ? "nofollow" : undefined}
                     onClick={(e) => {
                       closeDrawer();
                       handleNavClick(e, link.href);
@@ -202,7 +274,10 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                     }`}
                     style={{ color: COLORS.headerText }}
                   >
-                    <span>{link.label}</span>
+                    <span className="flex items-center gap-2">
+                      <span>{link.label}</span>
+                      {link.href === "/salvos" && <HeaderSavedBadge />}
+                    </span>
                     <ChevronRight className="h-4 w-4 text-white/40" />
                   </Link>
                 </li>
@@ -213,6 +288,8 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
       </aside>
 
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+
+      <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
     </>
   );
 }

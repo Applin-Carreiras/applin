@@ -1,9 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { Check, Share2 } from "lucide-react";
+import { useState, useCallback } from "react";
+import { Check, Share2, Bookmark, BookmarkCheck } from "lucide-react";
 import type { BlogLocale } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS } from "@/lib/seo/blog";
+import { useIsArticleSaved, toggleSaveArticleSlug } from "@/lib/editorial/savedArticles";
+import { useCurrentUser } from "@/lib/auth/authStore";
+import AuthModal from "@/components/auth/AuthModal";
+import { showApplinToast } from "@/lib/ui/toast";
 
 // Ícone Oficial do Facebook (Vetor com 'f' clássico)
 function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -26,6 +30,7 @@ function WhatsAppIcon(props: React.SVGProps<SVGSVGElement>) {
 interface BlogShareBarProps {
   title: string;
   locale: BlogLocale;
+  postSlug?: string;
   compact?: boolean;
   className?: string;
 }
@@ -33,10 +38,31 @@ interface BlogShareBarProps {
 export default function BlogShareBar({
   title,
   locale,
+  postSlug,
   className = "",
 }: BlogShareBarProps) {
   const [copied, setCopied] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const currentUser = useCurrentUser();
+  const isSaved = useIsArticleSaved(postSlug ?? "");
   const labels = BLOG_LOCALE_HUB_LABELS[locale];
+
+  const handleToggleSave = useCallback(() => {
+    if (!postSlug) return;
+
+    // Bloqueio de login para salvar: leitor deslogado abre modal de cadastro/login
+    if (!currentUser) {
+      setIsAuthModalOpen(true);
+      return;
+    }
+
+    const nextSaved = toggleSaveArticleSlug(postSlug);
+    if (nextSaved) {
+      showApplinToast("✓ Guia salvo nos seus favoritos!");
+    } else {
+      showApplinToast("Guia removido dos salvos.", "info");
+    }
+  }, [postSlug, currentUser]);
 
   const handleShareFacebook = () => {
     const url = encodeURIComponent(window.location.href);
@@ -104,7 +130,7 @@ export default function BlogShareBar({
       aria-label="Opções de compartilhamento do artigo"
       className={`w-full max-w-[72ch] ${className}`}
     >
-      <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5">
+      <div className={`grid gap-2 sm:gap-3 ${postSlug ? "grid-cols-4" : "grid-cols-3"}`}>
         {/* Botão Facebook — Padrão G1 com ícone oficial azul */}
         <button
           type="button"
@@ -142,7 +168,7 @@ export default function BlogShareBar({
           {copied ? (
             <>
               <Check className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-700 dark:text-emerald-400" />
-              <span className="text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300">
+              <span className="text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 hidden sm:inline">
                 {labels.copied}
               </span>
             </>
@@ -150,12 +176,62 @@ export default function BlogShareBar({
             <Share2 className="h-5 w-5 sm:h-6 sm:w-6 text-zinc-700 dark:text-zinc-200" strokeWidth={2.2} />
           )}
         </button>
+
+        {/* Botão Salvar Guia — Integrado na mesma grade em 4 colunas simétricas (mobile & desktop) */}
+        {postSlug && (
+          <button
+            type="button"
+            onClick={handleToggleSave}
+            aria-pressed={isSaved}
+            aria-label={
+              isSaved
+                ? `Remover guia "${title}" dos seus artigos salvos`
+                : `Salvar guia "${title}" para consultar depois`
+            }
+            title={
+              !currentUser
+                ? "Conecte sua conta para salvar este guia"
+                : isSaved
+                ? "Guia salvo nos favoritos"
+                : "Salvar guia para ler depois"
+            }
+            className={`inline-flex min-h-[48px] sm:min-h-[50px] w-full items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl border transition-colors shadow-2xs focus:outline-none focus-visible:ring-2 cursor-pointer active:scale-[0.99] ${
+              isSaved
+                ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 focus-visible:ring-emerald-600"
+                : "border-zinc-200/90 dark:border-zinc-800 bg-zinc-100/90 hover:bg-zinc-200/80 dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100"
+            }`}
+          >
+            {isSaved ? (
+              <>
+                <BookmarkCheck className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-700 dark:text-emerald-400" />
+                <span className="text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 hidden sm:inline">
+                  Salvo
+                </span>
+              </>
+            ) : (
+              <>
+                <Bookmark className="h-5 w-5 sm:h-6 sm:w-6 text-zinc-700 dark:text-zinc-200" strokeWidth={2.2} />
+                <span className="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-200 hidden sm:inline">
+                  Salvar
+                </span>
+              </>
+            )}
+          </button>
+        )}
       </div>
 
       {/* Anúncio acessível para leitores de tela em caso de cópia */}
       <div aria-live="polite" className="sr-only">
         {copied ? labels.copied : ""}
       </div>
+
+      {/* Modal de Autenticação / Cadastro para Salvar */}
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        title="Crie sua conta para salvar guias"
+        description="Cadastre-se gratuitamente para salvar tutoriais de currículo, modelos para sistemas ATS e tabelas salariais em qualquer aparelho."
+      />
     </div>
   );
 }

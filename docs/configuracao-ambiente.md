@@ -84,7 +84,7 @@ O Applin opera em uma arquitetura serverless de alta performance (Next.js 16 + D
 
 #### `MAIL_REPLY_TO`
 - **Obrigatória**: ⚠️ Recomendada
-- **Exemplo**: `suporte@applin.com.br`
+- **Exemplo**: `gnldburgos@gmail.com`
 - **Uso**: Header `Reply-To` para permitir respostas diretas dos leitores.
 
 ---

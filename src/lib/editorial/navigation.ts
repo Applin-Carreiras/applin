@@ -8,13 +8,13 @@ export interface NavItem {
 export const MAIN_NAV_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
   { label: "Guias & Artigos", href: "/#feed-artigos" },
-  { label: "Contato", href: "/contato-redacao" },
+  { label: "Salvos", href: "/salvos" },
 ];
 
 export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
   { label: "Guias & Artigos", href: "/#feed-artigos" },
-  { label: "Contato da Redação", href: "/contato-redacao" },
+  { label: "Artigos Salvos", href: "/salvos" },
   { label: "Central de Ajuda", href: "/ajuda" },
   { label: "Política Editorial", href: "/politica-editorial" },
 ];
