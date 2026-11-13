@@ -404,9 +404,20 @@ function buildArticleImageObject(post: BlogPost): Record<string, unknown> {
   };
 }
 
+export interface ArticleStructuredComment {
+  id: string;
+  authorName: string;
+  text: string;
+  createdAt?: string;
+  dateCreated?: string;
+  upvoteCount?: number;
+  status?: string;
+}
+
 export function buildBlogPostingStructuredData(
   post: BlogPost,
   blocks?: readonly EditorialBlock[],
+  comments?: readonly ArticleStructuredComment[],
 ) {
   const pageUrl = getAbsoluteBlogPostUrl(post);
   const breadcrumb = getBlogBreadcrumb(post);
@@ -472,6 +483,26 @@ export function buildBlogPostingStructuredData(
       url: source.url,
       ...(source.publisher ? { publisher: source.publisher } : {}),
     }));
+  }
+
+  if (comments && comments.length > 0) {
+    const approvedComments = comments.filter((c) => !c.status || c.status === "approved");
+    if (approvedComments.length > 0) {
+      articleNode.commentCount = approvedComments.length;
+      articleNode.comment = approvedComments.map((comment) => ({
+        "@type": "Comment",
+        "@id": `${pageUrl}#comment-${comment.id}`,
+        text: cleanTextForSchema(comment.text),
+        dateCreated: comment.dateCreated || comment.createdAt || post.updatedAt,
+        ...(typeof comment.upvoteCount === "number" && comment.upvoteCount > 0
+          ? { upvoteCount: comment.upvoteCount }
+          : {}),
+        author: {
+          "@type": "Person",
+          name: comment.authorName,
+        },
+      }));
+    }
   }
 
   const graph: Array<Record<string, unknown>> = [

@@ -3,6 +3,8 @@
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { MessageSquare, Send, CheckCircle2, User, ShieldCheck } from "lucide-react";
 import { useCurrentUser } from "@/lib/auth/authStore";
+import { showApplinToast } from "@/lib/ui/toast";
+import type { ArticleComment } from "@/lib/editorial/comments";
 
 interface CommentItem {
   id: string;
@@ -15,16 +17,15 @@ interface CommentItem {
 interface ArticleCommentsSectionProps {
   articleSlug: string;
   articleTitle: string;
+  initialComments?: readonly ArticleComment[];
 }
 
-const DEFAULT_COMMENTS: CommentItem[] = [
-  {
-    id: "curated-1",
-    authorName: "Equipe Editorial Applin",
-    date: "Novembro de 2026",
-    text: "Tem dúvidas sobre como aplicar as orientações deste guia no seu caso específico ou em plataformas como a Gupy? Deixe sua pergunta abaixo. Nossa equipe responde periodicamente as principais dúvidas dos leitores.",
-  },
-];
+const DEFAULT_EDITORIAL_PROMPT: CommentItem = {
+  id: "curated-1",
+  authorName: "Equipe Editorial Applin",
+  date: "Novembro de 2026",
+  text: "Tem dúvidas sobre como aplicar as orientações deste guia no seu caso específico ou em plataformas como a Gupy? Deixe sua pergunta abaixo. Nossa equipe responde periodicamente as principais dúvidas dos leitores.",
+};
 
 const COMMENTS_CHANGED_EVENT = "applin:comments-changed";
 
@@ -39,17 +40,33 @@ function subscribeComments(callback: () => void): () => void {
 }
 
 let cachedCommentsRaw: string | null = null;
-let cachedCommentsParsed: CommentItem[] = DEFAULT_COMMENTS;
+let cachedCommentsParsed: CommentItem[] = [DEFAULT_EDITORIAL_PROMPT];
 
-function getCommentsSnapshot(storageKey: string): () => CommentItem[] {
+function formatCommentDate(isoOrDateStr: string): string {
+  try {
+    const d = new Date(isoOrDateStr);
+    if (!isNaN(d.getTime())) {
+      return d.toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      });
+    }
+  } catch {
+    // fallback
+  }
+  return isoOrDateStr || "Novembro de 2026";
+}
+
+function getCommentsSnapshot(storageKey: string, fallback: CommentItem[]): () => CommentItem[] {
   return () => {
-    if (typeof window === "undefined") return DEFAULT_COMMENTS;
+    if (typeof window === "undefined") return fallback;
     try {
       const stored = window.localStorage.getItem(storageKey);
       if (!stored) {
         cachedCommentsRaw = null;
-        cachedCommentsParsed = DEFAULT_COMMENTS;
-        return DEFAULT_COMMENTS;
+        cachedCommentsParsed = fallback;
+        return fallback;
       }
       if (stored === cachedCommentsRaw) {
         return cachedCommentsParsed;
@@ -63,20 +80,33 @@ function getCommentsSnapshot(storageKey: string): () => CommentItem[] {
     } catch {
       // storage restrito
     }
-    return DEFAULT_COMMENTS;
+    return fallback;
   };
 }
 
 export default function ArticleCommentsSection({
   articleSlug,
   articleTitle: _articleTitle,
+  initialComments,
 }: ArticleCommentsSectionProps) {
   const storageKey = `applin_comments_v1_${articleSlug}`;
   const currentUser = useCurrentUser();
+
+  const baselineComments: CommentItem[] =
+    initialComments && initialComments.length > 0
+      ? initialComments.map((c) => ({
+          id: c.id,
+          authorName: c.authorName,
+          date: formatCommentDate(c.createdAt),
+          text: c.text,
+          isPendingModeration: c.status === "pending",
+        }))
+      : [DEFAULT_EDITORIAL_PROMPT];
+
   const comments = useSyncExternalStore(
     subscribeComments,
-    getCommentsSnapshot(storageKey),
-    () => DEFAULT_COMMENTS
+    getCommentsSnapshot(storageKey, baselineComments),
+    () => baselineComments
   );
 
   const [authorName, setAuthorName] = useState("");
@@ -86,14 +116,15 @@ export default function ArticleCommentsSection({
 
   const effectiveAuthor = currentUser ? currentUser.name : authorName;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!commentText.trim() || !effectiveAuthor.trim()) return;
 
     setIsSubmitting(true);
 
+    const localId = `local-${Date.now()}`;
     const newComment: CommentItem = {
-      id: `local-${Date.now()}`,
+      id: localId,
       authorName: effectiveAuthor.trim(),
       date: "Agora mesmo",
       text: commentText.trim(),
@@ -110,6 +141,27 @@ export default function ArticleCommentsSection({
     } catch {
       // ignore
     }
+
+    // Dispara sincronização em nuvem via API Route (com DynamoDB)
+    try {
+      await fetch(`/api/articles/${articleSlug}/comments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          authorName: effectiveAuthor.trim(),
+          text: commentText.trim(),
+          authorEmail: currentUser?.email,
+          authorId: currentUser?.id,
+        }),
+      });
+    } catch (err) {
+      console.warn("[comments] Envio assíncrono falhou, preservado localmente:", err);
+    }
+
+    showApplinToast(
+      "Dúvida enviada com sucesso para a equipe editorial!",
+      "success"
+    );
 
     setCommentText("");
     setIsSubmitting(false);

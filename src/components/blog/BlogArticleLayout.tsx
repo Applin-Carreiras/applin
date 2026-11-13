@@ -30,6 +30,7 @@ import { getBlogHubForCluster } from "@/lib/editorial/hubs";
 import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import MostReadArticlesSection, { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
+import type { ArticleComment } from "@/lib/editorial/comments";
 
 function textContent(node: ReactNode): string {
   return Children.toArray(node)
@@ -127,6 +128,7 @@ interface BlogArticleLayoutProps {
   Content: ComponentType;
   tocItems?: TocItem[];
   mostReadSlugs?: readonly string[];
+  initialComments?: readonly ArticleComment[];
 }
 
 function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly string[] }): boolean {
@@ -160,7 +162,7 @@ function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly s
   return sensitiveKeywords.some((keyword) => textToSearch.includes(keyword));
 }
 
-export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs }: BlogArticleLayoutProps) {
+export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs, initialComments }: BlogArticleLayoutProps) {
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);
   const tocItems = customTocItems ?? getBlogArticleToc(post.articleId);
@@ -382,7 +384,11 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
           <MostRecentArticlesSection excludeSlugs={excludedRecentSlugs} locale={post.locale} showAllLink={true} />
 
-          <ArticleCommentsSection articleSlug={post.slug} articleTitle={post.title} />
+          <ArticleCommentsSection
+            articleSlug={post.slug}
+            articleTitle={post.title}
+            initialComments={initialComments}
+          />
 
           <footer aria-label="Transparência editorial" className="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-6 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             <p className="font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">Nota de transparência editorial</p>

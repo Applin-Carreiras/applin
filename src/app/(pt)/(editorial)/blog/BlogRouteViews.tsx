@@ -4,6 +4,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 import BlogBlockRenderer from "@/components/blog/BlogBlockRenderer";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
 import { resolveArticleBySlug, fetchMostReadSlugs } from "@/lib/editorial/articleService";
+import { fetchApprovedArticleComments } from "@/lib/db/dynamo";
 import type { BlogLocale, BlogPostSlug } from "@/lib/seo/blog";
 import {
   BLOG_SITE_URL,
@@ -83,9 +84,10 @@ export async function buildBlogArticleRouteMetadata(locale: BlogLocale, slug: st
 }
 
 export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; slug: BlogPostSlug }) {
-  const [resolved, mostReadSlugs] = await Promise.all([
+  const [resolved, mostReadSlugs, approvedComments] = await Promise.all([
     resolveArticleBySlug(locale, slug),
     fetchMostReadSlugs(),
+    fetchApprovedArticleComments(slug),
   ]);
 
   if (!resolved || resolved.post.status !== "published") {
@@ -96,12 +98,19 @@ export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; s
 
   return (
     <>
-      <StructuredData data={buildBlogPostingStructuredData(resolved.post, resolved.blocks)} />
+      <StructuredData
+        data={buildBlogPostingStructuredData(
+          resolved.post,
+          resolved.blocks,
+          approvedComments
+        )}
+      />
       <BlogArticleLayout
         post={{ ...resolved.post, slug }}
         Content={Content}
         tocItems={resolved.tocItems}
         mostReadSlugs={mostReadSlugs}
+        initialComments={approvedComments}
       />
     </>
   );

@@ -8,6 +8,12 @@ import {
   type QueryCommandInput,
 } from "@aws-sdk/lib-dynamodb";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
+import {
+  type ArticleComment,
+  type NewCommentInput,
+  sanitizeAuthorName,
+  sanitizeCommentText,
+} from "@/lib/editorial/comments";
 
 export const DYNAMO_TABLE_NAME =
   process.env.DYNAMODB_TABLE_NAME?.trim() || "applin_editorial";
@@ -812,3 +818,126 @@ export async function syncUserSavedArticlesInDynamo(
     return localSlugs;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * MÓDULO DE COMENTÁRIOS E DADOS ESTRUTURADOS UGC (Opção 3 - SEO Growth)
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+export interface DynamoCommentRecord {
+  PK: string; // ARTICLE#<slug>
+  SK: string; // COMMENT#<createdAt>#<id>
+  id: string;
+  articleSlug: string;
+  authorName: string;
+  authorEmail?: string;
+  authorId?: string;
+  text: string;
+  status: "approved" | "pending" | "rejected";
+  upvoteCount?: number;
+  isEditorial?: boolean;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+/**
+ * Busca todos os comentários aprovados de um artigo no DynamoDB.
+ * Ordenados por data de criação.
+ */
+export async function fetchApprovedArticleComments(
+  slug: string
+): Promise<ArticleComment[]> {
+  if (!slug || !isDynamoConfigured()) return [];
+
+  try {
+    const docClient = getDynamoDocClient();
+    const result = await docClient.send(
+      new QueryCommand({
+        TableName: DYNAMO_TABLE_NAME,
+        KeyConditionExpression: "PK = :pk AND begins_with(SK, :skPrefix)",
+        ExpressionAttributeValues: {
+          ":pk": `ARTICLE#${slug}`,
+          ":skPrefix": "COMMENT#",
+        },
+      })
+    );
+
+    const items = (result.Items as DynamoCommentRecord[]) || [];
+    return items
+      .filter((item) => item.status === "approved" || !item.status)
+      .map((item) => ({
+        id: item.id,
+        articleSlug: item.articleSlug || slug,
+        authorName: item.authorName,
+        authorEmail: item.authorEmail,
+        authorId: item.authorId,
+        text: item.text,
+        createdAt: item.createdAt,
+        status: item.status || "approved",
+        upvoteCount: item.upvoteCount || 0,
+        isEditorial: item.isEditorial,
+      }));
+  } catch (error) {
+    console.warn(`[dynamo] Erro ao buscar comentários para '${slug}':`, error);
+    return [];
+  }
+}
+
+/**
+ * Grava um novo comentário de leitor no DynamoDB associado ao artigo.
+ */
+export async function saveArticleCommentInDynamo(
+  input: NewCommentInput
+): Promise<ArticleComment | null> {
+  if (!isDynamoConfigured() || !input.articleSlug) return null;
+
+  const now = new Date().toISOString();
+  const id = `c_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+  const sanitizedAuthor = sanitizeAuthorName(input.authorName);
+  const sanitizedText = sanitizeCommentText(input.text);
+
+  // Comentários sem links externos são aprovados automaticamente para enriquecer o SEO;
+  // Comentários com links ficam pendentes para evitar link farming.
+  const hasLink = /https?:\/\//i.test(sanitizedText);
+  const status: "approved" | "pending" = hasLink ? "pending" : "approved";
+
+  const commentRecord: DynamoCommentRecord = {
+    PK: `ARTICLE#${input.articleSlug}`,
+    SK: `COMMENT#${now}#${id}`,
+    id,
+    articleSlug: input.articleSlug,
+    authorName: sanitizedAuthor,
+    authorEmail: input.authorEmail,
+    authorId: input.authorId,
+    text: sanitizedText,
+    status,
+    upvoteCount: 0,
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  try {
+    const docClient = getDynamoDocClient();
+    await docClient.send(
+      new PutCommand({
+        TableName: DYNAMO_TABLE_NAME,
+        Item: commentRecord,
+      })
+    );
+
+    return {
+      id: commentRecord.id,
+      articleSlug: commentRecord.articleSlug,
+      authorName: commentRecord.authorName,
+      authorEmail: commentRecord.authorEmail,
+      authorId: commentRecord.authorId,
+      text: commentRecord.text,
+      createdAt: commentRecord.createdAt,
+      status: commentRecord.status,
+      upvoteCount: commentRecord.upvoteCount,
+    };
+  } catch (error) {
+    console.warn(`[dynamo] Erro ao salvar comentário para '${input.articleSlug}':`, error);
+    return null;
+  }
+}
+
