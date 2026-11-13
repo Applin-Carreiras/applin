@@ -8,6 +8,8 @@ export async function POST(request: NextRequest) {
     const body = await request.json().catch(() => ({}));
     const email = typeof body.email === "string" ? body.email.trim() : "";
     const name = typeof body.name === "string" ? body.name.trim() : undefined;
+    const state = typeof body.state === "string" ? body.state.trim().toUpperCase() : undefined;
+    const city = typeof body.city === "string" ? body.city.trim() : undefined;
     const redirectUrl = typeof body.redirectUrl === "string" ? body.redirectUrl.trim() : undefined;
 
     if (!email || !email.includes("@") || !email.includes(".")) {
@@ -24,6 +26,8 @@ export async function POST(request: NextRequest) {
     const result = await dispatchMagicLinkEmail({
       email,
       name,
+      state,
+      city,
       origin,
       redirectUrl,
     });

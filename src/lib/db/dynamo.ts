@@ -654,6 +654,8 @@ export interface DynamoUserRecord {
   id: string;
   name: string;
   email: string;
+  state?: string;
+  city?: string;
   avatarUrl?: string;
   provider: "google" | "local" | "email";
   createdAt: string;
@@ -689,6 +691,8 @@ export async function saveUserToDynamo(
     id: user.id,
     name: user.name,
     email: user.email,
+    state: user.state !== undefined ? user.state : existing?.state,
+    city: user.city !== undefined ? user.city : existing?.city,
     avatarUrl: user.avatarUrl,
     provider: user.provider,
     createdAt: existing?.createdAt || user.createdAt || now,

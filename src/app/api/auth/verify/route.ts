@@ -35,6 +35,8 @@ export async function POST(request: NextRequest) {
       id: userId,
       name: payload.name || payload.email.split("@")[0],
       email: payload.email,
+      state: payload.state,
+      city: payload.city,
       provider: "email",
     };
 
@@ -43,6 +45,8 @@ export async function POST(request: NextRequest) {
       id: userProfile.id,
       name: userProfile.name,
       email: userProfile.email,
+      state: userProfile.state,
+      city: userProfile.city,
       provider: "email",
     }).catch((err) => {
       console.warn("[api/auth/verify] Aviso ao salvar usuário no DynamoDB:", err);

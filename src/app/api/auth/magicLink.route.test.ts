@@ -43,7 +43,7 @@ describe("API Routes - Magic Link Auth Flow", () => {
   });
 
   it("POST /api/auth/verify valida token assinado e retorna perfil do usuário", async () => {
-    const token = createMagicLinkToken("ana.costa@hotmail.com", "Ana Costa");
+    const token = createMagicLinkToken("ana.costa@hotmail.com", "Ana Costa", "RJ", "Niterói");
     const req = new NextRequest("http://localhost:3000/api/auth/verify", {
       method: "POST",
       body: JSON.stringify({ token }),
@@ -55,6 +55,8 @@ describe("API Routes - Magic Link Auth Flow", () => {
     expect(data.success).toBe(true);
     expect(data.user.email).toBe("ana.costa@hotmail.com");
     expect(data.user.name).toBe("Ana Costa");
+    expect(data.user.state).toBe("RJ");
+    expect(data.user.city).toBe("Niterói");
     expect(data.user.provider).toBe("email");
   });
 

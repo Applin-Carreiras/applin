@@ -11,6 +11,8 @@ export interface UserProfile {
   id: string;
   name: string;
   email: string;
+  state?: string;
+  city?: string;
   avatarUrl?: string;
   provider: "google" | "local" | "email";
 }
@@ -186,6 +188,52 @@ export function loginWithEmailProfile(profile: UserProfile): UserProfile {
   }
 
   return normalizedProfile;
+}
+
+/**
+ * Atualiza campos do perfil do usuário atual (ex: Estado, Cidade, Nome)
+ * e persiste no localStorage e sincronização com backend.
+ */
+export function updateUserProfile(partial: Partial<UserProfile>): UserProfile | null {
+  const current = getCurrentUser();
+  if (!current) return null;
+
+  const updated: UserProfile = {
+    ...current,
+    ...partial,
+  };
+
+  if (typeof window !== "undefined") {
+    const serialized = JSON.stringify(updated);
+    window.localStorage.setItem(STORAGE_KEY, serialized);
+    cachedRaw = serialized;
+    cachedUser = updated;
+    notifyAuthChange();
+
+    // Sincronização em segundo plano
+    if (typeof fetch !== "undefined") {
+      try {
+        const rawSaved = window.localStorage.getItem("applin_saved_articles_v1");
+        const localSlugs = rawSaved ? JSON.parse(rawSaved) : [];
+        fetch("/api/user/saved", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: updated.id,
+            action: "sync",
+            localSlugs,
+            userProfile: updated,
+          }),
+        }).catch(() => {
+          // offline
+        });
+      } catch {
+        // storage restrito
+      }
+    }
+  }
+
+  return updated;
 }
 
 export function logout(): void {

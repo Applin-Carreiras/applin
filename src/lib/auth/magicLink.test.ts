@@ -11,11 +11,13 @@ describe("Magic Link - Autenticação Segura sem Senha", () => {
     vi.restoreAllMocks();
   });
 
-  it("cria e valida com sucesso um token de Magic Link legítimo", () => {
+  it("cria e valida com sucesso um token de Magic Link legítimo com estado e cidade", () => {
     const email = "maria.silva@outlook.com";
     const name = "Maria Silva";
+    const state = "SP";
+    const city = "Campinas";
 
-    const token = createMagicLinkToken(email, name);
+    const token = createMagicLinkToken(email, name, state, city);
     expect(token).toBeDefined();
     expect(typeof token).toBe("string");
     expect(token.includes(".")).toBe(true);
@@ -24,6 +26,8 @@ describe("Magic Link - Autenticação Segura sem Senha", () => {
     expect(verified).not.toBeNull();
     expect(verified?.email).toBe("maria.silva@outlook.com");
     expect(verified?.name).toBe("Maria Silva");
+    expect(verified?.state).toBe("SP");
+    expect(verified?.city).toBe("Campinas");
   });
 
   it("rejeita tokens adulterados ou com assinatura inválida", () => {

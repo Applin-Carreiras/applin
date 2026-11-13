@@ -15,13 +15,20 @@ const MAGIC_LINK_SECRET =
 export interface MagicLinkPayload {
   email: string;
   name?: string;
+  state?: string;
+  city?: string;
   exp: number; // Unix timestamp em ms
 }
 
 /**
  * Gera um token assinado criptograficamente com HMAC SHA256 válido por 15 minutos.
  */
-export function createMagicLinkToken(email: string, name?: string): string {
+export function createMagicLinkToken(
+  email: string,
+  name?: string,
+  state?: string,
+  city?: string
+): string {
   const cleanEmail = email.trim().toLowerCase();
   const cleanName = name?.trim() || cleanEmail.split("@")[0];
   const exp = Date.now() + 15 * 60 * 1000; // 15 minutos
@@ -29,6 +36,8 @@ export function createMagicLinkToken(email: string, name?: string): string {
   const payload: MagicLinkPayload = {
     email: cleanEmail,
     name: cleanName,
+    state: state?.trim() || undefined,
+    city: city?.trim() || undefined,
     exp,
   };
 
@@ -44,7 +53,12 @@ export function createMagicLinkToken(email: string, name?: string): string {
 /**
  * Valida a integridade da assinatura criptográfica e a expiração do token de Magic Link.
  */
-export function verifyMagicLinkToken(token: string): { email: string; name: string } | null {
+export function verifyMagicLinkToken(token: string): {
+  email: string;
+  name: string;
+  state?: string;
+  city?: string;
+} | null {
   if (!token || typeof token !== "string" || !token.includes(".")) {
     return null;
   }
@@ -91,6 +105,8 @@ export function verifyMagicLinkToken(token: string): { email: string; name: stri
     return {
       email: payload.email,
       name: payload.name || payload.email.split("@")[0],
+      state: payload.state,
+      city: payload.city,
     };
   } catch {
     return null;
@@ -100,6 +116,8 @@ export function verifyMagicLinkToken(token: string): { email: string; name: stri
 export interface DispatchMagicLinkInput {
   email: string;
   name?: string;
+  state?: string;
+  city?: string;
   origin?: string;
   redirectUrl?: string;
 }
@@ -122,7 +140,7 @@ export async function dispatchMagicLinkEmail(
     return { success: false, error: "Por favor, digite um e-mail válido." };
   }
 
-  const token = createMagicLinkToken(cleanEmail, input.name);
+  const token = createMagicLinkToken(cleanEmail, input.name, input.state, input.city);
   const baseUrl = input.origin?.trim() || process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_WEBSITE_URL;
   const redirectParam = input.redirectUrl ? `&redirect=${encodeURIComponent(input.redirectUrl)}` : "";
   const magicLinkUrl = `${baseUrl.replace(/\/$/, "")}/auth/confirm?token=${encodeURIComponent(token)}${redirectParam}`;
