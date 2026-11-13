@@ -7,13 +7,47 @@ import {
   DeleteCommand,
   type QueryCommandInput,
 } from "@aws-sdk/lib-dynamodb";
+
+export interface ArticleComment {
+  id: string;
+  articleSlug: string;
+  authorName: string;
+  authorEmail?: string;
+  authorId?: string;
+  text: string;
+  createdAt: string;
+  status: "approved" | "pending" | "rejected";
+  upvoteCount?: number;
+  isEditorial?: boolean;
+}
+
+export interface NewCommentInput {
+  articleSlug: string;
+  authorName: string;
+  authorEmail?: string;
+  authorId?: string;
+  text: string;
+}
+
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
-import {
-  type ArticleComment,
-  type NewCommentInput,
-  sanitizeAuthorName,
-  sanitizeCommentText,
-} from "@/lib/editorial/comments";
+
+function sanitizeCommentText(raw: string): string {
+  if (!raw) return "";
+  return raw
+    .replace(/<[^>]*>?/gm, "")
+    .replace(/[<>]/g, "")
+    .trim()
+    .slice(0, 800);
+}
+
+function sanitizeAuthorName(raw: string): string {
+  if (!raw) return "Leitor";
+  return raw
+    .replace(/<[^>]*>?/gm, "")
+    .replace(/[<>]/g, "")
+    .trim()
+    .slice(0, 60);
+}
 
 export const DYNAMO_TABLE_NAME =
   process.env.DYNAMODB_TABLE_NAME?.trim() || "applin_editorial";
