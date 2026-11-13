@@ -43,6 +43,7 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
     // Accessible search and menu buttons
     expect(html).toContain('aria-label="Buscar artigos, guias e tópicos"');
     expect(html).toContain('aria-label="Abrir menu"');
+    expect(html).toContain(">Menu</span>");
   });
 
   it("marks the active link based on current pathname", () => {

@@ -77,18 +77,24 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
         style={{ backgroundColor: COLORS.headerBg }}
       >
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Left: Mobile Drawer Trigger + Brand Logo */}
-          <div className="flex items-center gap-3">
+          {/* Mobile Left: Menu Hambúrguer com Rótulo Textual (IHC anti-ícone misterioso) */}
+          <div className="flex items-center md:hidden">
             <button
               onClick={() => setDrawerOpen(!drawerOpen)}
-              className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-lg p-2 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 md:hidden"
+              className="flex min-h-[48px] min-w-[48px] flex-col items-center justify-center rounded-lg p-1.5 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
               aria-label={drawerOpen ? t("header.closeMenu") : t("header.openMenu")}
               aria-expanded={drawerOpen}
               style={{ color: COLORS.headerText }}
             >
-              {drawerOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              <span className="text-[10px] font-bold uppercase tracking-wider leading-none mt-0.5 opacity-90">
+                Menu
+              </span>
             </button>
+          </div>
 
+          {/* Desktop Left / Mobile Center: Brand Logo */}
+          <div className="flex items-center">
             <Link href={homeHref} aria-label={t("header.homeLabel")} className="flex shrink-0 items-center">
               <Logo
                 variant="applin"
@@ -100,7 +106,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           </div>
 
           {/* Center: Direct Navigation Links (Desktop) */}
-          <nav className="hidden items-center gap-1 lg:gap-2 md:flex" aria-label="Navegação principal">
+          <nav className="hidden items-center gap-1.5 lg:gap-3 md:flex" aria-label="Navegação principal">
             {MAIN_NAV_LINKS.map((link) => {
               const isActive =
                 link.href === "/"
@@ -113,14 +119,14 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                   rel={link.href === "/salvos" ? "nofollow" : undefined}
                   onClick={(e) => handleNavClick(e, link.href)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-sm sm:text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+                  className={`flex min-h-[44px] items-center rounded-lg px-3.5 lg:px-4 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
                     isActive
-                      ? "text-white font-semibold bg-white/15"
+                      ? "text-white font-semibold bg-white/15 shadow-xs"
                       : "text-white/85 hover:text-white hover:bg-white/10"
                   }`}
                   style={{ color: COLORS.headerText }}
                 >
-                  <span className="flex items-center gap-1.5">
+                  <span className="flex items-center gap-2">
                     <span>{link.label}</span>
                     {link.href === "/salvos" && <HeaderSavedBadge />}
                   </span>
@@ -129,21 +135,35 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
             })}
           </nav>
 
-          {/* Right: Search trigger & User Account */}
+          {/* Right: Search trigger (Desktop) & User Account */}
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex min-h-[44px] h-10 w-28 sm:w-48 md:w-56 cursor-pointer items-center justify-between rounded-full border border-white/20 bg-white/10 px-3.5 text-left text-xs sm:text-sm text-white/80 transition-all hover:border-white/35 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              className="hidden md:flex min-h-[44px] h-11 w-64 lg:w-80 cursor-pointer items-center justify-between rounded-full border border-white/25 bg-white/10 px-4 text-left text-sm text-white/85 transition-all hover:border-white/40 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               style={{ color: COLORS.headerText }}
               aria-label="Buscar artigos, guias e tópicos"
             >
-              <span className="truncate opacity-80">Buscar artigos...</span>
+              <span className="truncate opacity-80">Buscar artigos, guias e temas...</span>
               <Search className="h-4 w-4 shrink-0 opacity-70" aria-hidden="true" />
             </button>
 
             <UserMenuButton onOpenAuthModal={() => setAuthModalOpen(true)} />
           </div>
+        </div>
+
+        {/* ─── Mobile Line 2: Dedicated Search Bar (Quick Win 45+) ─── */}
+        <div className="px-4 pb-3 pt-0.5 md:hidden">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="flex min-h-[46px] w-full cursor-pointer items-center justify-between rounded-xl border border-white/20 bg-white/10 px-4 text-left text-sm text-white/85 transition-all hover:border-white/35 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            style={{ color: COLORS.headerText }}
+            aria-label="Buscar artigos, guias e tópicos"
+          >
+            <span className="truncate opacity-80">Buscar artigos, guias e temas...</span>
+            <Search className="h-4 w-4 shrink-0 opacity-70" aria-hidden="true" />
+          </button>
         </div>
       </header>
 

@@ -53,12 +53,12 @@ export default function UserMenuButton({
       <button
         type="button"
         onClick={onOpenAuthModal}
-        className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-white/20 hover:border-white/40 cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${className}`}
+        className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border border-amber-400/80 bg-amber-400/10 px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all hover:bg-amber-400/20 hover:border-amber-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${className}`}
         aria-label="Entrar ou criar conta no Applin"
       >
-        <User className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <User className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
         <span className="hidden sm:inline">Entrar ou Cadastrar</span>
-        <span className="sm:hidden">Entrar</span>
+        <span className="sm:hidden font-semibold">Entrar</span>
       </button>
     );
   }
