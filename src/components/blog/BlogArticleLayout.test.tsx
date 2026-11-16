@@ -107,15 +107,33 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).not.toContain('id="blog-article-cta-title"');
   });
 
-  it("renders LeadCaptureCard before the editorial transparency note", () => {
+  it("renders Content in the reading body before MostReadArticlesSection and editorial transparency note", () => {
+    const ContentWithLead = () => (
+      <div>
+        <p>Introdução do artigo</p>
+        <div id="lead-capture-miolo">LeadCaptureCard no Miolo</div>
+      </div>
+    );
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout post={basePost} Content={ContentWithLead} />
+    );
+
+    expect(html).toContain("LeadCaptureCard no Miolo");
+    expect(html.indexOf("LeadCaptureCard no Miolo")).toBeLessThan(
+      html.indexOf('id="most-read-heading"')
+    );
+    expect(html.indexOf("LeadCaptureCard no Miolo")).toBeLessThan(
+      html.indexOf("Nota de transparência editorial")
+    );
+  });
+
+  it("does not render redundant LeadCaptureCard at the bottom of BlogArticleLayout", () => {
     const html = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
 
-    expect(html).toContain("Receba o Modelo de Currículo Profissional Padrão Harvard");
-    expect(html.indexOf("Receba o Modelo de Currículo Profissional Padrão Harvard")).toBeLessThan(
-      html.indexOf("Nota de transparência editorial")
-    );
+    // O LeadCaptureCard não é mais injetado no rodapé abaixo dos comentários/relacionados
+    expect(html).not.toContain("Receba o Modelo de Currículo Profissional Padrão Harvard");
   });
 
   it("renders MostReadArticlesSection ranking before the editorial transparency note without current post", () => {
@@ -127,10 +145,6 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain("Mais lidos no Applin");
     expect(html).toContain("01");
 
-    // MostReadArticlesSection fica entre o LeadCaptureCard e a nota de transparência
-    expect(html.indexOf("Receba o Modelo de Currículo Profissional Padrão Harvard")).toBeLessThan(
-      html.indexOf('id="most-read-heading"')
-    );
     expect(html.indexOf('id="most-read-heading"')).toBeLessThan(
       html.indexOf("Nota de transparência editorial")
     );

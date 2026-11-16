@@ -284,19 +284,19 @@ export default function LeadCaptureCard({
   const defaultTitle =
     variant === "quick_alert"
       ? "Receba novos artigos e avisos de vagas no seu E-mail"
-      : "Receba o Modelo de Currículo Profissional Padrão Harvard no seu E-mail";
+      : "Baixe Grátis: Modelo de 1 Página para Celular (Word e PDF)";
 
   const defaultDescription =
     variant === "quick_alert"
       ? "Resumos objetivos e orientações práticas de recolocação profissional direto na sua caixa de entrada. Sem propagandas."
-      : "O formato mais aceito por recrutadores e sistemas ATS no Brasil. Enviamos o arquivo editável e o checklist direto para sua caixa de entrada.";
+      : "Modelo simples e direto, pronto para preencher no celular e aprovado para vagas operacionais e sistemas ATS no Brasil. Enviamos para seu e-mail.";
 
   return (
     <section
       aria-label={
         variant === "quick_alert"
           ? "Acompanhe novidades e vagas"
-          : "Modelo de Currículo Profissional Padrão Harvard"
+          : "Modelo de Currículo de 1 Página para Celular"
       }
       className={`${containerBaseClasses} ${className}`}
     >
@@ -439,7 +439,7 @@ export default function LeadCaptureCard({
                   ? "Enviando..."
                   : variant === "quick_alert"
                   ? "Quero Acompanhar →"
-                  : "Receber no meu E-mail →"}
+                  : "Receber Modelo no meu E-mail →"}
               </button>
             </div>
 

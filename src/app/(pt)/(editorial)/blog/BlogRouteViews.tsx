@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 import BlogBlockRenderer from "@/components/blog/BlogBlockRenderer";
+import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
 import { resolveArticleBySlug, fetchMostReadSlugs } from "@/lib/editorial/articleService";
 import { fetchApprovedArticleComments } from "@/lib/db/dynamo";
@@ -94,7 +95,19 @@ export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; s
     notFound();
   }
 
-  const Content = () => <BlogBlockRenderer blocks={resolved.blocks} />;
+  const Content = () => (
+    <BlogBlockRenderer
+      blocks={resolved.blocks}
+      leadCaptureSlot={
+        <LeadCaptureCard
+          variant={resolved.post.type === "news" ? "quick_alert" : "resume_kit"}
+          sourceSlug={slug}
+          sourceCategory={resolved.post.category}
+          layout="compact"
+        />
+      }
+    />
+  );
 
   return (
     <>

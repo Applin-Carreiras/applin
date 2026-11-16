@@ -50,11 +50,11 @@ describe("LeadCaptureCard", () => {
         />
       );
 
-      expect(html).toContain("Receba o Modelo de Currículo Profissional Padrão Harvard no seu E-mail");
+      expect(html).toContain("Baixe Grátis: Modelo de 1 Página para Celular (Word e PDF)");
       expect(html).toContain("Seu melhor e-mail*");
-      expect(html).toContain("Receber no meu E-mail →");
+      expect(html).toContain("Receber Modelo no meu E-mail →");
       expect(html).toContain("Zero spam: cancele quando quiser com um clique.");
-      expect(html).toContain('aria-label="Modelo de Currículo Profissional Padrão Harvard"');
+      expect(html).toContain('aria-label="Modelo de Currículo de 1 Página para Celular"');
 
       // Não deve conter botões de download direto na tela
       expect(html).not.toContain("Baixar no Word");

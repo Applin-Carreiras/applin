@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import BlogBlockRenderer, { renderInlineContent } from "./BlogBlockRenderer";
+import BlogBlockRenderer, { renderInlineContent, findLeadCaptureInsertionIndex } from "./BlogBlockRenderer";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 
 describe("BlogBlockRenderer", () => {
@@ -133,5 +133,49 @@ describe("BlogBlockRenderer", () => {
     expect(html).toContain('loading="lazy"');
     expect(html).toContain("<figcaption");
     expect(html).toContain("Figura 1: Fluxo de triagem algorítmica de currículos.");
+  });
+
+  it("calculates lead capture insertion index around 35% of scroll / after second H2", () => {
+    const blocks: EditorialBlock[] = [
+      { type: "heading", level: 2, text: "H2 #1", id: "h2-1" },
+      { type: "paragraph", content: "Parágrafo 1" },
+      { type: "paragraph", content: "Parágrafo 2" },
+      { type: "heading", level: 2, text: "H2 #2", id: "h2-2" },
+      { type: "paragraph", content: "Parágrafo 3" },
+      { type: "paragraph", content: "Parágrafo 4" },
+      { type: "heading", level: 2, text: "H2 #3", id: "h2-3" },
+      { type: "paragraph", content: "Parágrafo 5" },
+      { type: "paragraph", content: "Parágrafo 6" },
+      { type: "heading", level: 2, text: "H2 #4", id: "h2-4" },
+    ];
+
+    const idx = findLeadCaptureInsertionIndex(blocks);
+    // 35% de 10 blocos é 3. O segundo H2 está no índice 3. Como 3 >= 3, retorna 3 (antes do H2 #2)
+    expect(idx).toBe(3);
+  });
+
+  it("injects leadCaptureSlot into the reading flow at the calculated 35% index", () => {
+    const blocks: EditorialBlock[] = [
+      { type: "heading", level: 2, text: "Seção Inicial", id: "sec-1" },
+      { type: "paragraph", content: "Introdução ao artigo." },
+      { type: "paragraph", content: "Mais detalhes operacionais." },
+      { type: "heading", level: 2, text: "Segunda Seção", id: "sec-2" },
+      { type: "paragraph", content: "Texto intermediário." },
+      { type: "heading", level: 2, text: "Terceira Seção", id: "sec-3" },
+      { type: "paragraph", content: "Conclusão e encerramento." },
+    ];
+
+    const slot = <div id="lead-slot-test">Card de Captura no Miolo</div>;
+    const html = renderToStaticMarkup(
+      <BlogBlockRenderer blocks={blocks} leadCaptureSlot={slot} />
+    );
+
+    expect(html).toContain('id="lead-slot-test"');
+    expect(html).toContain("Card de Captura no Miolo");
+    expect(html).toContain("not-prose");
+    // O card deve aparecer antes da terceira seção
+    expect(html.indexOf("Card de Captura no Miolo")).toBeLessThan(
+      html.indexOf("Terceira Seção")
+    );
   });
 });
