@@ -45,7 +45,7 @@ describe("leadService", () => {
       const link = buildDefaultWhatsAppLink({ name: "Carlos Silva" });
       expect(link).toContain("https://wa.me/558796561296?text=");
       expect(link).toContain(encodeURIComponent("Olá! Sou Carlos Silva."));
-      expect(link).toContain(encodeURIComponent("Modelo de Currículo Profissional Padrão Harvard"));
+      expect(link).toContain(encodeURIComponent("Modelo de Currículo de 1 Página para Celular"));
     });
 
     it("generates wa.me link without name when name is empty", () => {

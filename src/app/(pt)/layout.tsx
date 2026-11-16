@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import RootHeader from "@/components/layout/RootHeader";
 import Footer from "@/components/layout/Footer";
 import FloatingAction from "@/components/common/FloatingAction";
+import TypebotBubble from "@/components/common/TypebotBubble";
 import ToastNotification from "@/components/ui/ToastNotification";
 import { defaultMetadata } from "../AppRootLayout";
 import "../globals.css";
@@ -23,6 +24,7 @@ export default function PortugueseRootLayout({
       </main>
       <Footer />
       <FloatingAction mode="top" />
+      <TypebotBubble />
       <ToastNotification />
     </div>
   );

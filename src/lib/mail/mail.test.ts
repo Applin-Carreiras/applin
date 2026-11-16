@@ -7,7 +7,7 @@ import {
 import { APPLIN_LEAD_ASSETS } from "./constants";
 
 describe("Lead Welcome Email Templates", () => {
-  it("renders Harvard resume kit HTML with correct links and greeting", () => {
+  it("renders 1-page mobile resume kit HTML with correct links and greeting", () => {
     const html = buildLeadWelcomeResumeKitHtml({
       name: "Genildo Burgos",
     });
@@ -15,11 +15,11 @@ describe("Lead Welcome Email Templates", () => {
     expect(html).toContain("Olá, Genildo!");
     expect(html).toContain(APPLIN_LEAD_ASSETS.harvardModelDocx);
     expect(html).toContain(APPLIN_LEAD_ASSETS.harvardModelPdf);
-    expect(html).toContain("Modelo de Currículo Profissional Padrão Harvard");
+    expect(html).toContain("Modelo de Currículo Simples de 1 Página para Celular");
     expect(html).toContain("Applin");
   });
 
-  it("renders Harvard resume kit Plain Text correctly", () => {
+  it("renders 1-page mobile resume kit Plain Text correctly", () => {
     const text = buildLeadWelcomeResumeKitText({
       name: "Genildo",
       unsubscribeUrl: "https://applin.com.br/privacidade?unsubscribe=test",
@@ -33,7 +33,7 @@ describe("Lead Welcome Email Templates", () => {
 
   it("has proper email subject defined", () => {
     expect(LEAD_WELCOME_RESUME_KIT_SUBJECT).toBe(
-      "Seu Modelo de Currículo Profissional (Padrão Harvard) chegou"
+      "Seu Modelo de Currículo Simples de 1 Página para Celular chegou"
     );
   });
 });

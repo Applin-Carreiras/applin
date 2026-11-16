@@ -27,6 +27,7 @@ Diretrizes obrigatórias de SEO técnico para o portal editorial Applin (`https:
   * Páginas institucionais de transparência (`/politica-editorial`, `/politica-de-correcoes`, `/contato-redacao`, `/termos`, `/privacidade`, `/ajuda`)
 * **Páginas com Noindex Permanente (`robots: { index: false, follow: true }`):**
   * Rota de busca interna (`/busca?q=...`) para prevenir conteúdo ralo (thin content) e loops de crawl.
+  * Área de artigos salvos (`/salvos`) para proteger o crawl budget e focar o bot em conteúdo editorial público.
   * Tópicos com menos de 3 artigos (governança de densidade textual em `src/lib/seo/noindex.ts`).
   * Rotas privadas ou endpoints de API (`/api/*`, `/v1/*`). Rotas legadas `/drafts/*` foram eliminadas e constam apenas como `disallow` preventivo no `robots.txt`.
 
@@ -47,6 +48,8 @@ Centralizados em `src/components/seo/StructuredData.tsx`. O Applin opera estrita
    * Nós complementares automáticos: `HowTo` (quando o artigo possui passos sequenciais ou checklist) e `FAQPage` (quando possui FAQ estruturada).
 4. **`BreadcrumbList`:**
    * Trilha unificada com paridade 1:1 com o breadcrumb visual: Início &rarr; Hub temático &rarr; Título do Artigo.
+5. **`Comment` (UGC & Interação de Leitores):**
+   * Artigos com comentários aprovados emitem nós Schema.org `Comment` com autor `Person`, `dateCreated`, `text` sanitizado e entidade `interactionStatistic` com contagem agregada de `UserComments` para qualificar o artigo em snippets de discussão sem sobrecarregar o orçamento de rastreamento.
 
 ---
 

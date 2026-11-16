@@ -124,10 +124,12 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [],
         "relatedArticleIds": [
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
-          "ai-resume-writing"
+          "ai-resume-writing",
+          "self-employed-resume",
+          "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-10-07T02:00:02.864+00:00",
-        "updatedAt": "2026-11-12T17:24:38.478Z",
+        "updatedAt": "2026-11-16T18:42:37.434Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Segundo reportagem da Exame e levantamento do setor de infraestrutura, a profissão técnica que mais cresceu com a expansão da IA é a de eletricista industrial, impulsionada pela construção acelerada de data centers modernos e pela demanda contínua por conexões de energia de alta capacidade no Brasil e no exterior.",
@@ -201,10 +203,12 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "d3497204-7f9b-4aaf-8910-5ae365108a3c",
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d",
-          "0c98b98e-4b08-4e90-b491-4b4e99a7da77"
+          "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
+          "self-employed-resume",
+          "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-10-07T18:00:15.791+00:00",
-        "updatedAt": "2026-11-12T17:25:06.740Z",
+        "updatedAt": "2026-11-16T18:42:40.106Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "As perguntas comportamentais em entrevistas de emprego avaliam resolução de conflitos, resiliência sob pressão e histórico de entregas. Estruture sua resposta aplicando o método STAR (Situação, Tarefa, Ação e Resultado), demonstrando competências práticas com métricas objetivas, aprendizados adquiridos e foco consistente em soluções que impactaram a empresa.",
@@ -276,10 +280,12 @@ export const BLOG_ARTICLES = [
         "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "noticia-entrevistas-video-ia-processos-seletivos"
+          "noticia-entrevistas-video-ia-processos-seletivos",
+          "older-worker-resume",
+          "general-services-resume"
         ],
         "publishedAt": "2026-10-05T11:50:48.262+00:00",
-        "updatedAt": "2026-11-12T17:24:56.540Z",
+        "updatedAt": "2026-11-16T18:42:40.789Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Os dados indicam que a IA não substitui empregos em massa, mas transforma funções: tarefas repetitivas são automatizadas enquanto cresce a demanda por habilidades digitais, socioemocionais e de supervisão de sistemas. A preparação exige requalificação contínua, domínio de ferramentas como ATS e Gupy e adaptação às exigências da CLT e do MTE.",
@@ -478,10 +484,12 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "alternativa-ao-canva-para-curriculo-ats",
           "ats-resume-basics",
-          "palavras-chave-mais-buscadas-para-curriculo-administrativo"
+          "palavras-chave-mais-buscadas-para-curriculo-administrativo",
+          "older-worker-resume",
+          "self-employed-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-11T20:14:29.412Z",
+        "updatedAt": "2026-11-16T18:42:39.402Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A melhor IA para fazer currículo depende da prioridade: o Claude 3.5 Sonnet oferece a redação mais natural e sem exageros para organizar conquistas profissionais; o ChatGPT (GPT-4o) destaca-se em analisar os requisitos da vaga; e o Google Gemini é ágil no cruzamento de dados com o mercado de trabalho. Para aprovação nos computadores de seleção das empresas (como Gupy e Workday), nunca use a IA para gerar o arquivo final: use-a para organizar suas ideias e monte o documento em editores tradicionais (como Google Docs ou Word) em formato limpo de coluna única.",
@@ -1533,10 +1541,12 @@ export const BLOG_ARTICLES = [
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
           "older-worker-resume",
           "noticia-entrevistas-video-ia-processos-seletivos",
-          "ats-resume-basics"
+          "ats-resume-basics",
+          "self-employed-resume",
+          "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-10-01T03:00:06.963+00:00",
-        "updatedAt": "2026-11-06T19:38:30.427Z",
+        "updatedAt": "2026-11-16T18:42:38.129Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para passar nos testes da Gupy, preencha o perfil com palavras-chave exatas da vaga, dados verificáveis (CNH, CLT, certificações), experiências com verbos de ação e métricas, e mantenha o perfil 100% completo — é isso que o ATS lê antes de liberar a etapa de testes.",
@@ -2958,8 +2968,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-servicos-gerais",
         "primaryTopicId": "curriculo-para-servicos-gerais",
         "status": "published",
-        "title": "Currículo para Serviços Gerais: 3 Modelos Prontos e Objetivo",
-        "seoTitle": "Currículo para Serviços Gerais: 3 Modelos Prontos e Objetivo",
+        "title": "Currículo para Serviços Gerais: 3 Modelos Prontos em PDF",
+        "seoTitle": "Currículo para Serviços Gerais: 3 Modelos Prontos em PDF",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JYwAAuHoSqQA/c6CWseV04E9v0XOMHKcNgLXeHVmB5r+mVlBQAAA",
@@ -2970,7 +2980,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cleaning_of_a_floor_in_company_Vietnam.jpg"
         },
-        "description": "Veja modelos prontos de currículo para serviços gerais e limpeza com frases de objetivo, rotinas reais e CBO oficial. Exemplos simples para copiar em PDF.",
+        "description": "Baixe 3 modelos prontos de currículo para serviços gerais e limpeza em PDF e Word. Veja frases de objetivo, CBO oficial 5143 e rotinas que passam no ATS.",
         "excerpt": "3 modelos prontos de currículo para serviços gerais com códigos CBO oficiais, exemplos de rotinas operacionais e guia prático para aprovação no ATS.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -3002,10 +3012,12 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [],
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
-          "ats-resume-basics"
+          "ats-resume-basics",
+          "older-worker-resume",
+          "self-employed-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-12T14:08:22.391Z",
+        "updatedAt": "2026-11-16T18:42:30.204Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais com a nomenclatura formal da CBO (MTE) e salve o documento em formato PDF em coluna única para garantir leitura imediata por quem está contratando.",
@@ -3120,10 +3132,12 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "ats-resume-basics",
           "send-resume-by-whatsapp",
-          "como-preencher-perfil-na-gupy-para-passar-nos-testes"
+          "como-preencher-perfil-na-gupy-para-passar-nos-testes",
+          "self-employed-resume",
+          "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-10T15:25:12.677Z",
+        "updatedAt": "2026-11-16T18:42:38.689Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para melhorar sua compatibilidade com a vaga na Gupy, mantenha o perfil completo, use o mesmo idioma da vaga, descreva experiências com ferramentas e resultados, prefira estrutura simples e revise o arquivo importado. A Gupy organiza perfis por compatibilidade, mas a decisão final continua com pessoas recrutadoras.",
@@ -3499,8 +3513,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-profissionais-acima-de-50-anos",
         "primaryTopicId": "curriculo-profissional",
         "status": "published",
-        "title": "Currículo 50+: Modelo Pronto para Vencer o Preconceito",
-        "seoTitle": "Currículo 50+: Modelo Pronto para Vencer o Preconceito",
+        "title": "Currículo 50+: Modelo Pronto de 1 Página para Baixar",
+        "seoTitle": "Currículo 50+: Modelo Pronto de 1 Página para Baixar",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQAAkABUB8JYwC7AEDrMm4eAD+Tm5w+K3KnH/CNuTACzoAxhf2diKfjNTDPX/sRo5iYb3jhh3MKAdCzI3y2s5NAOYOHSvw6aZNAAAA",
@@ -3511,7 +3525,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Job_interview.jpg"
         },
-        "description": "Aprenda a fazer um currículo para profissionais acima de 50 anos. Veja modelo funcional pronto, como colocar a idade e blindar seu CV contra filtros ATS.",
+        "description": "Aprenda a fazer um currículo para profissionais acima de 50 anos em 1 página. Baixe modelo pronto em Word e PDF blindado contra filtros e preconceito etário.",
         "excerpt": "Modelo pronto e guia prático de currículo para profissionais acima de 50 anos: formato funcional, blindagem contra etarismo em ATS e valorização da trajetória.",
         "category": "Profissionais 50+",
         "cluster": "profissionais-50-plus",
@@ -3549,10 +3563,11 @@ export const BLOG_ARTICLES = [
           "self-employed-resume",
           "long-experience-resume",
           "return-to-work-resume",
-          "career-gap-resume"
+          "career-gap-resume",
+          "general-services-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-11T15:42:40.877Z",
+        "updatedAt": "2026-11-16T18:42:33.120Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para profissionais acima de 50 anos deve focar nos últimos 10 a 15 anos de trajetória, destacando resultados práticos comprovados, facilidade de convivência e cursos recentes. Não coloque data de nascimento ou documentos por segurança, priorizando o que você sabe fazer hoje para garantir que seu currículo seja valorizado por quem está contratando.",
@@ -3929,10 +3944,11 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp",
           "administrative-assistant-resume",
           "ats-resume-basics",
-          "elderly-caregiver-resume"
+          "elderly-caregiver-resume",
+          "general-services-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T17:37:58.223Z",
+        "updatedAt": "2026-11-16T18:42:36.676Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de recepcionista fica mais claro quando mostra o contexto da recepção e os canais usados na rotina. Informe atendimento presencial, telefone ou WhatsApp, agenda, cadastro, documentos, sistemas, caixa e idiomas somente quando essas tarefas fizeram parte da sua experiência.",
@@ -4504,7 +4520,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Municipal_Market_of_S%C3%A3o_Paulo_city.jpg"
         },
-        "description": "Aprenda como colocar trabalho autônomo, bicos e experiência sem carteira assinada no currículo. Veja modelos com CBO, frases prontas e como passar no ATS.",
+        "description": "Aprenda como colocar trabalho autônomo, bicos e MEI no currículo com 5 modelos prontos. Veja frases com CBO oficial, rotinas reais e como passar no ATS.",
         "excerpt": "Aprenda a colocar trabalho autônomo, bicos e experiência sem carteira assinada no currículo com modelos práticos, códigos CBO e termos aceitos por sistemas ATS.",
         "category": "Experiência profissional",
         "cluster": "experiencia-informal-autonomo",
@@ -4540,10 +4556,12 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "career-gap-resume",
           "send-resume-by-whatsapp",
-          "return-to-work-resume"
+          "return-to-work-resume",
+          "older-worker-resume",
+          "general-services-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-11T15:18:32.789Z",
+        "updatedAt": "2026-11-16T18:42:31.132Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar trabalho autônomo, bicos e experiência sem carteira assinada no currículo, registre a atividade na seção de Experiência com a função real (ex: Prestador de Serviços, Diarista ou Eletricista Autônomo), indicando período e rotinas executadas. Detalhe volume de entregas, ferramentas dominadas e contatos para referências comerciais, demonstrando responsabilidade prática e transparência técnica sem simular vínculo CLT.",
@@ -4657,8 +4675,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-enviar-curriculo-pelo-whatsapp",
         "primaryTopicId": "como-enviar-curriculo-pelo-whatsapp",
         "status": "published",
-        "title": "Como Enviar Currículo pelo WhatsApp: 7 Textos Prontos em PDF",
-        "seoTitle": "Como Enviar Currículo pelo WhatsApp: 7 Textos Prontos em PDF",
+        "title": "Currículo por WhatsApp: 7 Mensagens Prontas para Copiar",
+        "seoTitle": "Currículo por WhatsApp: 7 Mensagens Prontas para Copiar",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABUB8JZwAAvwkSiog6gAA/szUwb6KmPfVnWCt7VD1nBQLur67RZXhQ33o71gGGuuLk9pvCDrm46d49XW3ziqgIAAA",
@@ -4669,7 +4687,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Whatsapp_texting.jpg"
         },
-        "description": "Copie 7 textos prontos e simples para enviar currículo por WhatsApp em PDF. Modelos curtos para celular, horários certos (8h às 18h) e mensagem educada.",
+        "description": "Copie 7 mensagens prontas para enviar currículo por WhatsApp em PDF. Modelos curtos para celular, horários certos e dicas para ter resposta rápida do RH.",
         "excerpt": "Guia prático com 7 modelos prontos de mensagens para enviar currículo pelo WhatsApp no celular, regras de horário comercial e envio seguro em PDF.",
         "category": "Formatação e legibilidade",
         "cluster": "formatacao-legibilidade",
@@ -4705,10 +4723,11 @@ export const BLOG_ARTICLES = [
           "self-employed-resume",
           "ats-resume-basics",
           "general-services-resume",
-          "describe-actual-job-duties"
+          "describe-actual-job-duties",
+          "general-services-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-12T14:08:10.064Z",
+        "updatedAt": "2026-11-16T18:42:29.018Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",
@@ -4878,10 +4897,12 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [],
         "relatedArticleIds": [
           "career-change-resume",
-          "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats"
+          "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
+          "older-worker-resume",
+          "self-employed-resume"
         ],
         "publishedAt": "2026-10-01T03:00:16.497+00:00",
-        "updatedAt": "2026-11-06T19:38:38.295Z",
+        "updatedAt": "2026-11-16T18:42:36.122Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A transição de carreira aos 40 anos funciona em 7 passos: diagnóstico de habilidades transferíveis, validação de mercado, planejamento financeiro de 6 a 12 meses, requalificação direcionada, currículo otimizado para ATS (Gupy, Kenoby, Catho), rede de contatos profissionais estratégico no LinkedIn e candidatura em vagas-ponte. O segredo é migrar competências, não começar do zero.",

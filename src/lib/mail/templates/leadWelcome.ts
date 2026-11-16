@@ -13,7 +13,7 @@ export interface LeadWelcomeResumeKitInput {
 }
 
 export const LEAD_WELCOME_RESUME_KIT_SUBJECT =
-  "Seu Modelo de Currículo Profissional (Padrão Harvard) chegou";
+  "Seu Modelo de Currículo Simples de 1 Página para Celular chegou";
 
 export function buildLeadWelcomeResumeKitHtml(
   input: LeadWelcomeResumeKitInput
@@ -31,7 +31,7 @@ export function buildLeadWelcomeResumeKitHtml(
     </h2>
 
     <p style="font-size: 15px; color: #334155; margin: 0 0 16px 0; line-height: 1.6;">
-      Aqui está o <strong>Modelo de Currículo Profissional Padrão Harvard</strong> que você solicitou. Ele é limpo, direto ao ponto e otimizado para sistemas de triagem ATS (como Gupy, Kenoby e Workable), valorizando seu perfil.
+      Aqui está o <strong>Modelo de Currículo Simples de 1 Página para Celular</strong> que você solicitou. Ele é limpo, direto ao ponto e otimizado para sistemas de triagem ATS (como Gupy, Kenoby e Workable), valorizando seu perfil.
     </p>
 
     <div style="margin: 28px 0 20px 0; text-align: center;">
@@ -89,7 +89,7 @@ export function buildLeadWelcomeResumeKitText(
 
   const lines = [
     `${greeting}\n`,
-    "Aqui está o Modelo de Currículo Profissional Padrão Harvard que você solicitou.\n",
+    "Aqui está o Modelo de Currículo Simples de 1 Página para Celular que você solicitou.\n",
     `📥 Baixar Modelo em Word (.docx):\n${docxUrl}\n`,
     `Visualizar em PDF:\n${pdfUrl}\n`,
     "--------------------------------------------------",

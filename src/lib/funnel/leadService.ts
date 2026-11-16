@@ -136,7 +136,7 @@ export function buildDefaultWhatsAppLink(lead: {
     process.env.NEXT_PUBLIC_APPLIN_WHATSAPP_SUPPORT_PHONE ?? "558796561296";
   const supportPhone = rawSupportPhone.replace(/\D/g, "");
   const greeting = lead.name?.trim() ? `Olá! Sou ${lead.name.trim()}.` : "Olá!";
-  const text = `${greeting} Me cadastrei na Applin para receber o Modelo de Currículo Profissional Padrão Harvard e gostaria de tirar dúvidas sobre meu currículo.`;
+  const text = `${greeting} Me cadastrei na Applin para receber o Modelo de Currículo de 1 Página para Celular e gostaria de tirar dúvidas sobre meu currículo.`;
 
   return `https://wa.me/${supportPhone}?text=${encodeURIComponent(text)}`;
 }

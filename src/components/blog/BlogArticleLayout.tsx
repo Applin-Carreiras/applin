@@ -26,7 +26,6 @@ import BlogTopicTags from "@/components/blog/BlogTopicTags";
 import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBox";
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
 import { getBlogHubForCluster } from "@/lib/editorial/hubs";
-import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import MostReadArticlesSection, { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
 import type { ArticleComment } from "@/lib/editorial/comments";
@@ -384,12 +383,6 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               </Link>
             </section>
           )}
-
-          <LeadCaptureCard
-            variant={post.type === "news" ? "quick_alert" : "resume_kit"}
-            sourceSlug={post.slug}
-            sourceCategory={breadcrumb.label}
-          />
 
           <MostReadArticlesSection currentSlug={post.slug} locale={post.locale} mostReadSlugs={mostReadSlugs} />
 
