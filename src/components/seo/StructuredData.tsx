@@ -15,11 +15,11 @@ function toAbsoluteUrl(pathOrUrl?: string): string | undefined {
 const applinSocialProfiles = [
   "https://www.instagram.com/applin.ia/",
   "https://www.tiktok.com/@applin.ia",
-  "https://www.youtube.com/@applin_ia",
+  "https://www.youtube.com/@applin_carreiras",
   "https://www.facebook.com/applin.ia/",
 ] as const;
 
-const SITE_NAME = "Applin — Portal de Carreira e Empregabilidade";
+const SITE_NAME = "Applin Carreiras — Portal de Carreira e Empregabilidade";
 const SITE_DESCRIPTION = "Conteúdo editorial sobre currículo, carreira, emprego e empregabilidade.";
 
 interface StructuredDataProps {
@@ -35,7 +35,8 @@ function buildApplinOrganization() {
   return {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
-    name: "Applin",
+    name: "Applin Carreiras",
+    alternateName: ["Applin", "Portal Applin"],
     url: SITE_URL,
     description: SITE_DESCRIPTION,
     publishingPrinciples: `${SITE_URL}/politica-editorial`,
@@ -296,7 +297,7 @@ export function buildInstitutionalHomeStructuredData(
       "@type": "WebPage",
       "@id": `${SITE_URL}/#webpage`,
       url: `${SITE_URL}/`,
-      name: "Applin — Guias Práticos de Currículo e Emprego",
+      name: "Applin Carreiras — Guias Práticos de Currículo e Emprego",
       description:
         "Modelos práticos de currículo, mensagens para WhatsApp e orientações para profissionais maduros, autônomos e ofícios essenciais.",
       isPartOf: { "@id": `${SITE_URL}/#website` },
@@ -340,10 +341,10 @@ function buildDefaultImageObject(caption: string, url = `${SITE_URL}/opengraph-i
     width: 1200,
     height: 630,
     caption,
-    creditText: "Applin",
+    creditText: "Applin Carreiras",
     creator: {
       "@type": "Organization",
-      name: "Applin",
+      name: "Applin Carreiras",
       url: SITE_URL,
     },
     copyrightHolder: {
@@ -370,7 +371,7 @@ function buildArticleImageObject(post: BlogPost): Record<string, unknown> {
       ? media.photographer
       : media.provider
         ? media.provider
-        : "Applin";
+        : "Applin Carreiras";
 
   const license = media.sourcePageUrl || `${SITE_URL}/politica-editorial`;
   const acquireLicensePage = media.sourcePageUrl || `${SITE_URL}/politica-editorial`;
@@ -382,7 +383,7 @@ function buildArticleImageObject(post: BlogPost): Record<string, unknown> {
       }
     : {
         "@type": "Organization",
-        name: media.provider || "Applin",
+        name: media.provider || "Applin Carreiras",
         url: SITE_URL,
       };
 
@@ -447,7 +448,7 @@ export function buildBlogPostingStructuredData(
     creativeWorkStatus: post.status === "published" ? "Published" : "Draft",
     ...(post.category ? { articleSection: post.category } : {}),
     ...(post.tags && post.tags.length > 0 ? { keywords: post.tags.join(", ") } : {}),
-    ...(isNews && post.factDate ? { dateline: `${post.factDate} — Redação Applin` } : {}),
+    ...(isNews && post.factDate ? { dateline: `${post.factDate} — Redação Applin Carreiras` } : {}),
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", ".hero-answer", "article > p:first-of-type"],
@@ -506,7 +507,7 @@ export function buildBlogPostingStructuredData(
         author: comment.isEditorial
           ? {
               "@type": "Organization",
-              name: "Equipe Editorial Applin",
+              name: "Equipe Editorial Applin Carreiras",
               url: SITE_URL,
             }
           : {

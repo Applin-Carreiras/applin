@@ -16,7 +16,7 @@ describe("UserMenuButton (Passo 3 - Exibição de Perfil e Localização)", () =
     );
 
     expect(html).toContain("Entrar ou Cadastrar");
-    expect(html).toContain('aria-label="Entrar ou criar conta no Applin"');
+    expect(html).toContain('aria-label="Entrar ou criar conta no Applin Carreiras"');
   });
 
   it("renderiza avatar com iniciais e primeiro nome quando o usuário estiver logado", () => {

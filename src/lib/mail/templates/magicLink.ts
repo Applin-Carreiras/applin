@@ -11,11 +11,11 @@ export interface MagicLinkEmailInput {
   code?: string;
 }
 
-export const MAGIC_LINK_EMAIL_SUBJECT = "Seu link seguro de acesso ao Applin (sem senha)";
+export const MAGIC_LINK_EMAIL_SUBJECT = "Seu link seguro de acesso ao Applin Carreiras (sem senha)";
 
 export function getMagicLinkEmailSubject(code?: string): string {
   if (code) {
-    return `${code} é o seu código de acesso ao Applin`;
+    return `${code} é o seu código de acesso ao Applin Carreiras`;
   }
   return MAGIC_LINK_EMAIL_SUBJECT;
 }
@@ -35,7 +35,7 @@ export function buildMagicLinkEmailHtml(input: MagicLinkEmailInput): string {
         ${escapeHtml(input.code)}
       </div>
       <p style="font-size: 13px; color: #64748b; margin: 8px 0 0 0;">
-        Digite este código na página aberta do Applin ou clique no botão direto abaixo:
+        Digite este código na página aberta do Applin Carreiras ou clique no botão direto abaixo:
       </p>
     </div>
     `
@@ -53,7 +53,7 @@ export function buildMagicLinkEmailHtml(input: MagicLinkEmailInput): string {
     ${codeBox}
 
     <div style="margin: 28px 0 24px 0; text-align: center;">
-      ${buildBrandedCta(input.magicLinkUrl, "🔐 Entrar no Applin com 1 clique")}
+      ${buildBrandedCta(input.magicLinkUrl, "🔐 Entrar no Applin Carreiras com 1 clique")}
     </div>
 
     <p style="font-size: 13px; color: #64748b; line-height: 1.6; margin: 0 0 16px 0;">
@@ -73,8 +73,8 @@ export function buildMagicLinkEmailHtml(input: MagicLinkEmailInput): string {
 
   return buildMasterLayoutHtml({
     preheader: input.code
-      ? `Seu código de acesso é ${input.code}. Toque para entrar no Applin.`
-      : "Toque para acessar sua conta gratuita no Applin com segurança.",
+      ? `Seu código de acesso é ${input.code}. Toque para entrar no Applin Carreiras.`
+      : "Toque para acessar sua conta gratuita no Applin Carreiras com segurança.",
     bodyContent,
     footerExplanation: `Você recebeu este e-mail porque solicitou acesso com link seguro no portal ${DEFAULT_BRAND_NAME}.`,
     layoutMode: "BRANDED_TRANSACTIONAL",
@@ -101,7 +101,7 @@ Este link e código são válidos por 15 minutos e só podem ser utilizados uma 
 Se você não solicitou este acesso, ignore esta mensagem com tranquilidade.
 
 Atenciosamente,
-Equipe Editorial Applin
+Equipe Editorial Applin Carreiras
 ${DEFAULT_WEBSITE_URL}
 `;
 }

@@ -11,7 +11,7 @@
     "pricing": "Editorial",
     "ctaMobile": "Explorar Guias",
     "testimonials": "Depoimentos",
-    "homeLabel": "Applin — Página inicial",
+    "homeLabel": "Applin Carreiras — Página inicial",
     "accountActions": "Navegação principal",
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu",
@@ -29,7 +29,7 @@
     "ctaBtn": "Explorar acervo de guias e modelos",
     "noCreditCard": "Acesso livre · 100% gratuito · Sem cadastro obrigatório",
     "tagline": "Conteúdo editorial independente para trabalhadores maduros, autônomos e ofícios essenciais.",
-    "rights": "© 2026 Applin. Todos os direitos reservados.",
+    "rights": "© 2026 Applin Carreiras. Todos os direitos reservados.",
     "refund": "Portal editorial · Suporte via e-mail",
     "product": "Editorial",
     "createResume": "Modelos de Currículo",
@@ -57,24 +57,24 @@
     "canvasLink": "Contato com a Redação",
     "faq": [
       {
-        "question": "O que é o Applin e qual o objetivo do portal?",
-        "answer": "O Applin é um portal editorial independente focado em empregabilidade, guias práticos de carreira e tutoriais de formatação de currículo para sistemas de triagem automática (ATS, como Gupy, Kenoby e Workable)."
+        "question": "O que é o Applin Carreiras e qual o objetivo do portal?",
+        "answer": "O Applin Carreiras é um portal editorial independente focado em empregabilidade, guias práticos de carreira e tutoriais de formatação de currículo para sistemas de triagem automática (ATS, como Gupy, Kenoby e Workable)."
       },
       {
-        "question": "Os modelos e guias de currículo disponíveis no Applin são gratuitos?",
+        "question": "Os modelos e guias de currículo disponíveis no Applin Carreiras são gratuitos?",
         "answer": "Sim. Todos os nossos guias, modelos estruturados e orientações de formatação são disponibilizados gratuitamente para leitura e consulta de candidatos e profissionais."
       },
       {
-        "question": "O Applin cobra pelo download de currículos, PDFs ou modelos? Há planos pagos?",
-        "answer": "Não. O Applin é um portal editorial 100% gratuito. Não cobramos taxas, não comercializamos planos nem cobramos por downloads de arquivos (não há cobrança de R$ 19 nem venda de assinaturas). Todo o acervo está disponível de forma livre e gratuita para leitura e consulta."
+        "question": "O Applin Carreiras cobra pelo download de currículos, PDFs ou modelos? Há planos pagos?",
+        "answer": "Não. O Applin Carreiras é um portal editorial 100% gratuito. Não cobramos taxas, não comercializamos planos nem cobramos por downloads de arquivos (não há cobrança de R$ 19 nem venda de assinaturas). Todo o acervo está disponível de forma livre e gratuita para leitura e consulta."
       },
       {
         "question": "O que são sistemas ATS e por que devo formatar meu currículo para eles?",
         "answer": "ATS (Applicant Tracking System) são softwares utilizados por empresas e plataformas de recrutamento para filtrar e classificar currículos automaticamente antes da leitura humana. Um currículo formatado para ATS utiliza tipografia legível, seções padrão e termos alinhados aos requisitos da vaga, evitando que seja descartado por erros de leitura de robôs."
       },
       {
-        "question": "O Applin comercializa serviços de consultoria ou elaboração de currículos?",
-        "answer": "Não. O Applin opera exclusivamente como portal de conteúdo editorial educativo. Não comercializamos serviços de consultoria individual, revisão paga nem cobramos por modelos."
+        "question": "O Applin Carreiras comercializa serviços de consultoria ou elaboração de currículos?",
+        "answer": "Não. O Applin Carreiras opera exclusivamente como portal de conteúdo editorial educativo. Não comercializamos serviços de consultoria individual, revisão paga nem cobramos por modelos."
       },
       {
         "question": "Como posso sugerir uma pauta ou reportar uma correção em um artigo?",

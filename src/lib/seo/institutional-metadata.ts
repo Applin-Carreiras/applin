@@ -9,7 +9,7 @@ const ogImage = {
   url: "https://applin.com.br/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Applin — Guias Práticos de Currículo e Emprego",
+  alt: "Applin Carreiras — Guias Práticos de Currículo e Emprego",
 };
 
 interface InstitutionalContent {
@@ -21,10 +21,10 @@ interface InstitutionalContent {
 const INSTITUTIONAL_METADATA_MAP: Record<string, Record<string, InstitutionalContent>> = {
   home: {
     pt: {
-      title: "Applin — Guias Práticos de Currículo e Emprego",
+      title: "Applin Carreiras — Guias Práticos de Currículo e Emprego",
       description:
         "Modelos práticos de currículo, mensagens para WhatsApp e orientações para profissionais maduros, autônomos e ofícios essenciais.",
-      keywords: ["guias de currículo", "currículo ats", "mercado de trabalho", "modelos de currículo", "applin"],
+      keywords: ["guias de currículo", "currículo ats", "mercado de trabalho", "modelos de currículo", "applin", "applin carreiras"],
     },
   },
   ajuda: {
@@ -85,7 +85,7 @@ export function buildInstitutionalMetadata(routeId: InstitutionalRouteId, locale
       description: content.description,
       url: canonicalUrl,
       type: "website",
-      siteName: "Applin",
+      siteName: "Applin Carreiras",
       locale: "pt_BR",
       images: [ogImage],
     },

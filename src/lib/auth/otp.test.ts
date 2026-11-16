@@ -100,7 +100,7 @@ describe("OTP (One-Time Password) - Autenticação por Código Numérico de 6 D�
     const callArgs = sendMailSpy.mock.calls[0][0];
     expect(callArgs.to).toBe("leitor.notificacao@applin.com.br");
     // O assunto deve conter o código para aparecer nas notificações do celular
-    expect(callArgs.subject).toMatch(/\d{6}.*Applin/);
+    expect(callArgs.subject).toMatch(/\d{6}.*Applin Carreiras/);
     expect(callArgs.html).toContain("Seu código de acesso:");
     expect(callArgs.text).toContain("Seu código de acesso é:");
   });

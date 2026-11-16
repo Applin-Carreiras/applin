@@ -55,14 +55,14 @@ export async function GET(request: Request): Promise<NextResponse> {
     let latestDate = new Date(0);
 
     const feed = new Feed({
-      title: "Blog Applin",
+      title: "Blog Applin Carreiras",
       description:
-        "Guias práticos sobre currículo ATS, otimização com IA e carreira",
+        "Guias práticos sobre currículo ATS, mercado de trabalho e carreira",
       id: `${SITE_URL}/blog`,
       link: `${SITE_URL}/blog`,
       language: "pt-BR",
       favicon: `${SITE_URL}/favicon.ico`,
-      copyright: `Todos os direitos reservados ${now.getFullYear()}, Applin`,
+      copyright: `Todos os direitos reservados ${now.getFullYear()}, Applin Carreiras`,
       updated: now,
       generator: "Applin Editorial Engine",
       feed: `${SITE_URL}/feed.xml`,

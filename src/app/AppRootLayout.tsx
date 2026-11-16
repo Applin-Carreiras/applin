@@ -8,19 +8,19 @@ import type { RouteHtmlLang } from "@/lib/seo/route-locale";
 
 const geistSans = Geist({ variable: "--font-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const defaultOgImage = { url: "https://applin.com.br/opengraph-image", width: 1200, height: 630, alt: "Applin — Guias Práticos de Currículo e Emprego" };
+const defaultOgImage = { url: "https://applin.com.br/opengraph-image", width: 1200, height: 630, alt: "Applin Carreiras — Guias Práticos de Currículo e Emprego" };
 
 export const defaultMetadata: Metadata = {
   metadataBase: new URL("https://applin.com.br"),
-  title: "Applin — Guias Práticos de Currículo e Emprego",
+  title: "Applin Carreiras — Guias Práticos de Currículo e Emprego",
   description: "Portal editorial com guias práticos de carreira, modelos de currículo para sistemas ATS, orientações para profissionais maduros, autônomos e mercado de trabalho.",
   alternates: {
     types: {
       "application/rss+xml": "https://applin.com.br/feed.xml",
     },
   },
-  openGraph: { title: "Applin — Guias Práticos de Currículo e Emprego", description: "Portal editorial com guias práticos de carreira, modelos de currículo para sistemas ATS e orientações profissionais.", url: "https://applin.com.br/", type: "website", siteName: "Applin", locale: "pt_BR", images: [defaultOgImage] },
-  twitter: { card: "summary_large_image", title: "Applin — Guias Práticos de Currículo e Emprego", description: "Portal editorial com guias práticos de carreira, modelos de currículo para sistemas ATS e orientações profissionais.", images: [defaultOgImage] },
+  openGraph: { title: "Applin Carreiras — Guias Práticos de Currículo e Emprego", description: "Portal editorial com guias práticos de carreira, modelos de currículo para sistemas ATS e orientações profissionais.", url: "https://applin.com.br/", type: "website", siteName: "Applin Carreiras", locale: "pt_BR", images: [defaultOgImage] },
+  twitter: { card: "summary_large_image", title: "Applin Carreiras — Guias Práticos de Currículo e Emprego", description: "Portal editorial com guias práticos de carreira, modelos de currículo para sistemas ATS e orientações profissionais.", images: [defaultOgImage] },
   verification: {
     other: {
       "msvalidate.01": "4BDACA152F36BE52B03A2483FF157688",

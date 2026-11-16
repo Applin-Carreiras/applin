@@ -25,7 +25,7 @@ describe("🛡️ RSS Feed 2.0 Hardening & W3C Integrity", () => {
     expect(xml).toMatch(/^<\?xml version="1.0" encoding="utf-8"\?>/);
     expect(xml).toContain('<rss version="2.0"');
     expect(xml).toContain("<channel>");
-    expect(xml).toContain("<title>Blog Applin</title>");
+    expect(xml).toContain("<title>Blog Applin Carreiras</title>");
     expect(xml).toContain("<link>https://applin.com.br/blog</link>");
     expect(xml).toContain("<language>pt-BR</language>");
     expect(xml).toContain('atom:link href="https://applin.com.br/feed.xml" rel="self" type="application/rss+xml"');

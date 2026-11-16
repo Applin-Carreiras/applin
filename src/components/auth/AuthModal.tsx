@@ -454,7 +454,7 @@ export default function AuthModal({
 
   const title =
     customTitle ??
-    (activeTab === "register" ? "Crie sua conta no Applin" : "Acesse sua conta no Applin");
+    (activeTab === "register" ? "Crie sua conta no Applin Carreiras" : "Acesse sua conta no Applin Carreiras");
 
   const description =
     customDescription ??
@@ -498,7 +498,7 @@ export default function AuthModal({
                 id="auth-modal-title"
                 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50"
               >
-                Complete seu perfil no Applin
+                Complete seu perfil no Applin Carreiras
               </h2>
               <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 Personalizamos tabelas salariais (CBO/MTE) e oportunidades de carreira de acordo com seu estado.
@@ -810,8 +810,8 @@ export default function AuthModal({
                   onClick={handleFallbackSignIn}
                   aria-label={
                     activeTab === "register"
-                      ? "Cadastrar com o Google no Applin"
-                      : "Entrar com o Google no Applin"
+                      ? "Cadastrar com o Google no Applin Carreiras"
+                      : "Entrar com o Google no Applin Carreiras"
                   }
                   className="w-full inline-flex min-h-[48px] items-center justify-center gap-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-5 py-3 text-base font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-750 transition-colors shadow-2xs cursor-pointer focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100"
                 >
@@ -928,7 +928,7 @@ export default function AuthModal({
               </div>
 
               <p className="text-center text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed px-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
-                Ao continuar, você concorda com os Termos de Uso e Política de Privacidade do Applin.
+                Ao continuar, você concorda com os Termos de Uso e Política de Privacidade do Applin Carreiras.
               </p>
             </div>
           </>

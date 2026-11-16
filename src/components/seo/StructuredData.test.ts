@@ -348,7 +348,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(newsArticle).toBeDefined();
       expect(newsArticle!.headline).toBe(newsPost.title);
       expect(newsArticle!.isAccessibleForFree).toBe(true);
-      expect(newsArticle!.dateline).toBe("2026-09-28 — Redação Applin");
+      expect(newsArticle!.dateline).toBe("2026-09-28 — Redação Applin Carreiras");
       expect(newsArticle!.citation).toBeDefined();
       expect(newsArticle!.citation?.[0].name).toBe("Ministério do Trabalho e Emprego");
       expect(newsArticle!.citation?.[0].publisher).toBe("Governo Federal");
@@ -388,10 +388,10 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(image["@type"]).toBe("ImageObject");
       expect(image.width).toBe(1200);
       expect(image.height).toBe(630);
-      expect(image.creditText).toBe("Applin");
+      expect(image.creditText).toBe("Applin Carreiras");
       expect(image.creator).toEqual({
         "@type": "Organization",
-        name: "Applin",
+        name: "Applin Carreiras",
         url: "https://applin.com.br",
       });
       expect(image.license).toBe("https://applin.com.br/termos");
@@ -440,7 +440,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
 
       const org = graph.find((n) => n["@type"] === "Organization");
       expect(org).toBeDefined();
-      expect(org?.name).toBe("Applin");
+      expect(org?.name).toBe("Applin Carreiras");
       expect(org?.url).toBe("https://applin.com.br");
 
       const website = graph.find((n) => n["@type"] === "WebSite");
@@ -452,7 +452,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       const webpage = graph.find((n) => n["@type"] === "WebPage");
       expect(webpage).toBeDefined();
       expect(webpage?.url).toBe("https://applin.com.br/");
-      expect(webpage?.name).toBe("Applin — Guias Práticos de Currículo e Emprego");
+      expect(webpage?.name).toBe("Applin Carreiras — Guias Práticos de Currículo e Emprego");
     });
 
     it("generates institutional home structured data with FAQPage when FAQs are provided", () => {
@@ -531,7 +531,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(comments?.[1].upvoteCount).toBeUndefined();
       expect(comments?.[1].author).toEqual({
         "@type": "Organization",
-        name: "Equipe Editorial Applin",
+        name: "Equipe Editorial Applin Carreiras",
         url: "https://applin.com.br",
       });
     });

@@ -72,7 +72,7 @@ export function buildLeadWelcomeResumeKitHtml(
       "Seu modelo de currículo em Word e PDF está pronto para download imediato.",
     bodyContent,
     footerExplanation:
-      "Você recebeu este e-mail porque solicitou o modelo de currículo gratuito no portal Applin.",
+      "Você recebeu este e-mail porque solicitou o modelo de currículo gratuito no portal Applin Carreiras.",
     unsubscribeUrl: input.unsubscribeUrl,
   });
 }

@@ -8,7 +8,7 @@ import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/re
 
 export const revalidate = 3600;
 
-const title = "Applin — Guias Práticos de Currículo e Emprego";
+const title = "Applin Carreiras — Guias Práticos de Currículo e Emprego";
 const description =
   "Modelos práticos de currículo, mensagens para WhatsApp e orientações para profissionais maduros, autônomos e ofícios essenciais.";
 
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     description,
     url: "https://applin.com.br/",
     type: "website",
-    siteName: "Applin",
+    siteName: "Applin Carreiras",
     locale: "pt_BR",
     images: [{ url: "https://applin.com.br/opengraph-image", width: 1200, height: 630, alt: title }],
   },

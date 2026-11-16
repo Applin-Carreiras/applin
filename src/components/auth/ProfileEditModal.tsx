@@ -243,7 +243,7 @@ export default function ProfileEditModal({ isOpen, onClose }: ProfileEditModalPr
           <div className="rounded-xl bg-zinc-50 dark:bg-zinc-950/60 p-3 border border-zinc-200/80 dark:border-zinc-800 flex items-start gap-2.5 text-xs text-zinc-600 dark:text-zinc-400">
             <MapPin className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
-              Sua localização ajuda o Applin a destacar tabelas salariais de convenções coletivas e oportunidades do seu estado.
+              Sua localização ajuda o Applin Carreiras a destacar tabelas salariais de convenções coletivas e oportunidades do seu estado.
             </span>
           </div>
 

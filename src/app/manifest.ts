@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Applin - Otimização Profissional de Currículos e Carreira",
-    short_name: "Applin",
-    description: "Plataforma de otimização de currículos com inteligência artificial para aprovação em sistemas ATS.",
+    name: "Applin Carreiras — Guias Práticos de Currículo e Emprego",
+    short_name: "Applin Carreiras",
+    description: "Portal editorial com guias práticos de carreira, modelos de currículo para sistemas ATS e direitos trabalhistas.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

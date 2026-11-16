@@ -329,7 +329,7 @@ export function buildBlogArticleMetadata(post: BlogPost): Metadata {
       description: post.description,
       url: getAbsoluteBlogPostUrl(post),
       type: "article",
-      siteName: "Applin",
+      siteName: "Applin Carreiras",
       locale: getBlogOpenGraphLocale(post.locale),
       ...(published && post.publishedAt
         ? { publishedTime: post.publishedAt }

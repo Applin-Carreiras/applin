@@ -102,7 +102,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
     { icon: FacebookIcon, href: "https://www.facebook.com/applin.ia/", label: "Facebook" },
     { icon: LinkedinIcon, href: "https://www.linkedin.com/in/genildoburgos/", label: "LinkedIn" },
     { icon: TikTokIcon, href: "https://www.tiktok.com/@applin.ia", label: "TikTok" },
-    { icon: YoutubeIcon, href: "https://www.youtube.com/@applin_ia", label: "YouTube" },
+    { icon: YoutubeIcon, href: "https://www.youtube.com/@applin_carreiras", label: "YouTube" },
   ];
 
   return (
@@ -113,7 +113,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
           {/* Brand & Editorial Mission Column */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-5">
             <div className="space-y-4">
-              <Link href="/" aria-label="Applin - Página inicial" className="inline-flex items-center">
+              <Link href="/" aria-label="Applin Carreiras - Página inicial" className="inline-flex items-center">
                 <Logo
                   variant="applin"
                   locale={routeLocale}
@@ -125,14 +125,14 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
                 className="text-sm leading-relaxed max-w-sm sm:max-w-md font-normal"
                 style={{ color: COLORS.footerMuted }}
               >
-                O portal editorial e blog da Applin é mantido pela <strong>Applin</strong>, publicação independente dedicada à análise de carreira, empregabilidade e formatação de currículo para sistemas de triagem automatizada (ATS).
+                O portal editorial e blog do Applin Carreiras é mantido pelo <strong>Applin Carreiras</strong>, publicação independente dedicada à análise de carreira, empregabilidade e formatação de currículo para sistemas de triagem automatizada (ATS).
               </p>
             </div>
 
             {/* Social Icons with accessible touch targets (>=44px) */}
             <div className="pt-2">
               <p className="text-xs font-semibold uppercase tracking-wider mb-2.5 text-white/70">
-                Acompanhe o Applin
+                Acompanhe o Applin Carreiras
               </p>
               <div className="flex items-center gap-1.5 -ml-2">
                 {socialLinks.map(({ icon: Icon, href, label }) => (

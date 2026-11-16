@@ -16,7 +16,7 @@ describe("AuthModal - Fluxo Progressivo em Etapas (WCAG AAA & IHC)", () => {
     );
 
     // Cabeçalho e Benefícios
-    expect(html).toContain("Crie sua conta no Applin");
+    expect(html).toContain("Crie sua conta no Applin Carreiras");
     expect(html).toContain("Criar conta grátis");
     expect(html).toContain("Já tenho conta");
 
@@ -39,7 +39,7 @@ describe("AuthModal - Fluxo Progressivo em Etapas (WCAG AAA & IHC)", () => {
       <AuthModal isOpen={true} onClose={() => {}} initialTab="login" />
     );
 
-    expect(html).toContain("Acesse sua conta no Applin");
+    expect(html).toContain("Acesse sua conta no Applin Carreiras");
     expect(html).toContain("Seu e-mail de acesso");
     expect(html).toContain('id="auth-email"');
 
