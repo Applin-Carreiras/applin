@@ -19,7 +19,7 @@ const applinSocialProfiles = [
   "https://www.facebook.com/applin.ia/",
 ] as const;
 
-const SITE_NAME = "Applin Carreiras — Portal de Carreira e Empregabilidade";
+const SITE_NAME = "Applin Carreiras";
 const SITE_DESCRIPTION = "Conteúdo editorial sobre currículo, carreira, emprego e empregabilidade.";
 
 interface StructuredDataProps {
@@ -70,6 +70,7 @@ function buildApplinWebSite() {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     name: SITE_NAME,
+    alternateName: ["Applin", "Portal Applin"],
     url: SITE_URL,
     description: SITE_DESCRIPTION,
     publisher: {

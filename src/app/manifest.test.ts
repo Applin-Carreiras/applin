@@ -6,7 +6,7 @@ describe("PWA Web App Manifest (manifest.ts)", () => {
     const data = manifest();
 
     expect(data.name).toContain("Applin Carreiras");
-    expect(data.short_name).toBe("Applin Carreiras");
+    expect(data.short_name).toBe("Applin");
     expect(data.start_url).toBe("/");
     expect(data.display).toBe("standalone");
     expect(data.background_color).toBe("#ffffff");

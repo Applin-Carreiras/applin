@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Applin Carreiras — Guias Práticos de Currículo e Emprego",
-    short_name: "Applin Carreiras",
+    short_name: "Applin",
     description: "Portal editorial com guias práticos de carreira, modelos de currículo para sistemas ATS e direitos trabalhistas.",
     start_url: "/",
     display: "standalone",

@@ -441,10 +441,13 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       const org = graph.find((n) => n["@type"] === "Organization");
       expect(org).toBeDefined();
       expect(org?.name).toBe("Applin Carreiras");
+      expect(org?.alternateName).toEqual(["Applin", "Portal Applin"]);
       expect(org?.url).toBe("https://applin.com.br");
 
       const website = graph.find((n) => n["@type"] === "WebSite");
       expect(website).toBeDefined();
+      expect(website?.name).toBe("Applin Carreiras");
+      expect(website?.alternateName).toEqual(["Applin", "Portal Applin"]);
 
       const app = graph.find((n) => n["@type"] === "SoftwareApplication");
       expect(app).toBeUndefined();

@@ -29,7 +29,7 @@
     "ctaBtn": "Explorar acervo de guias e modelos",
     "noCreditCard": "Acesso livre · 100% gratuito · Sem cadastro obrigatório",
     "tagline": "Conteúdo editorial independente para trabalhadores maduros, autônomos e ofícios essenciais.",
-    "rights": "© 2026 Applin Carreiras. Todos os direitos reservados.",
+    "rights": "© {{ year }} Applin Carreiras. Todos os direitos reservados.",
     "refund": "Portal editorial · Suporte via e-mail",
     "product": "Editorial",
     "createResume": "Modelos de Currículo",

@@ -7,7 +7,7 @@ describe("useSafeTranslation", () => {
 
     expect(t("header.closeMenu")).toBe("Fechar menu");
     expect(t("header.openMenu")).toBe("Abrir menu");
-    expect(t("footer.rights")).toBe("© 2026 Applin Carreiras. Todos os direitos reservados.");
+    expect(t("footer.rights", { year: 2026 })).toBe("© 2026 Applin Carreiras. Todos os direitos reservados.");
     expect(t("ajuda.title")).toBe("Central de Ajuda");
     expect(t("termos.title")).toBe("Termos de Uso");
     expect(t("privacidade.title")).toBe("Política de Privacidade");

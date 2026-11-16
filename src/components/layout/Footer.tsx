@@ -205,7 +205,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 pb-24 sm:pb-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
             <p className="text-xs" style={{ color: COLORS.footerMuted }}>
-              {t("footer.rights")}
+              {t("footer.rights", { year: new Date().getFullYear() })}
             </p>
 
             <div className="flex flex-wrap justify-center gap-4 text-xs" style={{ color: COLORS.footerMuted }}>
