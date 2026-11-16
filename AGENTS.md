@@ -15,6 +15,29 @@ O Applin passou por um pivot estratégico definitivo de consolidação como **Po
   - **Zero Preços em Schema.org:** Proibido reintroduzir nós de `SoftwareApplication` com `AggregateOffer` ou campos de preços. Toda a marcação estruturada reflete entidades editoriais (`WebPage`, `WebSite`, `Organization`, `BlogPosting`, `NewsArticle`).
   - **Rotas Legadas Aposentadas com 301 Permanente:** `/servicos`, `/servicos/:path*`, `/reembolso`, `/noticias` e `/noticias/:slug*` possuem redirecionamento permanente 301 em `next.config.ts` e `src/lib/seo/redirects.ts`.
 
+## Identidade Visual, Tipografia & Branding (Applin Carreiras 2.0)
+
+O Applin opera sob a identidade visual e posicionamento de **Revista Editorial Brasileira Contemporânea, Acolhedora e Especializada em Trabalho e Empregabilidade**:
+- **O que a Identidade É:** Uma publicação acolhedora, humana e com alta autoridade visual (equilíbrio entre sobriedade institucional e proximidade com o trabalhador 45+ e ofícios essenciais).
+- **O que a Identidade NÃO É:** Proibido retornar a estéticas de "SaaS genérico de tecnologia" (fundos frios abstratos, ícones de documento com checkmark amarela) ou cair no extremo oposto de parecer um "jornal hermético de Wall Street".
+- **A Tríade Oficial de Logos:**
+  - **1. Logo Master (em bloco):** `applin` + `CARREIRAS` + `■` (alinhamento *flush-right* exato do quadrado vermelho carmim `#BA2221` com a perna direita do `n`). Uso em rodapé, capas e materiais institucionais. Proibido utilizar versões horizontais compridas (lado a lado).
+  - **2. Logo Compacto:** Para cabeçalhos fixos (*sticky header*) e espaços de navegação móvel reduzidos.
+  - **3. Símbolo:** **`a ■`** (letra humanista `a` com ponto vermelho na linha de base) para Favicon, PWA e avatares sociais.
+- **Paleta Oficial de Cores:**
+  - Azul Marinho Editorial: `#0A2540` (contraste WCAG AAA 13.8:1 sobre branco).
+  - Vermelho Carmim Editorial: `#BA2221` (ponto de atração e assinatura).
+  - Branco Papel: `#FFFFFF` (fundo principal).
+  - Deep Navy Canvas: `#061526` (modo escuro institucional).
+- **Sistema Tipográfico de Autoridade Oficial:**
+  - **Títulos e Manchetes (`--font-heading`):** **`Source Serif 4`** (Google Fonts). Elegância editorial clássica e acolhedora.
+  - **Corpo de Texto, Menus e Interface (`--font-sans`):** **`Source Sans 3`** (Google Fonts). Legibilidade superior para leitura profunda no celular para a persona 45+.
+- **Diretrizes de Interface (Header, Footer e Artigos):**
+  - **Header:** O visitante é um leitor, não um usuário de software. Navegação limpa (`Início`, `Guias`, `Temas`), busca sutil e login discreto (`Entrar ou Cadastrar`). O botão `Salvos` opera como ícone marcador discreto.
+  - **Footer:** Fundo Azul Marinho (`#0A2540`), 4 blocos de links, e-mail institucional no domínio (`redacao@applin.com.br`), aviso explícito de IA com apuração humana E-E-A-T e botão circular flutuante unicamente como "Voltar ao topo".
+  - **Artigos:** Kicker temático, título em `Source Serif 4`, caixas práticas com borda azul e vermelho carmim, largura de leitura controlada (680–720px).
+- **Acervo Master:** Consultar `brand-kit-applin-carreiras/` (`svg/`, `png/`, `favicons/`, `react/` e `layout-editorial-blueprint/`).
+
 ## Quality-gate commands (run from repo root)
 
 These are the exact commands CI (`.github/workflows/applin-ci.yml`, workflow name **"Front SEO CI"**, triggers on push/PR to `main` and `developer`) runs:

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applin — Live Growth & KPI Cockpit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen p-4 sm:p-8 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="max-w-7xl mx-auto mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-6">
+    <div>
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center size-9 rounded-xl bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20 text-lg">A</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Applin — Live Growth & KPI Cockpit</h1>
+      </div>
+      <p class="text-slate-400 text-sm mt-1">Dossiê vivo de métricas, busca orgânica e tração multi-canal (applin.com.br)</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="flex flex-wrap items-center gap-2.5">
+      <a href="https://docs.google.com/spreadsheets/d/1YdXhtYXpWFqGXGDcAVLkilrj9l1cESkrF8p92aNylgQ/edit" target="_blank" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-600/20 border border-emerald-500/30 text-emerald-300 text-xs font-semibold hover:bg-emerald-600/30 transition">
+        <span>📊 Google Sheets Vivo</span>
+      </a>
+      <a href="https://docs.google.com/document/d/1PIYl8OgInmU69zbb4Kxi5Wg3Jz4kvzRl_Tz1jJvTBMs/edit" target="_blank" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-blue-600/20 border border-blue-500/30 text-blue-300 text-xs font-semibold hover:bg-blue-600/30 transition">
+        <span>📄 Google Docs Dossiê</span>
+      </a>
+      <a href="https://drive.google.com/drive/folders/13Je7NF0wAL6AaBj4s-Vd0Zb7WbDAaDFG" target="_blank" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold hover:bg-slate-700 transition">
+        <span>📁 Pasta Drive</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto space-y-8">
+
+    <!-- KPI Cards Grid -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Card 1 -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
+          <span>Google Impressões</span>
+          <span class="text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">+149% MoM</span>
+        </div>
+        <div class="text-3xl font-extrabold text-white">5.854</div>
+        <p class="text-xs text-slate-400 mt-2">3.593 nos últimos 15 dias (61,4% do mês)</p>
+        <div class="absolute -right-4 -bottom-4 size-24 bg-emerald-500/5 rounded-full blur-xl"></div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
+          <span>Google Cliques</span>
+          <span class="text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">+60% MoM</span>
+        </div>
+        <div class="text-3xl font-extrabold text-white">16</div>
+        <p class="text-xs text-slate-400 mt-2">Posição média consolidada em 14,5</p>
+        <div class="absolute -right-4 -bottom-4 size-24 bg-blue-500/5 rounded-full blur-xl"></div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
+          <span>Bing Webmaster (4d)</span>
+          <span class="text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">CTR 1,99%</span>
+        </div>
+        <div class="text-3xl font-extrabold text-white">151 <span class="text-sm font-normal text-slate-400">/ 3 cliques</span></div>
+        <p class="text-xs text-slate-400 mt-2">IndexNow ativado (Pico de 3,45% CTR)</p>
+        <div class="absolute -right-4 -bottom-4 size-24 bg-amber-500/5 rounded-full blur-xl"></div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
+          <span>YouTube Studio (4d)</span>
+          <span class="text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full">+8 inscritos</span>
+        </div>
+        <div class="text-3xl font-extrabold text-white">1.083 <span class="text-sm font-normal text-slate-400">views</span></div>
+        <p class="text-xs text-slate-400 mt-2">13 vídeos públicos + 2 privados agendados</p>
+        <div class="absolute -right-4 -bottom-4 size-24 bg-rose-500/5 rounded-full blur-xl"></div>
+      </div>
+    </section>
+
+    <!-- Visual Charts Row -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Chart 1: Top Artigos (2 colunas) -->
+      <div class="lg:col-span-2 bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <span>🔥</span> Top Artigos por Volume de Impressões (GSC 30d)
+          </h2>
+          <span class="text-xs text-slate-400">Posição Média</span>
+        </div>
+        <div class="h-80">
+          <canvas id="articlesChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 2: Dispositivos & Engajamento (1 coluna) -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2 mb-4">
+            <span>💻</span> Mix de Dispositivos (Clarity UX)
+          </h2>
+          <div class="h-56 relative flex items-center justify-center">
+            <canvas id="deviceChart"></canvas>
+          </div>
+        </div>
+        <div class="mt-4 pt-4 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-center">
+          <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/50">
+            <div class="text-xs text-slate-400">Scroll Depth Médio</div>
+            <div class="text-base font-bold text-emerald-400">46,57%</div>
+          </div>
+          <div class="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/50">
+            <div class="text-xs text-slate-400">Tempo Ativo</div>
+            <div class="text-base font-bold text-blue-400">30,06 s</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Data Tables Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- Table 1: Bing IndexNow Diário -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+        <h2 class="text-base font-bold text-white flex items-center gap-2 mb-4">
+          <span>⚡</span> Bing Webmaster Tools — Histórico Diário (IndexNow)
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm text-slate-300">
+            <thead class="text-xs uppercase bg-slate-950/80 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2.5 px-3">Data</th>
+                <th class="py-2.5 px-3 text-center">Impressões</th>
+                <th class="py-2.5 px-3 text-center">Cliques</th>
+                <th class="py-2.5 px-3 text-center">CTR</th>
+                <th class="py-2.5 px-3">Diagnóstico</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/60">
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-white">11/11/2026</td>
+                <td class="py-2.5 px-3 text-center">29</td>
+                <td class="py-2.5 px-3 text-center text-emerald-400 font-bold">1</td>
+                <td class="py-2.5 px-3 text-center text-emerald-400 font-bold">3,45%</td>
+                <td class="py-2.5 px-3 text-xs text-slate-400">1º dia pós-verificação</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-white">12/11/2026</td>
+                <td class="py-2.5 px-3 text-center">50</td>
+                <td class="py-2.5 px-3 text-center text-emerald-400 font-bold">1</td>
+                <td class="py-2.5 px-3 text-center text-emerald-400 font-bold">2,00%</td>
+                <td class="py-2.5 px-3 text-xs text-slate-400">Buscas corporativas</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-white">13/11/2026</td>
+                <td class="py-2.5 px-3 text-center">56</td>
+                <td class="py-2.5 px-3 text-center text-emerald-400 font-bold">1</td>
+                <td class="py-2.5 px-3 text-center text-emerald-400 font-bold">1,79%</td>
+                <td class="py-2.5 px-3 text-xs text-slate-400">Pico (Estreia YouTube)</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-white">14/11/2026</td>
+                <td class="py-2.5 px-3 text-center">16</td>
+                <td class="py-2.5 px-3 text-center">0</td>
+                <td class="py-2.5 px-3 text-center text-slate-500">0,00%</td>
+                <td class="py-2.5 px-3 text-xs text-slate-400">Sábado corporativo</td>
+              </tr>
+              <tr class="bg-slate-950 font-bold text-white border-t border-slate-700">
+                <td class="py-2.5 px-3">TOTAL</td>
+                <td class="py-2.5 px-3 text-center">151</td>
+                <td class="py-2.5 px-3 text-center text-emerald-400">3</td>
+                <td class="py-2.5 px-3 text-center text-emerald-400">1,99%</td>
+                <td class="py-2.5 px-3 text-xs text-emerald-300">7x maior que Google</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 2: Citações de IA (GEO) -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+        <h2 class="text-base font-bold text-white flex items-center gap-2 mb-4">
+          <span>🤖</span> GEO — Lideranças Conquistadas no Google AI
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm text-slate-300">
+            <thead class="text-xs uppercase bg-slate-950/80 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2.5 px-3">Consulta em IA</th>
+                <th class="py-2.5 px-3 text-center">Citação</th>
+                <th class="py-2.5 px-3">Posição & Contexto</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/60">
+              <tr>
+                <td class="py-2 px-3 font-medium text-white">Como fazer currículo após os 50 anos?</td>
+                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">SIM</span></td>
+                <td class="py-2 px-3 text-xs text-slate-300 font-semibold text-emerald-400">Fonte 2 (Líder - 6 citações no corpo)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-white">Resultados no currículo sem números?</td>
+                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">SIM</span></td>
+                <td class="py-2 px-3 text-xs text-slate-300 font-semibold text-emerald-400">Fonte 1 e 6 (Líder Temático Máximo)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-white">Como enviar currículo pelo WhatsApp?</td>
+                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">SIM</span></td>
+                <td class="py-2 px-3 text-xs text-slate-300">Fonte Primária (PDF e modelo)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-white">Currículo feito no Canva passa na Gupy?</td>
+                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">SIM</span></td>
+                <td class="py-2 px-3 text-xs text-slate-300">Fonte 5 (Layout e Bloco de Notas)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-white">Cursos NR-10 e NR-35 em eletricista?</td>
+                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">SIM</span></td>
+                <td class="py-2 px-3 text-xs text-slate-300">Fonte Primária nº 1 e 2</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-medium text-white">Currículo de serviços gerais sem exp.?</td>
+                <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300">Parcial</span></td>
+                <td class="py-2 px-3 text-xs text-slate-300">Fonte nº 1 em modelo CBO 5143-20</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  
+    <!-- Row: Backlinks Legados & Hubs de SaaS -->
+    <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <h2 class="text-base font-bold text-white flex items-center gap-2">
+          <span>🔗</span> Backlinks Legados (GSC) & Contas Oficiais em Hubs de SaaS
+        </h2>
+        <span class="text-xs text-slate-400">Cadastros de 26/05/2026</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Left: GSC Backlinks -->
+        <div>
+          <h3 class="text-xs uppercase font-semibold text-slate-400 tracking-wider mb-2.5">Backlinks Externos Rastreados no Google Search Console:</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-slate-300">
+              <thead class="text-xs uppercase bg-slate-950/80 text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="py-2 px-3">Domínio</th>
+                  <th class="py-2 px-3 text-center">Links</th>
+                  <th class="py-2 px-3">Origem / Plataforma</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/60 text-xs">
+                <tr><td class="py-2 px-3 font-semibold text-white">reddit.com</td><td class="py-2 px-3 text-center text-emerald-400 font-bold">8</td><td class="py-2 px-3 text-slate-400">Comunidades de carreira</td></tr>
+                <tr><td class="py-2 px-3 font-semibold text-white">deepnlp.org</td><td class="py-2 px-3 text-center text-emerald-400 font-bold">1</td><td class="py-2 px-3 text-slate-400">Diretório de NLP / IA</td></tr>
+                <tr><td class="py-2 px-3 font-semibold text-white">github.com</td><td class="py-2 px-3 text-center text-emerald-400 font-bold">1</td><td class="py-2 px-3 text-slate-400">Repositório público</td></tr>
+                <tr><td class="py-2 px-3 font-semibold text-white">inite.ai</td><td class="py-2 px-3 text-center text-emerald-400 font-bold">1</td><td class="py-2 px-3 text-slate-400">Agregador de IA</td></tr>
+                <tr><td class="py-2 px-3 font-semibold text-white">nowfound.app</td><td class="py-2 px-3 text-center text-emerald-400 font-bold">1</td><td class="py-2 px-3 text-slate-400">Diretório de startups</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: SaaS Accounts -->
+        <div>
+          <h3 class="text-xs uppercase font-semibold text-slate-400 tracking-wider mb-2.5">Contas Oficiais em Hubs de SaaS (Confirmações Gmail):</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800/60"><div class="font-bold text-white">Product Hunt</div><div class="text-slate-400 text-[11px]">Maker Badge concedido</div></div>
+            <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800/60"><div class="font-bold text-white">Futurepedia</div><div class="text-slate-400 text-[11px]">Biblioteca de IA</div></div>
+            <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800/60"><div class="font-bold text-white">TAAFT</div><div class="text-slate-400 text-[11px]">There is an AI for that</div></div>
+            <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800/60"><div class="font-bold text-white">SaaSHub</div><div class="text-slate-400 text-[11px]">Diretório de software</div></div>
+            <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800/60"><div class="font-bold text-white">Launching Next</div><div class="text-slate-400 text-[11px]">Esteira de startups</div></div>
+            <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800/60"><div class="font-bold text-white">G2</div><div class="text-slate-400 text-[11px]">Perfil corporativo</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Script Charts -->
+  <script>
+    // 1. Articles Horizontal Bar Chart
+    const ctxArticles = document.getElementById('articlesChart').getContext('2d');
+    new Chart(ctxArticles, {
+      type: 'bar',
+      data: {
+        labels: [
+          'WhatsApp para Currículo',
+          'Serviços Gerais (CBO)',
+          'Currículo com IA',
+          'Trabalho Autônomo',
+          'CNH no Currículo',
+          'Eletricista (NR-10)',
+          'Profissionais 50+ Anos',
+          'Porteiro Predial'
+        ],
+        datasets: [{
+          label: 'Impressões (GSC 30d)',
+          data: [1836, 988, 621, 557, 227, 160, 126, 129],
+          backgroundColor: '#10b981',
+          borderRadius: 8
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: {
+            grid: { color: '#1e293b' },
+            ticks: { color: '#94a3b8' }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: '#f8fafc', font: { weight: '600' } }
+          }
+        }
+      }
+    });
+
+    // 2. Devices Doughnut Chart
+    const ctxDevice = document.getElementById('deviceChart').getContext('2d');
+    new Chart(ctxDevice, {
+      type: 'doughnut',
+      data: {
+        labels: ['PC / Desktop', 'Mobile'],
+        datasets: [{
+          data: [28, 3],
+          backgroundColor: ['#10b981', '#3b82f6'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: '#94a3b8', font: { size: 11, weight: '600' } }
+          }
+        },
+        cutout: '70%'
+      }
+    });
+  </script>
+</body>
+</html>
