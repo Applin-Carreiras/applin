@@ -23,6 +23,7 @@ import CopyKeyTakeawaysButton from "@/components/blog/CopyKeyTakeawaysButton";
 import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOfContents";
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
+import { AdSenseInArticle, AdSenseMultiplex } from "@/components/blog/AdSenseUnit";
 import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBox";
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
 import { getBlogHubForCluster } from "@/lib/editorial/hubs";
@@ -271,6 +272,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           <BlogArticleContent Content={Content} />
         </div>
 
+        <AdSenseInArticle />
+
         {Boolean(post.slug?.includes("whatsapp") || post.tags?.some((t) => t.toLowerCase().includes("whatsapp"))) && (
           <div className="w-full">
             <WhatsAppMessageCopyBox
@@ -335,6 +338,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             articleTitle={post.title}
             initialComments={initialComments}
           />
+
+          <AdSenseMultiplex />
 
           <div className="pt-4">
             <RelatedBlogPosts currentPost={post} />
