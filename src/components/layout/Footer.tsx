@@ -30,12 +30,6 @@ const LinkedinIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const TikTokIcon = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
-  </svg>
-);
-
 const YoutubeIcon = ({ className }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
     <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17z" />
@@ -98,15 +92,14 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
   ];
 
   const socialLinks = [
-    { icon: InstagramIcon, href: "https://www.instagram.com/applin.ia/", label: "Instagram" },
-    { icon: FacebookIcon, href: "https://www.facebook.com/applin.ia/", label: "Facebook" },
-    { icon: LinkedinIcon, href: "https://www.linkedin.com/in/genildoburgos/", label: "LinkedIn" },
-    { icon: TikTokIcon, href: "https://www.tiktok.com/@applin.ia", label: "TikTok" },
-    { icon: YoutubeIcon, href: "https://www.youtube.com/@applin_carreiras", label: "YouTube" },
+    { icon: InstagramIcon, href: "https://www.instagram.com/applin.com.br", label: "Instagram" },
+    { icon: FacebookIcon, href: "https://www.facebook.com/applin.com.br", label: "Facebook" },
+    { icon: LinkedinIcon, href: "https://www.linkedin.com/company/applin-com-br", label: "LinkedIn" },
+    { icon: YoutubeIcon, href: "https://www.youtube.com/@ApplinCarreiras", label: "YouTube" },
   ];
 
   return (
-    <footer style={{ backgroundColor: COLORS.footerBg, color: COLORS.footerText }}>
+    <footer className="bg-[#0A2540] text-white border-t border-white/10" style={{ backgroundColor: COLORS.footerBg, color: COLORS.footerText }}>
       {/* ─── Main Footer Content: 4 Distributed Columns on Desktop, 2x2 on Mobile ─── */}
       <div className="mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
@@ -115,9 +108,10 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
             <div className="space-y-4">
               <Link href="/" aria-label="Applin Carreiras - Página inicial" className="inline-flex items-center">
                 <Logo
-                  variant="applin"
+                  variant="stacked"
+                  theme="dark"
                   locale={routeLocale}
-                  className="h-8 w-auto sm:h-9"
+                  className="h-11 w-auto sm:h-12"
                   style={{ color: COLORS.footerText }}
                 />
               </Link>

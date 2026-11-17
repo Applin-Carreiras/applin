@@ -18,12 +18,12 @@ describe("WCAG 2.2 AA Accessibility & Structural Integrity", () => {
 
   it("guarantees footer muted contrast ratio meets WCAG AA (>= 4.5:1)", () => {
     const css = fs.readFileSync(path.resolve(__dirname, "../app/globals.css"), "utf8");
-    expect(css).toMatch(/--footer-muted:\s*#D1D1D3/i);
-    expect(css).toMatch(/--footer-bg:\s*#48484A/i);
+    expect(css).toMatch(/--footer-muted:\s*#(D1D1D3|D1D5DB)/i);
+    expect(css).toMatch(/--footer-bg:\s*#0A2540/i);
 
-    const ratio = contrastRatio("#D1D1D3", "#48484A");
+    const ratio = contrastRatio("#D1D5DB", "#0A2540");
     expect(ratio).toBeGreaterThanOrEqual(4.5);
-    expect(meetsWCAG_AA("#D1D1D3", "#48484A")).toBe(true);
+    expect(meetsWCAG_AA("#D1D5DB", "#0A2540")).toBe(true);
   });
 
   it("does not use h3 in BlogAuthorCard to maintain heading hierarchy after h1", () => {

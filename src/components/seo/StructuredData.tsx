@@ -13,10 +13,10 @@ function toAbsoluteUrl(pathOrUrl?: string): string | undefined {
 }
 
 const applinSocialProfiles = [
-  "https://www.instagram.com/applin.ia/",
-  "https://www.tiktok.com/@applin.ia",
-  "https://www.youtube.com/@applin_carreiras",
-  "https://www.facebook.com/applin.ia/",
+  "https://www.instagram.com/applin.com.br",
+  "https://www.linkedin.com/company/applin-com-br",
+  "https://www.youtube.com/@ApplinCarreiras",
+  "https://www.facebook.com/applin.com.br",
 ] as const;
 
 const SITE_NAME = "Applin Carreiras";

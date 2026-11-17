@@ -97,9 +97,10 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           <div className="flex items-center">
             <Link href={homeHref} aria-label={t("header.homeLabel")} className="flex shrink-0 items-center">
               <Logo
-                variant="applin"
+                variant="stacked"
+                theme="dark"
                 locale={routeLocale}
-                className="h-8 w-auto sm:h-9"
+                className="h-10 w-auto sm:h-11"
                 style={{ color: COLORS.headerText }}
               />
             </Link>
@@ -140,7 +141,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden md:flex min-h-[44px] h-11 w-64 lg:w-80 cursor-pointer items-center justify-between rounded-full border border-white/25 bg-white/10 px-4 text-left text-sm text-white/85 transition-all hover:border-white/40 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="hidden md:flex min-h-[44px] h-11 w-64 lg:w-80 cursor-pointer items-center justify-between rounded-full border border-white/25 bg-white/10 px-4 text-left text-sm text-white/85 transition-all hover:border-white/40 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
               style={{ color: COLORS.headerText }}
               aria-label="Buscar artigos, guias e tópicos"
             >
@@ -157,7 +158,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="flex min-h-[46px] w-full cursor-pointer items-center justify-between rounded-xl border border-white/20 bg-white/10 px-4 text-left text-sm text-white/85 transition-all hover:border-white/35 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="flex min-h-[46px] w-full cursor-pointer items-center justify-between rounded-xl border border-white/20 bg-white/10 px-4 text-left text-sm text-white/85 transition-all hover:border-white/35 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
             style={{ color: COLORS.headerText }}
             aria-label="Buscar artigos, guias e tópicos"
           >
@@ -182,7 +183,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
       >
         {/* Drawer Header */}
         <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
-          <Logo variant="applin" locale={routeLocale} className="h-7 w-auto" style={{ color: COLORS.headerText }} />
+          <Logo variant="stacked" theme="dark" locale={routeLocale} className="h-9 w-auto" style={{ color: COLORS.headerText }} />
           <button
             onClick={closeDrawer}
             className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-lg p-2 transition-colors hover:bg-white/10"

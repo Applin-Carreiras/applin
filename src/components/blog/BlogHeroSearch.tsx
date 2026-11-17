@@ -9,7 +9,7 @@ export default function BlogHeroSearch({ totalArticles: _totalArticles }: BlogHe
   return (
     <section
       aria-label="Apresentação do blog e pesquisa"
-      className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0b1c33] dark:bg-zinc-900 text-white px-5 py-8 sm:px-10 sm:py-12 md:py-14 shadow-lg mb-8"
+      className="relative overflow-hidden rounded-3xl bg-[#0A2540] dark:bg-zinc-900 text-white px-5 py-8 sm:px-10 sm:py-12 md:py-14 shadow-xl mb-8"
     >
       {/* Detalhe sutil de iluminação de fundo */}
       <div
@@ -24,11 +24,11 @@ export default function BlogHeroSearch({ totalArticles: _totalArticles }: BlogHe
       <div className="relative mx-auto max-w-4xl text-center">
         {/* Identificador / Marca da área */}
         <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs sm:text-sm font-semibold tracking-wide text-blue-200 mb-4 backdrop-blur-xs">
-          <span>Blog Editorial Applin</span>
+          <span>Editorial Applin Carreiras</span>
         </div>
 
         {/* H1 Principal com ritmo e Measure controlado */}
-        <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight sm:leading-tight">
+        <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight sm:leading-tight">
           Guias práticos e mensagens prontas para quem faz o Brasil funcionar
         </h1>
 
@@ -60,7 +60,7 @@ export default function BlogHeroSearch({ totalArticles: _totalArticles }: BlogHe
             <button
               type="submit"
               aria-label="Buscar"
-              className="absolute right-1.5 sm:right-2 inline-flex min-h-[44px] min-w-[44px] sm:min-h-[48px] sm:min-w-[48px] items-center justify-center rounded-lg sm:rounded-xl bg-[#0f2d59] hover:bg-[#153f7c] text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="absolute right-1.5 sm:right-2 inline-flex min-h-[44px] min-w-[44px] sm:min-h-[48px] sm:min-w-[48px] items-center justify-center rounded-lg sm:rounded-xl bg-[#0A2540] hover:bg-[#071a2d] text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <Search className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
             </button>

@@ -31,7 +31,7 @@ describe("Blog Hub Page Reformulation (Fase 1 & 2)", () => {
     expect(html).toContain('name="q"');
     expect(html).toContain("mensagem para recrutador");
     expect(html).toContain("Buscas frequentes:");
-    expect(html).toContain("Blog Editorial Applin");
+    expect(html).toContain("Editorial Applin Carreiras");
     expect(html).not.toContain("guias práticos");
   });
 

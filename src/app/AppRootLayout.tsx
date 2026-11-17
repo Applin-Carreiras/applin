@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Source_Serif_4, Source_Sans_3, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { GoogleAnalyticsTracker } from "@/components/providers/GoogleAnalyticsTracker";
 import { PostHogTracker } from "@/components/providers/PostHogTracker";
 import { ClarityTracker } from "@/components/providers/ClarityTracker";
 import type { RouteHtmlLang } from "@/lib/seo/route-locale";
 
-const geistSans = Geist({ variable: "--font-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const sourceSerif4 = Source_Serif_4({ variable: "--font-heading", subsets: ["latin"], display: "swap" });
+const sourceSans3 = Source_Sans_3({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 const defaultOgImage = { url: "https://applin.com.br/opengraph-image", width: 1200, height: 630, alt: "Applin Carreiras — Guias Práticos de Currículo e Emprego" };
 
 export const defaultMetadata: Metadata = {
@@ -18,6 +19,16 @@ export const defaultMetadata: Metadata = {
     types: {
       "application/rss+xml": "https://applin.com.br/feed.xml",
     },
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
   openGraph: { title: "Applin Carreiras — Guias Práticos de Currículo e Emprego", description: "Portal editorial com guias práticos de carreira, modelos de currículo para sistemas ATS e orientações profissionais.", url: "https://applin.com.br/", type: "website", siteName: "Applin Carreiras", locale: "pt_BR", images: [defaultOgImage] },
   twitter: { card: "summary_large_image", title: "Applin Carreiras — Guias Práticos de Currículo e Emprego", description: "Portal editorial com guias práticos de carreira, modelos de currículo para sistemas ATS e orientações profissionais.", images: [defaultOgImage] },
@@ -38,7 +49,7 @@ export default function AppRootLayout({ children, htmlLang }: { children: React.
   const shouldEnablePostHog = Boolean(posthogKey) && !isDev;
   const shouldEnableClarity = Boolean(clarityProjectId) && !isDev;
 
-  return <html lang={htmlLang} data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+  return <html lang={htmlLang} data-scroll-behavior="smooth" className={`${sourceSans3.variable} ${sourceSerif4.variable} ${geistMono.variable} h-full antialiased`}>
     <head>
       {adsenseClientId && (
         <script
