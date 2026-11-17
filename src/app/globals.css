@@ -289,6 +289,7 @@
   h2,
   h3,
   h4 {
+    font-family: var(--font-heading), Georgia, Cambria, "Times New Roman", Times, serif;
     letter-spacing: -0.02em;
     font-weight: 600;
     color: var(--text-primary);
@@ -406,11 +407,12 @@
   scrollbar-color: rgba(120, 120, 120, 0.25) transparent !important;
 }
 
-/* ─── Article Body Typography WCAG AAA: 18px base (text-lg), leading 1.75, measure < 68ch ─── */
+/* ─── Article Body Typography WCAG AAA: 18px base (text-lg), leading 1.75 ─── */
 .blog-layout .prose {
   font-size: 1.125rem;
   line-height: 1.75;
-  max-width: 68ch;
+  width: 100%;
+  max-width: 100%;
   color: #1f2937;
 }
 
@@ -423,7 +425,8 @@
 .blog-layout .prose li {
   font-size: 1.125rem;
   line-height: 1.75;
-  max-width: 68ch;
+  width: 100%;
+  max-width: 100%;
   color: #1f2937;
 }
 

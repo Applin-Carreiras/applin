@@ -171,17 +171,17 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const excludedRecentSlugs = [post.slug, ...mostReadPosts.map((p) => p.slug)];
 
   return (
-    <article className="blog-layout mx-auto my-6 max-w-3xl px-4 sm:px-6 pb-12 pt-8 md:my-10 md:pb-20 md:pt-14">
+    <article className="blog-layout mx-auto my-6 max-w-4xl px-4 sm:px-6 md:px-8 pb-12 pt-8 md:my-10 md:pb-20 md:pt-14">
       <ArticleHistoryTracker slug={post.slug} title={post.title} />
       <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
       {/* ARTICLE HEADER */}
       <header className="mt-8 space-y-5 border-b border-zinc-200 dark:border-zinc-800 pb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 md:text-5xl leading-tight">
+        <h1 className="font-heading text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl md:text-5xl leading-tight text-balance">
           {post.title}
         </h1>
 
-        <p className="w-full text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 md:text-xl font-normal max-w-[72ch]">
+        <p className="w-full text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 md:text-xl font-normal">
           {post.heroAnswer}
         </p>
 
@@ -231,7 +231,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         {/* KeyTakeaways: Collapsible Highlights box (Benchmark G1) */}
         {post.keyTakeaways && post.keyTakeaways.length > 0 && (
           <details
-            className="group rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 shadow-xs max-w-[72ch] mx-auto w-full transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
+            className="group rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 shadow-xs w-full transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
             aria-labelledby="key-takeaways-title"
           >
             <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-3.5 text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden rounded-xl focus-visible:outline-2 focus-visible:outline-emerald-600 focus-visible:outline-offset-2">
@@ -261,18 +261,18 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
         {/* Integrated Table of Contents: Collapsible accordion before article prose */}
         {tocItems && tocItems.length > 0 && (
-          <div className="max-w-[72ch] mx-auto w-full">
+          <div className="w-full">
             <BlogTableOfContents items={tocItems} collapsible />
           </div>
         )}
 
-        {/* Article Main Prose Content: 18px base (text-lg), leading 1.75, measure 68-72ch */}
-        <div className="prose prose-neutral dark:prose-invert max-w-[72ch] mx-auto w-full text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 prose-headings:font-semibold prose-h2:mt-14 prose-h2:border-t prose-h2:border-zinc-200 dark:prose-h2:border-zinc-800 prose-h2:pt-10 prose-p:text-lg prose-p:leading-[1.75] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.75] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
+        {/* Article Main Prose Content: 18px base (text-lg), leading 1.75, measure unificada alinhada ao container */}
+        <div className="prose prose-neutral dark:prose-invert max-w-none w-full text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 prose-headings:font-heading prose-headings:font-semibold prose-h2:font-heading prose-h2:mt-14 prose-h2:border-t prose-h2:border-zinc-200 dark:prose-h2:border-zinc-800 prose-h2:pt-10 prose-h3:font-heading prose-p:text-lg prose-p:leading-[1.75] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.75] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
           <BlogArticleContent Content={Content} />
         </div>
 
         {Boolean(post.slug?.includes("whatsapp") || post.tags?.some((t) => t.toLowerCase().includes("whatsapp"))) && (
-          <div className="max-w-[72ch] mx-auto w-full">
+          <div className="w-full">
             <WhatsAppMessageCopyBox
               title="Modelo Pronto para Enviar Currículo por WhatsApp"
               roleContext="Modelo Recomendado"
@@ -283,7 +283,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         )}
 
         {post.faq && post.faq.length > 0 && (
-          <section className="space-y-5 border-t border-zinc-200 dark:border-zinc-800 pt-10 max-w-[72ch] mx-auto w-full" aria-labelledby="blog-faq-title">
+          <section className="space-y-5 border-t border-zinc-200 dark:border-zinc-800 pt-10 w-full" aria-labelledby="blog-faq-title">
             <h2 id="blog-faq-title" className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100">
               {labels.faq}
             </h2>
@@ -298,7 +298,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           </section>
         )}
 
-        <div className="space-y-8 sm:space-y-10 max-w-[72ch] mx-auto w-full">
+        <div className="space-y-8 sm:space-y-10 w-full">
           {/* Faixa de Compartilhamento no Fechamento (Benchmark G1) */}
           <section
             aria-labelledby="bottom-share-heading"

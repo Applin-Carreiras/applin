@@ -312,7 +312,7 @@ export default function BlogBlockRenderer({
   const insertionIndex = leadCaptureSlot ? findLeadCaptureInsertionIndex(blocks) : -1;
 
   return (
-    <div className="space-y-10 text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 max-w-[72ch]">
+    <div className="space-y-10 text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 w-full">
       {blocks.map((block, idx) => {
         const blockElement = renderEditorialBlock(block, idx);
 

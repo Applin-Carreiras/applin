@@ -187,10 +187,10 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
       />
     );
 
-    // HeroAnswer visível no topo com measure confortável
+    // HeroAnswer visível no topo com measure confortável e alinhamento unificado
     expect(html).toContain("Resposta rápida utilitária no topo.");
-    expect(html).toContain("max-w-3xl");
-    expect(html).toContain("max-w-[72ch]");
+    expect(html).toContain("max-w-4xl");
+    expect(html).toContain("max-w-none");
 
     // KeyTakeaways como details/summary colapsável (Benchmark G1)
     expect(html).toContain("<details");

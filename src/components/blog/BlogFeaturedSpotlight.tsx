@@ -32,7 +32,7 @@ export default function BlogFeaturedSpotlight({
       className="mb-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
     >
       {/* CARD PRINCIPAL: MAIS LIDO DA SEMANA (7 Colunas no Desktop) */}
-      <article className="lg:col-span-7 flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[#0f2440] text-white p-6 sm:p-8 shadow-md relative">
+      <article className="lg:col-span-7 flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[#0A2540] text-white p-6 sm:p-8 shadow-md relative">
         {/* Glow sutil */}
         <div
           className="pointer-events-none absolute -right-12 -bottom-12 h-48 w-48 rounded-full bg-blue-500/20 blur-2xl"
@@ -48,7 +48,7 @@ export default function BlogFeaturedSpotlight({
 
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
             <div className="sm:col-span-7">
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
+              <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight">
                 <Link
                   href={heroUrl}
                   className="hover:underline focus-visible:outline-2 focus-visible:outline-white"

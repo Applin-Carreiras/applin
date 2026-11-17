@@ -50,7 +50,7 @@ export default function BlogArticleCover({ media, title, className }: BlogArticl
           alt={media.coverAlt || title}
           width={1200}
           height={630}
-          sizes="(min-width: 1024px) 768px, calc(100vw - 48px)"
+          sizes="(min-width: 1024px) 896px, calc(100vw - 48px)"
           priority
           loading="eager"
           placeholder="blur"

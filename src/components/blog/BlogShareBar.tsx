@@ -128,7 +128,7 @@ export default function BlogShareBar({
     <div
       role="group"
       aria-label="Opções de compartilhamento do artigo"
-      className={`w-full max-w-[72ch] ${className}`}
+      className={`w-full ${className}`}
     >
       <div className={`grid gap-2 sm:gap-3 ${postSlug ? "grid-cols-4" : "grid-cols-3"}`}>
         {/* Botão Facebook — Padrão G1 com ícone oficial azul */}
