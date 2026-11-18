@@ -191,6 +191,7 @@ async function listArticlesFromDynamoDirect() {
     for (const slug of currentSlugs) {
       const a = await getArticleFromDynamo(slug);
       if (!a) continue;
+      if (a.status && a.status !== 'published') continue;
 
       const translation = {
         slug: a.slug,

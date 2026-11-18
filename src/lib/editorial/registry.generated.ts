@@ -41,12 +41,10 @@ export const BLOG_ARTICLES = [
         "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "198df7fa-5291-4d94-8dbb-0e7e173f0709",
-          "d3497204-7f9b-4aaf-8910-5ae365108a3c",
-          "336fd513-4e09-4957-98cd-5ec59670c101"
+          "d3497204-7f9b-4aaf-8910-5ae365108a3c"
         ],
         "publishedAt": "2026-10-07T17:00:00.478+00:00",
-        "updatedAt": "2026-11-12T17:24:30.654Z",
+        "updatedAt": "2026-11-18T16:01:32.693Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "O cálculo da rescisão CLT em 2026 soma saldo de salário, aviso prévio, férias vencidas e proporcionais, 13º proporcional, FGTS e multa de 40% (ou 20% no acordo). O pagamento deve ocorrer em até 10 dias corridos após o desligamento, com homologação eSocial e multa por atraso.",
@@ -80,164 +78,6 @@ export const BLOG_ARTICLES = [
             "isPrimary": true,
             "publisher": "Ministério do Trabalho e Emprego",
             "title": "Ministério do Trabalho e Emprego (MTE) - Normas e Legislação Trabalhista",
-            "url": "https://www.gov.br/trabalho-e-emprego"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "articleId": "198df7fa-5291-4d94-8dbb-0e7e173f0709",
-    "translations": {
-      "pt-BR": {
-        "slug": "profissao-que-mais-cresceu-com-ia-eletricistas",
-        "primaryTopicId": "profissao-que-mais-cresceu-com-ia-eletricistas",
-        "status": "published",
-        "title": "A Profissão que Mais Cresceu com IA: Por Que Eletricistas?",
-        "seoTitle": "A Profissão que Mais Cresceu com IA: Por Que Eletricistas?",
-        "type": "article",
-        "media": {
-          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
-          "coverAlt": "Eletricista profissional trabalhando na manutenção e cabeamento de quadro elétrico e painel industrial",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/profissao-que-mais-cresceu-com-ia-eletricistas/cover-square.webp",
-          "photographer": "Sergeev Pavel",
-          "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Electrician_at_the_work.jpg"
-        },
-        "description": "Reportagem da Exame mostra que a profissão que mais cresceu com a IA é a de eletricista, impulsionada pela expansão dos data centers e da demanda por energia.",
-        "excerpt": "Eletricistas lideram crescimento de profissões na era da IA, aponta reportagem da Exame.",
-        "category": "Carreira & Nichos",
-        "cluster": "profissoes-oficios",
-        "searchIntent": "informational",
-        "primaryQuestion": "Qual é a profissão que mais cresceu com a inteligência artificial?",
-        "editorial": {
-          "source": "internal",
-          "priority": "B",
-          "primaryKeyword": "A profissão que mais cresceu com a IA é justamente a que ninguém previa",
-          "secondaryKeywords": [],
-          "contentRole": "satellite",
-          "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/",
-        "recommendedOn": [],
-        "relatedArticleIds": [
-          "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
-          "ai-resume-writing",
-          "self-employed-resume",
-          "send-resume-by-whatsapp"
-        ],
-        "publishedAt": "2026-10-07T02:00:02.864+00:00",
-        "updatedAt": "2026-11-16T18:42:37.434Z",
-        "readingTime": "6 min",
-        "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Segundo reportagem da Exame e levantamento do setor de infraestrutura, a profissão técnica que mais cresceu com a expansão da IA é a de eletricista industrial, impulsionada pela construção acelerada de data centers modernos e pela demanda contínua por conexões de energia de alta capacidade no Brasil e no exterior.",
-        "tags": [
-          "retorno-mercado",
-          "A profissão que mais cresceu com a IA é justamente a que ninguém previa",
-          "carreira",
-          "mercado de trabalho"
-        ],
-        "faq": [
-          {
-            "answer": "Os sistemas de inteligência artificial dependem de grandes centros de processamento de dados (data centers) e redes de energia de alta capacidade para operar. Isso ampliou a necessidade física de eletricistas especializados em montagem de subestações, infraestrutura de energia ininterrupta e manutenção preventiva que softwares não conseguem executar.",
-            "question": "Por que a inteligência artificial impulsionou a demanda por eletricistas?"
-          },
-          {
-            "answer": "Não. O trabalho do eletricista envolve atuação em locais imprevisíveis, espaços confinados, reformas prediais antigas, risco de arco elétrico e tomada de decisão manual em campo com normas de segurança (como a NR-10). Essas tarefas exigem destreza física humana e adaptação constante ao ambiente real.",
-            "question": "O trabalho de eletricista corre risco de ser substituído por robôs nos próximos anos?"
-          },
-          {
-            "answer": "Além da formação técnica básica de eletricista instalador e comandos elétricos, é fundamental manter a certificação da NR-10 (Segurança em Instalações e Serviços em Eletricidade) e NR-35 (Trabalho em Altura) atualizadas, buscando especializações em energia solar fotovoltaica, quadros de distribuição e automação predial.",
-            "question": "Quais cursos um eletricista deve fazer para aproveitar essa valorização do mercado?"
-          }
-        ],
-        "sources": [
-          {
-            "accessedAt": "2026-10-03T07:03:43.000Z",
-            "isPrimary": true,
-            "publisher": "Exame Carreira",
-            "title": "A profissão que mais cresceu com a IA é justamente a que ninguém previa",
-            "url": "https://exame.com/inteligencia-artificial/a-profissao-que-mais-cresceu-com-a-ia-e-justamente-a-que-ninguem-previa/"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "articleId": "336fd513-4e09-4957-98cd-5ec59670c101",
-    "translations": {
-      "pt-BR": {
-        "slug": "perguntas-comportamentais-entrevista-metodo-star",
-        "primaryTopicId": "perguntas-comportamentais-entrevista-metodo-star",
-        "status": "published",
-        "title": "Perguntas Comportamentais: 5 Respostas com o Método STAR",
-        "seoTitle": "Perguntas Comportamentais: 5 Respostas com o Método STAR",
-        "type": "article",
-        "media": {
-          "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkABUB8JQAAYuoZMTa6AAD+wGWzN8kcCHfZ91G3d+Ylevy72gqPjoMdN83MEin6D95iCER11ysADCLgAA==",
-          "coverAlt": "Entrevista de emprego com diálogo profissional e avaliação comportamental",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/perguntas-comportamentais-entrevista-metodo-star/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/perguntas-comportamentais-entrevista-metodo-star/cover-square.webp",
-          "photographer": "amtec_photos",
-          "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Woman_Conducting_an_Interview.jpg"
-        },
-        "description": "Domine as perguntas comportamentais mais difíceis com o método STAR. Exemplos reais, tabela comparativa e banco de histórias para passar na entrevista.",
-        "excerpt": "Aprenda a estruturar respostas STAR para as perguntas comportamentais mais difíceis e aumente sua taxa de aprovação.",
-        "category": "Currículo ATS",
-        "cluster": "processos-seletivos",
-        "searchIntent": "informational",
-        "primaryQuestion": "Quais são as perguntas comportamentais mais difíceis na entrevista e como respondê-las com o método STAR?",
-        "editorial": {
-          "source": "internal",
-          "priority": "B",
-          "primaryKeyword": "perguntas comportamentais mais dificeis na entrevista e como responder com metodo star",
-          "secondaryKeywords": [],
-          "contentRole": "satellite",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/",
-        "recommendedOn": [],
-        "relatedArticleIds": [
-          "d3497204-7f9b-4aaf-8910-5ae365108a3c",
-          "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d",
-          "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
-          "self-employed-resume",
-          "send-resume-by-whatsapp"
-        ],
-        "publishedAt": "2026-10-07T18:00:15.791+00:00",
-        "updatedAt": "2026-11-16T18:42:40.106Z",
-        "readingTime": "6 min",
-        "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "As perguntas comportamentais em entrevistas de emprego avaliam resolução de conflitos, resiliência sob pressão e histórico de entregas. Estruture sua resposta aplicando o método STAR (Situação, Tarefa, Ação e Resultado), demonstrando competências práticas com métricas objetivas, aprendizados adquiridos e foco consistente em soluções que impactaram a empresa.",
-        "tags": [
-          "processos-seletivos",
-          "perguntas comportamentais mais dificeis na entrevista e como responder com metodo star",
-          "carreira",
-          "mercado de trabalho"
-        ],
-        "faq": [
-          {
-            "answer": "STAR é uma fórmula simples para estruturar respostas contando histórias reais de trabalho: Situação (o cenário ou problema que você encontrou), Tarefa (qual era a sua responsabilidade direta), Ação (o que você fez na prática para resolver) e Resultado (o desfecho positivo alcançado).",
-            "question": "O que significa a sigla STAR nas entrevistas de emprego?"
-          },
-          {
-            "answer": "Escolha um erro real de trabalho antigo, mas que não envolva conduta ética ou prejuízo financeiro grave. Explique rapidamente o equívoco, assuma a responsabilidade sem culpar terceiros e dê ênfase total à solução rápida que você aplicou e ao aprendizado que evitou que o erro acontecesse novamente.",
-            "question": "O que responder quando o entrevistador pergunta \"Conte sobre um erro que você cometeu\"?"
-          },
-          {
-            "answer": "Treine três histórias do seu histórico profissional com antecedência (uma sobre trabalho em equipe, uma sobre entrega sob pressão e outra sobre atendimento difícil). Na hora da pergunta, respire fundo, agradeça a questão para ganhar alguns segundos de reflexão e siga o roteiro do método STAR de forma calma e natural.",
-            "question": "Como responder a perguntas difíceis se eu fico muito nervoso na hora da entrevista?"
-          }
-        ],
-        "sources": [
-          {
-            "accessedAt": "2026-10-07",
-            "isPrimary": true,
-            "publisher": "Ministério do Trabalho e Emprego",
-            "title": "Ministério do Trabalho e Emprego (MTE) / IBGE - Estatísticas de Emprego",
             "url": "https://www.gov.br/trabalho-e-emprego"
           }
         ]
@@ -280,12 +120,11 @@ export const BLOG_ARTICLES = [
         "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "noticia-entrevistas-video-ia-processos-seletivos",
           "older-worker-resume",
           "general-services-resume"
         ],
         "publishedAt": "2026-10-05T11:50:48.262+00:00",
-        "updatedAt": "2026-11-16T18:42:40.789Z",
+        "updatedAt": "2026-11-18T16:01:33.275Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Os dados indicam que a IA não substitui empregos em massa, mas transforma funções: tarefas repetitivas são automatizadas enquanto cresce a demanda por habilidades digitais, socioemocionais e de supervisão de sistemas. A preparação exige requalificação contínua, domínio de ferramentas como ATS e Gupy e adaptação às exigências da CLT e do MTE.",
@@ -364,7 +203,6 @@ export const BLOG_ARTICLES = [
         "persona": "administrativo",
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
-          "ats-resume-basics",
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
@@ -483,13 +321,11 @@ export const BLOG_ARTICLES = [
         "persona": "Profissionais buscando emprego, transição de carreira e reposicionamento no mercado",
         "relatedArticleIds": [
           "alternativa-ao-canva-para-curriculo-ats",
-          "ats-resume-basics",
-          "palavras-chave-mais-buscadas-para-curriculo-administrativo",
           "older-worker-resume",
           "self-employed-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-16T18:42:39.402Z",
+        "updatedAt": "2026-11-18T16:01:33.777Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A melhor IA para fazer currículo depende da prioridade: o Claude 3.5 Sonnet oferece a redação mais natural e sem exageros para organizar conquistas profissionais; o ChatGPT (GPT-4o) destaca-se em analisar os requisitos da vaga; e o Google Gemini é ágil no cruzamento de dados com o mercado de trabalho. Para aprovação nos computadores de seleção das empresas (como Gupy e Workday), nunca use a IA para gerar o arquivo final: use-a para organizar suas ideias e monte o documento em editores tradicionais (como Google Docs ou Word) em formato limpo de coluna única.",
@@ -603,11 +439,9 @@ export const BLOG_ARTICLES = [
         },
         "commercialTarget": "/",
         "recommendedOn": [],
-        "relatedArticleIds": [
-          "ats-resume-basics"
-        ],
+        "relatedArticleIds": [],
         "publishedAt": "2026-10-16T15:47:03.279+00:00",
-        "updatedAt": "2026-11-10T15:25:12.677Z",
+        "updatedAt": "2026-11-18T16:01:34.159Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A melhor alternativa ao Canva para currículo compatível com ATS é utilizar um gerador focado em legibilidade de máquina, como o Applin. Enquanto o Canva prioriza estética visual com caixas flutuantes e múltiplas colunas que fragmentam a leitura da Gupy, um modelo ATS utiliza coluna única linear, cabeçalhos padronizados e texto vetorial pesquisável em PDF.",
@@ -616,7 +450,10 @@ export const BLOG_ARTICLES = [
           "currículo canva passa no ats",
           "canva curriculo reprova gupy",
           "modelo de curriculo compativel com ats",
-          "canva vs applin ats"
+          "canva vs applin ats",
+          "word ou pdf",
+          "formatação ats",
+          "teste bloco de notas"
         ],
         "keyTakeaways": [
           "Por que modelos de currículo do Canva costumam ser reprovados pelos computadores das empresas",
@@ -689,278 +526,6 @@ export const BLOG_ARTICLES = [
             "publisher": "Lever Help",
             "title": "Understanding Resume Parsing",
             "url": "https://help.lever.co/s/article/Understanding-Resume-Parsing"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "articleId": "ats-resume-basics",
-    "translations": {
-      "pt-BR": {
-        "slug": "curriculo-ats-o-que-e",
-        "primaryTopicId": "curriculo-ats",
-        "status": "published",
-        "title": "Currículo ATS: Word ou PDF, Como Funciona e Modelos",
-        "seoTitle": "Currículo ATS: Word ou PDF, Como Funciona e Modelos",
-        "type": "article",
-        "media": {
-          "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkABUB8JaACdAC1SgJJIAAA/q+eGtJHWYj35aIhDZFbzXRR/5V4LOZilINMYZ+g+lA1Fw2OAAAA",
-          "coverAlt": "Estrutura esquemática de currículo formatado para triagem de sistemas ATS",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-ats-o-que-e/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-ats-o-que-e/cover-square.webp",
-          "photographer": "Redação Applin",
-          "provider": "Acervo Técnico Applin",
-          "sourcePageUrl": "https://applin.com.br/politica-editorial"
-        },
-        "description": "Word ou PDF no ATS? Entenda como funciona a triagem da Gupy e Kenoby, aplique o Teste do Bloco de Notas em 3 etapas e use modelos prontos aprovados.",
-        "excerpt": "Guia definitivo sobre currículo ATS: descubra se é melhor Word ou PDF, faça o Teste do Bloco de Notas em 3 etapas e garanta leitura 100% pelo robô.",
-        "category": "Currículo ATS",
-        "cluster": "ats-fundamentos",
-        "searchIntent": "informational",
-        "primaryQuestion": "Como funciona a triagem ATS e como formatar um currículo para ser aprovado por sistemas de recrutamento?",
-        "editorial": {
-          "source": "internal",
-          "priority": "A",
-          "primaryKeyword": "curriculo ats",
-          "secondaryKeywords": [
-            "como funciona a triagem ats",
-            "o que e triagem ats",
-            "parser de curriculo como funciona",
-            "como passar no filtro ats",
-            "gupy triagem automatica curriculo",
-            "leitura automatizada de curriculo",
-            "curriculo compativel com ats",
-            "palavras chave ats curriculo"
-          ],
-          "contentRole": "pillar",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/",
-        "recommendedOn": [
-          "/"
-        ],
-        "relatedArticleIds": [
-          "send-resume-by-whatsapp",
-          "gupy-resume-screening",
-          "ai-resume-writing",
-          "alternativa-ao-canva-para-curriculo-ats"
-        ],
-        "publishedAt": "2026-07-23T00:00:00+00:00",
-        "updatedAt": "2026-11-11T18:48:57.325Z",
-        "readingTime": "10 min",
-        "authorName": "Genildo Burgos",
-        "heroAnswer": "A triagem ATS (Applicant Tracking System) funciona através de softwares que extraem o texto do currículo (parsing), organizam as seções e calculam um índice de afinidade (score) baseado na correspondência de palavras-chave, formação e competências exigidas na vaga. Para ser aprovado, o documento deve ter coluna única, texto selecionável em PDF/Word e correspondência semântica com os requisitos reais da empresa, evitando elementos visuais complexos que travam a leitura automática.",
-        "tags": [
-          "currículo ATS",
-          "palavras-chave currículo",
-          "Gupy",
-          "recrutamento"
-        ],
-        "keyTakeaways": [
-          "ATS (Applicant Tracking System) é o programas de computador usado pelo RH para primeira seleção pelo computador de candidatos.",
-          "Prefira formato visual de coluna única, texto selecionável e nomes padrão de seções.",
-          "Inclua as palavras-chave exatas exigidas na vaga de forma natural dentro do contexto de suas experiências.",
-          "Use arquivo .docx ou PDF com texto selecionável e evite imagens, tabelas e colunas que quebram o parser do ATS.",
-          "Estrutura vencedora: títulos padrão (Experiência Profissional, Formação Acadêmica, Habilidades), fonte Arial ou Calibri 10-12, margens de 2 cm.",
-          "Insira palavras-chave exatas da vaga no título, resumo e experiências, incluindo siglas como CNH, CLT, PJ, EAR e MOPP quando aplicável.",
-          "Nunca use cabeçalho/rodapé para informações essenciais: o ATS pode ignorar ou duplicar o conteúdo.",
-          "Teste o arquivo copiando e colando em um bloco de notas: se a ordem quebrar, o ATS também terá dificuldade."
-        ],
-        "faq": [
-          {
-            "answer": "O software ATS realiza três etapas automáticas: primeiro, o parsing (extração e limpeza do texto bruto do arquivo); segundo, a categorização de entidades (identificação de cargos, datas, escolaridade e ferramentas); e terceiro, o cálculo de afinidade (ranking de compatibilidade entre as palavras-chave do candidato e os requisitos da vaga).",
-            "question": "Como funciona a triagem ATS na prática?"
-          },
-          {
-            "answer": "A inteligência artificial da Gupy não opera apenas como um filtro booleano eliminatório por repetição de palavras. O sistema calcula uma pontuação de afinidade baseada em similaridade semântica de todo o perfil e das respostas aos testes. Porém, requisitos eliminatórios prévios (como CNH obrigatória, escolaridade mínima ou localização) podem desclassificar o candidato antes mesmo da avaliação do texto.",
-            "question": "A Gupy elimina currículos automaticamente por palavras-chave?"
-          },
-          {
-            "answer": "A maioria dos algoritmos de extração (parsers) lê o documento linha por linha, da esquerda para a direita. Em layouts de duas colunas ou caixas de texto flutuantes, o robô mistura informações de blocos distintos (por exemplo, colando o nome de uma empresa com as habilidades de outra), gerando um texto ilegível que derruba a pontuação do candidato.",
-            "question": "Por que formatos de duas colunas e caixas de texto reprovam no ATS?"
-          },
-          {
-            "answer": "Tanto o PDF quanto o Word (.docx) são aceitos pelos robôs de ATS modernos (Gupy, Kenoby, Workable). A regra de ouro é: utilize PDF gerado diretamente de editor de texto (Word ou Google Docs) com texto 100% selecionável. O Word é indicado apenas quando a vaga exigir expressamente a extensão .docx. Evite PDFs de imagem gerados no Canva, pois eles não possuem camada de texto legível para o robô.",
-            "question": "Qual formato de arquivo é melhor para ATS: PDF ou Word?"
-          },
-          {
-            "answer": "Não. Muitos parsers de recrutamento ignoram completamente a área de cabeçalho e rodapé nativa do Word ou do PDF para economizar processamento. Coloque seu nome, telefone, e-mail, cidade e link do LinkedIn no corpo principal do texto, logo no início da página.",
-            "question": "Dados de contato podem ficar no cabeçalho ou rodapé do arquivo?"
-          },
-          {
-            "answer": "O método mais eficaz é o Teste do Bloco de Notas: abra seu currículo, selecione tudo (Ctrl+A), copie (Ctrl+C) e cole (Ctrl+V) no Bloco de Notas (Notepad). Se o texto colar na ordem cronológica correta, com contatos íntegros e sem embaralhar seções, seu currículo será perfeitamente indexado por qualquer sistema ATS.",
-            "question": "Como saber se meu currículo passou na leitura do robô ATS?"
-          }
-        ],
-        "sources": [
-          {
-            "accessedAt": "2026-07-24",
-            "isPrimary": false,
-            "publisher": "Gupy",
-            "title": "Como funciona a ordenação da Gupy",
-            "url": "https://www.gupy.io/blog-do-emprego/como-funciona-a-ordenacao-da-gupy"
-          },
-          {
-            "accessedAt": "2026-07-24",
-            "isPrimary": false,
-            "publisher": "Gupy",
-            "title": "Veja dicas e boas práticas para o seu currículo na Gupy",
-            "url": "https://www.gupy.io/blog-do-emprego/boas-praticas-curriculo-gupy"
-          },
-          {
-            "accessedAt": "2026-07-24",
-            "isPrimary": false,
-            "publisher": "Harvard FAS Mignone Center for Career Success",
-            "title": "Harvard College Guide to Creating a Strong Resume",
-            "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Governo Federal",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Estatísticas e Normas Trabalhistas",
-            "url": "https://www.gov.br/trabalho-e-emprego"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": true,
-            "publisher": "Gupy",
-            "title": "Gupy - Como funciona a triagem de currículos por ATS",
-            "url": "https://www.gupy.io"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "LinkedIn",
-            "title": "LinkedIn - Dicas para otimizar seu currículo e perfil",
-            "url": "https://www.linkedin.com/help/linkedin"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Catho",
-            "title": "Catho - Guia de currículo e processos seletivos",
-            "url": "https://www.catho.com.br"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "articleId": "building-maintenance-assistant-resume",
-    "translations": {
-      "pt-BR": {
-        "slug": "curriculo-auxiliar-manutencao-predial",
-        "primaryTopicId": "curriculo-auxiliar-manutencao-predial",
-        "status": "published",
-        "title": "Currículo para Manutenção Predial: 4 Eixos e Modelo Pronto",
-        "seoTitle": "Currículo para Manutenção Predial: 4 Eixos e Modelo Pronto",
-        "type": "guide",
-        "media": {
-          "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Equipe de manutenção predial atuando na reparação estrutural, alvenaria e conservação em dependências de edifício",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-manutencao-predial/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-manutencao-predial/cover-square.webp",
-          "photographer": "Jefferson Rudy/Agência Senado",
-          "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Repara%C3%A7%C3%A3o_ap%C3%B3s_ato_de_vandalismo_no_Congresso_Nacional_(52634065443).jpg"
-        },
-        "description": "Aprenda como fazer currículo para auxiliar de manutenção predial: rotinas de hidráulica, elétrica básica, NR-10, NR-35, ferramentas e modelo pronto.",
-        "excerpt": "Descubra como estruturar o currículo para auxiliar de manutenção predial: ferramentas essenciais, elétrica básica, hidráulica, NR-10, NR-35 e modelo prático.",
-        "category": "Profissões e ofícios",
-        "cluster": "profissoes-oficios",
-        "searchIntent": "practical",
-        "primaryQuestion": "Como fazer um currículo para auxiliar de manutenção predial?",
-        "editorial": {
-          "source": "internal",
-          "priority": "B",
-          "primaryKeyword": "Currículo para Manutenção Predial: 4 Eixos e Modelo Pronto",
-          "secondaryKeywords": [],
-          "contentRole": "satellite",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/",
-        "recommendedOn": [
-          "/"
-        ],
-        "relatedArticleIds": [
-          "doorman-access-controller-resume",
-          "send-resume-by-whatsapp",
-          "self-employed-resume",
-          "ats-resume-basics",
-          "electrician-resume",
-          "mechanic-maintenance-technician-resume"
-        ],
-        "publishedAt": "2026-11-04T18:07:14.554Z",
-        "updatedAt": "2026-11-10T15:33:23.246Z",
-        "readingTime": "11 min",
-        "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo para auxiliar de manutenção predial deve comprovar atuação polivalente em elétrica básica, hidráulica, pintura e pequenos reparos civis. Especifique ferramentas dominadas, conformidade com normas regulamentadoras (NR-10 e NR-35) e capacidade de atendimento ágil a ordens de serviço preventivas e corretivas em condomínios, indústrias ou edifícios comerciais.",
-        "tags": [
-          "currículo auxiliar de manutenção",
-          "manutenção predial",
-          "NR-10 e NR-35 currículo",
-          "manutenção condomínio",
-          "profissoes-oficios"
-        ],
-        "faq": [
-          {
-            "answer": "Não é obrigatório ter formação técnica de nível médio completa (como eletrotécnica ou edificações). No entanto, ter cursos de qualificação profissional rápida no SENAI ou escolas equivalentes (como Eletricista Instalador Residencial, Encanador e NR-10) destaca seu currículo perante a concorrência na triagem inicial das empresas de facilities.",
-            "question": "Precisa de curso técnico para ser auxiliar de manutenção predial?"
-          },
-          {
-            "answer": "Descreva as atividades práticas executadas com exatidão técnica e vocabulário formal: atuação autônoma em reformas e reparos residenciais, execução de instalações elétricas monofásicas e bifásicas, substituição de tubulações hidráulicas em PVC/PPR e acabamentos civis com ferramentas próprias.",
-            "question": "O que colocar no currículo se aprendi manutenção predial por conta própria?"
-          },
-          {
-            "answer": "Sim, com altíssima procura no mercado. Condomínios residenciais e empresas de conservação valorizam a maturidade, a estabilidade de comportamento, o zelo na conservação das ferramentas e a paciência diagnóstica para localizar vazamentos ocultos e falhas elétricas que profissionais inexperientes negligenciam.",
-            "question": "Profissionais acima de 50 anos têm espaço no setor de manutenção predial?"
-          },
-          {
-            "answer": "O auxiliar de manutenção predial atua no suporte polivalente e na resolução de chamados rotineiros de baixa e média complexidade (troca de lâmpadas, reparos em torneiras e válvulas, pintura de áreas comuns e fechaduras). O oficial de manutenção ou eletricista especializado lidera intervenções estruturais pesadas que exigem registro técnico em conselho (CFT/CREA) ou comandos elétricos avançados.",
-            "question": "Qual a diferença entre Auxiliar de Manutenção Predial (CBO 5143-10) e Oficial de Manutenção?"
-          },
-          {
-            "answer": "Depende da natureza e do tempo de exposição nas rotinas diárias. Intervenções habituais em quadros elétricos de distribuição energizados podem caracterizar adicional de periculosidade (30% sobre o salário base conforme NR-16). Já a higienização de caixas de gordura ou contato com esgoto pode gerar adicional de insalubridade (NR-15), mediante laudo pericial (LTCAT) expedido pela empresa.",
-            "question": "O auxiliar de manutenção predial tem direito a adicional de periculosidade ou insalubridade?"
-          }
-        ],
-        "sources": [
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": true,
-            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
-            "title": "CBO 5143-10: Auxiliar de Manutenção Predial (Trabalhador de Manutenção de Edificações)",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
-          },
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": true,
-            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
-            "title": "NR-10: Segurança em Instalações e Serviços em Eletricidade",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-10-nr-10"
-          },
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": false,
-            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
-            "title": "NR-35: Trabalho em Altura (Diretrizes para Serviços Acima de 2 Metros)",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-35-nr-35"
-          },
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": false,
-            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
-            "title": "NR-06: Equipamentos de Proteção Individual (EPI)",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-06-nr-06"
-          },
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": false,
-            "publisher": "Associação Brasileira de Normas Técnicas (ABNT)",
-            "title": "ABNT NBR 5674: Manutenção de Edificações — Requisitos para o Sistema de Gestão",
-            "url": "https://www.abntcatalogo.com.br/norma.aspx?ID=101037"
           }
         ]
       }
@@ -1214,7 +779,6 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
           "general-services-resume",
-          "ats-resume-basics",
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
@@ -1311,13 +875,12 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [
           "driver-resume",
-          "truck-driver-resume",
           "general-services-resume",
           "self-employed-resume",
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-10-15T14:00:00+00:00",
-        "updatedAt": "2026-11-11T17:05:40.995Z",
+        "updatedAt": "2026-11-18T16:01:34.783Z",
         "readingTime": "7 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para saber onde colocar a CNH no currículo, siga três regras diretas: 1) Posicione no Cabeçalho (topo) quando dirigir for o requisito principal da função (motorista, entregador, técnico volante); 2) Posicione em Informações Adicionais (rodapé) quando a condução for secundária ou opcional (vendas, administrativo); 3) Omita se a vaga for interna sem deslocamento. Informe apenas a categoria (A, B, C, D ou E), anotação EAR se remunerado e disponibilidade de veículo próprio, nunca inserindo o número do registro por segurança LGPD.",
@@ -1417,17 +980,15 @@ export const BLOG_ARTICLES = [
         "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "ats-resume-basics",
+          "alternativa-ao-canva-para-curriculo-ats",
           "gupy-resume-screening",
           "career-change-resume",
-          "noticia-entrevistas-video-ia-processos-seletivos",
           "older-worker-resume",
           "como-preencher-perfil-na-gupy-para-passar-nos-testes",
-          "palavras-chave-mais-buscadas-para-curriculo-administrativo",
           "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
         "publishedAt": "2026-10-01T03:00:00.115+00:00",
-        "updatedAt": "2026-11-06T19:28:47.319Z",
+        "updatedAt": "2026-11-18T16:01:35.048Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Estruture a seção de habilidades em lista simples, coluna única, com título padrão ('Habilidades' ou 'Competências Técnicas') e termos idênticos aos do anúncio somados à nomenclatura da CBO, sempre com nível e evidência. Evite colunas, gráficos de estrelas e adjetivos soltos: o ATS compara termos e descarta o que não consegue ler.",
@@ -1540,13 +1101,12 @@ export const BLOG_ARTICLES = [
           "gupy-resume-screening",
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
           "older-worker-resume",
-          "noticia-entrevistas-video-ia-processos-seletivos",
-          "ats-resume-basics",
+          "alternativa-ao-canva-para-curriculo-ats",
           "self-employed-resume",
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-10-01T03:00:06.963+00:00",
-        "updatedAt": "2026-11-16T18:42:38.129Z",
+        "updatedAt": "2026-11-18T16:01:35.318Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para passar nos testes da Gupy, preencha o perfil com palavras-chave exatas da vaga, dados verificáveis (CNH, CLT, certificações), experiências com verbos de ação e métricas, e mantenha o perfil 100% completo — é isso que o ATS lê antes de liberar a etapa de testes.",
@@ -1610,132 +1170,6 @@ export const BLOG_ARTICLES = [
             "publisher": "Catho",
             "title": "Catho — Guia do Candidato: como se destacar em processos seletivos",
             "url": "https://www.catho.com.br/"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "articleId": "condominium-superintendent-resume",
-    "translations": {
-      "pt-BR": {
-        "slug": "curriculo-para-zelador-predial",
-        "primaryTopicId": "curriculo-para-zelador-predial",
-        "status": "published",
-        "title": "Currículo para Zelador Predial: Modelo Pronto e Rotinas NR",
-        "seoTitle": "Currículo para Zelador Predial: Modelo Pronto e Rotinas NR",
-        "type": "guide",
-        "media": {
-          "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Profissional de zeladoria predial realizando inspeção técnica, conservação e cuidados em área comum de edifício",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-zelador-predial/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-zelador-predial/cover-square.webp",
-          "photographer": "Edilson Rodrigues/Agência Senado",
-          "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:T%C3%BAnel_do_Tempo_-_Manuten%C3%A7%C3%A3o_(54518651412).jpg"
-        },
-        "description": "Aprenda como fazer currículo para zelador predial: manutenção de bombas, barriletes, NR-10, NR-35, liderança de portaria e modelo pronto.",
-        "excerpt": "Descubra como estruturar o currículo para zelador predial: manutenção preventiva, barriletes, geradores, liderança de equipe, normas técnicas e modelo prático.",
-        "category": "Profissões e ofícios",
-        "cluster": "profissoes-oficios",
-        "searchIntent": "practical",
-        "primaryQuestion": "Como fazer um currículo para zelador predial e encarregado de condomínio?",
-        "editorial": {
-          "source": "internal",
-          "priority": "B",
-          "primaryKeyword": "Currículo para Zelador Predial: Modelo Pronto e Rotinas NR",
-          "secondaryKeywords": [],
-          "contentRole": "satellite",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/",
-        "recommendedOn": [
-          "/"
-        ],
-        "relatedArticleIds": [
-          "doorman-access-controller-resume",
-          "building-maintenance-assistant-resume",
-          "send-resume-by-whatsapp",
-          "self-employed-resume",
-          "ats-resume-basics",
-          "electrician-resume"
-        ],
-        "publishedAt": "2026-11-04T18:16:47.553Z",
-        "updatedAt": "2026-11-10T19:31:29.025Z",
-        "readingTime": "14 min",
-        "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo para zelador predial deve comprovar domínio prático da manutenção preventiva (hidráulica, elétrica e barriletes), conformidade com normas técnicas (NR-10 e NR-35) e capacidade de liderança operacional da equipe de portaria e limpeza. Destaque o porte dos condomínios atendidos (número de torres e unidades), certificações técnicas e rotinas de fiscalização de fornecedores terceirizados.",
-        "tags": [
-          "currículo zelador predial",
-          "zelador de condomínio",
-          "manutenção preventiva predial",
-          "liderança portaria e limpeza",
-          "profissoes-oficios"
-        ],
-        "faq": [
-          {
-            "answer": "Sim, na grande maioria dos condomínios residenciais e comerciais, a maturidade é vista como um diferencial de alto valor. Síndicos e condôminos buscam no zelador atributos como serenidade emocional, estabilidade residencial, maturidade para mediar atritos de vizinhança e responsabilidade na guarda das chaves do edifício. Profissionais maduros que demonstram vitalidade, conhecimento das rotinas prediais e pontualidade têm ampla aceitação no mercado imobiliário brasileiro.",
-            "question": "Ter mais de 50 anos é um diferencial positivo na contratação de zelador?"
-          },
-          {
-            "answer": "O porteiro atua no controle rigoroso de fluxo de pedestres, veículos e correspondências no posto da guarita, não tendo atribuições de manutenção nem de supervisão geral do condomínio. Já o zelador (CBO 5141-20) é o encarregado geral da conservação das instalações, tendo como função inspecionar o prédio, supervisionar os demais empregados (inclusive os porteiros), acompanhar prestadores de serviços e reportar anomalias diretamente ao síndico.",
-            "question": "Qual a diferença legal entre Zelador (CBO 5141-20) e Porteiro (CBO 5141-10)?"
-          },
-          {
-            "answer": "Não. Antigamente, quase todos os prédios dispunham de apartamento funcional para o zelador residente. Hoje em dia, muitos condomínios optam por contratar zeladores não residentes, que cumprem jornadas regulares de 44 horas semanais (geralmente de segunda a sexta com meio período no sábado). O condomínio que exige zelador residente deve fornecer a habitação funcional com as devidas previsões em convenção coletiva e na CLT.",
-            "question": "É obrigatório morar no condomínio para exercer a função de zelador?"
-          },
-          {
-            "answer": "As Convenções Coletivas de Trabalho (CCT) dos sindicatos de condomínios preveem, na maioria dos estados, regras sobre o acúmulo de função. Se o zelador for designado pelo síndico para executar rotinas específicas de manutenção que excedam as atribuições normais de fiscalização (como pintura geral, reformas de alvenaria pesada ou intervenções elétricas estruturais), a convenção costuma fixar um adicional percentual sobre o salário base. A manutenção preventiva básica e a fiscalização, contudo, já fazem parte do escopo regular da função.",
-            "question": "O zelador tem direito a adicional por acúmulo de função ao fazer pequenos reparos?"
-          },
-          {
-            "answer": "Para a maioria dos condomínios residenciais verticais tradicionais, a CNH não é um pré-requisito eliminatório. No entanto, em condomínios horizontais fechados (de casas), condomínios logísticos ou grandes condomínios-clube onde o zelador precisa se deslocar em veículos de apoio, utilitários ou carrinhos elétricos internos, a posse da CNH categoria B passa a ser uma exigência do anúncio. Ter a CNH anotada no currículo é sempre uma vantagem complementar.",
-            "question": "Ter Carteira Nacional de Habilitação (CNH) é obrigatório para ser zelador predial?"
-          }
-        ],
-        "sources": [
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": true,
-            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
-            "title": "CBO 5141-20: Zelador de Edifício e CBO 5141-10: Porteiro de Edifícios",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
-          },
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": true,
-            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
-            "title": "NR-10: Segurança em Instalações e Serviços em Eletricidade",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-10-nr-10"
-          },
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": false,
-            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
-            "title": "NR-35: Trabalho em Altura",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-35-nr-35"
-          },
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": false,
-            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
-            "title": "NR-06: Equipamentos de Proteção Individual (EPI)",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-06-nr-06"
-          },
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": false,
-            "publisher": "Associação Brasileira de Normas Técnicas (ABNT)",
-            "title": "ABNT NBR 5674: Manutenção de Edificações — Requisitos para o Sistema de Gestão",
-            "url": "https://www.abntcatalogo.com.br/norma.aspx?ID=101037"
-          },
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": false,
-            "publisher": "Presidência da República — Legislação Federal",
-            "title": "Código Civil Brasileiro — Lei nº 10.406/2002 (Artigo 1.348 — Deveres do Síndico)",
-            "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
           }
         ]
       }
@@ -1873,12 +1307,11 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "general-services-resume",
           "doorman-access-controller-resume",
-          "building-maintenance-assistant-resume",
           "self-employed-resume",
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-11-10T17:21:12.061Z",
-        "updatedAt": "2026-11-11T17:25:41.039Z",
+        "updatedAt": "2026-11-18T16:01:35.714Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para passar na triagem de auxiliar de limpeza, organize seu currículo em uma única página destacando ambientes atendidos (escritórios, condomínios ou clínicas), técnicas de desinfecção, diluição correta de produtos químicos e uso de EPIs. Evite termos genéricos como \"dedicado\" e comprove sua pontualidade através de rotinas e referências de confiança.",
@@ -1948,101 +1381,6 @@ export const BLOG_ARTICLES = [
     }
   },
   {
-    "articleId": "curriculo-recepcionista-hospitalar-clinica",
-    "translations": {
-      "pt-BR": {
-        "slug": "curriculo-recepcionista-hospitalar-clinica",
-        "primaryTopicId": "servicos-atendimento",
-        "status": "published",
-        "title": "Currículo Recepcionista Hospitalar: Modelos Prontos e TISS",
-        "seoTitle": "Currículo Recepcionista Hospitalar: Modelos Prontos e TISS",
-        "type": "guide",
-        "media": {
-          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
-          "coverAlt": "Balcão de recepção e triagem de pacientes em hospital e clínica médica com sistema de prontuário e atendimento",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-recepcionista-hospitalar-clinica/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-recepcionista-hospitalar-clinica/cover-square.webp",
-          "photographer": "玄史生",
-          "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Linkou_CGMH_Admission_Center_and_SET_News_20180802.jpg"
-        },
-        "description": "Guia prático e modelos de currículo para recepcionista hospitalar e de clínica. Domine sistemas Tasy e MV, guias TISS/TUSS, prevenção de glosas e acolhimento 45+.",
-        "excerpt": "Aprenda a estruturar um currículo atrativo para recepção em saúde: sistemas MV Soul e Tasy, faturamento de guias TISS/TUSS, prevenção de glosas, protocolos Manchester e acolhimento humanizado para candidatos 45+.",
-        "category": "Profissões e ofícios",
-        "cluster": "servicos-atendimento",
-        "searchIntent": "practical",
-        "primaryQuestion": "Como fazer um currículo para recepcionista hospitalar e de clínica médica?",
-        "editorial": {
-          "source": "internal",
-          "priority": "B",
-          "primaryKeyword": "Currículo Recepcionista Hospitalar: Modelos Prontos e TISS",
-          "secondaryKeywords": [],
-          "contentRole": "satellite",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/",
-        "recommendedOn": [
-          "/"
-        ],
-        "relatedArticleIds": [],
-        "publishedAt": "2026-11-04T18:24:25.124Z",
-        "updatedAt": "2026-11-10T15:33:23.246Z",
-        "readingTime": "12 min",
-        "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo para recepcionista hospitalar e de clínica médica deve comprovar domínio prático de sistemas de prontuário eletrônico (como MV Soul e Tasy), agilidade no faturamento de guias TISS/TUSS de convênios médicos e excelência em acolhimento humanizado. Destaque estabilidade emocional, discrição no tratamento de dados sensíveis sob a LGPD e experiência na gestão de fluxos de pronto atendimento ou consultas eletivas com foco em zero glosas.",
-        "tags": [
-          "servicos-atendimento",
-          "carreira",
-          "curriculo"
-        ],
-        "faq": [
-          {
-            "answer": "Gestores hospitalares e administradores de clínicas valorizam profissionais maduros pela inteligência emocional comprovada, capacidade de acolher pacientes fragilizados sem atrito, pontualidade rigorosa e menor taxa de absenteísmo ou trocas repentinas de emprego em comparação a perfis mais inexperientes.",
-            "question": "Qual é a vantagem de profissionais com mais de 45 ou 50 anos nessa função?"
-          },
-          {
-            "answer": "Sim. Se você possui facilidade com informática básica, digitação ágil e operou qualquer sistema informatizado comercial ou ERP corporativo, destaque essa capacidade de rápida adaptação técnica. Muitas redes de saúde treinam recepcionistas dedicadas nos módulos internos caso identifiquem empatia genuína e postura profissional.",
-            "question": "Não conheço os sistemas MV Soul ou Tasy. Ainda posso conseguir a vaga?"
-          },
-          {
-            "answer": "No pronto atendimento (PA/PS), a rotina é dinâmica e sob pressão contínua, com alta rotatividade de fichas de urgência, articulação com triagem Manchester e escalas 12x36 (diurnas ou noturnas). Em consultórios eletivos, o fluxo é planejado, com agendamentos fixos, confirmação antecipada de agenda e acompanhamento personalizado de retornos.",
-            "question": "Qual a diferença entre a rotina de pronto atendimento e consultório eletivo?"
-          },
-          {
-            "answer": "Glosa é o não pagamento de um atendimento ou exame pela operadora de plano de saúde por divergências cadastrais. A recepcionista atua na prevenção primária: confere elegibilidade ativa, valida pedidos médicos legíveis com CID e CRM, digita procedimentos TUSS corretos e assegura a assinatura digital ou física do paciente na guia.",
-            "question": "O que é glosa de faturamento e como a recepcionista atua para preven-la?"
-          },
-          {
-            "answer": "Não. A escolaridade padrão exigida pelo mercado é Ensino Médio completo. No entanto, cursos livres profissionalizantes em Recepção Hospitalar, Faturamento TISS e Atendimento Humanizado (com carga horária de 40h a 120h) são fortes aceleradores de contratação.",
-            "question": "É exigido curso superior para trabalhar na recepção hospitalar?"
-          }
-        ],
-        "sources": [
-          {
-            "title": "Classificação Brasileira de Ocupações (CBO 4221-10: Recepcionista de consultório médico)",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
-          },
-          {
-            "title": "Agência Nacional de Saúde Suplementar (ANS) — Regulamentação do Padrão TISS e Terminologia TUSS",
-            "url": "https://www.gov.br/ans/pt-br/assuntos/prestadores/padrao-para-troca-de-informacao-de-saude-suplementar-2013-tiss"
-          },
-          {
-            "title": "Presidência da República — Lei Federal nº 13.709/2018 (Lei Geral de Proteção de Dados - LGPD)",
-            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
-          },
-          {
-            "title": "Presidência da República — Lei Federal nº 10.048/2000 (Lei de Prioridade no Atendimento)",
-            "url": "https://www.planalto.gov.br/ccivil_03/leis/l10048.htm"
-          },
-          {
-            "title": "Conselho Federal de Medicina (CFM) — Normas Éticas sobre Prontuário Médico e Sigilo",
-            "url": "https://portal.cfm.org.br/"
-          }
-        ]
-      }
-    }
-  },
-  {
     "articleId": "d3497204-7f9b-4aaf-8910-5ae365108a3c",
     "translations": {
       "pt-BR": {
@@ -2079,11 +1417,10 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [],
         "relatedArticleIds": [
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d",
-          "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
-          "336fd513-4e09-4957-98cd-5ec59670c101"
+          "0c98b98e-4b08-4e90-b491-4b4e99a7da77"
         ],
         "publishedAt": "2026-10-07T18:00:12.183+00:00",
-        "updatedAt": "2026-11-12T17:24:12.484Z",
+        "updatedAt": "2026-11-18T16:01:35.974Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para ser encontrado por quem contrata e selecionadores de vagas no LinkedIn, otimize o título e a seção 'Sobre' com palavras-chave da sua área, ative o modo 'Aberto a Oportunidades', mantenha o perfil atualizado e integrado a ATS como Gupy e Kenoby, e participe de comunidades do seu setor.",
@@ -2230,11 +1567,10 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [],
         "relatedArticleIds": [
           "d6183e53-9b99-4ef7-bceb-709d7434667a",
-          "d3497204-7f9b-4aaf-8910-5ae365108a3c",
-          "336fd513-4e09-4957-98cd-5ec59670c101"
+          "d3497204-7f9b-4aaf-8910-5ae365108a3c"
         ],
         "publishedAt": "2026-10-07T18:00:04.461+00:00",
-        "updatedAt": "2026-11-12T17:24:46.862Z",
+        "updatedAt": "2026-11-18T16:01:36.478Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para encontrar emprego rápido em 2026, otimize seu currículo para sistemas ATS, diversifique canais de candidatura, prepare-se para entrevistas, ative sua rede de contatos e entenda seus direitos trabalhistas. Um plano de ação com metas diárias e prazos realistas acelera a recolocação.",
@@ -2404,7 +1740,6 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
           "general-services-resume",
-          "ats-resume-basics",
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
@@ -2506,11 +1841,10 @@ export const BLOG_ARTICLES = [
         "persona": "motorista",
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
-          "ats-resume-basics",
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-12T15:41:37.906Z",
+        "updatedAt": "2026-11-18T15:55:09.205Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para motorista deve mostrar categoria da CNH, EAR quando a atividade exigir e você realmente tiver, tipos de veículos conduzidos, rotas atendidas, entregas ou transporte realizado, atendimento ao cliente, histórico de segurança e cursos relevantes. A regra é simples: destaque requisitos da vaga sem inventar qualificações.",
@@ -2519,7 +1853,11 @@ export const BLOG_ARTICLES = [
           "CNH",
           "EAR",
           "transporte",
-          "currículo profissional"
+          "currículo profissional",
+          "motorista de caminhão",
+          "cnh d e",
+          "mopp",
+          "transporte de cargas"
         ],
         "keyTakeaways": [
           "CNH, EAR e cursos devem aparecer de forma objetiva, mas somente quando forem verdadeiros e relevantes para a vaga.",
@@ -2619,7 +1957,6 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
           "self-employed-resume",
-          "ats-resume-basics",
           "doorman-access-controller-resume",
           "receptionist-resume",
           "mechanic-maintenance-technician-resume"
@@ -2741,11 +2078,10 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [],
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
-          "ats-resume-basics",
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-11T20:05:11.858Z",
+        "updatedAt": "2026-11-18T15:55:07.652Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para eletricista deve mostrar o tipo de serviço realizado, ambiente de atuação, cursos verdadeiros como NR-10 e NR-35, ferramentas usadas e exemplos de instalação, diagnóstico ou manutenção. O foco é provar experiência real com segurança, clareza e palavras da vaga, sem inventar números ou certificações.",
@@ -2753,7 +2089,10 @@ export const BLOG_ARTICLES = [
           "currículo para eletricista",
           "NR-10",
           "manutenção elétrica",
-          "currículo profissional"
+          "currículo profissional",
+          "data centers",
+          "inteligência artificial",
+          "infraestrutura elétrica"
         ],
         "keyTakeaways": [
           "Diferencie experiência predial, industrial e manutenção, porque cada vaga procura evidências diferentes.",
@@ -2894,12 +2233,11 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "older-worker-resume",
           "long-experience-resume",
-          "ats-resume-basics",
-          "send-resume-by-whatsapp",
-          "retail-salesperson-resume"
+          "alternativa-ao-canva-para-curriculo-ats",
+          "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-11-10T20:00:20.509Z",
-        "updatedAt": "2026-11-11T17:16:28.407Z",
+        "updatedAt": "2026-11-18T16:01:37.475Z",
         "readingTime": "9 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Não, a foto no currículo não é obrigatória no Brasil e a regra geral de RH e recrutamento é não colocar. A legislação trabalhista (CLT Art. 373-A e Lei 9.029/95) veda exigências de imagem e idade para evitar discriminação, e robôs ATS descartam fotos em PDF por erros de leitura. As únicas exceções legítimas ocorrem quando o anúncio da vaga solicita a foto expressamente ou para profissões em que a imagem é parte central da função (como modelos, atores e recepção de eventos), caso em que se deve usar retrato sóbrio estilo 3x4 com fundo neutro.",
@@ -3012,7 +2350,6 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [],
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
-          "ats-resume-basics",
           "older-worker-resume",
           "self-employed-resume"
         ],
@@ -3130,7 +2467,6 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [],
         "persona": "gupy",
         "relatedArticleIds": [
-          "ats-resume-basics",
           "send-resume-by-whatsapp",
           "como-preencher-perfil-na-gupy-para-passar-nos-testes",
           "self-employed-resume",
@@ -3222,8 +2558,7 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [],
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
-          "older-worker-resume",
-          "ats-resume-basics"
+          "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
         "updatedAt": "2026-11-06T18:57:19.726Z",
@@ -3358,7 +2693,6 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
           "electrician-resume",
-          "ats-resume-basics",
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
@@ -3407,100 +2741,6 @@ export const BLOG_ARTICLES = [
             "publisher": "Harvard Law School - OPIA",
             "title": "Action Verbs for Resumes",
             "url": "https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/action-verbs/"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "articleId": "noticia-entrevistas-video-ia-processos-seletivos",
-    "translations": {
-      "pt-BR": {
-        "slug": "entrevistas-video-ia-processos-seletivos",
-        "primaryTopicId": "entrevista-video-ia",
-        "status": "published",
-        "title": "Entrevista em Vídeo por IA: Como Pontuar Alto na Gravação",
-        "seoTitle": "Entrevista em Vídeo por IA: Como Pontuar Alto na Gravação",
-        "type": "article",
-        "media": {
-          "blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoQAAkABUB8JYgC7AELZBQiImAA/tyXx6XeGPNps/qwJvo8XAAAAA==",
-          "coverAlt": "Candidata comunicando em entrevista por chamada de vídeo em notebook",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/entrevistas-video-ia-processos-seletivos/cover-horizontal-v2.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/entrevistas-video-ia-processos-seletivos/cover-square-v2.webp",
-          "photographer": "Shixart1985",
-          "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cheerful_woman_smiling_and_making_gestures_with_her_hands_while_talking_on_a_video_call_on_her_laptop.jpg"
-        },
-        "description": "Descubra como os motores de transcrição e análise por IA avaliam entrevistas gravadas no Brasil e veja técnicas práticas para ter aprovação.",
-        "excerpt": "Plataformas de recrutamento expandem o uso de pitch em vídeo gravado com análise algorítmica de fala. Veja como estruturar respostas no método STAR e pontuar alto.",
-        "category": "Carreira & Nichos",
-        "cluster": "carreira",
-        "searchIntent": "informational",
-        "primaryQuestion": "Como funcionam as entrevistas em vídeo gravadas e avaliadas por inteligência artificial?",
-        "editorial": {
-          "source": "internal",
-          "priority": "B",
-          "primaryKeyword": "entrevistas em video ia recrutamento",
-          "secondaryKeywords": [
-            "pitch em video processo seletivo",
-            "metodo star entrevista gravada",
-            "analise de video por ia"
-          ],
-          "contentRole": "satellite",
-          "parentPillarId": "8669c319-e82b-47be-8eb2-af9df6d5b312",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/",
-        "recommendedOn": [],
-        "relatedArticleIds": [
-          "ai-resume-writing",
-          "describe-actual-job-duties",
-          "long-experience-resume",
-          "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
-          "older-worker-resume",
-          "como-preencher-perfil-na-gupy-para-passar-nos-testes",
-          "career-change-resume"
-        ],
-        "publishedAt": "2026-09-22T00:00:00+00:00",
-        "updatedAt": "2026-11-06T02:44:25.449Z",
-        "readingTime": "6 min",
-        "authorName": "Genildo Burgos",
-        "heroAnswer": "As entrevistas em vídeo assíncronas avaliam a concisão, a compatibilidade com a vaga aos requisitos da vaga e a estruturação lógica das respostas por meio de transcrição automatizada. A melhor estratégia para conquistar a pontuação máxima consiste em aplicar a metodologia STAR em respostas cronometradas de até dois minutos, demonstrando resultados concretos de forma articulada.",
-        "tags": [
-          "Notícias",
-          "Entrevista de Emprego",
-          "Vídeo Entrevista",
-          "IA no RH",
-          "Processos Seletivos"
-        ],
-        "keyTakeaways": [
-          "A gravação de pitches de 90 a 120 segundos tem sido amplamente adotada como etapa intermediária de seleção em grandes processos seletivos e programas corporativos no Brasil.",
-          "programas de computador modernos transcrevem o áudio para texto e pontuam a presença de vocabulário técnico e clareza de raciocínio.",
-          "A metodologia STAR (Situação, Tarefa, Ação e Resultado) é a estrutura mais eficaz para cumprir o limite de tempo sem perder conteúdo.",
-          "Leituras robóticas de roteiros na tela reduzem a pontuação e prejudicam a impressão transmitida aos avaliadores humanos."
-        ],
-        "faq": [
-          {
-            "answer": "Em conformidade com diretrizes de privacidade e proteção de dados (LGPD), as principais plataformas de recrutamento concentram a avaliação algorítmica na transcrição do discurso e na coerência das respostas, sem utilizar biometria facial ou microexpressões como critério decisório.",
-            "question": "A IA avalia contato visual e expressões faciais durante o vídeo?"
-          },
-          {
-            "answer": "Para evitar cortes no final, estruture a resposta iniciando pelo resultado ou pela ação principal nos primeiros trinta segundos, garantindo que o núcleo da sua realização seja capturado e compreendido.",
-            "question": "O que fazer se o tempo do vídeo acabar no meio da resposta?"
-          }
-        ],
-        "sources": [
-          {
-            "accessedAt": "2026-09-22",
-            "publisher": "Exame Carreira",
-            "title": "Uma IA vai fazer sua entrevista de emprego, e estas são cinco estratégias para ser aprovado",
-            "url": "https://exame.com/carreira/uma-ia-vai-fazer-sua-entrevista-de-emprego-e-estas-sao-cinco-estrategias-para-ser-aprovado/"
-          },
-          {
-            "accessedAt": "2026-09-22",
-            "publisher": "G1 Economia - Concursos e Emprego",
-            "title": "O que buscam os computadores que agora selecionam currículos",
-            "url": "https://g1.globo.com/economia/concursos-e-emprego/noticia/2021/06/03/o-que-buscam-os-computadores-que-agora-selecionam-curriculos.ghtml"
           }
         ]
       }
@@ -3685,221 +2925,6 @@ export const BLOG_ARTICLES = [
     }
   },
   {
-    "articleId": "palavras-chave-mais-buscadas-para-curriculo-administrativo",
-    "translations": {
-      "pt-BR": {
-        "slug": "palavras-chave-mais-buscadas-para-curriculo-administrativo",
-        "primaryTopicId": "palavras-chave-mais-buscadas-para-curriculo-administrativo",
-        "status": "published",
-        "title": "Currículo Administrativo: 7 Grupos de Palavras-Chave ATS",
-        "seoTitle": "Currículo Administrativo: 7 Grupos de Palavras-Chave ATS",
-        "type": "article",
-        "media": {
-          "coverAlt": "Profissionais administrativas em mesa de trabalho assinando documentos, analisando protocolos e relatórios de gestão",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/palavras-chave-mais-buscadas-para-curriculo-administrativo/cover-square.webp",
-          "photographer": "Jefferson Rudy/Agência Senado",
-          "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Assinatura_de_Protocolo_de_Inten%C3%A7%C3%B5es_entre_Senado_e_IBICT_(25120967097).jpg"
-        },
-        "description": "Descubra as palavras-chave mais buscadas para currículo administrativo, organize por grupos e passe pela triagem do ATS com modelos prontos.",
-        "excerpt": "Guia prático com os termos que os ATS priorizam em vagas administrativas e modelos prontos para aplicar hoje.",
-        "category": "Carreira & Nichos",
-        "cluster": "palavras-chave",
-        "searchIntent": "informational",
-        "primaryQuestion": "Quais são as palavras chave mais buscadas para currículo administrativo que realmente passam pelo ATS?",
-        "editorial": {
-          "source": "internal",
-          "priority": "B",
-          "primaryKeyword": "palavras chave mais buscadas para curriculo administrativo",
-          "secondaryKeywords": [
-            "palavras-chave currículo administrativo",
-            "currículo auxiliar administrativo ATS",
-            "termos ATS assistente administrativo",
-            "otimização de currículo Gupy",
-            "currículo administrativo palavras-chave"
-          ],
-          "contentRole": "satellite",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/",
-        "recommendedOn": [],
-        "relatedArticleIds": [
-          "select-job-description-keywords",
-          "ai-resume-writing",
-          "ats-resume-basics",
-          "older-worker-resume",
-          "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
-          "career-gap-resume"
-        ],
-        "publishedAt": "2026-10-01T03:00:10.374+00:00",
-        "updatedAt": "2026-11-06T19:38:34.204Z",
-        "readingTime": "9 min",
-        "authorName": "Genildo Burgos",
-        "heroAnswer": "As palavras-chave mais buscadas para currículo administrativo são termos técnicos e operacionais que aparecem na descrição da vaga e nos filtros do ATS, como Pacote Office, Excel intermediário, rotinas administrativas, atendimento ao cliente, lançamento em ERP, emissão de notas fiscais, controle de planilhas, CLT, CNH e organização de arquivos. Elas precisam estar no título, no resumo e nas experiências, com contexto e métricas.",
-        "tags": [
-          "currículo",
-          "palavras-chave",
-          "ATS",
-          "administrativo",
-          "Gupy",
-          "carreira"
-        ],
-        "keyTakeaways": [
-          "Palavras-chave de currículo administrativo devem sair da descrição da vaga, não de listas genéricas da internet.",
-          "ATS como Gupy, Kenoby e Catho fazem leitura automática por seções: título, resumo, experiências e formação são os campos mais lidos.",
-          "Termos operacionais como Pacote Office, ERP, lançamento de notas fiscais e controle de planilhas pesam mais que adjetivos como proativo.",
-          "Cada experiência deve trazer verbo de ação + ferramenta + métrica para gerar contexto semântico ao ATS.",
-          "Currículo administrativo com CNH, disponibilidade de horário e regime CLT explícitos evita descarte em filtros eliminatórios."
-        ],
-        "faq": [
-          {
-            "answer": "Não existe número mágico, mas o ideal é cobrir de 70% a 85% dos termos relevantes da vaga. Priorize de 12 a 20 palavras-chave distribuídas entre título, resumo, experiências e formação. Repetir a mesma palavra mais de três vezes sem contexto não aumenta a pontuação no ATS e ainda prejudica a leitura humana.",
-            "question": "Quantas palavras-chave devo colocar no currículo administrativo?"
-          },
-          {
-            "answer": "Não. Práticas como texto branco, fonte minúscula ou palavras escondidas no rodapé são detectadas e podem eliminar o candidato. A Gupy, a Kenoby e a Catho fazem leitura automática do conteúdo visível e estruturado. Coloque as palavras-chave em seções legítimas: título, resumo profissional, experiências e formação.",
-            "question": "O ATS da Gupy lê palavras-chave no rodapé ou em letras brancas?"
-          },
-          {
-            "answer": "Sim, ao menos o título e o resumo profissional. Uma base única serve de esqueleto, mas os termos do topo devem espelhar a descrição da vaga. Isso leva de 10 a 15 minutos por candidatura e aumenta a taxa de combinação no ATS, que é o primeiro filtro antes de qualquer leitura humana.",
-            "question": "Preciso adaptar o currículo administrativo para cada vaga?"
-          },
-          {
-            "answer": "Valem, mas precisam de especificidade. Em vez de apenas Pacote Office, escreva Excel intermediário com tabela dinâmica e PROCV, Word para elaboração de relatórios e PowerPoint para apresentações gerenciais. O ATS busca o termo exato e o recrutador valida o nível na entrevista.",
-            "question": "Palavras-chave como Pacote Office e Excel ainda valem em 2026?"
-          }
-        ],
-        "sources": [
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Governo Federal",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Estatísticas e Normas Trabalhistas",
-            "url": "https://www.gov.br/trabalho-e-emprego"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": true,
-            "publisher": "Gupy",
-            "title": "Gupy - Como funciona a triagem de currículos por ATS",
-            "url": "https://www.gupy.io"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Catho",
-            "title": "Catho - Dicas de currículo e comportamento em processos seletivos",
-            "url": "https://www.catho.com.br"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "LinkedIn",
-            "title": "LinkedIn - Guia de palavras-chave e otimização de perfil profissional",
-            "url": "https://www.linkedin.com/help/linkedin"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "articleId": "production-assistant-resume",
-    "translations": {
-      "pt-BR": {
-        "slug": "curriculo-auxiliar-de-producao",
-        "primaryTopicId": "curriculo-auxiliar-de-producao",
-        "status": "published",
-        "title": "Currículo Auxiliar de Produção: Modelo Pronto em 5 Passos",
-        "seoTitle": "Currículo Auxiliar de Produção: Modelo Pronto em 5 Passos",
-        "type": "article",
-        "media": {
-          "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQAAkABUB8JQBOgA7un/+AAP6KPKmBBOad2NRqcvwBo/G1D8PXe9B9FV+XxocKcUHbJwEyaHkHjfKVKsd7QcdoY9migxETqufkkXZTyAA=",
-          "coverAlt": "Operário em linha de produção fabril realizando montagem e controle de qualidade de materiais",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-de-producao/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-auxiliar-de-producao/cover-square.webp",
-          "photographer": "Mstyslav Chernov",
-          "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Handmade_cigar_production._Manufacture_worker._Tabacalera_de_Garcia_Factory._Casa_de_Campo,_La_Romana,_Dominican_Republic_(1).jpg"
-        },
-        "description": "Organize linha, máquinas, inspeção, embalagem, abastecimento, qualidade, 5S e segurança no currículo de auxiliar de produção.",
-        "excerpt": "Apresente linha, processos, qualidade e segurança no currículo de auxiliar de produção.",
-        "category": "Profissões e ofícios",
-        "cluster": "profissoes-oficios",
-        "searchIntent": "informational",
-        "primaryQuestion": "Como fazer um currículo para auxiliar de produção?",
-        "editorial": {
-          "source": "internal",
-          "priority": "B",
-          "primaryKeyword": "currículo auxiliar de produção",
-          "secondaryKeywords": [
-            "currículo produção industrial",
-            "objetivo auxiliar de produção",
-            "habilidades produção currículo",
-            "5S no currículo"
-          ],
-          "contentRole": "satellite",
-          "parentPillarId": "send-resume-by-whatsapp",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/",
-        "recommendedOn": [],
-        "relatedArticleIds": [
-          "send-resume-by-whatsapp",
-          "general-services-resume",
-          "ats-resume-basics",
-          "elderly-caregiver-resume"
-        ],
-        "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T17:34:11.431Z",
-        "readingTime": "6 min",
-        "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo de auxiliar de produção deve mostrar em que etapa da operação você atuou e quais processos realmente conhecia. Linha, máquinas, inspeção, embalagem, abastecimento, 5S, qualidade e segurança podem aparecer quando fazem parte da experiência, sem inventar volume ou produtividade.",
-        "tags": [
-          "currículo auxiliar de produção",
-          "produção industrial",
-          "5S no currículo"
-        ],
-        "faq": [
-          {
-            "answer": "Inclua somente se teve contato real com a prática ou treinamento.",
-            "question": "Preciso ter 5S no currículo?"
-          },
-          {
-            "answer": "Sim, identifique a atividade e descreva o trabalho verdadeiro.",
-            "question": "Posso escrever sem carteira assinada?"
-          }
-        ],
-        "sources": [
-          {
-            "accessedAt": "2026-09-07",
-            "publisher": "Ministério do Trabalho e Emprego",
-            "title": "Normas Regulamentadoras",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/itens-para-verificar/uncategorised/normas-regulamentadoras-portugues"
-          },
-          {
-            "accessedAt": "2026-09-07",
-            "publisher": "Indeed Brasil",
-            "title": "Como fazer currículo de auxiliar de produção",
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/como-fazer-curriculo-auxiliar-producao"
-          },
-          {
-            "accessedAt": "2026-09-07",
-            "publisher": "Indeed Brasil",
-            "title": "Exemplo de currículo para produção",
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-producao"
-          },
-          {
-            "accessedAt": "2026-09-07",
-            "publisher": "Indeed Brasil",
-            "title": "Habilidades de auxiliar de produção",
-            "url": "https://br.indeed.com/conselho-de-carreira/desenvolvimento-de-carreira/habilidades-auxiliar-producao"
-          }
-        ]
-      }
-    }
-  },
-  {
     "articleId": "receptionist-resume",
     "translations": {
       "pt-BR": {
@@ -3943,7 +2968,6 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
           "administrative-assistant-resume",
-          "ats-resume-basics",
           "elderly-caregiver-resume",
           "general-services-resume"
         ],
@@ -4029,7 +3053,7 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-03T14:34:40.524Z",
-        "updatedAt": "2026-11-10T15:33:23.246Z",
+        "updatedAt": "2026-11-18T16:01:38.474Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar resultados no currículo sem números, substitua porcentagens por cinco provas de valor prático: redução de retrabalho, padronização de rotinas, continuidade do trabalho, elogios formais e solução de problemas do dia a dia. Estruture cada linha de experiência com verbo de ação claro, o método aplicado e a evidência concreta do resultado alcançado.",
@@ -4093,95 +3117,6 @@ export const BLOG_ARTICLES = [
             "publisher": "Secretaria de Inspeção do Trabalho",
             "title": "Normas Regulamentadoras de Segurança do Trabalho (NR-10, NR-12 e NR-35)",
             "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "articleId": "retail-salesperson-resume",
-    "translations": {
-      "pt-BR": {
-        "slug": "curriculo-vendedor-de-loja",
-        "primaryTopicId": "curriculo-vendedor-de-loja",
-        "status": "published",
-        "title": "Currículo para Vendedor de Loja: Modelo Pronto em 5 Passos",
-        "seoTitle": "Currículo para Vendedor de Loja: Modelo Pronto em 5 Passos",
-        "type": "article",
-        "media": {
-          "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAkABUB8JQBOgBxLc1IuWAD+lEfqyjhtpanZNvOC90SUbIbfYSYBi50rt6BZ8lcEAZrz1WBxmxpz8XczGDsAAAA=",
-          "coverAlt": "Vendedor e clientes em loja de roupas no varejo analisando produtos e atendimento no comércio",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-vendedor-de-loja/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-vendedor-de-loja/cover-square.webp",
-          "photographer": "epSos .de",
-          "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Men_Shopping_for_Clothing_Accessories.jpg"
-        },
-        "description": "Mostre abordagem, atendimento, reposição, pós-venda e resultados reais no currículo de vendedor de loja sem inventar metas.",
-        "excerpt": "Mostre atendimento, produtos, estoque e resultados reais no currículo de vendedor de loja.",
-        "category": "Profissões e ofícios",
-        "cluster": "profissoes-oficios",
-        "searchIntent": "informational",
-        "primaryQuestion": "Como fazer um currículo para vendedor de loja sem inventar metas?",
-        "editorial": {
-          "source": "internal",
-          "priority": "B",
-          "primaryKeyword": "currículo vendedor de loja",
-          "secondaryKeywords": [
-            "objetivo vendedor currículo",
-            "habilidades vendedor de loja",
-            "resultados de vendas currículo",
-            "atendimento ao cliente currículo"
-          ],
-          "contentRole": "satellite",
-          "parentPillarId": "send-resume-by-whatsapp",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/",
-        "recommendedOn": [],
-        "relatedArticleIds": [
-          "send-resume-by-whatsapp",
-          "general-services-resume",
-          "ats-resume-basics"
-        ],
-        "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T17:37:14.820Z",
-        "readingTime": "6 min",
-        "authorName": "Genildo Burgos",
-        "heroAnswer": "Um currículo de vendedor de loja deve explicar como você atendia, entendia necessidades, apresentava produtos, cuidava do estoque e acompanhava o pós-venda. Metas, ticket, CRM e resultados numéricos só entram quando você conhece os fatos e consegue explicá-los.",
-        "tags": [
-          "currículo vendedor de loja",
-          "habilidades vendedor",
-          "atendimento ao cliente"
-        ],
-        "faq": [
-          {
-            "answer": "Sim, descreva escopo, frequência, processo ou mudança observável.",
-            "question": "Posso falar de resultado sem número?"
-          },
-          {
-            "answer": "Somente quando houver pedido explícito.",
-            "question": "Preciso colocar foto?"
-          }
-        ],
-        "sources": [
-          {
-            "accessedAt": "2026-09-07",
-            "publisher": "Indeed Brasil",
-            "title": "Currículo para atendente de loja",
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-atendente-loja"
-          },
-          {
-            "accessedAt": "2026-09-07",
-            "publisher": "Zety Brasil",
-            "title": "Currículo de operador de caixa",
-            "url": "https://zety.com/br/blog/curriculo-operador-caixa"
-          },
-          {
-            "accessedAt": "2026-09-07",
-            "publisher": "LiveCareer Brasil",
-            "title": "Experiência profissional",
-            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional"
           }
         ]
       }
@@ -4299,125 +3234,6 @@ export const BLOG_ARTICLES = [
     }
   },
   {
-    "articleId": "security-guard-patrol-resume",
-    "translations": {
-      "pt-BR": {
-        "slug": "curriculo-para-vigilante-seguranca-patrimonial",
-        "primaryTopicId": "curriculo-para-vigilante-seguranca-patrimonial",
-        "status": "published",
-        "title": "Currículo para Vigilante: Modelo Pronto e Reciclagem em Dia",
-        "seoTitle": "Currículo para Vigilante: Modelo Pronto e Reciclagem em Dia",
-        "type": "guide",
-        "media": {
-          "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
-          "coverAlt": "Agentes uniformizados de segurança patrimonial e vigilância em ronda e patrulhamento preventivo em área urbana",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-vigilante-seguranca-patrimonial/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-vigilante-seguranca-patrimonial/cover-square.webp",
-          "photographer": "DAR7",
-          "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Curitiba_Centro_Guarda_Municipal_(2).jpg"
-        },
-        "description": "Aprenda como fazer currículo para vigilante patrimonial: curso CFV, reciclagem Polícia Federal, CNV, CFTV, controle de acesso e modelo pronto.",
-        "excerpt": "Descubra como estruturar o currículo para vigilante e segurança patrimonial: CFV da Polícia Federal, reciclagem em dia, CFTV, bastão de ronda e modelo prático.",
-        "category": "Profissões e ofícios",
-        "cluster": "profissoes-oficios",
-        "searchIntent": "practical",
-        "primaryQuestion": "Como fazer um currículo para vigilante e profissional de segurança patrimonial?",
-        "editorial": {
-          "source": "internal",
-          "priority": "B",
-          "primaryKeyword": "Currículo para Vigilante: Modelo Pronto e Reciclagem em Dia",
-          "secondaryKeywords": [],
-          "contentRole": "satellite",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/",
-        "recommendedOn": [
-          "/"
-        ],
-        "relatedArticleIds": [
-          "doorman-access-controller-resume",
-          "building-maintenance-assistant-resume",
-          "condominium-superintendent-resume",
-          "send-resume-by-whatsapp",
-          "self-employed-resume",
-          "ats-resume-basics"
-        ],
-        "publishedAt": "2026-11-04T18:19:11.816Z",
-        "updatedAt": "2026-11-10T15:34:31.455Z",
-        "readingTime": "12 min",
-        "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo para vigilante e profissional de segurança patrimonial deve destacar a regularidade do Curso de Formação de Vigilante (CFV) e a data da última reciclagem bienal registrada na Polícia Federal. Informe a posse da Carteira Nacional de Vigilante (CNV) ativa, cursos de extensão, domínio de CFTV e controle rigoroso de sinistros sem desvio de conduta.",
-        "tags": [
-          "currículo vigilante patrimonial",
-          "reciclagem vigilante PF",
-          "segurança patrimonial",
-          "CNV ativa vigilante",
-          "profissoes-oficios"
-        ],
-        "faq": [
-          {
-            "answer": "Não. A maturidade é um dos atributos mais valorizados pelas empresas de segurança privada sérias. Clientes de condomínios corporativos, indústrias e hospitais preferem profissionais maduros por apresentarem maior estabilidade emocional, pontualidade no rendimento de turno e menor propensão a atritos desnecessários no posto de trabalho.",
-            "question": "Ter mais de 45 ou 50 anos atrapalha na contratação para vigilante?"
-          },
-          {
-            "answer": "Se a sua reciclagem bienal venceu há poucos meses, você pode colocar no currículo: Curso de Formação de Vigilante regularizado (Reciclagem em agendamento). Algumas empresas de grande porte até financiam a reciclagem de profissionais com bom histórico, mas ter o certificado válido no momento do envio aumenta em mais de 70% suas chances de contratação imediata.",
-            "question": "O que fazer se a reciclagem de vigilante estiver vencida?"
-          },
-          {
-            "answer": "O vigilante é regulamentado pela Lei nº 7.102/1983 e fiscalizado pela Polícia Federal, exigindo Curso de Formação de Vigilante com antecedentes criminais limpos e reciclagem a cada 2 anos, podendo atuar armado ou desarmado. O vigia exerce fiscalização de patrimônio sem armamento, não exige formação credenciada na Polícia Federal e tem piso salarial e atribuições operacionais distintas.",
-            "question": "Qual a diferença entre Vigilante (CBO 5173-30) e Vigia (CBO 5174-10)?"
-          },
-          {
-            "answer": "Não é necessário nem recomendável. Na segurança privada, o porte de arma é institucional e vinculado ao posto de serviço e à empresa autorizada pela Polícia Federal enquanto durar a jornada de trabalho. Coloque apenas: Habilitado ao manuseio e guarda de armamento regulamentar conforme diretrizes da Polícia Federal.",
-            "question": "Preciso colocar que tenho porte de arma no currículo de vigilante?"
-          },
-          {
-            "answer": "Sim. A segurança moderna é tecnológica. Saber operar sistemas de monitoramento de câmeras (CFTV digital), registrar relatórios em computadores e controlar cancelas automáticas diferencia você dos profissionais que só sabem fazer a guarda estática.",
-            "question": "Cursos de informática e CFTV agregam valor ao currículo de vigilante?"
-          }
-        ],
-        "sources": [
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": true,
-            "publisher": "Presidência da República — Legislação Federal",
-            "title": "Lei Federal nº 7.102/1983 — Estatuto da Segurança Privada",
-            "url": "https://www.planalto.gov.br/ccivil_03/leis/l7102.htm"
-          },
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": true,
-            "publisher": "Polícia Federal (Gov.br)",
-            "title": "Polícia Federal — Divisão de Controle de Segurança Privada (CGCSP/DREX)",
-            "url": "https://www.gov.br/pf/pt-br/assuntos/seguranca-privada"
-          },
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": false,
-            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
-            "title": "CBO 5173-30: Vigilante e CBO 5173-10: Agente de Segurança Privada",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
-          },
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": false,
-            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
-            "title": "NR-16 (Anexo 3): Atividades e Operações Perigosas (Adicional de Periculosidade)",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-16-nr-16"
-          },
-          {
-            "accessedAt": "2026-11-04",
-            "isPrimary": false,
-            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
-            "title": "NR-06: Equipamentos de Proteção Individual (Colete Balístico)",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-06-nr-06"
-          }
-        ]
-      }
-    }
-  },
-  {
     "articleId": "select-job-description-keywords",
     "translations": {
       "pt-BR": {
@@ -4453,19 +3269,18 @@ export const BLOG_ARTICLES = [
             "requisitos da vaga currículo"
           ],
           "contentRole": "satellite",
-          "parentPillarId": "ats-resume-basics",
+          "parentPillarId": "alternativa-ao-canva-para-curriculo-ats",
           "targetMarket": "BR"
         },
         "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "ats-resume-basics",
+          "alternativa-ao-canva-para-curriculo-ats",
           "ai-resume-writing",
-          "send-resume-by-whatsapp",
-          "palavras-chave-mais-buscadas-para-curriculo-administrativo"
+          "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T18:57:47.813Z",
+        "updatedAt": "2026-11-18T16:01:38.850Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Comece separando na descrição da vaga os requisitos, as atividades, as ferramentas e os comportamentos pedidos. Depois compare cada termo com sua experiência real e use apenas o que consegue demonstrar. Adaptar o currículo não significa copiar a vaga nem repetir palavras artificialmente.",
@@ -4721,7 +3536,6 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "older-worker-resume",
           "self-employed-resume",
-          "ats-resume-basics",
           "general-services-resume",
           "describe-actual-job-duties",
           "general-services-resume"
@@ -4966,96 +3780,6 @@ export const BLOG_ARTICLES = [
             "publisher": "Catho",
             "title": "Catho - Guia de recolocação profissional para candidatos 40+",
             "url": "https://www.catho.com.br/carreira-sucesso/"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "articleId": "truck-driver-resume",
-    "translations": {
-      "pt-BR": {
-        "slug": "curriculo-motorista-de-caminhao",
-        "primaryTopicId": "transporte",
-        "status": "published",
-        "title": "Currículo para Motorista de Caminhão: Modelo em 5 Passos",
-        "seoTitle": "Currículo para Motorista de Caminhão: Modelo em 5 Passos",
-        "type": "article",
-        "media": {
-          "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAkABUB8JZACdADJsdGqugAA/uN3650YxDt69OmYbLCfVqmf4bpqXx5jojTQlmzAiLtgApJ2yIqDioPC/pblII7tDcwdpZvEsYAA",
-          "coverAlt": "Caminhões de carga pesada trafegando em rodovia brasileira para transporte rodoviário de mercadorias",
-          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-motorista-de-caminhao/cover-horizontal.webp",
-          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-motorista-de-caminhao/cover-square.webp",
-          "photographer": "Senado Federal",
-          "provider": "Wikimedia Commons",
-          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Divisa_entre_Distrito_Federal_e_Goi%C3%A1s_-_Movimento_em_estradas-_placas_de_sinaliza%C3%A7%C3%A3o,_movimento_de_caminh%C3%B5es_e_carros_(14998782281).jpg"
-        },
-        "description": "Aprenda a organizar cargas, veículos, rotas, documentação e segurança no currículo de motorista de caminhão sem inventar experiência.",
-        "excerpt": "Organize caminhão, carga, documentação, checklist e segurança no currículo de motorista.",
-        "category": "Profissões e ofícios",
-        "cluster": "profissoes-oficios",
-        "searchIntent": "informational",
-        "primaryQuestion": "Como fazer um currículo para motorista de caminhão?",
-        "editorial": {
-          "source": "internal",
-          "priority": "B",
-          "primaryKeyword": "currículo para motorista de caminhão",
-          "secondaryKeywords": [
-            "currículo caminhoneiro",
-            "MOPP no currículo",
-            "motorista categoria E currículo",
-            "experiência com cargas currículo"
-          ],
-          "contentRole": "satellite",
-          "parentPillarId": "driver-resume",
-          "targetMarket": "BR"
-        },
-        "commercialTarget": "/",
-        "recommendedOn": [],
-        "relatedArticleIds": [
-          "driver-resume",
-          "send-resume-by-whatsapp",
-          "ats-resume-basics",
-          "elderly-caregiver-resume"
-        ],
-        "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T17:33:46.551Z",
-        "readingTime": "5 min",
-        "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo de motorista de caminhão deve deixar claros o tipo de veículo, as cargas, as rotas, a documentação e os procedimentos de segurança que você realmente conhece. Categoria da CNH, EAR e MOPP só devem aparecer quando forem verdadeiros e relevantes para a vaga. Não invente quilometragem, carga, curso ou disponibilidade.",
-        "tags": [
-          "currículo motorista de caminhão",
-          "currículo caminhoneiro",
-          "MOPP no currículo"
-        ],
-        "faq": [
-          {
-            "answer": "Somente se você concluiu o curso e ele conversa com a vaga.",
-            "question": "Preciso colocar MOPP?"
-          },
-          {
-            "answer": "Sim, desde que seja concreta para viagens, turnos ou região.",
-            "question": "Posso informar disponibilidade?"
-          }
-        ],
-        "sources": [
-          {
-            "accessedAt": "2026-09-07",
-            "publisher": "Secretaria Nacional de Trânsito (Senatran)",
-            "title": "Consultar informações sobre cursos especializados",
-            "url": "https://www.gov.br/pt-br/servicos/consultar-informacoes-sobre-cursos-especializados"
-          },
-          {
-            "accessedAt": "2026-09-07",
-            "publisher": "Agência Nacional de Transportes Terrestres (ANTT)",
-            "title": "Perguntas frequentes sobre produtos perigosos",
-            "url": "https://www.gov.br/antt/pt-br/assuntos/cargas/produtos-perigosos/perguntas-frequentes-pp"
-          },
-          {
-            "accessedAt": "2026-09-07",
-            "publisher": "LiveCareer Brasil",
-            "title": "Currículo de motorista",
-            "url": "https://www.livecareer.com.br/exemplos-de-curriculo/motorista"
           }
         ]
       }

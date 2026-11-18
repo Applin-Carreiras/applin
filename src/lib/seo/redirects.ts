@@ -9,8 +9,8 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/es/blog/curriculum-auxiliar-administrativo", destination: "/blog/curriculo-auxiliar-administrativo", statusCode: 301 },
   { source: "/en/blog/how-to-use-ai-to-write-a-resume", destination: "/blog/curriculo-com-ia", statusCode: 301 },
   { source: "/es/blog/como-usar-ia-para-crear-un-curriculum", destination: "/blog/curriculo-com-ia", statusCode: 301 },
-  { source: "/en/blog/what-is-an-ats-resume", destination: "/blog/curriculo-ats-o-que-e", statusCode: 301 },
-  { source: "/es/blog/que-es-un-curriculum-ats", destination: "/blog/curriculo-ats-o-que-e", statusCode: 301 },
+  { source: "/en/blog/what-is-an-ats-resume", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
+  { source: "/es/blog/que-es-un-curriculum-ats", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
   { source: "/en/blog/employment-gaps-on-resume", destination: "/blog/como-explicar-lacuna-no-curriculo", statusCode: 301 },
   { source: "/es/blog/laguna-laboral-curriculum", destination: "/blog/como-explicar-lacuna-no-curriculo", statusCode: 301 },
   { source: "/en/blog/electrician-resume", destination: "/blog/curriculo-para-eletricista", statusCode: 301 },
@@ -74,7 +74,7 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/topico/canva-curriculo-reprova-gupy", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
   { source: "/topico/canva-vs-applin-ats", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
   { source: "/topico/modelo-de-curriculo-compativel-com-ats", destination: "/blog/como-enviar-curriculo-pelo-whatsapp", statusCode: 301 },
-  { source: "/topico/ats-fundamentos", destination: "/blog/curriculo-ats-o-que-e", statusCode: 301 },
+  { source: "/topico/ats-fundamentos", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
   { source: "/topico/afastamento-do-trabalho", destination: "/blog/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt", statusCode: 301 },
   { source: "/topico/legislacao-trabalhista", destination: "/blog/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt", statusCode: 301 },
   { source: "/topico/esocial", destination: "/blog/guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt", statusCode: 301 },
@@ -90,14 +90,18 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/topico/curriculo-pdf-ats", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
   { source: "/topico/ia-curriculo", destination: "/blog/curriculo-com-ia", statusCode: 301 },
   { source: "/topico/fcs", destination: "/", statusCode: 301 },
-  // Consolidação de canibalização e fusão de conteúdo (Issue #148)
+  // Consolidação de canibalização e fusão de conteúdo (Issue #148 & Redução 46 -> 34)
   { source: "/blog/curriculo-eletricista-industrial-predial", destination: "/blog/curriculo-para-eletricista", statusCode: 301 },
   { source: "/blog/como-colocar-trabalho-informal-no-curriculo", destination: "/blog/como-colocar-trabalho-autonomo-no-curriculo", statusCode: 301 },
-  { source: "/blog/como-formatar-curriculo-para-leitura-de-robo-ats", destination: "/blog/curriculo-ats-o-que-e", statusCode: 301 },
+  { source: "/blog/como-formatar-curriculo-para-leitura-de-robo-ats", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
   { source: "/blog/curriculo-simples-pronto", destination: "/blog/como-enviar-curriculo-pelo-whatsapp", statusCode: 301 },
   { source: "/blog/como-descrever-experiencia-profissional", destination: "/blog/como-resumir-muita-experiencia-no-curriculo", statusCode: 301 },
   { source: "/blog/como-organizar-cursos-certificados-e-qualificacoes-no-curriculo", destination: "/blog/curriculo-para-profissionais-acima-de-50-anos", statusCode: 301 },
   { source: "/blog/curriculo-pdf-ou-word", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
+  // Fusões Estratégicas Fase 1 (Consolidação de 3 pares canibais)
+  { source: "/blog/profissao-que-mais-cresceu-com-ia-eletricistas", destination: "/blog/curriculo-para-eletricista", statusCode: 301 },
+  { source: "/blog/curriculo-ats-o-que-e", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
+  { source: "/blog/curriculo-motorista-de-caminhao", destination: "/blog/curriculo-para-motorista", statusCode: 301 },
 ];
 
 export function getSeoRedirects(): SeoRedirect[] {
