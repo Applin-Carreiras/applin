@@ -75,6 +75,17 @@ export const NOINDEX_SLUGS: ReadonlySet<string> = new Set([
   "skills-first-contratacao-habilidades",
   "nova-lei-de-afastamento-do-trabalho-mudancas-e-como-adequar-sua-empresa",
   "inss-vai-pagar-afastamento-para-vitimas-de-violencia-domestica-veja-quem-tem-direito-e-como-pedir",
+
+  // 6. Poda Estratégica Fase 1 (Redução 46 -> 34 Artigos - Exclusão de Sitemap e Noindex)
+  "perguntas-comportamentais-entrevista-metodo-star",
+  "curriculo-auxiliar-manutencao-predial",
+  "curriculo-para-zelador-predial",
+  "curriculo-recepcionista-hospitalar-clinica",
+  "entrevistas-video-ia-processos-seletivos",
+  "palavras-chave-mais-buscadas-para-curriculo-administrativo",
+  "curriculo-auxiliar-de-producao",
+  "curriculo-vendedor-de-loja",
+  "curriculo-para-vigilante-seguranca-patrimonial",
 ]);
 
 /**
