@@ -1,5 +1,7 @@
 # #151 — Sprint Quick-Wins GSC: Otimização On-Page em 3 Fases
 
+> **Status:** referência histórica de implementação. Antes de executar qualquer item deste playbook, seguir o [Plano de Otimização Editorial do Acervo](../../docs/plano-otimizacao-editorial-acervo.md), que consolida as decisões atuais, rejeita o uso automático de ano e exige aprovação por lote. Este arquivo não autoriza publicação por si só.
+
 ## Issue
 Ver GitHub Issue [#151](https://github.com/genildoburgos/applin/issues/151) e Project #4 (GB).
 

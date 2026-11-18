@@ -1,6 +1,8 @@
 # Editorial SEO issues — agent playbooks
 
-Implementation playbooks for the 18 editorial SEO issues under **Epic #2** (repo `genildoburgos/applin`). Each playbook is strictly scoped: read only the files it lists, run only the validators it names. Start by reading [`../../AGENTS.md`](../../AGENTS.md).
+Implementation playbooks for the editorial SEO issues under **Epic #2** (repo `genildoburgos/applin`). Each playbook is strictly scoped: read only the files it lists, run only the validators it names. Start by reading [`../../AGENTS.md`](../../AGENTS.md).
+
+For article improvements, the strategic source of truth is the [Plano de Otimização Editorial do Acervo](../../docs/plano-otimizacao-editorial-acervo.md). Individual playbooks describe execution only and must not override that plan.
 
 > Guardrail reminder: never hand-edit `src/lib/editorial/registry.generated.ts` (regenerate with `npm run blog:sync`). Canonical domain is `https://applin.com.br`.
 

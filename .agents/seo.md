@@ -11,8 +11,8 @@ Diretrizes obrigatórias de SEO técnico para o portal editorial Applin (`https:
 * **`metadataBase`:** Centralizado exclusivamente em `src/app/AppRootLayout.tsx`. Nunca duplicar `metadataBase` em `src/app/layout.tsx` ou em layouts de rotas filhas.
 * **Open Graph e Twitter Cards:** Todas as páginas indexáveis emitem `openGraph` completo (`title`, `description`, `url`, `type`, `images`) e `twitter:card: "summary_large_image"`.
 * **Titles e Meta Descriptions:**
-  * Title: manter abaixo de 60 caracteres com a palavra-chave primária à esquerda.
-  * Description: entre 130 e 155 caracteres com gatilho claro de clique (CTR).
+  * Title: usar texto descritivo, claro e conciso, com o tema principal cedo. Não aprovar ou rejeitar apenas por contagem de caracteres; preservar a intenção e a coerência com o conteúdo.
+  * Description: escrever resumo único, específico e útil para a escolha do leitor. Não há faixa rígida de caracteres nem garantia de exibição como snippet; confirmar a tag HTML publicada antes de alterar.
 
 ---
 
