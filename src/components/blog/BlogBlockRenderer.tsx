@@ -77,6 +77,7 @@ export function renderInlineContent(
 export interface BlogBlockRendererProps {
   blocks: EditorialBlock[];
   leadCaptureSlot?: ReactNode;
+  adSlot?: ReactNode;
 }
 
 /**
@@ -115,6 +116,46 @@ export function findLeadCaptureInsertionIndex(blocks: EditorialBlock[]): number 
 
   // Fallback 2: insere no índice calculado de 35%
   return Math.max(1, target35Index);
+}
+
+/**
+ * Determina o ponto ideal de injeção do anúncio In-Article no miolo do artigo (~60% de profundidade).
+ * Prioriza a divisão semântica antes de um H2 situado após a marca de 60% e com distância
+ * mínima de pelo menos 3 blocos em relação ao card de captura de leads (para não poluir a leitura).
+ */
+export function findAdInsertionIndex(
+  blocks: EditorialBlock[],
+  leadIndex?: number
+): number {
+  if (!blocks || blocks.length < 6) return -1;
+
+  const minGap = 3;
+  const safeMinIndex = leadIndex !== undefined && leadIndex >= 0 ? leadIndex + minGap : 2;
+  const target60Index = Math.floor(blocks.length * 0.6);
+  const startSearchIndex = Math.max(safeMinIndex, target60Index);
+
+  // Procura o primeiro H2 a partir de startSearchIndex
+  for (let i = startSearchIndex; i < blocks.length; i++) {
+    const block = blocks[i];
+    if (block && block.type === "heading" && block.level === 2) {
+      return i;
+    }
+  }
+
+  // Fallback 1: se não houver H2 após a marca de 60%, procura qualquer H2 após safeMinIndex
+  for (let i = safeMinIndex; i < blocks.length; i++) {
+    const block = blocks[i];
+    if (block && block.type === "heading" && block.level === 2) {
+      return i;
+    }
+  }
+
+  // Fallback 2: se não houver nenhum H2 adequado, usa o índice alvo de 60%
+  if (target60Index >= safeMinIndex && target60Index < blocks.length) {
+    return target60Index;
+  }
+
+  return -1;
 }
 
 export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactNode {
@@ -308,20 +349,31 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
 export default function BlogBlockRenderer({
   blocks,
   leadCaptureSlot,
+  adSlot,
 }: BlogBlockRendererProps) {
-  const insertionIndex = leadCaptureSlot ? findLeadCaptureInsertionIndex(blocks) : -1;
+  const leadIndex = leadCaptureSlot ? findLeadCaptureInsertionIndex(blocks) : -1;
+  const adIndex = adSlot ? findAdInsertionIndex(blocks, leadIndex) : -1;
 
   return (
     <div className="space-y-10 text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 w-full">
       {blocks.map((block, idx) => {
         const blockElement = renderEditorialBlock(block, idx);
+        const isLead = idx === leadIndex && leadCaptureSlot;
+        const isAd = idx === adIndex && adSlot;
 
-        if (idx === insertionIndex && leadCaptureSlot) {
+        if (isLead || isAd) {
           return (
             <Fragment key={`block-group-${idx}`}>
-              <div key="injected-lead-capture" className="my-10 not-prose">
-                {leadCaptureSlot}
-              </div>
+              {isLead && (
+                <div key="injected-lead-capture" className="my-10 not-prose">
+                  {leadCaptureSlot}
+                </div>
+              )}
+              {isAd && (
+                <div key="injected-in-article-ad" className="my-10 not-prose">
+                  {adSlot}
+                </div>
+              )}
               {blockElement}
             </Fragment>
           );
@@ -330,9 +382,15 @@ export default function BlogBlockRenderer({
         return blockElement;
       })}
 
-      {insertionIndex >= blocks.length && leadCaptureSlot && (
+      {leadIndex >= blocks.length && leadCaptureSlot && (
         <div key="injected-lead-capture-end" className="my-10 not-prose">
           {leadCaptureSlot}
+        </div>
+      )}
+
+      {adIndex >= blocks.length && adSlot && (
+        <div key="injected-ad-end" className="my-10 not-prose">
+          {adSlot}
         </div>
       )}
     </div>

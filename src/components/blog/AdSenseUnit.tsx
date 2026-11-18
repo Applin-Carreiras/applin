@@ -8,6 +8,7 @@ export interface AdSenseUnitProps {
   layout?: string;
   className?: string;
   label?: string;
+  responsive?: boolean;
 }
 
 export default function AdSenseUnit({
@@ -16,6 +17,7 @@ export default function AdSenseUnit({
   layout,
   className = "",
   label = "Publicidade",
+  responsive = false,
 }: AdSenseUnitProps) {
   const adRef = useRef<HTMLModElement>(null);
   const pushedRef = useRef(false);
@@ -54,8 +56,26 @@ export default function AdSenseUnit({
         data-ad-slot={slot}
         {...(layout ? { "data-ad-layout": layout } : {})}
         {...(format ? { "data-ad-format": format } : {})}
+        {...(responsive ? { "data-full-width-responsive": "true" } : {})}
       />
     </aside>
+  );
+}
+
+export function AdSenseDisplay({
+  slot = "8867546047",
+  className = "",
+}: {
+  slot?: string;
+  className?: string;
+}) {
+  return (
+    <AdSenseUnit
+      slot={slot}
+      format="auto"
+      responsive
+      className={className}
+    />
   );
 }
 
