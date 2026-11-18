@@ -22,14 +22,14 @@ const PILLAR_GUIDES: readonly PillarGuide[] = [
   {
     number: "01",
     badge: "Leitura Obrigatória",
-    title: "Currículo ATS: o que é e como preparar o seu",
+    title: "Currículo no Canva ou Word para ATS? O Que Usar",
     summary:
       "Descubra como os robôs de recrutamento fazem a triagem automática de palavras-chave e formatação para não ser desclassificado.",
-    slug: "curriculo-ats-o-que-e",
+    slug: "alternativa-ao-canva-para-curriculo-ats",
     coverHorizontal:
-      "https://cdn.applin.com.br/blog/articles/ats-resume-basics/cover-horizontal.webp",
-    coverAlt: "Guia completo de currículo compatível com sistemas ATS",
-    readingTime: "7 min",
+      "https://cdn.applin.com.br/blog/articles/canva-vs-ats-friendly-resume/cover-horizontal.webp",
+    coverAlt: "Guia completo de formatação de currículo para robôs ATS e alternativas ao Canva",
+    readingTime: "8 min",
   },
   {
     number: "02",

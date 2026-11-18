@@ -15,7 +15,7 @@ export const TOP_EVERGREEN_SLUGS = [
   "como-colocar-trabalho-informal-no-curriculo",
   "curriculo-com-ia",
   "curriculo-para-voltar-ao-mercado-de-trabalho",
-  "curriculo-ats-o-que-e",
+  "curriculo-para-motorista",
 ] as const;
 
 export interface MostReadArticlesSectionProps {

@@ -31,7 +31,7 @@ const { notifyIndexNow, INDEXNOW_KEY, INDEXNOW_HOST } = await import('../src/lib
 export const DEFAULT_LEADER_SLUGS = [
   'curriculo-para-eletricista',
   'como-colocar-trabalho-autonomo-no-curriculo',
-  'curriculo-ats-o-que-e',
+  'curriculo-para-motorista',
   'como-enviar-curriculo-pelo-whatsapp',
   'como-resumir-muita-experiencia-no-curriculo',
   'curriculo-para-profissionais-acima-de-50-anos',

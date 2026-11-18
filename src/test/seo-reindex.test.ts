@@ -24,7 +24,7 @@ describe("SEO Reindex Protocol (#149)", () => {
     expect(DEFAULT_LEADER_SLUGS).toHaveLength(7);
     expect(DEFAULT_LEADER_SLUGS).toContain("curriculo-para-eletricista");
     expect(DEFAULT_LEADER_SLUGS).toContain("como-colocar-trabalho-autonomo-no-curriculo");
-    expect(DEFAULT_LEADER_SLUGS).toContain("curriculo-ats-o-que-e");
+    expect(DEFAULT_LEADER_SLUGS).toContain("curriculo-para-motorista");
     expect(DEFAULT_LEADER_SLUGS).toContain("como-enviar-curriculo-pelo-whatsapp");
     expect(DEFAULT_LEADER_SLUGS).toContain("como-resumir-muita-experiencia-no-curriculo");
     expect(DEFAULT_LEADER_SLUGS).toContain("curriculo-para-profissionais-acima-de-50-anos");
