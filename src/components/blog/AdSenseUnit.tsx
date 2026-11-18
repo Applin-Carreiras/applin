@@ -63,7 +63,7 @@ export default function AdSenseUnit({
 }
 
 export function AdSenseDisplay({
-  slot = "8867546047",
+  slot = "4005549296",
   className = "",
 }: {
   slot?: string;
