@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import BlogBlockRenderer, { renderInlineContent, findLeadCaptureInsertionIndex } from "./BlogBlockRenderer";
+import BlogBlockRenderer, {
+  renderInlineContent,
+  findLeadCaptureInsertionIndex,
+  findAdInsertionIndex,
+} from "./BlogBlockRenderer";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 
 describe("BlogBlockRenderer", () => {
@@ -177,5 +181,66 @@ describe("BlogBlockRenderer", () => {
     expect(html.indexOf("Card de Captura no Miolo")).toBeLessThan(
       html.indexOf("Terceira Seção")
     );
+  });
+
+  it("calculates ad insertion index around 60% of blocks maintaining safe gap from lead index", () => {
+    const blocks: EditorialBlock[] = [
+      { type: "heading", level: 2, text: "H2 #1", id: "h2-1" },
+      { type: "paragraph", content: "Parágrafo 1" },
+      { type: "paragraph", content: "Parágrafo 2" },
+      { type: "heading", level: 2, text: "H2 #2", id: "h2-2" },
+      { type: "paragraph", content: "Parágrafo 3" },
+      { type: "paragraph", content: "Parágrafo 4" },
+      { type: "heading", level: 2, text: "H2 #3", id: "h2-3" },
+      { type: "paragraph", content: "Parágrafo 5" },
+      { type: "paragraph", content: "Parágrafo 6" },
+      { type: "heading", level: 2, text: "H2 #4", id: "h2-4" },
+      { type: "paragraph", content: "Parágrafo 7" },
+      { type: "paragraph", content: "Parágrafo 8" },
+    ];
+
+    const leadIdx = findLeadCaptureInsertionIndex(blocks);
+    const adIdx = findAdInsertionIndex(blocks, leadIdx);
+
+    // 12 blocos: 60% é 7.2. Safe min index com leadIdx=3 + 3 = 6. O próximo H2 após índice 7 é o H2 #4 no índice 9.
+    expect(adIdx).toBeGreaterThanOrEqual(leadIdx + 3);
+    expect(adIdx).toBe(9);
+  });
+
+  it("injects adSlot in the reading flow separated from leadCaptureSlot", () => {
+    const blocks: EditorialBlock[] = [
+      { type: "heading", level: 2, text: "Introdução", id: "h2-1" },
+      { type: "paragraph", content: "P1" },
+      { type: "paragraph", content: "P2" },
+      { type: "heading", level: 2, text: "Segunda Seção", id: "h2-2" },
+      { type: "paragraph", content: "P3" },
+      { type: "paragraph", content: "P4" },
+      { type: "heading", level: 2, text: "Terceira Seção", id: "h2-3" },
+      { type: "paragraph", content: "P5" },
+      { type: "paragraph", content: "P6" },
+      { type: "heading", level: 2, text: "Quarta Seção", id: "h2-4" },
+      { type: "paragraph", content: "P7" },
+      { type: "paragraph", content: "P8" },
+    ];
+
+    const leadSlot = <div id="lead-test">Card Lead</div>;
+    const adSlot = <div id="ad-test">Anúncio In-Article</div>;
+
+    const html = renderToStaticMarkup(
+      <BlogBlockRenderer
+        blocks={blocks}
+        leadCaptureSlot={leadSlot}
+        adSlot={adSlot}
+      />
+    );
+
+    expect(html).toContain('id="lead-test"');
+    expect(html).toContain('id="ad-test"');
+
+    const leadPos = html.indexOf('id="lead-test"');
+    const adPos = html.indexOf('id="ad-test"');
+
+    // O anúncio in-article deve vir significativamente depois do card de lead
+    expect(leadPos).toBeLessThan(adPos);
   });
 });

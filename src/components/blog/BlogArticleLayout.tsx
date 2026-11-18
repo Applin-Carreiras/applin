@@ -23,7 +23,7 @@ import CopyKeyTakeawaysButton from "@/components/blog/CopyKeyTakeawaysButton";
 import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOfContents";
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
-import { AdSenseInArticle, AdSenseMultiplex } from "@/components/blog/AdSenseUnit";
+import { AdSenseDisplay, AdSenseMultiplex } from "@/components/blog/AdSenseUnit";
 import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBox";
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
 import { getBlogHubForCluster } from "@/lib/editorial/hubs";
@@ -267,12 +267,13 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           </div>
         )}
 
+        {/* Anúncio de Topo (Display): Visível no primeiro scroll (~15-25%), antes do início da leitura profunda */}
+        <AdSenseDisplay className="!my-6" />
+
         {/* Article Main Prose Content: 18px base (text-lg), leading 1.75, measure unificada alinhada ao container */}
         <div className="prose prose-neutral dark:prose-invert max-w-none w-full text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 prose-headings:font-heading prose-headings:font-semibold prose-h2:font-heading prose-h2:mt-14 prose-h2:border-t prose-h2:border-zinc-200 dark:prose-h2:border-zinc-800 prose-h2:pt-10 prose-h3:font-heading prose-p:text-lg prose-p:leading-[1.75] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.75] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
           <BlogArticleContent Content={Content} />
         </div>
-
-        <AdSenseInArticle />
 
         {Boolean(post.slug?.includes("whatsapp") || post.tags?.some((t) => t.toLowerCase().includes("whatsapp"))) && (
           <div className="w-full">

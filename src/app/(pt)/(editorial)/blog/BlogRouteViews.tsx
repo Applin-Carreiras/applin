@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 import BlogBlockRenderer from "@/components/blog/BlogBlockRenderer";
+import { AdSenseInArticle } from "@/components/blog/AdSenseUnit";
 import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
 import { resolveArticleBySlug, fetchMostReadSlugs } from "@/lib/editorial/articleService";
@@ -106,6 +107,7 @@ export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; s
           layout="compact"
         />
       }
+      adSlot={<AdSenseInArticle />}
     />
   );
 
