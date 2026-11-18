@@ -754,7 +754,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Senado_Federal_do_Brasil_Fotos_produzidas_pelo_Senado_(15714453119).jpg"
         },
-        "description": "Copie modelos prontos de currículo para operador de caixa em PDF. Veja abertura e fechamento de caixa, conferência, meios de pagamento e CBO 4211.",
+        "description": "Copie modelo de currículo de operador de caixa em Word e PDF. Veja frases de objetivo, rotinas de frente de caixa, formas de pagamento e CBO 4211.",
         "excerpt": "Organize abertura, pagamentos, conferência e atendimento no currículo de operador de caixa.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -782,10 +782,10 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-12T15:41:45.464Z",
+        "updatedAt": "2026-11-18T20:07:42.106Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo de operador de caixa deve mostrar as tarefas que você realmente executou, como abertura e fechamento, pagamentos, conferência, atendimento e uso de PDV. Inclua sangria, prevenção de perdas ou sistemas apenas quando fizeram parte da sua rotina.",
+        "heroAnswer": "O currículo de operador de caixa deve demonstrar agilidade no atendimento, precisão matemática básica e responsabilidade no manuseio de valores. Descreva rotinas de abertura e sangria de caixa, conferência de troco e operação de sistemas de frente de caixa (PDV). Para quem busca o primeiro emprego no comércio, apresente um objetivo claro, postura cordial e disposição para trabalhar em escalas de comércio e supermercado.",
         "tags": [
           "currículo operador de caixa",
           "currículo supermercado",
@@ -793,38 +793,26 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Sim, identificando a atividade e descrevendo tarefas reais.",
-            "question": "Posso incluir experiência informal?"
+            "answer": "Sim. Se você trabalhou no caixa de uma loja de bairro, comércio familiar ou restaurante sem carteira assinada, inclua a experiência informando o cargo, o período aproximado e as principais tarefas realizadas. O recrutador valoriza a honestidade e a vivência prática com manuseio de valores e atendimento ao público.",
+            "question": "Posso incluir experiência informal como operador de caixa?"
           },
           {
-            "answer": "Somente se a empresa pedir explicitamente.",
-            "question": "Preciso colocar foto?"
+            "answer": "Não. A regra padrão de RH no Brasil é não colocar foto no currículo. A legislação trabalhista e a LGPD recomendam compartilhar apenas dados essenciais para o trabalho. Envie foto apenas se o anúncio da vaga exigir expressamente.",
+            "question": "Preciso colocar foto no currículo de operador de caixa?"
+          },
+          {
+            "answer": "Seja direto e cite a área de interesse. Exemplo: \"Busco oportunidade como Operador de Caixa ou Atendente de Loja para aplicar facilidade com contas, atenção no atendimento e disposição para aprender rotinas de frente de caixa.\"",
+            "question": "O que colocar no objetivo se for meu primeiro emprego?"
           }
         ],
         "sources": [
           {
-            "accessedAt": "2026-09-07",
-            "publisher": "Ministério do Trabalho e Emprego",
-            "title": "CBO 2002: Caixas e bilheteiros (exceto caixa de banco)",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/livro-1-portal-cbo.pdf"
+            "title": "Ministério do Trabalho e Emprego — CBO 4211-25 (Operador de Caixa)",
+            "url": "https://cbo.mte.gov.br/cbosite/pages/pesquisas/BuscaPorCodigo.jsf"
           },
           {
-            "accessedAt": "2026-09-07",
-            "publisher": "Indeed Brasil",
-            "title": "Currículo para atendente de loja",
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-atendente-loja"
-          },
-          {
-            "accessedAt": "2026-09-07",
-            "publisher": "Zety Brasil",
-            "title": "Currículo de operador de caixa",
-            "url": "https://zety.com/br/blog/curriculo-operador-caixa"
-          },
-          {
-            "accessedAt": "2026-09-07",
-            "publisher": "LiveCareer Brasil",
-            "title": "Experiência profissional",
-            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional"
+            "title": "SEBRAE — Boas Práticas em Frente de Caixa e Atendimento no Varejo",
+            "url": "https://sebrae.com.br"
           }
         ]
       }
@@ -880,7 +868,7 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-10-15T14:00:00+00:00",
-        "updatedAt": "2026-11-18T16:01:34.783Z",
+        "updatedAt": "2026-11-18T20:23:48.160Z",
         "readingTime": "7 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para saber onde colocar a CNH no currículo, siga três regras diretas: 1) Posicione no Cabeçalho (topo) quando dirigir for o requisito principal da função (motorista, entregador, técnico volante); 2) Posicione em Informações Adicionais (rodapé) quando a condução for secundária ou opcional (vendas, administrativo); 3) Omita se a vaga for interna sem deslocamento. Informe apenas a categoria (A, B, C, D ou E), anotação EAR se remunerado e disponibilidade de veículo próprio, nunca inserindo o número do registro por segurança LGPD.",
@@ -918,22 +906,32 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
+            "accessedAt": "2026-11-18",
             "isPrimary": true,
             "publisher": "Presidência da República / Casa Civil",
             "title": "Código de Trânsito Brasileiro - Lei nº 9.503/1997",
             "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm"
           },
           {
+            "accessedAt": "2026-11-18",
             "isPrimary": false,
             "publisher": "Secretaria Nacional de Trânsito (SENATRAN)",
             "title": "Categorias de Habilitação e Procedimentos de EAR",
             "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/senatran"
           },
           {
+            "accessedAt": "2026-11-18",
             "isPrimary": false,
             "publisher": "Ministério do Trabalho e Emprego (MTE)",
             "title": "Classificação Brasileira de Ocupações (CBO) - Ocupações de Transporte Terrestre",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo"
+            "url": "https://cbo.mte.gov.br"
+          },
+          {
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
+            "publisher": "Presidência da República (Planalto)",
+            "title": "Lei Geral de Proteção de Dados (LGPD) - Lei nº 13.709/2018",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
           }
         ]
       }
@@ -1278,7 +1276,7 @@ export const BLOG_ARTICLES = [
         "primaryTopicId": "profissoes-oficios",
         "status": "published",
         "title": "Currículo para Auxiliar de Limpeza: Modelo Pronto em 5 Passos",
-        "seoTitle": "Currículo para Auxiliar de Limpeza: Modelo Pronto em 5 Passos 2026",
+        "seoTitle": "Currículo para Auxiliar de Limpeza: Modelo Pronto em 5 Passos",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
@@ -1286,7 +1284,7 @@ export const BLOG_ARTICLES = [
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-auxiliar-de-limpeza/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-auxiliar-de-limpeza/cover-square.webp"
         },
-        "description": "Modelo pronto de currículo para auxiliar de limpeza em Word e PDF. Exemplos para condomínio, hospital e comércio com rotinas, diluição e EPIs.",
+        "description": "Baixe modelo pronto de currículo para auxiliar de limpeza em Word e PDF. Veja rotinas de higienização, diluição, uso de EPIs e frases de objetivo.",
         "excerpt": "Guia prático com modelos prontos de currículo para auxiliar de limpeza, rotinas de higienização, diluição de químicos, EPIs e dicas para passar na triagem.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -1311,10 +1309,10 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-11-10T17:21:12.061Z",
-        "updatedAt": "2026-11-18T16:01:35.714Z",
+        "updatedAt": "2026-11-18T20:07:31.618Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para passar na triagem de auxiliar de limpeza, organize seu currículo em uma única página destacando ambientes atendidos (escritórios, condomínios ou clínicas), técnicas de desinfecção, diluição correta de produtos químicos e uso de EPIs. Evite termos genéricos como \"dedicado\" e comprove sua pontualidade através de rotinas e referências de confiança.",
+        "heroAnswer": "O currículo de auxiliar de limpeza deve destacar rotinas práticas de higienização, ambientes atendidos (condomínios, clínicas, escolas ou comércio), manuseio de equipamentos de limpeza e uso correto de produtos químicos e EPIs. Diferencie sua experiência entre limpeza geral e higienização especializada, evite adjetivos genéricos e liste apenas atividades e referências de trabalho que você realmente domina no dia a dia.",
         "tags": [
           "curriculo-auxiliar-limpeza",
           "profissoes-oficios",
@@ -1349,32 +1347,16 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-11-10",
-            "isPrimary": true,
-            "publisher": "Ministério do Trabalho e Emprego (MTE)",
-            "title": "Classificação Brasileira de Ocupações (CBO 5143-20 - Trabalhadores nos serviços de manutenção de edifícios e limpeza)",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo"
+            "title": "Ministério do Trabalho e Emprego — CBO 5143-20 (Faxineiro / Auxiliar de Limpeza)",
+            "url": "https://cbo.mte.gov.br/cbosite/pages/pesquisas/BuscaPorCodigo.jsf"
           },
           {
-            "accessedAt": "2026-11-10",
-            "isPrimary": true,
-            "publisher": "Ministério do Trabalho e Emprego (MTE)",
-            "title": "Norma Regulamentadora NR-06 — Equipamentos de Proteção Individual (EPI)",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadoras/normas-regulamentadoras-vigentes/norma-regulamentadora-no-6-nr-6"
+            "title": "Ministério do Trabalho e Emprego — Norma Regulamentadora NR-6 (Equipamentos de Proteção Individual)",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-6-nr-6"
           },
           {
-            "accessedAt": "2026-11-10",
-            "isPrimary": false,
-            "publisher": "Ministério do Trabalho e Emprego (MTE)",
-            "title": "Norma Regulamentadora NR-32 — Segurança e Saúde no Trabalho em Serviços de Saúde",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadoras/normas-regulamentadoras-vigentes/norma-regulamentadora-no-32-nr-32"
-          },
-          {
-            "accessedAt": "2026-11-10",
-            "isPrimary": false,
-            "publisher": "Presidência da República / Casa Civil",
-            "title": "Consolidação das Leis do Trabalho (CLT) — Artigo 456-A sobre Vestimentas e Proteção",
-            "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm"
+            "title": "Agência Nacional de Vigilância Sanitária (ANVISA) — Segurança no Uso de Saneantes",
+            "url": "https://www.gov.br/anvisa/pt-br"
           }
         ]
       }
@@ -1713,7 +1695,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Grand_Doubletree_concierge.jpg"
         },
-        "description": "Copie modelos prontos de currículo para porteiro e controlador de acesso em PDF. Veja CBO 5174, escala 12x36, operação de CFTV e frases para copiar.",
+        "description": "Baixe 3 modelos de currículo para porteiro e controlador de acesso em PDF e Word. Veja frases de objetivo, CBO 5174, rotinas de CFTV e escalas 12x36.",
         "excerpt": "Modelo pronto de currículo para porteiro e controlador de acesso em PDF com funções de portaria, CFTV, controle de acesso e atendimento a moradores.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -1743,10 +1725,10 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-12T14:24:22.087Z",
+        "updatedAt": "2026-11-18T20:07:53.247Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo para porteiro deve destacar o controle de acesso de moradores e visitantes, operação de sistemas de CFTV, registro de correspondências e disciplina em escalas de revezamento. Ao estruturar seu documento, diferencie claramente a portaria da vigilância armada e salve o arquivo em PDF para envio ágil no recrutamento.",
+        "heroAnswer": "O currículo para porteiro deve demonstrar responsabilidade no controle de acesso, operação de sistemas de interfonia e CFTV, registro de ocorrências e atendimento cortês a moradores e prestadores. Diferencie claramente as rotinas de portaria das funções de vigilância armada, informe sua disponibilidade para escalas de revezamento (12x36) e adapte o objetivo profissional ao perfil residencial ou empresarial da vaga.",
         "tags": [
           "currículo para porteiro",
           "controlador de acesso",
@@ -1754,44 +1736,34 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Destaque rotinas de controle de acesso de moradores e visitantes, atendimento telefônico e interfonia, recebimento de encomendas, livro de ocorrências e operação de CFTV.",
-            "question": "O que colocar no currículo de porteiro?"
-          },
-          {
-            "answer": "Embora similares, o porteiro geralmente atua em condomínios residenciais com foco no atendimento a moradores, enquanto o controlador de acesso atua em empresas, indústrias e eventos com foco rigoroso em triagem e identificação de pessoas.",
+            "answer": "Não exatamente, embora pertençam à mesma família de ocupações (CBO 5174). O porteiro atua no atendimento a moradores, interfonia, recebimento de correspondências e controle geral do edifício. O controlador de acesso tem foco exclusivo na identificação de pessoas, triagem em catracas ou guaritas e liberação de veículos e prestadores de serviço.",
             "question": "Porteiro e controlador de acesso são o mesmo cargo?"
           },
           {
-            "answer": "Cite a habilidade de monitoramento preventivo de câmeras de segurança: ex: 'Monitoramento de circuito fechado de TV (CFTV) e reporte imediato de anormalidades no livro de ocorrências'.",
-            "question": "Como descrever o uso de CFTV no currículo de porteiro?"
+            "answer": "Sim. A operação de sistemas de CFTV (câmeras de monitoramento) e interfonia é um dos requisitos mais buscados por administradoras de condomínio e empresas de terceirização. Cite se você realizava visualização de câmeras e registro em livro de ocorrências.",
+            "question": "Devo colocar CFTV no currículo de porteiro?"
           },
           {
-            "answer": "Se você tem disponibilidade para escala 12x36 diurna ou noturna, 6x1 ou finais de semana, informe claramente na seção de Informações Adicionais.",
-            "question": "Qual a melhor escala de trabalho para colocar no currículo?"
+            "answer": "Se você trabalhou na portaria cobrindo folgas ou em condomínios pequenos sem carteira assinada, informe o período aproximado, o nome do condomínio ou local e as tarefas reais executadas (controle de acesso, atendimento a moradores e recebimento de encomendas). A honestidade gera confiança imediata.",
+            "question": "Como escrever experiência informal na portaria?"
           },
           {
-            "answer": "Enfatize cursos de formação em portaria e controle de acesso, bom relacionamento interpessoal, pontualidade, conhecimentos básicos de informática para cadastros e cartas de recomendação.",
-            "question": "Como fazer currículo de porteiro sem experiência?"
+            "answer": "Sim, você pode citar o curso de formação de vigilante na seção de Cursos Complementares, pois ele demonstra disciplina e preparo em segurança. No entanto, mantenha o objetivo do currículo claramente como Porteiro ou Controlador de Acesso.",
+            "question": "Posso colocar que tenho curso de vigilante no currículo de porteiro?"
           }
         ],
         "sources": [
           {
-            "accessedAt": "2026-09-07",
-            "publisher": "Indeed Brasil",
-            "title": "Funções do controlador de acesso",
-            "url": "https://br.indeed.com/conselho-de-carreira/encontrando-emprego/o-que-faz-controlador-acesso"
+            "title": "Presidência da República — Lei Federal nº 7.102/1983 (Regulamentação da Segurança Privada e Vigilância Armada)",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l7102.htm"
           },
           {
-            "accessedAt": "2026-09-07",
-            "publisher": "Indeed Brasil",
-            "title": "Habilidades de porteiro",
-            "url": "https://br.indeed.com/conselho-de-carreira/desenvolvimento-de-carreira/habilidades-porteiro-sucesso"
+            "title": "Ministério do Trabalho e Emprego — CBO 5174-10 (Porteiro de Edifícios) e CBO 5174-15 (Controlador de Acesso)",
+            "url": "https://cbo.mte.gov.br/cbosite/pages/pesquisas/BuscaPorCodigo.jsf"
           },
           {
-            "accessedAt": "2026-09-07",
-            "publisher": "Indeed Brasil",
-            "title": "Carta de apresentação para porteiro",
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/carta-apresentacao-porteiro"
+            "title": "Polícia Federal — Diretrizes de Controle de Segurança Privada",
+            "url": "https://www.gov.br/pf/pt-br/assuntos/seguranca-privada"
           }
         ]
       }
@@ -1844,10 +1816,10 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-18T15:55:09.205Z",
+        "updatedAt": "2026-11-18T20:42:51.511Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Um currículo para motorista deve mostrar categoria da CNH, EAR quando a atividade exigir e você realmente tiver, tipos de veículos conduzidos, rotas atendidas, entregas ou transporte realizado, atendimento ao cliente, histórico de segurança e cursos relevantes. A regra é simples: destaque requisitos da vaga sem inventar qualificações.",
+        "heroAnswer": "O currículo para motorista deve comprovar regularidade da CNH, anotação EAR ativa e experiência compatível com o porte do veículo exigido pela vaga. Especifique se atuou com entregas urbanas, transporte de passageiros ou rotas rodoviárias de carga, indicando cursos especializados (como MOPP) apenas quando estiverem válidos. Por segurança e privacidade, omita o número de registro da CNH no currículo aberto e apresente o documento apenas na etapa presencial.",
         "tags": [
           "currículo para motorista",
           "CNH",
@@ -1884,34 +1856,32 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-07-24",
-            "publisher": "Poupatempo SP",
-            "title": "Incluir EAR (Exerce Atividade Remunerada) na CNH",
-            "url": "https://www.poupatempo.sp.gov.br/carta/8F78A714-834C-4B4F-971F-98BE9AB0A084"
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Código de Trânsito Brasileiro — Lei nº 9.503/1997",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm"
           },
           {
-            "accessedAt": "2026-07-24",
-            "publisher": "Gov.br / Secretaria Nacional de Trânsito",
-            "title": "Consultar Informações sobre Cursos Especializados",
-            "url": "https://www.gov.br/pt-br/servicos/consultar-informacoes-sobre-cursos-especializados"
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
+            "publisher": "Ministério dos Transportes / SENATRAN",
+            "title": "Resolução CONTRAN nº 789/2020 — Cursos Especializados para Condutores",
+            "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/senatran"
           },
           {
-            "accessedAt": "2026-07-24",
-            "publisher": "Ocupações.com.br",
-            "title": "CBO 7825-10 - Motorista de caminhão",
-            "url": "https://www.ocupacoes.com.br/cbo-mte/782510-motorista-de-caminhao-rotas-regionais-e-internacionais"
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
+            "publisher": "Ministério do Trabalho e Emprego",
+            "title": "CBO 7823 / 7825: Condutores de Veículos e Cargas",
+            "url": "https://cbo.mte.gov.br"
           },
           {
-            "accessedAt": "2026-07-24",
-            "publisher": "Indeed Brasil",
-            "title": "Como fazer um currículo para motorista",
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-motorista"
-          },
-          {
-            "accessedAt": "2026-07-24",
-            "publisher": "Indeed Brasil",
-            "title": "Como colocar a CNH no currículo",
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/como-colocar-cnh-curriculo"
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
+            "publisher": "Presidência da República (Planalto)",
+            "title": "Lei nº 13.709/2018 (Lei Geral de Proteção de Dados - LGPD)",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
           }
         ]
       }
@@ -1924,8 +1894,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-cuidador-de-idosos",
         "primaryTopicId": "curriculo-cuidador-de-idosos",
         "status": "published",
-        "title": "Currículo para Cuidador de Idosos: Modelo Pronto e Termos ATS",
-        "seoTitle": "Currículo para Cuidador de Idosos: Modelo Pronto e Termos ATS",
+        "title": "Currículo para Cuidador de Idosos: Modelo Pronto e Rotinas de Cuidado",
+        "seoTitle": "Currículo para Cuidador de Idosos: Modelo Pronto e Rotinas de Cuidado",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JQBOgBXyhbWwAM2aYTAoFkpsZ9j5YACf4sdVHFK1xRnpyamAnLrr/Tno2wCkR615YAAA",
@@ -1936,7 +1906,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Nurse_takes_a_patient%27s_blood_pressure.jpg"
         },
-        "description": "Aprenda a fazer um currículo para cuidador de idosos e acompanhante hospitalar: rotinas de AVDs, sinais vitais, escalas 12x36, checklist e modelo pronto.",
+        "description": "Copie modelos prontos de currículo para cuidador de idosos em Word e PDF. Veja rotinas de AVDs, cursos livres, apoio à medicação oral e escalas 12x36.",
         "excerpt": "Aprenda a estruturar o currículo para cuidador de idosos e acompanhante hospitalar: rotinas de AVDs, sinais vitais, escalas 12x36, prevenção de quedas e modelo pronto.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -1945,7 +1915,7 @@ export const BLOG_ARTICLES = [
         "editorial": {
           "source": "internal",
           "priority": "B",
-          "primaryKeyword": "Currículo para Cuidador de Idosos: Modelo Pronto e Termos ATS",
+          "primaryKeyword": "Currículo para Cuidador de Idosos: Modelo Pronto e Rotinas de Cuidado",
           "secondaryKeywords": [],
           "contentRole": "satellite",
           "targetMarket": "BR"
@@ -1962,10 +1932,10 @@ export const BLOG_ARTICLES = [
           "mechanic-maintenance-technician-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-10T15:33:23.246Z",
+        "updatedAt": "2026-11-18T20:42:53.214Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Um currículo eficaz para cuidador de idosos e acompanhante hospitalar deve destacar o domínio de Atividades da Vida Diária (AVDs), monitoramento de sinais vitais, prevenção de quedas e lesões por pressão (LPP), e rigor no cumprimento de prescrições médicas. Apresente cursos de capacitação (mínimo 160 horas), histórico de escalas (12x36 ou diurno) e postura ética, transmitindo confiabilidade técnica e estabilidade emocional para famílias e instituições de saúde.",
+        "heroAnswer": "O currículo de cuidador de idosos deve transmitir paciência, responsabilidade e respeito aos limites da função. Descreva rotinas de apoio à higiene, prevenção de quedas, alimentação e estímulo à autonomia do idoso, sem incluir procedimentos privativos de enfermagem. Apresente cursos de capacitação, histórico de escalas e contatos de referências para gerar tranquilidade e segurança imediata em famílias e contratantes.",
         "tags": [
           "currículo cuidador de idosos",
           "acompanhante hospitalar",
@@ -1997,38 +1967,38 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-11-04",
+            "accessedAt": "2026-11-18",
             "isPrimary": true,
-            "publisher": "Ministério do Trabalho e Emprego (MTE / Gov.br)",
+            "publisher": "Ministério do Trabalho e Emprego",
             "title": "CBO 5162-10: Cuidador de Idosos e CBO 5162-20: Acompanhante de Idosos",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
+            "url": "https://cbo.mte.gov.br"
           },
           {
-            "accessedAt": "2026-11-04",
+            "accessedAt": "2026-11-18",
             "isPrimary": true,
-            "publisher": "Presidência da República — Legislação Federal",
+            "publisher": "Presidência da República (Planalto)",
             "title": "Estatuto da Pessoa Idosa — Lei Federal nº 10.741/2003",
-            "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10741.htm"
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm"
           },
           {
-            "accessedAt": "2026-11-04",
-            "isPrimary": false,
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
             "publisher": "Ministério da Saúde - BVS",
             "title": "Guia Prático do Cuidador de Idosos (Biblioteca Virtual em Saúde)",
             "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_pratico_cuidador.pdf"
           },
           {
-            "accessedAt": "2026-11-04",
-            "isPrimary": false,
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
             "publisher": "Conselho Federal de Enfermagem (COFEN)",
-            "title": "Pareceres Normativos sobre Competências e Cuidados do Cuidador",
-            "url": "https://www.cofen.gov.br/"
+            "title": "Lei Federal nº 7.498/1986 — Regulamentação do Exercício da Enfermagem",
+            "url": "https://www.cofen.gov.br"
           },
           {
-            "accessedAt": "2026-11-04",
-            "isPrimary": false,
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
             "publisher": "Agência Nacional de Vigilância Sanitária (ANVISA)",
-            "title": "Resolução RDC nº 502/2021 — Normas para Instituições de Longa Permanência para Idosos (ILPIs)",
+            "title": "Resolução RDC nº 502/2021 — Normas para Instituições de Idosos (ILPIs)",
             "url": "https://www.in.gov.br/en/web/dou/-/resolucao-rdc-n-502-de-27-de-maio-de-2021-322883021"
           }
         ]
@@ -2054,7 +2024,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Eletricista_araxa.JPG"
         },
-        "description": "Modelos prontos de currículo para eletricista predial e industrial em PDF. Veja códigos CBO do MTE, como incluir NR-10 e NR-35 e dicas para passar no ATS.",
+        "description": "Baixe 3 modelos de currículo para eletricista predial e industrial em Word e PDF. Veja como citar NR-10, NR-35, CBO oficial e serviços elétricos com clareza.",
         "excerpt": "Modelos de currículo para eletricista predial e industrial: códigos CBO oficiais, certificações NR-10 e NR-35, rotinas de manutenção e modelos para ATS.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -2081,10 +2051,10 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-18T15:55:07.652Z",
+        "updatedAt": "2026-11-18T20:42:49.826Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Um currículo para eletricista deve mostrar o tipo de serviço realizado, ambiente de atuação, cursos verdadeiros como NR-10 e NR-35, ferramentas usadas e exemplos de instalação, diagnóstico ou manutenção. O foco é provar experiência real com segurança, clareza e palavras da vaga, sem inventar números ou certificações.",
+        "heroAnswer": "O currículo de eletricista deve comprovar experiência prática com foco rigoroso em segurança. Destaque se suas instalações foram residenciais, prediais ou industriais, mencione os instrumentos de teste utilizados (multímetro, alicate amperímetro) e comprove cursos de qualificação reconhecidos, como NR-10 básica (40h) e reciclagem em dia. Diferencie o trabalho prático de instalação da função técnica com registro no CFT para manter total conformidade legal.",
         "tags": [
           "currículo para eletricista",
           "NR-10",
@@ -2138,53 +2108,32 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-07-24",
-            "isPrimary": false,
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
             "publisher": "Ministério do Trabalho e Emprego",
             "title": "NR-10 - Segurança em Instalações e Serviços em Eletricidade",
             "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/arquivos/normas-regulamentadoras/nr-10.pdf"
           },
           {
-            "accessedAt": "2026-07-24",
-            "isPrimary": false,
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
             "publisher": "Ministério do Trabalho e Emprego",
             "title": "NR-35 - Trabalho em Altura",
             "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-35-atualizada-2025-1.pdf"
           },
           {
-            "accessedAt": "2026-07-24",
-            "isPrimary": false,
-            "publisher": "IBGE Concla",
-            "title": "CNAE 4321-5/00 - Instalações elétricas",
-            "url": "https://concla.ibge.gov.br/busca-online-cnae.html?subclasse=4321500&tipo=cnae&view=subclasse"
-          },
-          {
-            "accessedAt": "2026-07-24",
-            "isPrimary": false,
-            "publisher": "Indeed Brasil",
-            "title": "Exemplo de currículo para eletricista (com dicas)",
-            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/exemplo-curriculo-eletricista"
-          },
-          {
-            "accessedAt": "2026-07-24",
-            "isPrimary": false,
-            "publisher": "Zety Brasil",
-            "title": "Exemplo de currículo de eletricista em PDF e como fazer",
-            "url": "https://zety.com/br/blog/curriculo-eletricista"
-          },
-          {
-            "accessedAt": "2026-07-24",
-            "isPrimary": false,
-            "publisher": "LiveCareer Brasil",
-            "title": "Currículo de eletricista em PDF e como fazer com objetivo",
-            "url": "https://www.livecareer.com.br/exemplos-de-curriculo/eletricista"
-          },
-          {
-            "accessedAt": "2026-09-07",
-            "isPrimary": false,
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
             "publisher": "Ministério do Trabalho e Emprego",
-            "title": "Normas Regulamentadoras: NR-10 e NR-12",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/itens-para-verificar/uncategorised/normas-regulamentadoras-portugues"
+            "title": "CBO 7156: Eletricistas e Assemelhados (Predial e Industrial)",
+            "url": "https://cbo.mte.gov.br"
+          },
+          {
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
+            "publisher": "Presidência da República (Planalto)",
+            "title": "Lei nº 13.639/2018 — Conselho dos Técnicos Industriais (CFT/CRT)",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13639.htm"
           }
         ]
       }
@@ -2206,7 +2155,7 @@ export const BLOG_ARTICLES = [
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/foto-no-curriculo-e-obrigatorio/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/foto-no-curriculo-e-obrigatorio/cover-square.webp"
         },
-        "description": "Descubra se foto no currículo é obrigatório no Brasil segundo a CLT e a Lei 9.029/95, por que os robôs ATS rejeitam e quando a imagem é aceitável.",
+        "description": "Descubra se foto no currículo é obrigatória no Brasil. Conheça as regras da CLT, Lei 9.029/95 e LGPD, quando a imagem é exigida e como proteger seus dados.",
         "excerpt": "Entenda por que a foto no currículo não é obrigatória no Brasil, o que diz a CLT, os erros em sistemas ATS e as únicas exceções em que a foto é aceitável.",
         "category": "Profissionais 50+",
         "cluster": "profissionais-50-plus",
@@ -2237,10 +2186,10 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-11-10T20:00:20.509Z",
-        "updatedAt": "2026-11-18T16:01:37.475Z",
+        "updatedAt": "2026-11-18T20:23:44.904Z",
         "readingTime": "9 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Não, a foto no currículo não é obrigatória no Brasil e a regra geral de RH e recrutamento é não colocar. A legislação trabalhista (CLT Art. 373-A e Lei 9.029/95) veda exigências de imagem e idade para evitar discriminação, e robôs ATS descartam fotos em PDF por erros de leitura. As únicas exceções legítimas ocorrem quando o anúncio da vaga solicita a foto expressamente ou para profissões em que a imagem é parte central da função (como modelos, atores e recepção de eventos), caso em que se deve usar retrato sóbrio estilo 3x4 com fundo neutro.",
+        "heroAnswer": "Não, a foto no currículo não é obrigatória no Brasil e a regra geral é omiti-la. A legislação trabalhista e o Estatuto da Pessoa Idosa vetam exigências discriminatórias de aparência e idade, enquanto a LGPD orienta a compartilhar apenas dados essenciais. As exceções acontecem apenas quando o anúncio da vaga solicitar a imagem de forma explícita ou em ocupações onde a aparência pública é central (como eventos e artes), situação em que se deve utilizar retrato sóbrio estilo 3x4 com fundo neutro.",
         "tags": [
           "profissionais-50-plus",
           "formatacao-curriculo",
@@ -2268,32 +2217,32 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-11-10",
+            "accessedAt": "2026-11-18",
             "isPrimary": true,
             "publisher": "Presidência da República (Planalto)",
             "title": "Decreto-Lei nº 5.452/1943 (CLT) - Artigo 373-A sobre Não Discriminação no Trabalho",
             "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm"
           },
           {
-            "accessedAt": "2026-11-10",
+            "accessedAt": "2026-11-18",
             "isPrimary": true,
             "publisher": "Presidência da República (Planalto)",
             "title": "Lei nº 9.029/1995 - Proibição de Práticas Discriminatórias em Relações Empregatícias",
             "url": "https://www.planalto.gov.br/ccivil_03/leis/l9029.htm"
           },
           {
-            "accessedAt": "2026-11-10",
+            "accessedAt": "2026-11-18",
             "isPrimary": true,
             "publisher": "Presidência da República (Planalto)",
             "title": "Lei nº 10.741/2003 (Estatuto da Pessoa Idosa) - Artigo 27 sobre Critérios de Admissão Profissional",
             "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm"
           },
           {
-            "accessedAt": "2026-11-10",
-            "isPrimary": false,
-            "publisher": "Ministério do Trabalho e Emprego",
-            "title": "Portaria MTE nº 3.714/2023 sobre Igualdade de Oportunidades e Não Discriminação",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
+            "publisher": "Presidência da República (Planalto)",
+            "title": "Lei nº 13.709/2018 (Lei Geral de Proteção de Dados - LGPD) - Artigo 6º sobre Princípio da Necessidade",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
           }
         ]
       }
@@ -2696,10 +2645,10 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-12T15:41:57.952Z",
+        "updatedAt": "2026-11-18T20:42:46.567Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo de mecânico ou técnico de manutenção deve mostrar quais equipamentos, processos e ferramentas você realmente conheceu. Organize diagnóstico, manutenção preventiva ou corretiva, ordens de serviço, leitura técnica e segurança por contexto, sem presumir que experiência elétrica ou industrial seja universal.",
+        "heroAnswer": "O currículo de mecânico ou técnico de manutenção deve destacar equipamentos atendidos, rotinas de manutenção preventiva ou corretiva, preenchimento de ordens de serviço (OS) e uso de instrumentos de precisão. Especifique com clareza se atua como mecânico de manutenção ou como técnico registrado no CFT, relacionando apenas máquinas, ferramentas e processos que você realmente domina com segurança.",
         "tags": [
           "currículo mecânico de manutenção",
           "manutenção preventiva",
@@ -2725,22 +2674,25 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-09-07",
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
             "publisher": "Ministério do Trabalho e Emprego",
             "title": "NR-12 — Segurança no Trabalho em Máquinas e Equipamentos",
             "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12"
           },
           {
-            "accessedAt": "2026-09-07",
-            "publisher": "LiveCareer Brasil",
-            "title": "Experiência profissional",
-            "url": "https://www.livecareer.com.br/curriculo/experiencia-profissional"
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
+            "publisher": "Ministério do Trabalho e Emprego",
+            "title": "CBO 9113-05: Mecânico de Manutenção de Máquinas Industriais",
+            "url": "https://cbo.mte.gov.br"
           },
           {
-            "accessedAt": "2026-09-07",
-            "publisher": "Harvard Law School - OPIA",
-            "title": "Action Verbs for Resumes",
-            "url": "https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/action-verbs/"
+            "accessedAt": "2026-11-18",
+            "isPrimary": true,
+            "publisher": "Presidência da República (Planalto)",
+            "title": "Lei nº 13.639/2018 — Criação do Conselho Federal dos Técnicos Industriais (CFT)",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13639.htm"
           }
         ]
       }

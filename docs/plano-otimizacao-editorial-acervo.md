@@ -1,8 +1,8 @@
 # Plano de Otimização Editorial do Acervo
 
-> **Status:** planejamento consolidado, sem alterações publicadas por este plano  
-> **Versão:** 1.0 — 18 de novembro de 2026  
-> **Fonte de decisão:** este documento para a estratégia editorial; `AGENTS.md` e `.agents/seo.md` para regras técnicas e de publicação.
+> **Status:** Lotes 1, 2A, 2B, 2C e 2D publicados em produção; Lote 2 100% concluído
+> **Versão:** 1.4 — 18 de novembro de 2026
+> **Fonte de decisão:** este documento e a [Matriz de Decisões — Acervo Editorial Ativo](matriz-decisoes-acervo-34.md) para a estratégia editorial; `AGENTS.md` e `.agents/seo.md` para regras técnicas e de publicação.
 
 ## Objetivo
 
@@ -48,7 +48,7 @@ A revisão privilegia frases diretas, exemplos reais de rotina, instruções que
 
 ## Fila editorial consolidada
 
-### Lote 1 — melhoria prática e risco baixo a moderado
+### Lote 1 — publicado em produção
 
 O primeiro lote prioriza dúvidas diretamente ligadas à proposta editorial do Applin. A seleção considera a utilidade para o público e a existência de melhorias concretas já observadas no conteúdo. Os indicadores de busca são apenas sinal complementar.
 
@@ -68,15 +68,23 @@ O título atual usa uma promessa técnica que pode ser difícil de entender e ex
 
 A escolha não será feita pela contagem de caracteres nem pela promessa de CTR. Ela dependerá de qual descrição corresponde melhor ao conteúdo que o artigo realmente entrega após a revisão. Não acrescentar o ano automaticamente.
 
-### Lote 2 — exige especificação antes de editar
+### Lote 2A — publicado em produção (revisão editorial de menor risco)
 
-| Artigo | Por que não entra agora | Próxima decisão |
-|---|---|---|
-| Motorista (#25) | A diferenciação entre CNH B, CNH D/E, caminhão e EAR pode alterar o público e a promessa da página | Confirmar cobertura atual e decidir se cada intenção cabe em uma página existente ou demanda conteúdo separado |
-| CNH no currículo (#13) | Tema funcional e possivelmente regulatório; uma mudança superficial pode confundir requisitos de habilitação e currículo | Fazer revisão factual com fontes oficiais antes de alterar título ou exemplos |
-| Foto no currículo (#28) | Precisa separar orientação editorial, privacidade e expectativa por setor/vaga | Revisar a página e fontes atuais; então decidir se basta melhorar a resposta direta e o FAQ |
-| Currículo 50+ (#34) | É referência de tom e promessa já clara | Proteger a estrutura; considerar somente link contextual para o artigo de WhatsApp se for útil ao leitor |
-| Resultados sem números (#38) e palavras-chave da vaga (#42) | São temas específicos; trocar o assunto criaria divergência entre título e conteúdo | Manter na fila de manutenção, sem reforma imediata |
+| Artigo | Decisão | Escopo permitido | O que preservar | Risco |
+|---|---|---|---|---|
+| `/blog/curriculo-para-auxiliar-de-limpeza` (#2) | Unificar title sem "2026", eliminar termos de consultoria | Retirar "2026" do title; remover "fórmula sintática", "método STAR" e "robôs ATS"; diferenciar com Serviços Gerais; fontes oficiais (CBO 5143-20 e NR-6) | Exemplos de rotina de higienização, diluição, EPIs, modelos copiáveis | Baixo |
+| `/blog/curriculo-operador-de-caixa` (#21) | Eliminar jargão de redação de IA e adiantar objetivo | Eliminar "Contexto e intenção de busca"; humanizar estrutura; antecipar modelos de objetivo; eliminar FAQ duplicada; fonte oficial CBO 4211-25 | Rotinas reais de frente de caixa, PDV, conciliação, sangria e atendimento | Baixo |
+| `/blog/curriculo-para-porteiro` (#15) | Diferenciação legal estrita com vigilância armada e limpeza de jargões | Eliminar "Contexto e intenção de busca" e "CTA"; separar portaria de vigilância armada com base na Lei 7.102/83; eliminar FAQ duplicada; fontes oficiais CBO 5174-10/15 e Lei 7.102/83 | Rotinas de CFTV, escalas 12x36, controle de acesso e discrição | Baixo |
+
+### Lote 2 (2A, 2B, 2C e 2D) — publicado em produção
+
+O Lote 2 foi totalmente implementado, validado e publicado em produção, contemplando os 9 artigos:
+- **Lote 2A (Revisão editorial de menor risco):** `/blog/curriculo-para-auxiliar-de-limpeza` (#2), `/blog/curriculo-operador-de-caixa` (#21) e `/blog/curriculo-para-porteiro` (#15).
+- **Lote 2B (Fatos legais e privacidade):** `/blog/foto-no-curriculo-e-obrigatorio` (#1) e `/blog/como-colocar-cnh-no-curriculo` (#6).
+- **Lote 2C (Responsabilidades técnicas e segurança):** `/blog/curriculo-mecanico-tecnico-manutencao` (#18), `/blog/curriculo-para-eletricista` (#26) e `/blog/curriculo-para-motorista` (#29).
+- **Lote 2D (Cuidado de idosos):** `/blog/curriculo-cuidador-de-idosos` (#19).
+
+As propostas detalhadas e fundamentações jurídicas permanecem registradas em [Propostas Detalhadas — Lote 2](propostas-lote-2-melhoria-editorial.md) e na [Matriz de Decisões — Acervo Editorial Ativo](matriz-decisoes-acervo-34.md).
 
 ## Mudanças que este plano rejeita
 
@@ -114,6 +122,6 @@ Um lote está pronto somente quando cada artigo:
 
 ## Próxima decisão única
 
-As propostas detalhadas do Lote 1 estão em [Propostas Detalhadas — Lote 1 de Melhoria Editorial](propostas-lote-1-melhoria-editorial.md).
+Com a conclusão e publicação dos Lotes 1 e 2 (12 artigos atualizados), os próximos 16 artigos do acervo ativo estão agrupados no **Lote 3 (revisão específica)** na [Matriz de Decisões — Acervo Editorial Ativo](matriz-decisoes-acervo-34.md).
 
-**Aprovar o Lote 1 para implementação em rascunho, sem publicar**, ou pedir ajuste a uma proposta. A implementação continuará exigindo revisão final e aprovação explícita antes de alterar a fonte editorial ou executar a publicação.
+**Aprovar o início do diagnóstico e elaboração de propostas para os artigos do Lote 3.**
