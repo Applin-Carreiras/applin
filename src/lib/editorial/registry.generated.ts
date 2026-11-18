@@ -2318,8 +2318,8 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cleaning_of_a_floor_in_company_Vietnam.jpg"
         },
-        "description": "Baixe 3 modelos prontos de currículo para serviços gerais e limpeza em PDF e Word. Veja frases de objetivo, CBO oficial 5143 e rotinas que passam no ATS.",
-        "excerpt": "3 modelos prontos de currículo para serviços gerais com códigos CBO oficiais, exemplos de rotinas operacionais e guia prático para aprovação no ATS.",
+        "description": "Baixe 3 modelos de currículo para serviços gerais e limpeza em Word e PDF. Veja objetivo, experiências e tarefas para adaptar à sua rotina.",
+        "excerpt": "Guia prático com três modelos de currículo para serviços gerais, exemplos de objetivo e formas de descrever tarefas reais de limpeza, conservação e apoio operacional.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
         "searchIntent": "informational",
@@ -2354,10 +2354,10 @@ export const BLOG_ARTICLES = [
           "self-employed-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-16T18:42:30.204Z",
+        "updatedAt": "2026-11-18T18:33:36.906Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "O currículo para serviços gerais deve destacar ambientes atendidos, rotinas de limpeza e conservação, organização de materiais e cumprimento de horários com honestidade. Ao redigir, use objetivos claros, liste experiências operacionais reais com a nomenclatura formal da CBO (MTE) e salve o documento em formato PDF em coluna única para garantir leitura imediata por quem está contratando.",
+        "heroAnswer": "Para fazer um currículo para serviços gerais, mostre onde você trabalhou, quais rotinas de limpeza, conservação ou apoio realizava e em quais turnos. Use um objetivo claro e inclua apenas atividades, equipamentos e treinamentos que você realmente consegue explicar.",
         "tags": [
           "currículo para serviços gerais",
           "auxiliar de limpeza",
@@ -2371,7 +2371,7 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "A Classificação Brasileira de Ocupações (MTE) prevê códigos específicos para cada atividade de serviços gerais: CBO 5143-25 para Trabalhador de Manutenção de Edificações / Auxiliar de Serviços Gerais, CBO 5143-20 para Faxineiro / Auxiliar de Limpeza e Conservação, CBO 5142-25 para Trabalhador de Conservação de Vias e CBO 5143-10 para Auxiliar de Manutenção Predial. No currículo, mencione o CBO exato para garantir pontuação máxima nos filtros do ATS.",
+            "answer": "A CBO reúne códigos e descrições de ocupações. Consulte a classificação oficial apenas para conferir o nome da atividade e lembrar tarefas relacionadas. No currículo, o mais importante é descrever sua rotina real; não use um código ou uma função que não corresponda ao trabalho que você fez.",
             "question": "Qual é o código CBO de Serviços Gerais para colocar no currículo?"
           },
           {
@@ -2387,7 +2387,7 @@ export const BLOG_ARTICLES = [
             "question": "Serviços gerais e auxiliar de limpeza são a mesma coisa?"
           },
           {
-            "answer": "Indique o período e descreva como Prestação de Serviços Autônomos de Limpeza e Conservação ou Apoio Operacional em Estabelecimentos Comerciais. Destaque pontualidade, volume de tarefas cumpridas e disponibilize telefones de comerciantes ou clientes que possam confirmar sua conduta.",
+            "answer": "Informe o período, o tipo de serviço e as tarefas que realizava, como limpeza, conservação ou apoio operacional. Você pode usar uma descrição honesta, como “Prestação de serviços de limpeza e conservação”, quando ela corresponder à sua atuação. Não invente empresa, vínculo de carteira, clientes ou números.",
             "question": "Como descrever experiência informal ou sem carteira assinada em serviços gerais?"
           },
           {
@@ -3323,8 +3323,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-colocar-trabalho-autonomo-no-curriculo",
         "primaryTopicId": "trabalho-autonomo",
         "status": "published",
-        "title": "Trabalho Autônomo no Currículo: 5 Modelos que o ATS Aprova",
-        "seoTitle": "Trabalho Autônomo no Currículo: 5 Modelos que o ATS Aprova",
+        "title": "Bicos e Trabalho Autônomo no Currículo: 5 Modelos Prontos",
+        "seoTitle": "Bicos e Trabalho Autônomo no Currículo: 5 Modelos Prontos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkABUB8JZgCdAEC1zbq50AA/vFsGG4+CyCXpw0V4smLf5MOe7pEXlyEAh3Cxs0EfEldNqtBVAAA",
@@ -3335,8 +3335,8 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Municipal_Market_of_S%C3%A3o_Paulo_city.jpg"
         },
-        "description": "Aprenda como colocar trabalho autônomo, bicos e MEI no currículo com 5 modelos prontos. Veja frases com CBO oficial, rotinas reais e como passar no ATS.",
-        "excerpt": "Aprenda a colocar trabalho autônomo, bicos e experiência sem carteira assinada no currículo com modelos práticos, códigos CBO e termos aceitos por sistemas ATS.",
+        "description": "Veja como apresentar bicos, trabalho autônomo ou MEI no currículo com honestidade. Use 5 modelos e adapte função, período e tarefas à sua experiência.",
+        "excerpt": "Guia com cinco modelos para apresentar bicos, trabalho autônomo e experiência sem carteira no currículo, sem inventar empresa, vínculo ou resultados.",
         "category": "Experiência profissional",
         "cluster": "experiencia-informal-autonomo",
         "searchIntent": "informational",
@@ -3376,10 +3376,10 @@ export const BLOG_ARTICLES = [
           "general-services-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-16T18:42:31.132Z",
+        "updatedAt": "2026-11-18T18:33:46.886Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para colocar trabalho autônomo, bicos e experiência sem carteira assinada no currículo, registre a atividade na seção de Experiência com a função real (ex: Prestador de Serviços, Diarista ou Eletricista Autônomo), indicando período e rotinas executadas. Detalhe volume de entregas, ferramentas dominadas e contatos para referências comerciais, demonstrando responsabilidade prática e transparência técnica sem simular vínculo CLT.",
+        "heroAnswer": "Você pode incluir bicos e trabalho autônomo no currículo quando eles mostram experiência útil para a vaga. Escreva qual serviço realizou, em que período trabalhou e quais tarefas fazia. Use uma descrição honesta e não invente empresa, CNPJ, clientes ou vínculo de carteira.",
         "tags": [
           "trabalho autônomo",
           "MEI no currículo",
@@ -3398,27 +3398,27 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Registre a função na seção de Experiência Profissional com a ocupação real (ex: Auxiliar de Cozinha ou Prestador de Serviços Gerais), o período trabalhado e as responsabilidades executadas. No campo da empresa, identifique como Atuação Sem Vínculo Empregatício ou Prestação de Serviços Particulares. Jamais simule registro CLT; destaque seu volume de entregas, pontualidade e forneça contatos de clientes que confirmem seu bom desempenho.",
+            "answer": "Informe a função, o período e as tarefas que executava. Use uma descrição honesta, como “Prestação de serviços de limpeza e conservação” ou “Trabalhador independente em entregas”, quando ela corresponder à sua experiência. Não apresente a atividade como emprego com carteira se não houve vínculo.",
             "question": "Como colocar experiência sem carteira assinada no currículo?"
           },
           {
-            "answer": "Sim. A experiência prática autônoma é totalmente válida e deve ser informada em Experiência Profissional. Use um título formal (ex: Eletricista Autônomo ou Técnico de Manutenção Independente), informe o período de atuação e descreva as principais atividades e tipos de clientes atendidos.",
+            "answer": "Sim, quando a atividade ajuda a mostrar experiência relacionada à vaga. Diga o que você fazia, em que período atuou e quais tarefas conseguia executar. Mantenha o texto objetivo e verdadeiro.",
             "question": "Posso colocar trabalho autônomo na seção de experiência profissional?"
           },
           {
-            "answer": "Não. A atuação autônoma é reconhecida pelo trabalho realizado na prática, mesmo sem formalização jurídica de MEI. O mais importante é detalhar os serviços executados com seriedade e demonstrar domínio técnico nas ferramentas da profissão.",
+            "answer": "Não. Você pode descrever uma atividade exercida como pessoa física. Use “MEI” ou informe CNPJ somente quando a formalização existiu de fato.",
             "question": "Preciso ter MEI ou CNPJ para colocar trabalho autônomo no currículo?"
           },
           {
-            "answer": "Para passar pelo leitor do ATS, preencha o campo de empresa com termos claros como Prestador de Serviço Autônomo ou Atuação Autônoma. No cargo, use a nomenclatura formal exata da vaga concorrida para garantir correspondência no filtro automático de palavras-chave.",
-            "question": "Como o robô ATS da Gupy lê a experiência autônoma e informal?"
+            "answer": "Comece pelo nome da função, informe o período e descreva tarefas, ambientes, ferramentas ou tipos de atendimento que você realmente realizava. Evite termos vagos e não invente uma empresa para preencher o campo.",
+            "question": "Como deixar uma experiência autônoma clara no currículo?"
           },
           {
-            "answer": "Agrupe serviços esporádicos sob uma ocupação profissional estruturada, como Prestação de Serviços Operacionais Autônomos ou Apoio Comercial Independente, informando os meses ou anos de atuação e as rotinas desempenhadas.",
+            "answer": "Agrupe serviços parecidos e relacionados à vaga em uma única experiência. Por exemplo, atividades pontuais de entrega podem aparecer juntas se você informar o período e as tarefas verdadeiras. Não transforme trabalho eventual em emprego fixo.",
             "question": "Como colocar bicos no currículo sem parecer desorganizado?"
           },
           {
-            "answer": "Apresente referências de clientes habituais que autorizaram contato telefônico, fotos dos serviços concluídos quando cabível (como reformas, marcenaria ou elétrica), recibos simples de pagamento autônomo (RPA) ou explique com detalhes técnicos as ferramentas e rotinas que você dominava.",
+            "answer": "Explique sua rotina com segurança e apresente referências, recibos, portfólio ou registros somente quando existirem e quando for apropriado compartilhá-los. Nunca exponha dados de clientes sem autorização.",
             "question": "Como comprovar trabalho autônomo ou informal durante a entrevista?"
           }
         ],
@@ -3502,8 +3502,8 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Whatsapp_texting.jpg"
         },
-        "description": "Copie 7 mensagens prontas para enviar currículo por WhatsApp em PDF. Modelos curtos para celular, horários certos e dicas para ter resposta rápida do RH.",
-        "excerpt": "Guia prático com 7 modelos prontos de mensagens para enviar currículo pelo WhatsApp no celular, regras de horário comercial e envio seguro em PDF.",
+        "description": "Copie 7 mensagens para enviar currículo pelo WhatsApp. Veja como anexar PDF, adaptar o texto à vaga e proteger seus dados antes do envio.",
+        "excerpt": "Guia prático com sete mensagens para enviar currículo pelo WhatsApp, orientação para anexar PDF, adaptar o texto à vaga e proteger dados pessoais.",
         "category": "Formatação e legibilidade",
         "cluster": "formatacao-legibilidade",
         "searchIntent": "informational",
@@ -3541,10 +3541,10 @@ export const BLOG_ARTICLES = [
           "general-services-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-16T18:42:29.018Z",
+        "updatedAt": "2026-11-18T18:33:55.814Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para enviar currículo em PDF pelo WhatsApp no celular com alta taxa de resposta, salve o arquivo como documento com nome profissional, selecione o anexo com o ícone de clipe e envie junto com uma mensagem curta e educada indicando a vaga pretendida durante o horário comercial.",
+        "heroAnswer": "Para enviar currículo pelo WhatsApp, confira se o número e a vaga são confiáveis, anexe o currículo em PDF como documento e escreva uma mensagem curta. Diga seu nome, a vaga que procura e um detalhe verdadeiro sobre sua experiência ou disponibilidade. Não compartilhe documentos pessoais desnecessários.",
         "tags": [
           "como enviar currículo pelo WhatsApp",
           "mensagem para currículo",
@@ -3559,32 +3559,28 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Abra a conversa no WhatsApp, toque no ícone de anexo (clipe de papel no Android ou sinal de '+' no iPhone), escolha a opção 'Documento', selecione o arquivo em formato PDF salvo no aparelho e envie junto com um texto de apresentação curto e educado.",
+            "answer": "Abra a conversa, toque no ícone de anexo, escolha a opção “Documento” e selecione o PDF salvo no aparelho. Envie junto uma mensagem curta com seu nome e a vaga desejada.",
             "question": "Como enviar currículo em PDF pelo WhatsApp no celular?"
           },
           {
-            "answer": "O melhor texto pronto é conciso e educado: \"Olá, [Nome do Responsável], tudo bem? Me chamo [Seu Nome Completo] e gostaria de me candidatar à vaga de [Cargo]. Tenho experiência prática na área e encaminho em anexo meu currículo em formato PDF para sua avaliação. Agradeço pela atenção e permaneço à disposição!\". Evite gírias e mensagens de áudio.",
-            "question": "Qual o melhor texto pronto para pedir emprego por WhatsApp?"
+            "answer": "Escreva uma mensagem curta, educada e adaptada à vaga. Diga seu nome, o cargo que procura e uma informação verdadeira sobre sua experiência ou disponibilidade. Depois, anexe o currículo em PDF.",
+            "question": "Qual texto posso usar para enviar currículo pelo WhatsApp?"
           },
           {
-            "answer": "Dê um bom dia ou boa tarde com respeito, cite o cargo pretendido (como porteiro, auxiliar de limpeza, atendente ou repositor), informe sua disponibilidade de horários e anexe o arquivo em PDF com seu nome e cargo.",
-            "question": "Como mandar currículo pelo WhatsApp para vagas de condomínio ou comércio?"
-          },
-          {
-            "answer": "Não. Nunca tire fotos de papel impresso nem envie prints de tela. O WhatsApp diminui a qualidade das fotos, tornando o texto borrado e ilegível, além de impedir que quem está contratando copie seu telefone para te ligar. Salve e envie o currículo exclusivamente como documento em formato PDF.",
+            "answer": "Prefira enviar o PDF original como documento. Ele costuma ser mais fácil de ler, encaminhar e localizar. Antes de enviar, abra o arquivo no celular para conferir se o texto está legível.",
             "question": "Posso mandar foto do currículo pelo WhatsApp?"
           },
           {
-            "answer": "O horário adequado para mandar currículo pelo WhatsApp é de segunda a sexta-feira, em horário comercial (entre 8h e 18h). Enviar mensagens de madrugada, feriados ou finais de semana pode incomodar quem vai te avaliar e prejudicar sua imagem profissional.",
-            "question": "Qual o melhor horário para enviar currículo pelo WhatsApp?"
+            "answer": "Siga o horário indicado no anúncio. Se não houver orientação, prefira um dia útil em horário comercial e evite mensagens muito tarde ou repetidas.",
+            "question": "Qual horário é melhor para enviar currículo pelo WhatsApp?"
           },
           {
-            "answer": "Aguarde de 3 a 5 dias úteis antes de qualquer contato para saber notícias. Se não houver retorno, envie uma única mensagem curta e educada perguntando se o documento foi recebido e reafirmando seu interesse na vaga.",
-            "question": "Quanto tempo devo esperar para cobrar retorno no WhatsApp?"
+            "answer": "Se a empresa não informou prazo, aguarde alguns dias úteis e faça apenas um contato educado para confirmar se a vaga continua aberta ou se o currículo foi recebido.",
+            "question": "Quando posso pedir retorno sobre o currículo?"
           },
           {
-            "answer": "O prazo recomendado é aguardar de 3 a 5 dias úteis. Caso não receba retorno, envie uma mensagem educada em horário comercial perguntando se o processo seletivo continua aberto e confirmando se o arquivo PDF foi aberto sem problemas, sem demonstrar ansiedade ou cobrança excessiva.",
-            "question": "Qual o prazo ideal para mandar mensagem de acompanhamento após enviar o currículo pelo WhatsApp?"
+            "answer": "Não envie senhas, dados bancários, fotos de documentos ou outras informações pessoais que não sejam necessárias para a candidatura. Confirme primeiro se a vaga e o contato são confiáveis.",
+            "question": "Quais dados não devo enviar no primeiro contato?"
           }
         ],
         "sources": [
