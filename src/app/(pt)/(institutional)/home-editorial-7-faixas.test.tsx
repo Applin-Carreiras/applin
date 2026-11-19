@@ -23,11 +23,18 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(html).toContain("WhatsApp");
   });
 
-  it("renders MostReadArticlesSection and MostRecentArticlesSection in general view", () => {
+  it("renders MostReadArticlesSection and MostRecentArticlesSection in general view and across category tabs", () => {
     expect(html).toContain("Mais lidos no Applin");
     expect(html).toContain("Em alta");
     expect(html).toContain("Mais recentes no Applin");
     expect(html).toContain("Recém-publicados");
+
+    // Mantém as seções visíveis mesmo ao filtrar por categoria específica
+    const filteredHtml = renderToStaticMarkup(
+      <InstitutionalLandingClient searchParams={{ categoria: "oficios-praticos" }} />
+    );
+    expect(filteredHtml).toContain("Mais lidos no Applin");
+    expect(filteredHtml).toContain("Mais recentes no Applin");
   });
 
   it("renders BlogCategoryFilterTabs with category tabs and order selector", () => {
@@ -45,13 +52,9 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(html).toContain("Carregar mais");
   });
 
-  it("renders HowWeReportSection with official sources and editorial rigor", () => {
-    expect(html).toContain("Como apuramos e produzimos nossos guias");
-    expect(html).toContain("Rigor &amp; Transparência");
-    expect(html).toContain("Fontes Primárias Oficiais");
-    expect(html).toContain("/politica-editorial");
-    expect(html).toContain("/politica-de-correcoes");
-    expect(html).toContain("/contato-redacao");
+  it("does not render HowWeReportSection on home to maintain a clean feed layout", () => {
+    expect(html).not.toContain("Como apuramos e produzimos nossos guias");
+    expect(html).not.toContain("Rigor &amp; Transparência");
   });
 
 
