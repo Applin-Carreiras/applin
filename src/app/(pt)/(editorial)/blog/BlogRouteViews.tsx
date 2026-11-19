@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 import BlogBlockRenderer from "@/components/blog/BlogBlockRenderer";
+import ApplinLePlayer from "@/components/blog/ApplinLePlayer";
+import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
 import { AdSenseInArticle } from "@/components/blog/AdSenseUnit";
 import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
@@ -96,9 +98,16 @@ export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; s
     notFound();
   }
 
+  const applinLeVideo = getApplinLeVideo(slug);
+
   const Content = () => (
     <BlogBlockRenderer
       blocks={resolved.blocks}
+      videoSlot={
+        applinLeVideo ? (
+          <ApplinLePlayer video={applinLeVideo} />
+        ) : undefined
+      }
       leadCaptureSlot={
         <LeadCaptureCard
           variant={resolved.post.type === "news" ? "quick_alert" : "resume_kit"}

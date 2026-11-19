@@ -550,4 +550,55 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(articleNode?.interactionStatistic).toBeUndefined();
     });
   });
+
+  describe("VideoObject (Applin Lê - Audiovisual Flywheel)", () => {
+    it("injeta VideoObject no @graph e vincula ao articleNode quando o artigo possui vídeo", () => {
+      const postWithVideo: BlogPost = {
+        ...basePost,
+        slug: "como-enviar-curriculo-pelo-whatsapp" as BlogPost["slug"],
+        title: "Como Enviar Currículo pelo WhatsApp: 4 Linhas para Ser Respondido",
+      };
+
+      const result = buildBlogPostingStructuredData(postWithVideo);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+      const articleNode = graph.find((n) => n["@type"] === "BlogPosting") as Record<string, unknown> | undefined;
+      const videoNode = graph.find((n) => n["@type"] === "VideoObject") as Record<string, unknown> | undefined;
+
+      expect(articleNode).toBeDefined();
+      expect(articleNode?.video).toEqual({
+        "@id": "https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp#video",
+      });
+
+      expect(videoNode).toBeDefined();
+      expect(videoNode?.name).toBe("Como Enviar Currículo pelo WhatsApp: 4 Linhas para Ser Respondido");
+      expect(videoNode?.embedUrl).toBe("https://www.youtube-nocookie.com/embed/DI9iDaInz-w");
+      expect(videoNode?.contentUrl).toBe("https://www.youtube.com/watch?v=DI9iDaInz-w");
+      expect(videoNode?.thumbnailUrl).toBe("https://i.ytimg.com/vi/DI9iDaInz-w/hqdefault.jpg");
+      expect(videoNode?.duration).toBe("PT9M9S");
+      expect(videoNode?.uploadDate).toBe("2026-11-13T03:01:50Z");
+      expect(videoNode?.inLanguage).toBe("pt-BR");
+      expect(videoNode?.publisher).toEqual({
+        "@id": "https://applin.com.br/#organization",
+      });
+      expect(videoNode?.isPartOf).toEqual({
+        "@id": "https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp#webpage",
+      });
+    });
+
+    it("não injeta VideoObject quando o artigo não possui vídeo cadastrado", () => {
+      const postWithoutVideo: BlogPost = {
+        ...basePost,
+        slug: "curriculo-para-porteiro" as BlogPost["slug"],
+      };
+
+      const result = buildBlogPostingStructuredData(postWithoutVideo);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+      const articleNode = graph.find((n) => n["@type"] === "BlogPosting") as Record<string, unknown> | undefined;
+      const videoNode = graph.find((n) => n["@type"] === "VideoObject");
+
+      expect(articleNode).toBeDefined();
+      expect(articleNode?.video).toBeUndefined();
+      expect(videoNode).toBeUndefined();
+    });
+  });
 });
