@@ -14,27 +14,21 @@ vi.mock("next/navigation", () => ({
 describe("Home Editorial Applin (Consolidada com Blog)", () => {
   const html = renderToStaticMarkup(<InstitutionalLandingClient />);
 
-  it("renders BlogHeroSearch with single H1, search form and quick shortcuts", () => {
-    expect(html).toContain("Guias práticos e mensagens prontas para quem faz o Brasil funcionar");
+  it("renders HomeEditorialHero with single H1 lead headline and top read ranking", () => {
     const h1Count = (html.match(/<h1[\s>]/g) || []).length;
     expect(h1Count).toBe(1);
-    expect(html).toContain('action="/busca"');
-    expect(html).toContain("Buscas frequentes:");
-    expect(html).toContain("WhatsApp");
+    expect(html).toContain("Mais Lidos da Semana");
+    expect(html).toContain("Em alta");
   });
 
-  it("renders MostReadArticlesSection and MostRecentArticlesSection in general view and across category tabs", () => {
-    expect(html).toContain("Mais lidos no Applin");
-    expect(html).toContain("Em alta");
-    expect(html).toContain("Mais recentes no Applin");
-    expect(html).toContain("Recém-publicados");
+  it("persists hero highlights in general view and across category tabs", () => {
+    expect(html).toContain("Mais Lidos da Semana");
 
-    // Mantém as seções visíveis mesmo ao filtrar por categoria específica
+    // Mantém o Hero de destaques visível mesmo ao filtrar por categoria específica
     const filteredHtml = renderToStaticMarkup(
       <InstitutionalLandingClient searchParams={{ categoria: "oficios-praticos" }} />
     );
-    expect(filteredHtml).toContain("Mais lidos no Applin");
-    expect(filteredHtml).toContain("Mais recentes no Applin");
+    expect(filteredHtml).toContain("Mais Lidos da Semana");
   });
 
   it("renders continuous editorial clusters layout on home (InfoMoney standard)", () => {

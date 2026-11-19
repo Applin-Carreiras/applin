@@ -79,7 +79,7 @@ describe("Blog Hub Page Reformulation (Fase 1 & 2)", () => {
     });
     const html = renderToStaticMarkup(pageComponent);
 
-    expect(html).toContain("Guias práticos e mensagens prontas");
+    expect(html).toContain("Mais Lidos da Semana");
     expect(html).toContain("schema.org");
     expect(html).toContain('id="clusters-editoriais"');
     expect(html).toContain("Ofícios Práticos");
