@@ -73,15 +73,16 @@ describe("Blog Hub Page Reformulation (Fase 1 & 2)", () => {
     expect(html).toContain("Ler");
   });
 
-  it("renders complete BlogHubPage with hero, clean underline tabs, articles and sorting", async () => {
+  it("renders complete BlogHubPage with hero, structured data and continuous editorial clusters", async () => {
     const pageComponent = await BlogHubPage({
-      searchParams: Promise.resolve({ ordem: "rapida" }),
+      searchParams: Promise.resolve({}),
     });
     const html = renderToStaticMarkup(pageComponent);
 
-    expect(html).toContain("Guias práticos e mensagens prontas");
+    expect(html).toContain("Mais Lidos da Semana");
     expect(html).toContain("schema.org");
-    expect(html).toContain("Ordenar:");
+    expect(html).toContain('id="clusters-editoriais"');
+    expect(html).toContain("Ofícios Práticos");
     expect(html).not.toContain("Dúvidas frequentes sobre currículo e vagas");
   });
 });

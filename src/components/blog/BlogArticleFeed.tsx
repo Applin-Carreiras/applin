@@ -97,7 +97,7 @@ export default function BlogArticleFeed({
 
       {/* Botão Único de Carregar Mais */}
       {hasMore && (
-        <div className="flex flex-col items-center justify-center pt-8 border-t border-zinc-200 dark:border-zinc-800">
+        <div className="flex flex-col items-center justify-center pt-8 sm:pt-10">
           <button
             type="button"
             onClick={handleLoadMore}

@@ -14,44 +14,49 @@ vi.mock("next/navigation", () => ({
 describe("Home Editorial Applin (Consolidada com Blog)", () => {
   const html = renderToStaticMarkup(<InstitutionalLandingClient />);
 
-  it("renders BlogHeroSearch with single H1, search form and quick shortcuts", () => {
-    expect(html).toContain("Guias práticos e mensagens prontas para quem faz o Brasil funcionar");
+  it("renders HomeEditorialHero with single H1 lead headline and top read ranking", () => {
     const h1Count = (html.match(/<h1[\s>]/g) || []).length;
     expect(h1Count).toBe(1);
-    expect(html).toContain('action="/busca"');
-    expect(html).toContain("Buscas frequentes:");
-    expect(html).toContain("WhatsApp");
-  });
-
-  it("renders MostReadArticlesSection and MostRecentArticlesSection in general view", () => {
-    expect(html).toContain("Mais lidos no Applin");
+    expect(html).toContain("Mais Lidos da Semana");
     expect(html).toContain("Em alta");
-    expect(html).toContain("Mais recentes no Applin");
-    expect(html).toContain("Recém-publicados");
   });
 
-  it("renders BlogCategoryFilterTabs with category tabs and order selector", () => {
-    expect(html).toContain("Filtrar e ordenar artigos por categoria");
-    expect(html).toContain("Todos");
+  it("persists hero highlights in general view and across category tabs", () => {
+    expect(html).toContain("Mais Lidos da Semana");
+
+    // Mantém o Hero de destaques visível mesmo ao filtrar por categoria específica
+    const filteredHtml = renderToStaticMarkup(
+      <InstitutionalLandingClient searchParams={{ categoria: "oficios-praticos" }} />
+    );
+    expect(filteredHtml).toContain("Mais Lidos da Semana");
+  });
+
+  it("renders continuous editorial clusters layout on home (InfoMoney standard)", () => {
+    expect(html).toContain('id="clusters-editoriais"');
     expect(html).toContain("Ofícios Práticos");
+    expect(html).toContain("Ver todos de Ofícios Práticos");
     expect(html).toContain("Maturidade 45+");
-    expect(html).toContain("Ordenar:");
-    expect(html).toContain("Mais recentes");
+    expect(html).toContain("Ver todos de Maturidade 45+");
+    expect(html).toContain("Trabalho Informal &amp; Bicos");
+    expect(html).toContain("Ver todos de Trabalho Informal &amp; Bicos");
+    expect(html).toContain("WhatsApp &amp; Abordagem");
+    expect(html).toContain("Ver todos de WhatsApp &amp; Abordagem");
   });
 
-  it("renders BlogArticleFeed with progressive load more feed", () => {
-    expect(html).toContain('id="feed-artigos"');
-    expect(html).toContain('id="blog-articles-grid"');
-    expect(html).toContain("Carregar mais");
+  it("renders filtered category feed with return button when category param is present", () => {
+    const filteredHtml = renderToStaticMarkup(
+      <InstitutionalLandingClient searchParams={{ categoria: "oficios-praticos" }} />
+    );
+    expect(filteredHtml).toContain('id="feed-artigos"');
+    expect(filteredHtml).toContain('id="blog-articles-grid"');
+    expect(filteredHtml).toContain("Voltar para todos os temas");
+    expect(filteredHtml).toContain("Ofícios Práticos");
+    expect(filteredHtml).toContain("guia");
   });
 
-  it("renders HowWeReportSection with official sources and editorial rigor", () => {
-    expect(html).toContain("Como apuramos e produzimos nossos guias");
-    expect(html).toContain("Rigor &amp; Transparência");
-    expect(html).toContain("Fontes Primárias Oficiais");
-    expect(html).toContain("/politica-editorial");
-    expect(html).toContain("/politica-de-correcoes");
-    expect(html).toContain("/contato-redacao");
+  it("does not render HowWeReportSection on home to maintain a clean feed layout", () => {
+    expect(html).not.toContain("Como apuramos e produzimos nossos guias");
+    expect(html).not.toContain("Rigor &amp; Transparência");
   });
 
 
