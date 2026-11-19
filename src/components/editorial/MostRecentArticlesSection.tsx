@@ -94,7 +94,7 @@ export default function MostRecentArticlesSection({
         )}
       </div>
 
-      <ol className="divide-y divide-zinc-200 dark:divide-zinc-800">
+      <ol className="divide-y divide-zinc-100 dark:divide-zinc-800/40">
         {posts.map((post, idx) => {
           const coverImage = post.media?.coverHorizontal || post.media?.coverSquare;
           const altText =

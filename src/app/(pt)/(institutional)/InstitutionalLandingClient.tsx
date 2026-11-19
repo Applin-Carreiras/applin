@@ -1,8 +1,11 @@
-import BlogCategoryFilterTabs, { type BlogSortOrder } from "@/components/blog/BlogCategoryFilterTabs";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import type { BlogSortOrder } from "@/components/blog/BlogCategoryFilterTabs";
 import BlogHeroSearch from "@/components/blog/BlogHeroSearch";
 import BlogArticleFeed from "@/components/blog/BlogArticleFeed";
 import MostReadArticlesSection from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
+import EditorialClusterSection from "@/components/editorial/EditorialClusterSection";
 import type { BlogPost } from "@/lib/seo/blog";
 import {
   normalizeCategoryQuery,
@@ -83,7 +86,7 @@ export default function InstitutionalLandingClient({
       {/* SEÇÕES EM 2 COLUNAS: MAIS LIDOS & RECÉM-PUBLICADOS (SEMPRE VISÍVEL) */}
       <section
         aria-label="Destaques e Atualizações"
-        className="my-10 sm:my-14 border-t border-zinc-200 dark:border-zinc-800 pt-8 sm:pt-10"
+        className="my-10 sm:my-14 border-t border-zinc-100 dark:border-zinc-800/60 pt-8 sm:pt-10"
       >
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
           <MostReadArticlesSection
@@ -99,37 +102,70 @@ export default function InstitutionalLandingClient({
         </div>
       </section>
 
-      {/* ABAS DE FILTRO POR CATEGORIA & SELETOR DE ORDENAÇÃO */}
-      <section id="feed-artigos" aria-label="Guias e Modelos" className="scroll-mt-20">
-        <BlogCategoryFilterTabs
-          initialCategory={activeCategoryId}
-          articleCounts={articleCounts}
-          initialSort={activeSort}
-          basePath="/"
-        />
-
-        {/* CABEÇALHO DO GRID COM STATUS DA BUSCA / FILTRO */}
-        <div
-          id="blog-feed-title"
-          className="mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-3"
+      {/* RENDERIZAÇÃO: PÁGINA CORRIDA POR CLUSTERS (PADRÃO INFOMONEY) OU TEMA ESPECÍFICO */}
+      {activeCategoryId === "todos" ? (
+        <div id="clusters-editoriais" className="space-y-2">
+          {BLOG_CATEGORY_FILTERS.filter((c) => c.id !== "todos").map((cluster, idx) => {
+            const clusterArticles = publishedPtPosts
+              .filter((art) => matchArticleCategory(art, cluster.id))
+              .slice(0, 3);
+            return (
+              <EditorialClusterSection
+                key={cluster.id}
+                category={cluster}
+                articles={clusterArticles}
+                viewAllHref={`/?categoria=${cluster.id}`}
+                totalCount={articleCounts[cluster.id]}
+                isFirst={idx === 0}
+              />
+            );
+          })}
+        </div>
+      ) : (
+        <section
+          id="feed-artigos"
+          aria-label={`Guias de ${activeFilter.label}`}
+          className="scroll-mt-20 my-10 sm:my-14 border-t border-zinc-200 dark:border-zinc-800 pt-8 sm:pt-10"
         >
-          <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-            {activeCategoryId === "todos" ? "Todos os Guias e Modelos" : activeFilter.label}
-          </h2>
-        </div>
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-4">
+            <div>
+              <Link
+                href="/"
+                className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors mb-2"
+              >
+                <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+                <span>Voltar para todos os temas</span>
+              </Link>
+              <h2 className="font-serif text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
+                {activeFilter.label}
+              </h2>
+              {activeFilter.description && (
+                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                  {activeFilter.description}
+                </p>
+              )}
+            </div>
+            <span className="rounded-full bg-zinc-100 dark:bg-zinc-800 px-3 py-1 text-xs font-semibold text-zinc-700 dark:text-zinc-300 self-start sm:self-center">
+              {filteredArticles.length} {filteredArticles.length === 1 ? "guia disponível" : "guias disponíveis"}
+            </span>
+          </div>
 
-        {/* FEED DE ARTIGOS COM EXPANSÃO PROGRESSIVA */}
-        <div id="blog-articles-grid" aria-label="Lista de artigos do blog" className="mt-6">
-          <BlogArticleFeed
-            key={`${activeCategoryId}-${activeSort}`}
-            articles={sortedArticles}
-            initialVisible={initialVisibleCount}
-            pageSize={POSTS_PER_PAGE_RECENTES}
-            currentCategory={activeCategoryId}
-            currentSort={activeSort}
-          />
-        </div>
-      </section>
+          <div
+            id="blog-articles-grid"
+            aria-label={`Lista de artigos de ${activeFilter.label}`}
+            className="mt-6"
+          >
+            <BlogArticleFeed
+              key={`${activeCategoryId}-${activeSort}`}
+              articles={sortedArticles}
+              initialVisible={initialVisibleCount}
+              pageSize={POSTS_PER_PAGE_RECENTES}
+              currentCategory={activeCategoryId}
+              currentSort={activeSort}
+            />
+          </div>
+        </section>
+      )}
     </div>
   );
 }

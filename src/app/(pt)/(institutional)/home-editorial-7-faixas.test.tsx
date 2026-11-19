@@ -37,19 +37,27 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(filteredHtml).toContain("Mais recentes no Applin");
   });
 
-  it("renders BlogCategoryFilterTabs with category tabs and order selector", () => {
-    expect(html).toContain("Filtrar e ordenar artigos por categoria");
-    expect(html).toContain("Todos");
+  it("renders continuous editorial clusters layout on home (InfoMoney standard)", () => {
+    expect(html).toContain('id="clusters-editoriais"');
     expect(html).toContain("Ofícios Práticos");
+    expect(html).toContain("Ver todos de Ofícios Práticos");
     expect(html).toContain("Maturidade 45+");
-    expect(html).toContain("Ordenar:");
-    expect(html).toContain("Mais recentes");
+    expect(html).toContain("Ver todos de Maturidade 45+");
+    expect(html).toContain("Trabalho Informal &amp; Bicos");
+    expect(html).toContain("Ver todos de Trabalho Informal &amp; Bicos");
+    expect(html).toContain("WhatsApp &amp; Abordagem");
+    expect(html).toContain("Ver todos de WhatsApp &amp; Abordagem");
   });
 
-  it("renders BlogArticleFeed with progressive load more feed", () => {
-    expect(html).toContain('id="feed-artigos"');
-    expect(html).toContain('id="blog-articles-grid"');
-    expect(html).toContain("Carregar mais");
+  it("renders filtered category feed with return button when category param is present", () => {
+    const filteredHtml = renderToStaticMarkup(
+      <InstitutionalLandingClient searchParams={{ categoria: "oficios-praticos" }} />
+    );
+    expect(filteredHtml).toContain('id="feed-artigos"');
+    expect(filteredHtml).toContain('id="blog-articles-grid"');
+    expect(filteredHtml).toContain("Voltar para todos os temas");
+    expect(filteredHtml).toContain("Ofícios Práticos");
+    expect(filteredHtml).toContain("guia");
   });
 
   it("does not render HowWeReportSection on home to maintain a clean feed layout", () => {
