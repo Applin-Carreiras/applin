@@ -17,6 +17,9 @@ coverage/
 *.pem
 *.key
 *.cert
+.credentials/
+*credentials*.json
+*oauth*.json
 
 # Local tooling and hosting
 .vercel/
