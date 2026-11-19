@@ -41,10 +41,12 @@ export const BLOG_ARTICLES = [
         "commercialTarget": "/",
         "recommendedOn": [],
         "relatedArticleIds": [
-          "d3497204-7f9b-4aaf-8910-5ae365108a3c"
+          "d3497204-7f9b-4aaf-8910-5ae365108a3c",
+          "older-worker-resume",
+          "self-employed-resume"
         ],
         "publishedAt": "2026-10-07T17:00:00.478+00:00",
-        "updatedAt": "2026-11-19T13:56:42.043Z",
+        "updatedAt": "2026-11-19T15:00:17.355Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "A rescisão de contrato pela CLT reúne as verbas devidas conforme o tipo de encerramento: saldo de salário, férias vencidas ou proporcionais com um terço, 13º salário proporcional e, quando aplicável, aviso prévio e multa do FGTS. Pelo art. 477 da CLT, a empresa tem até 10 dias corridos para quitar as verbas e disponibilizar as guias, sujeita a multa equivalente ao salário do trabalhador em caso de atraso injustificado comprovado.",
@@ -227,10 +229,11 @@ export const BLOG_ARTICLES = [
         "persona": "administrativo",
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
-          "ai-resume-writing"
+          "ai-resume-writing",
+          "general-services-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-19T12:57:28.440Z",
+        "updatedAt": "2026-11-19T15:00:09.679Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para auxiliar administrativo deve mostrar rotinas reais de escritório: documentos, planilhas, atendimento, agenda, cadastros, emissão e conferência de informações, suporte financeiro ou comercial e uso de sistemas. O segredo é trocar frases genéricas por tarefas específicas, sem inventar Excel avançado, ERP, idioma ou métrica.",
@@ -586,10 +589,12 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp",
           "ai-resume-writing",
           "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
-          "transicao-de-carreira-aos-40-anos-passo-a-passo"
+          "transicao-de-carreira-aos-40-anos-passo-a-passo",
+          "self-employed-resume",
+          "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-19T13:09:33.227Z",
+        "updatedAt": "2026-11-19T15:00:13.428Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para montar um currículo de transição de carreira, estruture um Objetivo Profissional claro apontando para a nova área e elabore um Resumo destacando suas habilidades transferíveis. Ao listar experiências passadas, enfatize responsabilidades e ferramentas que também têm valor no novo mercado de trabalho.",
@@ -700,7 +705,7 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-19T13:11:09.824Z",
+        "updatedAt": "2026-11-19T15:00:16.068Z",
         "readingTime": "7 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para explicar períodos sem vínculo formal de trabalho, mantenha uma postura tranquila e transparente. No currículo em PDF, mencione o intervalo de forma discreta em uma linha ou agrupe bicos e cursos realizados. Na conversa com o selecionador, explique o motivo em poucas palavras (como cuidados da família, estudos ou trabalhos autônomos) e reforce sua motivação e prontidão para a nova vaga.",
@@ -799,7 +804,7 @@ export const BLOG_ARTICLES = [
           "elderly-caregiver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-18T20:07:42.106Z",
+        "updatedAt": "2026-11-19T15:00:10.325Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de operador de caixa deve demonstrar agilidade no atendimento, precisão matemática básica e responsabilidade no manuseio de valores. Descreva rotinas de abertura e sangria de caixa, conferência de troco e operação de sistemas de frente de caixa (PDV). Para quem busca o primeiro emprego no comércio, apresente um objetivo claro, postura cordial e disposição para trabalhar em escalas de comércio e supermercado.",
@@ -1198,9 +1203,13 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [
           "/"
         ],
-        "relatedArticleIds": [],
+        "relatedArticleIds": [
+          "general-services-resume",
+          "driver-resume",
+          "send-resume-by-whatsapp"
+        ],
         "publishedAt": "2026-11-04T18:25:59.660Z",
-        "updatedAt": "2026-11-11T17:26:03.975Z",
+        "updatedAt": "2026-11-19T15:00:08.485Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para auxiliar de logística e estoque deve comprovar experiência prática com coletores de radiofrequência (RF), operação de sistemas WMS (Warehouse Management System), conferência de notas fiscais e separação de pedidos (picking) com baixa taxa de avarias. Para o profissional maduro (45+), destaque a pontualidade britânica, disciplina operacional, rigor em inventários cíclicos e disponibilidade para turnos em centros de distribuição.",
@@ -1387,10 +1396,12 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [],
         "relatedArticleIds": [
           "d8864ec1-8a62-40b8-8355-c7edc1ea3a5d",
-          "0c98b98e-4b08-4e90-b491-4b4e99a7da77"
+          "0c98b98e-4b08-4e90-b491-4b4e99a7da77",
+          "self-employed-resume",
+          "older-worker-resume"
         ],
         "publishedAt": "2026-10-07T18:00:12.183+00:00",
-        "updatedAt": "2026-11-19T13:46:24.482Z",
+        "updatedAt": "2026-11-19T15:00:14.751Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para aumentar as chances de ser encontrado por selecionadores no LinkedIn, mantenha seu perfil 100% completo, utilize no título os cargos e especialidades que você realmente exerce e detalhe na seção 'Sobre' as tarefas e sistemas que domina. Configure também sua cidade atual e habilite a sinalização de disponibilidade para novas vagas.",
@@ -1543,10 +1554,14 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [],
         "relatedArticleIds": [
           "d6183e53-9b99-4ef7-bceb-709d7434667a",
-          "d3497204-7f9b-4aaf-8910-5ae365108a3c"
+          "d3497204-7f9b-4aaf-8910-5ae365108a3c",
+          "self-employed-resume",
+          "older-worker-resume",
+          "general-services-resume",
+          "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-10-07T18:00:04.461+00:00",
-        "updatedAt": "2026-11-19T13:07:34.709Z",
+        "updatedAt": "2026-11-19T15:00:15.394Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Para organizar sua busca de emprego com eficiência, defina uma rotina diária de candidaturas, diversifique entre canais públicos (como Sine) e plataformas confiáveis, adapte seu currículo aos requisitos de cada vaga e desconfie de qualquer exigência de pagamento para participar de processos seletivos.",
@@ -1827,10 +1842,13 @@ export const BLOG_ARTICLES = [
         "persona": "motorista",
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
-          "ai-resume-writing"
+          "ai-resume-writing",
+          "self-employed-resume",
+          "older-worker-resume",
+          "general-services-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-18T20:42:51.511Z",
+        "updatedAt": "2026-11-19T15:00:07.039Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para motorista deve comprovar regularidade da CNH, anotação EAR ativa e experiência compatível com o porte do veículo exigido pela vaga. Especifique se atuou com entregas urbanas, transporte de passageiros ou rotas rodoviárias de carga, indicando cursos especializados (como MOPP) apenas quando estiverem válidos. Por segurança e privacidade, omita o número de registro da CNH no currículo aberto e apresente o documento apenas na etapa presencial.",
@@ -1943,10 +1961,11 @@ export const BLOG_ARTICLES = [
           "self-employed-resume",
           "doorman-access-controller-resume",
           "receptionist-resume",
-          "mechanic-maintenance-technician-resume"
+          "mechanic-maintenance-technician-resume",
+          "general-services-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-18T20:42:53.214Z",
+        "updatedAt": "2026-11-19T15:00:09.014Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de cuidador de idosos deve transmitir paciência, responsabilidade e respeito aos limites da função. Descreva rotinas de apoio à higiene, prevenção de quedas, alimentação e estímulo à autonomia do idoso, sem incluir procedimentos privativos de enfermagem. Apresente cursos de capacitação, histórico de escalas e contatos de referências para gerar tranquilidade e segurança imediata em famílias e contratantes.",
@@ -2062,10 +2081,12 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [],
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
-          "ai-resume-writing"
+          "ai-resume-writing",
+          "self-employed-resume",
+          "general-services-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-18T20:42:49.826Z",
+        "updatedAt": "2026-11-19T15:00:11.601Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de eletricista deve comprovar experiência prática com foco rigoroso em segurança. Destaque se suas instalações foram residenciais, prediais ou industriais, mencione os instrumentos de teste utilizados (multímetro, alicate amperímetro) e comprove cursos de qualificação reconhecidos, como NR-10 básica (40h) e reciclagem em dia. Diferencie o trabalho prático de instalação da função técnica com registro no CFT para manter total conformidade legal.",
@@ -2321,10 +2342,11 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
           "older-worker-resume",
-          "self-employed-resume"
+          "self-employed-resume",
+          "driver-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-18T18:33:36.906Z",
+        "updatedAt": "2026-11-19T15:00:05.102Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para fazer um currículo para serviços gerais, mostre onde você trabalhou, quais rotinas de limpeza, conservação ou apoio realizava e em quais turnos. Use um objetivo claro e inclua apenas atividades, equipamentos e treinamentos que você realmente consegue explicar.",
@@ -2443,7 +2465,7 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-19T13:48:45.632Z",
+        "updatedAt": "2026-11-19T15:00:10.965Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A Gupy funciona ranqueando perfis por afinidade com os critérios da vaga cadastrados pela empresa contratante. Para melhorar sua aderência de forma honesta, preencha todos os campos do formulário, descreva experiências usando as ferramentas e termos usuais da sua função e anexe um currículo em formato limpo. A decisão de convocar para entrevista é sempre tomada pela equipe de recrutamento.",
@@ -2670,10 +2692,12 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "send-resume-by-whatsapp",
           "electrician-resume",
-          "elderly-caregiver-resume"
+          "elderly-caregiver-resume",
+          "self-employed-resume",
+          "driver-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-18T20:42:46.567Z",
+        "updatedAt": "2026-11-19T15:00:12.252Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de mecânico ou técnico de manutenção deve destacar equipamentos atendidos, rotinas de manutenção preventiva ou corretiva, preenchimento de ordens de serviço (OS) e uso de instrumentos de precisão. Especifique com clareza se atua como mecânico de manutenção ou como técnico registrado no CFT, relacionando apenas máquinas, ferramentas e processos que você realmente domina com segurança.",
@@ -2784,10 +2808,11 @@ export const BLOG_ARTICLES = [
           "long-experience-resume",
           "return-to-work-resume",
           "career-gap-resume",
-          "general-services-resume"
+          "general-services-resume",
+          "driver-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-16T18:42:33.120Z",
+        "updatedAt": "2026-11-19T15:00:07.693Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para profissionais acima de 50 anos deve focar nos últimos 10 a 15 anos de trajetória, destacando resultados práticos comprovados, facilidade de convivência e cursos recentes. Não coloque data de nascimento ou documentos por segurança, priorizando o que você sabe fazer hoje para garantir que seu currículo seja valorizado por quem está contratando.",
@@ -3037,9 +3062,12 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [
           "/"
         ],
-        "relatedArticleIds": [],
+        "relatedArticleIds": [
+          "self-employed-resume",
+          "general-services-resume"
+        ],
         "publishedAt": "2026-11-03T14:34:40.524Z",
-        "updatedAt": "2026-11-18T16:01:38.474Z",
+        "updatedAt": "2026-11-19T15:00:12.893Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para colocar resultados no currículo sem números, substitua porcentagens por cinco provas de valor prático: redução de retrabalho, padronização de rotinas, continuidade do trabalho, elogios formais e solução de problemas do dia a dia. Estruture cada linha de experiência com verbo de ação claro, o método aplicado e a evidência concreta do resultado alcançado.",
@@ -3157,7 +3185,7 @@ export const BLOG_ARTICLES = [
           "self-employed-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T18:48:09.075Z",
+        "updatedAt": "2026-11-19T15:00:16.708Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para voltar ao mercado de trabalho deve mostrar a experiência anterior relevante, o que você fez para se atualizar e qual função busca agora. A pausa pode ser explicada de forma breve e honesta, sem expor detalhes íntimos, e sem preencher o período com cargos, datas ou resultados inventados.",
@@ -3263,10 +3291,11 @@ export const BLOG_ARTICLES = [
         "relatedArticleIds": [
           "alternativa-ao-canva-para-curriculo-ats",
           "ai-resume-writing",
-          "send-resume-by-whatsapp"
+          "send-resume-by-whatsapp",
+          "self-employed-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-18T16:01:38.850Z",
+        "updatedAt": "2026-11-19T15:00:14.090Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Comece separando na descrição da vaga os requisitos, as atividades, as ferramentas e os comportamentos pedidos. Depois compare cada termo com sua experiência real e use apenas o que consegue demonstrar. Adaptar o currículo não significa copiar a vaga nem repetir palavras artificialmente.",
@@ -3527,7 +3556,7 @@ export const BLOG_ARTICLES = [
           "general-services-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-18T18:33:55.814Z",
+        "updatedAt": "2026-11-19T15:00:06.256Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo pelo WhatsApp, confira se o número e a vaga são confiáveis, anexe o currículo em PDF como documento e escreva uma mensagem curta. Diga seu nome, a vaga que procura e um detalhe verdadeiro sobre sua experiência ou disponibilidade. Não compartilhe documentos pessoais desnecessários.",
