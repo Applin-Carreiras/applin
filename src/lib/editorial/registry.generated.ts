@@ -544,8 +544,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-transicao-de-carreira",
         "primaryTopicId": "transicao-de-carreira",
         "status": "published",
-        "title": "Currículo para Transição de Carreira: 3 Modelos de Objetivo",
-        "seoTitle": "Currículo para Transição de Carreira: 3 Modelos de Objetivo",
+        "title": "Currículo para Transição de Carreira: Modelos de Objetivo e Resumo",
+        "seoTitle": "Currículo para Transição de Carreira: Modelos de Objetivo e Resumo",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACQAQCdASoQAAkABUB8JQBOgCHDMfAA/uLNbZ+KiO4zNDmwigJu0R/KFQVs7HtcAAA=",
@@ -556,7 +556,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Hands-desk-office-working_(24326654535).jpg"
         },
-        "description": "Aprenda a reestruturar seu currículo para mudar de profissão, destacando habilidades transferíveis e traduzindo experiências passadas.",
+        "description": "Veja como montar seu currículo para mudar de profissão. Confira modelos prontos de objetivo, resumo profissional e como destacar habilidades transferíveis.",
         "excerpt": "Estratégias para profissionais experientes apresentarem sua bagagem de forma atraente ao migrar de setor.",
         "category": "Carreira & Nichos",
         "cluster": "carreira",
@@ -580,10 +580,10 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-12T17:32:03.202Z",
+        "updatedAt": "2026-11-19T13:09:33.227Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para fazer um currículo de transição de carreira eficiente, estruture um resumo profissional conectando sua bagagem prática anterior à nova área e reescreva as experiências anteriores destacando competências transferíveis e o vocabulário da nova profissão.",
+        "heroAnswer": "Para montar um currículo de transição de carreira, estruture um Objetivo Profissional claro apontando para a nova área e elabore um Resumo destacando suas habilidades transferíveis. Ao listar experiências passadas, enfatize responsabilidades e ferramentas que também têm valor no novo mercado de trabalho.",
         "tags": [
           "transição de carreira",
           "mudar de área",
@@ -627,6 +627,13 @@ export const BLOG_ARTICLES = [
             "publisher": "LinkedIn",
             "title": "Workplace Learning Report - Skills Transformation",
             "url": "https://learning.linkedin.com/resources/workplace-learning-report"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "isPrimary": true,
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Classificação Brasileira de Ocupações (CBO) — Mapeamento de Funções e Atribuições",
+            "url": "https://cbo.mte.gov.br/"
           }
         ]
       }
@@ -639,8 +646,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-explicar-lacuna-no-curriculo",
         "primaryTopicId": "retorno-ao-mercado",
         "status": "published",
-        "title": "Lacuna no Currículo: 5 Formas de Justificar sem se Expor",
-        "seoTitle": "Lacuna no Currículo: 5 Formas de Justificar sem se Expor",
+        "title": "Lacuna no Currículo: Como Explicar Períodos sem Carteira Assinada",
+        "seoTitle": "Lacuna no Currículo: Como Explicar Períodos sem Carteira Assinada",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JQAAW1VZPUAA/t6WhGdV1WUYKKfaxJIxPBKXq0Ze/cmScwdAAAAA",
@@ -651,7 +658,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Left-handed_writing_with_wristwatch.jpg"
         },
-        "description": "Veja como explicar lacuna no currículo com honestidade, brevidade e os 5 motivos aceitos pelo RH: saúde, família, estudos, bicos e recolocação.",
+        "description": "Veja como explicar períodos fora do mercado de trabalho com honestidade e segurança no currículo e na entrevista. Conheça motivos legítimos e exemplos práticos.",
         "excerpt": "Guia prático para justificar períodos sem trabalhar no currículo, os 5 motivos aceitos pelo RH e o roteiro do Método STAR para a entrevista.",
         "category": "Retorno ao mercado",
         "cluster": "retorno-mercado",
@@ -684,10 +691,10 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-11T16:55:19.962Z",
+        "updatedAt": "2026-11-19T13:11:09.824Z",
         "readingTime": "7 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para justificar anos sem trabalhar ou explicar uma lacuna no currículo, seja breve, transparente e apoie-se nos 5 motivos legítimos aceitos pelo mercado: estudos e transição, cuidados familiares, tratamento de saúde concluído, empreendedorismo e bicos, ou período sabático. No documento, registre apenas o período e o motivo geral em uma linha discreta; na entrevista, use a estrutura STAR (Situação, Atividade, Ação e Retomada) para evidenciar sua disponibilidade imediata e preparo prático para a vaga.",
+        "heroAnswer": "Para explicar períodos sem vínculo formal de trabalho, mantenha uma postura tranquila e transparente. No currículo em PDF, mencione o intervalo de forma discreta em uma linha ou agrupe bicos e cursos realizados. Na conversa com o selecionador, explique o motivo em poucas palavras (como cuidados da família, estudos ou trabalhos autônomos) e reforce sua motivação e prontidão para a nova vaga.",
         "tags": [
           "lacuna no currículo",
           "retorno ao mercado",
@@ -714,28 +721,23 @@ export const BLOG_ARTICLES = [
             "question": "Posso colocar busca por recolocação como se fosse cargo?"
           },
           {
-            "answer": "Use a metodologia narrativa STAR: cite o motivo da pausa em uma frase serena, mencione o que fez para manter a rotina ou estudar, e conclua ressaltando que sua disponibilidade é imediata e seu foco está 100% voltado para a oportunidade em aberto.",
+            "answer": "Mantenha a resposta breve e serena: cite o motivo geral da pausa em uma frase tranquila, mencione atividades práticas ou cursos que realizou e conclua reforçando sua disponibilidade imediata e motivação para assumir as responsabilidades da nova vaga.",
             "question": "O que falar na entrevista quando perguntarem sobre o tempo parado?"
           }
         ],
         "sources": [
           {
-            "accessedAt": "2026-07-24",
-            "publisher": "Robert Half Brasil",
-            "title": "5 formas de explicar um período sem trabalho no seu currículo",
-            "url": "https://www.roberthalf.com/br/pt/insights/carreira/5-formas-de-explicar-um-periodo-sem-trabalho-no-seu-curriculo"
+            "accessedAt": "2026-11-19",
+            "isPrimary": true,
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Consolidação das Leis do Trabalho (CLT) — Art. 373-A (Proteção contra Práticas Discriminatórias)",
+            "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm"
           },
           {
-            "accessedAt": "2026-07-24",
-            "publisher": "Catho",
-            "title": "Lacuna no currículo: como explicar períodos sem trabalho",
-            "url": "https://www.catho.com.br/carreira-sucesso/lacuna-no-curriculo/"
-          },
-          {
-            "accessedAt": "2026-07-24",
-            "publisher": "National Careers Service",
-            "title": "Explain a gap in employment",
-            "url": "https://nationalcareers.service.gov.uk/careers-advice/explain-gaps-in-work-history/"
+            "accessedAt": "2026-11-19",
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Lei nº 9.029/1995 — Proibição de Exigências Discriminatórias para Efeitos Admissionais",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l9029.htm"
           }
         ]
       }
@@ -1525,8 +1527,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca",
         "primaryTopicId": "como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca",
         "status": "published",
-        "title": "Como Encontrar Emprego Rápido: 5 Estratégias para 2026",
-        "seoTitle": "Como Encontrar Emprego Rápido: 5 Estratégias para 2026",
+        "title": "Como Procurar Emprego: 5 Estratégias Práticas para Organizar sua Busca",
+        "seoTitle": "Como Procurar Emprego: 5 Estratégias Práticas para Organizar sua Busca",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
@@ -1537,7 +1539,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Exhibitors_at_the_Career_Fair_(30983205220).jpg"
         },
-        "description": "Descubra 5 estratégias práticas para encontrar emprego rápido em 2026: otimização para ATS, canais certos, direitos CLT e plano de ação. Comece agora!",
+        "description": "Aprenda a organizar sua busca de emprego com 5 estratégias práticas: escolha de canais confiáveis, currículo adequado, contatos e proteção contra golpes.",
         "excerpt": "Estratégias atualizadas para acelerar sua busca por emprego no Brasil, com foco em ATS, canais digitais e direitos trabalhistas.",
         "category": "Currículo ATS",
         "cluster": "carreira",
@@ -1558,10 +1560,10 @@ export const BLOG_ARTICLES = [
           "d3497204-7f9b-4aaf-8910-5ae365108a3c"
         ],
         "publishedAt": "2026-10-07T18:00:04.461+00:00",
-        "updatedAt": "2026-11-18T16:01:36.478Z",
+        "updatedAt": "2026-11-19T13:07:34.709Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Para encontrar emprego rápido em 2026, otimize seu currículo para sistemas ATS, diversifique canais de candidatura, prepare-se para entrevistas, ative sua rede de contatos e entenda seus direitos trabalhistas. Um plano de ação com metas diárias e prazos realistas acelera a recolocação.",
+        "heroAnswer": "Para organizar sua busca de emprego com eficiência, defina uma rotina diária de candidaturas, diversifique entre canais públicos (como Sine) e plataformas confiáveis, adapte seu currículo aos requisitos de cada vaga e desconfie de qualquer exigência de pagamento para participar de processos seletivos.",
         "tags": [
           "carreira",
           "Como encontrar emprego rápido: 5 estratégias para acelerar sua busca",
@@ -1583,11 +1585,17 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-09-28T11:47:01.000Z",
+            "accessedAt": "2026-11-19",
             "isPrimary": true,
-            "publisher": "Catho Carreira",
-            "title": "Como encontrar emprego rápido: 5 estratégias para acelerar sua busca",
-            "url": "https://www.catho.com.br/carreira-sucesso/como-encontrar-emprego-rapido/"
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Portal Emprega Brasil e Sine — Orientações para o Trabalhador",
+            "url": "https://empregabrasil.mte.gov.br/"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Código Penal Brasileiro — Art. 171 (Proteção contra Fraudes e Golpes)",
+            "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
           }
         ]
       }
@@ -3663,10 +3671,11 @@ export const BLOG_ARTICLES = [
         "slug": "transicao-de-carreira-aos-40-anos-passo-a-passo",
         "primaryTopicId": "transicao-de-carreira-aos-40-anos-passo-a-passo",
         "status": "published",
-        "title": "Transição de Carreira aos 40 Anos: 7 Passos e Modelo Pronto",
-        "seoTitle": "Transição de Carreira aos 40 Anos: 7 Passos e Modelo Pronto",
+        "title": "Transição de Carreira aos 40 Anos: Guia Prático em 7 Passos",
+        "seoTitle": "Transição de Carreira aos 40 Anos: Guia Prático em 7 Passos",
         "type": "article",
         "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
           "coverAlt": "Profissional madura em mesa de reunião planejando novos projetos e transição estratégica de carreira executiva",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-square.webp",
@@ -3674,7 +3683,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Secretaria_de_Comunica%C3%A7%C3%A3o_Social_do_Senado_Federal_(Secom)_(52651265283).jpg"
         },
-        "description": "Passo a passo para transição de carreira aos 40 anos: diagnóstico, currículo para ATS, prazos e modelos prontos. Comece sua transição hoje.",
+        "description": "Planeje sua mudança de profissão após os 40 anos com segurança: diagnóstico de habilidades, reserva financeira, qualificação e como valorizar sua experiência.",
         "excerpt": "Método em 7 passos para mudar de área aos 40 anos com currículo otimizado para ATS e prazos reais.",
         "category": "Carreira & Nichos",
         "cluster": "carreira",
@@ -3703,10 +3712,10 @@ export const BLOG_ARTICLES = [
           "self-employed-resume"
         ],
         "publishedAt": "2026-10-01T03:00:16.497+00:00",
-        "updatedAt": "2026-11-16T18:42:36.122Z",
+        "updatedAt": "2026-11-19T13:08:37.446Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "A transição de carreira aos 40 anos funciona em 7 passos: diagnóstico de habilidades transferíveis, validação de mercado, planejamento financeiro de 6 a 12 meses, requalificação direcionada, currículo otimizado para ATS (Gupy, Kenoby, Catho), rede de contatos profissionais estratégico no LinkedIn e candidatura em vagas-ponte. O segredo é migrar competências, não começar do zero.",
+        "heroAnswer": "A transição de carreira aos 40 anos é mais segura quando planejada em etapas: identificar suas habilidades mais fortes, pesquisar a realidade da nova área, organizar uma reserva financeira de suporte, buscar qualificação prática e adaptar seu currículo destacando as competências que você transfere da sua profissão anterior.",
         "tags": [
           "transição de carreira",
           "carreira 40+",
@@ -3727,7 +3736,7 @@ export const BLOG_ARTICLES = [
             "question": "É tarde para fazer transição de carreira aos 40 anos?"
           },
           {
-            "answer": "Use um currículo funcional-híbrido: no topo, um resumo de 4 linhas conectando sua experiência à nova área; depois, um bloco de competências com as palavras-chave exatas do anúncio (ex: 'Power BI', 'Scrum', 'LGPD'); e só então o histórico profissional com linhas de experiência de resultado. Ferramentas como Gupy, Kenoby e Catho fazem leitura automática por palavra-chave, então evite gráficos, tabelas e colunas duplas que quebram a leitura do robô.",
+            "answer": "Use um formato linear em coluna única: no topo, um Objetivo Profissional e um Resumo conectando sua experiência à nova área; em seguida, destaque as principais competências e ferramentas práticas alinhadas aos anúncios da profissão; e depois liste seu histórico profissional com foco em responsabilidades reais. Evite diagramações complexas que dividem o texto em colunas paralelas e prefira um documento em PDF limpo e legível.",
             "question": "Como adaptar o currículo para transição de carreira e passar no ATS?"
           },
           {
@@ -3741,32 +3750,17 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-09-27",
+            "accessedAt": "2026-11-19",
             "isPrimary": true,
-            "publisher": "Governo Federal",
-            "title": "Ministério do Trabalho e Emprego - Estatísticas e Normas Trabalhistas",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Ministério do Trabalho e Emprego — Mercado de Trabalho e Qualificação Profissional",
             "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
           },
           {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Gupy",
-            "title": "Gupy - Como funciona a triagem de currículos por ATS",
-            "url": "https://www.gupy.io/blog"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "LinkedIn",
-            "title": "LinkedIn - Tendências de contratação e habilidades 40+",
-            "url": "https://www.linkedin.com/pulse/"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Catho",
-            "title": "Catho - Guia de recolocação profissional para candidatos 40+",
-            "url": "https://www.catho.com.br/carreira-sucesso/"
+            "accessedAt": "2026-11-19",
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Estatuto da Pessoa Idosa e Lei 9.029/95 — Proteção contra Discriminação por Idade no Trabalho",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l9029.htm"
           }
         ]
       }
