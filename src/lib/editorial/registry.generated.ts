@@ -206,7 +206,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-12T15:40:57.421Z",
+        "updatedAt": "2026-11-19T12:57:28.440Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para auxiliar administrativo deve mostrar rotinas reais de escritório: documentos, planilhas, atendimento, agenda, cadastros, emissão e conferência de informações, suporte financeiro ou comercial e uso de sistemas. O segredo é trocar frases genéricas por tarefas específicas, sem inventar Excel avançado, ERP, idioma ou métrica.",
@@ -269,6 +269,12 @@ export const BLOG_ARTICLES = [
             "publisher": "Harvard FAS Career Services",
             "title": "Harvard College Guide to Creating a Strong Resume",
             "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Classificação Brasileira de Ocupações (CBO Família 4110 — Escriturários em Geral)",
+            "url": "https://cbo.mte.gov.br/"
           }
         ]
       }
@@ -1634,7 +1640,7 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T18:57:43.480Z",
+        "updatedAt": "2026-11-19T12:59:06.491Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Quando o nome do cargo é genérico, descreva a função com tarefas, contexto, ferramentas, público, frequência e escopo que você consegue comprovar. O objetivo não é trocar o cargo registrado nem aumentar sua senioridade, mas ajudar o recrutador a entender o trabalho que você realmente fazia.",
@@ -1645,12 +1651,20 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Sim. Mantenha o cargo oficial e use os linhas de experiência para explicar as tarefas reais, sem inventar um novo título.",
+            "answer": "Sim. Mantenha o cargo oficial registrado na carteira de trabalho e use os tópicos de experiência para detalhar as tarefas reais executadas, sem inventar um título não oficial.",
             "question": "Posso explicar um cargo registrado diferente da função?"
           },
           {
-            "answer": "Explique o cargo, as tarefas executadas e o contexto em que cada responsabilidade aparecia.",
-            "question": "Como falar disso em entrevista?"
+            "answer": "Informe o tipo de serviço, o perfil de clientes ou público atendido, as tarefas práticas e o período aproximado. O trabalho informal ganha valor quando apresentado com clareza e honestidade.",
+            "question": "Como falar de uma experiência informal ou autônoma no currículo?"
+          },
+          {
+            "answer": "Não. Priorize as atribuições mais recentes e que tenham conexão com a vaga desejada. Em cargos longos, selecione entre 3 e 5 tópicos que resumam suas principais responsabilidades.",
+            "question": "Devo colocar todas as atividades que já fiz na empresa?"
+          },
+          {
+            "answer": "Apresente o contexto em que atuava, a rotina de trabalho e os resultados alcançados com exemplos práticos. Mantenha a coerência entre o que está no currículo e o que você relata verbalmente.",
+            "question": "Como explicar essas atividades durante a entrevista?"
           }
         ],
         "sources": [
@@ -1671,6 +1685,12 @@ export const BLOG_ARTICLES = [
             "publisher": "Indeed Brasil",
             "title": "Experiência profissional no currículo",
             "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-auxiliar-administrativo"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Classificação Brasileira de Ocupações (CBO)",
+            "url": "https://cbo.mte.gov.br/"
           }
         ]
       }
@@ -2490,7 +2510,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:%E1%83%97%E1%83%90%E1%83%9B%E1%83%90%E1%83%96_%E1%83%AE%E1%83%9B%E1%83%94%E1%83%9A%E1%83%98%E1%83%AB%E1%83%94.jpg"
         },
-        "description": "Aprenda como resumir 20 ou 30 anos de experiência no currículo com matriz de relevância, exemplos editáveis, carreira antiga agrupada e foco na vaga.",
+        "description": "Saiba como resumir 15, 20 ou 30 anos de experiência no currículo em até 2 páginas. Veja como agrupar cargos antigos e destacar o que realmente importa.",
         "excerpt": "Um método prático para reduzir currículo longo sem perder evidências importantes, sem inventar resultados e sem repetir toda a carreira.",
         "category": "Profissionais 50+",
         "cluster": "profissionais-50-plus",
@@ -2517,7 +2537,7 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T18:57:19.726Z",
+        "updatedAt": "2026-11-19T12:59:13.698Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para resumir muita experiência no currículo, escolha primeiro a vaga-alvo, detalhe os cargos recentes e mais relevantes, agrupe experiências antigas e corte atividades repetidas. O currículo deve mostrar progressão e evidências verdadeiras, sem transformar 20 ou 30 anos de carreira em uma lista cronológica interminável.",
@@ -2600,6 +2620,12 @@ export const BLOG_ARTICLES = [
             "publisher": "Harvard Law School - OPIA",
             "title": "Action Verbs for Resumes",
             "url": "https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/action-verbs/"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Carteira de Trabalho Digital e Histórico Profissional",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
           }
         ]
       }
@@ -2890,8 +2916,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-recepcionista",
         "primaryTopicId": "curriculo-recepcionista",
         "status": "published",
-        "title": "Currículo para Recepcionista: Modelo Pronto em 5 Passos",
-        "seoTitle": "Currículo para Recepcionista: Modelo Pronto em 5 Passos",
+        "title": "Currículo para Recepcionista: Modelos Prontos por Área e 5 Passos",
+        "seoTitle": "Currículo para Recepcionista: Modelos Prontos por Área e 5 Passos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAQCdASoQAAkABUB8JagCsABf5EgA/utYd6XO9GlsyPMsp5QGYvC9mtoe4lbwwrkXAiKO8f/fMDpQLN3UlZw9Q4aHTp49KcEtAAAA",
@@ -2902,7 +2928,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Reception,_front_desk_1_-_Paris_Opera_Cadet_Hotel.jpg"
         },
-        "description": "Adapte o currículo de recepcionista para clínica, hotel, condomínio ou escritório usando canais, agenda, cadastro e sistemas reais.",
+        "description": "Veja como fazer um currículo de recepcionista com modelos prontos para clínica, hotel e escritório. Destaque rotinas de agenda, atendimento e sistemas.",
         "excerpt": "Adapte experiência de recepção para clínica, hotel, condomínio ou escritório.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -2931,7 +2957,7 @@ export const BLOG_ARTICLES = [
           "general-services-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-16T18:42:36.676Z",
+        "updatedAt": "2026-11-19T12:58:58.493Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de recepcionista fica mais claro quando mostra o contexto da recepção e os canais usados na rotina. Informe atendimento presencial, telefone ou WhatsApp, agenda, cadastro, documentos, sistemas, caixa e idiomas somente quando essas tarefas fizeram parte da sua experiência.",
@@ -2968,6 +2994,12 @@ export const BLOG_ARTICLES = [
             "publisher": "Harvard FAS Career Services",
             "title": "Create a Strong Resume",
             "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Classificação Brasileira de Ocupações (CBO 4221 — Recepcionistas)",
+            "url": "https://cbo.mte.gov.br/"
           }
         ]
       }
