@@ -76,6 +76,9 @@ Applin operates on a **Serverless Headless CMS** architecture:
   - `applin-frontend-portal`: Arquitetura Next.js 16 (App Router), React 19, Server Components, On-Demand ISR, Vercel lifecycle e CI.
   - `applin-design-system`: Padrão visual com Tailwind v4, acessibilidade WCAG 2.2 AAA para público sênior (50+), IHC e ritmo editorial.
   - `applin-backlinks-outreach`: Esteira de aquisição de backlinks de alta autoridade (DR 35-75+), prospecção institucional (.gov.br/.edu.br), broken link building, parcerias editoriais (TopRH/guest posting), integração com Gmail API (OAuth 2.0 Desktop) e CRM no Google Sheets.
+  - `applin-video-intelligence`: Arquitetura audiovisual in-article, player facade de alta performance (Zero CLS/Zero JS inicial), integração com YouTube (Applin Lê), SEO semântico Schema.org VideoObject e retenção de leitura (dwell time).
+  - `applin-podcast-le`: Master skill de podcast, Audio SEO (ASO), distribuição multicanal via RSS (Spotify, Amazon Music/Alexa, Apple Podcasts), locução Dora Ramos e flywheel editorial com o Blog.
+  - `applin-podcast-le`: Master skill e guia de engenharia de podcast, Audio SEO (ASO), distribuição multicanal via RSS (Spotify, Amazon Music/Alexa, Apple Podcasts), métricas e flywheel blog-áudio.
 
 ## User Identity, Authentication & Profile Architecture
 
