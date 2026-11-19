@@ -12,8 +12,8 @@ export const BLOG_ARTICLES = [
         "slug": "guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt",
         "primaryTopicId": "guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt",
         "status": "published",
-        "title": "Cálculo de Rescisão Trabalhista: Direitos e Prazos CLT 2026",
-        "seoTitle": "Cálculo de Rescisão Trabalhista: Direitos e Prazos CLT 2026",
+        "title": "Cálculo de Rescisão Trabalhista: Guia de Direitos e Prazos CLT",
+        "seoTitle": "Cálculo de Rescisão Trabalhista: Guia de Direitos e Prazos CLT",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
@@ -24,7 +24,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Calculator_(5639214967).jpg"
         },
-        "description": "Domine o cálculo de rescisão CLT em 2026: tabelas por tipo de desligamento, prazos, multas e exemplos práticos. Garanta todos os seus direitos.",
+        "description": "Entenda como funciona o cálculo da rescisão trabalhista pela CLT. Veja as verbas devidas em cada demissão, o prazo de 10 dias e o que diz a lei sobre atrasos.",
         "excerpt": "Guia completo com tabelas, exemplos e prazos atualizados para calcular sua rescisão trabalhista em 2026.",
         "category": "Currículo ATS",
         "cluster": "carreira",
@@ -44,10 +44,10 @@ export const BLOG_ARTICLES = [
           "d3497204-7f9b-4aaf-8910-5ae365108a3c"
         ],
         "publishedAt": "2026-10-07T17:00:00.478+00:00",
-        "updatedAt": "2026-11-18T16:01:32.693Z",
+        "updatedAt": "2026-11-19T13:56:42.043Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "O cálculo da rescisão CLT em 2026 soma saldo de salário, aviso prévio, férias vencidas e proporcionais, 13º proporcional, FGTS e multa de 40% (ou 20% no acordo). O pagamento deve ocorrer em até 10 dias corridos após o desligamento, com homologação eSocial e multa por atraso.",
+        "heroAnswer": "A rescisão de contrato pela CLT reúne as verbas devidas conforme o tipo de encerramento: saldo de salário, férias vencidas ou proporcionais com um terço, 13º salário proporcional e, quando aplicável, aviso prévio e multa do FGTS. Pelo art. 477 da CLT, a empresa tem até 10 dias corridos para quitar as verbas e disponibilizar as guias, sujeita a multa equivalente ao salário do trabalhador em caso de atraso injustificado comprovado.",
         "tags": [
           "processos-seletivos",
           "guia de calculo de rescisao trabalhista direitos e prazos clt",
@@ -56,7 +56,7 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Pelo artigo 477 da CLT, a empresa tem o prazo improrrogável de até 10 dias corridos após o término do contrato de trabalho para pagar todas as verbas rescisórias, independentemente de o aviso prévio ter sido trabalhado ou indenizado. O atraso no pagamento gera multa equivalente a um salário integral do empregado.",
+            "answer": "Conforme o artigo 477, § 6º da CLT, a empresa tem o prazo de até 10 dias corridos após o término do contrato para quitar as verbas rescisórias e entregar as guias ao trabalhador, seja o aviso trabalhado ou indenizado. O atraso injustificado gera multa equivalente a um salário contratual do empregado, salvo se o próprio trabalhador tiver dado causa à demora.",
             "question": "Qual é o prazo legal para a empresa pagar a rescisão trabalhista?"
           },
           {
@@ -74,11 +74,23 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-10-07",
+            "accessedAt": "2026-11-19",
             "isPrimary": true,
-            "publisher": "Ministério do Trabalho e Emprego",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Normas e Legislação Trabalhista",
-            "url": "https://www.gov.br/trabalho-e-emprego"
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Consolidação das Leis do Trabalho (CLT) — Arts. 477 e 484-A",
+            "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Lei nº 8.036/1990 — Fundo de Garantia do Tempo de Serviço (FGTS)",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Ministério do Trabalho e Emprego — Normas e Direitos Trabalhistas",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
           }
         ]
       }
@@ -91,8 +103,8 @@ export const BLOG_ARTICLES = [
         "slug": "ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho",
         "primaryTopicId": "ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho",
         "status": "published",
-        "title": "IA Vai Substituir Empregos? O que os Dados Revelam para 2026",
-        "seoTitle": "IA Vai Substituir Empregos? O que os Dados Revelam para 2026",
+        "title": "A Inteligência Artificial Vai Substituir Empregos? O Que os Dados Mostram",
+        "seoTitle": "A Inteligência Artificial Vai Substituir Empregos? O Que os Dados Mostram",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
@@ -103,7 +115,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Factory_Automation_Robotics_Palettizing_Bread.jpg"
         },
-        "description": "Entenda o que os dados mostram sobre IA e empregos no Brasil, o impacto nos ATS e Gupy, exigências da CLT e como se qualificar profissionalmente.",
+        "description": "Entenda como a inteligência artificial afeta as profissões no Brasil. Veja quais tarefas mudam segundo pesquisas e como se preparar para o mercado com clareza.",
         "excerpt": "Entenda o que os dados mostram sobre IA e empregos e como se preparar para o futuro do trabalho.",
         "category": "Currículo ATS",
         "cluster": "carreira",
@@ -124,10 +136,10 @@ export const BLOG_ARTICLES = [
           "general-services-resume"
         ],
         "publishedAt": "2026-10-05T11:50:48.262+00:00",
-        "updatedAt": "2026-11-18T16:01:33.275Z",
+        "updatedAt": "2026-11-19T13:57:55.214Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Os dados indicam que a IA não substitui empregos em massa, mas transforma funções: tarefas repetitivas são automatizadas enquanto cresce a demanda por habilidades digitais, socioemocionais e de supervisão de sistemas. A preparação exige requalificação contínua, domínio de ferramentas como ATS e Gupy e adaptação às exigências da CLT e do MTE.",
+        "heroAnswer": "Os principais estudos sobre o futuro do trabalho mostram que a inteligência artificial altera a execução de tarefas específicas, especialmente rotinas digitais repetitivas. Atividades ligadas a serviços essenciais, manutenção técnica, atendimento e cuidado com pessoas dependem fortemente da presença e do discernimento humano. O caminho para o trabalhador é acompanhar as ferramentas básicas do seu setor e valorizar a qualidade da sua execução prática, sem alarme infundado.",
         "tags": [
           "carreira",
           "IA vai substituir empregos? O que os dados mostram (e como se preparar para o futuro do trabalho)",
@@ -149,11 +161,23 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-10-02T13:59:12.000Z",
+            "accessedAt": "2026-11-19",
             "isPrimary": true,
-            "publisher": "Catho Carreira",
-            "title": "IA vai substituir empregos? O que os dados mostram (e como se preparar para o futuro do trabalho)",
-            "url": "https://www.catho.com.br/carreira-sucesso/ia-vai-substituir-empregos-o-que-os-dados-mostram/"
+            "publisher": "Instituto de Pesquisa Econômica Aplicada (IPEA)",
+            "title": "Mercado de Trabalho e Automação: Potenciais Impactos no Brasil",
+            "url": "https://www.ipea.gov.br/"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Organização Internacional do Trabalho (OIT)",
+            "title": "Inteligência Artificial Generativa e Emprego: Uma Análise Global dos Efeitos",
+            "url": "https://www.ilo.org/global/lang--en/index.htm"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Ministério do Trabalho e Emprego — Panorama da Empregabilidade no Brasil",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
           }
         ]
       }
@@ -287,8 +311,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-com-ia",
         "primaryTopicId": "curriculo-com-ia",
         "status": "published",
-        "title": "Currículo com IA: 5 Prompts para Passar na Gupy e ATS",
-        "seoTitle": "Currículo com IA: 5 Prompts para Passar na Gupy e ATS",
+        "title": "Currículo com Inteligência Artificial: Como Usar com Segurança e Sem Erros",
+        "seoTitle": "Currículo com Inteligência Artificial: Como Usar com Segurança e Sem Erros",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAkABUB8JQBOgBu1wCsVMkAAAP7Qvi5zoZyiC0uFzSvC5mL/7krv/FYrMD33iib3iHmbpWqvgAAA",
@@ -299,7 +323,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Hand-laptop-notebook-typing_(23698140194).jpg"
         },
-        "description": "Aprenda a criar currículo com IA para passar na triagem da Gupy e robôs ATS. 5 prompts prontos, regras anti-alucinação, proteção LGPD e modelos práticos.",
+        "description": "Veja como usar ferramentas de inteligência artificial para organizar seu currículo com segurança. Conheça prompts úteis sem inventar dados e protegendo sua privacidade.",
         "excerpt": "Aprenda como usar inteligência artificial (ChatGPT, Claude e Gemini) para criar currículos aprovados na Gupy e no ATS com 5 prompts prontos e seguros.",
         "category": "Otimização & IA",
         "cluster": "palavras-chave",
@@ -331,10 +355,10 @@ export const BLOG_ARTICLES = [
           "self-employed-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-18T16:01:33.777Z",
+        "updatedAt": "2026-11-19T14:04:09.769Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "A melhor IA para fazer currículo depende da prioridade: o Claude 3.5 Sonnet oferece a redação mais natural e sem exageros para organizar conquistas profissionais; o ChatGPT (GPT-4o) destaca-se em analisar os requisitos da vaga; e o Google Gemini é ágil no cruzamento de dados com o mercado de trabalho. Para aprovação nos computadores de seleção das empresas (como Gupy e Workday), nunca use a IA para gerar o arquivo final: use-a para organizar suas ideias e monte o documento em editores tradicionais (como Google Docs ou Word) em formato limpo de coluna única.",
+        "heroAnswer": "A inteligência artificial funciona melhor no currículo como um rascunho de apoio. Você pode utilizá-la para sugerir formas mais claras de descrever suas tarefas cotidianas ou corrigir a gramática. Lembre-se sempre de preservar sua privacidade (não inserindo documentos em ferramentas online) e monte a versão final do seu currículo em um editor de texto tradicional em coluna única.",
         "tags": [
           "palavras-chave",
           "carreira",
@@ -350,7 +374,7 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Para passar na triagem da Gupy e outros sistemas ATS, use o ChatGPT ou Claude para analisar os requisitos do anúncio e identificar palavras-chave obrigatórias. Depois, insira esses termos no contexto real de suas experiências passadas e monte o documento em formato simples de coluna única no Word ou Google Docs, salvando em PDF com texto selecionável.",
+            "answer": "Para organizar o currículo com apoio de IA, utilize ferramentas como ChatGPT ou Claude para analisar os requisitos do anúncio e identificar termos frequentes. Em seguida, insira esses termos no contexto real de suas experiências passadas e monte o documento em formato simples de coluna única no Word ou Google Docs, salvando em PDF com texto pesquisável.",
             "question": "Qual a melhor IA para fazer currículo e passar na triagem ATS?"
           },
           {
@@ -384,22 +408,23 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-11-05",
+            "accessedAt": "2026-11-19",
+            "isPrimary": true,
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018, Art. 6º)",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l13709.htm"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Autoridade Nacional de Proteção de Dados (ANPD)",
+            "title": "Guia Orientativo de Segurança e Privacidade para Usuários",
+            "url": "https://www.gov.br/anpd/pt-br"
+          },
+          {
+            "accessedAt": "2026-11-19",
             "publisher": "Harvard FAS Mignone Center for Career Success",
             "title": "Harvard College Guide to Creating a Strong Resume",
             "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
-          },
-          {
-            "accessedAt": "2026-11-05",
-            "publisher": "Autoridade Nacional de Proteção de Dados (ANPD)",
-            "title": "Guia Orientativo de Segurança da Informação e Privacidade",
-            "url": "https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/guia-seguranca-da-informacao.pdf"
-          },
-          {
-            "accessedAt": "2026-11-05",
-            "publisher": "World Economic Forum",
-            "title": "The Future of Jobs Report 2025: Core Skills and Workforce Transformation",
-            "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/"
           }
         ]
       }
@@ -936,8 +961,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
         "primaryTopicId": "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
         "status": "published",
-        "title": "Habilidades no Currículo ATS: Modelo Pronto com 8 Itens",
-        "seoTitle": "Habilidades no Currículo ATS: Modelo Pronto com 8 Itens",
+        "title": "Habilidades no Currículo: Como Organizar a Seção com Modelos Prontos",
+        "seoTitle": "Habilidades no Currículo: Como Organizar a Seção com Modelos Prontos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
@@ -948,7 +973,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Reuni%C3%A3o_da_Mesa_Diretora_do_Senado_Federal_(15477338622).jpg"
         },
-        "description": "Aprenda a formatar a seção de habilidades do currículo para o ATS: termos exatos, modelo pronto, exemplos antes e depois e checklist final.",
+        "description": "Aprenda a organizar a seção de habilidades no currículo com clareza. Veja como listar competências práticas e comportamentais sem usar gráficos confusos.",
         "excerpt": "Anatomia da leitura automatizada, palavras-chave certas e modelo pronto de seção de habilidades.",
         "category": "Carreira & Nichos",
         "cluster": "carreira",
@@ -978,10 +1003,10 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
         "publishedAt": "2026-10-01T03:00:00.115+00:00",
-        "updatedAt": "2026-11-18T16:01:35.048Z",
+        "updatedAt": "2026-11-19T13:59:07.478Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Estruture a seção de habilidades em lista simples, coluna única, com título padrão ('Habilidades' ou 'Competências Técnicas') e termos idênticos aos do anúncio somados à nomenclatura da CBO, sempre com nível e evidência. Evite colunas, gráficos de estrelas e adjetivos soltos: o ATS compara termos e descarta o que não consegue ler.",
+        "heroAnswer": "Para estruturar a seção de habilidades no currículo, utilize uma lista simples em coluna única com o título 'Habilidades' ou 'Competências Principais'. Destaque ferramentas, sistemas e tarefas operacionais que você realmente domina e evite notas de estrelas ou barras de nível, que poluem o visual e não comprovam sua experiência.",
         "tags": [
           "curriculo ats",
           "secao de habilidades",
@@ -1016,32 +1041,17 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Governo Federal",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Normas, CBO e Estatísticas do Trabalho",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
-          },
-          {
-            "accessedAt": "2026-09-27",
+            "accessedAt": "2026-11-19",
             "isPrimary": true,
-            "publisher": "Gupy",
-            "title": "Gupy - Blog e Central de Ajuda sobre Triagem de Currículos e Recrutamento por ATS",
-            "url": "https://www.gupy.io/blog"
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Classificação Brasileira de Ocupações (CBO) — Competências e Habilidades Profissionais",
+            "url": "https://cbo.mte.gov.br/"
           },
           {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "LinkedIn",
-            "title": "LinkedIn Talent Solutions - Boas Práticas de Perfil e Busca de Candidatos por Competências",
-            "url": "https://business.linkedin.com/pt-br/talent-solutions"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Catho",
-            "title": "Catho - Conteúdo de Carreira e Orientações para Currículo",
-            "url": "https://www.catho.com.br/carreira-sucesso/"
+            "accessedAt": "2026-11-19",
+            "publisher": "Indeed Brasil",
+            "title": "Dicas para a Seção de Habilidades e Competências no Currículo",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/habilidades-curriculo"
           }
         ]
       }
