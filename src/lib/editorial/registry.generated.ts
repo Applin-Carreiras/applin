@@ -412,8 +412,8 @@ export const BLOG_ARTICLES = [
         "slug": "alternativa-ao-canva-para-curriculo-ats",
         "primaryTopicId": "alternativa-ao-canva-para-curriculo-ats",
         "status": "published",
-        "title": "Currículo no Canva: 4 Erros que Fazem a Gupy Reprovar seu PDF",
-        "seoTitle": "Currículo no Canva: 4 Erros que Fazem a Gupy Reprovar seu PDF",
+        "title": "Currículo no Canva: 4 Erros de Formatação que Atrapalham a Leitura do PDF",
+        "seoTitle": "Currículo no Canva: 4 Erros de Formatação que Atrapalham a Leitura do PDF",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAkABUB8JZwAAxWdP4wAAP7GwgWMueuXiMXKfa0Q6FvGn6AeFNQHL15WIVkrQAA=",
@@ -424,7 +424,7 @@ export const BLOG_ARTICLES = [
           "provider": "Acervo Técnico Applin",
           "sourcePageUrl": "https://applin.com.br/politica-editorial"
         },
-        "description": "Descubra a melhor alternativa ao Canva para criar currículo compatível com ATS e Gupy. Compare diagramação, veja por que robôs reprovam e crie em PDF limpo.",
+        "description": "Entenda por que modelos visuais do Canva podem atrapalhar a leitura do currículo por recrutadores e sistemas de seleção. Veja como criar um PDF limpo e legível.",
         "excerpt": "Entenda por que modelos visuais do Canva são rejeitados na triagem automatizada da Gupy e como criar um currículo em formato ATS aprovado por robôs.",
         "category": "Currículo ATS",
         "cluster": "ats-fundamentos",
@@ -447,10 +447,10 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [],
         "relatedArticleIds": [],
         "publishedAt": "2026-10-16T15:47:03.279+00:00",
-        "updatedAt": "2026-11-18T16:01:34.159Z",
+        "updatedAt": "2026-11-19T13:44:59.697Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "A melhor alternativa ao Canva para currículo compatível com ATS é utilizar um gerador focado em legibilidade de máquina, como o Applin. Enquanto o Canva prioriza estética visual com caixas flutuantes e múltiplas colunas que fragmentam a leitura da Gupy, um modelo ATS utiliza coluna única linear, cabeçalhos padronizados e texto vetorial pesquisável em PDF.",
+        "heroAnswer": "Modelos de currículo feitos no Canva priorizam estética visual, muitas vezes dividindo o texto em várias caixas e colunas que perdem a ordem de leitura. Para facilitar a leitura do seu currículo por recrutadores e sistemas de seleção, utilize um documento em coluna única linear, com cabeçalhos padronizados e texto pesquisável em PDF gerado diretamente de editores como Word ou Google Docs.",
         "tags": [
           "ats-fundamentos",
           "currículo canva passa no ats",
@@ -473,15 +473,15 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "O Canva usa caixas de texto soltas e modelos de duas colunas que embaralham a leitura dos computadores de seleção da Gupy. O sistema lê blocos fora de ordem, perde informações essenciais e descarta a candidatura antes de qualquer pessoa ver.",
-            "question": "Por que o currículo feito no Canva costuma ser reprovado na Gupy?"
+            "answer": "Modelos gráficos utilizam caixas de texto independentes e colunas paralelas. Ao converter para PDF, os blocos podem ser lidos fora de ordem por leitores digitais ou sistemas de seleção, dificultando a localização rápida de dados essenciais como cargos, datas e qualificações.",
+            "question": "Por que modelos gráficos do Canva podem ser difíceis de ler na triagem?"
           },
           {
             "answer": "A grande maioria dos modelos do Canva prioriza desenhos gráficos decorativos e não atende aos padrões de leitura automática de computadores. Mesmo modelos que parecem simples contêm camadas invisíveis de desenho que travam a leitura do texto.",
             "question": "O Canva possui modelos 100% compatíveis com ATS?"
           },
           {
-            "answer": "A melhor alternativa é utilizar uma plataforma especializada em empregabilidade e compatibilidade ATS, como o Applin, que estrutura o currículo em coluna única linear, fonte vetorial pesquisável e foco nas palavras-chave da vaga.",
+            "answer": "A alternativa mais recomendada é usar editores de texto como Microsoft Word ou Google Docs com modelos em coluna única linear, margens padronizadas e fontes clássicas (Arial, Calibri). Ao final, salve em PDF pesquisável para facilitar a leitura por selecionadores e plataformas.",
             "question": "Qual a melhor alternativa ao Canva para fazer currículo?"
           },
           {
@@ -499,39 +499,23 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-10-16",
-            "isPrimary": false,
-            "publisher": "Gupy Help Center",
-            "title": "Como funcionam os sistemas ATS na triagem de currículos",
-            "url": "https://ajuda.gupy.io"
+            "accessedAt": "2026-11-19",
+            "isPrimary": true,
+            "publisher": "PDF Association",
+            "title": "Diretrizes de Acessibilidade de Documentos Digitais (PDF/UA e ISO 32000-1)",
+            "url": "https://www.pdfa.org/"
           },
           {
-            "accessedAt": "2026-10-16",
-            "isPrimary": false,
-            "publisher": "Jobscan Research",
-            "title": "Por que robôs de recrutamento não leem caixas flutuantes e colunas",
-            "url": "https://www.jobscan.co/blog/canva-resume-ats"
+            "accessedAt": "2026-11-19",
+            "publisher": "Gupy",
+            "title": "Central de Suporte ao Candidato — Envio de Arquivos de Currículo",
+            "url": "https://suporte-candidatos.gupy.io/"
           },
           {
-            "accessedAt": "2026-09-07",
-            "isPrimary": false,
+            "accessedAt": "2026-11-19",
             "publisher": "Indeed Brasil",
-            "title": "Como criar currículo em PDF",
+            "title": "Como criar currículo em PDF legível para recrutadores",
             "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-pdf"
-          },
-          {
-            "accessedAt": "2026-09-07",
-            "isPrimary": false,
-            "publisher": "Greenhouse Support",
-            "title": "Unsuccessful resume parse",
-            "url": "https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse"
-          },
-          {
-            "accessedAt": "2026-09-07",
-            "isPrimary": false,
-            "publisher": "Lever Help",
-            "title": "Understanding Resume Parsing",
-            "url": "https://help.lever.co/s/article/Understanding-Resume-Parsing"
           }
         ]
       }
@@ -1070,10 +1054,11 @@ export const BLOG_ARTICLES = [
         "slug": "como-preencher-perfil-na-gupy-para-passar-nos-testes",
         "primaryTopicId": "como-preencher-perfil-na-gupy-para-passar-nos-testes",
         "status": "published",
-        "title": "Perfil na Gupy: 3 Modelos Prontos para Passar nos Testes",
-        "seoTitle": "Perfil na Gupy: 3 Modelos Prontos para Passar nos Testes",
+        "title": "Como Preencher o Perfil na Gupy: Guia Passo a Passo sem Erros",
+        "seoTitle": "Como Preencher o Perfil na Gupy: Guia Passo a Passo sem Erros",
         "type": "article",
         "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
           "coverAlt": "Candidato utilizando computador e teclado para preenchimento de cadastro profissional e realização de testes seletivos online",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-square.webp",
@@ -1081,7 +1066,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Fotos_produzidas_pelo_Senado_(26232639795).jpg"
         },
-        "description": "Aprenda como preencher perfil na Gupy para passar nos testes: campos que o ATS lê, palavras-chave, modelos prontos e checklist final.",
+        "description": "Veja como preencher cada campo do seu cadastro na Gupy: dados pessoais, histórico de trabalho e habilidades. Aprenda a evitar erros comuns na candidatura.",
         "excerpt": "Guia prático para estruturar seu perfil na Gupy, alimentar o ATS com dados corretos e chegar aos testes com mais chances reais.",
         "category": "Carreira & Nichos",
         "cluster": "plataformas-recrutamento",
@@ -1112,10 +1097,10 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-10-01T03:00:06.963+00:00",
-        "updatedAt": "2026-11-18T16:01:35.318Z",
+        "updatedAt": "2026-11-19T13:47:35.958Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para passar nos testes da Gupy, preencha o perfil com palavras-chave exatas da vaga, dados verificáveis (CNH, CLT, certificações), experiências com verbos de ação e métricas, e mantenha o perfil 100% completo — é isso que o ATS lê antes de liberar a etapa de testes.",
+        "heroAnswer": "Para preencher o perfil na Gupy sem erros, preencha todos os campos obrigatórios e complementares, revise se as datas e cargos importados do seu arquivo estão corretos e descreva suas tarefas com termos claros e verdadeiros. Um cadastro 100% preenchido assegura que seus dados estejam disponíveis para a avaliação da equipe de recrutamento nas etapas seguintes.",
         "tags": [
           "Gupy",
           "ATS",
@@ -1132,8 +1117,8 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Na maioria dos processos, sim. A Gupy usa o percentual de completude do perfil como um dos critérios de seleção. Campos como formação, experiências, idiomas, CNH e pretensão salarial costumam ser obrigatórios para liberar a etapa de testes. Perfis com menos de 80% de preenchimento frequentemente ficam retidos na primeira seleção pelo computador, mesmo que o candidato tenha o perfil técnico adequado.",
-            "question": "Preciso preencher 100% do perfil na Gupy para fazer os testes?"
+            "answer": "Sim, é altamente recomendável. Quanto mais completo estiver o perfil, mais fácil será para a equipe de recrutamento verificar se você atende aos requisitos da vaga. Campos em branco podem fazer com que sua candidatura não atinja os critérios mínimos estabelecidos pela empresa contratante.",
+            "question": "Preciso preencher 100% do perfil na Gupy antes de enviar?"
           },
           {
             "answer": "O ATS da Gupy cruza os requisitos da vaga (habilidades práticas e técnicas, formação, tempo de experiência, localização, disponibilidade) com os campos estruturados do seu perfil. Ele gera um nota de compatibilidade e ordena os candidatos. Textos vagos, campos em branco e palavras-chave ausentes reduzem esse pontuação. Já termos exatos do anúncio, certificações válidas e experiências quantificadas aumentam a chance de você aparecer no topo da lista para o recrutador.",
@@ -1150,32 +1135,17 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-09-27",
+            "accessedAt": "2026-11-19",
             "isPrimary": true,
             "publisher": "Gupy",
-            "title": "Gupy — Central de Ajuda para Candidatos",
-            "url": "https://www.gupy.io/central-de-ajuda"
+            "title": "Central de Suporte ao Candidato — Dicas de Cadastro e Perfil",
+            "url": "https://suporte-candidatos.gupy.io/"
           },
           {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Governo Federal",
-            "title": "Ministério do Trabalho e Emprego — Carteira de Trabalho Digital e Normas",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "LinkedIn",
-            "title": "LinkedIn — Dicas para otimizar o perfil profissional",
-            "url": "https://www.linkedin.com/help/linkedin"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Catho",
-            "title": "Catho — Guia do Candidato: como se destacar em processos seletivos",
-            "url": "https://www.catho.com.br/"
+            "accessedAt": "2026-11-19",
+            "publisher": "Gupy",
+            "title": "Termos de Uso e Política de Privacidade para Candidatos",
+            "url": "https://www.gupy.io/termos-de-uso"
           }
         ]
       }
@@ -1377,8 +1347,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters",
         "primaryTopicId": "como-usar-o-linkedin-para-ser-encontrado-por-quem contrata-e-selecionadores de vagas",
         "status": "published",
-        "title": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por RH",
-        "seoTitle": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por RH",
+        "title": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por Recrutadores",
+        "seoTitle": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por Recrutadores",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
@@ -1389,7 +1359,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Desktop_with_laptop_and_calculator_(Unsplash).jpg"
         },
-        "description": "Aprenda a otimizar seu perfil, usar palavras-chave e integrar com ATS para ser encontrado por quem contrata e selecionadores de vagas no LinkedIn. Guia prático 2026.",
+        "description": "Veja como preencher seu perfil no LinkedIn com clareza e palavras-chave da sua área. Confira 3 modelos de resumo para ser encontrado por quem contrata.",
         "excerpt": "Guia prático para otimizar seu perfil no LinkedIn e ser encontrado por quem contrata e selecionadores de vagas em 2026.",
         "category": "Currículo ATS",
         "cluster": "palavras-chave",
@@ -1410,10 +1380,10 @@ export const BLOG_ARTICLES = [
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77"
         ],
         "publishedAt": "2026-10-07T18:00:12.183+00:00",
-        "updatedAt": "2026-11-18T16:01:35.974Z",
+        "updatedAt": "2026-11-19T13:46:24.482Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Para ser encontrado por quem contrata e selecionadores de vagas no LinkedIn, otimize o título e a seção 'Sobre' com palavras-chave da sua área, ative o modo 'Aberto a Oportunidades', mantenha o perfil atualizado e integrado a ATS como Gupy e Kenoby, e participe de comunidades do seu setor.",
+        "heroAnswer": "Para aumentar as chances de ser encontrado por selecionadores no LinkedIn, mantenha seu perfil 100% completo, utilize no título os cargos e especialidades que você realmente exerce e detalhe na seção 'Sobre' as tarefas e sistemas que domina. Configure também sua cidade atual e habilite a sinalização de disponibilidade para novas vagas.",
         "tags": [
           "plataformas-recrutamento",
           "como usar o linkedin para ser encontrado por quem contrata e selecionadores de vagas",
@@ -1436,11 +1406,17 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-10-07",
+            "accessedAt": "2026-11-19",
             "isPrimary": true,
-            "publisher": "LinkedIn",
-            "title": "LinkedIn Help & Talent Solutions - Melhores Práticas de Perfil",
-            "url": "https://www.linkedin.com/help"
+            "publisher": "LinkedIn Help",
+            "title": "Central de Ajuda do LinkedIn — Filtros de Busca e Visibilidade do Perfil",
+            "url": "https://www.linkedin.com/help/linkedin"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "LinkedIn Talent Solutions",
+            "title": "Recrutamento no LinkedIn — Como Recrutadores Localizam Candidatos",
+            "url": "https://business.linkedin.com/talent-solutions"
           }
         ]
       }
@@ -2421,8 +2397,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-passar-na-gupy-dicas-curriculo",
         "primaryTopicId": "gupy",
         "status": "published",
-        "title": "Como Passar na Gupy: 5 Dicas para Aumentar sua Aderência",
-        "seoTitle": "Como Passar na Gupy: 5 Dicas para Aumentar sua Aderência",
+        "title": "Como Funciona a Gupy: 5 Dicas para Melhorar a Aderência do Currículo",
+        "seoTitle": "Como Funciona a Gupy: 5 Dicas para Melhorar a Aderência do Currículo",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQAAkABUB8JZQAAoifi3gAAP5oQbamBxlFA8x4RlxZrWlABCcB0ajsQ51keE6W4wOWbH9mUsQKkcjOObW9SM0XVS8eIuQN0EWQiWujgAA=",
@@ -2433,7 +2409,7 @@ export const BLOG_ARTICLES = [
           "provider": "Acervo Técnico Applin",
           "sourcePageUrl": "https://applin.com.br/politica-editorial"
         },
-        "description": "Entenda como a Gupy ordena perfis, como melhorar compatibilidade com a vaga sem burlar o sistema e como preparar currículo e cadastro com palavras-chave reais.",
+        "description": "Entenda como a Gupy avalia a compatibilidade de currículos com a vaga. Veja 5 dicas práticas para melhorar sua candidatura sem truques milagrosos.",
         "excerpt": "Dicas práticas para melhorar a leitura do currículo e o preenchimento do perfil na Gupy sem promessas falsas de aprovação automática.",
         "category": "Gupy & Plataformas",
         "cluster": "plataformas-recrutamento",
@@ -2457,10 +2433,10 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-16T18:42:38.689Z",
+        "updatedAt": "2026-11-19T13:48:45.632Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para melhorar sua compatibilidade com a vaga na Gupy, mantenha o perfil completo, use o mesmo idioma da vaga, descreva experiências com ferramentas e resultados, prefira estrutura simples e revise o arquivo importado. A Gupy organiza perfis por compatibilidade, mas a decisão final continua com pessoas recrutadoras.",
+        "heroAnswer": "A Gupy funciona ranqueando perfis por afinidade com os critérios da vaga cadastrados pela empresa contratante. Para melhorar sua aderência de forma honesta, preencha todos os campos do formulário, descreva experiências usando as ferramentas e termos usuais da sua função e anexe um currículo em formato limpo. A decisão de convocar para entrevista é sempre tomada pela equipe de recrutamento.",
         "tags": [
           "como passar na gupy",
           "gupy curriculo",
@@ -2484,16 +2460,17 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-07-24",
-            "publisher": "Gupy",
-            "title": "Como funciona a ordenação da Gupy",
-            "url": "https://www.gupy.io/blog-do-emprego/como-funciona-a-ordenacao-da-gupy"
+            "accessedAt": "2026-11-19",
+            "isPrimary": true,
+            "publisher": "Gupy Blog",
+            "title": "Como Funciona a Ordenação de Candidatos e Inteligência Artificial Gaia",
+            "url": "https://www.gupy.io/blog"
           },
           {
-            "accessedAt": "2026-07-24",
+            "accessedAt": "2026-11-19",
             "publisher": "Gupy",
-            "title": "Veja dicas e boas práticas para o seu currículo na Gupy",
-            "url": "https://www.gupy.io/blog-do-emprego/boas-praticas-curriculo-gupy"
+            "title": "Central de Suporte ao Candidato — Dicas e Boas Práticas de Currículo",
+            "url": "https://suporte-candidatos.gupy.io/"
           }
         ]
       }

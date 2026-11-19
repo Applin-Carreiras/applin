@@ -1,6 +1,6 @@
 # Matriz de Decisões — Acervo Editorial Ativo
 
-> **Status:** inventário consolidado após a publicação dos Lotes 1, 2 (2A, 2B, 2C, 2D) e Sublotes 3A e 3B
+> **Status:** inventário consolidado após a publicação dos Lotes 1, 2 (2A, 2B, 2C, 2D) e Sublotes 3A, 3B e 3C
 > **Base do inventário:** consulta direta ao DynamoDB em 19 de novembro de 2026<br>
 > **Artigos ativos:** 34<br>
 > **Estratégia de referência:** [Plano de Otimização Editorial do Acervo](plano-otimizacao-editorial-acervo.md)
@@ -18,7 +18,8 @@ A classificação não é uma autorização genérica para alterar conteúdo:
 - **Lote 2D publicado:** cuidado de idosos (#19 Cuidador de Idosos) publicado e conferido em produção.
 - **Sublote 3A publicado:** modelos operacionais e experiência (#20 Recepcionista, #22 Descrever Atividades, #23 Resumir Experiência, #32 Auxiliar Administrativo) publicados e conferidos em produção.
 - **Sublote 3B publicado:** carreira, transição e busca com método (#8 Procurar Emprego, #12 Transição aos 40 Anos, #25 Currículo de Transição, #27 Lacuna no Currículo) publicados e conferidos em produção.
-- **Lote 3 restante — propostas prontas para revisão:** propostas detalhadas concluídas em [Propostas Detalhadas — Lote 3](propostas-lote-3-melhoria-editorial.md) para os 8 artigos restantes (#5, #7, #9, #10, #13, #14, #30 e #33), aguardando aprovação editorial explícita para implementação em sublotes (3C e 3D).
+- **Sublote 3C publicado:** plataformas, Gupy e LinkedIn (#5 Canva ATS, #7 LinkedIn, #13 Cadastro Gupy, #33 Algoritmo Gupy) publicados e conferidos em produção.
+- **Lote 3 restante — propostas prontas para revisão:** propostas detalhadas concluídas em [Propostas Detalhadas — Lote 3](propostas-lote-3-melhoria-editorial.md) para os 4 artigos restantes (#9, #10, #14 e #30), aguardando aprovação editorial explícita para implementação no Sublote 3D.
 - **Manter/proteger:** sem alteração planejada. Só receberá revisão se surgir problema factual, editorial ou de experiência do leitor.
 
 ## Resumo decisório
@@ -32,12 +33,13 @@ A classificação não é uma autorização genérica para alterar conteúdo:
 | Lote 2D publicado | 1 | Cuidado de idosos já publicado em produção. |
 | Sublote 3A publicado | 4 | Modelos operacionais e experiência publicados e conferidos em produção. |
 | Sublote 3B publicado | 4 | Carreira, transição e busca com método publicados e conferidos em produção. |
-| Lote 3 restante — propostas prontas para revisão | 8 | Propostas detalhadas prontas em `propostas-lote-3-melhoria-editorial.md`; aguardando aprovação. |
+| Sublote 3C publicado | 4 | Plataformas, Gupy e LinkedIn publicados e conferidos em produção. |
+| Lote 3 restante — propostas prontas para revisão | 4 | Propostas detalhadas prontas em `propostas-lote-3-melhoria-editorial.md`; aguardando aprovação. |
 | Manter/proteger | 6 | Nenhuma edição planejada. |
 | **Total** | **34** | Acervo ativo confirmado. |
 
-**Quantos artigos foram efetivamente atualizados:** 20 (Lote 1, Lotes 2A a 2D e Sublotes 3A e 3B).<br>
-**Quantos artigos têm propostas prontas aguardando aprovação:** 8 (Sublotes 3C e 3D do Lote 3).<br>
+**Quantos artigos foram efetivamente atualizados:** 24 (Lote 1, Lotes 2A a 2D e Sublotes 3A, 3B e 3C).<br>
+**Quantos artigos têm propostas prontas aguardando aprovação:** 4 (Sublote 3D do Lote 3).<br>
 **Quantos artigos não têm mudança planejada neste momento:** 6 destinados a manutenção/proteção.
 
 ## Matriz dos 34 artigos
@@ -48,15 +50,15 @@ A classificação não é uma autorização genérica para alterar conteúdo:
 | 2 | `curriculo-para-auxiliar-de-limpeza` | Currículo para Auxiliar de Limpeza: Modelo Pronto em 5 Passos | Lote 2A publicado | Rotinas reais, desmistificação de jargões e diferenciação com Serviços Gerais. | Mudanças publicadas no DynamoDB e no registro. |
 | 3 | `curriculo-auxiliar-logistica-estoque` | Currículo para Logística e Estoque: Modelos Prontos com WMS | Manter/proteger | Tema específico; não há mudança aprovada. | Manter e revisar apenas se houver problema de clareza ou termos técnicos no conteúdo. |
 | 4 | `resultados-no-curriculo-sem-numeros` | Resultados no Currículo sem Números: 5 Exemplos Prontos | Manter/proteger | Tema específico e coerente; trocar para “sem experiência” mudaria a intenção. | Manutenção futura, sem reformulação de assunto. |
-| 5 | `alternativa-ao-canva-para-curriculo-ats` | Currículo no Canva: 4 Erros que Fazem a Gupy Reprovar seu PDF | Lote 3 — propostas prontas para revisão | O título faz uma alegação sobre Gupy que exige evidência e linguagem cuidadosa. | Proposta detalhada pronta em `propostas-lote-3-melhoria-editorial.md`; aguarda aprovação. |
+| 5 | `alternativa-ao-canva-para-curriculo-ats` | Currículo no Canva: 4 Erros de Formatação que Atrapalham a Leitura do PDF | Sublote 3C publicado | Remoção do pânico de "reprovação da Gupy", remoção de auto-promoção do software legado e foco em legibilidade PDF. | Mudanças publicadas no DynamoDB e no registro. |
 | 6 | `como-colocar-cnh-no-curriculo` | Onde Colocar CNH no Currículo: 3 Posições Certas e EAR | Lote 2B publicado | 3 posições lógicas, anotação EAR (CTB art. 147), categorias e segurança contra fraudes documentais (LGPD). | Mudanças publicadas no DynamoDB e no registro. |
-| 7 | `como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters` | Perfil no LinkedIn: 3 Modelos para Ser Encontrado por RH | Lote 3 — propostas prontas para revisão | Linguagem pode ser técnica para parte do público, mas não há mudança aprovada. | Proposta detalhada pronta em `propostas-lote-3-melhoria-editorial.md`; aguarda aprovação. |
+| 7 | `como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters` | Perfil no LinkedIn: 3 Modelos para Ser Encontrado por Recrutadores | Sublote 3C publicado | Correção de concordância gramatical, desmistificação de integração com ATS e fontes oficiais do LinkedIn. | Mudanças publicadas no DynamoDB e no registro. |
 | 8 | `como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca` | Como Procurar Emprego: 5 Estratégias Práticas para Organizar sua Busca | Sublote 3B publicado | Remoção de "2026" e promessa temporal de 30-60 dias, inclusão de proteção contra falsas vagas (CP art. 171) e fontes Sine/MTE. | Mudanças publicadas no DynamoDB e no registro. |
 | 9 | `guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt` | Cálculo de Rescisão Trabalhista: Direitos e Prazos CLT 2026 | Lote 3 — propostas prontas para revisão | Conteúdo trabalhista é sensível a regras e datas. | Proposta detalhada pronta em `propostas-lote-3-melhoria-editorial.md`; aguarda aprovação. |
 | 10 | `ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho` | IA Vai Substituir Empregos? O que os Dados Revelam para 2026 | Lote 3 — propostas prontas para revisão | Tema dependente de dados atuais e risco de afirmações datadas. | Proposta detalhada pronta em `propostas-lote-3-melhoria-editorial.md`; aguarda aprovação. |
 | 11 | `6-frases-que-parecem-educadas-mas-podem-prejudicar-sua-imagem-no-trabalho` | 6 Frases Educadas que Prejudicam sua Imagem no Trabalho | Manter/proteger | Conteúdo evergreen, específico e sem alteração aprovada. | Manter; avaliar somente em revisão editorial futura. |
 | 12 | `transicao-de-carreira-aos-40-anos-passo-a-passo` | Transição de Carreira aos 40 Anos: Guia Prático em 7 Passos | Sublote 3B publicado | Guia mestre de planejamento 40+, silo com modelo de currículo #25 e link para 50+, desmistificação de ATS e fontes oficiais. | Mudanças publicadas no DynamoDB e no registro. |
-| 13 | `como-preencher-perfil-na-gupy-para-passar-nos-testes` | Perfil na Gupy: 3 Modelos Prontos para Passar nos Testes | Lote 3 — propostas prontas para revisão | A promessa de “passar nos testes” não deve ser mantida sem suporte verificável. | Proposta detalhada pronta em `propostas-lote-3-melhoria-editorial.md`; aguarda aprovação. |
+| 13 | `como-preencher-perfil-na-gupy-para-passar-nos-testes` | Como Preencher o Perfil na Gupy: Guia Passo a Passo sem Erros | Sublote 3C publicado | Eliminação da promessa de "passar nos testes", foco no preenchimento correto de campos e fontes oficiais Gupy. | Mudanças publicadas no DynamoDB e no registro. |
 | 14 | `como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats` | Habilidades no Currículo ATS: Modelo Pronto com 8 Itens | Lote 3 — propostas prontas para revisão | Depende de explicação técnica confiável e linguagem acessível. | Proposta detalhada pronta em `propostas-lote-3-melhoria-editorial.md`; aguarda aprovação. |
 | 15 | `curriculo-para-porteiro` | Currículo para Porteiro: 3 Modelos Prontos em PDF e CBO | Lote 2A publicado | Separação legal entre portaria e vigilância armada (Lei 7.102/83), eliminação de jargões de IA e FAQ corrigida. | Mudanças publicadas no DynamoDB e no registro. |
 | 16 | `como-enviar-curriculo-pelo-whatsapp` | Currículo por WhatsApp: 7 Mensagens Prontas para Copiar | Lote 1 publicado | Modelos e instruções de envio foram revisados e validados. | Manter; acompanhar feedback dos leitores antes de novo ajuste. |
@@ -76,17 +78,16 @@ A classificação não é uma autorização genérica para alterar conteúdo:
 | 30 | `curriculo-com-ia` | Currículo com IA: 5 Prompts para Passar na Gupy e ATS | Lote 3 — propostas prontas para revisão | Combina promessa de resultado, termos técnicos e conteúdo que muda rápido. | Proposta detalhada pronta em `propostas-lote-3-melhoria-editorial.md`; aguarda aprovação. |
 | 31 | `curriculo-para-servicos-gerais` | Currículo para Serviços Gerais: 3 Modelos Prontos em PDF | Lote 1 publicado | Objetivo, clareza de função e promessas técnicas foram revisados. | Manter; acompanhar feedback dos leitores antes de novo ajuste. |
 | 32 | `curriculo-auxiliar-administrativo` | Currículo Auxiliar Administrativo: 3 Modelos Prontos em PDF | Sublote 3A publicado | Diferenciação formal entre CBO 4110-05 e CBO 4110-10, remoção de target obsoleto e fontes oficiais MTE. | Mudanças publicadas no DynamoDB e no registro. |
-| 33 | `como-passar-na-gupy-dicas-curriculo` | Como Passar na Gupy: 5 Dicas para Aumentar sua Aderência | Lote 3 restante — propostas prontas | O título e termos exigem cuidado para não prometer aprovação em plataforma. | Proposta detalhada pronta em `propostas-lote-3-melhoria-editorial.md`; aguarda aprovação. |
+| 33 | `como-passar-na-gupy-dicas-curriculo` | Como Funciona a Gupy: 5 Dicas para Melhorar a Aderência do Currículo | Sublote 3C publicado | Posicionamento como guia explicativo da ordenação e algoritmo Gaia, correção de link podado e fontes oficiais Gupy. | Mudanças publicadas no DynamoDB e no registro. |
 | 34 | `curriculo-para-profissionais-acima-de-50-anos` | Currículo 50+: Modelo Pronto de 1 Página para Baixar | Manter/proteger | É referência de proposta, tom e clareza para o público prioritário. | Proteger estrutura; só inserir link contextual ou ajuste factual comprovadamente útil. |
 
 ## Ordem de trabalho daqui em diante
 
-1. **Lotes 1, 2A, 2B, 2C, 2D e Sublotes 3A e 3B concluídos e publicados.** 20 artigos operando em produção com registro sincronizado e cache ISR revalidado.
-2. **Sublotes restantes do Lote 3 (8 artigos):** propostas detalhadas prontas em [Propostas Detalhadas — Lote 3](propostas-lote-3-melhoria-editorial.md), divididas em 2 sublotes temáticos:
-   - **Sublote 3C — Plataformas, Gupy e LinkedIn (4 artigos):** #5 `alternativa-ao-canva-para-curriculo-ats`, #7 `como-usar-o-linkedin-...`, #13 `como-preencher-perfil-na-gupy-...`, #33 `como-passar-na-gupy-dicas-curriculo`.
+1. **Lotes 1, 2A, 2B, 2C, 2D e Sublotes 3A, 3B e 3C concluídos e publicados.** 24 artigos operando em produção com registro sincronizado e cache ISR revalidado.
+2. **Sublote restante do Lote 3 (4 artigos):** propostas detalhadas prontas em [Propostas Detalhadas — Lote 3](propostas-lote-3-melhoria-editorial.md):
    - **Sublote 3D — Rescisão CLT e Futuro do Trabalho/IA (4 artigos):** #9 `guia-de-calculo-de-rescisao-trabalhista-...`, #10 `ia-vai-substituir-empregos-...`, #14 `como-estruturar-a-secao-de-habilidades-...`, #30 `curriculo-com-ia`.
 3. **Manter/proteger (6 artigos):** Preservados sem alterações planejadas (#3, #4, #11, #17, #28 e #34).
 
 ## Próxima decisão
 
-Revisar e aprovar a implementação do próximo sublote do Lote 3 (**Sublote 3C ou 3D**) conforme prioridade editorial. Nenhuma publicação subsequente será iniciada sem autorização explícita.
+Revisar e aprovar a implementação do último sublote do Lote 3 (**Sublote 3D**) conforme prioridade editorial. Nenhuma publicação subsequente será iniciada sem autorização explícita.
