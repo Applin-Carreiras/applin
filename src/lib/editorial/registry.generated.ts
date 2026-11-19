@@ -2186,7 +2186,7 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-11-10T20:00:20.509Z",
-        "updatedAt": "2026-11-18T20:23:44.904Z",
+        "updatedAt": "2026-11-19T11:56:41.461Z",
         "readingTime": "9 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Não, a foto no currículo não é obrigatória no Brasil e a regra geral é omiti-la. A legislação trabalhista e o Estatuto da Pessoa Idosa vetam exigências discriminatórias de aparência e idade, enquanto a LGPD orienta a compartilhar apenas dados essenciais. As exceções acontecem apenas quando o anúncio da vaga solicitar a imagem de forma explícita ou em ocupações onde a aparência pública é central (como eventos e artes), situação em que se deve utilizar retrato sóbrio estilo 3x4 com fundo neutro.",
@@ -2243,6 +2243,13 @@ export const BLOG_ARTICLES = [
             "publisher": "Presidência da República (Planalto)",
             "title": "Lei nº 13.709/2018 (Lei Geral de Proteção de Dados - LGPD) - Artigo 6º sobre Princípio da Necessidade",
             "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "isPrimary": true,
+            "publisher": "Gupy Carreiras",
+            "title": "Manual do Candidato e Boas Práticas para Preenchimento de Currículo",
+            "url": "https://conteudos.gupy.io/hubfs/Ebook_Manual_completo_para_conquistar_a_vaga_dos_sonhos_2.pdf"
           }
         ]
       }
