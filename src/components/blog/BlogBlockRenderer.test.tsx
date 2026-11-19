@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import BlogBlockRenderer, {
   renderInlineContent,
+  findVideoInsertionIndex,
   findLeadCaptureInsertionIndex,
   findAdInsertionIndex,
 } from "./BlogBlockRenderer";
@@ -242,5 +243,61 @@ describe("BlogBlockRenderer", () => {
 
     // O anúncio in-article deve vir significativamente depois do card de lead
     expect(leadPos).toBeLessThan(adPos);
+  });
+
+  it("calculates video insertion index right after the first H2 section (before the second H2)", () => {
+    const blocks: EditorialBlock[] = [
+      { type: "heading", level: 2, text: "Resposta direta: modelo pronto", id: "resposta-direta" },
+      { type: "paragraph", content: "Parágrafo 1 de resposta rápida." },
+      { type: "paragraph", content: "Parágrafo 2 de resposta rápida." },
+      { type: "paragraph", content: "Parágrafo 3 de resposta rápida." },
+      { type: "heading", level: 2, text: "O que a vaga precisa entender", id: "secao-2" },
+      { type: "paragraph", content: "Parágrafo 4" },
+    ];
+
+    const videoIdx = findVideoInsertionIndex(blocks);
+    expect(videoIdx).toBe(4); // exatamente antes do segundo H2 (índice 4)
+  });
+
+  it("injects videoSlot right after the first section (Resposta direta) and spaces leadCaptureSlot after it", () => {
+    const blocks: EditorialBlock[] = [
+      { type: "heading", level: 2, text: "Resposta direta: como fazer", id: "h2-1" },
+      { type: "paragraph", content: "Resposta rápida 1" },
+      { type: "paragraph", content: "Resposta rápida 2" },
+      { type: "heading", level: 2, text: "Segunda Seção de Aprofundamento", id: "h2-2" },
+      { type: "paragraph", content: "P3" },
+      { type: "paragraph", content: "P4" },
+      { type: "heading", level: 2, text: "Terceira Seção com Exemplos", id: "h2-3" },
+      { type: "paragraph", content: "P5" },
+      { type: "paragraph", content: "P6" },
+      { type: "heading", level: 2, text: "Quarta Seção", id: "h2-4" },
+      { type: "paragraph", content: "P7" },
+    ];
+
+    const videoSlot = <div id="video-test">Applin Lê Player Facade</div>;
+    const leadSlot = <div id="lead-test">Card Lead</div>;
+
+    const html = renderToStaticMarkup(
+      <BlogBlockRenderer
+        blocks={blocks}
+        videoSlot={videoSlot}
+        leadCaptureSlot={leadSlot}
+      />
+    );
+
+    expect(html).toContain('id="video-test"');
+    expect(html).toContain('id="lead-test"');
+
+    const respPos = html.indexOf("Resposta direta: como fazer");
+    const videoPos = html.indexOf('id="video-test"');
+    const sec2Pos = html.indexOf("Segunda Seção de Aprofundamento");
+    const leadPos = html.indexOf('id="lead-test"');
+
+    // 1. Resposta direta vem primeiro
+    expect(respPos).toBeLessThan(videoPos);
+    // 2. Vídeo entra exatamente antes da Segunda Seção
+    expect(videoPos).toBeLessThan(sec2Pos);
+    // 3. LeadCaptureCard entra bem depois do vídeo
+    expect(sec2Pos).toBeLessThan(leadPos);
   });
 });

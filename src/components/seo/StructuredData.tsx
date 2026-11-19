@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/lib/seo/blog";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import { resolveAuthorEntity } from "@/lib/editorial/authors";
+import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 
 const SITE_URL = "https://applin.com.br";
@@ -590,6 +591,26 @@ export function buildBlogPostingStructuredData(
   const howToNode = buildHowToNode(post, pageUrl, webPageId, blocks);
   if (howToNode) {
     graph.push(howToNode);
+  }
+
+  const videoData = getApplinLeVideo(post.slug);
+  if (videoData) {
+    const videoId = `${pageUrl}#video`;
+    articleNode.video = { "@id": videoId };
+    graph.push({
+      "@type": "VideoObject",
+      "@id": videoId,
+      name: videoData.title,
+      description: post.description,
+      uploadDate: videoData.publishedAt,
+      duration: videoData.durationIso,
+      thumbnailUrl: videoData.thumbnailUrl,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${videoData.youtubeId}`,
+      contentUrl: `https://www.youtube.com/watch?v=${videoData.youtubeId}`,
+      inLanguage: post.locale,
+      isPartOf: { "@id": webPageId },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    });
   }
 
   return {

@@ -233,4 +233,45 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
 
     expect(newsHtml).toContain("Achou esta notícia útil? Compartilhe com sua rede");
   });
+
+  describe("Applin Lê Player Placement (In-Article reading flow)", () => {
+    it("does not render ApplinLePlayer in the top stack before TOC, leaving reading flow clear", () => {
+      const whatsappPost: BlogPost & { slug: BlogPostSlug } = {
+        ...basePost,
+        slug: "como-enviar-curriculo-pelo-whatsapp" as BlogPostSlug,
+        title: "Como Enviar Currículo pelo WhatsApp: 4 Linhas para Ser Respondido",
+      };
+
+      const html = renderToStaticMarkup(
+        <BlogArticleLayout post={whatsappPost} Content={DummyContent} />
+      );
+
+      // O topo do layout NÃO empilha o player antes do TOC
+      const beforeContent = html.slice(0, html.indexOf("Conteúdo do artigo de teste."));
+      expect(beforeContent).not.toContain("Applin Lê · Ensaio Narrado com Dora Ramos");
+    });
+
+    it("renders ApplinLePlayer cleanly when rendered inside Content in the reading body", () => {
+      const ContentWithPlayer = () => (
+        <div>
+          <h2>Resposta direta: como fazer</h2>
+          <p>Texto da resposta rápida.</p>
+          <div id="applin-le-player-slot">Applin Lê Player no Miolo</div>
+          <h2>Segunda Seção</h2>
+        </div>
+      );
+
+      const html = renderToStaticMarkup(
+        <BlogArticleLayout post={basePost} Content={ContentWithPlayer} />
+      );
+
+      expect(html).toContain("Applin Lê Player no Miolo");
+      expect(html.indexOf("Resposta direta")).toBeLessThan(
+        html.indexOf("Applin Lê Player no Miolo")
+      );
+      expect(html.indexOf("Applin Lê Player no Miolo")).toBeLessThan(
+        html.indexOf("Segunda Seção")
+      );
+    });
+  });
 });

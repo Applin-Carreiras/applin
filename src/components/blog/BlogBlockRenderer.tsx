@@ -76,22 +76,54 @@ export function renderInlineContent(
 
 export interface BlogBlockRendererProps {
   blocks: EditorialBlock[];
+  videoSlot?: ReactNode;
   leadCaptureSlot?: ReactNode;
   adSlot?: ReactNode;
 }
 
 /**
+ * Determina o ponto ideal de injeção do vídeo "Applin Lê":
+ * Logo após a primeira seção temática ("Resposta direta"), imediatamente antes do segundo H2.
+ * Se não houver um segundo H2, insere após o 3º bloco do artigo.
+ */
+export function findVideoInsertionIndex(blocks: EditorialBlock[]): number {
+  if (!blocks || blocks.length < 2) return blocks.length;
+
+  let h2Count = 0;
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i];
+    if (block && block.type === "heading" && block.level === 2) {
+      h2Count++;
+      if (h2Count === 2) {
+        return i;
+      }
+    }
+  }
+
+  return Math.min(blocks.length, 3);
+}
+
+/**
  * Determina o ponto ideal de injeção do LeadCaptureCard no miolo do artigo (~35% de profundidade).
- * Prioriza a divisão semântica logo após o segundo H2 (ou o primeiro H2 após 35% dos blocos),
+ * Prioriza a divisão semântica logo após o segundo H2 (ou o terceiro H2 quando há vídeo no segundo H2),
  * garantindo que o card apareça no fluxo natural de leitura sem interromper tabelas ou exemplos.
  */
-export function findLeadCaptureInsertionIndex(blocks: EditorialBlock[]): number {
+export function findLeadCaptureInsertionIndex(
+  blocks: EditorialBlock[],
+  videoIndex?: number
+): number {
   if (!blocks || blocks.length < 2) return blocks.length;
 
   const target35Index = Math.floor(blocks.length * 0.35);
+  const minGapFromVideo = 2;
+  const safeMinIndex =
+    videoIndex !== undefined && videoIndex >= 0
+      ? Math.max(videoIndex + minGapFromVideo, target35Index)
+      : target35Index;
 
   let h2Count = 0;
   let secondH2Index = -1;
+  let thirdH2Index = -1;
 
   for (let i = 0; i < blocks.length; i++) {
     const block = blocks[i];
@@ -100,12 +132,24 @@ export function findLeadCaptureInsertionIndex(blocks: EditorialBlock[]): number 
       if (h2Count === 2) {
         secondH2Index = i;
       }
-      // Se já alcançamos o segundo H2 e estamos na marca de 35% ou além,
-      // insere exatamente antes deste H2 (fechando a seção anterior na marca de 35%)
-      if (h2Count >= 2 && i >= target35Index) {
+      if (h2Count === 3) {
+        thirdH2Index = i;
+      }
+
+      // Se há vídeo inserido no 2º H2, priorizamos o 3º H2 ou posterior para o lead capture
+      const requiredH2 = videoIndex !== undefined && videoIndex >= 0 ? 3 : 2;
+      if (h2Count >= requiredH2 && i >= safeMinIndex) {
         return i;
       }
     }
+  }
+
+  // Fallback quando há vídeo: usa o 3º H2 se existir, ou safeMinIndex
+  if (videoIndex !== undefined && videoIndex >= 0) {
+    if (thirdH2Index !== -1) {
+      return thirdH2Index;
+    }
+    return Math.min(blocks.length, safeMinIndex);
   }
 
   // Fallback 1: se o segundo H2 existir (mesmo antes da marca de 35%),
@@ -348,22 +392,30 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
 
 export default function BlogBlockRenderer({
   blocks,
+  videoSlot,
   leadCaptureSlot,
   adSlot,
 }: BlogBlockRendererProps) {
-  const leadIndex = leadCaptureSlot ? findLeadCaptureInsertionIndex(blocks) : -1;
+  const videoIndex = videoSlot ? findVideoInsertionIndex(blocks) : -1;
+  const leadIndex = leadCaptureSlot ? findLeadCaptureInsertionIndex(blocks, videoIndex) : -1;
   const adIndex = adSlot ? findAdInsertionIndex(blocks, leadIndex) : -1;
 
   return (
     <div className="space-y-10 text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 w-full">
       {blocks.map((block, idx) => {
         const blockElement = renderEditorialBlock(block, idx);
+        const isVideo = idx === videoIndex && videoSlot;
         const isLead = idx === leadIndex && leadCaptureSlot;
         const isAd = idx === adIndex && adSlot;
 
-        if (isLead || isAd) {
+        if (isVideo || isLead || isAd) {
           return (
             <Fragment key={`block-group-${idx}`}>
+              {isVideo && (
+                <div key="injected-applin-le-video" className="my-10 not-prose">
+                  {videoSlot}
+                </div>
+              )}
               {isLead && (
                 <div key="injected-lead-capture" className="my-10 not-prose">
                   {leadCaptureSlot}
@@ -381,6 +433,12 @@ export default function BlogBlockRenderer({
 
         return blockElement;
       })}
+
+      {videoIndex >= blocks.length && videoSlot && (
+        <div key="injected-applin-le-video-end" className="my-10 not-prose">
+          {videoSlot}
+        </div>
+      )}
 
       {leadIndex >= blocks.length && leadCaptureSlot && (
         <div key="injected-lead-capture-end" className="my-10 not-prose">
