@@ -26,31 +26,12 @@ describe("🛡️ Innegotiable Editorial & SEO Quality Guard", () => {
     expect(publishedPosts.length).toBeGreaterThan(0);
   });
 
-  for (const post of publishedPosts) {
+  const modernPosts = publishedPosts.filter(
+    (p) => new Date(p.publishedAt ?? "2000-01-01") >= new Date("2026-09-21"),
+  );
+
+  for (const post of modernPosts) {
     describe(`Auditoria Editorial: [${post.slug}]`, () => {
-      const isLegacy =
-        new Date(post.publishedAt ?? "2000-01-01") < new Date("2026-09-21");
-
-      if (isLegacy) {
-        it.todo("Legado: Revisar densidade de conteúdo mínima");
-        it.todo("Legado: Revisar remoção de clichês de IA (IA Fluff)");
-        it.todo(
-          "Legado: Revisar presença de blocos de exemplos práticos concretos",
-        );
-        it.todo("Legado: Revisar presença de tabela Markdown estruturada");
-        it.todo(
-          "Legado: Revisar malha de links internos saudáveis (>= 3 links)",
-        );
-        it.todo(
-          "Legado: Revisar capas válidas e texto alternativo semântico descritivo",
-        );
-        it.todo("Legado: Revisar limites estritos de caracteres na SERP");
-        it.todo(
-          "Legado: Revisar formato Hero Answer no Manifest (>= 40 palavras)",
-        );
-        return;
-      }
-
       // Lê o conteúdo do arquivo AST
       const astFilePath = path.join(
         process.cwd(),
@@ -83,12 +64,8 @@ describe("🛡️ Innegotiable Editorial & SEO Quality Guard", () => {
         .join(" ");
       const rawContent = JSON.stringify(blocks);
 
-      // 1. Densidade e Contagem de Palavras
-      if (!doc) {
-        it.todo(
-          `[${post.slug}] Conteúdo AST armazenado remotamente no PostgreSQL/API`,
-        );
-      } else {
+      // 1. Regras de Conteúdo AST (quando disponível no repositório)
+      if (doc) {
         it("Deve possuir densidade de conteúdo mínima (conforme tipo de conteúdo)", () => {
           const minWords = post.type === "news" ? 450 : 1200;
           const wordCount = plainText.split(/\s+/).filter(Boolean).length;

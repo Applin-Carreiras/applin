@@ -7,7 +7,7 @@ import {
 } from "@/app/(pt)/(editorial)/blog/BlogRouteViews";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import { buildBlogArticleMetadata } from "@/lib/seo/blog";
-import { PRUNED_ARTICLE_SLUGS } from "@/middleware";
+import { PRUNED_ARTICLE_SLUGS } from "@/proxy";
 
 describe("eliminação do loop de redirecionamento /noticias e /blog (Issue #94)", () => {
   const publishedPosts = (blogPostsFromRegistry as readonly BlogRegistryPost[]).filter(

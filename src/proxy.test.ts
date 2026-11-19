@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
-import { middleware, PRUNED_ARTICLE_SLUGS } from "./middleware";
+import { proxy, PRUNED_ARTICLE_SLUGS } from "./proxy";
 
-describe("Edge Middleware - HTTP 410 Gone Pruning (Issue #147)", () => {
+describe("Edge Proxy - HTTP 410 Gone Pruning (Next.js 16)", () => {
   it("contém os 28 artigos da lista de poda mais aliases legados", () => {
     expect(PRUNED_ARTICLE_SLUGS.size).toBeGreaterThanOrEqual(28);
   });
@@ -10,7 +10,7 @@ describe("Edge Middleware - HTTP 410 Gone Pruning (Issue #147)", () => {
   it("retorna estritamente HTTP 410 Gone para todas as 28 slugs em /blog/<slug>", () => {
     for (const slug of PRUNED_ARTICLE_SLUGS) {
       const req = new NextRequest(`https://applin.com.br/blog/${slug}`);
-      const res = middleware(req);
+      const res = proxy(req);
       expect(res.status, `Falha em /blog/${slug}`).toBe(410);
       expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
       expect(res.headers.get("content-type")).toContain("text/html");
@@ -31,7 +31,7 @@ describe("Edge Middleware - HTTP 410 Gone Pruning (Issue #147)", () => {
 
     for (const path of residualPaths) {
       const req = new NextRequest(`https://applin.com.br${path}`);
-      const res = middleware(req);
+      const res = proxy(req);
       expect(res.status, `Falha em ${path}`).toBe(410);
       expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     }
@@ -51,7 +51,7 @@ describe("Edge Middleware - HTTP 410 Gone Pruning (Issue #147)", () => {
 
     for (const path of validPaths) {
       const req = new NextRequest(`https://applin.com.br${path}`);
-      const res = middleware(req);
+      const res = proxy(req);
       // NextResponse.next() tem status 200 e header x-middleware-next
       expect(res.status).toBe(200);
       expect(res.headers.get("x-middleware-next")).toBe("1");

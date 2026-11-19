@@ -12,8 +12,8 @@ export const BLOG_ARTICLES = [
         "slug": "guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt",
         "primaryTopicId": "guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt",
         "status": "published",
-        "title": "Cálculo de Rescisão Trabalhista: Direitos e Prazos CLT 2026",
-        "seoTitle": "Cálculo de Rescisão Trabalhista: Direitos e Prazos CLT 2026",
+        "title": "Cálculo de Rescisão Trabalhista: Guia de Direitos e Prazos CLT",
+        "seoTitle": "Cálculo de Rescisão Trabalhista: Guia de Direitos e Prazos CLT",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
@@ -24,7 +24,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Calculator_(5639214967).jpg"
         },
-        "description": "Domine o cálculo de rescisão CLT em 2026: tabelas por tipo de desligamento, prazos, multas e exemplos práticos. Garanta todos os seus direitos.",
+        "description": "Entenda como funciona o cálculo da rescisão trabalhista pela CLT. Veja as verbas devidas em cada demissão, o prazo de 10 dias e o que diz a lei sobre atrasos.",
         "excerpt": "Guia completo com tabelas, exemplos e prazos atualizados para calcular sua rescisão trabalhista em 2026.",
         "category": "Currículo ATS",
         "cluster": "carreira",
@@ -44,10 +44,10 @@ export const BLOG_ARTICLES = [
           "d3497204-7f9b-4aaf-8910-5ae365108a3c"
         ],
         "publishedAt": "2026-10-07T17:00:00.478+00:00",
-        "updatedAt": "2026-11-18T16:01:32.693Z",
+        "updatedAt": "2026-11-19T13:56:42.043Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "O cálculo da rescisão CLT em 2026 soma saldo de salário, aviso prévio, férias vencidas e proporcionais, 13º proporcional, FGTS e multa de 40% (ou 20% no acordo). O pagamento deve ocorrer em até 10 dias corridos após o desligamento, com homologação eSocial e multa por atraso.",
+        "heroAnswer": "A rescisão de contrato pela CLT reúne as verbas devidas conforme o tipo de encerramento: saldo de salário, férias vencidas ou proporcionais com um terço, 13º salário proporcional e, quando aplicável, aviso prévio e multa do FGTS. Pelo art. 477 da CLT, a empresa tem até 10 dias corridos para quitar as verbas e disponibilizar as guias, sujeita a multa equivalente ao salário do trabalhador em caso de atraso injustificado comprovado.",
         "tags": [
           "processos-seletivos",
           "guia de calculo de rescisao trabalhista direitos e prazos clt",
@@ -56,7 +56,7 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Pelo artigo 477 da CLT, a empresa tem o prazo improrrogável de até 10 dias corridos após o término do contrato de trabalho para pagar todas as verbas rescisórias, independentemente de o aviso prévio ter sido trabalhado ou indenizado. O atraso no pagamento gera multa equivalente a um salário integral do empregado.",
+            "answer": "Conforme o artigo 477, § 6º da CLT, a empresa tem o prazo de até 10 dias corridos após o término do contrato para quitar as verbas rescisórias e entregar as guias ao trabalhador, seja o aviso trabalhado ou indenizado. O atraso injustificado gera multa equivalente a um salário contratual do empregado, salvo se o próprio trabalhador tiver dado causa à demora.",
             "question": "Qual é o prazo legal para a empresa pagar a rescisão trabalhista?"
           },
           {
@@ -74,11 +74,23 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-10-07",
+            "accessedAt": "2026-11-19",
             "isPrimary": true,
-            "publisher": "Ministério do Trabalho e Emprego",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Normas e Legislação Trabalhista",
-            "url": "https://www.gov.br/trabalho-e-emprego"
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Consolidação das Leis do Trabalho (CLT) — Arts. 477 e 484-A",
+            "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Lei nº 8.036/1990 — Fundo de Garantia do Tempo de Serviço (FGTS)",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Ministério do Trabalho e Emprego — Normas e Direitos Trabalhistas",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
           }
         ]
       }
@@ -91,8 +103,8 @@ export const BLOG_ARTICLES = [
         "slug": "ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho",
         "primaryTopicId": "ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho",
         "status": "published",
-        "title": "IA Vai Substituir Empregos? O que os Dados Revelam para 2026",
-        "seoTitle": "IA Vai Substituir Empregos? O que os Dados Revelam para 2026",
+        "title": "A Inteligência Artificial Vai Substituir Empregos? O Que os Dados Mostram",
+        "seoTitle": "A Inteligência Artificial Vai Substituir Empregos? O Que os Dados Mostram",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
@@ -103,7 +115,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Factory_Automation_Robotics_Palettizing_Bread.jpg"
         },
-        "description": "Entenda o que os dados mostram sobre IA e empregos no Brasil, o impacto nos ATS e Gupy, exigências da CLT e como se qualificar profissionalmente.",
+        "description": "Entenda como a inteligência artificial afeta as profissões no Brasil. Veja quais tarefas mudam segundo pesquisas e como se preparar para o mercado com clareza.",
         "excerpt": "Entenda o que os dados mostram sobre IA e empregos e como se preparar para o futuro do trabalho.",
         "category": "Currículo ATS",
         "cluster": "carreira",
@@ -124,10 +136,10 @@ export const BLOG_ARTICLES = [
           "general-services-resume"
         ],
         "publishedAt": "2026-10-05T11:50:48.262+00:00",
-        "updatedAt": "2026-11-18T16:01:33.275Z",
+        "updatedAt": "2026-11-19T13:57:55.214Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Os dados indicam que a IA não substitui empregos em massa, mas transforma funções: tarefas repetitivas são automatizadas enquanto cresce a demanda por habilidades digitais, socioemocionais e de supervisão de sistemas. A preparação exige requalificação contínua, domínio de ferramentas como ATS e Gupy e adaptação às exigências da CLT e do MTE.",
+        "heroAnswer": "Os principais estudos sobre o futuro do trabalho mostram que a inteligência artificial altera a execução de tarefas específicas, especialmente rotinas digitais repetitivas. Atividades ligadas a serviços essenciais, manutenção técnica, atendimento e cuidado com pessoas dependem fortemente da presença e do discernimento humano. O caminho para o trabalhador é acompanhar as ferramentas básicas do seu setor e valorizar a qualidade da sua execução prática, sem alarme infundado.",
         "tags": [
           "carreira",
           "IA vai substituir empregos? O que os dados mostram (e como se preparar para o futuro do trabalho)",
@@ -149,11 +161,23 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-10-02T13:59:12.000Z",
+            "accessedAt": "2026-11-19",
             "isPrimary": true,
-            "publisher": "Catho Carreira",
-            "title": "IA vai substituir empregos? O que os dados mostram (e como se preparar para o futuro do trabalho)",
-            "url": "https://www.catho.com.br/carreira-sucesso/ia-vai-substituir-empregos-o-que-os-dados-mostram/"
+            "publisher": "Instituto de Pesquisa Econômica Aplicada (IPEA)",
+            "title": "Mercado de Trabalho e Automação: Potenciais Impactos no Brasil",
+            "url": "https://www.ipea.gov.br/"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Organização Internacional do Trabalho (OIT)",
+            "title": "Inteligência Artificial Generativa e Emprego: Uma Análise Global dos Efeitos",
+            "url": "https://www.ilo.org/global/lang--en/index.htm"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Ministério do Trabalho e Emprego — Panorama da Empregabilidade no Brasil",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
           }
         ]
       }
@@ -206,7 +230,7 @@ export const BLOG_ARTICLES = [
           "ai-resume-writing"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-12T15:40:57.421Z",
+        "updatedAt": "2026-11-19T12:57:28.440Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Um currículo para auxiliar administrativo deve mostrar rotinas reais de escritório: documentos, planilhas, atendimento, agenda, cadastros, emissão e conferência de informações, suporte financeiro ou comercial e uso de sistemas. O segredo é trocar frases genéricas por tarefas específicas, sem inventar Excel avançado, ERP, idioma ou métrica.",
@@ -269,6 +293,12 @@ export const BLOG_ARTICLES = [
             "publisher": "Harvard FAS Career Services",
             "title": "Harvard College Guide to Creating a Strong Resume",
             "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Classificação Brasileira de Ocupações (CBO Família 4110 — Escriturários em Geral)",
+            "url": "https://cbo.mte.gov.br/"
           }
         ]
       }
@@ -281,8 +311,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-com-ia",
         "primaryTopicId": "curriculo-com-ia",
         "status": "published",
-        "title": "Currículo com IA: 5 Prompts para Passar na Gupy e ATS",
-        "seoTitle": "Currículo com IA: 5 Prompts para Passar na Gupy e ATS",
+        "title": "Currículo com Inteligência Artificial: Como Usar com Segurança e Sem Erros",
+        "seoTitle": "Currículo com Inteligência Artificial: Como Usar com Segurança e Sem Erros",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAkABUB8JQBOgBu1wCsVMkAAAP7Qvi5zoZyiC0uFzSvC5mL/7krv/FYrMD33iib3iHmbpWqvgAAA",
@@ -293,7 +323,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Hand-laptop-notebook-typing_(23698140194).jpg"
         },
-        "description": "Aprenda a criar currículo com IA para passar na triagem da Gupy e robôs ATS. 5 prompts prontos, regras anti-alucinação, proteção LGPD e modelos práticos.",
+        "description": "Veja como usar ferramentas de inteligência artificial para organizar seu currículo com segurança. Conheça prompts úteis sem inventar dados e protegendo sua privacidade.",
         "excerpt": "Aprenda como usar inteligência artificial (ChatGPT, Claude e Gemini) para criar currículos aprovados na Gupy e no ATS com 5 prompts prontos e seguros.",
         "category": "Otimização & IA",
         "cluster": "palavras-chave",
@@ -325,10 +355,10 @@ export const BLOG_ARTICLES = [
           "self-employed-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-18T16:01:33.777Z",
+        "updatedAt": "2026-11-19T14:04:09.769Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "A melhor IA para fazer currículo depende da prioridade: o Claude 3.5 Sonnet oferece a redação mais natural e sem exageros para organizar conquistas profissionais; o ChatGPT (GPT-4o) destaca-se em analisar os requisitos da vaga; e o Google Gemini é ágil no cruzamento de dados com o mercado de trabalho. Para aprovação nos computadores de seleção das empresas (como Gupy e Workday), nunca use a IA para gerar o arquivo final: use-a para organizar suas ideias e monte o documento em editores tradicionais (como Google Docs ou Word) em formato limpo de coluna única.",
+        "heroAnswer": "A inteligência artificial funciona melhor no currículo como um rascunho de apoio. Você pode utilizá-la para sugerir formas mais claras de descrever suas tarefas cotidianas ou corrigir a gramática. Lembre-se sempre de preservar sua privacidade (não inserindo documentos em ferramentas online) e monte a versão final do seu currículo em um editor de texto tradicional em coluna única.",
         "tags": [
           "palavras-chave",
           "carreira",
@@ -344,7 +374,7 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Para passar na triagem da Gupy e outros sistemas ATS, use o ChatGPT ou Claude para analisar os requisitos do anúncio e identificar palavras-chave obrigatórias. Depois, insira esses termos no contexto real de suas experiências passadas e monte o documento em formato simples de coluna única no Word ou Google Docs, salvando em PDF com texto selecionável.",
+            "answer": "Para organizar o currículo com apoio de IA, utilize ferramentas como ChatGPT ou Claude para analisar os requisitos do anúncio e identificar termos frequentes. Em seguida, insira esses termos no contexto real de suas experiências passadas e monte o documento em formato simples de coluna única no Word ou Google Docs, salvando em PDF com texto pesquisável.",
             "question": "Qual a melhor IA para fazer currículo e passar na triagem ATS?"
           },
           {
@@ -378,22 +408,23 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-11-05",
+            "accessedAt": "2026-11-19",
+            "isPrimary": true,
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018, Art. 6º)",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l13709.htm"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Autoridade Nacional de Proteção de Dados (ANPD)",
+            "title": "Guia Orientativo de Segurança e Privacidade para Usuários",
+            "url": "https://www.gov.br/anpd/pt-br"
+          },
+          {
+            "accessedAt": "2026-11-19",
             "publisher": "Harvard FAS Mignone Center for Career Success",
             "title": "Harvard College Guide to Creating a Strong Resume",
             "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
-          },
-          {
-            "accessedAt": "2026-11-05",
-            "publisher": "Autoridade Nacional de Proteção de Dados (ANPD)",
-            "title": "Guia Orientativo de Segurança da Informação e Privacidade",
-            "url": "https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/guia-seguranca-da-informacao.pdf"
-          },
-          {
-            "accessedAt": "2026-11-05",
-            "publisher": "World Economic Forum",
-            "title": "The Future of Jobs Report 2025: Core Skills and Workforce Transformation",
-            "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/"
           }
         ]
       }
@@ -406,8 +437,8 @@ export const BLOG_ARTICLES = [
         "slug": "alternativa-ao-canva-para-curriculo-ats",
         "primaryTopicId": "alternativa-ao-canva-para-curriculo-ats",
         "status": "published",
-        "title": "Currículo no Canva: 4 Erros que Fazem a Gupy Reprovar seu PDF",
-        "seoTitle": "Currículo no Canva: 4 Erros que Fazem a Gupy Reprovar seu PDF",
+        "title": "Currículo no Canva: 4 Erros de Formatação que Atrapalham a Leitura do PDF",
+        "seoTitle": "Currículo no Canva: 4 Erros de Formatação que Atrapalham a Leitura do PDF",
         "type": "guide",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAkABUB8JZwAAxWdP4wAAP7GwgWMueuXiMXKfa0Q6FvGn6AeFNQHL15WIVkrQAA=",
@@ -418,7 +449,7 @@ export const BLOG_ARTICLES = [
           "provider": "Acervo Técnico Applin",
           "sourcePageUrl": "https://applin.com.br/politica-editorial"
         },
-        "description": "Descubra a melhor alternativa ao Canva para criar currículo compatível com ATS e Gupy. Compare diagramação, veja por que robôs reprovam e crie em PDF limpo.",
+        "description": "Entenda por que modelos visuais do Canva podem atrapalhar a leitura do currículo por recrutadores e sistemas de seleção. Veja como criar um PDF limpo e legível.",
         "excerpt": "Entenda por que modelos visuais do Canva são rejeitados na triagem automatizada da Gupy e como criar um currículo em formato ATS aprovado por robôs.",
         "category": "Currículo ATS",
         "cluster": "ats-fundamentos",
@@ -441,10 +472,10 @@ export const BLOG_ARTICLES = [
         "recommendedOn": [],
         "relatedArticleIds": [],
         "publishedAt": "2026-10-16T15:47:03.279+00:00",
-        "updatedAt": "2026-11-18T16:01:34.159Z",
+        "updatedAt": "2026-11-19T13:44:59.697Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "A melhor alternativa ao Canva para currículo compatível com ATS é utilizar um gerador focado em legibilidade de máquina, como o Applin. Enquanto o Canva prioriza estética visual com caixas flutuantes e múltiplas colunas que fragmentam a leitura da Gupy, um modelo ATS utiliza coluna única linear, cabeçalhos padronizados e texto vetorial pesquisável em PDF.",
+        "heroAnswer": "Modelos de currículo feitos no Canva priorizam estética visual, muitas vezes dividindo o texto em várias caixas e colunas que perdem a ordem de leitura. Para facilitar a leitura do seu currículo por recrutadores e sistemas de seleção, utilize um documento em coluna única linear, com cabeçalhos padronizados e texto pesquisável em PDF gerado diretamente de editores como Word ou Google Docs.",
         "tags": [
           "ats-fundamentos",
           "currículo canva passa no ats",
@@ -467,15 +498,15 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "O Canva usa caixas de texto soltas e modelos de duas colunas que embaralham a leitura dos computadores de seleção da Gupy. O sistema lê blocos fora de ordem, perde informações essenciais e descarta a candidatura antes de qualquer pessoa ver.",
-            "question": "Por que o currículo feito no Canva costuma ser reprovado na Gupy?"
+            "answer": "Modelos gráficos utilizam caixas de texto independentes e colunas paralelas. Ao converter para PDF, os blocos podem ser lidos fora de ordem por leitores digitais ou sistemas de seleção, dificultando a localização rápida de dados essenciais como cargos, datas e qualificações.",
+            "question": "Por que modelos gráficos do Canva podem ser difíceis de ler na triagem?"
           },
           {
             "answer": "A grande maioria dos modelos do Canva prioriza desenhos gráficos decorativos e não atende aos padrões de leitura automática de computadores. Mesmo modelos que parecem simples contêm camadas invisíveis de desenho que travam a leitura do texto.",
             "question": "O Canva possui modelos 100% compatíveis com ATS?"
           },
           {
-            "answer": "A melhor alternativa é utilizar uma plataforma especializada em empregabilidade e compatibilidade ATS, como o Applin, que estrutura o currículo em coluna única linear, fonte vetorial pesquisável e foco nas palavras-chave da vaga.",
+            "answer": "A alternativa mais recomendada é usar editores de texto como Microsoft Word ou Google Docs com modelos em coluna única linear, margens padronizadas e fontes clássicas (Arial, Calibri). Ao final, salve em PDF pesquisável para facilitar a leitura por selecionadores e plataformas.",
             "question": "Qual a melhor alternativa ao Canva para fazer currículo?"
           },
           {
@@ -493,39 +524,23 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-10-16",
-            "isPrimary": false,
-            "publisher": "Gupy Help Center",
-            "title": "Como funcionam os sistemas ATS na triagem de currículos",
-            "url": "https://ajuda.gupy.io"
+            "accessedAt": "2026-11-19",
+            "isPrimary": true,
+            "publisher": "PDF Association",
+            "title": "Diretrizes de Acessibilidade de Documentos Digitais (PDF/UA e ISO 32000-1)",
+            "url": "https://www.pdfa.org/"
           },
           {
-            "accessedAt": "2026-10-16",
-            "isPrimary": false,
-            "publisher": "Jobscan Research",
-            "title": "Por que robôs de recrutamento não leem caixas flutuantes e colunas",
-            "url": "https://www.jobscan.co/blog/canva-resume-ats"
+            "accessedAt": "2026-11-19",
+            "publisher": "Gupy",
+            "title": "Central de Suporte ao Candidato — Envio de Arquivos de Currículo",
+            "url": "https://suporte-candidatos.gupy.io/"
           },
           {
-            "accessedAt": "2026-09-07",
-            "isPrimary": false,
+            "accessedAt": "2026-11-19",
             "publisher": "Indeed Brasil",
-            "title": "Como criar currículo em PDF",
+            "title": "Como criar currículo em PDF legível para recrutadores",
             "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-pdf"
-          },
-          {
-            "accessedAt": "2026-09-07",
-            "isPrimary": false,
-            "publisher": "Greenhouse Support",
-            "title": "Unsuccessful resume parse",
-            "url": "https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse"
-          },
-          {
-            "accessedAt": "2026-09-07",
-            "isPrimary": false,
-            "publisher": "Lever Help",
-            "title": "Understanding Resume Parsing",
-            "url": "https://help.lever.co/s/article/Understanding-Resume-Parsing"
           }
         ]
       }
@@ -538,8 +553,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-transicao-de-carreira",
         "primaryTopicId": "transicao-de-carreira",
         "status": "published",
-        "title": "Currículo para Transição de Carreira: 3 Modelos de Objetivo",
-        "seoTitle": "Currículo para Transição de Carreira: 3 Modelos de Objetivo",
+        "title": "Currículo para Transição de Carreira: Modelos de Objetivo e Resumo",
+        "seoTitle": "Currículo para Transição de Carreira: Modelos de Objetivo e Resumo",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACQAQCdASoQAAkABUB8JQBOgCHDMfAA/uLNbZ+KiO4zNDmwigJu0R/KFQVs7HtcAAA=",
@@ -550,7 +565,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Hands-desk-office-working_(24326654535).jpg"
         },
-        "description": "Aprenda a reestruturar seu currículo para mudar de profissão, destacando habilidades transferíveis e traduzindo experiências passadas.",
+        "description": "Veja como montar seu currículo para mudar de profissão. Confira modelos prontos de objetivo, resumo profissional e como destacar habilidades transferíveis.",
         "excerpt": "Estratégias para profissionais experientes apresentarem sua bagagem de forma atraente ao migrar de setor.",
         "category": "Carreira & Nichos",
         "cluster": "carreira",
@@ -574,10 +589,10 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-12T17:32:03.202Z",
+        "updatedAt": "2026-11-19T13:09:33.227Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para fazer um currículo de transição de carreira eficiente, estruture um resumo profissional conectando sua bagagem prática anterior à nova área e reescreva as experiências anteriores destacando competências transferíveis e o vocabulário da nova profissão.",
+        "heroAnswer": "Para montar um currículo de transição de carreira, estruture um Objetivo Profissional claro apontando para a nova área e elabore um Resumo destacando suas habilidades transferíveis. Ao listar experiências passadas, enfatize responsabilidades e ferramentas que também têm valor no novo mercado de trabalho.",
         "tags": [
           "transição de carreira",
           "mudar de área",
@@ -621,6 +636,13 @@ export const BLOG_ARTICLES = [
             "publisher": "LinkedIn",
             "title": "Workplace Learning Report - Skills Transformation",
             "url": "https://learning.linkedin.com/resources/workplace-learning-report"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "isPrimary": true,
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Classificação Brasileira de Ocupações (CBO) — Mapeamento de Funções e Atribuições",
+            "url": "https://cbo.mte.gov.br/"
           }
         ]
       }
@@ -633,8 +655,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-explicar-lacuna-no-curriculo",
         "primaryTopicId": "retorno-ao-mercado",
         "status": "published",
-        "title": "Lacuna no Currículo: 5 Formas de Justificar sem se Expor",
-        "seoTitle": "Lacuna no Currículo: 5 Formas de Justificar sem se Expor",
+        "title": "Lacuna no Currículo: Como Explicar Períodos sem Carteira Assinada",
+        "seoTitle": "Lacuna no Currículo: Como Explicar Períodos sem Carteira Assinada",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkABUB8JQAAW1VZPUAA/t6WhGdV1WUYKKfaxJIxPBKXq0Ze/cmScwdAAAAA",
@@ -645,7 +667,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Left-handed_writing_with_wristwatch.jpg"
         },
-        "description": "Veja como explicar lacuna no currículo com honestidade, brevidade e os 5 motivos aceitos pelo RH: saúde, família, estudos, bicos e recolocação.",
+        "description": "Veja como explicar períodos fora do mercado de trabalho com honestidade e segurança no currículo e na entrevista. Conheça motivos legítimos e exemplos práticos.",
         "excerpt": "Guia prático para justificar períodos sem trabalhar no currículo, os 5 motivos aceitos pelo RH e o roteiro do Método STAR para a entrevista.",
         "category": "Retorno ao mercado",
         "cluster": "retorno-mercado",
@@ -678,10 +700,10 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-11T16:55:19.962Z",
+        "updatedAt": "2026-11-19T13:11:09.824Z",
         "readingTime": "7 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para justificar anos sem trabalhar ou explicar uma lacuna no currículo, seja breve, transparente e apoie-se nos 5 motivos legítimos aceitos pelo mercado: estudos e transição, cuidados familiares, tratamento de saúde concluído, empreendedorismo e bicos, ou período sabático. No documento, registre apenas o período e o motivo geral em uma linha discreta; na entrevista, use a estrutura STAR (Situação, Atividade, Ação e Retomada) para evidenciar sua disponibilidade imediata e preparo prático para a vaga.",
+        "heroAnswer": "Para explicar períodos sem vínculo formal de trabalho, mantenha uma postura tranquila e transparente. No currículo em PDF, mencione o intervalo de forma discreta em uma linha ou agrupe bicos e cursos realizados. Na conversa com o selecionador, explique o motivo em poucas palavras (como cuidados da família, estudos ou trabalhos autônomos) e reforce sua motivação e prontidão para a nova vaga.",
         "tags": [
           "lacuna no currículo",
           "retorno ao mercado",
@@ -708,28 +730,23 @@ export const BLOG_ARTICLES = [
             "question": "Posso colocar busca por recolocação como se fosse cargo?"
           },
           {
-            "answer": "Use a metodologia narrativa STAR: cite o motivo da pausa em uma frase serena, mencione o que fez para manter a rotina ou estudar, e conclua ressaltando que sua disponibilidade é imediata e seu foco está 100% voltado para a oportunidade em aberto.",
+            "answer": "Mantenha a resposta breve e serena: cite o motivo geral da pausa em uma frase tranquila, mencione atividades práticas ou cursos que realizou e conclua reforçando sua disponibilidade imediata e motivação para assumir as responsabilidades da nova vaga.",
             "question": "O que falar na entrevista quando perguntarem sobre o tempo parado?"
           }
         ],
         "sources": [
           {
-            "accessedAt": "2026-07-24",
-            "publisher": "Robert Half Brasil",
-            "title": "5 formas de explicar um período sem trabalho no seu currículo",
-            "url": "https://www.roberthalf.com/br/pt/insights/carreira/5-formas-de-explicar-um-periodo-sem-trabalho-no-seu-curriculo"
+            "accessedAt": "2026-11-19",
+            "isPrimary": true,
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Consolidação das Leis do Trabalho (CLT) — Art. 373-A (Proteção contra Práticas Discriminatórias)",
+            "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm"
           },
           {
-            "accessedAt": "2026-07-24",
-            "publisher": "Catho",
-            "title": "Lacuna no currículo: como explicar períodos sem trabalho",
-            "url": "https://www.catho.com.br/carreira-sucesso/lacuna-no-curriculo/"
-          },
-          {
-            "accessedAt": "2026-07-24",
-            "publisher": "National Careers Service",
-            "title": "Explain a gap in employment",
-            "url": "https://nationalcareers.service.gov.uk/careers-advice/explain-gaps-in-work-history/"
+            "accessedAt": "2026-11-19",
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Lei nº 9.029/1995 — Proibição de Exigências Discriminatórias para Efeitos Admissionais",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l9029.htm"
           }
         ]
       }
@@ -944,8 +961,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
         "primaryTopicId": "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
         "status": "published",
-        "title": "Habilidades no Currículo ATS: Modelo Pronto com 8 Itens",
-        "seoTitle": "Habilidades no Currículo ATS: Modelo Pronto com 8 Itens",
+        "title": "Habilidades no Currículo: Como Organizar a Seção com Modelos Prontos",
+        "seoTitle": "Habilidades no Currículo: Como Organizar a Seção com Modelos Prontos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
@@ -956,7 +973,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Reuni%C3%A3o_da_Mesa_Diretora_do_Senado_Federal_(15477338622).jpg"
         },
-        "description": "Aprenda a formatar a seção de habilidades do currículo para o ATS: termos exatos, modelo pronto, exemplos antes e depois e checklist final.",
+        "description": "Aprenda a organizar a seção de habilidades no currículo com clareza. Veja como listar competências práticas e comportamentais sem usar gráficos confusos.",
         "excerpt": "Anatomia da leitura automatizada, palavras-chave certas e modelo pronto de seção de habilidades.",
         "category": "Carreira & Nichos",
         "cluster": "carreira",
@@ -986,10 +1003,10 @@ export const BLOG_ARTICLES = [
           "transicao-de-carreira-aos-40-anos-passo-a-passo"
         ],
         "publishedAt": "2026-10-01T03:00:00.115+00:00",
-        "updatedAt": "2026-11-18T16:01:35.048Z",
+        "updatedAt": "2026-11-19T13:59:07.478Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Estruture a seção de habilidades em lista simples, coluna única, com título padrão ('Habilidades' ou 'Competências Técnicas') e termos idênticos aos do anúncio somados à nomenclatura da CBO, sempre com nível e evidência. Evite colunas, gráficos de estrelas e adjetivos soltos: o ATS compara termos e descarta o que não consegue ler.",
+        "heroAnswer": "Para estruturar a seção de habilidades no currículo, utilize uma lista simples em coluna única com o título 'Habilidades' ou 'Competências Principais'. Destaque ferramentas, sistemas e tarefas operacionais que você realmente domina e evite notas de estrelas ou barras de nível, que poluem o visual e não comprovam sua experiência.",
         "tags": [
           "curriculo ats",
           "secao de habilidades",
@@ -1024,32 +1041,17 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Governo Federal",
-            "title": "Ministério do Trabalho e Emprego (MTE) - Normas, CBO e Estatísticas do Trabalho",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
-          },
-          {
-            "accessedAt": "2026-09-27",
+            "accessedAt": "2026-11-19",
             "isPrimary": true,
-            "publisher": "Gupy",
-            "title": "Gupy - Blog e Central de Ajuda sobre Triagem de Currículos e Recrutamento por ATS",
-            "url": "https://www.gupy.io/blog"
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Classificação Brasileira de Ocupações (CBO) — Competências e Habilidades Profissionais",
+            "url": "https://cbo.mte.gov.br/"
           },
           {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "LinkedIn",
-            "title": "LinkedIn Talent Solutions - Boas Práticas de Perfil e Busca de Candidatos por Competências",
-            "url": "https://business.linkedin.com/pt-br/talent-solutions"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Catho",
-            "title": "Catho - Conteúdo de Carreira e Orientações para Currículo",
-            "url": "https://www.catho.com.br/carreira-sucesso/"
+            "accessedAt": "2026-11-19",
+            "publisher": "Indeed Brasil",
+            "title": "Dicas para a Seção de Habilidades e Competências no Currículo",
+            "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/habilidades-curriculo"
           }
         ]
       }
@@ -1062,10 +1064,11 @@ export const BLOG_ARTICLES = [
         "slug": "como-preencher-perfil-na-gupy-para-passar-nos-testes",
         "primaryTopicId": "como-preencher-perfil-na-gupy-para-passar-nos-testes",
         "status": "published",
-        "title": "Perfil na Gupy: 3 Modelos Prontos para Passar nos Testes",
-        "seoTitle": "Perfil na Gupy: 3 Modelos Prontos para Passar nos Testes",
+        "title": "Como Preencher o Perfil na Gupy: Guia Passo a Passo sem Erros",
+        "seoTitle": "Como Preencher o Perfil na Gupy: Guia Passo a Passo sem Erros",
         "type": "article",
         "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
           "coverAlt": "Candidato utilizando computador e teclado para preenchimento de cadastro profissional e realização de testes seletivos online",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/como-preencher-perfil-na-gupy-para-passar-nos-testes/cover-square.webp",
@@ -1073,7 +1076,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Fotos_produzidas_pelo_Senado_(26232639795).jpg"
         },
-        "description": "Aprenda como preencher perfil na Gupy para passar nos testes: campos que o ATS lê, palavras-chave, modelos prontos e checklist final.",
+        "description": "Veja como preencher cada campo do seu cadastro na Gupy: dados pessoais, histórico de trabalho e habilidades. Aprenda a evitar erros comuns na candidatura.",
         "excerpt": "Guia prático para estruturar seu perfil na Gupy, alimentar o ATS com dados corretos e chegar aos testes com mais chances reais.",
         "category": "Carreira & Nichos",
         "cluster": "plataformas-recrutamento",
@@ -1104,10 +1107,10 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-10-01T03:00:06.963+00:00",
-        "updatedAt": "2026-11-18T16:01:35.318Z",
+        "updatedAt": "2026-11-19T13:47:35.958Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para passar nos testes da Gupy, preencha o perfil com palavras-chave exatas da vaga, dados verificáveis (CNH, CLT, certificações), experiências com verbos de ação e métricas, e mantenha o perfil 100% completo — é isso que o ATS lê antes de liberar a etapa de testes.",
+        "heroAnswer": "Para preencher o perfil na Gupy sem erros, preencha todos os campos obrigatórios e complementares, revise se as datas e cargos importados do seu arquivo estão corretos e descreva suas tarefas com termos claros e verdadeiros. Um cadastro 100% preenchido assegura que seus dados estejam disponíveis para a avaliação da equipe de recrutamento nas etapas seguintes.",
         "tags": [
           "Gupy",
           "ATS",
@@ -1124,8 +1127,8 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Na maioria dos processos, sim. A Gupy usa o percentual de completude do perfil como um dos critérios de seleção. Campos como formação, experiências, idiomas, CNH e pretensão salarial costumam ser obrigatórios para liberar a etapa de testes. Perfis com menos de 80% de preenchimento frequentemente ficam retidos na primeira seleção pelo computador, mesmo que o candidato tenha o perfil técnico adequado.",
-            "question": "Preciso preencher 100% do perfil na Gupy para fazer os testes?"
+            "answer": "Sim, é altamente recomendável. Quanto mais completo estiver o perfil, mais fácil será para a equipe de recrutamento verificar se você atende aos requisitos da vaga. Campos em branco podem fazer com que sua candidatura não atinja os critérios mínimos estabelecidos pela empresa contratante.",
+            "question": "Preciso preencher 100% do perfil na Gupy antes de enviar?"
           },
           {
             "answer": "O ATS da Gupy cruza os requisitos da vaga (habilidades práticas e técnicas, formação, tempo de experiência, localização, disponibilidade) com os campos estruturados do seu perfil. Ele gera um nota de compatibilidade e ordena os candidatos. Textos vagos, campos em branco e palavras-chave ausentes reduzem esse pontuação. Já termos exatos do anúncio, certificações válidas e experiências quantificadas aumentam a chance de você aparecer no topo da lista para o recrutador.",
@@ -1142,32 +1145,17 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-09-27",
+            "accessedAt": "2026-11-19",
             "isPrimary": true,
             "publisher": "Gupy",
-            "title": "Gupy — Central de Ajuda para Candidatos",
-            "url": "https://www.gupy.io/central-de-ajuda"
+            "title": "Central de Suporte ao Candidato — Dicas de Cadastro e Perfil",
+            "url": "https://suporte-candidatos.gupy.io/"
           },
           {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Governo Federal",
-            "title": "Ministério do Trabalho e Emprego — Carteira de Trabalho Digital e Normas",
-            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "LinkedIn",
-            "title": "LinkedIn — Dicas para otimizar o perfil profissional",
-            "url": "https://www.linkedin.com/help/linkedin"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Catho",
-            "title": "Catho — Guia do Candidato: como se destacar em processos seletivos",
-            "url": "https://www.catho.com.br/"
+            "accessedAt": "2026-11-19",
+            "publisher": "Gupy",
+            "title": "Termos de Uso e Política de Privacidade para Candidatos",
+            "url": "https://www.gupy.io/termos-de-uso"
           }
         ]
       }
@@ -1369,8 +1357,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters",
         "primaryTopicId": "como-usar-o-linkedin-para-ser-encontrado-por-quem contrata-e-selecionadores de vagas",
         "status": "published",
-        "title": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por RH",
-        "seoTitle": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por RH",
+        "title": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por Recrutadores",
+        "seoTitle": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por Recrutadores",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
@@ -1381,7 +1369,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Desktop_with_laptop_and_calculator_(Unsplash).jpg"
         },
-        "description": "Aprenda a otimizar seu perfil, usar palavras-chave e integrar com ATS para ser encontrado por quem contrata e selecionadores de vagas no LinkedIn. Guia prático 2026.",
+        "description": "Veja como preencher seu perfil no LinkedIn com clareza e palavras-chave da sua área. Confira 3 modelos de resumo para ser encontrado por quem contrata.",
         "excerpt": "Guia prático para otimizar seu perfil no LinkedIn e ser encontrado por quem contrata e selecionadores de vagas em 2026.",
         "category": "Currículo ATS",
         "cluster": "palavras-chave",
@@ -1402,10 +1390,10 @@ export const BLOG_ARTICLES = [
           "0c98b98e-4b08-4e90-b491-4b4e99a7da77"
         ],
         "publishedAt": "2026-10-07T18:00:12.183+00:00",
-        "updatedAt": "2026-11-18T16:01:35.974Z",
+        "updatedAt": "2026-11-19T13:46:24.482Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Para ser encontrado por quem contrata e selecionadores de vagas no LinkedIn, otimize o título e a seção 'Sobre' com palavras-chave da sua área, ative o modo 'Aberto a Oportunidades', mantenha o perfil atualizado e integrado a ATS como Gupy e Kenoby, e participe de comunidades do seu setor.",
+        "heroAnswer": "Para aumentar as chances de ser encontrado por selecionadores no LinkedIn, mantenha seu perfil 100% completo, utilize no título os cargos e especialidades que você realmente exerce e detalhe na seção 'Sobre' as tarefas e sistemas que domina. Configure também sua cidade atual e habilite a sinalização de disponibilidade para novas vagas.",
         "tags": [
           "plataformas-recrutamento",
           "como usar o linkedin para ser encontrado por quem contrata e selecionadores de vagas",
@@ -1428,11 +1416,17 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-10-07",
+            "accessedAt": "2026-11-19",
             "isPrimary": true,
-            "publisher": "LinkedIn",
-            "title": "LinkedIn Help & Talent Solutions - Melhores Práticas de Perfil",
-            "url": "https://www.linkedin.com/help"
+            "publisher": "LinkedIn Help",
+            "title": "Central de Ajuda do LinkedIn — Filtros de Busca e Visibilidade do Perfil",
+            "url": "https://www.linkedin.com/help/linkedin"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "LinkedIn Talent Solutions",
+            "title": "Recrutamento no LinkedIn — Como Recrutadores Localizam Candidatos",
+            "url": "https://business.linkedin.com/talent-solutions"
           }
         ]
       }
@@ -1519,8 +1513,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca",
         "primaryTopicId": "como-encontrar-emprego-rapido-5-estrategias-para-acelerar-sua-busca",
         "status": "published",
-        "title": "Como Encontrar Emprego Rápido: 5 Estratégias para 2026",
-        "seoTitle": "Como Encontrar Emprego Rápido: 5 Estratégias para 2026",
+        "title": "Como Procurar Emprego: 5 Estratégias Práticas para Organizar sua Busca",
+        "seoTitle": "Como Procurar Emprego: 5 Estratégias Práticas para Organizar sua Busca",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
@@ -1531,7 +1525,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Exhibitors_at_the_Career_Fair_(30983205220).jpg"
         },
-        "description": "Descubra 5 estratégias práticas para encontrar emprego rápido em 2026: otimização para ATS, canais certos, direitos CLT e plano de ação. Comece agora!",
+        "description": "Aprenda a organizar sua busca de emprego com 5 estratégias práticas: escolha de canais confiáveis, currículo adequado, contatos e proteção contra golpes.",
         "excerpt": "Estratégias atualizadas para acelerar sua busca por emprego no Brasil, com foco em ATS, canais digitais e direitos trabalhistas.",
         "category": "Currículo ATS",
         "cluster": "carreira",
@@ -1552,10 +1546,10 @@ export const BLOG_ARTICLES = [
           "d3497204-7f9b-4aaf-8910-5ae365108a3c"
         ],
         "publishedAt": "2026-10-07T18:00:04.461+00:00",
-        "updatedAt": "2026-11-18T16:01:36.478Z",
+        "updatedAt": "2026-11-19T13:07:34.709Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
-        "heroAnswer": "Para encontrar emprego rápido em 2026, otimize seu currículo para sistemas ATS, diversifique canais de candidatura, prepare-se para entrevistas, ative sua rede de contatos e entenda seus direitos trabalhistas. Um plano de ação com metas diárias e prazos realistas acelera a recolocação.",
+        "heroAnswer": "Para organizar sua busca de emprego com eficiência, defina uma rotina diária de candidaturas, diversifique entre canais públicos (como Sine) e plataformas confiáveis, adapte seu currículo aos requisitos de cada vaga e desconfie de qualquer exigência de pagamento para participar de processos seletivos.",
         "tags": [
           "carreira",
           "Como encontrar emprego rápido: 5 estratégias para acelerar sua busca",
@@ -1577,11 +1571,17 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-09-28T11:47:01.000Z",
+            "accessedAt": "2026-11-19",
             "isPrimary": true,
-            "publisher": "Catho Carreira",
-            "title": "Como encontrar emprego rápido: 5 estratégias para acelerar sua busca",
-            "url": "https://www.catho.com.br/carreira-sucesso/como-encontrar-emprego-rapido/"
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Portal Emprega Brasil e Sine — Orientações para o Trabalhador",
+            "url": "https://empregabrasil.mte.gov.br/"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Código Penal Brasileiro — Art. 171 (Proteção contra Fraudes e Golpes)",
+            "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm"
           }
         ]
       }
@@ -1634,7 +1634,7 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-06T18:57:43.480Z",
+        "updatedAt": "2026-11-19T12:59:06.491Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Quando o nome do cargo é genérico, descreva a função com tarefas, contexto, ferramentas, público, frequência e escopo que você consegue comprovar. O objetivo não é trocar o cargo registrado nem aumentar sua senioridade, mas ajudar o recrutador a entender o trabalho que você realmente fazia.",
@@ -1645,12 +1645,20 @@ export const BLOG_ARTICLES = [
         ],
         "faq": [
           {
-            "answer": "Sim. Mantenha o cargo oficial e use os linhas de experiência para explicar as tarefas reais, sem inventar um novo título.",
+            "answer": "Sim. Mantenha o cargo oficial registrado na carteira de trabalho e use os tópicos de experiência para detalhar as tarefas reais executadas, sem inventar um título não oficial.",
             "question": "Posso explicar um cargo registrado diferente da função?"
           },
           {
-            "answer": "Explique o cargo, as tarefas executadas e o contexto em que cada responsabilidade aparecia.",
-            "question": "Como falar disso em entrevista?"
+            "answer": "Informe o tipo de serviço, o perfil de clientes ou público atendido, as tarefas práticas e o período aproximado. O trabalho informal ganha valor quando apresentado com clareza e honestidade.",
+            "question": "Como falar de uma experiência informal ou autônoma no currículo?"
+          },
+          {
+            "answer": "Não. Priorize as atribuições mais recentes e que tenham conexão com a vaga desejada. Em cargos longos, selecione entre 3 e 5 tópicos que resumam suas principais responsabilidades.",
+            "question": "Devo colocar todas as atividades que já fiz na empresa?"
+          },
+          {
+            "answer": "Apresente o contexto em que atuava, a rotina de trabalho e os resultados alcançados com exemplos práticos. Mantenha a coerência entre o que está no currículo e o que você relata verbalmente.",
+            "question": "Como explicar essas atividades durante a entrevista?"
           }
         ],
         "sources": [
@@ -1671,6 +1679,12 @@ export const BLOG_ARTICLES = [
             "publisher": "Indeed Brasil",
             "title": "Experiência profissional no currículo",
             "url": "https://br.indeed.com/conselho-de-carreira/curriculos-cartas-apresentacao/curriculo-auxiliar-administrativo"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Classificação Brasileira de Ocupações (CBO)",
+            "url": "https://cbo.mte.gov.br/"
           }
         ]
       }
@@ -2186,7 +2200,7 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp"
         ],
         "publishedAt": "2026-11-10T20:00:20.509Z",
-        "updatedAt": "2026-11-18T20:23:44.904Z",
+        "updatedAt": "2026-11-19T11:56:41.461Z",
         "readingTime": "9 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "Não, a foto no currículo não é obrigatória no Brasil e a regra geral é omiti-la. A legislação trabalhista e o Estatuto da Pessoa Idosa vetam exigências discriminatórias de aparência e idade, enquanto a LGPD orienta a compartilhar apenas dados essenciais. As exceções acontecem apenas quando o anúncio da vaga solicitar a imagem de forma explícita ou em ocupações onde a aparência pública é central (como eventos e artes), situação em que se deve utilizar retrato sóbrio estilo 3x4 com fundo neutro.",
@@ -2243,6 +2257,13 @@ export const BLOG_ARTICLES = [
             "publisher": "Presidência da República (Planalto)",
             "title": "Lei nº 13.709/2018 (Lei Geral de Proteção de Dados - LGPD) - Artigo 6º sobre Princípio da Necessidade",
             "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "isPrimary": true,
+            "publisher": "Gupy Carreiras",
+            "title": "Manual do Candidato e Boas Práticas para Preenchimento de Currículo",
+            "url": "https://conteudos.gupy.io/hubfs/Ebook_Manual_completo_para_conquistar_a_vaga_dos_sonhos_2.pdf"
           }
         ]
       }
@@ -2386,8 +2407,8 @@ export const BLOG_ARTICLES = [
         "slug": "como-passar-na-gupy-dicas-curriculo",
         "primaryTopicId": "gupy",
         "status": "published",
-        "title": "Como Passar na Gupy: 5 Dicas para Aumentar sua Aderência",
-        "seoTitle": "Como Passar na Gupy: 5 Dicas para Aumentar sua Aderência",
+        "title": "Como Funciona a Gupy: 5 Dicas para Melhorar a Aderência do Currículo",
+        "seoTitle": "Como Funciona a Gupy: 5 Dicas para Melhorar a Aderência do Currículo",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQAAkABUB8JZQAAoifi3gAAP5oQbamBxlFA8x4RlxZrWlABCcB0ajsQ51keE6W4wOWbH9mUsQKkcjOObW9SM0XVS8eIuQN0EWQiWujgAA=",
@@ -2398,7 +2419,7 @@ export const BLOG_ARTICLES = [
           "provider": "Acervo Técnico Applin",
           "sourcePageUrl": "https://applin.com.br/politica-editorial"
         },
-        "description": "Entenda como a Gupy ordena perfis, como melhorar compatibilidade com a vaga sem burlar o sistema e como preparar currículo e cadastro com palavras-chave reais.",
+        "description": "Entenda como a Gupy avalia a compatibilidade de currículos com a vaga. Veja 5 dicas práticas para melhorar sua candidatura sem truques milagrosos.",
         "excerpt": "Dicas práticas para melhorar a leitura do currículo e o preenchimento do perfil na Gupy sem promessas falsas de aprovação automática.",
         "category": "Gupy & Plataformas",
         "cluster": "plataformas-recrutamento",
@@ -2422,10 +2443,10 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-16T18:42:38.689Z",
+        "updatedAt": "2026-11-19T13:48:45.632Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "Para melhorar sua compatibilidade com a vaga na Gupy, mantenha o perfil completo, use o mesmo idioma da vaga, descreva experiências com ferramentas e resultados, prefira estrutura simples e revise o arquivo importado. A Gupy organiza perfis por compatibilidade, mas a decisão final continua com pessoas recrutadoras.",
+        "heroAnswer": "A Gupy funciona ranqueando perfis por afinidade com os critérios da vaga cadastrados pela empresa contratante. Para melhorar sua aderência de forma honesta, preencha todos os campos do formulário, descreva experiências usando as ferramentas e termos usuais da sua função e anexe um currículo em formato limpo. A decisão de convocar para entrevista é sempre tomada pela equipe de recrutamento.",
         "tags": [
           "como passar na gupy",
           "gupy curriculo",
@@ -2449,16 +2470,17 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-07-24",
-            "publisher": "Gupy",
-            "title": "Como funciona a ordenação da Gupy",
-            "url": "https://www.gupy.io/blog-do-emprego/como-funciona-a-ordenacao-da-gupy"
+            "accessedAt": "2026-11-19",
+            "isPrimary": true,
+            "publisher": "Gupy Blog",
+            "title": "Como Funciona a Ordenação de Candidatos e Inteligência Artificial Gaia",
+            "url": "https://www.gupy.io/blog"
           },
           {
-            "accessedAt": "2026-07-24",
+            "accessedAt": "2026-11-19",
             "publisher": "Gupy",
-            "title": "Veja dicas e boas práticas para o seu currículo na Gupy",
-            "url": "https://www.gupy.io/blog-do-emprego/boas-praticas-curriculo-gupy"
+            "title": "Central de Suporte ao Candidato — Dicas e Boas Práticas de Currículo",
+            "url": "https://suporte-candidatos.gupy.io/"
           }
         ]
       }
@@ -2483,7 +2505,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:%E1%83%97%E1%83%90%E1%83%9B%E1%83%90%E1%83%96_%E1%83%AE%E1%83%9B%E1%83%94%E1%83%9A%E1%83%98%E1%83%AB%E1%83%94.jpg"
         },
-        "description": "Aprenda como resumir 20 ou 30 anos de experiência no currículo com matriz de relevância, exemplos editáveis, carreira antiga agrupada e foco na vaga.",
+        "description": "Saiba como resumir 15, 20 ou 30 anos de experiência no currículo em até 2 páginas. Veja como agrupar cargos antigos e destacar o que realmente importa.",
         "excerpt": "Um método prático para reduzir currículo longo sem perder evidências importantes, sem inventar resultados e sem repetir toda a carreira.",
         "category": "Profissionais 50+",
         "cluster": "profissionais-50-plus",
@@ -2510,7 +2532,7 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-06T18:57:19.726Z",
+        "updatedAt": "2026-11-19T12:59:13.698Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para resumir muita experiência no currículo, escolha primeiro a vaga-alvo, detalhe os cargos recentes e mais relevantes, agrupe experiências antigas e corte atividades repetidas. O currículo deve mostrar progressão e evidências verdadeiras, sem transformar 20 ou 30 anos de carreira em uma lista cronológica interminável.",
@@ -2593,6 +2615,12 @@ export const BLOG_ARTICLES = [
             "publisher": "Harvard Law School - OPIA",
             "title": "Action Verbs for Resumes",
             "url": "https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/action-verbs/"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Carteira de Trabalho Digital e Histórico Profissional",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
           }
         ]
       }
@@ -2883,8 +2911,8 @@ export const BLOG_ARTICLES = [
         "slug": "curriculo-para-recepcionista",
         "primaryTopicId": "curriculo-recepcionista",
         "status": "published",
-        "title": "Currículo para Recepcionista: Modelo Pronto em 5 Passos",
-        "seoTitle": "Currículo para Recepcionista: Modelo Pronto em 5 Passos",
+        "title": "Currículo para Recepcionista: Modelos Prontos por Área e 5 Passos",
+        "seoTitle": "Currículo para Recepcionista: Modelos Prontos por Área e 5 Passos",
         "type": "article",
         "media": {
           "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAQCdASoQAAkABUB8JagCsABf5EgA/utYd6XO9GlsyPMsp5QGYvC9mtoe4lbwwrkXAiKO8f/fMDpQLN3UlZw9Q4aHTp49KcEtAAAA",
@@ -2895,7 +2923,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Reception,_front_desk_1_-_Paris_Opera_Cadet_Hotel.jpg"
         },
-        "description": "Adapte o currículo de recepcionista para clínica, hotel, condomínio ou escritório usando canais, agenda, cadastro e sistemas reais.",
+        "description": "Veja como fazer um currículo de recepcionista com modelos prontos para clínica, hotel e escritório. Destaque rotinas de agenda, atendimento e sistemas.",
         "excerpt": "Adapte experiência de recepção para clínica, hotel, condomínio ou escritório.",
         "category": "Profissões e ofícios",
         "cluster": "profissoes-oficios",
@@ -2924,7 +2952,7 @@ export const BLOG_ARTICLES = [
           "general-services-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-16T18:42:36.676Z",
+        "updatedAt": "2026-11-19T12:58:58.493Z",
         "readingTime": "6 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo de recepcionista fica mais claro quando mostra o contexto da recepção e os canais usados na rotina. Informe atendimento presencial, telefone ou WhatsApp, agenda, cadastro, documentos, sistemas, caixa e idiomas somente quando essas tarefas fizeram parte da sua experiência.",
@@ -2961,6 +2989,12 @@ export const BLOG_ARTICLES = [
             "publisher": "Harvard FAS Career Services",
             "title": "Create a Strong Resume",
             "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
+          },
+          {
+            "accessedAt": "2026-11-19",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Classificação Brasileira de Ocupações (CBO 4221 — Recepcionistas)",
+            "url": "https://cbo.mte.gov.br/"
           }
         ]
       }
@@ -3624,10 +3658,11 @@ export const BLOG_ARTICLES = [
         "slug": "transicao-de-carreira-aos-40-anos-passo-a-passo",
         "primaryTopicId": "transicao-de-carreira-aos-40-anos-passo-a-passo",
         "status": "published",
-        "title": "Transição de Carreira aos 40 Anos: 7 Passos e Modelo Pronto",
-        "seoTitle": "Transição de Carreira aos 40 Anos: 7 Passos e Modelo Pronto",
+        "title": "Transição de Carreira aos 40 Anos: Guia Prático em 7 Passos",
+        "seoTitle": "Transição de Carreira aos 40 Anos: Guia Prático em 7 Passos",
         "type": "article",
         "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
           "coverAlt": "Profissional madura em mesa de reunião planejando novos projetos e transição estratégica de carreira executiva",
           "coverHorizontal": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-horizontal.webp",
           "coverSquare": "https://cdn.applin.com.br/blog/articles/transicao-de-carreira-aos-40-anos-passo-a-passo/cover-square.webp",
@@ -3635,7 +3670,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Secretaria_de_Comunica%C3%A7%C3%A3o_Social_do_Senado_Federal_(Secom)_(52651265283).jpg"
         },
-        "description": "Passo a passo para transição de carreira aos 40 anos: diagnóstico, currículo para ATS, prazos e modelos prontos. Comece sua transição hoje.",
+        "description": "Planeje sua mudança de profissão após os 40 anos com segurança: diagnóstico de habilidades, reserva financeira, qualificação e como valorizar sua experiência.",
         "excerpt": "Método em 7 passos para mudar de área aos 40 anos com currículo otimizado para ATS e prazos reais.",
         "category": "Carreira & Nichos",
         "cluster": "carreira",
@@ -3664,10 +3699,10 @@ export const BLOG_ARTICLES = [
           "self-employed-resume"
         ],
         "publishedAt": "2026-10-01T03:00:16.497+00:00",
-        "updatedAt": "2026-11-16T18:42:36.122Z",
+        "updatedAt": "2026-11-19T13:08:37.446Z",
         "readingTime": "9 min",
         "authorName": "Genildo Burgos",
-        "heroAnswer": "A transição de carreira aos 40 anos funciona em 7 passos: diagnóstico de habilidades transferíveis, validação de mercado, planejamento financeiro de 6 a 12 meses, requalificação direcionada, currículo otimizado para ATS (Gupy, Kenoby, Catho), rede de contatos profissionais estratégico no LinkedIn e candidatura em vagas-ponte. O segredo é migrar competências, não começar do zero.",
+        "heroAnswer": "A transição de carreira aos 40 anos é mais segura quando planejada em etapas: identificar suas habilidades mais fortes, pesquisar a realidade da nova área, organizar uma reserva financeira de suporte, buscar qualificação prática e adaptar seu currículo destacando as competências que você transfere da sua profissão anterior.",
         "tags": [
           "transição de carreira",
           "carreira 40+",
@@ -3688,7 +3723,7 @@ export const BLOG_ARTICLES = [
             "question": "É tarde para fazer transição de carreira aos 40 anos?"
           },
           {
-            "answer": "Use um currículo funcional-híbrido: no topo, um resumo de 4 linhas conectando sua experiência à nova área; depois, um bloco de competências com as palavras-chave exatas do anúncio (ex: 'Power BI', 'Scrum', 'LGPD'); e só então o histórico profissional com linhas de experiência de resultado. Ferramentas como Gupy, Kenoby e Catho fazem leitura automática por palavra-chave, então evite gráficos, tabelas e colunas duplas que quebram a leitura do robô.",
+            "answer": "Use um formato linear em coluna única: no topo, um Objetivo Profissional e um Resumo conectando sua experiência à nova área; em seguida, destaque as principais competências e ferramentas práticas alinhadas aos anúncios da profissão; e depois liste seu histórico profissional com foco em responsabilidades reais. Evite diagramações complexas que dividem o texto em colunas paralelas e prefira um documento em PDF limpo e legível.",
             "question": "Como adaptar o currículo para transição de carreira e passar no ATS?"
           },
           {
@@ -3702,32 +3737,17 @@ export const BLOG_ARTICLES = [
         ],
         "sources": [
           {
-            "accessedAt": "2026-09-27",
+            "accessedAt": "2026-11-19",
             "isPrimary": true,
-            "publisher": "Governo Federal",
-            "title": "Ministério do Trabalho e Emprego - Estatísticas e Normas Trabalhistas",
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Ministério do Trabalho e Emprego — Mercado de Trabalho e Qualificação Profissional",
             "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
           },
           {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Gupy",
-            "title": "Gupy - Como funciona a triagem de currículos por ATS",
-            "url": "https://www.gupy.io/blog"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "LinkedIn",
-            "title": "LinkedIn - Tendências de contratação e habilidades 40+",
-            "url": "https://www.linkedin.com/pulse/"
-          },
-          {
-            "accessedAt": "2026-09-27",
-            "isPrimary": false,
-            "publisher": "Catho",
-            "title": "Catho - Guia de recolocação profissional para candidatos 40+",
-            "url": "https://www.catho.com.br/carreira-sucesso/"
+            "accessedAt": "2026-11-19",
+            "publisher": "Presidência da República / Casa Civil",
+            "title": "Estatuto da Pessoa Idosa e Lei 9.029/95 — Proteção contra Discriminação por Idade no Trabalho",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l9029.htm"
           }
         ]
       }

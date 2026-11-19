@@ -141,7 +141,7 @@ function createGoneResponse(): NextResponse {
   });
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
 
   // 1. Rotas residuais em outros idiomas (/en/* e /es/*)
@@ -170,6 +170,9 @@ export function middleware(request: NextRequest) {
 
   return NextResponse.next();
 }
+
+export { proxy as middleware };
+export default proxy;
 
 export const config = {
   matcher: [

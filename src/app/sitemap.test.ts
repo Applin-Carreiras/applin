@@ -299,7 +299,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
   });
 
   it("excludes all 28 pruned anti-persona articles from the sitemap (Issue #147)", async () => {
-    const { PRUNED_ARTICLE_SLUGS } = await import("@/middleware");
+    const { PRUNED_ARTICLE_SLUGS } = await import("@/proxy");
     const entries = await sitemap();
     const sitemapUrls = new Set(entries.map((e) => e.url));
 

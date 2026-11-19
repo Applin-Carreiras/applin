@@ -32,11 +32,10 @@ describe("WCAG 2.2 AA Accessibility & Structural Integrity", () => {
     expect(authorCard).toContain('<p className="text-base font-semibold">');
   });
 
-  it("enforces proper heading hierarchy in EditorialHubsSection (h2 for section, h3 for hub cards)", () => {
-    const hubsSection = fs.readFileSync(path.resolve(__dirname, "../components/landing/EditorialHubsSection.tsx"), "utf8");
-    expect(hubsSection).not.toContain("<h1");
-    expect(hubsSection).toContain("<h2");
-    expect(hubsSection).toContain("<h3");
+  it("enforces proper heading hierarchy in EditorialClusterSection (h2 for section)", () => {
+    const clusterSection = fs.readFileSync(path.resolve(__dirname, "../components/editorial/EditorialClusterSection.tsx"), "utf8");
+    expect(clusterSection).not.toContain("<h1");
+    expect(clusterSection).toContain("<h2");
   });
 
   it("does not contain commercial 'Ver serviços' CTA buttons in RootHeader", () => {

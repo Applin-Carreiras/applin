@@ -9,7 +9,7 @@ O Applin passou por um pivot estratégico definitivo de consolidação como **Po
 - **O que o Applin NÃO É (Estritamente Proibido Reintroduzir):**
   - **Zero Checkout & Pagamentos:** O portal NÃO comercializa serviços de revisão ou elaboração de currículos. É terminantemente proibido reintroduzir integrações com Mercado Pago, Stripe, PIX, webhooks de pedidos ou telas de checkout/retorno.
   - **Zero Formulários de Upload:** Não existem formulários de envio ou upload de currículos para IA de extração (`createPublicResume`, `ServicesCatalogFlow`, etc.).
-  - **Zero Painel de Drafts & Escopo Estrito de Middleware:** A rota de rascunhos `/drafts` permanece permanentemente descontinuada. A esteira editorial opera 100% via AWS SDK e scripts CLI (`npm run blog:publish`, `npm run blog:upload-cover`, `npm run blog:list`). O arquivo `src/middleware.ts` opera exclusivamente para retorno acelerado de HTTP 410 Gone no Edge para URLs podadas (`PRUNED_ARTICLE_SLUGS`). Proibido reintroduzir rotas de UI interna para drafts ou regras de autenticação no middleware.
+  - **Zero Painel de Drafts & Escopo Estrito de Proxy/Edge:** A rota de rascunhos `/drafts` permanece permanentemente descontinuada. A esteira editorial opera 100% via AWS SDK e scripts CLI (`npm run blog:publish`, `npm run blog:upload-cover`, `npm run blog:list`). O arquivo `src/proxy.ts` opera exclusivamente para retorno acelerado de HTTP 410 Gone no Edge para URLs podadas (`PRUNED_ARTICLE_SLUGS`). Proibido reintroduzir rotas de UI interna para drafts ou regras de autenticação no proxy.
   - **Zero Botões Comerciais de WhatsApp:** Proibido reintroduzir botões flutuantes ou links de cabeçalho do tipo "Falar no WhatsApp" ou "Contratar pelo WhatsApp". O botão flutuante (`FloatingAction.tsx`) opera exclusivamente como rolagem suave "Voltar ao topo".
   - **Zero Dependências Pesadas de UI:** O portal não utiliza `react-slick`, `slick-carousel` ou `@radix-ui/react-accordion`. Carrosséis usam CSS Tailwind nativo (`overflow-x-auto snap-x`) e FAQs usam `<details>` e `<summary>` HTML nativos (Server Components puros).
   - **Zero Preços em Schema.org:** Proibido reintroduzir nós de `SoftwareApplication` com `AggregateOffer` ou campos de preços. Toda a marcação estruturada reflete entidades editoriais (`WebPage`, `WebSite`, `Organization`, `BlogPosting`, `NewsArticle`).
@@ -87,9 +87,8 @@ O Applin possui uma arquitetura de autenticação sem senhas (passwordless) dese
 - **Zero Anonymous Storage & Artigos Salvos:**
   - A rota `/salvos` e o botão de salvar artigos exigem autenticação ativa.
   - Artigos salvos sincronizam com o DynamoDB (`USER#<userId>`, `SAVED#<slug>`). Se o usuário não estiver logado, o clique no bookmark abre o `AuthModal` contextualmente.
-- **Gerenciamento de Perfil & Aviso de Carreira Regional:**
+- **Gerenciamento de Perfil:**
   - O perfil do leitor armazena Nome, Estado (`state`) e Cidade (`city`) em `GET/PUT /api/user/profile`.
-  - O componente `RegionalCareerNotice.tsx` cruza o estado do leitor com dados do mercado de trabalho local e CBO/MTE.
   - Edição de perfil via `ProfileEditModal.tsx` acessível pelo menu do usuário no cabeçalho (`UserMenuButton.tsx`).
 
 ## UGC Comments & Engagement SEO
@@ -149,10 +148,8 @@ src/app/sitemap.ts               sitemap generation (Google Images enriched)
 src/components/
   blog/BlogBreadcrumb.tsx        visual breadcrumb
   blog/BlogArticleLayout.tsx     article layout (consolidates Content and Sources)
-  editorial/                     ArticleCard, MinimalistArticleCarousel, ThemeSection,
-                                 RecentPublicationsSection, SearchOverlay, ...
-  landing/                       EditorialClosingSection (with native HTML FAQ),
-                                 EditorialHeroFaixa, EditorialHubsSection, StartHereSection
+  editorial/                     ArticleCard, EditorialClusterSection, HomeEditorialHero,
+                                 MostReadArticlesSection, MostRecentArticlesSection, SearchOverlay, ...
   seo/StructuredData.tsx         ALL JSON-LD builders (WebSite, WebPage, Organization, Article)
   layout/RootHeader.tsx          unified editorial header with search and BlogMegaMenu
   layout/Footer.tsx              editorial footer with categories and transparency note
