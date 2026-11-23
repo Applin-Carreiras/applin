@@ -459,4 +459,15 @@ call_mcp_tool(
 2. **Rage Clicks:** Identifica frustração em botões de "Copiar Modelo" ou links externos. Avalie tempo de resposta e feedback visual instantâneo.
 3. **Scroll Depth < 40% em Artigos Longos:** Sinal de que a Hero Answer ou introdução está prolixa. Aplicar corte editorial e adiantar o sumário navegável.
 
+---
+
+## 8. Indexação Independente & GEO no Brave Search
+
+Para distribuição além dos motores tradicionais (Google/Bing) e para alimentar respostas em tempo real de assistentes de IA (a **Anthropic / Claude API** e outros agentes utilizam o Brave Search como motor de busca primário):
+
+* **Crawler Oficial:** `Bravebot` possui autorização irrestrita explícita em `src/app/robots.ts`.
+* **Guia Operacional & Submissão Direta:** Consulte o playbook completo em [brave-search-submission.md](references/brave-search-submission.md).
+* **Automação via Playwright MCP:** Novos artigos publicados ou atualizações de grande impacto podem ser submetidos diretamente em `https://search.brave.com/submit-url` via Playwright MCP (`browser_run_code_unsafe` / `browser_fill_form`) para indexação sem fricção.
+
+
 
