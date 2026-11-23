@@ -35,17 +35,21 @@ Diretrizes obrigatórias de SEO técnico para o portal editorial Applin (`https:
 
 ## 3. Dados Estruturados Schema.org (JSON-LD)
 
-Centralizados em `src/components/seo/StructuredData.tsx`. O Applin opera estritamente sob entidades editoriais:
+Centralizados em `src/components/seo/StructuredData.tsx`. O Applin opera estritamente sob entidades editoriais e indexação ontológica internacional (Entity-First SEO & GEO):
 
 1. **`WebSite` e `Organization`:**
    * Grafo canônico com IDs estáveis (`#website` e `#organization`).
    * `SearchAction` apontando para a rota de busca indexável `/busca?q={search_term_string}`.
+   * **Entidade no Wikidata:** Conectado ao item oficial **`Q142264642`** (`https://www.wikidata.org/wiki/Q142264642`).
+   * **Distribuição Multicanal (`sameAs`):** Wikidata, YouTube (`@ApplinCarreiras`), YouTube Music, Spotify (*Applin Lê*), Amazon Music Podcast, Instagram, LinkedIn e Facebook.
+   * **Nó `founder` (`Person`):** Conecta o perfil do fundador (`Genildo Burgos`) com suas publicações e perfis externos de autoridade (Medium, Substack, X, Jusbrasil, LinkedIn, GitHub e Grupo TopRH).
 2. **`WebPage` / `CollectionPage`:**
    * Home e hubs utilizam grafos de entidades editoriais (`WebPage`, `CollectionPage`).
    * **PROIBIDO:** Nós de `SoftwareApplication` e `AggregateOffer` (descontinuados no pivot editorial).
 3. **`BlogPosting` e `NewsArticle`:**
-   * Inclusão de `author` (`Person`), `reviewedBy` (E-E-A-T), `publisher` (`Organization`), `image` (array de capas WebP CDN), `isAccessibleForFree: true`.
-   * Nós complementares automáticos: `HowTo` (quando o artigo possui passos sequenciais ou checklist) e `FAQPage` (quando possui FAQ estruturada).
+   * Inclusão de `author` (`Person`), `publisher` (`Organization`), `image` (array de capas WebP CDN), `isAccessibleForFree: true`.
+   * **Entity-First Indexing & GEO (`about`):** O nó `about` é resolvido automaticamente pelo motor taxonômico `src/lib/seo/wikidataTaxonomy.ts`, vinculando tags para entidades globais do Wikidata via `sameAs` (ex: Currículo `Q186649`, ATS `Q738983`, CLT `Q4886861`, Porteiro `Q1414436`, CNH `Q1108253`, etc.).
+   * Nós complementares automáticos: `HowTo` (quando o artigo possui passos sequenciais ou checklist), `FAQPage` (quando possui FAQ estruturada) e `VideoObject` (quando possui vídeo do ecossistema *Applin Lê* via `src/lib/editorial/applinLeVideos.ts`).
 4. **`BreadcrumbList`:**
    * Trilha unificada com paridade 1:1 com o breadcrumb visual: Início &rarr; Hub temático &rarr; Título do Artigo.
 5. **`Comment` (UGC & Interação de Leitores):**

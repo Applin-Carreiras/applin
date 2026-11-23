@@ -549,6 +549,25 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(articleNode?.comment).toBeUndefined();
       expect(articleNode?.interactionStatistic).toBeUndefined();
     });
+
+    it("enriches about nodes with Wikidata sameAs ontology links for recognized tags", () => {
+      const result = buildBlogPostingStructuredData(basePost);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+      const blogPosting = graph.find((n) => n["@type"] === "BlogPosting") as Record<string, unknown> | undefined;
+
+      expect(blogPosting).toBeDefined();
+      const aboutList = blogPosting?.about as Array<{ "@type": string; name: string; sameAs?: string }> | undefined;
+      expect(aboutList).toBeDefined();
+      expect(aboutList?.length).toBe(basePost.tags.length);
+
+      const cvItem = aboutList?.find((item) => item.name === "currículo");
+      expect(cvItem).toBeDefined();
+      expect(cvItem?.sameAs).toBe("https://www.wikidata.org/wiki/Q186649");
+
+      const careerItem = aboutList?.find((item) => item.name === "carreira");
+      expect(careerItem).toBeDefined();
+      expect(careerItem?.sameAs).toBe("https://www.wikidata.org/wiki/Q28640");
+    });
   });
 
   describe("VideoObject (Applin Lê - Audiovisual Flywheel)", () => {

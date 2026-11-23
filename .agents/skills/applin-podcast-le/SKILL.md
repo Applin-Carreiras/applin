@@ -88,18 +88,21 @@ A esteira de distribuição é centralizada em um **Feed RSS Universal** aliment
 * **Painel Central de Gestão:** Spotify for Creators (antigo Anchor). É nele que são feitos os uploads dos áudios masters, títulos, descrições ricas, tags e timestamps de capítulos.
 
 ### 2.2 Plataformas Integradas & Status
-1. **Amazon Music & Alexa:**
+1. **Spotify:**
+   - **Status:** **ATIVO** (distribuição nativa com suporte a capítulos e transcrição automática).
+   - **URL Oficial:** `https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR`
+2. **Amazon Music & Alexa:**
    - **Status:** **ATIVO** (aprovado via Amazon Music for Podcasters).
+   - **URL Oficial:** `https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego`
    - **Integração por Voz:** Disponível no ecossistema Amazon Echo. Ouvintes podem acionar diretamente via comando de voz:
      > *"Alexa, tocar o podcast Applin Lê no Amazon Music."*
-2. **Spotify:**
-   - **Status:** **ATIVO** (distribuição nativa com suporte a capítulos e transcrição automática).
-3. **Apple Podcasts:**
+3. **YouTube Music & YouTube Podcasts:**
+   - **Status:** **ATIVO**
+   - **URL Oficial:** `https://music.youtube.com/@ApplinCarreiras` (e canal `https://www.youtube.com/@ApplinCarreiras`)
+4. **Apple Podcasts:**
    - **Status:** **ATIVO** (distribuição via Apple Podcasts Connect e RSS mirror).
-4. **Deezer:**
+5. **Deezer:**
    - **Status:** **ATIVO** (indexação automática via RSS).
-5. **YouTube Podcasts:**
-   - Playlist oficial no formato 16:9 configurada no canal `@applin`, sincronizada via ingestão de RSS ou audiograma em vídeo.
 
 ---
 

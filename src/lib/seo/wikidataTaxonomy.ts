@@ -1,0 +1,129 @@
+export interface WikidataEntityRef {
+  readonly qid: string;
+  readonly name: string;
+  readonly url: string;
+}
+
+/**
+ * Mapeamento canônico de tópicos e ocupações para entidades ontológicas do Wikidata.
+ * Padrão Entity-First SEO e Generative Engine Optimization (GEO).
+ */
+export const WIKIDATA_TOPIC_TAXONOMY: Readonly<Record<string, WikidataEntityRef>> = {
+  // Fundamentos de Currículo e ATS
+  "curriculo": { qid: "Q186649", name: "Curriculum vitae", url: "https://www.wikidata.org/wiki/Q186649" },
+  "curriculo-ats": { qid: "Q738983", name: "Applicant Tracking System", url: "https://www.wikidata.org/wiki/Q738983" },
+  "ats": { qid: "Q738983", name: "Applicant Tracking System", url: "https://www.wikidata.org/wiki/Q738983" },
+  "ats-fundamentos": { qid: "Q738983", name: "Applicant Tracking System", url: "https://www.wikidata.org/wiki/Q738983" },
+  "formatacao-ats": { qid: "Q738983", name: "Applicant Tracking System", url: "https://www.wikidata.org/wiki/Q738983" },
+  "formatacao-curriculo": { qid: "Q186649", name: "Curriculum vitae", url: "https://www.wikidata.org/wiki/Q186649" },
+  "modelo-de-curriculo": { qid: "Q186649", name: "Curriculum vitae", url: "https://www.wikidata.org/wiki/Q186649" },
+
+  // Processo Seletivo e Entrevistas
+  "entrevista-de-emprego": { qid: "Q149999", name: "Entrevista de emprego", url: "https://www.wikidata.org/wiki/Q149999" },
+  "entrevista": { qid: "Q149999", name: "Entrevista de emprego", url: "https://www.wikidata.org/wiki/Q149999" },
+  "processo-seletivo": { qid: "Q724395", name: "Recrutamento e seleção", url: "https://www.wikidata.org/wiki/Q724395" },
+  "processos-seletivos": { qid: "Q724395", name: "Recrutamento e seleção", url: "https://www.wikidata.org/wiki/Q724395" },
+  "metodo-star": { qid: "Q7600867", name: "Técnica STAR de entrevista", url: "https://www.wikidata.org/wiki/Q7600867" },
+
+  // Carreira, Mercado e Empregabilidade
+  "carreira": { qid: "Q28640", name: "Carreira profissional", url: "https://www.wikidata.org/wiki/Q28640" },
+  "transicao-de-carreira": { qid: "Q28640", name: "Transição de carreira", url: "https://www.wikidata.org/wiki/Q28640" },
+  "mercado-de-trabalho": { qid: "Q650462", name: "Mercado de trabalho e emprego", url: "https://www.wikidata.org/wiki/Q650462" },
+  "emprego": { qid: "Q650462", name: "Emprego", url: "https://www.wikidata.org/wiki/Q650462" },
+  "recolocacao-profissional": { qid: "Q650462", name: "Recolocação profissional", url: "https://www.wikidata.org/wiki/Q650462" },
+  "trabalho-autonomo": { qid: "Q611606", name: "Trabalho autônomo", url: "https://www.wikidata.org/wiki/Q611606" },
+  "prestador-de-servico": { qid: "Q611606", name: "Prestador de serviço autônomo", url: "https://www.wikidata.org/wiki/Q611606" },
+
+  // Legislação, Normas e Órgãos Oficiais (Brasil)
+  "clt": { qid: "Q4886861", name: "Consolidação das Leis do Trabalho", url: "https://www.wikidata.org/wiki/Q4886861" },
+  "direitos-trabalhistas": { qid: "Q29485", name: "Direito do trabalho", url: "https://www.wikidata.org/wiki/Q29485" },
+  "mte": { qid: "Q10330366", name: "Ministério do Trabalho e Emprego", url: "https://www.wikidata.org/wiki/Q10330366" },
+  "cnh": { qid: "Q1108253", name: "Carteira Nacional de Habilitação", url: "https://www.wikidata.org/wiki/Q1108253" },
+  "mei": { qid: "Q20059522", name: "Microempreendedor Individual", url: "https://www.wikidata.org/wiki/Q20059522" },
+  "nr-10": { qid: "Q10337837", name: "Norma Regulamentadora 10", url: "https://www.wikidata.org/wiki/Q10337837" },
+
+  // Tecnologia e Plataformas
+  "inteligencia-artificial": { qid: "Q11660", name: "Inteligência artificial", url: "https://www.wikidata.org/wiki/Q11660" },
+  "whatsapp": { qid: "Q28913988", name: "WhatsApp", url: "https://www.wikidata.org/wiki/Q28913988" },
+  "linkedin": { qid: "Q213660", name: "LinkedIn", url: "https://www.wikidata.org/wiki/Q213660" },
+
+  // Ocupações e Ofícios Essenciais (CBO / Profissões)
+  "porteiro": { qid: "Q1414436", name: "Porteiro", url: "https://www.wikidata.org/wiki/Q1414436" },
+  "controlador-de-acesso": { qid: "Q1414436", name: "Controlador de acesso", url: "https://www.wikidata.org/wiki/Q1414436" },
+  "motorista": { qid: "Q214151", name: "Motorista", url: "https://www.wikidata.org/wiki/Q214151" },
+  "eletricista": { qid: "Q165030", name: "Eletricista", url: "https://www.wikidata.org/wiki/Q165030" },
+  "recepcionista": { qid: "Q154944", name: "Recepcionista", url: "https://www.wikidata.org/wiki/Q154944" },
+  "cuidador": { qid: "Q1036034", name: "Cuidador de pessoas", url: "https://www.wikidata.org/wiki/Q1036034" },
+  "auxiliar-de-limpeza": { qid: "Q1325780", name: "Auxiliar de limpeza", url: "https://www.wikidata.org/wiki/Q1325780" },
+  "servicos-gerais": { qid: "Q1325780", name: "Trabalhador de serviços gerais", url: "https://www.wikidata.org/wiki/Q1325780" },
+  "administracao": { qid: "Q188451", name: "Administração e serviços de escritório", url: "https://www.wikidata.org/wiki/Q188451" },
+  "auxiliar-administrativo": { qid: "Q188451", name: "Auxiliar administrativo", url: "https://www.wikidata.org/wiki/Q188451" },
+  "operador-de-caixa": { qid: "Q15975416", name: "Operador de caixa", url: "https://www.wikidata.org/wiki/Q15975416" },
+  "mecanico": { qid: "Q327047", name: "Mecânico de manutenção", url: "https://www.wikidata.org/wiki/Q327047" },
+  "supermercado": { qid: "Q180406", name: "Supermercado", url: "https://www.wikidata.org/wiki/Q180406" },
+};
+
+/**
+ * Normaliza qualquer string de tag para formato slug padronizado.
+ */
+function toSlug(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * Resolve entidade do Wikidata correspondente a uma tag ou termo livre.
+ * Prioriza correspondência exata de slug e, secundariamente, identifica
+ * ocupações ou conceitos centrais contidos na expressão composta.
+ */
+export function resolveWikidataEntity(tag: string): WikidataEntityRef | undefined {
+  if (!tag) return undefined;
+  const slug = toSlug(tag);
+  if (!slug) return undefined;
+
+  // 1. Correspondência exata
+  if (WIKIDATA_TOPIC_TAXONOMY[slug]) {
+    return WIKIDATA_TOPIC_TAXONOMY[slug];
+  }
+
+  // 2. Correspondência para termos ocupacionais ou conceitos específicos contidos no slug
+  // Ex: "currículo para porteiro" -> porteiro (Q1414436)
+  const prioritizedOccupationalKeys = [
+    "porteiro",
+    "controlador-de-acesso",
+    "motorista",
+    "eletricista",
+    "recepcionista",
+    "cuidador",
+    "auxiliar-de-limpeza",
+    "servicos-gerais",
+    "operador-de-caixa",
+    "auxiliar-administrativo",
+    "mecanico",
+    "clt",
+    "mte",
+    "cnh",
+    "mei",
+    "nr-10",
+    "whatsapp",
+    "linkedin",
+    "inteligencia-artificial",
+    "metodo-star",
+    "ats",
+    "entrevista",
+    "curriculo",
+  ];
+
+  for (const key of prioritizedOccupationalKeys) {
+    if (slug === key || slug.startsWith(`${key}-`) || slug.endsWith(`-${key}`) || slug.includes(`-${key}-`)) {
+      return WIKIDATA_TOPIC_TAXONOMY[key];
+    }
+  }
+
+  return undefined;
+}

@@ -2,6 +2,7 @@ import type { BlogPost } from "@/lib/seo/blog";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
+import { resolveWikidataEntity } from "@/lib/seo/wikidataTaxonomy";
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 
 const SITE_URL = "https://applin.com.br";
@@ -14,9 +15,13 @@ function toAbsoluteUrl(pathOrUrl?: string): string | undefined {
 }
 
 const applinSocialProfiles = [
+  "https://www.wikidata.org/wiki/Q142264642",
   "https://www.instagram.com/applin.com.br",
   "https://www.linkedin.com/company/applin-com-br",
   "https://www.youtube.com/@ApplinCarreiras",
+  "https://music.youtube.com/@ApplinCarreiras",
+  "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
+  "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
   "https://www.facebook.com/applin.com.br",
 ] as const;
 
@@ -50,6 +55,10 @@ function buildApplinOrganization() {
       sameAs: [
         "https://www.linkedin.com/in/genildo-burgos/",
         "https://github.com/genildoburgos",
+        "https://medium.com/@genildob",
+        "https://substack.com/@genildoburgos",
+        "https://x.com/GenildoBurgos_",
+        "https://gnldburgos925952.jusbrasil.com.br/",
       ],
     },
     logo: { "@type": "ImageObject", url: LOGO_URL },
@@ -474,10 +483,14 @@ export function buildBlogPostingStructuredData(
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
-    about: post.tags.map((tag) => ({
-      "@type": "Thing",
-      name: tag,
-    })),
+    about: post.tags.map((tag) => {
+      const wikiEntity = resolveWikidataEntity(tag);
+      return {
+        "@type": "Thing",
+        name: tag,
+        ...(wikiEntity ? { sameAs: wikiEntity.url } : {}),
+      };
+    }),
   };
 
   if (post.sources && post.sources.length > 0) {

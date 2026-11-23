@@ -64,15 +64,20 @@ flowchart LR
 
 ### 2.2 Marcação Estruturada Schema.org (JSON-LD)
 Toda entidade estruturada deve ser montada via `src/components/seo/StructuredData.tsx` ou helpers em `src/lib/seo/`:
-1. **`Article` (ou `BlogPosting` / `NewsArticle`):**
+1. **`Organization` Canônica & Identidade Ontológica:**
+   * Entidade verificada no Wikidata: **`https://www.wikidata.org/wiki/Q142264642`** (`Q142264642`).
+   * Distribuição multicanal e presenças em `sameAs`: Wikidata, YouTube (`@ApplinCarreiras`), YouTube Music, Spotify (*Applin Lê*), Amazon Music Podcast, Instagram, LinkedIn e Facebook.
+   * `founder` (`Person`): Conectado no `sameAs` com publicações autorais (Medium, Substack, X, Jusbrasil, LinkedIn, GitHub e Grupo TopRH).
+2. **`Article` (ou `BlogPosting` / `NewsArticle`):**
    * Campos obrigatórios: `headline`, `description`, `image` (array de URLs da CDN), `datePublished`, `dateModified`, `author` (objeto `Person` com nome e credenciais E-E-A-T), `publisher` (`Organization`).
-2. **`BreadcrumbList`:**
+   * **Entity-First Indexing & GEO (`about`):** Tags e tópicos são enriquecidos automaticamente pelo resolvedor `src/lib/seo/wikidataTaxonomy.ts`, vinculando cada termo ao seu nó oficial no Wikidata via `sameAs`.
+3. **`BreadcrumbList`:**
    * Renderizado em hubs, artigos e páginas institucionais com posições 1-indexadas e URLs absolutas.
-3. **`FAQPage`:**
+4. **`FAQPage`:**
    * Aplicado em Hubs (`src/lib/editorial/hubFaq.ts`) e artigos longos com seções de perguntas frequentes.
-4. **`Person` (Perfil de Autor):**
+5. **`Person` (Perfil de Autor):**
    * Declarado em `/autor/[author]` com bio, links sociais e ocupação técnica para satisfazer diretrizes E-E-A-T.
-5. **Zero Nós de `SoftwareApplication` / `AggregateOffer`:**
+6. **Zero Nós de `SoftwareApplication` / `AggregateOffer`:**
    * Proibido reintroduzir schemas comerciais ou precificações no portal.
 
 ### 2.3 Protocolo de Mídias e CDN Cloudflare

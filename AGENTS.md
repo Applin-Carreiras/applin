@@ -66,6 +66,11 @@ Applin operates on a **Serverless Headless CMS** architecture:
   - `npm run seo:reindex`: Despacho em lote para IndexNow e purga On-Demand ISR na Vercel das páginas ativas e sitemap.
 - `src/lib/editorial/registry.generated.ts` is a build-time and offline fallback snapshot for when DynamoDB or remote APIs are unreachable.
 - Never write SQL migrations or manual JSON files in the frontend repository for editorial publications.
+- **Entidade Ontológica no Wikidata & SEO Semântico (Entity-First / GEO):**
+  - O portal possui identidade verificada no **Wikidata: `Q142264642`** (`https://www.wikidata.org/wiki/Q142264642`).
+  - O Schema canônico `Organization` (`#organization`) declara o Wikidata e a distribuição multicanal oficial (YouTube, YouTube Music, Spotify *Applin Lê*, Amazon Music, Instagram, LinkedIn e Facebook) em `sameAs`.
+  - O Schema `Person` do fundador (`Genildo Burgos`) conecta no `sameAs` sua autoridade autoral externa (Medium, Substack, X, Jusbrasil, LinkedIn, GitHub e Grupo TopRH).
+  - O módulo `src/lib/seo/wikidataTaxonomy.ts` resolve automaticamente tags e tópicos dos artigos para nós ontológicos mundiais do Wikidata (`about` com `sameAs`), eliminando ambiguidades conceituais para robôs do Google e LLMs (ChatGPT Search, Perplexity e Gemini).
 - **As Skills Estratégicas do Applin (Consulte em `.agents/skills/`):**
   - `applin-editorial-pipeline`: Esteira completa de produção de conteúdo, Notion backlog, geração de imagem, AWS DynamoDB/S3 e publicação.
   - `applin-editorial-briefing`: Padrão e especificação para concepção de esqueletos e briefings editoriais 2.0 no Notion (SEO técnico, fontes oficiais E-E-A-T e escrita humanizada para a persona 45+).
@@ -165,6 +170,7 @@ src/lib/
   editorial/media.ts             media/image proportions
   editorial/registry.generated.ts GENERATED — do not edit (see above)
   seo/blog.ts                    blog metadata builders, author slug helpers
+  seo/wikidataTaxonomy.ts        Wikidata ontology mapping (Entity-First / GEO)
   seo/redirects.ts               permanent 301 redirect map
 scripts/blog-sync.mjs            regenerates the registry
 scripts/validate-blog-articles.mjs blog:validate
