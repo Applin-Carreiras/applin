@@ -35,6 +35,7 @@ describe("Robots.txt Rules (robots.ts)", () => {
       expect.arrayContaining([
         "Googlebot",
         "Bingbot",
+        "Bravebot",
         "OAI-SearchBot",
         "GPTBot",
         "PerplexityBot",
