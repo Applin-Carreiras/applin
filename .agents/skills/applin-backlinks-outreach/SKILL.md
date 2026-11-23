@@ -131,6 +131,20 @@ O Applin não compra backlinks, não utiliza redes de blogs privadas (PBN) e rej
 
 ---
 
+### Pilar 6: Comunidades Técnicas & Cultura de Valor Concreto (TabNews DR 50+)
+* **Conceito & Filosofia (Manifesto Filipe Deschamps):**
+  O **TabNews** (`https://tabnews.com.br`) é o principal hub de tecnologia e desenvolvedores do Brasil, pautado pela regra estrita de *"construir um pedaço de internet mais massa"*. Qualquer tentativa de autopromoção corporativa, post-isca ou clickbait é punida sumariamente com votos negativos (perda de TabCoins) e ocultação pela moderação comunitária.
+* **A Estratégia de Alto Valor do Applin:**
+  1. **Conteúdo 100% Autocontido:** O leitor adquire conhecimento técnico completo e executável (ex: anatomia do PDF com operadores `BT...ET`, colapso da linearização espacial Y-X em layouts de duas colunas do Canva e modelo de currículo limpo em Markdown) diretamente no corpo do post, sem depender de cliques externos.
+  2. **Campo "Fonte" em Branco:** Em posts autorais de engenharia, o campo opcional "Fonte" permanece em branco para reforçar o ineditismo da contribuição técnica e evitar ruído visual de syndication.
+  3. **Inserção Ética e Desinteressada de Links:** O Applin Carreiras é citado no final como projeto open-access gratuito (sem paywalls, sem captura predatória de cartão e sem venda de serviços), gerando respeito imediato na comunidade de tecnologia.
+  4. **Entidade E-E-A-T Cruzada:** O perfil do autor (`@genildoburgos`) no TabNews é conectado nas propriedades `sameAs` e `socialLinks` do Schema `Person` em `src/lib/editorial/authors.ts`.
+* **Publicação Ativa:**
+  - Artigo: [A mecânica por trás dos parsers de ATS: por que modelos bonitos do Canva quebram a leitura de currículos (e como resolver)](https://www.tabnews.com.br/genildoburgos/a-mecanica-por-tras-dos-parsers-de-ats-por-que-modelos-bonitos-do-canva-quebram-a-leitura-de-curriculos-e-como-resolver)
+  - Ativo versionado: `.agents/distribuicao/curriculo-50-anos/09-tabnews-engenharia-parsers-ats.md`.
+
+---
+
 ## ⚙️ 3. A Infraestrutura Técnica Local (`scripts/outreach/`)
 
 A operação de outreach está implementada nativamente no repositório do Applin:
