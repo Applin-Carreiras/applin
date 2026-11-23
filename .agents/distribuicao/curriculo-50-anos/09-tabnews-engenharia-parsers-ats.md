@@ -1,3 +1,13 @@
+# Ativo 09: Artigo Técnico — Engenharia de Parsers de ATS no TabNews
+
+**Status:** ✅ **PUBLICADO E ATIVO NO TABNEWS**  
+**Data de Publicação:** 23 de Novembro de 2026  
+**Autor:** Genildo Burgos (`@genildoburgos`)  
+**Plataforma:** TabNews (Comunidade de Tecnologia e Programação)  
+**URL Pública:** [https://www.tabnews.com.br/genildoburgos/a-mecanica-por-tras-dos-parsers-de-ats-por-que-modelos-bonitos-do-canva-quebram-a-leitura-de-curriculos-e-como-resolver](https://www.tabnews.com.br/genildoburgos/a-mecanica-por-tras-dos-parsers-de-ats-por-que-modelos-bonitos-do-canva-quebram-a-leitura-de-curriculos-e-como-resolver)  
+
+---
+
 # A mecânica por trás dos parsers de ATS: por que modelos bonitos do Canva quebram a leitura de currículos (e como resolver)
 
 Se você é desenvolvedor ou trabalha com tecnologia, provavelmente já viveu ou presenciou a seguinte cena: um profissional extremamente competente, com anos de experiência em produção, código limpo no GitHub e arquiteturas sólidas no currículo, é sumariamente descartado em menos de 10 minutos após aplicar para uma vaga em uma média ou grande empresa.

@@ -35,6 +35,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
       "https://gnldburgos925952.jusbrasil.com.br/",
       "https://applin.com.br/politica-editorial",
       "https://rhpravoce.com.br/colab/erros-em-curriculos-no-ats-e-triagem-por-ia",
+      "https://www.tabnews.com.br/genildoburgos",
     ],
     knowsAbout: [
       "Sistemas ATS e Algoritmos de Recrutamento",
@@ -46,6 +47,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
     socialLinks: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/genildo-burgos/" },
       { label: "GitHub", href: "https://github.com/genildoburgos" },
+      { label: "TabNews", href: "https://www.tabnews.com.br/genildoburgos" },
       { label: "Medium", href: "https://medium.com/@genildob" },
       { label: "Substack", href: "https://substack.com/@genildoburgos" },
       { label: "X", href: "https://x.com/GenildoBurgos_" },
