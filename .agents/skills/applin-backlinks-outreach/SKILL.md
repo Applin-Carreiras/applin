@@ -113,6 +113,24 @@ O Applin não compra backlinks, não utiliza redes de blogs privadas (PBN) e rej
 
 ---
 
+### Pilar 5: Document Stacking em Repositórios Tier 1 (Scribd DR 90+)
+* **Conceito & Mecânica:** O Document Stacking consiste em converter os ativos editoriais e pesquisas proprietárias do Applin em relatórios e whitepapers executivos em formato PDF, com texto vetorial e hiperlinks embutidos, hospedando-os em repositórios de autoridade de domínio extrema (DR 90+).
+* **Por que o Scribd (DR 90) é uma Alavanca Incomparável:**
+  1. **Indexação Profunda de PDFs pelo Googlebot:** O Google rastreia e indexa o texto completo de arquivos PDF hospedados no Scribd, sem depender de OCR imperfeito.
+  2. **Hiperlinks Clicáveis Nativos:** Os links inseridos como anotações `/URI` permanecem 100% clicáveis dentro do leitor web do Scribd e são seguidos pelos rastreadores.
+  3. **Alimentação Direta de RAG para LLMs:** Motores como Perplexity, SearchGPT e Gemini priorizam documentos estáticos em PDF formatados como referências canônicas para responder a dúvidas técnicas de carreira e direitos trabalhistas.
+* **Esteira Técnica e CLI:**
+  - Layout editorial padronizado no Applin Design System (`#0A2540`, `#BA2221`, `Source Serif 4`, `Source Sans 3` e Logo Master oficial vetorizado).
+  - Geração automatizada via comando oficial:
+    ```bash
+    npm run docs:generate
+    ```
+    (Gera o HTML, renderiza via Microsoft Edge Headless com `--print-to-pdf`, valida tamanho < 5MB e audita automaticamente a presença dos hiperlinks clicáveis `/URI`).
+  - Repositório local: `documents/` e guia de metadados em `documents/SLIDESHARE_SCRIBD_UPLOAD_GUIDE.md`.
+  - Ativo ativo publicado: [Scribd - Guia Prático do Profissional 50+ (DR 90)](https://pt.scribd.com/document/1099992005/Guia-Pratico-do-Profissional-50-Curriculo-ATS-e-Recolocacao-Applin-Carreiras-pdf).
+
+---
+
 ## ⚙️ 3. A Infraestrutura Técnica Local (`scripts/outreach/`)
 
 A operação de outreach está implementada nativamente no repositório do Applin:

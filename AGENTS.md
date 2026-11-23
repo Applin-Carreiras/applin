@@ -64,6 +64,7 @@ Applin operates on a **Serverless Headless CMS** architecture:
   - `npm run blog:upload-cover`: Processamento de capa com `sharp` para WebP 16:9 e 1:1, upload para o bucket S3 público (`gb-core-blog-images-public-prod-genildoburgos`) e distribuição via Cloudflare CDN (`https://cdn.applin.com.br`).
   - `npm run blog:publish`: Promoção para `published` no DynamoDB, snapshot de auditoria em `REVISION#slug`, purga On-Demand ISR na Vercel e notificação instantânea ao IndexNow.
   - `npm run seo:reindex`: Despacho em lote para IndexNow e purga On-Demand ISR na Vercel das páginas ativas e sitemap.
+  - `npm run docs:generate`: Geração e auditoria automatizada de Whitepapers em PDF vetorial para Document Stacking (Scribd DR 90+) e GEO.
 - `src/lib/editorial/registry.generated.ts` is a build-time and offline fallback snapshot for when DynamoDB or remote APIs are unreachable.
 - Never write SQL migrations or manual JSON files in the frontend repository for editorial publications.
 - **Entidade Ontológica no Wikidata & SEO Semântico (Entity-First / GEO):**
