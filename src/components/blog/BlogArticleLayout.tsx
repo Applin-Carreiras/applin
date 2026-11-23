@@ -23,7 +23,7 @@ import CopyKeyTakeawaysButton from "@/components/blog/CopyKeyTakeawaysButton";
 import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOfContents";
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
-import { AdSenseDisplay, AdSenseMultiplex } from "@/components/blog/AdSenseUnit";
+import { AdSenseDisplay, AdSenseMultiplex, AdSenseSidebar } from "@/components/blog/AdSenseUnit";
 import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBox";
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
 import { getBlogHubForCluster } from "@/lib/editorial/hubs";
@@ -172,8 +172,9 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const excludedRecentSlugs = [post.slug, ...mostReadPosts.map((p) => p.slug)];
 
   return (
-    <article className="blog-layout mx-auto my-6 max-w-4xl px-4 sm:px-6 md:px-8 pb-12 pt-8 md:my-10 md:pb-20 md:pt-14">
-      <ArticleHistoryTracker slug={post.slug} title={post.title} />
+    <div className="relative mx-auto flex w-full max-w-[1440px] justify-center gap-6 xl:gap-8 px-2 sm:px-4 lg:px-6 my-6 md:my-10">
+      <article className="blog-layout w-full max-w-4xl min-w-0 px-4 sm:px-6 md:px-8 pb-12 pt-8 md:pb-20 md:pt-14">
+        <ArticleHistoryTracker slug={post.slug} title={post.title} />
       <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
       {/* ARTICLE HEADER */}
@@ -413,5 +414,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         </div>
       </div>
     </article>
+
+    <AdSenseSidebar />
+  </div>
   );
 }

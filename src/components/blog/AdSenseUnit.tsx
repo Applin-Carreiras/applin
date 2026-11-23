@@ -43,11 +43,13 @@ export default function AdSenseUnit({
   return (
     <aside
       className={`my-8 w-full overflow-hidden text-center rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 p-2 sm:p-4 border border-zinc-100 dark:border-zinc-800/80 ${className}`}
-      aria-label={label}
+      {...(label ? { "aria-label": label } : {})}
     >
-      <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2">
-        {label}
-      </span>
+      {label ? (
+        <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2">
+          {label}
+        </span>
+      ) : null}
       <ins
         ref={adRef}
         className="adsbygoogle"
@@ -98,5 +100,37 @@ export function AdSenseMultiplex({ className = "" }: { className?: string }) {
       label="Recomendações"
       className={className}
     />
+  );
+}
+
+export function AdSenseSidebar({
+  slot = "3689832443",
+  className = "",
+}: {
+  slot?: string;
+  className?: string;
+}) {
+  return (
+    <aside
+      className={`hidden xl:block shrink-0 ${className}`}
+      aria-label="Publicidade Lateral"
+    >
+      <div className="sticky top-24 w-[160px] 2xl:w-[300px]">
+        <div className="w-full overflow-hidden text-center rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 p-2 border border-zinc-100 dark:border-zinc-800/80 shadow-xs">
+          <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2">
+            Publicidade
+          </span>
+          <div className="min-h-[600px] w-full flex items-center justify-center">
+            <AdSenseUnit
+              slot={slot}
+              format="auto"
+              responsive
+              className="!my-0 !p-0 !border-0 !bg-transparent w-full"
+              label=""
+            />
+          </div>
+        </div>
+      </div>
+    </aside>
   );
 }

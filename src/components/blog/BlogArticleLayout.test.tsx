@@ -273,5 +273,15 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
         html.indexOf("Segunda Seção")
       );
     });
+
+    it("renders AdSenseSidebar with desktop-only sticky skyscraper slot 3689832443", () => {
+      const html = renderToStaticMarkup(
+        <BlogArticleLayout post={basePost} Content={DummyContent} />
+      );
+
+      expect(html).toContain('aria-label="Publicidade Lateral"');
+      expect(html).toContain("hidden xl:block");
+      expect(html).toContain('data-ad-slot="3689832443"');
+    });
   });
 });
