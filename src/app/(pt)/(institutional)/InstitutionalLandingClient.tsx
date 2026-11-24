@@ -3,9 +3,9 @@ import { ArrowLeft } from "lucide-react";
 import type { BlogSortOrder } from "@/components/blog/BlogCategoryFilterTabs";
 import BlogArticleFeed from "@/components/blog/BlogArticleFeed";
 import HomeEditorialHero from "@/components/editorial/HomeEditorialHero";
-import HomeUtilityBar from "@/components/editorial/HomeUtilityBar";
-import WhatsAppFeaturedSection from "@/components/editorial/WhatsAppFeaturedSection";
 import { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
+import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
+import WhatsAppQuickCopy from "@/components/editorial/WhatsAppQuickCopy";
 import EditorialClusterSection from "@/components/editorial/EditorialClusterSection";
 import type { BlogPost } from "@/lib/seo/blog";
 import {
@@ -91,40 +91,55 @@ export default function InstitutionalLandingClient({
     mostReadSlugs
   ) as unknown as BlogRegistryPost[];
 
+  // 2 Artigos de apoio para os bullets do rodapé da manchete
+  const bulletArticles = publishedPtPosts
+    .filter((p) => p.slug !== leadArticle?.slug && !topReadArticles.some((t) => t.slug === p.slug))
+    .slice(0, 2);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
-      {/* HERO EDITORIAL INTEGRADO DE DESTAQUE (PADRÃO INFOMONEY / G1) */}
+      {/* HERO EDITORIAL EM 3 COLUNAS (MANCHETE COM BULLETS + FEED CENTRAL + APPLIN LÊ) */}
       <HomeEditorialHero
         leadArticle={leadArticle}
         topReadArticles={topReadArticles}
+        bulletArticles={bulletArticles}
       />
 
-      {/* RENDERIZAÇÃO: PÁGINA CORRIDA POR CLUSTERS (PADRÃO INFOMONEY) OU TEMA ESPECÍFICO */}
+      {/* RENDERIZAÇÃO: PÁGINA CORRIDA POR CLUSTERS OU TEMA ESPECÍFICO */}
       {activeCategoryId === "todos" ? (
         <>
-          {/* BARRA DE UTILITÁRIOS E FERRAMENTAS PRÁTICAS DO TRABALHADOR */}
-          <HomeUtilityBar />
+          <section id="feed-artigos" className="scroll-mt-24 space-y-2">
+            <div id="clusters-editoriais" className="space-y-2">
+              {BLOG_CATEGORY_FILTERS.filter((c) => c.id !== "todos").map((cluster, idx) => {
+                const clusterArticles = publishedPtPosts.filter((art) =>
+                  matchArticleCategory(art, cluster.id)
+                );
+                return (
+                  <EditorialClusterSection
+                    key={cluster.id}
+                    category={cluster}
+                    articles={clusterArticles}
+                    totalCount={articleCounts[cluster.id]}
+                    isFirst={idx === 0}
+                  />
+                );
+              })}
+            </div>
+          </section>
 
-          <div id="clusters-editoriais" className="space-y-2">
-            {BLOG_CATEGORY_FILTERS.filter((c) => c.id !== "todos").map((cluster, idx) => {
-              const clusterArticles = publishedPtPosts
-                .filter((art) => matchArticleCategory(art, cluster.id))
-                .slice(0, 3);
-              return (
-                <EditorialClusterSection
-                  key={cluster.id}
-                  category={cluster}
-                  articles={clusterArticles}
-                  viewAllHref={`/?categoria=${cluster.id}`}
-                  totalCount={articleCounts[cluster.id]}
-                  isFirst={idx === 0}
-                />
-              );
-            })}
+          {/* ÚLTIMOS GUIAS PUBLICADOS (EXPANDINDO A DISTRIBUIÇÃO NA HOME) */}
+          <div className="my-10 sm:my-14 border-t border-zinc-200/80 pt-10 dark:border-zinc-800">
+            <MostRecentArticlesSection
+              limit={6}
+              heading="Últimos Guias Publicados"
+              description="Acompanhe as publicações e análises mais recentes produzidas pela nossa redação."
+              articles={publishedPtPosts as unknown as BlogPost[]}
+              currentSlug={leadArticle?.slug}
+            />
           </div>
 
-          {/* SEÇÃO PRÁTICA: MODELOS DE MENSAGENS PARA WHATSAPP */}
-          <WhatsAppFeaturedSection />
+          {/* MENSAGEM PRÁTICA PARA WHATSAPP (SIMPLES, DIRETA E SEM ANINHAMENTO) */}
+          <WhatsAppQuickCopy />
         </>
       ) : (
         <section
@@ -135,7 +150,7 @@ export default function InstitutionalLandingClient({
           <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-4">
             <div>
               <Link
-                href="/"
+                href="/#feed-artigos"
                 className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors mb-2"
               >
                 <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" aria-hidden="true" />

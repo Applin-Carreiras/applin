@@ -5,6 +5,7 @@ export interface ApplinLePodcastEpisode {
   spotifyUrl: string;
   amazonMusicUrl: string;
   rssContentUrl: string;
+  audioUrl?: string;
   durationLabel: string;
   durationIso: string;
   publishedAt: string;
@@ -19,6 +20,7 @@ export const APPLIN_LE_PODCASTS: Record<string, ApplinLePodcastEpisode> = {
     spotifyUrl: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
     amazonMusicUrl: "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
     rssContentUrl: "https://anchor.fm/s/11a5c8968/podcast/rss",
+    audioUrl: "https://anchor.fm/s/11a5c8968/podcast/play/129761196/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-19%2F437157867-44100-2-c1f65824acb9c.m4a",
     durationLabel: "9 min",
     durationIso: "PT9M9S",
     publishedAt: "2026-11-13T03:01:50Z",
@@ -31,6 +33,7 @@ export const APPLIN_LE_PODCASTS: Record<string, ApplinLePodcastEpisode> = {
     spotifyUrl: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
     amazonMusicUrl: "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
     rssContentUrl: "https://anchor.fm/s/11a5c8968/podcast/rss",
+    audioUrl: "https://anchor.fm/s/11a5c8968/podcast/play/129761306/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-19%2F437158014-44100-2-eb880465bd2e7.m4a",
     durationLabel: "8 min",
     durationIso: "PT7M56S",
     publishedAt: "2026-11-17T19:21:01Z",
@@ -43,6 +46,7 @@ export const APPLIN_LE_PODCASTS: Record<string, ApplinLePodcastEpisode> = {
     spotifyUrl: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
     amazonMusicUrl: "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
     rssContentUrl: "https://anchor.fm/s/11a5c8968/podcast/rss",
+    audioUrl: "https://anchor.fm/s/11a5c8968/podcast/play/129761335/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-19%2F437158070-44100-2-0226753240f07.m4a",
     durationLabel: "6 min",
     durationIso: "PT6M16S",
     publishedAt: "2026-11-12T20:59:30Z",

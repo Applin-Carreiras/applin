@@ -14,40 +14,38 @@ vi.mock("next/navigation", () => ({
 describe("Home Editorial Applin (Consolidada com Blog)", () => {
   const html = renderToStaticMarkup(<InstitutionalLandingClient />);
 
-  it("renders HomeEditorialHero with single H1 lead headline and top read ranking", () => {
+  it("renders HomeEditorialHero in 3 columns: single H1 lead, central high-interest feed, and native podcast", () => {
     const h1Count = (html.match(/<h1[\s>]/g) || []).length;
     expect(h1Count).toBe(1);
-    expect(html).toContain("Mais Lidos da Semana");
-    expect(html).toContain("Em alta");
-    expect(html).toContain("Applin Lê • Podcast");
-    expect(html).toContain("Ouvir Guia Completo");
+    expect(html).toContain("Artigos em alta e mais lidos");
+    expect(html).toContain("APPLIN LÊ");
+    expect(html).toContain("ESCUTE TAMBÉM");
+    expect(html).toContain("Ouvir todos os podcasts");
   });
 
-  it("renders HomeUtilityBar with quick access to practical tools and models", () => {
-    expect(html).toContain("Ferramentas e Modelos de Mesa");
-    expect(html).toContain("Modelos de Currículo");
-    expect(html).toContain("Mensagens para WhatsApp");
-    expect(html).toContain("Ofícios &amp; Pisos Salariais");
-    expect(html).toContain("Profissionais 45+ &amp; CLT");
+  it("renders MostRecentArticlesSection with recent articles on home", () => {
+    expect(html).toContain("Últimos Guias Publicados");
   });
 
-  it("renders WhatsAppFeaturedSection with ready-to-copy approach script", () => {
+  it("renders WhatsAppQuickCopy with ready-to-copy approach script and direct guide link", () => {
     expect(html).toContain('id="mensagens-prontas-whatsapp"');
-    expect(html).toContain("Como Enviar Mensagem para o Recrutador no WhatsApp");
+    expect(html).toContain("Mensagem Pronta para WhatsApp");
     expect(html).toContain("Copiar Mensagem Pronta");
+    expect(html).toContain("/blog/como-enviar-curriculo-pelo-whatsapp");
   });
 
   it("persists hero highlights in general view and across category tabs", () => {
-    expect(html).toContain("Mais Lidos da Semana");
+    expect(html).toContain("Artigos em alta e mais lidos");
 
     // Mantém o Hero de destaques visível mesmo ao filtrar por categoria específica
     const filteredHtml = renderToStaticMarkup(
       <InstitutionalLandingClient searchParams={{ categoria: "oficios-praticos" }} />
     );
-    expect(filteredHtml).toContain("Mais Lidos da Semana");
+    expect(filteredHtml).toContain("Artigos em alta e mais lidos");
   });
 
   it("renders continuous editorial clusters layout on home (InfoMoney standard)", () => {
+    expect(html).toContain('id="feed-artigos"');
     expect(html).toContain('id="clusters-editoriais"');
     expect(html).toContain("Ofícios Práticos");
     expect(html).toContain("Ver todos de Ofícios Práticos");
@@ -57,6 +55,7 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(html).toContain("Ver todos de Trabalho Informal &amp; Bicos");
     expect(html).toContain("WhatsApp &amp; Abordagem");
     expect(html).toContain("Ver todos de WhatsApp &amp; Abordagem");
+    expect(html).toContain('aria-expanded="false"');
   });
 
   it("renders filtered category feed with return button when category param is present", () => {

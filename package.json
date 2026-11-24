@@ -33,6 +33,7 @@
     "seo:reindex": "node ./scripts/seo-reindex.mjs",
     "adsense:audit": "node ./scripts/adsense-audit.mjs",
     "docs:generate": "node ./scripts/generate-document-stacking-pdf.mjs",
+    "docs:generate:whatsapp": "node ./scripts/generate-whatsapp-document-stacking-pdf.mjs",
     "outreach:draft": "node ./scripts/outreach/runOutreach.mjs",
     "outreach:send": "node ./scripts/outreach/runOutreach.mjs --send",
     "outreach:sync": "node ./scripts/outreach/syncCrm.mjs"

@@ -16,6 +16,7 @@ describe("applinLePodcasts (Applin Lê - Audio Podcast Catalog)", () => {
     expect(podcast?.spotifyUrl).toBe("https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR");
     expect(podcast?.amazonMusicUrl).toContain("music.amazon.com.br/podcasts");
     expect(podcast?.rssContentUrl).toBe("https://anchor.fm/s/11a5c8968/podcast/rss");
+    expect(podcast?.audioUrl).toContain(".m4a");
     expect(podcast?.audioPersona).toBe("Dora Ramos");
     expect(podcast?.durationIso).toBe("PT9M9S");
   });

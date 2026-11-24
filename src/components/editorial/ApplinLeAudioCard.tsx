@@ -1,22 +1,60 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Headphones, Play, Pause, ExternalLink, Radio } from "lucide-react";
-import { APPLIN_LE_PODCASTS, type ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
+import Image from "next/image";
+import Link from "next/link";
+import { Play, Pause, Volume2, VolumeX, Headphones, ArrowUpRight } from "lucide-react";
+import { APPLIN_LE_PODCASTS } from "@/lib/editorial/applinLePodcasts";
+
+interface PodcastItem {
+  slug: string;
+  title: string;
+  description: string;
+  spotifyUrl: string;
+  amazonMusicUrl: string;
+  audioUrl?: string;
+  durationLabel: string;
+  durationIso: string;
+  audioPersona: string;
+  episodeNumber: string;
+  coverImage: string;
+  totalSeconds: number;
+}
+
+const EPISODES: readonly PodcastItem[] = [
+  {
+    ...APPLIN_LE_PODCASTS["como-enviar-curriculo-pelo-whatsapp"],
+    episodeNumber: "#01",
+    coverImage: "https://cdn.applin.com.br/blog/articles/como-enviar-curriculo-pelo-whatsapp/cover-horizontal.webp",
+    totalSeconds: 549, // 9:09
+  },
+  {
+    ...APPLIN_LE_PODCASTS["curriculo-para-profissionais-acima-de-50-anos"],
+    episodeNumber: "#02",
+    coverImage: "https://cdn.applin.com.br/blog/articles/curriculo-para-profissionais-acima-de-50-anos/cover-horizontal.webp",
+    totalSeconds: 476, // 7:56
+  },
+  {
+    ...APPLIN_LE_PODCASTS["como-colocar-trabalho-autonomo-no-curriculo"],
+    episodeNumber: "#03",
+    coverImage: "https://cdn.applin.com.br/blog/articles/como-colocar-trabalho-autonomo-no-curriculo/cover-horizontal.webp",
+    totalSeconds: 376, // 6:16
+  },
+];
 
 interface ApplinLeAudioCardProps {
-  episode?: ApplinLePodcastEpisode;
   className?: string;
 }
 
-export default function ApplinLeAudioCard({
-  episode = APPLIN_LE_PODCASTS["como-enviar-curriculo-pelo-whatsapp"],
-  className = "",
-}: ApplinLeAudioCardProps) {
+export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardProps) {
+  const [activeSlug, setActiveSlug] = useState<string>(EPISODES[0].slug);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  if (!episode) return null;
+  const activeEpisode = EPISODES.find((e) => e.slug === activeSlug) || EPISODES[0];
+  const otherEpisodes = EPISODES.filter((e) => e.slug !== activeSlug);
 
   const togglePlay = () => {
     if (!audioRef.current) return;
@@ -24,110 +62,220 @@ export default function ApplinLeAudioCard({
       audioRef.current.pause();
       setIsPlaying(false);
     } else {
-      audioRef.current.play().then(() => {
-        setIsPlaying(true);
-      }).catch(() => {
-        // Fallback caso reprodução automática seja restrita
-        setIsPlaying(false);
-      });
+      audioRef.current
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+        })
+        .catch(() => {
+          setIsPlaying(false);
+        });
     }
   };
 
-  const handleEnded = () => {
-    setIsPlaying(false);
+  const selectEpisode = (slug: string) => {
+    setActiveSlug(slug);
+    setCurrentTime(0);
+    setIsPlaying(true);
+  };
+
+  const toggleMute = () => {
+    if (!audioRef.current) return;
+    audioRef.current.muted = !isMuted;
+    setIsMuted(!isMuted);
+  };
+
+  const handleTimeUpdate = () => {
+    if (!audioRef.current) return;
+    setCurrentTime(audioRef.current.currentTime);
+  };
+
+  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const time = Number(e.target.value);
+    setCurrentTime(time);
+    if (audioRef.current) {
+      audioRef.current.currentTime = time;
+    }
+  };
+
+  const formatTime = (secs: number) => {
+    const mins = Math.floor(secs / 60);
+    const remaining = Math.floor(secs % 60);
+    return `${String(mins).padStart(2, "0")}:${String(remaining).padStart(2, "0")}`;
   };
 
   return (
-    <div
-      className={`rounded-2xl border border-zinc-200/80 bg-linear-to-b from-white to-zinc-50 p-5 shadow-xs dark:border-zinc-800 dark:from-zinc-900 dark:to-zinc-950 ${className}`}
-      aria-label="Edição narrada Applin Lê"
+    <aside
+      aria-label="Podcast Applin Lê com episódios narrados"
+      className={`rounded-2xl bg-[#0A2540] text-white p-5 sm:p-6 shadow-md border border-zinc-800 flex flex-col justify-between ${className}`}
     >
-      {/* Cabeçalho do Card de Áudio */}
-      <div className="flex items-center justify-between pb-3 border-b border-zinc-200/70 dark:border-zinc-800">
-        <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#BA2221]/10 text-[#BA2221] dark:bg-red-950/40 dark:text-red-400">
-            <Radio className="h-3.5 w-3.5 animate-pulse" aria-hidden="true" />
+      <div>
+        {/* Kicker do Topo */}
+        <div className="flex items-center justify-between pb-3">
+          <span className="text-xs font-black uppercase tracking-widest text-[#BA2221] bg-white/10 px-2.5 py-1 rounded-sm">
+            APPLIN LÊ {activeEpisode.episodeNumber}
           </span>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#BA2221] dark:text-red-400">
-            Applin Lê • Podcast
+          <span className="text-[11px] font-semibold text-zinc-400">
+            {activeEpisode.durationLabel}
           </span>
         </div>
-        <span className="rounded-full bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-700 dark:text-zinc-300">
-          {episode.durationLabel}
-        </span>
-      </div>
 
-      {/* Conteúdo do Episódio */}
-      <div className="mt-3.5">
-        <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-          Narração por <strong className="text-zinc-800 dark:text-zinc-200">{episode.audioPersona}</strong>
-        </p>
-        <h3 className="mt-1 font-serif text-base sm:text-lg font-bold text-zinc-950 dark:text-zinc-50 leading-snug line-clamp-2">
-          {episode.title}
+        {/* Capa do Episódio 16:9 */}
+        <div className="relative mt-2 aspect-[16/9] w-full overflow-hidden rounded-xl bg-zinc-900 group">
+          <Image
+            src={activeEpisode.coverImage}
+            alt={activeEpisode.title}
+            fill
+            sizes="(min-width: 1024px) 33vw, 100vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-102"
+          />
+          {/* Overlay com botão play flutuante rápido sobre a foto */}
+          <button
+            type="button"
+            onClick={togglePlay}
+            aria-label={isPlaying ? "Pausar reprodução" : "Tocar este episódio"}
+            className="absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+          >
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#BA2221] text-white shadow-lg">
+              {isPlaying ? (
+                <Pause className="h-6 w-6 fill-current" aria-hidden="true" />
+              ) : (
+                <Play className="h-6 w-6 fill-current ml-0.5" aria-hidden="true" />
+              )}
+            </div>
+          </button>
+        </div>
+
+        {/* Título do Episódio */}
+        <h3 className="mt-4 font-serif text-base sm:text-lg font-bold leading-snug text-white">
+          <Link
+            href={`/blog/${activeEpisode.slug}`}
+            className="transition-colors hover:text-red-300"
+          >
+            {activeEpisode.title} | Applin Lê {activeEpisode.episodeNumber}
+          </Link>
         </h3>
-        <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 leading-relaxed">
-          {episode.description}
+
+        {/* Crédito de Narração */}
+        <p className="mt-2 text-xs text-zinc-400">
+          Narração por <strong className="text-zinc-200">{activeEpisode.audioPersona}</strong>
         </p>
-      </div>
 
-      {/* Player de Áudio Nativo & Controle */}
-      <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
-        {/* Áudio oculto para streaming nativo se URL de mídia estiver presente */}
-        <audio
-          ref={audioRef}
-          src={episode.rssContentUrl}
-          onEnded={handleEnded}
-          preload="none"
-          className="hidden"
-          aria-hidden="true"
-        />
+        {/* Player de Áudio com Stream Direto Funcional */}
+        <div className="mt-4 pt-3 border-t border-white/10">
+          <audio
+            ref={audioRef}
+            key={activeEpisode.audioUrl}
+            src={activeEpisode.audioUrl}
+            onTimeUpdate={handleTimeUpdate}
+            onLoadedMetadata={() => {
+              if (audioRef.current && isPlaying) {
+                audioRef.current.play().catch(() => setIsPlaying(false));
+              }
+            }}
+            onEnded={() => setIsPlaying(false)}
+            preload="metadata"
+          />
 
-        <button
-          type="button"
-          onClick={togglePlay}
-          aria-label={isPlaying ? `Pausar áudio: ${episode.title}` : `Ouvir áudio narrado: ${episode.title}`}
-          className="group inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#0A2540] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#07192c] active:scale-[0.98] dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
-        >
-          {isPlaying ? (
-            <>
-              <Pause className="h-4 w-4 fill-current" aria-hidden="true" />
-              <span>Pausar</span>
-            </>
-          ) : (
-            <>
-              <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-              <span>Ouvir Guia Completo</span>
-            </>
-          )}
-        </button>
+          <div className="flex items-center gap-3">
+            {/* Botão Play / Pause */}
+            <button
+              type="button"
+              onClick={togglePlay}
+              aria-label={isPlaying ? "Pausar episódio" : "Ouvir episódio completo"}
+              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-zinc-950 transition-transform hover:scale-105 active:scale-95"
+            >
+              {isPlaying ? (
+                <Pause className="h-4 w-4 fill-current" aria-hidden="true" />
+              ) : (
+                <Play className="h-4 w-4 fill-current ml-0.5" aria-hidden="true" />
+              )}
+            </button>
 
-        {/* Links de Plataformas Externas */}
-        <div className="flex items-center gap-2">
-          <a
-            href={episode.spotifyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Ouvir Applin Lê no Spotify (abre em nova aba)"
-            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg border border-zinc-200 bg-white p-2 text-xs font-medium text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
-            title="Spotify"
-          >
-            <Headphones className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-            <span className="sr-only sm:not-sr-only sm:ml-1 text-[11px] font-bold">Spotify</span>
-          </a>
+            {/* Barra de Progresso */}
+            <div className="flex-1 flex flex-col gap-1">
+              <input
+                type="range"
+                min={0}
+                max={activeEpisode.totalSeconds}
+                value={currentTime}
+                onChange={handleSeek}
+                aria-label="Progresso do áudio"
+                className="w-full h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-[#BA2221]"
+              />
+              <div className="flex justify-between text-[10px] text-zinc-400 tabular-nums">
+                <span>{formatTime(currentTime)}</span>
+                <span>{formatTime(activeEpisode.totalSeconds)}</span>
+              </div>
+            </div>
 
-          <a
-            href={episode.amazonMusicUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Ouvir Applin Lê no Amazon Music (abre em nova aba)"
-            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg border border-zinc-200 bg-white p-2 text-xs font-medium text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-sky-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
-            title="Amazon Music"
-          >
-            <ExternalLink className="h-4 w-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-            <span className="sr-only sm:not-sr-only sm:ml-1 text-[11px] font-bold">Amazon</span>
-          </a>
+            {/* Mudo / Volume */}
+            <button
+              type="button"
+              onClick={toggleMute}
+              aria-label={isMuted ? "Ativar som" : "Desativar som"}
+              className="p-1.5 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+            >
+              {isMuted ? (
+                <VolumeX className="h-4 w-4 text-red-400" aria-hidden="true" />
+              ) : (
+                <Volume2 className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Seção ESCUTE TAMBÉM (Troca de Episódio com 1 Clique) */}
+        <div className="mt-6 pt-4 border-t border-white/10">
+          <span className="block text-[11px] font-bold uppercase tracking-widest text-zinc-400 mb-3">
+            ESCUTE TAMBÉM
+          </span>
+
+          <ul className="space-y-3">
+            {otherEpisodes.map((ep) => (
+              <li key={ep.slug} className="group flex items-start justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => selectEpisode(ep.slug)}
+                  className="flex items-start gap-2.5 text-left transition-colors cursor-pointer flex-1 min-w-0"
+                  aria-label={`Ouvir agora: ${ep.title}`}
+                >
+                  <Headphones className="h-4 w-4 text-zinc-400 group-hover:text-[#BA2221] shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="text-xs sm:text-sm font-semibold text-zinc-200 group-hover:text-red-300 leading-snug line-clamp-2">
+                      {ep.title} | Applin Lê {ep.episodeNumber}
+                    </p>
+                    <span className="block text-[11px] text-zinc-500 mt-0.5">
+                      {ep.audioPersona} · {ep.durationLabel}
+                    </span>
+                  </div>
+                </button>
+                <Link
+                  href={`/blog/${ep.slug}`}
+                  title="Ler artigo completo"
+                  className="text-zinc-500 hover:text-zinc-300 shrink-0 p-1"
+                >
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </div>
+
+      {/* Link de Rodapé */}
+      <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between">
+        <a
+          href={activeEpisode.spotifyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-300 hover:text-white transition-colors"
+        >
+          <span>Ouvir todos os podcasts</span>
+          <ArrowUpRight className="h-3.5 w-3.5 text-[#BA2221]" aria-hidden="true" />
+        </a>
+        <span className="text-[10px] text-zinc-500 font-medium">Spotify &amp; Amazon</span>
+      </div>
+    </aside>
   );
 }
