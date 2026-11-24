@@ -112,10 +112,11 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
       <div>
         {/* Kicker do Topo */}
         <div className="flex items-center justify-between pb-3">
-          <span className="text-xs font-black uppercase tracking-widest text-[#BA2221] bg-white/10 px-2.5 py-1 rounded-sm">
+          <h2 className="sr-only">Edição Narrada — Podcast Applin Lê</h2>
+          <span className="text-xs font-black uppercase tracking-widest text-white bg-[#BA2221] px-2.5 py-1 rounded-sm shadow-xs">
             APPLIN LÊ {activeEpisode.episodeNumber}
           </span>
-          <span className="text-[11px] font-semibold text-zinc-400">
+          <span className="text-[11px] font-semibold text-zinc-300">
             {activeEpisode.durationLabel}
           </span>
         </div>
@@ -157,8 +158,8 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
         </h3>
 
         {/* Crédito de Narração */}
-        <p className="mt-2 text-xs text-zinc-400">
-          Narração por <strong className="text-zinc-200">{activeEpisode.audioPersona}</strong>
+        <p className="mt-2 text-xs text-zinc-300">
+          Narração por <strong className="text-white">{activeEpisode.audioPersona}</strong>
         </p>
 
         {/* Player de Áudio com Stream Direto Funcional */}
@@ -203,7 +204,7 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
                 aria-label="Progresso do áudio"
                 className="w-full h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-[#BA2221]"
               />
-              <div className="flex justify-between text-[10px] text-zinc-400 tabular-nums">
+              <div className="flex justify-between text-[10px] text-zinc-300 tabular-nums">
                 <span>{formatTime(currentTime)}</span>
                 <span>{formatTime(activeEpisode.totalSeconds)}</span>
               </div>
@@ -214,7 +215,7 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
               type="button"
               onClick={toggleMute}
               aria-label={isMuted ? "Ativar som" : "Desativar som"}
-              className="p-1.5 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 text-zinc-300 hover:text-white transition-colors cursor-pointer"
             >
               {isMuted ? (
                 <VolumeX className="h-4 w-4 text-red-400" aria-hidden="true" />
@@ -227,7 +228,7 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
 
         {/* Seção ESCUTE TAMBÉM (Troca de Episódio com 1 Clique) */}
         <div className="mt-6 pt-4 border-t border-white/10">
-          <span className="block text-[11px] font-bold uppercase tracking-widest text-zinc-400 mb-3">
+          <span className="block text-[11px] font-bold uppercase tracking-widest text-zinc-300 mb-3">
             ESCUTE TAMBÉM
           </span>
 
@@ -240,12 +241,12 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
                   className="flex items-start gap-2.5 text-left transition-colors cursor-pointer flex-1 min-w-0"
                   aria-label={`Ouvir agora: ${ep.title}`}
                 >
-                  <Headphones className="h-4 w-4 text-zinc-400 group-hover:text-[#BA2221] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Headphones className="h-4 w-4 text-zinc-300 group-hover:text-red-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-semibold text-zinc-200 group-hover:text-red-300 leading-snug line-clamp-2">
+                    <p className="text-xs sm:text-sm font-semibold text-zinc-100 group-hover:text-red-300 leading-snug line-clamp-2">
                       {ep.title} | Applin Lê {ep.episodeNumber}
                     </p>
-                    <span className="block text-[11px] text-zinc-500 mt-0.5">
+                    <span className="block text-[11px] text-zinc-300 mt-0.5">
                       {ep.audioPersona} · {ep.durationLabel}
                     </span>
                   </div>
@@ -253,7 +254,7 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
                 <Link
                   href={`/blog/${ep.slug}`}
                   title="Ler artigo completo"
-                  className="text-zinc-500 hover:text-zinc-300 shrink-0 p-1"
+                  className="text-zinc-400 hover:text-white shrink-0 p-1"
                 >
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
@@ -269,12 +270,12 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
           href={activeEpisode.spotifyUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-300 hover:text-white transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-200 hover:text-white transition-colors"
         >
           <span>Ouvir todos os podcasts</span>
-          <ArrowUpRight className="h-3.5 w-3.5 text-[#BA2221]" aria-hidden="true" />
+          <ArrowUpRight className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
         </a>
-        <span className="text-[10px] text-zinc-500 font-medium">Spotify &amp; Amazon</span>
+        <span className="text-[10px] text-zinc-400 font-medium">Spotify &amp; Amazon</span>
       </div>
     </aside>
   );

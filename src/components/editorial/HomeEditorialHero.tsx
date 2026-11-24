@@ -129,9 +129,9 @@ export default function HomeEditorialHero({
         >
           <div>
             <div className="flex items-center justify-between pb-2 mb-1 border-b border-zinc-200/60 dark:border-zinc-800/60">
-              <span className="text-[11px] font-black uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-[11px] font-black uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
                 Mais Lidos da Semana
-              </span>
+              </h2>
               <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 Em alta
               </span>
