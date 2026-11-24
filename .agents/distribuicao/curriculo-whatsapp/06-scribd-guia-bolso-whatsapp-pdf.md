@@ -1,9 +1,10 @@
 # Ativo 06: Whitepaper Executivo — Document Stacking no Scribd (DR 90)
 
-**Status:** 🚀 Gerado e Pronto para Upload / Publicação no Scribd  
-**Data de Produção:** 24 de Novembro de 2026  
+**Status:** ✅ **PUBLICADO NO SCRIBD**  
+**Data de Publicação:** 24 de Novembro de 2026  
 **Autor:** Genildo Burgos (Editor e Fundador do Applin Carreiras)  
 **Formato:** PDF Vetorial A4 Clicável (6 Páginas)  
+**URL Pública no Scribd:** [https://pt.scribd.com/document/1100105681/Manual-Pratico-de-Candidatura-por-WhatsApp-Protocolo-de-Envio-e-Modelos-Applin-Carreiras-pdf](https://pt.scribd.com/document/1100105681/Manual-Pratico-de-Candidatura-por-WhatsApp-Protocolo-de-Envio-e-Modelos-Applin-Carreiras-pdf)  
 **Arquivo Fonte Local:** `documents/Manual Pratico de Candidatura por WhatsApp - Protocolo de Envio e Modelos - Applin Carreiras.pdf`  
 **Script de Geração:** `node ./scripts/generate-whatsapp-document-stacking-pdf.mjs`
 
