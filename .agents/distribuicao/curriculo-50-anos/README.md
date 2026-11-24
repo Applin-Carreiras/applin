@@ -13,12 +13,10 @@ Cada canal foi desenhado com tom, formato e densidade técnica adaptados à sua 
 | **01** | **LinkedIn Pulse** | Erro das quatro páginas, síntese executiva para gestores e recrutadores | ✅ Pronto | `01-linkedin-pulse-o-erro-das-quatro-paginas.md` |
 | **02** | **Medium** | A triagem algorítmica da idade e a barreira invisível dos ATSs | ✅ Pronto | `02-medium-a-triagem-algoritmica-da-idade.md` |
 | **03** | **Substack** | Por que você não deve colocar data de nascimento no currículo | ✅ Pronto | `03-substack-data-de-nascimento-no-curriculo.md` |
-| **04** | **X (Twitter)** | Engenharia do currículo maduro (fio técnico em formato de artigo) | ✅ Pronto | `04-x-article-engenharia-curriculo-maduro.md` |
-| **05** | **Threads** | Artigo longo e humanizado sobre experiência real e mercado | ✅ Pronto | `05-threads-artigo-longo-experiencia-real.md` |
-| **06** | **Quora** | Resposta de alta autoridade para busca informacional de recolocação 50+ | ✅ Pronto | `06-quora-resposta-autoridade-recolocacao-50mais.md` |
-| **07** | **Jusbrasil** | Legislação trabalhista (Lei 9.029/95, CLT 373-A, Estatuto do Idoso) e etarismo | ✅ Pronto | `07-jusbrasil-etarismo-triagem-algoritmica.md` |
-| **08** | **Scribd** (DR 90) | Whitepaper executivo em PDF vetorial A4 (Document Stacking com links `/URI`) | ✅ **PUBLICADO** | [Ver no Scribd](https://pt.scribd.com/document/1099992005/Guia-Pratico-do-Profissional-50-Curriculo-ATS-e-Recolocacao-Applin-Carreiras-pdf) |
-| **09** | **TabNews** (DR 50+) | Engenharia de parsers de ATS, destruição de semântica por layouts em 2 colunas do Canva e modelo de currículo em Markdown | ✅ **PUBLICADO** | [Ver no TabNews](https://www.tabnews.com.br/genildoburgos/a-mecanica-por-tras-dos-parsers-de-ats-por-que-modelos-bonitos-do-canva-quebram-a-leitura-de-curriculos-e-como-resolver) |
+| **04** | **Quora** | Resposta de alta autoridade para busca informacional de recolocação 50+ | ✅ Pronto | `06-quora-resposta-autoridade-recolocacao-50mais.md` |
+| **05** | **Jusbrasil** | Legislação trabalhista (Lei 9.029/95, CLT 373-A, Estatuto do Idoso) e etarismo | ✅ Pronto | `07-jusbrasil-etarismo-triagem-algoritmica.md` |
+| **06** | **Scribd** (DR 90) | Whitepaper executivo em PDF vetorial A4 (Document Stacking com links `/URI`) | ✅ **PUBLICADO** | [Ver no Scribd](https://pt.scribd.com/document/1099992005/Guia-Pratico-do-Profissional-50-Curriculo-ATS-e-Recolocacao-Applin-Carreiras-pdf) |
+| **07** | **TabNews** (DR 50+) | Engenharia de parsers de ATS, destruição de semântica por layouts em 2 colunas do Canva e modelo de currículo em Markdown | ✅ **PUBLICADO** | [Ver no TabNews](https://www.tabnews.com.br/genildoburgos/a-mecanica-por-tras-dos-parsers-de-ats-por-que-modelos-bonitos-do-canva-quebram-a-leitura-de-curriculos-e-como-resolver) |
 
 ---
 
