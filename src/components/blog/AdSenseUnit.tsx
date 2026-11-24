@@ -24,29 +24,60 @@ export default function AdSenseUnit({
 
   useEffect(() => {
     if (pushedRef.current) return;
-    try {
-      if (typeof window !== "undefined" && adRef.current) {
+    const element = adRef.current;
+    if (!element || typeof window === "undefined") return;
+
+    const pushAd = () => {
+      if (pushedRef.current) return;
+      try {
         const alreadyFilled =
-          adRef.current.getAttribute("data-ad-status") ||
-          adRef.current.querySelector("iframe");
+          element.getAttribute("data-ad-status") ||
+          element.querySelector("iframe");
         if (!alreadyFilled) {
           ((window as unknown as { adsbygoogle: unknown[] }).adsbygoogle =
             (window as unknown as { adsbygoogle: unknown[] }).adsbygoogle || []).push({});
           pushedRef.current = true;
         }
+      } catch {
+        // Ignore adsbygoogle errors
       }
-    } catch {
-      // Ignore adsbygoogle errors
+    };
+
+    // Só dispara se o elemento estiver renderizado com largura positiva para evitar TagError (availableWidth=0)
+    if (element.clientWidth > 0) {
+      pushAd();
+      return;
+    }
+
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.contentRect.width > 0) {
+            pushAd();
+            observer.disconnect();
+            break;
+          }
+        }
+      });
+      observer.observe(element);
+      return () => observer.disconnect();
+    } else {
+      const raf = requestAnimationFrame(() => {
+        if (element.clientWidth > 0) {
+          pushAd();
+        }
+      });
+      return () => cancelAnimationFrame(raf);
     }
   }, []);
 
   return (
     <aside
-      className={`my-8 w-full overflow-hidden text-center rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 p-2 sm:p-4 border border-zinc-100 dark:border-zinc-800/80 ${className}`}
+      className={`my-8 w-full min-h-[280px] overflow-hidden text-center rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 p-2 sm:p-4 border border-zinc-100 dark:border-zinc-800/80 ${className}`}
       {...(label ? { "aria-label": label } : {})}
     >
       {label ? (
-        <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2">
+        <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
           {label}
         </span>
       ) : null}
@@ -117,7 +148,7 @@ export function AdSenseSidebar({
     >
       <div className="sticky top-24 w-[160px] 2xl:w-[300px]">
         <div className="w-full overflow-hidden text-center rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 p-2 border border-zinc-100 dark:border-zinc-800/80 shadow-xs">
-          <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2">
+          <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
             Publicidade
           </span>
           <div className="min-h-[600px] w-full flex items-center justify-center">

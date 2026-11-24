@@ -3,6 +3,8 @@ import { ArrowLeft } from "lucide-react";
 import type { BlogSortOrder } from "@/components/blog/BlogCategoryFilterTabs";
 import BlogArticleFeed from "@/components/blog/BlogArticleFeed";
 import HomeEditorialHero from "@/components/editorial/HomeEditorialHero";
+import HomeUtilityBar from "@/components/editorial/HomeUtilityBar";
+import WhatsAppFeaturedSection from "@/components/editorial/WhatsAppFeaturedSection";
 import { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
 import EditorialClusterSection from "@/components/editorial/EditorialClusterSection";
 import type { BlogPost } from "@/lib/seo/blog";
@@ -99,23 +101,31 @@ export default function InstitutionalLandingClient({
 
       {/* RENDERIZAÇÃO: PÁGINA CORRIDA POR CLUSTERS (PADRÃO INFOMONEY) OU TEMA ESPECÍFICO */}
       {activeCategoryId === "todos" ? (
-        <div id="clusters-editoriais" className="space-y-2">
-          {BLOG_CATEGORY_FILTERS.filter((c) => c.id !== "todos").map((cluster, idx) => {
-            const clusterArticles = publishedPtPosts
-              .filter((art) => matchArticleCategory(art, cluster.id))
-              .slice(0, 3);
-            return (
-              <EditorialClusterSection
-                key={cluster.id}
-                category={cluster}
-                articles={clusterArticles}
-                viewAllHref={`/?categoria=${cluster.id}`}
-                totalCount={articleCounts[cluster.id]}
-                isFirst={idx === 0}
-              />
-            );
-          })}
-        </div>
+        <>
+          {/* BARRA DE UTILITÁRIOS E FERRAMENTAS PRÁTICAS DO TRABALHADOR */}
+          <HomeUtilityBar />
+
+          <div id="clusters-editoriais" className="space-y-2">
+            {BLOG_CATEGORY_FILTERS.filter((c) => c.id !== "todos").map((cluster, idx) => {
+              const clusterArticles = publishedPtPosts
+                .filter((art) => matchArticleCategory(art, cluster.id))
+                .slice(0, 3);
+              return (
+                <EditorialClusterSection
+                  key={cluster.id}
+                  category={cluster}
+                  articles={clusterArticles}
+                  viewAllHref={`/?categoria=${cluster.id}`}
+                  totalCount={articleCounts[cluster.id]}
+                  isFirst={idx === 0}
+                />
+              );
+            })}
+          </div>
+
+          {/* SEÇÃO PRÁTICA: MODELOS DE MENSAGENS PARA WHATSAPP */}
+          <WhatsAppFeaturedSection />
+        </>
       ) : (
         <section
           id="feed-artigos"

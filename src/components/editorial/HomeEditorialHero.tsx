@@ -5,6 +5,7 @@ import type { BlogRegistryPost } from "@/lib/editorial/registry";
 import { getBlogPostUrl } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 import { formatEditorialDate } from "@/lib/editorial/formatDate";
+import ApplinLeAudioCard from "@/components/editorial/ApplinLeAudioCard";
 
 interface HomeEditorialHeroProps {
   leadArticle: BlogRegistryPost;
@@ -26,7 +27,7 @@ export default function HomeEditorialHero({
     leadArticle.media?.coverAlt ||
     (leadArticle.title ? `Guia principal: ${leadArticle.title}` : "Capa do guia principal");
 
-  const sidebarArticles = topReadArticles.slice(0, 4);
+  const sidebarArticles = topReadArticles.slice(0, 3);
 
   return (
     <section aria-label="Destaques editoriais de capa" className="mb-12 sm:mb-16">
@@ -112,7 +113,7 @@ export default function HomeEditorialHero({
                   Mais Lidos da Semana
                 </h2>
               </div>
-              <span className="text-xs font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+              <span className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 Em alta
               </span>
             </div>
@@ -134,7 +135,7 @@ export default function HomeEditorialHero({
                       {/* Número do Ranking */}
                       <span
                         aria-hidden="true"
-                        className="select-none font-bold text-xl sm:text-2xl text-zinc-300 dark:text-zinc-600 group-hover:text-[#BA2221] transition-colors tabular-nums shrink-0 pt-0.5"
+                        className="select-none font-bold text-xl sm:text-2xl text-zinc-500 dark:text-zinc-400 group-hover:text-[#BA2221] transition-colors tabular-nums shrink-0 pt-0.5"
                       >
                         {rankNumber}
                       </span>
@@ -173,6 +174,11 @@ export default function HomeEditorialHero({
                 );
               })}
             </ol>
+
+            {/* BLOCO MULTIMÍDIA DE RETENÇÃO: APPLIN LÊ (EDIÇÃO NARRADA) */}
+            <div className="mt-5 pt-4 border-t border-zinc-200/70 dark:border-zinc-800">
+              <ApplinLeAudioCard />
+            </div>
           </div>
         </aside>
       </div>

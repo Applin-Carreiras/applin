@@ -108,7 +108,7 @@ export default function MostRecentArticlesSection({
                 {/* Número tipográfico grande (Benchmark G1) */}
                 <span
                   aria-hidden="true"
-                  className="select-none font-bold text-2xl sm:text-3xl text-zinc-400 dark:text-zinc-600 shrink-0 w-8 sm:w-10 text-right tabular-nums"
+                  className="select-none font-bold text-2xl sm:text-3xl text-zinc-500 dark:text-zinc-400 shrink-0 w-8 sm:w-10 text-right tabular-nums"
                 >
                   {String(idx + 1).padStart(2, "0")}
                 </span>
@@ -119,7 +119,7 @@ export default function MostRecentArticlesSection({
                     <span>{post.category}</span>
                     {formattedDate && (
                       <>
-                        <span aria-hidden="true" className="text-zinc-400">·</span>
+                        <span aria-hidden="true" className="text-zinc-500 dark:text-zinc-400">·</span>
                         <time
                           dateTime={post.publishedAt || post.updatedAt}
                           className="text-zinc-500 dark:text-zinc-400 normal-case tracking-normal"
@@ -130,7 +130,7 @@ export default function MostRecentArticlesSection({
                     )}
                     {post.readingTime && (
                       <>
-                        <span aria-hidden="true" className="text-zinc-400">·</span>
+                        <span aria-hidden="true" className="text-zinc-500 dark:text-zinc-400">·</span>
                         <span className="text-zinc-500 dark:text-zinc-400 normal-case tracking-normal">
                           {post.readingTime} de leitura
                         </span>

@@ -19,6 +19,22 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(h1Count).toBe(1);
     expect(html).toContain("Mais Lidos da Semana");
     expect(html).toContain("Em alta");
+    expect(html).toContain("Applin Lê • Podcast");
+    expect(html).toContain("Ouvir Guia Completo");
+  });
+
+  it("renders HomeUtilityBar with quick access to practical tools and models", () => {
+    expect(html).toContain("Ferramentas e Modelos de Mesa");
+    expect(html).toContain("Modelos de Currículo");
+    expect(html).toContain("Mensagens para WhatsApp");
+    expect(html).toContain("Ofícios &amp; Pisos Salariais");
+    expect(html).toContain("Profissionais 45+ &amp; CLT");
+  });
+
+  it("renders WhatsAppFeaturedSection with ready-to-copy approach script", () => {
+    expect(html).toContain('id="mensagens-prontas-whatsapp"');
+    expect(html).toContain("Como Enviar Mensagem para o Recrutador no WhatsApp");
+    expect(html).toContain("Copiar Mensagem Pronta");
   });
 
   it("persists hero highlights in general view and across category tabs", () => {
