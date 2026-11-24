@@ -58,14 +58,6 @@ export default function AppRootLayout({ children, htmlLang }: { children: React.
       >
         Pular para o conteúdo principal
       </a>
-      {adsenseClientId && (
-        <Script
-          id="google-adsense"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
-          strategy="lazyOnload"
-          crossOrigin="anonymous"
-        />
-      )}
       {gaId && <><Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="lazyOnload" /><Script id="google-analytics" strategy="lazyOnload">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${gaId}',{send_page_view:false});`}</Script></>}
       {shouldEnablePostHog && (
         <Script id="posthog-init" strategy="lazyOnload">

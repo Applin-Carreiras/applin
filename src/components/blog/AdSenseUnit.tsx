@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Script from "next/script";
 
 export interface AdSenseUnitProps {
   slot: string;
@@ -72,10 +73,17 @@ export default function AdSenseUnit({
   }, []);
 
   return (
-    <aside
-      className={`my-8 w-full min-h-[280px] overflow-hidden text-center rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 p-2 sm:p-4 border border-zinc-100 dark:border-zinc-800/80 ${className}`}
-      {...(label ? { "aria-label": label } : {})}
-    >
+    <>
+      <Script
+        id="google-adsense"
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1617947243547979"
+        strategy="lazyOnload"
+        crossOrigin="anonymous"
+      />
+      <aside
+        className={`my-8 w-full min-h-[280px] overflow-hidden text-center rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 p-2 sm:p-4 border border-zinc-100 dark:border-zinc-800/80 ${className}`}
+        {...(label ? { "aria-label": label } : {})}
+      >
       {label ? (
         <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
           {label}
@@ -92,6 +100,7 @@ export default function AdSenseUnit({
         {...(responsive ? { "data-full-width-responsive": "true" } : {})}
       />
     </aside>
+    </>
   );
 }
 
