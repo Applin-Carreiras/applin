@@ -136,8 +136,11 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
           </span>
         </div>
 
-        {/* Capa do Episódio 16:9 */}
-        <div className="relative mt-2 aspect-[16/9] w-full overflow-hidden rounded-xl bg-zinc-900 group">
+        {/* Capa do Episódio 16:9 com reserva estrita de espaço para CLS = 0 */}
+        <div
+          style={{ aspectRatio: "16 / 9" }}
+          className="relative mt-2 aspect-video w-full overflow-hidden rounded-xl bg-zinc-900 group"
+        >
           <Image
             src={activeEpisode.coverImage}
             alt={activeEpisode.title}

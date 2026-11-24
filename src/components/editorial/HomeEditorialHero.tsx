@@ -40,11 +40,12 @@ export default function HomeEditorialHero({
         {/* COLUNA 1: MANCHETE LÍDER COM BULLETS NO RODAPÉ (BENCHMARK ADMINISTRADORES) */}
         <article className="lg:col-span-5 xl:col-span-5 flex flex-col justify-between">
           <div>
-            {/* Imagem de Capa 16:9 */}
+            {/* Imagem de Capa 16:9 com reserva estrita de espaço para CLS = 0 */}
             {leadArticle.media?.coverHorizontal && (
               <Link
                 href={leadUrl}
-                className="relative block w-full overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-800 aspect-[16/9] shadow-xs transition-transform duration-300 hover:shadow-md"
+                style={{ aspectRatio: "16 / 9" }}
+                className="relative block w-full overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-800 aspect-video shadow-xs transition-transform duration-300 hover:shadow-md"
               >
                 <Image
                   src={leadArticle.media.coverHorizontal}
