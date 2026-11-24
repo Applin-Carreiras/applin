@@ -620,4 +620,58 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(videoNode).toBeUndefined();
     });
   });
+
+  describe("AudioObject (Applin Lê - Audio Podcast Flywheel)", () => {
+    it("injeta AudioObject no @graph e vincula ao articleNode quando o artigo possui podcast", () => {
+      const postWithAudio: BlogPost = {
+        ...basePost,
+        slug: "como-enviar-curriculo-pelo-whatsapp" as BlogPost["slug"],
+        publishedAt: "2026-11-13T03:01:50Z",
+      };
+
+      const result = buildBlogPostingStructuredData(postWithAudio);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+      const articleNode = graph.find((n) => n["@type"] === "BlogPosting") as Record<string, unknown> | undefined;
+      const audioNode = graph.find((n) => n["@type"] === "AudioObject") as Record<string, unknown> | undefined;
+
+      expect(articleNode).toBeDefined();
+      expect(articleNode?.audio).toEqual({
+        "@id": "https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp#audio",
+      });
+
+      expect(audioNode).toBeDefined();
+      expect(audioNode?.name).toBe("Como Enviar Currículo pelo WhatsApp: 4 Linhas para Ser Respondido");
+      expect(audioNode?.contentUrl).toBe("https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR");
+      expect(audioNode?.encodingFormat).toBe("audio/mpeg");
+      expect(audioNode?.duration).toBe("PT9M9S");
+      expect(audioNode?.uploadDate).toBe("2026-11-13T03:01:50Z");
+      expect(audioNode?.inLanguage).toBe("pt-BR");
+      expect(audioNode?.author).toEqual({
+        "@type": "Person",
+        name: "Dora Ramos",
+      });
+      expect(audioNode?.publisher).toEqual({
+        "@id": "https://applin.com.br/#organization",
+      });
+      expect(audioNode?.isPartOf).toEqual({
+        "@id": "https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp#webpage",
+      });
+    });
+
+    it("não injeta AudioObject quando o artigo não possui podcast cadastrado", () => {
+      const postWithoutAudio: BlogPost = {
+        ...basePost,
+        slug: "curriculo-para-porteiro" as BlogPost["slug"],
+      };
+
+      const result = buildBlogPostingStructuredData(postWithoutAudio);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+      const articleNode = graph.find((n) => n["@type"] === "BlogPosting") as Record<string, unknown> | undefined;
+      const audioNode = graph.find((n) => n["@type"] === "AudioObject");
+
+      expect(articleNode).toBeDefined();
+      expect(articleNode?.audio).toBeUndefined();
+      expect(audioNode).toBeUndefined();
+    });
+  });
 });

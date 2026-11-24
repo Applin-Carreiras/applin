@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Search, ChevronRight, User } from "lucide-react";
+import { Menu, X, Search, ChevronRight, User, Headphones } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useSafeTranslation } from "@/hooks/useSafeTranslation";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
@@ -16,6 +16,20 @@ import HeaderSavedBadge from "@/components/layout/HeaderSavedBadge";
 import { useCurrentUser, logout } from "@/lib/auth/authStore";
 
 const SearchOverlay = dynamic(() => import("@/components/editorial/SearchOverlay"), { ssr: false });
+
+/* ─── Social / Platform Icons ─── */
+const SpotifyIcon = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.496 17.306c-.216.353-.674.466-1.026.25-2.812-1.718-6.353-2.106-10.523-1.153-.404.092-.81-.16-.902-.564-.092-.404.16-.81.564-.902 4.568-1.044 8.487-.604 11.637 1.343.353.216.466.674.25 1.026zm1.468-3.262c-.272.443-.85.584-1.293.312-3.22-1.979-8.129-2.551-11.938-1.394-.499.151-1.03-.135-1.182-.634-.151-.499.135-1.03.634-1.182 4.356-1.322 9.774-.683 13.467 1.587.443.272.584.85.312 1.311zm.126-3.41c-3.86-2.292-10.228-2.503-13.896-1.39-.59.179-1.218-.16-1.398-.75-.179-.59.16-1.218.75-1.398 4.218-1.28 11.253-1.037 15.688 1.595.53.315.702 1.002.387 1.532-.315.53-1.002.702-1.531.387z" />
+  </svg>
+);
+
+const YoutubeIcon = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17z" />
+    <polygon points="10 15 15 12 10 9" />
+  </svg>
+);
 
 /* ─── Color Tokens (Editorial palette for Applin) ─── */
 const COLORS = {
@@ -109,6 +123,21 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           {/* Center: Direct Navigation Links (Desktop) */}
           <nav className="hidden items-center gap-1.5 lg:gap-3 md:flex" aria-label="Navegação principal">
             {MAIN_NAV_LINKS.map((link) => {
+              if (link.external) {
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 lg:px-4 py-2 text-base font-semibold text-white/85 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+                    style={{ color: COLORS.headerText }}
+                  >
+                    <span>{link.label}</span>
+                    <span className="text-xs opacity-70" aria-hidden="true">↗</span>
+                  </a>
+                );
+              }
               const isActive =
                 link.href === "/"
                   ? normalizedPath === "/"
@@ -285,6 +314,45 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
               );
             })}
           </ul>
+
+          {/* Card Acolhedor: Applin Lê (Áudio & Vídeo) */}
+          <div className="mt-6 rounded-xl border border-white/15 bg-white/5 p-4 space-y-3">
+            <div className="flex items-center gap-2 text-white">
+              <Headphones className="h-4 w-4 text-[#BA2221]" aria-hidden="true" />
+              <h4 className="text-xs font-bold uppercase tracking-wider text-white/90">
+                Applin Lê (Áudio &amp; Vídeo)
+              </h4>
+            </div>
+            <p className="text-xs text-white/70 leading-relaxed">
+              Ouça ensaios narrados por Dora Ramos ou assista às análises completas.
+            </p>
+            <div className="flex flex-col gap-2 pt-1">
+              <a
+                href="https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[44px] items-center justify-between rounded-lg bg-white/10 hover:bg-white/20 px-3.5 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
+              >
+                <span className="flex items-center gap-2.5">
+                  <SpotifyIcon className="h-4 w-4 text-[#1DB954]" />
+                  <span>Ouvir no Spotify</span>
+                </span>
+                <span className="text-xs text-white/60">↗</span>
+              </a>
+              <a
+                href="https://www.youtube.com/@ApplinCarreiras"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[44px] items-center justify-between rounded-lg bg-white/10 hover:bg-white/20 px-3.5 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
+              >
+                <span className="flex items-center gap-2.5">
+                  <YoutubeIcon className="h-4 w-4 text-[#FF0000]" />
+                  <span>Assistir no YouTube</span>
+                </span>
+                <span className="text-xs text-white/60">↗</span>
+              </a>
+            </div>
+          </div>
         </nav>
       </aside>
 

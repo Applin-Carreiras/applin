@@ -43,6 +43,12 @@ const FacebookIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const SpotifyIcon = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.496 17.306c-.216.353-.674.466-1.026.25-2.812-1.718-6.353-2.106-10.523-1.153-.404.092-.81-.16-.902-.564-.092-.404.16-.81.564-.902 4.568-1.044 8.487-.604 11.637 1.343.353.216.466.674.25 1.026zm1.468-3.262c-.272.443-.85.584-1.293.312-3.22-1.979-8.129-2.551-11.938-1.394-.499.151-1.03-.135-1.182-.634-.151-.499.135-1.03.634-1.182 4.356-1.322 9.774-.683 13.467 1.587.443.272.584.85.312 1.311zm.126-3.41c-3.86-2.292-10.228-2.503-13.896-1.39-.59.179-1.218-.16-1.398-.75-.179-.59.16-1.218.75-1.398 4.218-1.28 11.253-1.037 15.688 1.595.53.315.702 1.002.387 1.532-.315.53-1.002.702-1.531.387z"/>
+  </svg>
+);
+
 /* ─── Footer Column Type ─── */
 interface FooterColumn {
   title: string;
@@ -73,6 +79,15 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
       ],
     },
     {
+      title: "Canais & Multimídia",
+      links: [
+        { label: "Podcast no Spotify", href: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR", external: true },
+        { label: "Canal no YouTube", href: "https://www.youtube.com/@ApplinCarreiras", external: true },
+        { label: "Amazon Music", href: "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego", external: true },
+        { label: "YouTube Music", href: "https://music.youtube.com/@ApplinCarreiras", external: true },
+      ],
+    },
+    {
       title: "Redação & Suporte",
       links: [
         { label: "Contato da Redação", href: "/contato-redacao" },
@@ -92,10 +107,11 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
   ];
 
   const socialLinks = [
+    { icon: SpotifyIcon, href: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR", label: "Spotify (Podcast Applin Lê)" },
+    { icon: YoutubeIcon, href: "https://www.youtube.com/@ApplinCarreiras", label: "YouTube" },
+    { icon: LinkedinIcon, href: "https://www.linkedin.com/company/applin-com-br", label: "LinkedIn" },
     { icon: InstagramIcon, href: "https://www.instagram.com/applin.com.br", label: "Instagram" },
     { icon: FacebookIcon, href: "https://www.facebook.com/applin.com.br", label: "Facebook" },
-    { icon: LinkedinIcon, href: "https://www.linkedin.com/company/applin-com-br", label: "LinkedIn" },
-    { icon: YoutubeIcon, href: "https://www.youtube.com/@ApplinCarreiras", label: "YouTube" },
   ];
 
   return (
@@ -104,7 +120,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
       <div className="mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand & Editorial Mission Column */}
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-5">
+          <div className="lg:col-span-4 flex flex-col justify-between space-y-5">
             <div className="space-y-4">
               <Link href="/" aria-label="Applin Carreiras - Página inicial" className="inline-flex items-center">
                 <Logo
@@ -147,7 +163,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
           </div>
 
           {/* Navigation Columns (Grid on right side) */}
-          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8">
             {columns.map((col) => (
               <div key={col.title} className="space-y-3.5">
                 <h3

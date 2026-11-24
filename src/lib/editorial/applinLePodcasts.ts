@@ -1,0 +1,55 @@
+export interface ApplinLePodcastEpisode {
+  slug: string;
+  title: string;
+  description: string;
+  spotifyUrl: string;
+  amazonMusicUrl: string;
+  rssContentUrl: string;
+  durationLabel: string;
+  durationIso: string;
+  publishedAt: string;
+  audioPersona: string;
+}
+
+export const APPLIN_LE_PODCASTS: Record<string, ApplinLePodcastEpisode> = {
+  "como-enviar-curriculo-pelo-whatsapp": {
+    slug: "como-enviar-curriculo-pelo-whatsapp",
+    title: "Como Enviar Currículo pelo WhatsApp: 4 Linhas para Ser Respondido",
+    description: "Versão narrada por Dora Ramos do guia prático sobre envio de currículo por WhatsApp.",
+    spotifyUrl: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
+    amazonMusicUrl: "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
+    rssContentUrl: "https://anchor.fm/s/11a5c8968/podcast/rss",
+    durationLabel: "9 min",
+    durationIso: "PT9M9S",
+    publishedAt: "2026-11-13T03:01:50Z",
+    audioPersona: "Dora Ramos",
+  },
+  "curriculo-para-profissionais-acima-de-50-anos": {
+    slug: "curriculo-para-profissionais-acima-de-50-anos",
+    title: "Currículo para Quem Tem Mais de 50 Anos: 3 Regras de Ouro",
+    description: "Versão narrada por Dora Ramos sobre posicionamento e combate ao etarismo em currículos.",
+    spotifyUrl: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
+    amazonMusicUrl: "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
+    rssContentUrl: "https://anchor.fm/s/11a5c8968/podcast/rss",
+    durationLabel: "8 min",
+    durationIso: "PT7M56S",
+    publishedAt: "2026-11-17T19:21:01Z",
+    audioPersona: "Dora Ramos",
+  },
+  "como-colocar-trabalho-autonomo-no-curriculo": {
+    slug: "como-colocar-trabalho-autonomo-no-curriculo",
+    title: "Trabalhou sem Carteira? Como Colocar Bico no Currículo sem Mentir",
+    description: "Versão narrada por Dora Ramos sobre como descrever trabalho autônomo e bicos no currículo.",
+    spotifyUrl: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
+    amazonMusicUrl: "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
+    rssContentUrl: "https://anchor.fm/s/11a5c8968/podcast/rss",
+    durationLabel: "6 min",
+    durationIso: "PT6M16S",
+    publishedAt: "2026-11-12T20:59:30Z",
+    audioPersona: "Dora Ramos",
+  },
+};
+
+export function getApplinLePodcast(slug: string): ApplinLePodcastEpisode | undefined {
+  return APPLIN_LE_PODCASTS[slug];
+}

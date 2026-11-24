@@ -2,6 +2,7 @@ import type { BlogPost } from "@/lib/seo/blog";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
+import { getApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
 import { resolveWikidataEntity } from "@/lib/seo/wikidataTaxonomy";
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 
@@ -622,6 +623,29 @@ export function buildBlogPostingStructuredData(
       contentUrl: `https://www.youtube.com/watch?v=${videoData.youtubeId}`,
       inLanguage: post.locale,
       isPartOf: { "@id": webPageId },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    });
+  }
+
+  const podcastData = getApplinLePodcast(post.slug);
+  if (podcastData) {
+    const audioId = `${pageUrl}#audio`;
+    articleNode.audio = { "@id": audioId };
+    graph.push({
+      "@type": "AudioObject",
+      "@id": audioId,
+      name: podcastData.title,
+      description: podcastData.description,
+      uploadDate: podcastData.publishedAt,
+      duration: podcastData.durationIso,
+      contentUrl: podcastData.spotifyUrl,
+      encodingFormat: "audio/mpeg",
+      inLanguage: post.locale,
+      isPartOf: { "@id": webPageId },
+      author: {
+        "@type": "Person",
+        name: podcastData.audioPersona,
+      },
       publisher: { "@id": `${SITE_URL}/#organization` },
     });
   }

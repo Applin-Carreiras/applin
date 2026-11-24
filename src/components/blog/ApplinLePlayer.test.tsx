@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { act } from "react";
 import ApplinLePlayer from "./ApplinLePlayer";
 import type { ApplinLeVideo } from "@/lib/editorial/applinLeVideos";
+import type { ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
 
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -14,6 +15,19 @@ const mockVideo: ApplinLeVideo = {
   durationIso: "PT9M9S",
   publishedAt: "2026-11-13T03:01:50Z",
   thumbnailUrl: "https://i.ytimg.com/vi/DI9iDaInz-w/hqdefault.jpg",
+  audioPersona: "Dora Ramos",
+};
+
+const mockPodcast: ApplinLePodcastEpisode = {
+  slug: "como-enviar-curriculo-pelo-whatsapp",
+  title: "Como Enviar Currículo pelo WhatsApp: 4 Linhas para Ser Respondido",
+  description: "Versão narrada por Dora Ramos",
+  spotifyUrl: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
+  amazonMusicUrl: "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
+  rssContentUrl: "https://anchor.fm/s/11a5c8968/podcast/rss",
+  durationLabel: "9 min",
+  durationIso: "PT9M9S",
+  publishedAt: "2026-11-13T03:01:50Z",
   audioPersona: "Dora Ramos",
 };
 
@@ -42,6 +56,17 @@ describe("ApplinLePlayer (Lite Facade & Audio/Video Flywheel)", () => {
     expect(html).toContain("https://i.ytimg.com/vi/DI9iDaInz-w/hqdefault.jpg");
     expect(html).toContain("Aperte o play para ouvir a versão narrada");
     expect(html).not.toContain("<iframe");
+  });
+
+  it("renders audio streaming options for Spotify and Amazon Music with >= 40px touch targets", () => {
+    const html = renderToStaticMarkup(<ApplinLePlayer video={mockVideo} podcast={mockPodcast} />);
+
+    expect(html).toContain("Prefere ouvir no streaming?");
+    expect(html).toContain("Spotify");
+    expect(html).toContain("Amazon Music");
+    expect(html).toContain("https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR");
+    expect(html).toContain("music.amazon.com.br/podcasts");
+    expect(html).toContain("min-h-[40px]");
   });
 
   it("replaces facade with youtube-nocookie iframe upon click (Zero CLS)", async () => {

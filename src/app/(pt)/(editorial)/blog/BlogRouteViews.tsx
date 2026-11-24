@@ -4,6 +4,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 import BlogBlockRenderer from "@/components/blog/BlogBlockRenderer";
 import ApplinLePlayer from "@/components/blog/ApplinLePlayer";
 import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
+import { getApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
 import { AdSenseInArticle } from "@/components/blog/AdSenseUnit";
 import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
@@ -99,13 +100,14 @@ export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; s
   }
 
   const applinLeVideo = getApplinLeVideo(slug);
+  const applinLePodcast = getApplinLePodcast(slug);
 
   const Content = () => (
     <BlogBlockRenderer
       blocks={resolved.blocks}
       videoSlot={
         applinLeVideo ? (
-          <ApplinLePlayer video={applinLeVideo} />
+          <ApplinLePlayer video={applinLeVideo} podcast={applinLePodcast} />
         ) : undefined
       }
       leadCaptureSlot={
