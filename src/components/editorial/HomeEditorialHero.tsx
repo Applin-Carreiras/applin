@@ -51,6 +51,7 @@ export default function HomeEditorialHero({
                   alt={leadAlt}
                   fill
                   priority
+                  fetchPriority="high"
                   sizes="(min-width: 1280px) 42vw, (min-width: 1024px) 45vw, 100vw"
                   placeholder="blur"
                   blurDataURL={getBlurPlaceholder(leadArticle.media.blurDataURL)}

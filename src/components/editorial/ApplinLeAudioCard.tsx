@@ -51,12 +51,22 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
+  const [hasStarted, setHasStarted] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const activeEpisode = EPISODES.find((e) => e.slug === activeSlug) || EPISODES[0];
   const otherEpisodes = EPISODES.filter((e) => e.slug !== activeSlug);
 
   const togglePlay = () => {
+    if (!hasStarted) {
+      setHasStarted(true);
+      setTimeout(() => {
+        if (audioRef.current) {
+          audioRef.current.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+        }
+      }, 50);
+      return;
+    }
     if (!audioRef.current) return;
     if (isPlaying) {
       audioRef.current.pause();
@@ -76,7 +86,12 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
   const selectEpisode = (slug: string) => {
     setActiveSlug(slug);
     setCurrentTime(0);
-    setIsPlaying(true);
+    setHasStarted(true);
+    setTimeout(() => {
+      if (audioRef.current) {
+        audioRef.current.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+      }
+    }, 50);
   };
 
   const toggleMute = () => {
@@ -128,6 +143,7 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
             alt={activeEpisode.title}
             fill
             sizes="(min-width: 1024px) 33vw, 100vw"
+            loading="lazy"
             className="object-cover transition-transform duration-300 group-hover:scale-102"
           />
           {/* Overlay com botão play flutuante rápido sobre a foto */}
@@ -162,12 +178,12 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
           Narração por <strong className="text-white">{activeEpisode.audioPersona}</strong>
         </p>
 
-        {/* Player de Áudio com Stream Direto Funcional */}
+        {/* Player de Áudio com Stream Direto Sob Demanda (Zero Carga Inicial) */}
         <div className="mt-4 pt-3 border-t border-white/10">
           <audio
             ref={audioRef}
             key={activeEpisode.audioUrl}
-            src={activeEpisode.audioUrl}
+            src={hasStarted ? activeEpisode.audioUrl : undefined}
             onTimeUpdate={handleTimeUpdate}
             onLoadedMetadata={() => {
               if (audioRef.current && isPlaying) {
@@ -175,7 +191,7 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
               }
             }}
             onEnded={() => setIsPlaying(false)}
-            preload="metadata"
+            preload="none"
           />
 
           <div className="flex items-center gap-3">
