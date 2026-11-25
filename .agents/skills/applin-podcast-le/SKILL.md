@@ -110,55 +110,68 @@ A esteira de distribuição é centralizada em um **Feed RSS Universal** aliment
 
 Assim como o Google indexa páginas web através de texto, os algoritmos modernos de áudio (Spotify Search, Apple Podcasts, Amazon Music e os motores Whisper de transcrição neural) escaneiam e indexam tanto os **metadados escritos** quanto o **áudio falado**.
 
-### 3.1 A Regra de Ouro dos Primeiros 45 Segundos (Whisper / Transcrição Neural)
-* **Como funciona:** O Spotify e o Google transcrevem automaticamente todo áudio de podcast para indexação semântica e busca por voz.
-* **Regra obrigatória:** A apresentadora Dora Ramos DEVE vocalizar a **palavra-chave principal** e a **dor central do episódio** dentro dos primeiros **45 segundos**.
-* ❌ **Evitar:** Começar com 1 minuto de vinhetas musicais ou agradecimentos genéricos antes de dizer sobre o que é o episódio.
-* ✅ **Correto:**
-  > *"Olá, aqui é a Dora Ramos, e você está ouvindo o Applin Lê. No episódio de hoje, vamos responder uma das dúvidas mais comuns de quem está buscando emprego: trabalhou sem carteira assinada nos últimos anos? Como colocar esse período de bico no currículo sem mentir e sem ser desclassificado? Vamos ao passo a passo."*
+### 3.1 A Regra de Ouro dos Primeiros 30 a 45 Segundos (Whisper / Transcrição Neural)
+* **Como funciona:** O Spotify, o Google e a Amazon transcrevem automaticamente todo áudio de podcast via modelos de fala para texto (Whisper e motores neurais proprietários) para indexação semântica, recomendação de episódios semelhantes e busca por voz na Alexa.
+* **Regra obrigatória:** A apresentadora Dora Ramos DEVE vocalizar a **palavra-chave principal** e a **dor central do episódio** dentro dos primeiros **30 a 45 segundos**.
+* ❌ **Evitar:** Vinhetas musicais com mais de 5 segundos, saudações prolongadas ou agradecimentos antes de esclarecer a tese do episódio.
+* ✅ **Correto (Exemplo do Piloto 3):**
+  > *"Olá, aqui é a Dora Ramos, e você está ouvindo o Applin Lê. Passar meses ou anos trabalhando como autônomo, fazendo bicos ou consertos por conta própria não é tempo perdido. Mas como colocar esse trabalho informal no currículo sem mentir e sem ser desclassificado na triagem? Vamos ao passo a passo."*
 
-### 3.2 Fórmula do Título de Episódio ASO
-O título do episódio deve seguir a mesma engenharia de alto CTR aplicada aos artigos do blog (ver skill `applin-strategic-titles`):
+### 3.2 Tamanho e Duração Ideal do Episódio (Maximização de Taxa de Conclusão / Completion Rate)
+* **Duração Recomendada:** **5 a 9 minutos** (excepcionalmente até 10 minutos em temas de alta complexidade regulatória).
+* **Orçamento de Palavras:** **700 a 1.200 palavras faladas** na cadência natural de Dora Ramos (130 a 145 palavras por minuto).
+* **Fundamento Algorítmico de SEO:** Os motores de recomendação do Spotify e da Apple Podcasts priorizam fortemente a **Taxa de Conclusão (Listen-Through / Completion Rate)**. Um episódio conciso de 7 minutos que retém 85% a 95% do ouvinte durante seu trajeto no transporte público ou intervalo recebe muito mais distribuição algorítmica do que um episódio de 40 minutos com 70% de abandono prematuro.
 
-$$\text{Título} = [\text{Pergunta Prática ou Dor com Palavra-Chave}] \text{ | } \text{Applin Lê}$$
+### 3.3 Fórmula do Título de Episódio ASO (Mobile-First)
+O título do episódio deve seguir a engenharia de alto CTR e legibilidade mobile (ver skill `applin-strategic-titles`):
+
+$$\text{Título} = [\text{Palavra-Chave à Esquerda / Pergunta Prática}] \text{ | } \text{Applin Lê}$$
 
 * **Comprimento ideal:** 55 a 70 caracteres.
-* **Palavra-chave à esquerda:** Facilita a leitura em telas pequenas de smartphone.
-* **Sufixo de Autoridade:** Sempre terminar com ` | Applin Lê`.
+* **Palavra-Chave nos Primeiros 30 a 35 Caracteres:** Em aplicativos de smartphone (Spotify e Apple Podcasts mobile), títulos longos sofrem truncamento na listagem de episódios. A palavra-chave e a dor central devem vir imediatamente no início para que o ouvinte compreenda o tema antes das reticências (`...`).
+* **Sufixo Canônico Obrigatório:** Sempre finalizar com ` | Applin Lê`.
 
-#### Exemplos de Títulos Validados:
-* `Trabalhou sem Carteira? Como Colocar Bico no Currículo | Applin Lê` *(63 caracteres)*
-* `Currículo para Quem Tem Mais de 50 Anos: 3 Regras de Ouro | Applin Lê` *(68 caracteres)*
-* `Como Explicar Buraco no Currículo na Entrevista de Emprego | Applin Lê` *(67 caracteres)*
-* `Enviar Currículo por WhatsApp: 3 Erros que Reprovam | Applin Lê` *(61 caracteres)*
+#### Exemplos Reais Validados no Feed:
+* `Trabalhou sem Carteira? Como Colocar Bico no Currículo sem Mentir | Applin Lê` *(74 caracteres)*
+* `Passou dos 50 Anos? Como Superar o Etarismo no Currículo | Applin Lê` *(68 caracteres)*
+* `Como Mandar Currículo por WhatsApp sem Ser Ignorado | Applin Lê` *(60 caracteres)*
 
-### 3.3 Engenharia de Show Notes (Descrição do Episódio)
-A descrição de cada episódio no agregador deve seguir rigorosamente este template em 4 blocos:
+### 3.4 Engenharia de Show Notes (Descrição do Episódio)
+A descrição de cada episódio no agregador deve seguir rigorosamente a estrutura em **5 blocos estratégicos**:
 
 ```markdown
-[GANCHO INICIAL NAS 2 PRIMEIRAS LINHAS - Visível antes do botão "Ver mais". Contém a dor e a solução].
+[BLOCO 1: GANCHO DE OURO NOS PRIMEIROS 120-150 CARACTERES]
+Passar anos trabalhando como autônomo ou fazendo bicos não é tempo perdido. O erro é deixar um buraco no currículo. [Corta exatamente aqui antes do "Ver mais" no app mobile do Spotify/Apple].
 
-Neste episódio do Applin Lê, a jornalista Dora Ramos explica como [benefício central] sem [dor ou erro comum], garantindo que seu perfil seja bem avaliado pelos recrutadores e pelos sistemas automáticos (ATS).
+[BLOCO 2: CONTEXTO, BENEFÍCIO E PROMESSA]
+No Applin Lê de hoje, Dora Ramos ensina a transformar serviços informais em experiências de alta relevância prática para recrutadores e robôs de triagem (ATS).
 
-📌 O que você vai ouvir neste episódio:
-• 00:00 - Introdução e por que você não deve ter vergonha do trabalho informal
-• 01:25 - O erro fatal de deixar "buracos" vazios no currículo
-• 03:10 - Como transformar bicos em experiências válidas (com exemplos)
-• 05:40 - Os termos certos para usar no resumo profissional
-• 07:15 - Conclusão e dica prática para a entrevista
+[BLOCO 3: LINK CANÔNICO RASTREADO COM UTMS DO BLOG]
+📥 MODELOS PRONTOS PARA BAIXAR GRATUITAMENTE:
+Acesse o guia completo com modelos prontos para copiar e colar no seu celular:
+https://applin.com.br/blog/[slug]?utm_source=spotify&utm_medium=podcast&utm_campaign=applin_le&utm_content=[ep_slug]
 
-📖 Leia o artigo completo com modelos em PDF prontos para copiar:
-https://applin.com.br/blog/[slug]?utm_source=podcast&utm_medium=audio&utm_campaign=applin_le&utm_content=[ep_slug]
+[BLOCO 4: CAPÍTULOS E TIMESTAMPS CLICÁVEIS]
+⏱️ CAPÍTULOS DO ENSAIO:
+00:00 - O ofício sem carimbo: trabalho informal tem valor real
+01:30 - Por que você nunca deve escrever a palavra "bico" no currículo
+03:00 - Como formalizar: Prestador de Serviços e Comerciante Autônomo
+04:20 - Os 3 tópicos obrigatórios: clientes, rotina e responsabilidade
+05:30 - O que responder na entrevista se perguntarem sobre a carteira
 
-Compartilhe este episódio com quem está buscando uma oportunidade de trabalho!
+[BLOCO 5: FICHA TÉCNICA E TRANSPARÊNCIA E-E-A-T]
+FICHA TÉCNICA:
+Narrado por: Dora Ramos
+Pesquisa e Redação: Equipe Editorial Applin Carreiras
+Portal Oficial: https://applin.com.br
 ```
 
-### 3.4 Parâmetros UTM Obrigatórios para Rastreamento
+### 3.5 Parâmetros UTM Obrigatórios para Rastreamento
 Todo link apontando para o portal Applin DEVE conter a esteira de UTMs para identificação precisa no Google Analytics 4 e OpenSEO:
-* `utm_source=podcast`
-* `utm_medium=audio`
+* `utm_source=spotify` (ou `utm_source=amazon` / `utm_source=podcast`)
+* `utm_medium=podcast` (ou `utm_medium=audio`)
 * `utm_campaign=applin_le`
-* `utm_content=[slug_do_episodio]`
+* `utm_content=[slug_do_episodio]` (ex: `ep01_whatsapp`, `ep02_50mais`, `ep03_autonomo`)
 
 ---
 
