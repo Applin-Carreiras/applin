@@ -11,23 +11,25 @@ const SITE_URL = "https://applin.com.br";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Ferramentas | Applin",
+  title: "Ferramentas | Applin Carreiras",
   description:
-    "Explore as ferramentas gratuitas do Applin: calculadoras trabalhistas, geradores de mensagem e modelos práticos para sua carreira.",
+    "Ferramentas práticas e simuladores do Applin Carreiras: cálculo de rescisão trabalhista CLT, gerador de objetivo para currículo ATS e mensagens para WhatsApp.",
   alternates: {
     canonical: `${SITE_URL}/ferramentas`,
   },
   openGraph: {
-    title: "Ferramentas | Applin",
-    description: "Explore as ferramentas do Applin.",
+    title: "Ferramentas | Applin Carreiras",
+    description:
+      "Ferramentas práticas e simuladores do Applin Carreiras: cálculo de rescisão trabalhista CLT, gerador de objetivo para currículo ATS e mensagens para WhatsApp.",
     url: `${SITE_URL}/ferramentas`,
     type: "website",
     siteName: "Applin Carreiras",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ferramentas | Applin",
-    description: "Explore as ferramentas do Applin.",
+    title: "Ferramentas | Applin Carreiras",
+    description:
+      "Ferramentas práticas e simuladores do Applin Carreiras: cálculo de rescisão trabalhista CLT, gerador de objetivo para currículo ATS e mensagens para WhatsApp.",
   },
 };
 
@@ -36,22 +38,18 @@ export default function ToolsHubPage() {
 
   return (
     <main className="min-h-screen pb-16 md:pb-24 bg-slate-50/50">
-      {/* ─── Cabeçalho Elegante com Textura Sutil e Ondas de Luz (Mockup Hydrogen) ─── */}
+      {/* ─── Cabeçalho Elegante com Textura Sutil (Apenas Nome Ferramentas e Subtítulo Rico para SEO) ─── */}
       <section className="relative bg-[#0A2540] text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-white/10 shadow-sm overflow-hidden">
         {/* Glow decorativo de fundo */}
         <div className="absolute -right-20 -top-20 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute right-1/4 -bottom-24 w-80 h-80 bg-indigo-500/15 rounded-full blur-2xl pointer-events-none" />
 
         <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-sky-200 mb-3 backdrop-blur-xs border border-white/15">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Utilitários Práticos de Empregabilidade
-          </div>
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
             Ferramentas
           </h1>
-          <p className="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-            Explore as ferramentas gratuitas do Applin para simular direitos, gerar mensagens e acelerar sua recolocação.
+          <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+            O <strong>Applin Carreiras</strong> disponibiliza ferramentas práticas e gratuitas para trabalhadores e profissionais: simulação exata de rescisão trabalhista CLT (saldo de salário, aviso prévio, 13º proporcional, férias e multa do FGTS), geradores de frases de objetivo profissional para currículos otimizados para triagem automatizada ATS (Gupy, Kenoby) e modelos formais de contato com recrutadores via WhatsApp.
           </p>
         </div>
       </section>

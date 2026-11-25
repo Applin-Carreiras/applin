@@ -87,7 +87,7 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
         />
       </div>
 
-      {/* ─── Grade de Cards Ilustrados (Design Tátil Vivo) ─── */}
+      {/* ─── Grade de Cards Ilustrados (Sem Badges Genéricos) ─── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredTools.map((tool) => {
           const theme = getCategoryTheme(tool.slug, tool.categoryLabel);
@@ -102,13 +102,6 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
                 {/* Banner Ilustrado Superior */}
                 <div className="relative">
                   {renderIllustration(tool.slug)}
-
-                  {/* Badge "NOVO" no canto superior direito do banner */}
-                  {tool.isNew && (
-                    <span className="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-sky-800 shadow-xs border border-sky-100">
-                      NOVO
-                    </span>
-                  )}
                 </div>
 
                 {/* Conteúdo do Card */}
