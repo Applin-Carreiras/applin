@@ -89,6 +89,9 @@ function isKnownRoute(pathname, routes, blogSlugs) {
   if (pathname.startsWith("/topico/")) {
     return true;
   }
+  if (pathname.startsWith("/ferramentas/")) {
+    return true;
+  }
   return pathname.startsWith("/blog/") && blogSlugs.has(pathname.slice("/blog/".length));
 }
 

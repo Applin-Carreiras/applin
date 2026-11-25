@@ -1,0 +1,64 @@
+import { describe, expect, it } from "vitest";
+import { buildToolsHubSchema, buildToolSchema } from "./StructuredData";
+import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
+
+describe("tools structured data schemas", () => {
+  it("generates a canonical CollectionPage schema for the tools hub (/ferramentas)", () => {
+    const data = buildToolsHubSchema();
+    expect(data["@context"]).toBe("https://schema.org");
+
+    const graph = data["@graph"] as Array<Record<string, unknown>>;
+    expect(Array.isArray(graph)).toBe(true);
+
+    const collection = graph.find((node) => node["@type"] === "CollectionPage");
+    expect(collection).toBeDefined();
+    expect(collection?.["@id"]).toBe("https://applin.com.br/ferramentas#collection");
+    expect(collection?.url).toBe("https://applin.com.br/ferramentas");
+    expect(collection?.name).toContain("Ferramentas Gratuitas");
+
+    const about = collection?.about as Array<Record<string, unknown>>;
+    expect(Array.isArray(about)).toBe(true);
+    expect(about.some((thing) => thing.sameAs === "https://www.wikidata.org/wiki/Q186649")).toBe(true);
+    expect(about.some((thing) => thing.sameAs === "https://www.wikidata.org/wiki/Q5163172")).toBe(true);
+
+    const breadcrumb = graph.find((node) => node["@type"] === "BreadcrumbList");
+    expect(breadcrumb).toBeDefined();
+    expect(breadcrumb?.["@id"]).toBe("https://applin.com.br/ferramentas#breadcrumb");
+
+    const items = breadcrumb?.itemListElement as Array<{ position: number; name: string; item: string }>;
+    expect(items).toHaveLength(2);
+    expect(items[0].name).toBe("Início");
+    expect(items[0].item).toBe("https://applin.com.br");
+    expect(items[1].name).toBe("Ferramentas Gratuitas");
+    expect(items[1].item).toBe("https://applin.com.br/ferramentas");
+  });
+
+  it("generates a canonical WebApplication schema without price nodes or AggregateOffer", () => {
+    const tool = EDITORIAL_TOOLS[0];
+    const data = buildToolSchema(tool);
+    expect(data["@context"]).toBe("https://schema.org");
+
+    const graph = data["@graph"] as Array<Record<string, unknown>>;
+    const webApp = graph.find((node) => node["@type"] === "WebApplication");
+    expect(webApp).toBeDefined();
+    expect(webApp?.["@id"]).toBe(`https://applin.com.br/ferramentas/${tool.slug}#app`);
+    expect(webApp?.name).toBe(tool.name);
+    expect(webApp?.isAccessibleForFree).toBe(true);
+
+    // Guardrail mandatório: ZERO ofertas de preço comercial ou AggregateOffer
+    expect(webApp?.offers).toBeUndefined();
+    expect(webApp?.price).toBeUndefined();
+    expect(webApp?.priceCurrency).toBeUndefined();
+
+    const webPage = graph.find((node) => node["@type"] === "WebPage");
+    expect(webPage).toBeDefined();
+    expect(webPage?.["@id"]).toBe(`https://applin.com.br/ferramentas/${tool.slug}#webpage`);
+
+    const breadcrumb = graph.find((node) => node["@type"] === "BreadcrumbList");
+    expect(breadcrumb).toBeDefined();
+    const items = breadcrumb?.itemListElement as Array<{ position: number; name: string; item: string }>;
+    expect(items).toHaveLength(3);
+    expect(items[2].name).toBe(tool.name);
+    expect(items[2].item).toBe(`https://applin.com.br/ferramentas/${tool.slug}`);
+  });
+});

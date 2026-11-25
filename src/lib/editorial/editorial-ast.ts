@@ -32,6 +32,11 @@ export type EditorialBlock =
       }>;
     }
   | {
+      type: "table";
+      headers?: string[];
+      rows: string[][];
+    }
+  | {
       type: "example_box";
       title: string;
       paragraphs: string[];

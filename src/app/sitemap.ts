@@ -18,10 +18,12 @@ import {
   getPublishedTopics,
   getBlogPostsByTopic,
 } from "@/lib/editorial/topics";
+import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
 
 const siteUrl = "https://applin.com.br";
 
 export const STATIC_PAGE_LAST_MODIFIED: Record<string, string> = {
+  "/ferramentas": "2026-11-25T00:00:00.000Z",
   "/politica-editorial": "2026-10-21T00:00:00.000Z",
   "/politica-de-correcoes": "2026-09-24T00:00:00.000Z",
   "/quem-somos": "2026-11-11T00:00:00.000Z",
@@ -34,6 +36,7 @@ export const STATIC_PAGE_LAST_MODIFIED: Record<string, string> = {
 export const staticRoutes = [
   "",
   "/blog/recentes",
+  "/ferramentas",
   "/politica-editorial",
   "/politica-de-correcoes",
   "/contato-redacao",
@@ -254,6 +257,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
+  // 5. Páginas dinâmicas de ferramentas editoriais
+  const toolPages: MetadataRoute.Sitemap = [];
+  for (const tool of EDITORIAL_TOOLS) {
+    const url = `${siteUrl}/ferramentas/${tool.slug}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    toolPages.push({
+      url,
+      lastModified: "2026-11-25T00:00:00.000Z",
+    });
+  }
+
   // 6. Páginas institucionais e páginas estáticas raiz
   const staticPages: MetadataRoute.Sitemap = [];
   for (const path of staticRoutes) {
@@ -273,5 +288,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  return staticPages.concat(remoteEntries, blogPages, authorPages, topicPages);
+  return staticPages.concat(remoteEntries, blogPages, authorPages, topicPages, toolPages);
 }

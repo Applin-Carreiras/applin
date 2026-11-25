@@ -27,6 +27,7 @@ export const MAIN_NAV_LINKS: readonly NavItem[] = [
       ...HEADER_CLUSTER_LINKS,
     ],
   },
+  { label: "Ferramentas", href: "/ferramentas" },
   { label: "Salvos", href: "/salvos" },
   {
     label: "Applin Lê",
@@ -58,6 +59,7 @@ export const MAIN_NAV_LINKS: readonly NavItem[] = [
 export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
   { label: "Guias & Artigos", href: "/#feed-artigos" },
+  { label: "Ferramentas Gratuitas", href: "/ferramentas" },
   { label: "Artigos Salvos", href: "/salvos" },
 ];
 

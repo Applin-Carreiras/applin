@@ -11,9 +11,10 @@ describe("editorial navigation", () => {
   });
 
   it("configures direct main navigation links with valid routes", () => {
-    expect(MAIN_NAV_LINKS.length).toBeGreaterThanOrEqual(3);
+    expect(MAIN_NAV_LINKS.length).toBeGreaterThanOrEqual(4);
     expect(MAIN_NAV_LINKS.map((item) => item.href)).toContain("/");
     expect(MAIN_NAV_LINKS.map((item) => item.href)).toContain("/#feed-artigos");
+    expect(MAIN_NAV_LINKS.map((item) => item.href)).toContain("/ferramentas");
     expect(MAIN_NAV_LINKS.map((item) => item.href)).toContain("/salvos");
     expect(MAIN_NAV_LINKS.map((item) => item.href)).not.toContain("/contato-redacao");
     expect(MAIN_NAV_LINKS.map((item) => item.href)).not.toContain("/recursos-gratuitos");
@@ -23,6 +24,7 @@ describe("editorial navigation", () => {
     const paths = MOBILE_DRAWER_LINKS.map((item) => item.href);
     expect(paths).toContain("/");
     expect(paths).toContain("/#feed-artigos");
+    expect(paths).toContain("/ferramentas");
     expect(paths).toContain("/salvos");
     expect(paths).not.toContain("/ajuda");
     expect(paths).not.toContain("/politica-editorial");

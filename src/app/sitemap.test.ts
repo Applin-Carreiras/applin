@@ -20,6 +20,18 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     expect(home?.lastModified).toBeDefined();
     expect(home?.images).toContain("https://applin.com.br/opengraph-image");
 
+    // Ferramentas hub
+    const ferramentasHub = entries.find((e) => e.url === "https://applin.com.br/ferramentas");
+    expect(ferramentasHub).toBeDefined();
+    expect(ferramentasHub?.lastModified).toBeDefined();
+
+    // Ferramentas dinâmicas
+    const whatsTool = entries.find(
+      (e) => e.url === "https://applin.com.br/ferramentas/gerador-mensagem-whatsapp"
+    );
+    expect(whatsTool).toBeDefined();
+    expect(whatsTool?.lastModified).toBeDefined();
+
     // /blog consolidado via 301 para / e não consta no sitemap
     const blogHub = entries.find((e) => e.url === "https://applin.com.br/blog");
     expect(blogHub).toBeUndefined();

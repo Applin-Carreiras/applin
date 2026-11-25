@@ -277,6 +277,47 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
 
       return <BlogComparisonTable key={idx} rows={normalizedRows} />;
     }
+    case "table": {
+      const headers = (block as unknown as { headers?: string[] }).headers || [];
+      const rows = (block as unknown as { rows?: string[][] }).rows || [];
+      if (!Array.isArray(rows) || rows.length === 0) {
+        return null;
+      }
+      return (
+        <div key={idx} className="my-8 overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-2xs">
+          <table className="w-full border-collapse text-left text-sm md:text-base leading-relaxed">
+            {headers.length > 0 && (
+              <thead className="bg-[#0A2540] text-white">
+                <tr className="divide-x divide-zinc-700">
+                  {headers.map((h, hIdx) => (
+                    <th key={hIdx} scope="col" className="py-3.5 px-4 font-bold text-white tracking-wide">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+            )}
+            <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 text-zinc-900 dark:text-zinc-100">
+              {rows.map((row, rIdx) => (
+                <tr
+                  key={rIdx}
+                  className="align-top divide-x divide-zinc-200 dark:divide-zinc-800 even:bg-zinc-50/70 dark:even:bg-zinc-900/40 transition-colors hover:bg-zinc-100/50 dark:hover:bg-zinc-800/50"
+                >
+                  {row.map((cell, cIdx) => (
+                    <td
+                      key={cIdx}
+                      className={`py-3.5 px-4 ${cIdx === 0 ? "font-semibold text-zinc-900 dark:text-zinc-100" : ""}`}
+                    >
+                      {renderInlineContent(cell)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
     case "example_box":
       return (
         <BlogExampleBox

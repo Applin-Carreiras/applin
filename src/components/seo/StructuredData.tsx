@@ -1,5 +1,6 @@
 import type { BlogPost } from "@/lib/seo/blog";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
+import type { EditorialTool } from "@/lib/editorial/tools";
 import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
 import { getApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
@@ -653,6 +654,154 @@ export function buildBlogPostingStructuredData(
   return {
     "@context": "https://schema.org",
     "@graph": graph,
+  };
+}
+
+/**
+ * Constrói o grafo Schema.org canônico para o Hub de Ferramentas Gratuitas (/ferramentas).
+ * Declara CollectionPage vinculada à Organização e ao WebSite, com nós ontológicos do Wikidata.
+ */
+export function buildToolsHubSchema() {
+  const hubUrl = `${SITE_URL}/ferramentas`;
+  const collectionId = `${hubUrl}#collection`;
+  const breadcrumbId = `${hubUrl}#breadcrumb`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildApplinOrganization(),
+      buildApplinWebSite(),
+      {
+        "@type": "CollectionPage",
+        "@id": collectionId,
+        name: "Ferramentas Gratuitas de Carreira, Currículo e Direitos Trabalhistas — Applin",
+        url: hubUrl,
+        description:
+          "Suíte de ferramentas gratuitas, sem necessidade de cadastro, para simulação de rescisão CLT, elaboração de currículos e comunicação profissional.",
+        inLanguage: "pt-BR",
+        isPartOf: {
+          "@id": `${SITE_URL}/#website`,
+        },
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        about: [
+          {
+            "@type": "Thing",
+            name: "Currículo",
+            sameAs: "https://www.wikidata.org/wiki/Q186649",
+          },
+          {
+            "@type": "Thing",
+            name: "Consolidação das Leis do Trabalho",
+            sameAs: "https://www.wikidata.org/wiki/Q5163172",
+          },
+          {
+            "@type": "Thing",
+            name: "Emprego",
+            sameAs: "https://www.wikidata.org/wiki/Q656365",
+          },
+        ],
+        breadcrumb: {
+          "@id": breadcrumbId,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Início",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Ferramentas Gratuitas",
+            item: hubUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Constrói o grafo Schema.org canônico para a página individual de uma ferramenta (/ferramentas/[slug]).
+ * Utiliza WebApplication sem nós de preços comerciais, declarando isAccessibleForFree: true.
+ */
+export function buildToolSchema(tool: EditorialTool) {
+  const toolUrl = `${SITE_URL}/ferramentas/${tool.slug}`;
+  const webPageId = `${toolUrl}#webpage`;
+  const appId = `${toolUrl}#app`;
+  const breadcrumbId = `${toolUrl}#breadcrumb`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildApplinOrganization(),
+      buildApplinWebSite(),
+      {
+        "@type": "WebPage",
+        "@id": webPageId,
+        name: tool.seoTitle,
+        url: toolUrl,
+        description: tool.shortDescription,
+        inLanguage: "pt-BR",
+        isPartOf: {
+          "@id": `${SITE_URL}/#website`,
+        },
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        breadcrumb: {
+          "@id": breadcrumbId,
+        },
+        mainEntity: {
+          "@id": appId,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Início",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Ferramentas Gratuitas",
+            item: `${SITE_URL}/ferramentas`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: tool.name,
+            item: toolUrl,
+          },
+        ],
+      },
+      {
+        "@type": "WebApplication",
+        "@id": appId,
+        name: tool.name,
+        description: tool.fullDescription,
+        url: toolUrl,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "All",
+        browserRequirements: "Requires JavaScript. Requires HTML5.",
+        isAccessibleForFree: true,
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+      },
+    ],
   };
 }
 
