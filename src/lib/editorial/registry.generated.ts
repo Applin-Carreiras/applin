@@ -960,6 +960,106 @@ export const BLOG_ARTICLES = [
     }
   },
   {
+    "articleId": "como-comprovar-experiencia-sem-carteira-assinada",
+    "translations": {
+      "pt-BR": {
+        "slug": "como-comprovar-experiencia-sem-carteira-assinada",
+        "primaryTopicId": "experiencia-informal-autonomo",
+        "status": "published",
+        "title": "Como Comprovar Experiência sem Carteira Assinada: Guia CLT",
+        "seoTitle": "Como Comprovar Experiência sem Carteira: 5 Formas Válidas",
+        "type": "guide",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Como Comprovar Experiência sem Carteira Assinada: Guia CLT",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-comprovar-experiencia-sem-carteira-assinada/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-comprovar-experiencia-sem-carteira-assinada/cover-square.webp"
+        },
+        "description": "Aprenda como comprovar experiência profissional sem registro na carteira de trabalho perante a CLT. Modelos de declaração, RPA, MEI e orientações práticas.",
+        "excerpt": "Aprenda como comprovar experiência profissional sem registro na carteira de trabalho perante a CLT. Modelos de declaração, RPA, MEI e orientações práticas.",
+        "category": "Experiência profissional",
+        "cluster": "experiencia-informal-autonomo",
+        "searchIntent": "practical",
+        "primaryQuestion": "Como Comprovar Experiência sem Carteira Assinada: Guia CLT",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "Como Comprovar Experiência sem Carteira Assinada: Guia CLT",
+          "secondaryKeywords": [],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [
+          "self-employed-resume",
+          "resultados-no-curriculo-sem-numeros",
+          "como-fazer-curriculo-em-pdf-pelo-celular",
+          "general-services-resume",
+          "send-resume-by-whatsapp"
+        ],
+        "publishedAt": "2026-11-25T23:24:12.457Z",
+        "updatedAt": "2026-11-25T23:24:12.457Z",
+        "readingTime": "10 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "Para comprovar experiência profissional sem carteira de trabalho assinada perante a CLT, apresente declarações formais de prestação de serviços com telefone de contato do contratante, recibos de pagamento a autônomo (RPA), notas fiscais de MEI ou fotos de serviços realizados com duas referências legítimas.",
+        "tags": [
+          "comprovação de experiência",
+          "trabalho informal",
+          "CLT",
+          "autônomo",
+          "RPA",
+          "declaração de trabalho",
+          "MEI",
+          "currículo"
+        ],
+        "faq": [
+          {
+            "answer": "Legalmente, a empresa tem autonomia para selecionar o perfil que julgar mais adequado, mas recusar expressamente por falta de registro formal em carteira contraria a realidade do mercado e as normas do Ministério do Trabalho. Recrutadores sérios avaliam a capacidade técnica prática, os resultados entregues e a idoneidade das referências apresentadas.",
+            "question": "Empresas podem recusar um candidato só porque a experiência foi sem carteira assinada?"
+          },
+          {
+            "answer": "Sim, desde que a atividade tenha sido real, com responsabilidades práticas definidas. Não coloque o nome do familiar como se fosse um chefe formal sem avisá-lo: cite as tarefas executadas, o setor de atuação e combine previamente a autorização para contato caso a empresa queira checar a conduta profissional.",
+            "question": "Trabalhei para parentes ou amigos da família. Posso colocar no currículo?"
+          },
+          {
+            "answer": "Sim. Sob a ótica do Direito Civil e das relações de trabalho (Art. 442 da CLT), o contrato de trabalho e a prestação de serviços podem ser provados por qualquer meio admitido em direito. Uma declaração contendo dados do prestador e do contratante, período e descrição das atividades possui presunção de veracidade entre as partes.",
+            "question": "Declaração simples com assinatura e CPF tem validade jurídica?"
+          },
+          {
+            "answer": "Em processos seletivos para funções operacionais, administrativas ou comerciais, a checagem telefônica de referências é um dos passos mais frequentes, especialmente quando não há registro prévio na CTPS. Por isso, nunca informe telefones desatualizados ou de pessoas que não tenham autorizado a indicação.",
+            "question": "Recrutadores ligam mesmo para as referências indicadas?"
+          }
+        ],
+        "sources": [
+          {
+            "accessedAt": "2026-11-25",
+            "isPrimary": true,
+            "publisher": "Presidência da República - Casa Civil",
+            "title": "Consolidação das Leis do Trabalho (CLT) - Decreto-Lei nº 5.452/1943 (Art. 442 e Art. 443)",
+            "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm"
+          },
+          {
+            "accessedAt": "2026-11-25",
+            "isPrimary": true,
+            "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+            "title": "Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua) - Taxa de Informalidade",
+            "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html"
+          },
+          {
+            "accessedAt": "2026-11-25",
+            "isPrimary": true,
+            "publisher": "Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte",
+            "title": "Cartilha do Microempreendedor Individual (MEI) e Comprovação de Renda e Atividade",
+            "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor"
+          }
+        ]
+      }
+    }
+  },
+  {
     "articleId": "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
     "translations": {
       "pt-BR": {
@@ -1514,7 +1614,7 @@ export const BLOG_ARTICLES = [
             "carta de recomendacao diarista"
           ],
           "contentRole": "satellite",
-          "parentPillarId": "general-services-resume",
+          "parentPillarId": "curriculo-para-servicos-gerais",
           "targetMarket": "BR"
         },
         "commercialTarget": "/",
@@ -3622,6 +3722,7 @@ export const BLOG_ARTICLES = [
         ],
         "persona": "autonomo",
         "relatedArticleIds": [
+          "como-comprovar-experiencia-sem-carteira-assinada",
           "career-gap-resume",
           "send-resume-by-whatsapp",
           "return-to-work-resume",
@@ -3629,7 +3730,7 @@ export const BLOG_ARTICLES = [
           "general-services-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-18T18:33:46.886Z",
+        "updatedAt": "2026-11-25T23:25:50.034Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Você pode incluir bicos e trabalho autônomo no currículo quando eles mostram experiência útil para a vaga. Escreva qual serviço realizou, em que período trabalhou e quais tarefas fazia. Use uma descrição honesta e não invente empresa, CNPJ, clientes ou vínculo de carteira.",
