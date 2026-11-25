@@ -1063,6 +1063,123 @@ export const BLOG_ARTICLES = [
     }
   },
   {
+    "articleId": "como-fazer-curriculo-em-pdf-pelo-celular",
+    "translations": {
+      "pt-BR": {
+        "slug": "como-fazer-curriculo-em-pdf-pelo-celular",
+        "primaryTopicId": "formatacao-curriculo",
+        "status": "published",
+        "title": "Como Fazer Currículo em PDF no Celular em 5 Passos",
+        "seoTitle": "Como Fazer Currículo em PDF no Celular em 5 Passos",
+        "type": "guide",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Pessoa segurando celular smartphone com tela para edição e exportação de documento de currículo em PDF",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/como-fazer-curriculo-em-pdf-pelo-celular/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/como-fazer-curriculo-em-pdf-pelo-celular/cover-square.webp",
+          "photographer": "Santeri Viinamäki",
+          "provider": "Wikimedia Commons"
+        },
+        "description": "Aprenda como fazer currículo em PDF no celular em 5 passos usando Google Documentos ou Word. Veja modelos prontos para copiar e como salvar sem desformatar.",
+        "excerpt": "Aprenda como fazer currículo em PDF no celular em 5 passos usando Google Documentos ou Word. Veja modelos prontos para copiar e como salvar sem desformatar.",
+        "category": "Formatação e legibilidade",
+        "cluster": "formatacao-legibilidade",
+        "searchIntent": "practical",
+        "primaryQuestion": "Como fazer currículo em PDF pelo celular sem desformatar?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "como fazer curriculo em pdf no celular",
+          "secondaryKeywords": [
+            "como fazer currículo em pdf pelo celular",
+            "como salvar curriculo em pdf no celular",
+            "como criar currículo no celular",
+            "como fazer curriculo pelo celular no google docs",
+            "como fazer curriculo no celular word",
+            "fazer curriculo pelo celular gratis",
+            "curriculo no celular para whatsapp"
+          ],
+          "contentRole": "satellite",
+          "parentPillarId": "send-resume-by-whatsapp",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "persona": "maduro-45",
+        "relatedArticleIds": [
+          "send-resume-by-whatsapp",
+          "general-services-resume"
+        ],
+        "publishedAt": "2026-11-25T21:33:12.356Z",
+        "updatedAt": "2026-11-25T21:33:12.356Z",
+        "readingTime": "12 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "Para fazer currículo em PDF no celular sem desformatar, baixe o aplicativo gratuito Google Documentos ou Microsoft Word, copie uma estrutura simples de dados pessoais, objetivo, experiências e escolaridade, toque no menu de três pontos no canto superior da tela, escolha a opção \"Compartilhar e exportar\", selecione \"Salvar como\" e marque o formato \"Documento PDF (.pdf)\". O arquivo fica salvo na pasta de downloads do seu aparelho, pronto para ser anexado diretamente no WhatsApp ou em sites de vagas.",
+        "tags": [
+          "curriculo-no-celular",
+          "curriculo-em-pdf",
+          "formatacao-legibilidade",
+          "curriculo",
+          "whatsapp-emprego"
+        ],
+        "keyTakeaways": [
+          "O formato PDF é o único que preserva o espaçamento e as fontes originais do currículo, impedindo que as letras fiquem desconfiguradas ao serem abertas no celular do recrutador.",
+          "Aplicativos oficiais e gratuitos, como Google Documentos e Microsoft Word para celular, permitem redigir e gerar o PDF sem cobranças ocultas e sem marcas d'água.",
+          "Nunca envie fotos de papel ou impressões fotografadas pela câmera do aparelho, pois imagens dificultam a leitura e reduzem as chances de retorno.",
+          "Renomeie o arquivo salvo antes do envio com a regra simples 'Curriculo-SeuNome-Cargo.pdf' para facilitar o arquivamento por quem avalia a candidatura.",
+          "Ao anexar o currículo no WhatsApp, utilize sempre o ícone de clipe de papel e escolha a opção 'Documento', garantindo que o texto mantenha máxima nitidez."
+        ],
+        "faq": [
+          {
+            "answer": "O Google Documentos (Google Docs) é a ferramenta mais prática para quem usa Android, pois conecta diretamente com a conta do Gmail e salva as alterações em tempo real. Para quem tem familiaridade com computadores, o aplicativo do Microsoft Word para celular também oferece recursos completos de edição e exportação em formato PDF sem cobrar assinaturas para funções básicas.",
+            "question": "Qual o melhor aplicativo gratuito para fazer currículo no celular?"
+          },
+          {
+            "answer": "Fotos e capturas de tela comprimem o texto, deixam as letras embaçadas e não permitem que o selecionador copie seu telefone ou e-mail com um toque. Além disso, sistemas informatizados de seleção de vagas não conseguem ler imagens, descartando o candidato logo na primeira etapa.",
+            "question": "Por que não devo mandar uma foto ou print do currículo?"
+          },
+          {
+            "answer": "No Android, o documento fica armazenado na pasta 'Downloads' ou no aplicativo 'Arquivos' / 'Meus Arquivos'. No iPhone, o documento é direcionado para o aplicativo nativo 'Arquivos' (Files), dentro da pasta 'No Meu iPhone' ou no 'iCloud Drive'.",
+            "question": "Onde o arquivo em PDF fica guardado no celular após a exportação?"
+          },
+          {
+            "answer": "Não. Por normas de proteção de dados e privacidade, nunca informe números de RG, CPF, carteira de habilitação (a menos que a vaga de motorista exija categoria específica), título de eleitor ou dados bancários. O currículo inicial deve conter apenas nome completo, telefone com DDD, e-mail e cidade com bairro de moradia.",
+            "question": "É seguro colocar documentos pessoais como RG e CPF no currículo?"
+          },
+          {
+            "answer": "Como você criou o texto no Google Documentos ou no Word, basta abrir o aplicativo novamente, editar as linhas desejadas (como uma nova experiência profissional ou curso) e repetir a exportação para gerar um novo arquivo em PDF com a data atualizada.",
+            "question": "Como faço para atualizar as informações do currículo mais tarde?"
+          }
+        ],
+        "sources": [
+          {
+            "accessedAt": "2026-11-25",
+            "isPrimary": true,
+            "publisher": "Google Suporte Oficial",
+            "title": "Google Documentos: Como salvar ou exportar arquivos em PDF",
+            "url": "https://support.google.com/docs/answer/49925"
+          },
+          {
+            "accessedAt": "2026-11-25",
+            "isPrimary": true,
+            "publisher": "Microsoft Corporation",
+            "title": "Microsoft Support: Salvar ou converter em PDF em dispositivos móveis",
+            "url": "https://support.microsoft.com/pt-br/office/salvar-ou-converter-em-pdf-em-dispositivos-m%C3%B3veis-d85426da-3618-40e8-8258-00561578ff6f"
+          },
+          {
+            "accessedAt": "2026-11-25",
+            "isPrimary": true,
+            "publisher": "Ministério do Trabalho e Emprego (MTE / Governo Federal)",
+            "title": "Ministério do Trabalho e Emprego: Carteira de Trabalho Digital e orientações de contratação",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br"
+          }
+        ]
+      }
+    }
+  },
+  {
     "articleId": "como-preencher-perfil-na-gupy-para-passar-nos-testes",
     "translations": {
       "pt-BR": {
@@ -3553,10 +3670,11 @@ export const BLOG_ARTICLES = [
           "self-employed-resume",
           "general-services-resume",
           "describe-actual-job-duties",
-          "general-services-resume"
+          "general-services-resume",
+          "como-fazer-curriculo-em-pdf-pelo-celular"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-19T15:00:06.256Z",
+        "updatedAt": "2026-11-25T21:35:15.360Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo pelo WhatsApp, confira se o número e a vaga são confiáveis, anexe o currículo em PDF como documento e escreva uma mensagem curta. Diga seu nome, a vaga que procura e um detalhe verdadeiro sobre sua experiência ou disponibilidade. Não compartilhe documentos pessoais desnecessários.",
