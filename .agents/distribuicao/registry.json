@@ -129,6 +129,18 @@
       "type": "canonical_syndication",
       "mediumAuthor": "@genildob",
       "notes": "Tag canonical validada no DOM"
+    },
+    {
+      "id": "med-11",
+      "slug": "como-colocar-trabalho-autonomo-no-curriculo",
+      "title": "A Invisibilidade da Labuta Diária: Por Que o Mercado Brasileiro Desvaloriza a Experiência Fora da CLT (e Como Romper Esse Ciclo)",
+      "canonicalUrl": "https://applin.com.br/blog/como-colocar-trabalho-autonomo-no-curriculo",
+      "publicUrl": "https://genildob.medium.com/a-invisibilidade-da-labuta-di%C3%A1ria-por-que-o-mercado-brasileiro-desvaloriza-a-experi%C3%AAncia-fora-da-8efe76502f26",
+      "storyId": "8efe76502f26",
+      "status": "published",
+      "type": "exclusive_essay",
+      "mediumAuthor": "@genildob",
+      "notes": "Ensaio sociológico analítico exclusivo"
     }
   ],
   "distributionClusters": {
@@ -303,9 +315,9 @@
           "notes": "Post sem links externos no corpo. Menção institucional em texto puro."
         },
         "scribd": {
-          "status": "ready",
+          "status": "published",
           "title": "Guia Prático de Trabalho Autônomo e Bicos no Currículo: Modelos Prontos, Enquadramento Legal e Transição para a CLT (A4)",
-          "publicUrl": null,
+          "publicUrl": "https://pt.scribd.com/document/1100805053/Guia-Pratico-de-Trabalho-Autonomo-e-Bicos-no-Curriculo-Modelos-e-Enquadramento-Applin-Carreiras-pdf",
           "file": "07-scribd-guia-pratico-autonomo-bicos-pdf.md"
         },
         "tabnews": {
@@ -315,9 +327,10 @@
           "file": "08-tabnews-engenharia-freelance-bicos-ats.md"
         },
         "medium": {
-          "status": "ready",
+          "status": "published",
           "title": "A Invisibilidade da Labuta Diária: Por Que o Mercado Brasileiro Desvaloriza a Experiência Fora da CLT (e Como Romper Esse Ciclo)",
-          "publicUrl": null,
+          "publicUrl": "https://genildob.medium.com/a-invisibilidade-da-labuta-di%C3%A1ria-por-que-o-mercado-brasileiro-desvaloriza-a-experi%C3%AAncia-fora-da-8efe76502f26",
+          "storyId": "8efe76502f26",
           "file": "09-medium-ensaio-invisibilidade-trabalho-autonomo.md",
           "notes": "Ensaio sociológico analítico exclusivo para o público do Medium com interlink e assinatura"
         }

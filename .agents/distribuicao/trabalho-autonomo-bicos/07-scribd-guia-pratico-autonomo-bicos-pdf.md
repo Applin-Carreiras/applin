@@ -1,8 +1,10 @@
 # Ativo 07: Whitepaper Executivo — Document Stacking no Scribd (DR 90)
 
-**Status:** 📄 **GERADO COM SUCESSO (Pronto para Upload no Scribd)**  
+**Status:** ✅ **PUBLICADO NO SCRIBD**  
+**Data de Publicação:** 25 de Novembro de 2026  
 **Autor:** Genildo Burgos (Editor e Fundador do Applin Carreiras)  
 **Formato:** PDF Vetorial A4 Clicável (6 Páginas, 780 KB, Fontes Incorporadas)  
+**URL Pública no Scribd:** [https://pt.scribd.com/document/1100805053/Guia-Pratico-de-Trabalho-Autonomo-e-Bicos-no-Curriculo-Modelos-e-Enquadramento-Applin-Carreiras-pdf](https://pt.scribd.com/document/1100805053/Guia-Pratico-de-Trabalho-Autonomo-e-Bicos-no-Curriculo-Modelos-e-Enquadramento-Applin-Carreiras-pdf)  
 **Artigo Canônico Alvo:** [https://applin.com.br/blog/como-colocar-trabalho-autonomo-no-curriculo](https://applin.com.br/blog/como-colocar-trabalho-autonomo-no-curriculo)  
 **Arquivo Fonte Local Gerado:** `documents/Guia Pratico de Trabalho Autonomo e Bicos no Curriculo - Modelos e Enquadramento - Applin Carreiras.pdf`  
 **Pipeline de Compilação:** `npm run docs:generate:bicos`
