@@ -32,11 +32,16 @@
     "seo:bofu": "node ./scripts/seo-bofu-miner.mjs",
     "seo:reindex": "node ./scripts/seo-reindex.mjs",
     "adsense:audit": "node ./scripts/adsense-audit.mjs",
+    "distribution:status": "node ./scripts/distribution-status.mjs",
     "docs:generate": "node ./scripts/generate-document-stacking-pdf.mjs",
     "docs:generate:whatsapp": "node ./scripts/generate-whatsapp-document-stacking-pdf.mjs",
+    "docs:generate:bicos": "node ./scripts/generate-bicos-document-stacking-pdf.mjs",
     "outreach:draft": "node ./scripts/outreach/runOutreach.mjs",
     "outreach:send": "node ./scripts/outreach/runOutreach.mjs --send",
-    "outreach:sync": "node ./scripts/outreach/syncCrm.mjs"
+    "outreach:sync": "node ./scripts/outreach/syncCrm.mjs",
+    "podcast:validate": "node ./scripts/podcast-sync.mjs --dry-run",
+    "podcast:sync": "node ./scripts/podcast-sync.mjs --upload",
+    "podcast:upload": "node ./scripts/podcast-upload-episode.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1159.0",

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import BlogArticleLayout from "./BlogArticleLayout";
+import { BlogComparisonTable } from "./BlogContentBlocks";
 import type { BlogPost, BlogPostSlug } from "@/lib/seo/blog";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 
@@ -282,6 +283,61 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
       expect(html).toContain('aria-label="Publicidade Lateral"');
       expect(html).toContain("hidden xl:block");
       expect(html).toContain('data-ad-slot="3689832443"');
+    });
+  });
+
+  describe("FAQ Accordion & Heading Hierarchy (Clarity Dead Clicks & OpenSEO)", () => {
+    it("renders FAQ items as native open <details> and <summary> elements", () => {
+      const postWithFaq: BlogPost & { slug: BlogPostSlug } = {
+        ...basePost,
+        faq: [
+          {
+            question: "Como adaptar o currículo para sistemas ATS?",
+            answer: "Use fonte padrão, evite colunas e inclua palavras-chave da vaga.",
+          },
+        ],
+      };
+
+      const html = renderToStaticMarkup(
+        <BlogArticleLayout post={postWithFaq} Content={DummyContent} />
+      );
+
+      const faqSection = html.slice(html.indexOf('aria-labelledby="blog-faq-title"'));
+      expect(faqSection).toContain("<details");
+      expect(faqSection).toContain("open");
+      expect(faqSection).toContain("<summary");
+      expect(faqSection).toContain("<h3>Como adaptar o currículo para sistemas ATS?</h3>");
+      expect(faqSection).toContain("Use fonte padrão, evite colunas e inclua palavras-chave da vaga.");
+    });
+
+    it("maintains valid heading hierarchy without H2 -> H4 skips when BlogComparisonTable is rendered", () => {
+      const ContentWithComparison = () => (
+        <div>
+          <h2>Comparativo de Formatos</h2>
+          <BlogComparisonTable
+            rows={[
+              {
+                label: "Estrutura de Seções",
+                recommended: "Coluna única com títulos claros",
+                avoid: "Tabelas complexas e caixas de texto",
+              },
+            ]}
+          />
+        </div>
+      );
+
+      const html = renderToStaticMarkup(
+        <BlogArticleLayout post={basePost} Content={ContentWithComparison} />
+      );
+
+      expect(html).toContain('<h2 id="bottom-share-heading"');
+
+      const headingLevels = Array.from(html.matchAll(/<h([1-6])\b/g)).map((m) => Number(m[1]));
+      expect(headingLevels[0]).toBe(1);
+
+      for (let i = 1; i < headingLevels.length; i++) {
+        expect(headingLevels[i] - headingLevels[i - 1]).toBeLessThanOrEqual(1);
+      }
     });
   });
 });

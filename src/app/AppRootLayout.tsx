@@ -43,7 +43,6 @@ export default function AppRootLayout({ children, htmlLang }: { children: React.
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
   const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
-  const adsenseClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-1617947243547979";
   const clarityProjectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || "zbmzcblxka";
   const isDev = process.env.NODE_ENV === 'development';
   const shouldEnablePostHog = Boolean(posthogKey) && !isDev;

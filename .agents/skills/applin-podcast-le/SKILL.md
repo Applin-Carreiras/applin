@@ -1,13 +1,13 @@
 ---
 name: applin-podcast-le
-description: Master skill e guia definitivo de engenharia de podcast, Audio SEO (ASO), distribuição multicanal via RSS (Spotify, Amazon Music/Alexa, Apple Podcasts) e flywheel com o Blog Applin.
+description: Master skill e guia definitivo de engenharia de podcast, infraestrutura de Feed RSS proprietário no S3/Cloudflare CDN, Audio SEO (ASO), distribuição multicanal (Spotify, Amazon Music/Alexa, Apple Podcasts) e flywheel editorial com o Blog Applin.
 ---
 
-# Applin Lê: Master Skill de Podcast, Audio SEO (ASO) & Flywheel Editorial
+# Applin Lê: Master Skill de Podcast, Infraestrutura RSS & Flywheel Editorial
 
-Este documento é a **especificação técnica, editorial e estratégica definitiva** para o ecossistema de áudio **"Applin Lê"** — o podcast oficial de empregabilidade, carreira e orientação profissional do portal Applin (`https://applin.com.br`).
+Este documento é a **especificação técnica, arquitetural, editorial e estratégica definitiva** para o ecossistema de áudio **"Applin Lê"** — o podcast oficial de empregabilidade, carreira e orientação profissional do portal Applin (`https://applin.com.br`).
 
-Qualquer agente de IA, produtor de conteúdo ou engenheiro editorial encarregado de roteirizar, produzir, distribuir ou integrar episódios de áudio deve seguir estritamente as diretrizes deste manual.
+Qualquer agente de IA, produtor de conteúdo ou engenheiro editorial encarregado de roteirizar, codificar áudios, hospedar no S3, manter o Feed RSS e integrar episódios de áudio deve seguir estritamente as diretrizes deste manual.
 
 ---
 
@@ -17,25 +17,29 @@ O **"Applin Lê"** é a transposição em áudio dos guias práticos e aprofunda
 
 ```mermaid
 flowchart TD
-    subgraph Producao["1. Produção Editorial"]
+    subgraph Producao["1. Produção Editorial & Áudio"]
         Artigo["Artigo Blog Applin"] --> Adaptacao["Roteiro de Áudio (5 a 9 min)"]
-        Adaptacao --> Narracao["Voz Acolhedora Dora Ramos (WAV/MP3)"]
+        Adaptacao --> Narracao["Voz Dora Ramos (WAV)"]
+        Narracao --> FFmpeg["FFmpeg: AAC/M4A 192k CBR (44.1 kHz)"]
     end
 
-    subgraph Distribuicao["2. Distribuição Centralizada"]
-        Narracao --> SpotifyCreators["Spotify for Creators (Hub Mestre)"]
-        SpotifyCreators --> RSS["Feed RSS Universal (Anchor)"]
+    subgraph InfraS3["2. Infraestrutura Proprietária S3 + CDN"]
+        FFmpeg --> S3Audio["Amazon S3: podcast/episodes/*.m4a"]
+        S3Audio --> CloudflareCDN["Cloudflare CDN (HTTP 206 Byte-Range)"]
+        FeedGen["CLI podcast:sync"] --> S3Feed["S3: podcast/feed.xml & rss.xml"]
+        S3Feed --> CloudflareCDN
     end
 
-    subgraph Canais["3. Canais de Consumo Ativos"]
-        RSS --> Spotify["Spotify"]
-        RSS --> Amazon["Amazon Music + Alexa (ATIVO)"]
-        RSS --> Apple["Apple Podcasts"]
-        RSS --> Deezer["Deezer"]
+    subgraph Distribuicao["3. Distribuição Multicanal Automática (Polling)"]
+        CloudflareCDN --> Spotify["Spotify for Creators (Redirecionado)"]
+        CloudflareCDN --> Amazon["Amazon Music for Podcasters + Alexa"]
+        CloudflareCDN --> Apple["Apple Podcasts Connect"]
+        CloudflareCDN --> PlayerPortal["Player In-Article no Blog Applin"]
     end
 
     subgraph Flywheel["4. Flywheel de Retenção & SEO"]
-        Canais --> ShowNotes["Show Notes com UTMs Canônicas"]
+        Spotify --> ShowNotes["Show Notes com UTMs Canônicas"]
+        Amazon --> ShowNotes
         ShowNotes --> VisitasBlog["Tráfego Qualificado para o Artigo"]
         VisitasBlog --> DwellTime["Aumento de Dwell Time no Portal (>6 min)"]
         DwellTime --> GSC["Subida Orgânica no Google Search Console"]
@@ -53,192 +57,221 @@ flowchart TD
 * **Linguagem:** 100% em português brasileiro claro. Proibido o uso de jargões em inglês de RH sem desmistificação instantânea (ex: nunca falar apenas *"ATS"*; usar *"os robôs de triagem que leem seu currículo antes do recrutador"*).
 
 ### 1.3 Identidade Visual & Branding
-* **Capa Master:** `3000 x 3000 px` (quadrada, padrão Apple Podcasts / Spotify).
+* **Capa Master:** `3000 x 3000 px` (quadrada, PNG, padrão Apple Podcasts / Spotify).
 * **Paleta Oficial:**
   - Azul Marinho Editorial: `#0A2540` (fundo de autoridade e sobriedade).
   - Vermelho Carmim: `#BA2221` (detalhe de atração e assinatura da marca).
   - Branco Papel: `#FFFFFF` (tipografia de alta legibilidade).
 * **Tipografia:** `Source Serif 4` (título principal) e `Source Sans 3` (subtítulos e indicadores).
 * **Ativo no repositório:** `brand-kit-applin-carreiras/podcast/applin-le-podcast-cover-3000x3000.png`.
+* **URL Pública no S3/CDN:** `https://cdn.applin.com.br/podcast/applin-le-podcast-cover-3000x3000.png`.
 
 ---
 
-## 📡 2. Arquitetura de Distribuição Multicanal via RSS
+## 📡 2. Arquitetura de Distribuição Proprietária no Amazon S3 & Cloudflare CDN
 
-A esteira de distribuição é centralizada em um **Feed RSS Universal** alimentado pelo painel mestre, que propaga automaticamente os novos episódios para todas as plataformas de streaming do mercado.
+O Applin opera sua própria **infraestrutura independente e soberana de podcasting**, eliminando a dependência do Anchor/Spotify for Creators como host primário. O Spotify e a Amazon Music atuam como **assinantes agregadores** que realizam polling do feed RSS hospedado na nossa CDN.
 
 ```
-                                  ┌───► Spotify
-                                  │
-[Upload WAV/MP3]                  ├───► Amazon Music + Alexa (ATIVO)
-       │                          │
-       ▼                          ├───► Apple Podcasts
-[Spotify for Creators] ──► [Feed RSS Universal]
-                                  │
-                                  ├───► Deezer
-                                  │
-                                  └───► YouTube Podcasts (@applin)
+[Áudio Master WAV]
+       │
+       ▼ (FFmpeg AAC 192k)
+[Episódio .m4a] ──► [Amazon S3: podcast/episodes/*.m4a] ──► [Cloudflare CDN]
+                                                                  │
+[Gerador de Feed] ──► [Amazon S3: podcast/feed.xml & rss.xml] ────┤
+                                                                  ├──► Spotify (Redirecionado)
+                                                                  ├──► Amazon Music / Alexa
+                                                                  ├──► Apple Podcasts
+                                                                  └──► Applin Blog Player
 ```
 
-### 2.1 Dados Canônicos do Feed
-* **Feed RSS Universal:**
+### 2.1 URLs Canônicas do Feed RSS & Áudios
+* **Feed RSS Universal Canônico:**
   ```text
-  https://anchor.fm/s/11a5c8968/podcast/rss
+  https://cdn.applin.com.br/podcast/feed.xml
   ```
-* **Painel Central de Gestão:** Spotify for Creators (antigo Anchor). É nele que são feitos os uploads dos áudios masters, títulos, descrições ricas, tags e timestamps de capítulos.
+* **Feed RSS Alias (Compatibilidade com Agregadores):**
+  ```text
+  https://cdn.applin.com.br/podcast/rss.xml
+  ```
+* **Bucket S3:** `gb-core-blog-images-public-prod-genildoburgos` (Região: `us-east-2`).
+* **Prefixo de Episódios:** `podcast/episodes/<slug-do-episodio>.m4a`.
+* **CDN Base:** `https://cdn.applin.com.br`.
 
-### 2.2 Plataformas Integradas & Status
-1. **Spotify:**
-   - **Status:** **ATIVO** (distribuição nativa com suporte a capítulos e transcrição automática).
-   - **URL Oficial:** `https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR`
-2. **Amazon Music & Alexa:**
-   - **Status:** **ATIVO** (aprovado via Amazon Music for Podcasters).
-   - **URL Oficial:** `https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego`
-   - **Integração por Voz:** Disponível no ecossistema Amazon Echo. Ouvintes podem acionar diretamente via comando de voz:
-     > *"Alexa, tocar o podcast Applin Lê no Amazon Music."*
-3. **YouTube Music & YouTube Podcasts:**
-   - **Status:** **ATIVO**
-   - **URL Oficial:** `https://music.youtube.com/@ApplinCarreiras` (e canal `https://www.youtube.com/@ApplinCarreiras`)
-4. **Apple Podcasts:**
-   - **Status:** **ATIVO** (distribuição via Apple Podcasts Connect e RSS mirror).
-5. **Deezer:**
-   - **Status:** **ATIVO** (indexação automática via RSS).
+### 2.2 Requisitos Técnicos Estritos de Streaming & PSP-1
+O gerador do feed (`src/lib/podcast/podcastFeedGenerator.ts`) e o S3 são auditados contra o validador internacional **Podba.se** e cumprem:
+1. **HTTP HEAD & Byte-Range Requests (HTTP 206):** O S3 e o Cloudflare CDN suportam cabeçalho `Range: bytes=...`, essencial para streaming suave e aceitação na Apple Podcasts.
+2. **Escaping Estrito de Entidades XML:** Fora de blocos CDATA, todo caractere `&` em links de query string (`?utm_source=spotify&utm_medium=...`) DEVE ser escapado como `&amp;`. O gerador usa a função `escapeXml()`.
+3. **Namespaces PSP-1 (Podcast Standards Project):**
+   - `<podcast:locked>no</podcast:locked>`
+   - `<podcast:guid>c7a52e90-e51c-4b69-80b6-410a8c2794eb</podcast:guid>`
+4. **Preservação de GUIDs Legados (INVIOLÁVEL):** Os episódios 01, 02 e 03 migrados do Anchor possuem GUIDs imutáveis. Alterar esses GUIDs duplica os episódios no Spotify:
+   - Ep 01 (WhatsApp): `1321812a-3cb6-4f5f-b2f5-5bf0a88df9fa`
+   - Ep 02 (Etarismo 50+): `0b88be48-8df3-4ca9-8898-28a345e92265`
+   - Ep 03 (Autônomo/Bico): `23adaebf-a6a5-4fe1-85d1-3526343d852c`
+5. **Cache-Control Estratégico:**
+   - **Áudios (`.m4a`):** `public, max-age=31536000, immutable` (nunca expira, alta performance).
+   - **Feeds (`feed.xml` e `rss.xml`):** `public, max-age=60, s-maxage=60, stale-while-revalidate=300` (propagação rápida em até 60s).
+
+### 2.3 Padrão de Codificação de Áudio (FFmpeg)
+Os arquivos brutos sintetizados vêm em formato `.wav` (15 a 26 MB). Para podcasting e streaming mobile com baixa latência, o formato obrigatório é **AAC/M4A 192k CBR a 44.1 kHz**:
+```bash
+ffmpeg -y -i input.wav -c:a aac -b:a 192k -ar 44100 output.m4a
+```
+*Reduz o arquivo em ~75% (de 25 MB para 6 a 10 MB) mantendo integridade acústica estúdio.*
 
 ---
 
-## 🔍 3. Protocolo de Audio SEO (ASO — Audio Search Optimization)
+## 🛠️ 3. A Esteira CLI de Produção & Upload
+
+O repositório possui comandos CLI dedicados para automação de ponta a ponta:
+
+| Comando | Descrição |
+| :--- | :--- |
+| `npm run podcast:upload -- --file <caminho>` | Faz upload de um episódio `.m4a` para o S3, aplica headers de streaming e valida na CDN. |
+| `npm run podcast:validate` | Executa o dry-run do gerador de feed RSS localmente em `public/podcast/feed.xml` e audita GUIDs. |
+| `npm run podcast:sync` | Gera e envia o `feed.xml` e `rss.xml` atualizados para o S3/Cloudflare CDN. |
+| `npx vitest run src/lib/podcast/` | Executa a suíte de testes unitários automatizados do feed e do catálogo. |
+
+---
+
+## 🔍 4. Protocolo de Audio SEO (ASO — Audio Search Optimization)
 
 Assim como o Google indexa páginas web através de texto, os algoritmos modernos de áudio (Spotify Search, Apple Podcasts, Amazon Music e os motores Whisper de transcrição neural) escaneiam e indexam tanto os **metadados escritos** quanto o **áudio falado**.
 
-### 3.1 A Regra de Ouro dos Primeiros 45 Segundos (Whisper / Transcrição Neural)
-* **Como funciona:** O Spotify e o Google transcrevem automaticamente todo áudio de podcast para indexação semântica e busca por voz.
-* **Regra obrigatória:** A apresentadora Dora Ramos DEVE vocalizar a **palavra-chave principal** e a **dor central do episódio** dentro dos primeiros **45 segundos**.
-* ❌ **Evitar:** Começar com 1 minuto de vinhetas musicais ou agradecimentos genéricos antes de dizer sobre o que é o episódio.
-* ✅ **Correto:**
-  > *"Olá, aqui é a Dora Ramos, e você está ouvindo o Applin Lê. No episódio de hoje, vamos responder uma das dúvidas mais comuns de quem está buscando emprego: trabalhou sem carteira assinada nos últimos anos? Como colocar esse período de bico no currículo sem mentir e sem ser desclassificado? Vamos ao passo a passo."*
+### 4.1 A Regra de Ouro dos Primeiros 30 a 45 Segundos (Whisper / Transcrição Neural)
+* **Como funciona:** O Spotify, o Google e a Amazon transcrevem automaticamente todo áudio de podcast via modelos de fala para texto (Whisper e motores neurais proprietários) para indexação semântica, recomendação de episódios semelhantes e busca por voz na Alexa.
+* **Regra obrigatória:** A apresentadora Dora Ramos DEVE vocalizar a **palavra-chave principal** e a **dor central do episódio** dentro dos primeiros **30 a 45 segundos**.
+* ❌ **Evitar:** Vinhetas musicais com mais de 5 segundos, saudações prolongadas ou agradecimentos antes de esclarecer a tese do episódio.
+* ✅ **Correto (Exemplo do Piloto 3):**
+  > *"Olá, aqui é a Dora Ramos, e você está ouvindo o Applin Lê. Passar meses ou anos trabalhando como autônomo, fazendo bicos ou consertos por conta própria não é tempo perdido. Mas como colocar esse trabalho informal no currículo sem mentir e sem ser desclassificado na triagem? Vamos ao passo a passo."*
 
-### 3.2 Fórmula do Título de Episódio ASO
-O título do episódio deve seguir a mesma engenharia de alto CTR aplicada aos artigos do blog (ver skill `applin-strategic-titles`):
+### 4.2 Tamanho e Duração Ideal do Episódio (Maximização de Taxa de Conclusão / Completion Rate)
+* **Duração Recomendada:** **5 a 9 minutos** (excepcionalmente até 10 minutos em temas de alta complexidade regulatória).
+* **Orçamento de Palavras:** **700 a 1.200 palavras faladas** na cadência natural de Dora Ramos (130 a 145 palavras por minuto).
+* **Fundamento Algorítmico de SEO:** Os motores de recomendação do Spotify e da Apple Podcasts priorizam fortemente a **Taxa de Conclusão (Listen-Through / Completion Rate)**. Um episódio conciso de 7 minutos que retém 85% a 95% do ouvinte durante seu trajeto no transporte público ou intervalo recebe muito mais distribuição algorítmica do que um episódio de 40 minutos com 70% de abandono prematuro.
 
-$$\text{Título} = [\text{Pergunta Prática ou Dor com Palavra-Chave}] \text{ | } \text{Applin Lê}$$
+### 4.3 Fórmula do Título de Episódio ASO (Mobile-First)
+O título do episódio deve seguir a engenharia de alto CTR e legibilidade mobile (ver skill `applin-strategic-titles`):
+
+$$\text{Título} = [\text{Palavra-Chave à Esquerda / Pergunta Prática}] \text{ | } \text{Applin Lê}$$
 
 * **Comprimento ideal:** 55 a 70 caracteres.
-* **Palavra-chave à esquerda:** Facilita a leitura em telas pequenas de smartphone.
-* **Sufixo de Autoridade:** Sempre terminar com ` | Applin Lê`.
+* **Palavra-Chave nos Primeiros 30 a 35 Caracteres:** Em smartphones, títulos longos sofrem truncamento. A palavra-chave e a dor central devem vir no início.
+* **Sufixo Canônico Obrigatório:** Sempre finalizar com ` | Applin Lê`.
 
-#### Exemplos de Títulos Validados:
-* `Trabalhou sem Carteira? Como Colocar Bico no Currículo | Applin Lê` *(63 caracteres)*
-* `Currículo para Quem Tem Mais de 50 Anos: 3 Regras de Ouro | Applin Lê` *(68 caracteres)*
-* `Como Explicar Buraco no Currículo na Entrevista de Emprego | Applin Lê` *(67 caracteres)*
-* `Enviar Currículo por WhatsApp: 3 Erros que Reprovam | Applin Lê` *(61 caracteres)*
+#### Exemplos Reais Validados no Feed:
+* `Trabalhou sem Carteira? Como Colocar Bico no Currículo sem Mentir | Applin Lê` *(74 caracteres)*
+* `Passou dos 50 Anos? Como Superar o Etarismo no Currículo | Applin Lê` *(68 caracteres)*
+* `Como Mandar Currículo por WhatsApp sem Ser Ignorado | Applin Lê` *(60 caracteres)*
+* `Currículo para Serviços Gerais e Limpeza: O Que Colocar no Objetivo | Applin Lê` *(73 caracteres)*
+* `Como Colocar CNH no Currículo: 3 Regras para Não Perder a Vaga | Applin Lê` *(68 caracteres)*
 
-### 3.3 Engenharia de Show Notes (Descrição do Episódio)
-A descrição de cada episódio no agregador deve seguir rigorosamente este template em 4 blocos:
+### 4.4 Engenharia de Show Notes (Descrição do Episódio)
+A descrição de cada episódio deve seguir rigorosamente a estrutura em **5 blocos estratégicos**:
 
 ```markdown
-[GANCHO INICIAL NAS 2 PRIMEIRAS LINHAS - Visível antes do botão "Ver mais". Contém a dor e a solução].
+[BLOCO 1: GANCHO DE OURO NOS PRIMEIROS 120-150 CARACTERES]
+Passar anos trabalhando como autônomo ou fazendo bicos não é tempo perdido. O erro é deixar um buraco no currículo. [Corta exatamente aqui antes do "Ver mais" no app mobile do Spotify/Apple].
 
-Neste episódio do Applin Lê, a jornalista Dora Ramos explica como [benefício central] sem [dor ou erro comum], garantindo que seu perfil seja bem avaliado pelos recrutadores e pelos sistemas automáticos (ATS).
+[BLOCO 2: CONTEXTO, BENEFÍCIO E PROMESSA]
+No Applin Lê de hoje, Dora Ramos ensina a transformar serviços informais em experiências de alta relevância prática para recrutadores e robôs de triagem (ATS).
 
-📌 O que você vai ouvir neste episódio:
-• 00:00 - Introdução e por que você não deve ter vergonha do trabalho informal
-• 01:25 - O erro fatal de deixar "buracos" vazios no currículo
-• 03:10 - Como transformar bicos em experiências válidas (com exemplos)
-• 05:40 - Os termos certos para usar no resumo profissional
-• 07:15 - Conclusão e dica prática para a entrevista
+[BLOCO 3: LINK CANÔNICO RASTREADO COM UTMS DO BLOG]
+📥 MODELOS PRONTOS PARA BAIXAR GRATUITAMENTE:
+Acesse o guia completo com modelos prontos para copiar e colar no seu celular:
+https://applin.com.br/blog/[slug]?utm_source=spotify&utm_medium=podcast&utm_campaign=applin_le&utm_content=[ep_slug]
 
-📖 Leia o artigo completo com modelos em PDF prontos para copiar:
-https://applin.com.br/blog/[slug]?utm_source=podcast&utm_medium=audio&utm_campaign=applin_le&utm_content=[ep_slug]
+[BLOCO 4: CAPÍTULOS E TIMESTAMPS CLICÁVEIS]
+⏱️ CAPÍTULOS DO ENSAIO:
+00:00 - O ofício sem carimbo: trabalho informal tem valor real
+01:30 - Por que você nunca deve escrever a palavra "bico" no currículo
+03:00 - Como formalizar: Prestador de Serviços e Comerciante Autônomo
+04:20 - Os 3 tópicos obrigatórios: clientes, rotina e responsabilidade
+05:30 - O que responder na entrevista se perguntarem sobre a carteira
 
-Compartilhe este episódio com quem está buscando uma oportunidade de trabalho!
+[BLOCO 5: FICHA TÉCNICA E TRANSPARÊNCIA E-E-A-T]
+FICHA TÉCNICA:
+Narrado por: Dora Ramos
+Pesquisa e Redação: Equipe Editorial Applin Carreiras
+Portal Oficial: https://applin.com.br
 ```
 
-### 3.4 Parâmetros UTM Obrigatórios para Rastreamento
+### 4.5 Parâmetros UTM Obrigatórios para Rastreamento
 Todo link apontando para o portal Applin DEVE conter a esteira de UTMs para identificação precisa no Google Analytics 4 e OpenSEO:
-* `utm_source=podcast`
-* `utm_medium=audio`
+* `utm_source=spotify` (ou `utm_source=amazon` / `utm_source=podcast`)
+* `utm_medium=podcast` (ou `utm_medium=audio`)
 * `utm_campaign=applin_le`
-* `utm_content=[slug_do_episodio]`
+* `utm_content=[slug_do_episodio]` (ex: `ep01_whatsapp`, `ep02_50mais`, `ep04_servicos_gerais`, `ep05_cnh`)
 
 ---
 
-## 🔄 4. O Flywheel Editorial (Blog ↔ Áudio ↔ SERP)
+## 🔄 5. O Flywheel Editorial (Blog ↔ Áudio ↔ SERP)
 
 A integração entre o portal de texto e o podcast gera um ciclo virtuoso de autoridade mútua que alavanca diretamente o ranqueamento orgânico no Google:
 
-### 4.1 Mecanismo de Alavancagem de Dwell Time
+### 5.1 Mecanismo de Alavancagem de Dwell Time
 1. **O leitor chega pelo Google:** Procura uma dúvida prática no Google e clica em um artigo do Applin.
-2. **Encontra o Player do Applin Lê no topo:** Um player discreto e acessível permite ouvir o ensaio narrado enquanto lê ou enquanto faz outra atividade.
+2. **Encontra o Player do Applin Lê no artigo:** O componente `ApplinLePlayer` renderiza com visual acolhedor e reprodução imediata.
 3. **Explosão no Tempo de Permanência (Dwell Time):** A média de permanência na página sobe de 1 minuto para **6 a 8 minutos**.
-4. **Sinal Forte ao Google RankBrain / Helpful Content:** O Google interpreta a altíssima permanência e a ausência de *pogo-sticking* (retorno rápido à busca) como prova máxima de que o artigo respondeu à dúvida do usuário com autoridade exemplar.
-5. **Ganho de Posições na SERP:** O artigo avança para as 3 primeiras posições do Google.
+4. **Sinal Forte ao Google RankBrain / Helpful Content:** O Google interpreta a altíssima permanência e a ausência de retorno à busca como prova de alta utilidade e autoridade do artigo.
+5. **Ganho de Posições na SERP:** O artigo sobe para as primeiras posições orgânicas.
 
-### 4.2 Marcação de Dados Estruturados (Schema.org)
-Nos artigos do blog que possuem versão em podcast, o componente `StructuredData.tsx` deve incluir a entidade `AudioObject` associada ao artigo:
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "AudioObject",
-  "name": "Trabalhou sem Carteira? Como Colocar Bico no Currículo | Applin Lê",
-  "description": "Versão em áudio do guia prático sobre como descrever trabalho informal no currículo.",
-  "contentUrl": "https://anchor.fm/s/11a5c8968/podcast/rss",
-  "encodingFormat": "audio/mpeg",
-  "duration": "PT7M30S",
-  "author": {
-    "@type": "Person",
-    "name": "Dora Ramos"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Applin Carreiras",
-    "url": "https://applin.com.br"
-  }
-}
-```
+### 5.2 Catálogo de Podcasts no Código
+O arquivo [`src/lib/editorial/applinLePodcasts.ts`](file:///c:/Users/GenildoBurgosBarros/Desktop/bitbucket/teste/applin/src/lib/editorial/applinLePodcasts.ts) é o catálogo central consumido pelos componentes React (`ApplinLePlayer.tsx` e `StructuredData.tsx`). Todo novo episódio deve ser registrado lá com:
+* `slug`: Slug do artigo correspondente no blog.
+* `title`: Título oficial.
+* `audioUrl`: URL direta no S3/CDN (`https://cdn.applin.com.br/podcast/episodes/<slug>.m4a`).
+* `durationLabel`: Duração em minutos (ex: `"6 min"`).
+* `durationIso`: Duração ISO 8601 (ex: `"PT5M45S"`).
+* `audioPersona`: `"Dora Ramos"`.
 
 ---
 
-## 📋 5. Checklist Operacional de Lançamento de Novos Episódios
+## 📋 6. Passo a Passo Completo para Lançar um Novo Episódio
 
-Para cada novo episódio produzido, o agente ou redator deve percorrer este roteiro de 6 passos:
+Quando você tiver um novo áudio do Applin Lê para publicar, siga rigorosamente este roteiro:
 
 ```text
-[Passo 1: Seleção do Artigo Âncora]
-  ├── Consultar GSC / OpenSEO: selecionar artigos com alto volume de impressões
-  └── Priorizar guias com dúvidas práticas ou temas de alto engajamento da persona 45+
+[1. Obter e Codificar o Áudio]
+  ├── Pegar o arquivo .wav master (ex: de Downloads ou do Notion Hub)
+  ├── Executar FFmpeg para AAC 192k:
+  │     ffmpeg -y -i input.wav -c:a aac -b:a 192k -ar 44100 temp/podcast/<slug>.m4a
+  └── Obter duração exata com ffprobe e tamanho exato em bytes com Node/Python
 
-[Passo 2: Adaptação do Roteiro para Áudio]
-  ├── Converter tabelas e listas visuais em exemplos falados
-  ├── Eliminar frases como "veja na imagem abaixo" ou "clique no link aqui"
-  └── Manter a extensão planejada entre 5 e 9 minutos (700 a 1.200 palavras faladas)
+[2. Upload do Áudio para o S3]
+  ├── Executar:
+  │     npm run podcast:upload -- --file temp/podcast/<slug>.m4a
+  └── O script valida o streaming HTTP 206 via Cloudflare CDN automaticamente
 
-[Passo 3: Produção & Síntese da Voz de Dora Ramos]
-  ├── Voz serena, calorosa, pausada (sem afobação)
-  ├── Exportar áudio em formato WAV (44.1 kHz / 16-bit ou 24-bit) ou MP3 320 kbps
-  └── Normalização de loudness: entre -14 LUFS e -16 LUFS (padrão Spotify/Apple)
+[3. Atualizar o Catálogo e o Gerador de Feed]
+  ├── Em src/lib/editorial/applinLePodcasts.ts:
+  │     Cadastrar slug, title, audioUrl, durationLabel, durationIso
+  └── Em src/lib/podcast/podcastFeedGenerator.ts:
+        Adicionar item em APPLIN_LE_FEED_EPISODES com guid UUIDv4, show notes ricas,
+        link canônico com UTMs, enclosure com URL CDN, tamanho em bytes e duração.
 
-[Passo 4: Publicação no Spotify for Creators]
-  ├── Fazer upload do arquivo de áudio
-  ├── Inserir título ASO: [Dor Principal com Palavra-Chave] | Applin Lê
-  ├── Inserir Show Notes estruturadas com timestamps e link canônico com UTMs
-  └── Selecionar categoria: Carreiras / Educação / Negócios
+[4. Validar e Sincronizar o Feed RSS]
+  ├── Testar: npx vitest run src/lib/podcast/
+  └── Sincronizar com S3:
+        npm run podcast:sync
+        (Envia podcast/feed.xml e alias podcast/rss.xml para o S3 com cache de 60s)
 
-[Passo 5: Propagação RSS & Verificação]
-  ├── Verificar chegada no Spotify
-  ├── Testar reprodução na Amazon Music / Alexa ("Alexa, tocar podcast Applin Lê")
-  └── Conferir exibição na Apple Podcasts e Deezer
+[5. Atualizar o Notion Hub]
+  └── Na página do episódio no "Applin YouTube Hub":
+        - Marcar checkbox: "Áudio Podcast Distribuído: true"
+        - Preencher "Audio Bucket URL" com a URL CDN do .m4a
 
-[Passo 6: Integração no Blog & Purga ISR]
-  ├── Atualizar o registro do artigo no DynamoDB com o link do episódio de áudio
-  └── Disparar revalidação On-Demand de cache na Vercel (`npm run seo:reindex` ou `/api/revalidate`)
+[6. Versionar no Git]
+  └── Commit convencional: git commit -m "feat(podcast): ingere audio do ep XX no s3 e atualiza feed rss"
 ```
 
 ---
 
-## 🚫 6. Invariantes e Diretrizes Inegociáveis (Anti-Erros)
+## 🚫 7. Invariantes e Diretrizes Inegociáveis (Anti-Erros)
 
-* **Proibido Linguajar Corporativo Hermético:** Nunca use termos como *"networking agressivo"*, *"hard skills"*, *"job hopping"* sem traduzir imediatamente para o português do cotidiano (ex: *"a sua rede de contatos com ex-colegas de trabalho"*).
-* **Zero Fórmulas Mágicas:** Jamais prometa *"garantia de ser contratado em 24 horas"* ou macetes falsos para enganar recrutadores. O Applin constrói autoridade séria.
-* **Respeito à Dignidade do Trabalhador:** Toda abordagem a trabalhos informais, bicos, demissões ou tempo fora do mercado deve ser feita com absoluto respeito e validação emocional, demonstrando como transformar essas experiências em virtudes profissionais.
-* **Links Canônicos Sempre com UTM:** Nunca publique uma descrição de episódio com links sem os 4 parâmetros UTM definidos na seção 3.4.
+1. **Nunca Altere os GUIDs dos Episódios Legados:** Os GUIDs de Ep 01 (`1321812a...`), Ep 02 (`0b88be48...`) e Ep 03 (`23adaebf...`) NUNCA podem ser alterados. Fazer isso duplica os episódios no Spotify e corrompe as estatísticas de audiência.
+2. **Escaping Mandatório de `&` em XML:** Links em tags `<link>` ou `<enclosure>` fora de CDATA devem conter `&amp;` em vez de `&` puro. Use sempre `escapeXml()`.
+3. **Upload com Cache-Control Correto:** Áudios `.m4a` devem receber `max-age=31536000, immutable`. Feeds XML devem receber `max-age=60, s-maxage=60`.
+4. **Byte-Range Obrigatório:** Nunca envie áudios para provedores que não suportem `Accept-Ranges: bytes` (a Apple Podcasts rejeita o feed). O S3 configurado já suporta nativamente.
+5. **Zero Clickbait e Respeito Máximo:** Toda abordagem deve ser acolhedora para o trabalhador maduro (45+) e ofícios operacionais, com total transparência da voz neural de Dora Ramos.

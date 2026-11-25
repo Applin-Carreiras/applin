@@ -68,6 +68,18 @@ Qualquer peça produzida para distribuição externa deve respeitar as seguintes
    - Estritamente proibido vincular ou citar contas no **X (antigo Twitter)** ou **Threads**.
 5. **Fidelidade Factual e Fontes Primárias:**
    - Todo dado técnico, trabalhista ou salarial deve refletir fontes oficiais brasileiras (MTE, CBO, IBGE, Planalto/CLT) articuladas com a análise metodológica do Applin.
+6. **Formatação Adaptada ao Editor & Links Clicáveis (Higiene de Colagem):**
+   - Proibido excesso de formatação (negritos acumulados, tabelas Markdown densas ou tags HTML pesadas) que quebrem ou fiquem ilegíveis ao copiar/colar em editores restritos.
+   - **TabNews e Portal Contábeis:** Usar **URLs puras explícitas** (`https://applin.com.br/blog/...`) para assegurar que a plataforma transforme a URL em link clicável sem sujar o texto. No Portal Contábeis, enviar **texto limpo** sem marcações `#` ou tabelas.
+   - **LinkedIn Pulse, Substack, Medium e Quora:** Links contextuais limpos embutidos de forma natural.
+   - **Reddit:** Zero links no corpo do post principal.
+7. **Interlinking Estratégico Obrigatório:**
+   - Além do link canônico principal do cluster, incluir sempre que fizer sentido editorial **1 link complementar** apontando para outro artigo-pilar do acervo do Applin (ex.: WhatsApp, 50+, Serviços Gerais, Lacuna no Currículo ou Cálculo de Rescisão). Isso multiplica a transferência de autoridade interna e a descoberta de entidades pelo Googlebot e motores de IA.
+8. **Assinatura Institucional Obrigatória no Fim do Artigo:**
+   - Todo artigo externo (com exceção do Reddit, que não aceita links no corpo) deve obrigatoriamente encerrar com o bloco de assinatura padronizado:
+     > *Artigo publicado originalmente no [Nome da Plataforma] por Genildo Burgos, especialista em empregabilidade e fundador do Applin Carreiras (https://applin.com.br).*
+9. **Checklist Obrigatório de Cobertura dos 9 Canais (Zero Esquecimento):**
+   - Ao conceber qualquer novo cluster de autoridade, é mandatório planejar a matriz cobrindo os **9 canais** mapeados (incluindo indispensavelmente **Medium — Ensaio Exclusivo** e **TabNews**). Se algum canal não for aplicável por incompatibilidade temática estrita (ex.: conteúdo estritamente operacional não ter fit com devs), deve constar expressamente a justificativa de `N/A`.
 
 ---
 
@@ -110,23 +122,27 @@ Todos os textos gerados pela esteira externa devem cumprir as métricas de quali
 sequenceDiagram
     autonumber
     actor Agente as Agente / Redator
+    participant Status as npm run distribution:status
     participant GSC as Google Search Console
     participant Registry as registry.generated.ts
     participant Framework as Writing Frameworks
     participant Output as .agents/distribuicao/
     participant Canal as Plataforma Externa
+    participant CentralLog as registry.json
 
+    Agente->>Status: Consulta cobertura atual e evita retrabalho
     Agente->>GSC: Identifica artigo líder com impressões represadas (Posição 6 a 18)
     Agente->>Registry: Obtém dados canônicos, título, URL e tese central
     Agente->>Framework: Seleciona canal e estrutura em references/writing-frameworks.md
     Agente->>Output: Redige pacote em .agents/distribuicao/<slug>/<canal>.md
     Agente->>Agente: Audita métricas de legibilidade e links contextuais
     Agente->>Canal: Publica (ou prepara para aprovação do fundador)
-    Agente->>Output: Registra URL publicada e metadados no log de distribuição
+    Agente->>Output: Registra URL publicada e metadados no README local
+    Agente->>CentralLog: Atualiza .agents/distribuicao/registry.json
 ```
 
-### Passo 1: Seleção do Artigo Alvo no GSC e Registry
-Identifique artigos no acervo do Applin que já possuem impressões relevantes no Google, mas que oscilam entre as posições 6 e 18. Estes são os candidatos prioritários para Authority Stacking.
+### Passo 1: Seleção do Artigo Alvo no GSC, Registry e Status de Distribuição
+Antes de iniciar, execute `npm run distribution:status` para checar quais clusters e canais já estão ativos. Em seguida, identifique artigos no acervo do Applin que já possuem impressões relevantes no Google, mas que oscilam entre as posições 6 e 18. Estes são os candidatos prioritários para Authority Stacking.
 
 ### Passo 2: Seleção das Plataformas Estratégicas
 Para cada artigo alvo, selecione de **2 a 4 canais complementares**. Exemplo:
@@ -148,5 +164,8 @@ Salve os arquivos gerados no diretório dedicado:
   └── README.md (Log com data, autor, canal e links públicos ativos)
 ```
 
-### Passo 5: Publicação e Registro
-Após a submissão no canal, registre a URL gerada e a data de publicação no `README.md` da pasta do artigo, permitindo auditoria contínua de indexação e menções generativas.
+### Passo 5: Publicação e Registro no Single Source of Truth
+Após a submissão no canal:
+1. Registre a URL gerada e a data de publicação no `README.md` da pasta do artigo.
+2. **Atualize obrigatoriamente o arquivo central `.agents/distribuicao/registry.json`** com o status (`published`), link público ativo e arquivo correspondente.
+3. Execute `npm run distribution:status --check` para garantir que o registro permaneça íntegro e sincronizado.

@@ -9,12 +9,15 @@ Este documento detalha o perfil operacional, audiência, mecânica técnica, dir
 * **Audiência:** Desenvolvedores de software, engenheiros de dados, DevOps, criadores de produto e entusiastas de tecnologia no Brasil.
 * **Tom & Linguagem:** Técnico, pragmático, orientado à arquitetura de sistemas e código aberto. A comunidade valoriza explicações detalhadas de engenharia reversa e soluções práticas, abominando autopromoção rasa ou posts vazios de marketing.
 * **Mecânica de Publicação:**
-  * Editor Markdown puro.
+  * Editor Markdown nativo.
   * Suporte a blocos de código (` ```bash `, ` ```json `, etc.), tabelas e citações.
   * Título objetivo com gancho técnico forte.
+  * **Higiene de formatação:** Evite negritos em excesso e formatação rebuscada que polua a leitura dos desenvolvedores.
 * **Protocolo de Linkagem & Autoridade:**
-  * Permitido 1 link de citação para aprofundamento metodológico no Applin (ex: para o artigo original com testes e métricas).
+  * **URLs Puras Explícitas Obrigatórias:** No TabNews, insira o link em formato de URL pura (`https://applin.com.br/blog/<slug>`), e NÃO com links embutidos em palavras (`[âncora](url)`). A plataforma processa a URL pura de forma muito mais limpa, garantindo clicabilidade e transparência aos membros da comunidade.
+  * Permitido 1 link canônico de aprofundamento metodológico + 1 interlink complementar para outro artigo do Applin em URL pura.
   * O conteúdo deve entregar o valor completo diretamente no TabNews (ex: explicar o algoritmo ou parsing completo).
+  * Encerrar com o bloco de assinatura institucional padronizada.
 * **Caso Real Publicado pelo Applin:**
   * *Artigo:* **A mecânica por trás dos parsers de ATS: por que modelos bonitos do Canva quebram a leitura de currículos (e como resolver)**
   * *URL Pública:* `https://www.tabnews.com.br/genildoburgos/a-mecanica-por-tras-dos-parsers-de-ats-por-que-modelos-bonitos-do-canva-quebram-a-leitura-de-curriculos-e-como-resolver`
@@ -60,16 +63,18 @@ Este documento detalha o perfil operacional, audiência, mecânica técnica, dir
 
 ---
 
-## 4. Medium (`medium.com`) — DR 95
+## 4. Medium (`medium.com` — Perfil `@genildob`) — DR 95
 
 * **Audiência:** Comunidade global e nacional de tecnologia, ensaístas, designers de produto e leitores ávidos por artigos longos e aprofundados.
 * **Tom & Linguagem:** Ensaístico, reflexivo, com profundidade sociológica e visão crítica do trabalho contemporâneo.
+* **As Duas Frentes Operacionais no Medium (Distinção Obrigatória):**
+  * **Frente 1: Sindicação Canônica (`applin-medium-syndication`):** Republicação integral de artigo já existente no blog do Applin através do importador oficial `/p/import` ou via editor ProseMirror com tag `rel="canonical"` apontando para `https://applin.com.br/blog/<slug>`. Não gera texto novo, apenas replica preservando autoridade.
+  * **Frente 2: Ensaio Exclusivo (`applin-authority-distribution`):** Artigo **inédito**, redigido especificamente para a persona do Medium, analisando o fenômeno sociológico e humano do cluster (ex: invisibilidade do autônomo, etarismo estrutural, whatsappização da triagem). Contém link contextual para o guia do Applin + 1 interlink estratégico + assinatura institucional padronizada.
 * **Mecânica de Publicação:**
-  * Editor ProseMirror do Medium.
-  * Publicação sob sindicação oficial canônica via `/p/import` ou publicação manual mantendo a tag `rel="canonical"` apontando para o Applin (seguir estritamente `applin-medium-syndication`).
+  * Editor ProseMirror do Medium (atenção às diretrizes de injeção segura sem quebrar o grafo).
 * **Protocolo de Linkagem & Autoridade:**
-  * Preservação de autoridade canônica integral.
-  * Backlinks limpos com atributo rel=canonical no cabeçalho HTTP/DOM.
+  * Inserção de link contextual natural para o artigo canônico do cluster + 1 interlink para outro pilar de carreira.
+  * Assinatura institucional padronizada ao final.
 * **Boas Práticas:**
   * Configure até 5 tópicos estratégicos antes de publicar (*Careers, Brazil, Technology, Recruitment, Job Search*).
 
@@ -121,12 +126,18 @@ Este documento detalha o perfil operacional, audiência, mecânica técnica, dir
 
 * **Audiência:** Contadores, peritos, profissionais de recursos humanos, gestores de folha de pagamento e departamento pessoal.
 * **Tom & Linguagem:** Normativo, operacional, fiscal e baseado em orientações do eSocial, CBO (Classificação Brasileira de Ocupações) e MTE.
-* **Mecânica de Publicação:**
-  * Artigos colaborativos / posts em seções de carreira e gestão de pessoas.
+* **Mecânica de Publicação (Atenção Crítica ao Editor):**
+  * O editor do Portal Contábeis é **estritamente sensível a Markdown e tags HTML**, gerando sujeira visual, caracteres quebrados e perda de links quando recebe marcações pesadas.
+  * **O conteúdo DEVE ser entregue em TEXTO LIMPO:**
+    - Zero marcações de títulos Markdown (`#`, `##`, `###`). Use apenas títulos em caixa alta ou separados por linhas em branco.
+    - Zero tabelas Markdown (`| col | col |`). Converta informações comparativas em listas corridas ou tópicos diretos.
+    - Zero links embutidos em palavras (`[texto](url)`). Insira sempre a **URL pura explícita** (`https://applin.com.br/blog/...`).
+    - Use negritos apenas com moderação extrema para guiar a leitura.
 * **Protocolo de Linkagem & Autoridade:**
-  * Link referencial para estudos de caso ou ferramentas e guias do Applin.
+  * Inserção da URL pura do artigo canônico do cluster + 1 URL pura complementar para outro guia do Applin.
+  * Assinatura institucional padronizada ao final.
 * **Boas Práticas:**
-  * Foque nas implicações práticas para a rotina da empresa e na segurança jurídica do trabalhador.
+  * Foque nas implicações práticas para a rotina da empresa, na mitigação de passivos trabalhistas e na segurança jurídica do trabalhador.
 
 ---
 
@@ -141,3 +152,21 @@ Este documento detalha o perfil operacional, audiência, mecânica técnica, dir
   * A comunidade do Reddit é hipervigilante contra autopromoção e aplica banimento imediato.
   * Cite o Applin organicamente no texto apenas como menção desarmada de marca ("fiz um teste baseado no levantamento que a redação do Applin divulgou sobre parsers da Gupy...").
   * Links só devem ser compartilhados nos comentários se outro membro solicitar explicitamente o link para ler o estudo completo.
+
+---
+
+## 10. Guia de Higiene de Copiar/Colar & Comparativo de Editores
+
+Para evitar retrabalho, desformatação ou quebra de links ao publicar nos canais externos, siga esta matriz de adaptação:
+
+| Plataforma | Tipo de Editor | Suporte a Markdown | Como Inserir Links | Regra de Ouro de Higiene |
+| :--- | :--- | :--- | :--- | :--- |
+| **TabNews** | Markdown Nativo | Total | **URL pura explícita** (`https://...`) | Não use `[âncora](url)`. A URL pura fica limpa e autolinkada. |
+| **Portal Contábeis** | Texto / Fórum Restrito | Muito Ruim / Nulo | **URL pura explícita** (`https://...`) | **Texto 100% limpo**: sem `#`, sem tabelas e sem tags HTML. |
+| **LinkedIn Pulse** | Rich Text / WYSIWYG | Não (converte na colagem) | Link embutido em texto selecionado | Cole texto limpo e aplique H2/negrito direto na interface. |
+| **Substack** | Rich Text / Minimalista | Não (converte) | Link contextual nativo | Perfeita formatação para leitura em newsletter e e-mail. |
+| **Medium (Ensaio)** | ProseMirror | Parcial | Link contextual nativo | Usar injeção segura via evento `paste` ou editor nativo. |
+| **Jusbrasil** | Editor de Artigos Web | Parcial | Link contextual nativo | Manter estrutura sóbria com fundamentação legal explícita. |
+| **Quora Brasil** | WYSIWYG Simples | Não | Link contextual nativo | Link apenas na conclusão como fonte oficial de templates. |
+| **Scribd** | Leitor de PDF A4 | Não se aplica (PDF) | Links hipertextuais `/URI` | Compilado via pipeline `npm run docs:generate`. |
+| **Reddit** | Markdown Nativo | Total | **ZERO links no corpo** | Apenas menção desarmada do nome da marca no texto. |

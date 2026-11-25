@@ -292,12 +292,24 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             <h2 id="blog-faq-title" className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100">
               {labels.faq}
             </h2>
-            <div className="mt-6 space-y-6">
+            <div className="mt-6 space-y-4">
               {post.faq.map((item) => (
-                <div key={item.question} className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 p-4 sm:p-5">
-                  <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100">{item.question}</h3>
-                  <p className="mt-2 text-base sm:text-lg leading-[1.75] text-zinc-800 dark:text-zinc-200">{item.answer}</p>
-                </div>
+                <details
+                  key={item.question}
+                  open
+                  className="group rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
+                >
+                  <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 p-4 sm:p-5 text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden rounded-xl focus-visible:outline-2 focus-visible:outline-emerald-600 focus-visible:outline-offset-2">
+                    <h3>{item.question}</h3>
+                    <ChevronDown
+                      className="h-5 w-5 shrink-0 text-zinc-600 dark:text-zinc-400 transition-transform duration-200 group-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <div className="px-4 pb-4 sm:px-5 sm:pb-5">
+                    <p className="text-base sm:text-lg leading-[1.75] text-zinc-800 dark:text-zinc-200">{item.answer}</p>
+                  </div>
+                </details>
               ))}
             </div>
           </section>
@@ -310,14 +322,14 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-5 sm:p-6 shadow-xs"
           >
             <div className="space-y-1.5">
-              <h3
+              <h2
                 id="bottom-share-heading"
                 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100"
               >
                 {post.type === "news"
                   ? "Achou esta notícia útil? Compartilhe com sua rede"
                   : "Achou este guia útil? Compartilhe com quem está buscando emprego"}
-              </h3>
+              </h2>
               <p className="text-sm text-zinc-600 dark:text-zinc-400">
                 Envie diretamente para amigos ou familiares pelo WhatsApp, Facebook ou copie o link.
               </p>
