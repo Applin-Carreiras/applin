@@ -1477,6 +1477,125 @@ export const BLOG_ARTICLES = [
     }
   },
   {
+    "articleId": "curriculo-para-diarista-e-faxineira",
+    "translations": {
+      "pt-BR": {
+        "slug": "curriculo-para-diarista-e-faxineira",
+        "primaryTopicId": "profissoes-oficios",
+        "status": "published",
+        "title": "Currículo para Diarista e Faxineira: 3 Modelos Prontos em PDF",
+        "seoTitle": "Currículo para Diarista e Faxineira: 3 Modelos Prontos em PDF",
+        "type": "guide",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Profissional diarista realizando limpeza e higienização residencial com espanador e luvas",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curriculo-para-diarista-e-faxineira/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curriculo-para-diarista-e-faxineira/cover-square.webp",
+          "photographer": "BananaHatahata",
+          "provider": "Wikimedia Commons"
+        },
+        "description": "Aprenda como fazer currículo para diarista e faxineira com 3 modelos prontos em PDF. Veja como colocar referências de famílias, tabela de tarefas e o que diz a lei.",
+        "excerpt": "Aprenda como fazer currículo para diarista e faxineira com 3 modelos prontos em PDF. Veja como colocar referências de famílias, tabela de tarefas e o que diz a lei.",
+        "category": "Profissões e ofícios",
+        "cluster": "profissoes-oficios",
+        "searchIntent": "practical",
+        "primaryQuestion": "Como fazer currículo para diarista e faxineira com referências?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "curriculo para diarista",
+          "secondaryKeywords": [
+            "curriculo faxineira",
+            "modelo de curriculo para diarista",
+            "curriculo para diarista em pdf",
+            "como fazer curriculo para diarista",
+            "curriculo diarista referencias",
+            "curriculo limpeza residencial",
+            "carta de recomendacao diarista"
+          ],
+          "contentRole": "satellite",
+          "parentPillarId": "general-services-resume",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "persona": "maduro-45",
+        "relatedArticleIds": [
+          "general-services-resume",
+          "curriculo-para-auxiliar-de-limpeza",
+          "self-employed-resume",
+          "como-fazer-curriculo-em-pdf-pelo-celular"
+        ],
+        "publishedAt": "2026-11-25T22:22:38.373Z",
+        "updatedAt": "2026-11-25T22:22:38.373Z",
+        "readingTime": "12 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "Para fazer um currículo de diarista ou faxineira que transmita confiança imediata, organize seus dados de contato com WhatsApp, descreva um objetivo claro indicando se atende residências ou empresas, liste suas principais competências práticas (como higienização de cozinhas, lavagem de roupas finas e organização) e inclua uma seção de referências com nome e telefone de famílias ou escritórios onde você já trabalhou. Salve o documento em PDF para anexar pelo celular sem perder a formatação.",
+        "tags": [
+          "curriculo-diarista",
+          "curriculo-faxineira",
+          "profissoes-oficios",
+          "trabalho-domestico",
+          "servicos-gerais"
+        ],
+        "keyTakeaways": [
+          "A comprovação de honestidade, pontualidade e referências verificáveis é o fator número um avaliado por famílias e escritórios ao contratar uma diarista.",
+          "A Lei Complementar nº 150/2015 estabelece que o trabalho prestado até 2 dias por semana na mesma residência é considerado diarista autônoma, sem necessidade de registro em carteira.",
+          "Nunca coloque o endereço completo das casas onde trabalhou nem o CPF das clientes, preservando a segurança e a privacidade das famílias contratantes.",
+          "Destaque competências especiais que vão além da limpeza comum, como cuidado com tecidos finos, higienização de porcelanato e organização de armários.",
+          "Salve o currículo em formato PDF no celular para enviá-lo pelo WhatsApp sem que o texto fique desconfigurado na tela da contratante."
+        ],
+        "faq": [
+          {
+            "answer": "Não é obrigatório. A diarista pode atuar como trabalhadora autônoma pessoa física. No entanto, muitas profissionais optam por se cadastrar como Microempreendedora Individual (MEI) na categoria de diarista ou diarista independente para emitir nota fiscal para empresas e garantir benefícios da previdência social, como aposentadoria e auxílio-doença.",
+            "question": "Diarista precisa ter empresa aberta ou MEI para trabalhar?"
+          },
+          {
+            "answer": "De acordo com a Lei Complementar nº 150/2015 e a jurisprudência do Tribunal Superior do Trabalho (TST), a prestação de serviços por mais de 2 dias na semana para a mesma pessoa ou família (ou seja, a partir de 3 dias por semana) configura vínculo empregatício doméstico obrigatório, com registro formal na Carteira de Trabalho Digital.",
+            "question": "Quantos dias na mesma casa caracterizam vínculo de carteira assinada?"
+          },
+          {
+            "answer": "Você pode solicitar uma carta simples de recomendação escrita por esses conhecidos, atestando sua pontualidade, honestidade e capricho na limpeza. No currículo, descreva as rotinas que você dominou (higienização, roupas, organização) e indique que possui referências pessoais de confiança prontas para contato.",
+            "question": "Como comprovar experiência se trabalhei apenas para familiares ou vizinhos?"
+          },
+          {
+            "answer": "Sim. Como a diarista tem acesso ao interior de residências particulares e convive com bens pessoais das famílias, ter uma certidão negativa de antecedentes criminais emitida gratuitamente pelo site da Polícia Civil ou da Polícia Federal transmite enorme tranquilidade e acelera a contratação.",
+            "question": "É recomendável anexar atestado de antecedentes criminais?"
+          },
+          {
+            "answer": "Evite colocar números de documentos confidenciais (RG e CPF), endereço completo da sua residência (basta cidade e bairro) e fotos informais de redes sociais. Jamais liste o endereço residencial ou telefones das patroas anteriores sem autorização prévia delas.",
+            "question": "O que não devo colocar de jeito nenhum no currículo de diarista?"
+          }
+        ],
+        "sources": [
+          {
+            "accessedAt": "2026-11-25",
+            "isPrimary": true,
+            "publisher": "Planalto / Casa Civil",
+            "title": "Presidência da República: Lei Complementar nº 150/2015 (Contrato de Trabalho Doméstico)",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp150.htm"
+          },
+          {
+            "accessedAt": "2026-11-25",
+            "isPrimary": true,
+            "publisher": "Ministério do Trabalho e Emprego (MTE)",
+            "title": "Classificação Brasileira de Ocupações: CBO 5121-05 (Trabalhador Doméstico e Diarista)",
+            "url": "https://cbo.mte.gov.br/"
+          },
+          {
+            "accessedAt": "2026-11-25",
+            "isPrimary": true,
+            "publisher": "Tribunal Superior do Trabalho (TST)",
+            "title": "Tribunal Superior do Trabalho: Jurisprudência sobre Diárias e Vínculo Doméstico",
+            "url": "https://www.tst.jus.br/"
+          }
+        ]
+      }
+    }
+  },
+  {
     "articleId": "d3497204-7f9b-4aaf-8910-5ae365108a3c",
     "translations": {
       "pt-BR": {
@@ -2460,10 +2579,12 @@ export const BLOG_ARTICLES = [
           "send-resume-by-whatsapp",
           "older-worker-resume",
           "self-employed-resume",
-          "driver-resume"
+          "driver-resume",
+          "curriculo-para-diarista-e-faxineira",
+          "curriculo-para-auxiliar-de-limpeza"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-19T15:00:05.102Z",
+        "updatedAt": "2026-11-25T22:23:18.850Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para fazer um currículo para serviços gerais, mostre onde você trabalhou, quais rotinas de limpeza, conservação ou apoio realizava e em quais turnos. Use um objetivo claro e inclua apenas atividades, equipamentos e treinamentos que você realmente consegue explicar.",

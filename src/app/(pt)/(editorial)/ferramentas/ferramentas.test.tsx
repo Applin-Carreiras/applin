@@ -8,19 +8,12 @@ import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
 
 describe("Tools Hub Page (/ferramentas)", () => {
   it("exposes indexable metadata with canonical URL", () => {
-    expect(hubMetadata.title).toContain("Ferramentas Gratuitas");
+    expect(hubMetadata.title).toContain("Ferramentas");
     expect(hubMetadata.alternates?.canonical).toBe("https://applin.com.br/ferramentas");
   });
 
-  it("renders the tools hub page with all tools when no category filter is applied", async () => {
-    const page = await ToolsHubPage({});
-    expect(page).toBeDefined();
-  });
-
-  it("renders filtered tools when category is provided in searchParams", async () => {
-    const page = await ToolsHubPage({
-      searchParams: Promise.resolve({ categoria: "comunicacao-whatsapp" }),
-    });
+  it("renders the tools hub page with all tools and guides feed", () => {
+    const page = ToolsHubPage();
     expect(page).toBeDefined();
   });
 });

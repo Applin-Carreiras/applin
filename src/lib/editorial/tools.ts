@@ -49,55 +49,20 @@ export interface EditorialTool {
   readonly externalUrl?: string;
   readonly features: readonly string[];
   readonly iconName: string;
+  readonly isNew?: boolean;
 }
 
 export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
   {
-    slug: "gerador-mensagem-whatsapp",
-    name: "Gerador de Mensagem de WhatsApp para Vagas",
-    seoTitle: "Gerador de Mensagem para WhatsApp de Emprego Grátis | Applin",
-    shortDescription: "Gere mensagens formais, educadas e prontas para enviar seu currículo por WhatsApp.",
-    fullDescription: "Ferramenta gratuita para criar mensagens profissionais adaptadas à vaga, com opções para quem tem ou não experiência e indicações.",
-    category: "comunicacao-whatsapp",
-    categoryLabel: "Comunicação & WhatsApp",
-    targetArticleSlug: "como-enviar-curriculo-pelo-whatsapp",
-    status: "coming_soon",
-    hostingMode: "native",
-    features: [
-      "100% Gratuito e sem cadastro",
-      "Modelos para comércio, serviços e indicação",
-      "Cópia com um clique no celular",
-    ],
-    iconName: "MessageSquare",
-  },
-  {
-    slug: "gerador-objetivo-curriculo",
-    name: "Gerador de Objetivo Profissional",
-    seoTitle: "Gerador de Objetivo Profissional para Currículo Grátis | Applin",
-    shortDescription: "Crie objetivos profissionais claros e sem clichês para currículos operacionais e ATS.",
-    fullDescription: "Escolha sua área e nível de experiência para gerar frases de objetivo direto ao ponto prontas para o currículo.",
-    category: "curriculo-ats",
-    categoryLabel: "Currículo & Modelos",
-    targetArticleSlug: "curriculo-para-servicos-gerais",
-    status: "coming_soon",
-    hostingMode: "native",
-    features: [
-      "Sem termos corporativos em inglês",
-      "Formatado para passar em leituras automáticas (ATS)",
-      "Variações para primeiro emprego, 50+ e transição",
-    ],
-    iconName: "FileText",
-  },
-  {
     slug: "calculadora-rescisao-clt",
-    name: "Simulador de Rescisão Trabalhista CLT",
+    name: "Calculadora de Rescisão Trabalhista CLT",
     seoTitle: "Calculadora de Rescisão Trabalhista CLT Grátis 2026 | Applin",
-    shortDescription: "Calcule aviso prévio, férias proporcionais, 13º e multa do FGTS de forma transparente.",
-    fullDescription: "Simulação detalhada das verbas rescisórias conforme a CLT vigente, sem retenção de dados cadastrais.",
+    shortDescription: "Calcule aviso prévio, férias proporcionais, 13º e multa do FGTS com precisão.",
+    fullDescription: "Simule os valores exatos da sua rescisão de contrato de trabalho conforme as regras da CLT vigente.",
     category: "direitos-trabalhistas",
     categoryLabel: "Direitos & Cálculos",
     targetArticleSlug: "guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt",
-    status: "coming_soon",
+    status: "active",
     hostingMode: "native",
     features: [
       "Cálculo seguro e privativo no seu aparelho",
@@ -105,6 +70,45 @@ export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
       "Conforme a CLT e prazos oficiais de pagamento",
     ],
     iconName: "Calculator",
+    isNew: true,
+  },
+  {
+    slug: "gerador-mensagem-whatsapp",
+    name: "Gerador de Mensagem de WhatsApp para Vagas",
+    seoTitle: "Gerador de Mensagem para WhatsApp de Emprego Grátis | Applin",
+    shortDescription: "Gere mensagens profissionais e educadas prontas para enviar currículo no WhatsApp.",
+    fullDescription: "Crie abordagens personalizadas e formais para enviar currículo e falar com recrutadores no WhatsApp.",
+    category: "comunicacao-whatsapp",
+    categoryLabel: "Comunicação & WhatsApp",
+    targetArticleSlug: "como-enviar-curriculo-pelo-whatsapp",
+    status: "active",
+    hostingMode: "native",
+    features: [
+      "100% Gratuito e sem cadastro",
+      "Modelos para comércio, serviços e indicação",
+      "Cópia com um clique no celular",
+    ],
+    iconName: "MessageSquare",
+    isNew: true,
+  },
+  {
+    slug: "gerador-objetivo-curriculo",
+    name: "Gerador de Objetivo Profissional",
+    seoTitle: "Gerador de Objetivo Profissional para Currículo Grátis | Applin",
+    shortDescription: "Crie frases de objetivo direto ao ponto para currículos operacionais e sistemas ATS.",
+    fullDescription: "Gere objetivos profissionais objetivos e sem jargões corporativos para seu currículo.",
+    category: "curriculo-ats",
+    categoryLabel: "Currículo & Modelos",
+    targetArticleSlug: "curriculo-para-servicos-gerais",
+    status: "active",
+    hostingMode: "native",
+    features: [
+      "Sem termos corporativos em inglês",
+      "Formatado para passar em leituras automáticas (ATS)",
+      "Variações para primeiro emprego, 50+ e transição",
+    ],
+    iconName: "FileText",
+    isNew: true,
   },
 ];
 
