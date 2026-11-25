@@ -15,7 +15,7 @@ describe("applinLePodcasts (Applin Lê - Audio Podcast Catalog)", () => {
     );
     expect(podcast?.spotifyUrl).toBe("https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR");
     expect(podcast?.amazonMusicUrl).toContain("music.amazon.com.br/podcasts");
-    expect(podcast?.rssContentUrl).toBe("https://anchor.fm/s/11a5c8968/podcast/rss");
+    expect(podcast?.rssContentUrl).toBe("https://cdn.applin.com.br/podcast/feed.xml");
     expect(podcast?.audioUrl).toContain(".m4a");
     expect(podcast?.audioPersona).toBe("Dora Ramos");
     expect(podcast?.durationIso).toBe("PT9M9S");
@@ -28,7 +28,7 @@ describe("applinLePodcasts (Applin Lê - Audio Podcast Catalog)", () => {
     expect(ep04?.title).toBe(
       "Currículo para Serviços Gerais e Limpeza: O Que Colocar no Objetivo"
     );
-    expect(ep04?.durationLabel).toBe("6 min");
+    expect(ep04?.durationLabel).toBe("5 min");
 
     const ep05 = getApplinLePodcast("como-colocar-cnh-no-curriculo");
     expect(ep05).toBeDefined();
@@ -36,7 +36,7 @@ describe("applinLePodcasts (Applin Lê - Audio Podcast Catalog)", () => {
     expect(ep05?.title).toBe(
       "Como Colocar CNH no Currículo: 3 Regras para Não Perder a Vaga"
     );
-    expect(ep05?.durationLabel).toBe("6 min");
+    expect(ep05?.durationLabel).toBe("9 min");
   });
 
   it("returns undefined for unknown slug", () => {

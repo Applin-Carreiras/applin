@@ -307,9 +307,9 @@ export function BlogComparisonTable({ rows }: BlogComparisonTableProps) {
               <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block mb-0.5">
                 Critério
               </span>
-              <h4 className="text-base font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
+              <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
                 {row.label}
-              </h4>
+              </h3>
             </div>
 
             {/* Conteúdo com contraste balanceado e fundo calmo */}

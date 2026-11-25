@@ -269,7 +269,7 @@ Assim que a pauta for validada e filtrada contra canibalização:
 
 O **OpenSEO MCP** (`ServerName="openseo"`) atua como a ferramenta de mercado aberto do Applin, cobrindo o que o Google Search Console interno não enxerga (dados competitivos externos, auditoria completa de rastreamento e presença em IAs generativas).
 
-* **Project ID Configurado:** `13b13e68-b7b0-47cf-9a4f-282a32542340` (Applin)
+* **Project ID Configurado:** `c7f223e2-a54d-47f9-b102-923b6259db1a` (Applin)
 * **Memória Compartilhada / Contexto:** Já sincronizado com a Tese de Negócio UFAPE, persona madura/operacional, concorrentes (Maturi, Catho, Gupy, Zety) e páginas centrais.
 
 ### 6.1 Pesquisa de Palavras-Chave e Raio-X da SERP
@@ -281,7 +281,7 @@ call_mcp_tool(
   ServerName="openseo",
   ToolName="research_keywords",
   Arguments={
-    "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340",
+    "projectId": "c7f223e2-a54d-47f9-b102-923b6259db1a",
     "query": "curriculo para profissional maduro"
   }
 )
@@ -291,7 +291,7 @@ call_mcp_tool(
   ServerName="openseo",
   ToolName="get_serp_results",
   Arguments={
-    "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340",
+    "projectId": "c7f223e2-a54d-47f9-b102-923b6259db1a",
     "query": "como colocar trabalho autonomo no curriculo"
   }
 )
@@ -301,7 +301,7 @@ call_mcp_tool(
   ServerName="openseo",
   ToolName="find_serp_competitors",
   Arguments={
-    "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340"
+    "projectId": "c7f223e2-a54d-47f9-b102-923b6259db1a"
   }
 )
 ```
@@ -362,7 +362,7 @@ call_mcp_tool(
   ServerName="openseo",
   ToolName="research_ai_visibility_prompts",
   Arguments={
-    "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340",
+    "projectId": "c7f223e2-a54d-47f9-b102-923b6259db1a",
     "topic": "como mandar curriculo por whatsapp para vagas operacionais"
   }
 )
@@ -386,7 +386,7 @@ call_mcp_tool(
   ServerName="openseo",
   ToolName="run_site_audit",
   Arguments={
-    "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340"
+    "projectId": "c7f223e2-a54d-47f9-b102-923b6259db1a"
   }
 )
 
@@ -404,7 +404,7 @@ call_mcp_tool(
   ServerName="openseo",
   ToolName="inspect_urls",
   Arguments={
-    "projectId": "13b13e68-b7b0-47cf-9a4f-282a32542340",
+    "projectId": "c7f223e2-a54d-47f9-b102-923b6259db1a",
     "urls": ["https://applin.com.br/blog/artigo-recem-publicado"]
   }
 )
