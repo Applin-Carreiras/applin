@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "updatedAt": "2026-11-25T15:00:00-03:00",
+  "updatedAt": "2026-11-25T17:15:00-03:00",
   "description": "Single Source of Truth para sindicação canônica no Medium, clusters de autoridade multicanal (DR 50-98) e Digital PR do Applin Carreiras.",
   "canonicalHost": "https://applin.com.br",
   "totalCanonicalArticles": 34,
@@ -93,6 +93,42 @@
       "type": "exclusive_essay",
       "mediumAuthor": "@genildob",
       "notes": "Ensaio sociológico analítico exclusivo"
+    },
+    {
+      "id": "med-08",
+      "slug": "como-colocar-trabalho-autonomo-no-curriculo",
+      "title": "Bicos e Trabalho Autônomo no Currículo: 5 Modelos Prontos",
+      "canonicalUrl": "https://applin.com.br/blog/como-colocar-trabalho-autonomo-no-curriculo",
+      "publicUrl": "https://genildob.medium.com/bicos-e-trabalho-aut%C3%B4nomo-no-curr%C3%ADculo-5-modelos-prontos-55727d7e3d2d",
+      "storyId": "55727d7e3d2d",
+      "status": "published",
+      "type": "canonical_syndication",
+      "mediumAuthor": "@genildob",
+      "notes": "Tag canonical validada no DOM"
+    },
+    {
+      "id": "med-09",
+      "slug": "curriculo-para-servicos-gerais",
+      "title": "Currículo para Serviços Gerais: 3 Modelos Prontos em PDF",
+      "canonicalUrl": "https://applin.com.br/blog/curriculo-para-servicos-gerais",
+      "publicUrl": "https://genildob.medium.com/curr%C3%ADculo-para-servi%C3%A7os-gerais-3-modelos-prontos-em-pdf-6bea593745c5",
+      "storyId": "6bea593745c5",
+      "status": "published",
+      "type": "canonical_syndication",
+      "mediumAuthor": "@genildob",
+      "notes": "Tag canonical validada no DOM"
+    },
+    {
+      "id": "med-10",
+      "slug": "foto-no-curriculo-e-obrigatorio",
+      "title": "Foto no Currículo: É Obrigatório? O Que Diz a Lei e o Mercado",
+      "canonicalUrl": "https://applin.com.br/blog/foto-no-curriculo-e-obrigatorio",
+      "publicUrl": "https://genildob.medium.com/foto-no-curr%C3%ADculo-%C3%A9-obrigat%C3%B3rio-o-que-diz-a-lei-e-o-mercado-ae46f5520844",
+      "storyId": "ae46f5520844",
+      "status": "published",
+      "type": "canonical_syndication",
+      "mediumAuthor": "@genildob",
+      "notes": "Tag canonical validada no DOM"
     }
   ],
   "distributionClusters": {
@@ -212,6 +248,78 @@
           "title": "Resposta de alta autoridade para busca informacional de recolocação 50+",
           "publicUrl": null,
           "file": "06-quora-resposta-autoridade-recolocacao-50mais.md"
+        }
+      }
+    },
+    "como-colocar-trabalho-autonomo-no-curriculo": {
+      "clusterTitle": "Bicos e Trabalho Autônomo no Currículo",
+      "canonicalSlug": "como-colocar-trabalho-autonomo-no-curriculo",
+      "canonicalUrl": "https://applin.com.br/blog/como-colocar-trabalho-autonomo-no-curriculo",
+      "directory": ".agents/distribuicao/trabalho-autonomo-bicos",
+      "gscPriority": "Alta (GSC posições 3,3 a 11,6, transição de informais para CLT)",
+      "videoFlywheel": {
+        "title": "Trabalhou sem Carteira? Como Colocar Bico no Currículo sem Mentir",
+        "url": "https://www.youtube.com/watch?v=Fj1ruZZf498",
+        "channel": "@ApplinCarreiras"
+      },
+      "channels": {
+        "linkedin": {
+          "status": "published",
+          "title": "Por que Descartar Candidatos com \"Bicos\" e Trabalho Informal Faz Sua Empresa Perder os Melhores Talentos Operacionais",
+          "publicUrl": "https://www.linkedin.com/pulse/por-que-descartar-candidatos-com-bicos-e-trabalho-informal-unjqe",
+          "file": "01-linkedin-pulse-economia-informal-recrutamento.md"
+        },
+        "substack": {
+          "status": "published",
+          "title": "O Ofício sem Carimbo: Por que Ninguém Deveria Sentir Vergonha do Trabalho Autônomo",
+          "publicUrl": "https://genildobarros.substack.com/p/o-oficio-sem-carimbo-por-que-ninguem?r=272975&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true",
+          "file": "02-substack-dignidade-oficio-sem-carimbo.md"
+        },
+        "quora": {
+          "status": "published",
+          "title": "Como colocar bicos e trabalho autônomo no currículo sem mentir e sem parecer desorganizado?",
+          "publicUrl": "https://www.quora.com/profile/Genildo-Burgos/Como-colocar-bicos-e-trabalho-aut%C3%B4nomo-no-curr%C3%ADculo-sem-mentir-e-sem-parecer-desorganizado-Sim-voc%C3%AA-pode-e-deve-inclu",
+          "file": "03-quora-como-colocar-bicos-curriculo.md"
+        },
+        "jusbrasil": {
+          "status": "pending_review",
+          "title": "Trabalho Autônomo e Experiência sem Carteira no Currículo: Distinções Jurídicas entre CLT, MEI, RPA e a Boa-fé Pré-contratual",
+          "publicUrl": "https://gnldburgos925952.jusbrasil.com.br/",
+          "file": "04-jusbrasil-trabalho-autonomo-comprovacao-clt-mei.md",
+          "notes": "Artigo submetido com sucesso no Jusbrasil, aguardando moderação"
+        },
+        "contabeis": {
+          "status": "ready",
+          "title": "Enquadramento de Funções Autônomas e MEI na Rotina do DP: Como Validar Experiência sem Carteira Segundo a Tabela CBO",
+          "publicUrl": null,
+          "file": "05-contabeis-enquadramento-autonomo-mei-cbo-dp.md",
+          "notes": "Arquivo formatado em texto 100% limpo com URLs puras pronto para colagem"
+        },
+        "reddit": {
+          "status": "ready",
+          "title": "Trabalhei anos de bico e por conta própria: como coloquei isso no currículo e finalmente passei na triagem sem inventar empresa",
+          "publicUrl": null,
+          "file": "06-reddit-antitrampo-relato-bico-curriculo.md",
+          "notes": "Post sem links externos no corpo. Menção institucional em texto puro."
+        },
+        "scribd": {
+          "status": "ready",
+          "title": "Guia Prático de Trabalho Autônomo e Bicos no Currículo: Modelos Prontos, Enquadramento Legal e Transição para a CLT (A4)",
+          "publicUrl": null,
+          "file": "07-scribd-guia-pratico-autonomo-bicos-pdf.md"
+        },
+        "tabnews": {
+          "status": "published",
+          "title": "A Engenharia por Trás do Parsing de Freelancers e Projetos Autônomos em ATS: Por que Extratores Quebram Sem Empresa Formal (e Como Resolver)",
+          "publicUrl": "https://www.tabnews.com.br/genildoburgos/a-engenharia-por-tras-do-parsing-de-freelancers-e-projetos-autonomos-em-ats-por-que-extratores-quebram-sem-empresa-formal-e-como-resolver",
+          "file": "08-tabnews-engenharia-freelance-bicos-ats.md"
+        },
+        "medium": {
+          "status": "ready",
+          "title": "A Invisibilidade da Labuta Diária: Por Que o Mercado Brasileiro Desvaloriza a Experiência Fora da CLT (e Como Romper Esse Ciclo)",
+          "publicUrl": null,
+          "file": "09-medium-ensaio-invisibilidade-trabalho-autonomo.md",
+          "notes": "Ensaio sociológico analítico exclusivo para o público do Medium com interlink e assinatura"
         }
       }
     }

@@ -28,10 +28,15 @@ Este documento padroniza os modelos de arquitetura textual para cada canal exter
 
 ## 4. A Solução Técnica (Alternativa Aberta)
 - Como estruturar o documento da forma correta (hierarquia linear H1 -> H2, fontes universais, sem elementos gráficos flutuantes).
-- Citação contextual ao Applin: "Para quem quiser auditar o layout e ver os modelos testados com aprovação nos motores de extração, documentamos a análise completa no guia de [Modelo de Currículo para ATS no Applin](https://applin.com.br/blog/<slug>)."
+- Citação contextual ao Applin em URL pura: "Para quem quiser auditar o layout e ver os modelos testados com aprovação nos motores de extração, documentamos a análise completa no guia oficial do Applin Carreiras: https://applin.com.br/blog/<slug>"
+- Interlinking estratégico complementar em URL pura: "Para entender como esse mesmo problema de parsing afeta a leitura de arquivos e documentos no mobile, veja também o estudo: https://applin.com.br/blog/<slug-complementar>"
 
 ## 5. Discussão Aberta
 - Pergunta técnica para a comunidade do TabNews interagir nos comentários.
+
+---
+
+*Artigo publicado originalmente no TabNews por Genildo Burgos, especialista em empregabilidade e fundador do Applin Carreiras (https://applin.com.br).*
 ```
 
 ---
@@ -59,9 +64,14 @@ Este documento padroniza os modelos de arquitetura textual para cada canal exter
 ## 4. Orientações Preventivas para Candidatos e Empresas
 - Recomendações claras para mitigar riscos legais.
 - Citação contextual ao Applin: "Em levantamento realizado pela equipe editorial do Applin sobre os direitos do candidato em processos seletivos, consolidou-se uma cartilha prática disponível no [estudo sobre direitos trabalhistas na contratação do Applin](https://applin.com.br/blog/<slug>)."
+- Interlinking estratégico complementar: "Para orientações sobre documentação e preenchimento ético sem riscos de falsidade, consulte também o guia de [apoio à recolocação profissional do Applin](https://applin.com.br/blog/<slug-complementar>)."
 
 ## 5. Conclusão
 - Síntese da responsabilidade das partes e convite para debate civilizado nos comentários.
+
+---
+
+*Artigo publicado originalmente no Jusbrasil por Genildo Burgos, especialista em empregabilidade e fundador do Applin Carreiras (https://applin.com.br).*
 ```
 
 ---
@@ -87,9 +97,14 @@ Este documento padroniza os modelos de arquitetura textual para cada canal exter
 ## 4. Plano de Ação para o RH Moderno
 - 3 passos imediatos para calibrar os sistemas de recrutamento e humanizar a triagem inicial.
 - Citação contextual ao Applin: "Dados analisados no portal [Applin Carreiras](https://applin.com.br/blog/<slug>) demonstram que ajustes na estrutura de leitura de currículos reduzem em até 40% o descarte injustificado de profissionais qualificados."
+- Interlinking estratégico complementar: "A mesma distorção na triagem inicial costuma atingir profissionais seniores; veja a pesquisa sobre [recolocação e mitigação de filtros automatizados no Applin](https://applin.com.br/blog/<slug-complementar>)."
 
 ## 5. Chamada para Reflexão
 - Provocação final em tom de liderança: "Como a sua equipe tem equilibrado a automação com a avaliação humana de potencial?"
+
+---
+
+*Artigo publicado originalmente no LinkedIn Pulse por Genildo Burgos, especialista em empregabilidade e fundador do Applin Carreiras (https://applin.com.br).*
 ```
 
 ---
@@ -115,10 +130,14 @@ Este documento padroniza os modelos de arquitetura textual para cada canal exter
 ## 4. Reconstruindo a Própria Trajetória
 - Como reescrever a narrativa profissional sem se render às armadilhas da subserviência corporativa.
 - Citação contextual ao Applin: "Foi justamente para devolver a autonomia aos profissionais que o ensaio e a metodologia prática foram documentados no [Applin](https://applin.com.br/blog/<slug>)."
+- Interlinking estratégico complementar: "A mesma postura de resgate da dignidade profissional norteia o ensaio sobre [superação de lacunas no histórico profissional no Applin](https://applin.com.br/blog/<slug-complementar>)."
 
 ## 5. Fechamento Inspirador
 - Uma mensagem de esperança ativa, acolhimento e compromisso com o valor intrínseco do trabalhador.
-```
+
+---
+
+*Artigo publicado originalmente no [Substack / Medium] por Genildo Burgos, especialista em empregabilidade e fundador do Applin Carreiras (https://applin.com.br).*
 
 ---
 
@@ -147,34 +166,52 @@ Este documento padroniza os modelos de arquitetura textual para cada canal exter
 
 ## Onde Encontrar Modelos Já Aprovados
 - Citação contextual ao Applin: "Se você quiser ver exemplos de modelos limpos já testados em sistemas reais e aprovados sem falha de leitura, consulte o guia passo a passo da redação do [Applin Carreiras](https://applin.com.br/blog/<slug>)."
+- Interlink estratégico complementar: "Caso sua dúvida envolva envio de documentos por mensagens, veja também o guia de [envio de currículo por WhatsApp do Applin](https://applin.com.br/blog/<slug-complementar>)."
+
+---
+
+*Resposta publicada originalmente no Quora Brasil por Genildo Burgos, especialista em empregabilidade e fundador do Applin Carreiras (https://applin.com.br).*
 ```
 
 ---
 
-## 6. Framework Operacional & DP (Portal Contábeis)
+## 6. Framework Operacional & DP (Portal Contábeis — PADRÃO TEXTO LIMPO)
 
 **Público-alvo:** Contadores, peritos contábeis e assistentes de departamento pessoal.  
-**Premissa:** Alinhar enquadramento funcional, tabela CBO, compliance com eSocial e convenções coletivas.
+**Premissa:** Alinhar enquadramento funcional, tabela CBO, compliance com eSocial e convenções coletivas.  
+**ATENÇÃO CRÍTICA AO EDITOR:** Enviar em **TEXTO 100% LIMPO** (sem marcações de títulos `#`, sem tabelas Markdown e sem links embutidos em palavras). Usar quebras de linha limpas e **URLs puras explícitas**.
 
-```markdown
-# [Título com Termos de Normatização e Rotina de DP]
-*Exemplo: Enquadramento Correto de Cargos e Salários: Como Evitar Passivos Trabalhistas com a Tabela CBO e eSocial*
+```text
+[TÍTULO DO ARTIGO EM CAIXA ALTA OU DESTAQUE LIMPO]
+Exemplo: ENQUADRAMENTO CORRETO DE CARGOS E SALARIOS: COMO EVITAR PASSIVOS COM A TABELA CBO E ESOCIAL
 
-## 1. A Rotina Operacional de DP
-- O desafio diário de cadastrar admissões, alterações de cargo e adequar descrições funcionais às exigências de fiscalização.
+Por Genildo Burgos
 
-## 2. O Risco de Desvio de Função e Passivo Trabalhista
-- As consequências de utilizar títulos informais ou fantasiosos em carteira de trabalho digital que não correspondem à Classificação Brasileira de Ocupações.
+1. A ROTINA OPERACIONAL DE DEPARTAMENTO PESSOAL
+O desafio diário de cadastrar admissões, alterações de cargo e adequar descrições funcionais às exigências de fiscalização do Ministério do Trabalho e eSocial.
 
-## 3. Procedimento Operacional Padrão (Passo a Passo)
-- Como consultar a base oficial do MTE.
-- Como mapear as atribuições reais do funcionário e correlacionar com a família ocupacional adequada.
+2. O RISCO DE DESVIO DE FUNCAO E PASSIVO TRABALHISTA
+As consequências práticas de utilizar títulos informais ou nomenclaturas fantasiosas na carteira digital que não encontram respaldo na Classificação Brasileira de Ocupações.
 
-## 4. Recursos e Ferramentas Práticas
-- Citação contextual ao Applin: "Para consultar descrições padronizadas de funções e médias salariais atualizadas para suporte às equipes de DP, a pesquisa completa está organizada no [portal Applin Carreiras](https://applin.com.br/blog/<slug>)."
+3. CORRELAÇÕES PRÁTICAS ENTRE TÍTULOS LEIGOS E CBO OFICIAL
+- Reparos e manutenção civil: Oficial de Manutenção Predial (CBO 5143-25).
+- Entregas de encomendas e documentos: Motofretista (CBO 5191-10).
+- Apoio e higienização em alimentação: Auxiliar de Serviços de Alimentação (CBO 5135-05).
+- Atendimento e reposição de estoque: Repositor de Mercadorias (CBO 5211-25).
 
-## 5. Conclusão Técnica
-- Resumo das cautelas documentais e arquivo em pasta funcional.
+4. PROTOCOLO OPERACIONAL E FERRAMENTAS DE CONSULTA
+Para consultar a metodologia técnica de análise documental e modelos funcionais padronizados, a pesquisa completa está organizada no portal oficial:
+https://applin.com.br/blog/<slug>
+
+Para suporte complementar no cálculo de rescisões e cumprimento de prazos da CLT, consulte também o guia de rotinas de DP:
+https://applin.com.br/blog/<slug-complementar>
+
+5. CONCLUSÃO TÉCNICA
+Resumo das cautelas documentais e arquivo em pasta funcional do colaborador.
+
+---
+
+Artigo publicado originalmente no Portal Contábeis por Genildo Burgos, especialista em empregabilidade e fundador do Applin Carreiras (https://applin.com.br).
 ```
 
 ---

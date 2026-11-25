@@ -68,6 +68,18 @@ Qualquer peça produzida para distribuição externa deve respeitar as seguintes
    - Estritamente proibido vincular ou citar contas no **X (antigo Twitter)** ou **Threads**.
 5. **Fidelidade Factual e Fontes Primárias:**
    - Todo dado técnico, trabalhista ou salarial deve refletir fontes oficiais brasileiras (MTE, CBO, IBGE, Planalto/CLT) articuladas com a análise metodológica do Applin.
+6. **Formatação Adaptada ao Editor & Links Clicáveis (Higiene de Colagem):**
+   - Proibido excesso de formatação (negritos acumulados, tabelas Markdown densas ou tags HTML pesadas) que quebrem ou fiquem ilegíveis ao copiar/colar em editores restritos.
+   - **TabNews e Portal Contábeis:** Usar **URLs puras explícitas** (`https://applin.com.br/blog/...`) para assegurar que a plataforma transforme a URL em link clicável sem sujar o texto. No Portal Contábeis, enviar **texto limpo** sem marcações `#` ou tabelas.
+   - **LinkedIn Pulse, Substack, Medium e Quora:** Links contextuais limpos embutidos de forma natural.
+   - **Reddit:** Zero links no corpo do post principal.
+7. **Interlinking Estratégico Obrigatório:**
+   - Além do link canônico principal do cluster, incluir sempre que fizer sentido editorial **1 link complementar** apontando para outro artigo-pilar do acervo do Applin (ex.: WhatsApp, 50+, Serviços Gerais, Lacuna no Currículo ou Cálculo de Rescisão). Isso multiplica a transferência de autoridade interna e a descoberta de entidades pelo Googlebot e motores de IA.
+8. **Assinatura Institucional Obrigatória no Fim do Artigo:**
+   - Todo artigo externo (com exceção do Reddit, que não aceita links no corpo) deve obrigatoriamente encerrar com o bloco de assinatura padronizado:
+     > *Artigo publicado originalmente no [Nome da Plataforma] por Genildo Burgos, especialista em empregabilidade e fundador do Applin Carreiras (https://applin.com.br).*
+9. **Checklist Obrigatório de Cobertura dos 9 Canais (Zero Esquecimento):**
+   - Ao conceber qualquer novo cluster de autoridade, é mandatório planejar a matriz cobrindo os **9 canais** mapeados (incluindo indispensavelmente **Medium — Ensaio Exclusivo** e **TabNews**). Se algum canal não for aplicável por incompatibilidade temática estrita (ex.: conteúdo estritamente operacional não ter fit com devs), deve constar expressamente a justificativa de `N/A`.
 
 ---
 

@@ -35,6 +35,7 @@
     "distribution:status": "node ./scripts/distribution-status.mjs",
     "docs:generate": "node ./scripts/generate-document-stacking-pdf.mjs",
     "docs:generate:whatsapp": "node ./scripts/generate-whatsapp-document-stacking-pdf.mjs",
+    "docs:generate:bicos": "node ./scripts/generate-bicos-document-stacking-pdf.mjs",
     "outreach:draft": "node ./scripts/outreach/runOutreach.mjs",
     "outreach:send": "node ./scripts/outreach/runOutreach.mjs --send",
     "outreach:sync": "node ./scripts/outreach/syncCrm.mjs",
