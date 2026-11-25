@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Copy, Check, Sparkles } from "lucide-react";
+import { Sparkles, Check } from "lucide-react";
+import { CurriculoA4Mockup } from "./CurriculoA4Mockup";
 
 type AreaAtuacao =
   | "servicos_gerais"
@@ -21,7 +22,8 @@ interface OpcaoObjetivo {
 export default function ObjetivoCurriculoGenerator() {
   const [area, setArea] = useState<AreaAtuacao>("portaria");
   const [momento, setMomento] = useState<MomentoCarreira>("experiente");
-  const [copiadoIdx, setCopiadoIdx] = useState<number | null>(null);
+  const [cargoCustom, setCargoCustom] = useState<string>("Porteiro / Controlador de Acesso");
+  const [opcaoSelecionada, setOpcaoSelecionada] = useState<number>(0);
 
   const gerarOpcoes = (): OpcaoObjetivo[] => {
     switch (area) {
@@ -172,113 +174,156 @@ export default function ObjetivoCurriculoGenerator() {
   };
 
   const opcoes = gerarOpcoes();
+  const opcaoAtual = opcoes[opcaoSelecionada] || opcoes[0];
 
-  const handleCopiar = async (texto: string, idx: number) => {
-    try {
-      await navigator.clipboard.writeText(texto);
-      setCopiadoIdx(idx);
-      setTimeout(() => setCopiadoIdx(null), 2500);
-    } catch {
-      setCopiadoIdx(idx);
-      setTimeout(() => setCopiadoIdx(null), 2500);
-    }
+  const areaLabels: Record<AreaAtuacao, string> = {
+    portaria: "Portaria e Controle de Acesso",
+    servicos_gerais: "Serviços Gerais e Limpeza",
+    comercio: "Comércio e Atendimento",
+    logistica: "Logística e Estoque",
+    administrativo: "Administrativo e Recepção",
+    motorista: "Motorista e Entregador",
+  };
+
+  const momentoLabels: Record<MomentoCarreira, string> = {
+    experiente: "Profissional Experiente",
+    primeiro_emprego: "Primeiro Emprego",
+    maduro_45: "Profissional Maduro (45+)",
+    transicao: "Transição de Carreira",
+  };
+
+  const handleAreaChange = (novaArea: AreaAtuacao) => {
+    setArea(novaArea);
+    setOpcaoSelecionada(0);
+    if (novaArea === "portaria") setCargoCustom("Porteiro / Controlador de Acesso");
+    if (novaArea === "servicos_gerais") setCargoCustom("Auxiliar de Serviços Gerais");
+    if (novaArea === "comercio") setCargoCustom("Atendente de Loja / Balconista");
+    if (novaArea === "logistica") setCargoCustom("Auxiliar de Logística / Estoquista");
+    if (novaArea === "administrativo") setCargoCustom("Auxiliar Administrativo");
+    if (novaArea === "motorista") setCargoCustom("Motorista Categoria B/D");
   };
 
   return (
-    <div className="space-y-8">
-      {/* ─── Painel de Seleção ─── */}
-      <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 shadow-xs">
-        <h2 className="font-serif text-xl sm:text-2xl font-bold text-zinc-950 dark:text-zinc-50 mb-6">
-          Selecione sua área e seu momento
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {/* Área de Atuação */}
-          <div>
-            <label htmlFor="area" className="block text-sm font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">
-              Área Profissional
-            </label>
-            <select
-              id="area"
-              value={area}
-              onChange={(e) => setArea(e.target.value as AreaAtuacao)}
-              className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-4 py-3 text-base text-zinc-950 dark:text-zinc-50 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
-            >
-              <option value="portaria">Portaria e Controle de Acesso</option>
-              <option value="servicos_gerais">Serviços Gerais e Limpeza</option>
-              <option value="comercio">Comércio, Vendas e Atendimento</option>
-              <option value="logistica">Estoque, Carga e Logística</option>
-              <option value="administrativo">Administrativo e Recepção</option>
-              <option value="motorista">Motorista e Entregador</option>
-            </select>
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* ─── Coluna Esquerda: Seleção & Variantes (7 colunas) ─── */}
+      <div className="lg:col-span-7 space-y-6">
+        <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-5">
+          <div className="pb-3 border-b border-slate-100">
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-950">
+              Personalize seu Perfil
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Escolha sua área e o tom que melhor representa sua experiência
+            </p>
           </div>
 
-          {/* Momento de Carreira */}
-          <div>
-            <label htmlFor="momento" className="block text-sm font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">
-              Seu Momento Atual
-            </label>
-            <select
-              id="momento"
-              value={momento}
-              onChange={(e) => setMomento(e.target.value as MomentoCarreira)}
-              className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-4 py-3 text-base text-zinc-950 dark:text-zinc-50 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
-            >
-              <option value="experiente">Profissional com Experiência no Cargo</option>
-              <option value="primeiro_emprego">Primeiro Emprego (Sem experiência formal)</option>
-              <option value="maduro_45">Profissional Maduro (45+ ou 50+)</option>
-              <option value="transicao">Mudança de Área / Transição</option>
-            </select>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Área */}
+            <div>
+              <label htmlFor="area" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Área de Trabalho
+              </label>
+              <select
+                id="area"
+                value={area}
+                onChange={(e) => handleAreaChange(e.target.value as AreaAtuacao)}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
+              >
+                <option value="portaria">Portaria e Controle de Acesso</option>
+                <option value="servicos_gerais">Serviços Gerais e Limpeza</option>
+                <option value="comercio">Comércio, Vendas e Atendimento</option>
+                <option value="logistica">Estoque, Carga e Logística</option>
+                <option value="administrativo">Administrativo e Recepção</option>
+                <option value="motorista">Motorista e Entregador</option>
+              </select>
+            </div>
+
+            {/* Momento */}
+            <div>
+              <label htmlFor="momento" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Momento de Carreira
+              </label>
+              <select
+                id="momento"
+                value={momento}
+                onChange={(e) => {
+                  setMomento(e.target.value as MomentoCarreira);
+                  setOpcaoSelecionada(0);
+                }}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
+              >
+                <option value="experiente">Profissional com Experiência no Cargo</option>
+                <option value="primeiro_emprego">Primeiro Emprego (Sem experiência formal)</option>
+                <option value="maduro_45">Profissional Maduro (45+ ou 50+)</option>
+                <option value="transicao">Mudança de Área / Transição</option>
+              </select>
+            </div>
           </div>
+
+          {/* Cargo Desejado */}
+          <div>
+            <label htmlFor="cargoCustom" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              Título do Cargo Desejado no Topo do Currículo
+            </label>
+            <input
+              id="cargoCustom"
+              type="text"
+              value={cargoCustom}
+              onChange={(e) => setCargoCustom(e.target.value)}
+              placeholder="Ex: Porteiro Diurno / Controlador de Acesso"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
+            />
+          </div>
+        </div>
+
+        {/* Lista de Opções de Frase */}
+        <div className="space-y-3">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 px-1">
+            <Sparkles className="w-4 h-4 text-amber-600" />
+            <span>Selecione a versão que prefere visualizar na folha A4:</span>
+          </div>
+
+          {opcoes.map((opcao, idx) => {
+            const isSelected = opcaoSelecionada === idx;
+            return (
+              <div
+                key={idx}
+                onClick={() => setOpcaoSelecionada(idx)}
+                className={`p-4 rounded-xl border transition-all cursor-pointer ${
+                  isSelected
+                    ? "bg-amber-50/60 border-amber-300 shadow-xs"
+                    : "bg-white border-slate-200 hover:border-slate-300"
+                }`}
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                    {opcao.titulo}
+                  </span>
+                  {isSelected && (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
+                      <Check className="w-3 h-3 text-amber-700" />
+                      Ativo na Folha
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs text-slate-700 leading-relaxed font-sans">
+                  &ldquo;{opcao.texto}&rdquo;
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      {/* ─── Opções de Objetivo Geradas ─── */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2 mb-2">
-          <Sparkles className="h-5 w-5 text-[#BA2221]" />
-          <h3 className="font-serif text-xl font-bold text-zinc-950 dark:text-zinc-50">
-            Escolha uma das 3 opções prontas para o seu currículo
-          </h3>
-        </div>
-
-        <div className="space-y-4">
-          {opcoes.map((opcao, idx) => (
-            <div
-              key={idx}
-              className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-xs hover:border-[#0A2540]/40 transition-colors"
-            >
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-2.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0A2540] dark:text-sky-400">
-                  {opcao.titulo}
-                </span>
-
-                <button
-                  type="button"
-                  onClick={() => handleCopiar(opcao.texto, idx)}
-                  className="flex min-h-[40px] items-center gap-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3.5 py-1.5 text-xs font-bold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
-                >
-                  {copiadoIdx === idx ? (
-                    <>
-                      <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                      <span>Copiado!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4" />
-                      <span>Copiar Frase</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <p className="text-base text-zinc-900 dark:text-zinc-100 leading-relaxed font-sans">
-                &ldquo;{opcao.texto}&rdquo;
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* ─── Coluna Direita: Mockup da Folha A4 de Currículo (5 colunas) ─── */}
+      <div className="lg:col-span-5 flex flex-col items-center">
+        <CurriculoA4Mockup
+          objetivoTexto={opcaoAtual.texto}
+          cargoDesejado={cargoCustom}
+          areaLabel={areaLabels[area]}
+          nivelLabel={momentoLabels[momento]}
+        />
+      </div>
     </div>
   );
 }

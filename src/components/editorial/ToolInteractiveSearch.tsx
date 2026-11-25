@@ -2,9 +2,13 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
-import ToolIcon from "@/components/editorial/ToolIcon";
+import { Search, ChevronRight } from "lucide-react";
 import type { EditorialTool } from "@/lib/editorial/tools";
+import {
+  RescisaoIllustration,
+  WhatsAppIllustration,
+  ObjetivoIllustration,
+} from "./tools/ToolIllustrations";
 
 interface ToolInteractiveSearchProps {
   initialTools: readonly EditorialTool[];
@@ -25,61 +29,127 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
     );
   }, [searchTerm, initialTools]);
 
+  const renderIllustration = (slug: string) => {
+    if (slug.includes("rescisao")) return <RescisaoIllustration className="w-full h-36" />;
+    if (slug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-36" />;
+    if (slug.includes("objetivo")) return <ObjetivoIllustration className="w-full h-36" />;
+    return <RescisaoIllustration className="w-full h-36" />;
+  };
+
+  const getCategoryTheme = (slug: string, fallbackLabel: string) => {
+    if (slug.includes("rescisao")) {
+      return {
+        label: "TRABALHISTA",
+        pill: "bg-sky-100 text-sky-800 border-sky-200",
+        action: "Calcular agora",
+        actionColor: "text-blue-700 group-hover:text-blue-800",
+      };
+    }
+    if (slug.includes("whatsapp")) {
+      return {
+        label: "COMUNICAÇÃO",
+        pill: "bg-emerald-100 text-emerald-800 border-emerald-200",
+        action: "Gerar mensagem",
+        actionColor: "text-emerald-700 group-hover:text-emerald-800",
+      };
+    }
+    if (slug.includes("objetivo")) {
+      return {
+        label: "CURRÍCULO",
+        pill: "bg-amber-100 text-amber-800 border-amber-200",
+        action: "Criar objetivo",
+        actionColor: "text-amber-700 group-hover:text-amber-800",
+      };
+    }
+    return {
+      label: fallbackLabel.toUpperCase(),
+      pill: "bg-slate-100 text-slate-800 border-slate-200",
+      action: "Acessar ferramenta",
+      actionColor: "text-slate-700 group-hover:text-slate-900",
+    };
+  };
+
   return (
     <div className="space-y-6">
-      {/* ─── Campo de Busca (Estilo InfoMoney) ─── */}
+      {/* ─── Campo de Busca ─── */}
       <div className="relative">
         <Search
-          className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-zinc-400 pointer-events-none"
+          className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 pointer-events-none"
           aria-hidden="true"
         />
         <input
           type="text"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Buscar ferramenta"
+          placeholder="Buscar ferramenta..."
           aria-label="Buscar ferramenta"
-          className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 pl-11 pr-4 py-3 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
+          className="w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
         />
       </div>
 
-      {/* ─── Grade 4 Colunas de Cards (Estilo InfoMoney) ─── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {filteredTools.map((tool) => (
-          <Link
-            key={tool.slug}
-            href={`/ferramentas/${tool.slug}`}
-            className="group flex flex-col justify-between rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-2xs hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-xs transition-all cursor-pointer"
-          >
-            <div>
-              {/* Linha Superior: Ícone no canto esquerdo e Badge Novo no canto direito */}
-              <div className="flex items-center justify-between mb-3">
-                <div className="text-[#0A2540] dark:text-sky-400">
-                  <ToolIcon name={tool.iconName} className="h-5 w-5" aria-hidden="true" />
+      {/* ─── Grade de Cards Ilustrados (Design Tátil Vivo) ─── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredTools.map((tool) => {
+          const theme = getCategoryTheme(tool.slug, tool.categoryLabel);
+
+          return (
+            <Link
+              key={tool.slug}
+              href={`/ferramentas/${tool.slug}`}
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs hover:shadow-lg hover:border-slate-300 transition-all duration-200 cursor-pointer"
+            >
+              <div>
+                {/* Banner Ilustrado Superior */}
+                <div className="relative">
+                  {renderIllustration(tool.slug)}
+
+                  {/* Badge "NOVO" no canto superior direito do banner */}
+                  {tool.isNew && (
+                    <span className="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-sky-800 shadow-xs border border-sky-100">
+                      NOVO
+                    </span>
+                  )}
                 </div>
-                {tool.isNew && (
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300">
-                    Novo
-                  </span>
-                )}
+
+                {/* Conteúdo do Card */}
+                <div className="p-5">
+                  {/* Tag Temática em Pílula */}
+                  <div className="mb-2.5">
+                    <span
+                      className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${theme.pill}`}
+                    >
+                      {theme.label}
+                    </span>
+                  </div>
+
+                  {/* Título */}
+                  <h2 className="text-base font-bold text-slate-900 group-hover:text-blue-900 transition-colors leading-snug">
+                    {tool.name}
+                  </h2>
+
+                  {/* Descrição Curta (1 a 2 linhas) */}
+                  <p className="mt-1.5 text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                    {tool.shortDescription}
+                  </p>
+                </div>
               </div>
 
-              {/* Título */}
-              <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-[#0A2540] dark:group-hover:text-sky-400 transition-colors leading-snug">
-                {tool.name}
-              </h2>
-
-              {/* Descrição Curta (1 a 2 linhas) */}
-              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">
-                {tool.shortDescription}
-              </p>
-            </div>
-          </Link>
-        ))}
+              {/* Rodapé com Link de Ação Explícito */}
+              <div className="px-5 pb-5 pt-0">
+                <div
+                  className={`inline-flex items-center gap-1 text-xs font-semibold ${theme.actionColor} transition-colors`}
+                >
+                  <span>{theme.action}</span>
+                  <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </div>
+              </div>
+            </Link>
+          );
+        })}
       </div>
 
       {filteredTools.length === 0 && (
-        <div className="rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 p-8 text-center text-sm text-zinc-500">
+        <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-12 text-center text-sm text-slate-500 shadow-2xs">
           Nenhuma ferramenta encontrada para &quot;{searchTerm}&quot;.
         </div>
       )}
