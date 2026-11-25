@@ -28,7 +28,7 @@ describe("applinLePodcasts (Applin Lê - Audio Podcast Catalog)", () => {
     expect(ep04?.title).toBe(
       "Currículo para Serviços Gerais e Limpeza: O Que Colocar no Objetivo"
     );
-    expect(ep04?.durationLabel).toBe("5 min");
+    expect(ep04?.durationLabel).toBe("6 min");
 
     const ep05 = getApplinLePodcast("como-colocar-cnh-no-curriculo");
     expect(ep05).toBeDefined();

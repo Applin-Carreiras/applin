@@ -39,7 +39,8 @@
     "outreach:send": "node ./scripts/outreach/runOutreach.mjs --send",
     "outreach:sync": "node ./scripts/outreach/syncCrm.mjs",
     "podcast:validate": "node ./scripts/podcast-sync.mjs --dry-run",
-    "podcast:sync": "node ./scripts/podcast-sync.mjs --upload"
+    "podcast:sync": "node ./scripts/podcast-sync.mjs --upload",
+    "podcast:upload": "node ./scripts/podcast-upload-episode.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1159.0",
