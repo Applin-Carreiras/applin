@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BLOG_HUBS, CLUSTER_TO_HUB } from "./hubs";
-import { BLOG_NAVIGATION, MAIN_NAV_LINKS, MOBILE_DRAWER_LINKS } from "./navigation";
+import { BLOG_NAVIGATION, HEADER_CLUSTER_LINKS, MAIN_NAV_LINKS, MOBILE_DRAWER_LINKS } from "./navigation";
 import { blogPostsFromRegistry } from "./registry";
 
 describe("editorial navigation", () => {
@@ -19,15 +19,25 @@ describe("editorial navigation", () => {
     expect(MAIN_NAV_LINKS.map((item) => item.href)).not.toContain("/recursos-gratuitos");
   });
 
-  it("configures mobile drawer links with institutional routes", () => {
+  it("configures mobile drawer links without institutional footer-only routes", () => {
     const paths = MOBILE_DRAWER_LINKS.map((item) => item.href);
     expect(paths).toContain("/");
     expect(paths).toContain("/#feed-artigos");
     expect(paths).toContain("/salvos");
-    expect(paths).toContain("/ajuda");
-    expect(paths).toContain("/politica-editorial");
+    expect(paths).not.toContain("/ajuda");
+    expect(paths).not.toContain("/politica-editorial");
     expect(paths).not.toContain("/contato-redacao");
     expect(paths).not.toContain("/recursos-gratuitos");
+  });
+
+  it("exposes editorial clusters for header subnav and drawer", () => {
+    expect(HEADER_CLUSTER_LINKS).toHaveLength(4);
+    expect(HEADER_CLUSTER_LINKS.every((item) => item.href.startsWith("/?categoria="))).toBe(true);
+
+    const guiasNav = MAIN_NAV_LINKS.find((item) => item.label === "Guias & Artigos");
+    expect(guiasNav?.subItems?.length).toBeGreaterThanOrEqual(5);
+    const applinLeNav = MAIN_NAV_LINKS.find((item) => item.label === "Applin Lê");
+    expect(applinLeNav?.subItems?.length).toBeGreaterThanOrEqual(3);
   });
 
   it("associates every published article cluster with a valid hub", () => {

@@ -127,39 +127,72 @@ export default function HomeEditorialHero({
         {/* COLUNA 2: FEED CENTRAL EM ALTA / MAIS LIDOS DA SEMANA */}
         <aside
           aria-label="Artigos em alta e mais lidos"
-          className="lg:col-span-3 xl:col-span-3 flex flex-col justify-between py-1 border-t lg:border-t-0 lg:border-l lg:border-r border-zinc-200/70 dark:border-zinc-800 lg:px-4 xl:px-5"
+          className="lg:col-span-3 xl:col-span-3 flex flex-col justify-between pt-5 mt-2 lg:mt-0 lg:py-1 border-t lg:border-t-0 lg:border-l lg:border-r border-zinc-200 dark:border-zinc-800 lg:px-4 xl:px-5"
         >
           <div>
-            <div className="flex items-center justify-between pb-2 mb-1 border-b border-zinc-200/60 dark:border-zinc-800/60">
-              <h2 className="text-[11px] font-black uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
+            <div className="flex items-center justify-between pb-2.5 mb-1 border-b border-zinc-200 dark:border-zinc-800">
+              <h2 className="text-xs font-black uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
                 Mais Lidos da Semana
               </h2>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 Em alta
               </span>
             </div>
 
-            <div className="divide-y divide-zinc-200/60 dark:divide-zinc-800/60">
-            {feedArticles.map((art) => (
-              <div key={art.slug} className="py-2.5 first:pt-0 last:pb-0">
-                <span className="block text-[10px] font-black uppercase tracking-wider text-[#BA2221] dark:text-red-400 mb-1">
-                  {art.category || "Carreira"}
-                </span>
-                <h3 className="font-sans text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 hover:text-[#BA2221] dark:hover:text-red-400 transition-colors leading-snug line-clamp-2">
-                  <Link href={`/blog/${art.slug}`}>
-                    {art.title}
-                  </Link>
-                </h3>
-                {art.readingTime && (
-                  <span className="mt-1 block text-[11px] text-zinc-500 dark:text-zinc-400">
-                    {art.readingTime} de leitura
-                  </span>
-                )}
-              </div>
-            ))}
+            <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+              {feedArticles.map((art) => {
+                const coverImage = art.media?.coverHorizontal || art.media?.coverSquare;
+                const altText =
+                  art.media?.coverAlt ||
+                  (art.title ? `Capa do guia: ${art.title}` : "Capa do guia");
+                const artUrl = getBlogPostUrl(art);
+
+                return (
+                  <article key={art.slug} className="py-3.5 first:pt-2.5 last:pb-1">
+                    <div className="flex items-start justify-between gap-3.5">
+                      <div className="min-w-0 flex-1">
+                        <span className="block text-[11px] font-black uppercase tracking-wider text-[#BA2221] dark:text-red-400 mb-1">
+                          {art.category || "Carreira"}
+                        </span>
+                        <h3 className="font-sans text-sm font-bold text-zinc-900 dark:text-zinc-100 hover:text-[#BA2221] dark:hover:text-red-400 transition-colors leading-snug line-clamp-2">
+                          <Link href={artUrl}>
+                            {art.title}
+                          </Link>
+                        </h3>
+                        {art.readingTime && (
+                          <span className="mt-1.5 block text-xs text-zinc-500 dark:text-zinc-400">
+                            {art.readingTime} de leitura
+                          </span>
+                        )}
+                      </div>
+
+                      {coverImage && (
+                        <Link
+                          href={artUrl}
+                          tabIndex={-1}
+                          aria-hidden="true"
+                          className="group/thumb relative shrink-0 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 w-24 lg:w-20 aspect-[16/10] bg-zinc-100 dark:bg-zinc-800"
+                        >
+                          <Image
+                            src={coverImage}
+                            alt={altText}
+                            width={192}
+                            height={120}
+                            sizes="(min-width: 1024px) 80px, 96px"
+                            loading="lazy"
+                            placeholder="blur"
+                            blurDataURL={getBlurPlaceholder(art.media?.blurDataURL)}
+                            className="h-full w-full object-cover transition-transform duration-300 group-hover/thumb:scale-105"
+                          />
+                        </Link>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </aside>
+        </aside>
 
         {/* COLUNA 3: PODCAST APPLIN LÊ (MULTIMÍDIA DE ALTO IMPACTO) */}
         <div className="lg:col-span-4 xl:col-span-4 flex">

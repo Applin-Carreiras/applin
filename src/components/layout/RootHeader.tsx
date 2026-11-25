@@ -3,13 +3,13 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Search, ChevronRight, User, Headphones } from "lucide-react";
+import { Menu, X, Search, ChevronRight, ChevronDown, User, Headphones } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useSafeTranslation } from "@/hooks/useSafeTranslation";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
 import type { RouteUiLanguage } from "@/lib/seo/route-locale";
 import dynamic from "next/dynamic";
-import { MAIN_NAV_LINKS, MOBILE_DRAWER_LINKS } from "@/lib/editorial/navigation";
+import { MAIN_NAV_LINKS, MOBILE_DRAWER_LINKS, HEADER_CLUSTER_LINKS } from "@/lib/editorial/navigation";
 import UserMenuButton from "@/components/auth/UserMenuButton";
 import AuthModal from "@/components/auth/AuthModal";
 import HeaderSavedBadge from "@/components/layout/HeaderSavedBadge";
@@ -120,53 +120,134 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
             </Link>
           </div>
 
-          {/* Center: Direct Navigation Links (Desktop) */}
-          <nav className="hidden items-center gap-1.5 lg:gap-3 md:flex" aria-label="Navegação principal">
+          {/* Center: Direct Navigation Links with Hover/Focus Submenus (Desktop) */}
+          <nav className="hidden items-center gap-1 lg:gap-2 md:flex" aria-label="Navegação principal">
             {MAIN_NAV_LINKS.map((link) => {
-              if (link.external) {
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 lg:px-4 py-2 text-base font-semibold text-white/85 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
-                    style={{ color: COLORS.headerText }}
-                  >
-                    <span>{link.label}</span>
-                    <span className="text-xs opacity-70" aria-hidden="true">↗</span>
-                  </a>
-                );
-              }
-              const isActive =
+              const hasSubItems = Boolean(link.subItems && link.subItems.length > 0);
+              const isActive = !link.external && (
                 link.href === "/"
                   ? normalizedPath === "/"
-                  : normalizedPath.startsWith(link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  rel={link.href === "/salvos" ? "nofollow" : undefined}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`flex min-h-[44px] items-center rounded-lg px-3.5 lg:px-4 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
-                    isActive
-                      ? "text-white font-semibold bg-white/15 shadow-xs"
-                      : "text-white/85 hover:text-white hover:bg-white/10"
-                  }`}
-                  style={{ color: COLORS.headerText }}
-                >
+                  : normalizedPath.startsWith(link.href)
+              );
+
+              const linkClasses = `flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 lg:px-3.5 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+                isActive
+                  ? "text-white bg-white/15 shadow-xs"
+                  : "text-white/85 hover:text-white hover:bg-white/10"
+              }`;
+
+              const triggerContent = (
+                <>
                   <span className="flex items-center gap-2">
                     <span>{link.label}</span>
                     {link.href === "/salvos" && <HeaderSavedBadge />}
                   </span>
-                </Link>
+                  {hasSubItems ? (
+                    <ChevronDown
+                      className="h-4 w-4 opacity-75 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+                      aria-hidden="true"
+                    />
+                  ) : link.external ? (
+                    <span className="text-xs opacity-70" aria-hidden="true">↗</span>
+                  ) : null}
+                </>
+              );
+
+              return (
+                <div key={link.href} className="relative group">
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClasses}
+                      style={{ color: COLORS.headerText }}
+                      aria-haspopup={hasSubItems ? "true" : undefined}
+                    >
+                      {triggerContent}
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      rel={link.href === "/salvos" ? "nofollow" : undefined}
+                      onClick={(e) => handleNavClick(e, link.href)}
+                      aria-current={isActive ? "page" : undefined}
+                      aria-haspopup={hasSubItems ? "true" : undefined}
+                      className={linkClasses}
+                      style={{ color: COLORS.headerText }}
+                    >
+                      {triggerContent}
+                    </Link>
+                  )}
+
+                  {hasSubItems && link.subItems && (
+                    <div
+                      role="menu"
+                      aria-label={`Submenu ${link.label}`}
+                      className="pointer-events-none invisible absolute left-0 top-full pt-2 opacity-0 transition-all duration-150 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 z-60"
+                    >
+                      <div className="w-72 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-2 shadow-2xl">
+                        {link.subItems.map((sub) =>
+                          sub.external ? (
+                            <a
+                              key={sub.href}
+                              href={sub.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              role="menuitem"
+                              className="flex min-h-[44px] flex-col justify-center rounded-xl px-3.5 py-2.5 text-left transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A2540]"
+                            >
+                              <span className="flex items-center justify-between text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                                <span>{sub.label}</span>
+                                <span className="text-xs text-zinc-400" aria-hidden="true">↗</span>
+                              </span>
+                              {sub.description && (
+                                <span className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1">
+                                  {sub.description}
+                                </span>
+                              )}
+                            </a>
+                          ) : (
+                            <Link
+                              key={sub.href}
+                              href={sub.href}
+                              role="menuitem"
+                              className="flex min-h-[44px] flex-col justify-center rounded-xl px-3.5 py-2.5 text-left transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A2540]"
+                            >
+                              <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                                {sub.label}
+                              </span>
+                              {sub.description && (
+                                <span className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1">
+                                  {sub.description}
+                                </span>
+                              )}
+                            </Link>
+                          )
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
               );
             })}
           </nav>
 
-          {/* Right: Search trigger (Desktop) & User Account */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Right: Search trigger (Mobile icon + Desktop pill) & User Account */}
+          <div className="flex items-center gap-1 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="flex md:hidden min-h-[48px] min-w-[48px] flex-col items-center justify-center rounded-lg p-1.5 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 cursor-pointer"
+              style={{ color: COLORS.headerText }}
+              aria-label="Buscar artigos, guias e tópicos"
+            >
+              <Search className="h-5 w-5" aria-hidden="true" />
+              <span className="text-[10px] font-bold uppercase tracking-wider leading-none mt-0.5 opacity-90">
+                Buscar
+              </span>
+            </button>
+
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -180,20 +261,6 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
 
             <UserMenuButton onOpenAuthModal={() => setAuthModalOpen(true)} />
           </div>
-        </div>
-
-        {/* ─── Mobile Line 2: Dedicated Search Bar (Quick Win 45+) ─── */}
-        <div className="px-4 pb-3 pt-0.5 md:hidden">
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            className="flex min-h-[46px] w-full cursor-pointer items-center justify-between rounded-xl border border-white/20 bg-white/10 px-4 text-left text-sm text-white/85 transition-all hover:border-white/35 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-            style={{ color: COLORS.headerText }}
-            aria-label="Buscar artigos, guias e tópicos"
-          >
-            <span className="truncate opacity-80">Buscar artigos, guias e temas...</span>
-            <Search className="h-4 w-4 shrink-0 opacity-70" aria-hidden="true" />
-          </button>
         </div>
       </header>
 
@@ -314,6 +381,28 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
               );
             })}
           </ul>
+
+          {/* Drawer Clusters & Guias */}
+          <div className="mt-5 border-t border-white/10 pt-4">
+            <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-white/50 px-2">
+              Guias &amp; Clusters
+            </h3>
+            <ul className="space-y-1">
+              {HEADER_CLUSTER_LINKS.map((cluster) => (
+                <li key={cluster.href}>
+                  <Link
+                    href={cluster.href}
+                    onClick={closeDrawer}
+                    className="flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+                    style={{ color: COLORS.headerText }}
+                  >
+                    <span>{cluster.label}</span>
+                    <ChevronRight className="h-4 w-4 text-white/40" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Card Acolhedor: Applin Lê (Áudio & Vídeo) */}
           <div className="mt-6 rounded-xl border border-white/15 bg-white/5 p-4 space-y-3">

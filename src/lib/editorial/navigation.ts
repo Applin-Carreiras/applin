@@ -1,24 +1,64 @@
 import { BLOG_HUBS } from "./hubs";
+import { BLOG_CATEGORY_FILTERS } from "./categories";
 
 export interface NavItem {
   label: string;
   href: string;
   external?: boolean;
+  description?: string;
+  subItems?: readonly NavItem[];
 }
+
+export const HEADER_CLUSTER_LINKS: readonly NavItem[] = BLOG_CATEGORY_FILTERS
+  .filter((c) => c.id !== "todos")
+  .map((c) => ({
+    label: c.label,
+    href: `/?categoria=${c.queryValue}`,
+    description: c.description,
+  }));
 
 export const MAIN_NAV_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
-  { label: "Guias & Artigos", href: "/#feed-artigos" },
+  {
+    label: "Guias & Artigos",
+    href: "/#feed-artigos",
+    subItems: [
+      { label: "Todos os Guias", href: "/#feed-artigos", description: "Acervo completo de carreira e currículo" },
+      ...HEADER_CLUSTER_LINKS,
+    ],
+  },
   { label: "Salvos", href: "/salvos" },
-  { label: "Podcast", href: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR", external: true },
+  {
+    label: "Applin Lê",
+    href: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
+    external: true,
+    subItems: [
+      {
+        label: "Podcast no Spotify",
+        href: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
+        external: true,
+        description: "Episódios narrados para ouvir no caminho",
+      },
+      {
+        label: "Canal no YouTube",
+        href: "https://www.youtube.com/@ApplinCarreiras",
+        external: true,
+        description: "Análises e guias em vídeo",
+      },
+      {
+        label: "Amazon Music",
+        href: "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
+        external: true,
+        description: "Ouça também pela Alexa e Amazon Music",
+      },
+    ],
+  },
 ];
 
 export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
   { label: "Guias & Artigos", href: "/#feed-artigos" },
   { label: "Artigos Salvos", href: "/salvos" },
-  { label: "Central de Ajuda", href: "/ajuda" },
-  { label: "Política Editorial", href: "/politica-editorial" },
 ];
 
 export interface BlogNavigationSection {

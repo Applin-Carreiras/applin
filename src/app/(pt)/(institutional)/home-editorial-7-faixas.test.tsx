@@ -18,6 +18,7 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     const h1Count = (html.match(/<h1[\s>]/g) || []).length;
     expect(h1Count).toBe(1);
     expect(html).toContain("Artigos em alta e mais lidos");
+    expect(html).toContain("Mais Lidos da Semana");
     expect(html).toContain("APPLIN LÊ");
     expect(html).toContain("ESCUTE TAMBÉM");
     expect(html).toContain("Ouvir todos os podcasts");

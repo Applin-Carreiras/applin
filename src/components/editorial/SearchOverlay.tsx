@@ -29,7 +29,7 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
 
   return (
     <div
-      className="editorial fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 sm:p-8"
+      className="editorial fixed inset-0 z-60 bg-black/60 backdrop-blur-xs p-4 sm:p-8"
       onMouseDown={(event) => event.target === event.currentTarget && onClose()}
     >
       <section

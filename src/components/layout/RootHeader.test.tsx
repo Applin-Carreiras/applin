@@ -42,8 +42,22 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
 
     // Accessible search and menu buttons
     expect(html).toContain('aria-label="Buscar artigos, guias e tópicos"');
+    expect(html).toContain(">Buscar</span>");
     expect(html).toContain('aria-label="Abrir menu"');
     expect(html).toContain(">Menu</span>");
+
+    // Single-row mobile header (no second-line full-width search bar)
+    expect(html).not.toContain("pb-3 pt-0.5 md:hidden");
+
+    // Strategic dropdowns & drawer clusters, without desktop subheader bar or footer-only institutional links
+    expect(html).not.toContain('aria-label="Clusters e guias editoriais"');
+    expect(html).toContain('aria-label="Submenu Guias &amp; Artigos"');
+    expect(html).toContain('aria-label="Submenu Applin Lê"');
+    expect(html).toContain("Todos os Guias");
+    expect(html).toContain("Ofícios Práticos");
+    expect(html).toContain("Maturidade 45+");
+    expect(html).not.toContain("Central de Ajuda");
+    expect(html).not.toContain("Política Editorial");
   });
 
   it("marks the active link based on current pathname", () => {
