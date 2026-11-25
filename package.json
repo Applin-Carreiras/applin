@@ -32,6 +32,7 @@
     "seo:bofu": "node ./scripts/seo-bofu-miner.mjs",
     "seo:reindex": "node ./scripts/seo-reindex.mjs",
     "adsense:audit": "node ./scripts/adsense-audit.mjs",
+    "distribution:status": "node ./scripts/distribution-status.mjs",
     "docs:generate": "node ./scripts/generate-document-stacking-pdf.mjs",
     "docs:generate:whatsapp": "node ./scripts/generate-whatsapp-document-stacking-pdf.mjs",
     "outreach:draft": "node ./scripts/outreach/runOutreach.mjs",

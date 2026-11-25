@@ -6,6 +6,20 @@ A esteira de distribuição visa romper o teto de vidro de artigos com alto volu
 
 ---
 
+## 📊 Single Source of Truth & Auditoria CLI
+
+Todo o histórico de publicações ativas no Medium (DR 95) e nos canais de autoridade externa é centralizado no arquivo JSON auditável:
+* **Registro Oficial:** [registry.json](file:///c:/Users/GenildoBurgosBarros/Desktop/bitbucket/teste/applin/.agents/distribuicao/registry.json)
+* **Comando CLI de Auditoria:**
+  ```bash
+  npm run distribution:status          # Visualizar dashboard completo no terminal
+  npm run distribution:status --check  # Validar existência dos arquivos locais
+  npm run distribution:status --medium # Filtrar apenas artigos sindicados no Medium
+  npm run distribution:status --json   # Exportar dados estruturados em JSON
+  ```
+
+---
+
 ## 🗺️ Clusters Ativos de Distribuição
 
 | Cluster | Artigo Pilar no Applin | Objetivo Estratégico & GSC | Ativos Prontos | Diretório |

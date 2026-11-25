@@ -52,6 +52,32 @@ export const APPLIN_LE_PODCASTS: Record<string, ApplinLePodcastEpisode> = {
     publishedAt: "2026-11-12T20:59:30Z",
     audioPersona: "Dora Ramos",
   },
+  "curriculo-para-servicos-gerais": {
+    slug: "curriculo-para-servicos-gerais",
+    title: "Currículo para Serviços Gerais e Limpeza: O Que Colocar no Objetivo",
+    description: "Versão narrada por Dora Ramos com orientações práticas para currículos operacionais de limpeza e conservação.",
+    spotifyUrl: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
+    amazonMusicUrl: "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
+    rssContentUrl: "https://anchor.fm/s/11a5c8968/podcast/rss",
+    audioUrl: "https://anchor.fm/s/11a5c8968/podcast/play/placeholder-ep04.m4a",
+    durationLabel: "6 min",
+    durationIso: "PT6M28S",
+    publishedAt: "2026-11-25T14:30:00Z",
+    audioPersona: "Dora Ramos",
+  },
+  "como-colocar-cnh-no-curriculo": {
+    slug: "como-colocar-cnh-no-curriculo",
+    title: "Como Colocar CNH no Currículo: 3 Regras para Não Perder a Vaga",
+    description: "Versão narrada por Dora Ramos sobre posicionamento de carteira de motorista, EAR e segurança LGPD.",
+    spotifyUrl: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
+    amazonMusicUrl: "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
+    rssContentUrl: "https://anchor.fm/s/11a5c8968/podcast/rss",
+    audioUrl: "https://anchor.fm/s/11a5c8968/podcast/play/placeholder-ep05.m4a",
+    durationLabel: "6 min",
+    durationIso: "PT5M50S",
+    publishedAt: "2026-11-25T14:30:00Z",
+    audioPersona: "Dora Ramos",
+  },
 };
 
 export function getApplinLePodcast(slug: string): ApplinLePodcastEpisode | undefined {

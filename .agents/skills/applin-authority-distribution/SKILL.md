@@ -110,23 +110,27 @@ Todos os textos gerados pela esteira externa devem cumprir as métricas de quali
 sequenceDiagram
     autonumber
     actor Agente as Agente / Redator
+    participant Status as npm run distribution:status
     participant GSC as Google Search Console
     participant Registry as registry.generated.ts
     participant Framework as Writing Frameworks
     participant Output as .agents/distribuicao/
     participant Canal as Plataforma Externa
+    participant CentralLog as registry.json
 
+    Agente->>Status: Consulta cobertura atual e evita retrabalho
     Agente->>GSC: Identifica artigo líder com impressões represadas (Posição 6 a 18)
     Agente->>Registry: Obtém dados canônicos, título, URL e tese central
     Agente->>Framework: Seleciona canal e estrutura em references/writing-frameworks.md
     Agente->>Output: Redige pacote em .agents/distribuicao/<slug>/<canal>.md
     Agente->>Agente: Audita métricas de legibilidade e links contextuais
     Agente->>Canal: Publica (ou prepara para aprovação do fundador)
-    Agente->>Output: Registra URL publicada e metadados no log de distribuição
+    Agente->>Output: Registra URL publicada e metadados no README local
+    Agente->>CentralLog: Atualiza .agents/distribuicao/registry.json
 ```
 
-### Passo 1: Seleção do Artigo Alvo no GSC e Registry
-Identifique artigos no acervo do Applin que já possuem impressões relevantes no Google, mas que oscilam entre as posições 6 e 18. Estes são os candidatos prioritários para Authority Stacking.
+### Passo 1: Seleção do Artigo Alvo no GSC, Registry e Status de Distribuição
+Antes de iniciar, execute `npm run distribution:status` para checar quais clusters e canais já estão ativos. Em seguida, identifique artigos no acervo do Applin que já possuem impressões relevantes no Google, mas que oscilam entre as posições 6 e 18. Estes são os candidatos prioritários para Authority Stacking.
 
 ### Passo 2: Seleção das Plataformas Estratégicas
 Para cada artigo alvo, selecione de **2 a 4 canais complementares**. Exemplo:
@@ -148,5 +152,8 @@ Salve os arquivos gerados no diretório dedicado:
   └── README.md (Log com data, autor, canal e links públicos ativos)
 ```
 
-### Passo 5: Publicação e Registro
-Após a submissão no canal, registre a URL gerada e a data de publicação no `README.md` da pasta do artigo, permitindo auditoria contínua de indexação e menções generativas.
+### Passo 5: Publicação e Registro no Single Source of Truth
+Após a submissão no canal:
+1. Registre a URL gerada e a data de publicação no `README.md` da pasta do artigo.
+2. **Atualize obrigatoriamente o arquivo central `.agents/distribuicao/registry.json`** com o status (`published`), link público ativo e arquivo correspondente.
+3. Execute `npm run distribution:status --check` para garantir que o registro permaneça íntegro e sincronizado.

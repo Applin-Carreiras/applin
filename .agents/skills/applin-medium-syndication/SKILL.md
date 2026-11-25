@@ -17,8 +17,8 @@ O objetivo central desta esteira é posicionar os artigos do acervo do Applin em
 flowchart TD
     subgraph Selecao["1. Seleção & Preparação"]
         REGISTRY["Consultar registry.generated.ts (34 artigos)"]
-        DIFF["Excluir os já publicados (7 artigos ativos)"]
-        BATCH["Selecionar lote (2 a 3 artigos prioritários)"]
+        DIFF["Consultar .agents/distribuicao/registry.json (npm run distribution:status)"]
+        BATCH["Selecionar lote (2 a 3 artigos prioritários ainda não sindicados)"]
         HTML_GEN["scripts/convert-to-medium-html.mjs (Gera HTML limpo)"]
     end
 
@@ -73,9 +73,12 @@ Qualquer automação de sindicação no Medium deve obedecer estritamente a esta
 
 ## 📚 3. Mapeamento do Acervo Publicado & Próximos Candidatos
 
+> [!IMPORTANT]
+> **Single Source of Truth de Distribuição:** Antes de iniciar qualquer lote, consulte o registro oficial executando `npm run distribution:status` ou lendo `.agents/distribuicao/registry.json`.
+
 ### 3.1. Artigos Já Sindicados no Medium (Lotes Anteriores)
 
-Não republique estes artigos. Eles já estão indexados no perfil `@genildob` com canonical ativa:
+Não republique estes artigos. Eles já estão indexados no perfil `@genildob` com canonical ativa (consulte `.agents/distribuicao/registry.json` para histórico auditável):
 
 | # | Slug Canônico no Applin | Título Publicado no Medium | Canonical URL Validada |
 | :--- | :--- | :--- | :--- |
@@ -242,8 +245,10 @@ Após a publicação ser confirmada e o navegador redirecionar para a URL final 
    - Imagem de capa renderizada.
    - Listas de substituição de tabelas legíveis no celular.
    - Rodapé autoral com link para o Applin ativo e clicável.
-3. **Registro:**
-   - Registrar o slug e a URL publicada no relatório da sessão.
+3. **Registro Obrigatório no Single Source of Truth:**
+   - Registrar o slug, a URL publicada no Medium, a data e a observação de canonical no arquivo central:
+     `.agents/distribuicao/registry.json` (dentro do array `syndicationMedium`).
+   - Validar a integridade executando `npm run distribution:status --check`.
 
 ---
 

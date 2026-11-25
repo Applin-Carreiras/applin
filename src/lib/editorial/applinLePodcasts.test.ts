@@ -21,6 +21,24 @@ describe("applinLePodcasts (Applin Lê - Audio Podcast Catalog)", () => {
     expect(podcast?.durationIso).toBe("PT9M9S");
   });
 
+  it("retrieves podcast metadata for newly added episodes", () => {
+    const ep04 = getApplinLePodcast("curriculo-para-servicos-gerais");
+    expect(ep04).toBeDefined();
+    expect(ep04?.slug).toBe("curriculo-para-servicos-gerais");
+    expect(ep04?.title).toBe(
+      "Currículo para Serviços Gerais e Limpeza: O Que Colocar no Objetivo"
+    );
+    expect(ep04?.durationLabel).toBe("6 min");
+
+    const ep05 = getApplinLePodcast("como-colocar-cnh-no-curriculo");
+    expect(ep05).toBeDefined();
+    expect(ep05?.slug).toBe("como-colocar-cnh-no-curriculo");
+    expect(ep05?.title).toBe(
+      "Como Colocar CNH no Currículo: 3 Regras para Não Perder a Vaga"
+    );
+    expect(ep05?.durationLabel).toBe("6 min");
+  });
+
   it("returns undefined for unknown slug", () => {
     const podcast = getApplinLePodcast("artigo-inexistente-sem-audio");
     expect(podcast).toBeUndefined();
