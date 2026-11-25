@@ -60,33 +60,46 @@ A locução do Applin Lê é conduzida pela voz neural **Dora Ramos** (`pt-BR-Fr
 
 Cada episódio atua como um ativo permanente de busca orgânica, indexado tanto pelos algoritmos visuais do YouTube quanto pelos motores de podcast por voz (Alexa, Spotify Search, Apple Podcasts).
 
-### A. Gancho dos Primeiros 45 Segundos (Whisper & Algoritmo Friendly):
-- A transcrição automática do YouTube e do Spotify/Amazon indexa as primeiras 100 palavras faladas.
-- O roteiro **deve verbalizar explicitamente a dor central e a palavra-chave primária** nos primeiros 45 segundos.
+### A. Gancho dos Primeiros 30 a 45 Segundos (Whisper & Algoritmo Friendly):
+- A transcrição automática do YouTube, do Spotify e da Amazon indexa as primeiras 100 palavras faladas via modelos neurais de fala para texto (Whisper).
+- O roteiro **deve verbalizar explicitamente a dor central e a palavra-chave primária** nos primeiros **30 a 45 segundos**.
+- Zero introduções longas ou vinhetas acima de 5 segundos antes de declarar o assunto.
 - *Exemplo:* "Se você trabalhou anos como autônomo, fez bicos ou cuidou de familiares sem carteira assinada, o maior medo na hora de fazer o currículo é o silêncio. Como colocar esse período sem mentir e sem parecer desocupado?"
 
-### B. Fórmula de Títulos A/B Padronizados:
-Sempre formular dois títulos de alto CTR respeitando 50 a 60 caracteres e o sufixo canônico `| Applin Lê`:
+### B. Fórmula de Títulos A/B Padronizados (Mobile-First):
+Sempre formular dois títulos de alto CTR respeitando 55 a 70 caracteres, garantindo a **palavra-chave nos primeiros 30 a 35 caracteres** (evitando corte nas listagens mobile de smartphones) e o sufixo canônico `| Applin Lê`:
 - **Teste A (Alívio / Solução):**
   - *Trabalhou sem Carteira? Como Colocar Bico no Currículo sem Mentir | Applin Lê*
 - **Teste B (Alerta / Curiosidade Factual):**
-  - *O Erro do Buraco no Currículo: Como Declarar Tempo como Autônomo | Applin Lê*
+  - *Passou dos 50 Anos? Como Superar o Etarismo no Currículo | Applin Lê*
 
-### C. Estrutura de Show Notes & Descrição:
-1. **Resumo de Abertura (2 linhas):** Visível antes do botão "Ler mais" / "Show more", contendo a palavra-chave e a tese do episódio.
-2. **Capítulos / Timestamps:**
+### C. Estrutura de Show Notes & Descrição (Regra dos 120-150 Caracteres):
+1. **Gancho de Abertura (120 a 150 caracteres):** Visível antes do botão "Ver mais" / "Show more" no aplicativo mobile do Spotify e Apple Podcasts, contendo a dor e a tese central.
+2. **Contexto & Promessa:** Parágrafo curto de contextualização sobre o que o ouvinte vai aprender a aplicar.
+3. **Capítulos / Timestamps Clicáveis:**
    ```text
-   00:00 Introdução: A angústia do buraco na carteira
-   01:45 O erro que a maioria comete ao descrever bicos
-   04:10 Como transformar trabalho autônomo em projeto profissional
-   07:00 A regra de ouro para a entrevista presencial
-   08:35 Modelos prontos no portal Applin
+   ⏱️ CAPÍTULOS DO ENSAIO:
+   00:00 - Introdução: A angústia do buraco na carteira
+   01:45 - O erro que a maioria comete ao descrever bicos
+   04:10 - Como transformar trabalho autônomo em projeto profissional
+   07:00 - A regra de ouro para a entrevista presencial
+   08:35 - Modelos prontos no portal Applin
    ```
-3. **Links Canônicos com Parâmetros UTM:**
-   - Link direto para o artigo ou modelo no blog: `https://applin.com.br/blog/<slug>?utm_source=youtube&utm_medium=video_longo&utm_campaign=applin_le`
-   - Link de podcast: `https://applin.com.br/blog/<slug>?utm_source=spotify&utm_medium=podcast&utm_campaign=applin_le`
-4. **Aviso Ético de Transparência de IA (E-E-A-T):**
-   > *"Voz neural produzida com inteligência artificial sobre apuração e redação da equipe editorial do Applin Carreiras. Conteúdo protegido e certificado para orientação profissional e trabalhista."*
+4. **Link Canônico Rastreado com Parâmetros UTM:**
+   - Link de podcast: `https://applin.com.br/blog/<slug>?utm_source=spotify&utm_medium=podcast&utm_campaign=applin_le&utm_content=ep<num>_<slug>`
+   - Link de YouTube: `https://applin.com.br/blog/<slug>?utm_source=youtube&utm_medium=video_longo&utm_campaign=applin_le`
+5. **Ficha Técnica & Transparência E-E-A-T:**
+   ```text
+   FICHA TÉCNICA:
+   Narrado por: Dora Ramos
+   Pesquisa e Redação: Equipe Editorial Applin Carreiras
+   Portal Oficial: https://applin.com.br
+   Aviso de Transparência: Narração em voz neural sintética calibrada sobre apuração e texto da equipe editorial do Applin Carreiras.
+   ```
+
+### D. Duração e Taxa de Conclusão (Listen-Through / Completion Rate):
+- **Extensão Alvo:** 5 a 9 minutos (~700 a 1.200 palavras a 130–145 ppm).
+- **Motivo de SEO:** Maximizar a retenção completa do episódio. Episódios curtos e densos atingem 80% a 95% de conclusão nos apps, sinalizando aos algoritmos do Spotify e Apple relevância máxima, o que impulsiona o podcast na busca e nas recomendações de novos ouvintes.
 
 ---
 
