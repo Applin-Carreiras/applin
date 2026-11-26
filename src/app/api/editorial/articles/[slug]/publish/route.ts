@@ -67,10 +67,21 @@ export async function POST(
 
     await saveArticleToDynamo(article);
 
+    const isNews = article.type === "news";
+    const articlePath = isNews ? `/noticias/${article.slug}` : `/blog/${article.slug}`;
+
     // Revalidação On-Demand de cache ISR
     try {
-      revalidatePath(`/blog/${article.slug}`);
-      revalidatePath("/blog");
+      revalidatePath(articlePath);
+      if (isNews) {
+        revalidatePath("/noticias");
+        revalidatePath("/news-sitemap.xml");
+        revalidateTag("news-feed", "default");
+        revalidateTag("sitemap-news", "default");
+      } else {
+        revalidatePath("/blog");
+      }
+      revalidatePath("/feed.xml");
       revalidatePath("/sitemap.xml");
       revalidateTag("blog-feed", "default");
       revalidateTag(`blog-post-${article.slug}`, "default");
@@ -79,13 +90,14 @@ export async function POST(
     }
 
     // Notificação instantânea IndexNow (Bing, Yandex, Seznam, Naver)
-    const indexNowResult = await notifyIndexNow([
-      `/blog/${article.slug}`,
-      "/blog",
-    ]).catch((err) => ({
+    const indexNowPaths = isNews
+      ? [articlePath, "/noticias", "/news-sitemap.xml", "/feed.xml"]
+      : [articlePath, "/blog", "/feed.xml"];
+
+    const indexNowResult = await notifyIndexNow(indexNowPaths).catch((err) => ({
       success: false,
       status: 0,
-      urls: [`https://applin.com.br/blog/${article.slug}`],
+      urls: [`https://applin.com.br${articlePath}`],
       error: err instanceof Error ? err.message : String(err),
     }));
 
@@ -95,6 +107,8 @@ export async function POST(
       article: {
         id: article.id,
         slug: article.slug,
+        type: article.type,
+        url: `https://applin.com.br${articlePath}`,
         title: article.title,
         status: article.status,
         publishedAt: article.publishedAt,

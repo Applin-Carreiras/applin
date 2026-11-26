@@ -19,9 +19,16 @@ function resolveContextualArticle(
 ): BlogPost | null {
   if (candidates.length === 0) return null;
 
+  // Para notícias, prioriza artigos evergreen (guias/artigos) para transferir autoridade e reter o leitor
+  const pool =
+    currentPost.type === "news"
+      ? candidates.filter((p) => p.type !== "news")
+      : candidates;
+  const effectiveCandidates = pool.length > 0 ? pool : candidates;
+
   // 1. Artigo do mesmo cluster
   if (currentPost.cluster) {
-    const sameCluster = candidates.find((p) => p.cluster === currentPost.cluster);
+    const sameCluster = effectiveCandidates.find((p) => p.cluster === currentPost.cluster);
     if (sameCluster) return sameCluster;
   }
 
@@ -31,7 +38,7 @@ function resolveContextualArticle(
     let bestMatch: BlogPost | null = null;
     let bestScore = 0;
 
-    for (const candidate of candidates) {
+    for (const candidate of effectiveCandidates) {
       const score = (candidate.tags ?? []).reduce(
         (acc, tag) => acc + (currentTags.has(tag.toLowerCase()) ? 1 : 0),
         0
@@ -45,7 +52,7 @@ function resolveContextualArticle(
     if (bestMatch) return bestMatch;
   }
 
-  return candidates[0] ?? null;
+  return effectiveCandidates[0] ?? null;
 }
 
 /**
