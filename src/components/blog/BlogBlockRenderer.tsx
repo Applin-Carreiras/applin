@@ -79,6 +79,8 @@ export interface BlogBlockRendererProps {
   videoSlot?: ReactNode;
   leadCaptureSlot?: ReactNode;
   adSlot?: ReactNode;
+  contextualArticleSlot?: ReactNode;
+  contextualToolSlot?: ReactNode;
 }
 
 /**
@@ -431,15 +433,33 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
   }
 }
 
+function findNthH2InsertionIndex(blocks: EditorialBlock[], targetH2Count: number): number {
+  let h2Count = 0;
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (b.type === "heading" && b.level === 2) {
+      h2Count++;
+      if (h2Count === targetH2Count) {
+        return Math.min(i + 2, blocks.length - 1);
+      }
+    }
+  }
+  return -1;
+}
+
 export default function BlogBlockRenderer({
   blocks,
   videoSlot,
   leadCaptureSlot,
   adSlot,
+  contextualArticleSlot,
+  contextualToolSlot,
 }: BlogBlockRendererProps) {
   const videoIndex = videoSlot ? findVideoInsertionIndex(blocks) : -1;
   const leadIndex = leadCaptureSlot ? findLeadCaptureInsertionIndex(blocks, videoIndex) : -1;
   const adIndex = adSlot ? findAdInsertionIndex(blocks, leadIndex) : -1;
+  const contextualArticleIndex = contextualArticleSlot ? findNthH2InsertionIndex(blocks, 2) : -1;
+  const contextualToolIndex = contextualToolSlot ? findNthH2InsertionIndex(blocks, 4) : -1;
 
   return (
     <div className="space-y-10 text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 w-full">
@@ -448,8 +468,10 @@ export default function BlogBlockRenderer({
         const isVideo = idx === videoIndex && videoSlot;
         const isLead = idx === leadIndex && leadCaptureSlot;
         const isAd = idx === adIndex && adSlot;
+        const isContextualArticle = idx === contextualArticleIndex && contextualArticleSlot;
+        const isContextualTool = idx === contextualToolIndex && contextualToolSlot;
 
-        if (isVideo || isLead || isAd) {
+        if (isVideo || isLead || isAd || isContextualArticle || isContextualTool) {
           return (
             <Fragment key={`block-group-${idx}`}>
               {isVideo && (
@@ -465,6 +487,16 @@ export default function BlogBlockRenderer({
               {isAd && (
                 <div key="injected-in-article-ad" className="my-10 not-prose">
                   {adSlot}
+                </div>
+              )}
+              {isContextualArticle && (
+                <div key="injected-contextual-article" className="not-prose">
+                  {contextualArticleSlot}
+                </div>
+              )}
+              {isContextualTool && (
+                <div key="injected-contextual-tool" className="not-prose">
+                  {contextualToolSlot}
                 </div>
               )}
               {blockElement}

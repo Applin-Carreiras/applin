@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import type { BlogSortOrder } from "@/components/blog/BlogCategoryFilterTabs";
 import BlogArticleFeed from "@/components/blog/BlogArticleFeed";
 import HomeEditorialHero from "@/components/editorial/HomeEditorialHero";
+import HomeToolsStrip from "@/components/editorial/tools/HomeToolsStrip";
 import { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
 import WhatsAppQuickCopy from "@/components/editorial/WhatsAppQuickCopy";
@@ -104,6 +105,9 @@ export default function InstitutionalLandingClient({
         topReadArticles={topReadArticles}
         bulletArticles={bulletArticles}
       />
+
+      {/* FAIXA DE FERRAMENTAS GRATUITAS DO APPLIN */}
+      <HomeToolsStrip />
 
       {/* RENDERIZAÇÃO: PÁGINA CORRIDA POR CLUSTERS OU TEMA ESPECÍFICO */}
       {activeCategoryId === "todos" ? (

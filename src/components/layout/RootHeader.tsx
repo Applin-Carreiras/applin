@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Search, ChevronRight, ChevronDown, User, Headphones } from "lucide-react";
+import { Menu, X, Search, ChevronRight, ChevronDown, User, Headphones, Bookmark } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useSafeTranslation } from "@/hooks/useSafeTranslation";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
@@ -50,6 +50,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const user = useCurrentUser();
   const { t } = useSafeTranslation();
   const pathname = usePathname();
@@ -122,7 +123,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
 
           {/* Center: Direct Navigation Links with Hover/Focus Submenus (Desktop) */}
           <nav className="hidden items-center gap-1 lg:gap-2 md:flex" aria-label="Navegação principal">
-            {MAIN_NAV_LINKS.map((link) => {
+            {MAIN_NAV_LINKS.filter((link) => link.href !== "/" && link.href !== "/salvos").map((link) => {
               const hasSubItems = Boolean(link.subItems && link.subItems.length > 0);
               const isActive = !link.external && (
                 link.href === "/"
@@ -132,9 +133,11 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
 
               const linkClasses = `flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 lg:px-3.5 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
                 isActive
-                  ? "text-white bg-white/15 shadow-xs"
+                  ? "text-white"
                   : "text-white/85 hover:text-white hover:bg-white/10"
               }`;
+
+              const isDropdownOpen = hasSubItems && openDropdown === link.href;
 
               const triggerContent = (
                 <>
@@ -144,7 +147,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                   </span>
                   {hasSubItems ? (
                     <ChevronDown
-                      className="h-4 w-4 opacity-75 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+                      className={`h-4 w-4 opacity-75 transition-transform duration-200 ${isDropdownOpen ? "rotate-180" : ""}`}
                       aria-hidden="true"
                     />
                   ) : link.external ? (
@@ -154,7 +157,12 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
               );
 
               return (
-                <div key={link.href} className="relative group">
+                <div
+                  key={link.href}
+                  className="relative"
+                  onMouseEnter={() => setOpenDropdown(hasSubItems ? link.href : null)}
+                  onMouseLeave={() => setOpenDropdown(null)}
+                >
                   {link.external ? (
                     <a
                       href={link.href}
@@ -184,7 +192,12 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                     <div
                       role="menu"
                       aria-label={`Submenu ${link.label}`}
-                      className="pointer-events-none invisible absolute left-0 top-full pt-2 opacity-0 transition-all duration-150 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 z-60"
+                      onClick={() => setOpenDropdown(null)}
+                      className={`absolute left-0 top-full pt-2 transition-all duration-150 z-60 ${
+                        isDropdownOpen
+                          ? "pointer-events-auto visible opacity-100"
+                          : "pointer-events-none invisible opacity-0"
+                      }`}
                     >
                       <div className="w-72 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-2 shadow-2xl">
                         {link.subItems.map((sub) =>
@@ -251,13 +264,33 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden md:flex min-h-[44px] h-11 w-64 lg:w-80 cursor-pointer items-center justify-between rounded-full border border-white/25 bg-white/10 px-4 text-left text-sm text-white/85 transition-all hover:border-white/40 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              className="hidden md:flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/90 transition-all hover:border-white/40 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
               style={{ color: COLORS.headerText }}
               aria-label="Buscar artigos, guias e tópicos"
+              title="Buscar artigos, guias e temas"
             >
-              <span className="truncate opacity-80">Buscar artigos, guias e temas...</span>
-              <Search className="h-4 w-4 shrink-0 opacity-70" aria-hidden="true" />
+              <Search className="h-5 w-5" aria-hidden="true" />
             </button>
+
+            <Link
+              href="/salvos"
+              rel="nofollow"
+              onClick={(e) => handleNavClick(e, "/salvos")}
+              aria-current={normalizedPath.startsWith("/salvos") ? "page" : undefined}
+              aria-label="Artigos salvos"
+              title="Artigos salvos"
+              className={`relative hidden md:flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
+                normalizedPath.startsWith("/salvos")
+                  ? "border-white/45 bg-white/20 text-white"
+                  : "border-white/20 bg-white/10 text-white/90 hover:border-white/40 hover:bg-white/15"
+              }`}
+              style={{ color: COLORS.headerText }}
+            >
+              <Bookmark className="h-5 w-5" aria-hidden="true" />
+              <span className="absolute -right-1 -top-1">
+                <HeaderSavedBadge />
+              </span>
+            </Link>
 
             <UserMenuButton onOpenAuthModal={() => setAuthModalOpen(true)} />
           </div>

@@ -1614,7 +1614,7 @@ export const BLOG_ARTICLES = [
             "carta de recomendacao diarista"
           ],
           "contentRole": "satellite",
-          "parentPillarId": "curriculo-para-servicos-gerais",
+          "parentPillarId": "general-services-resume",
           "targetMarket": "BR"
         },
         "commercialTarget": "/",

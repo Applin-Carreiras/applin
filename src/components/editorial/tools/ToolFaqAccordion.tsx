@@ -1,0 +1,136 @@
+import React from 'react';
+import { ChevronDown, HelpCircle } from 'lucide-react';
+
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+const TOOL_FAQS: Record<string, { title: string; items: FaqItem[] }> = {
+  'calculadora-rescisao-clt': {
+    title: 'Dúvidas Frequentes sobre Rescisão Trabalhista',
+    items: [
+      {
+        question: 'O que é aviso prévio indenizado e trabalhado?',
+        answer:
+          'No aviso prévio trabalhado, o colaborador continua exercendo suas funções por 30 dias (com direito a sair 2 horas mais cedo por dia ou faltar 7 dias corridos). No aviso indenizado, o desligamento é imediato e a empresa paga o valor do salário correspondente no termo de rescisão.',
+      },
+      {
+        question: 'Como funciona a Lei do Aviso Prévio Proporcional (Lei 12.506/2011)?',
+        answer:
+          'A cada ano completo de trabalho na mesma empresa, o trabalhador ganha 3 dias a mais de aviso prévio indenizado, além dos 30 dias básicos, até o limite máximo de 90 dias (para quem tem 20 anos ou mais de casa).',
+      },
+      {
+        question: 'Quem tem direito à multa de 40% do FGTS?',
+        answer:
+          'A multa rescisória de 40% sobre o saldo total depositado pela empresa no FGTS é devida nas demissões sem justa causa realizadas pelo empregador. Em caso de acordo consensual (Art. 484-A da CLT), a multa é de 20%. No pedido de demissão ou demissão por justa causa, não há multa rescisória nem saque do FGTS.',
+      },
+      {
+        question: 'Qual é o prazo legal para a empresa pagar a rescisão?',
+        answer:
+          'Conforme o Artigo 477 da CLT, a empresa tem até 10 dias corridos contados a partir do término do contrato para pagar todas as verbas rescisórias e entregar os documentos de liberação do FGTS e Seguro-Desemprego, independentemente do tipo de aviso prévio.',
+      },
+    ],
+  },
+  'calculadora-salario-liquido-clt': {
+    title: 'Dúvidas Frequentes sobre Salário Líquido e Descontos',
+    items: [
+      {
+        question: 'Como funciona o cálculo progressivo do INSS em 2026?',
+        answer:
+          'O desconto do INSS não é uma porcentagem única sobre todo o salário. Ele é fatiado em faixas progressivas (7,5%, 9%, 12% e 14%). Quem ganha mais paga alíquotas maiores apenas sobre a parte do salário que ultrapassa a faixa anterior. Por isso, a alíquota efetiva final é menor que a alíquota máxima.',
+      },
+      {
+        question: 'O que é a dedução simplificada do Imposto de Renda (IRRF)?',
+        answer:
+          'A Receita Federal permite um desconto simplificado padrão de R$ 564,80 direto na base de cálculo para quem tem poucos dependentes ou poucas despesas dedutíveis. Nossa calculadora compara automaticamente a dedução legal (dependentes) com o desconto simplificado e aplica o que for mais vantajoso para você.',
+      },
+      {
+        question: 'A empresa pode descontar mais de 6% de Vale-Transporte?',
+        answer:
+          'Não. Pela Lei 7.418/85, o desconto máximo de Vale-Transporte é limitado a 6% do salário base contratual do funcionário. Se o custo real das passagens gastas no mês for menor do que 6%, a empresa só pode descontar o valor real gasto.',
+      },
+      {
+        question: 'O FGTS é descontado do meu salário?',
+        answer:
+          'Não! O depósito de 8% do FGTS é uma obrigação patronal exclusiva da empresa e não pode ser deduzido do seu salário. O valor informado no contracheque serve apenas para conferência e é creditado na sua conta vinculada da Caixa.',
+      },
+    ],
+  },
+  'gerador-mensagem-whatsapp': {
+    title: 'Dúvidas sobre Envio de Currículo por WhatsApp',
+    items: [
+      {
+        question: 'Qual é o melhor horário para mandar mensagem para recrutador?',
+        answer:
+          'O horário mais profissional e respeitoso é em dias úteis, de segunda a sexta-feira, entre 08:30 e 18:00. Evite mensagens no período noturno, fins de semana ou feriados, salvo se o próprio recrutador solicitar.',
+      },
+      {
+        question: 'Devo enviar o currículo em PDF ou em foto?',
+        answer:
+          'Sempre envie em PDF! Imagens (fotos tiradas com o celular) perdem a qualidade na compressão do WhatsApp, não permitem copiar e colar o texto e não passam em sistemas de triagem das empresas. O PDF preserva a formatação e as margens originais.',
+      },
+      {
+        question: 'O que fazer se o recrutador demorar para responder?',
+        answer:
+          'Aguarde pelo menos 4 a 5 dias úteis antes de enviar uma mensagem de acompanhamento (follow-up). Seja educado e confirme se as informações foram recebidas com sucesso, reiterando seu interesse na vaga sem pressionar.',
+      },
+    ],
+  },
+  'gerador-objetivo-curriculo': {
+    title: 'Dúvidas sobre Objetivo Profissional no Currículo',
+    items: [
+      {
+        question: 'Quantas linhas deve ter o objetivo profissional?',
+        answer:
+          'O ideal são de 2 a 3 linhas (máximo 4 linhas). O recrutador leva em média 6 a 10 segundos na triagem inicial. Um objetivo longo e cansativo é ignorado; um objetivo direto com o nome do cargo e sua principal competência ganha destaque imediato.',
+      },
+      {
+        question: 'Posso colocar vários cargos diferentes no mesmo currículo?',
+        answer:
+          'Evite! Colocar cargos de áreas muito distintas (ex: "Porteiro / Balconista / Mecânico") transmite indecisão. Se você tem experiência em áreas diferentes, crie duas versões do currículo em PDF: uma direcionada para cada vaga.',
+      },
+      {
+        question: 'O que os sistemas ATS (Gupy, Kenoby) buscam no objetivo?',
+        answer:
+          'Os robôs ATS buscam a correspondência exata do cargo (palavras-chave da vaga) e termos práticos da função. Evite jargões abstratos como "colaborar com o crescimento mútuo da organização" e prefira termos claros como "Atuar como Porteiro com foco em controle de acesso e interfonia".',
+      },
+    ],
+  },
+};
+
+export function getToolFaqItems(toolSlug: string): FaqItem[] {
+  return TOOL_FAQS[toolSlug]?.items ?? [];
+}
+
+export function ToolFaqAccordion({ toolSlug }: { toolSlug: string }) {
+  const faqData = TOOL_FAQS[toolSlug];
+  if (!faqData || faqData.items.length === 0) return null;
+
+  return (
+    <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 md:p-10 shadow-xs">
+      <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-slate-100">
+        <HelpCircle className="w-5 h-5 text-blue-700" />
+        <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
+          {faqData.title}
+        </h2>
+      </div>
+
+      <div className="divide-y divide-slate-100">
+        {faqData.items.map((item, index) => (
+          <details key={index} className="group py-4 first:pt-0 last:pb-0" open={index === 0}>
+            <summary className="flex cursor-pointer items-center justify-between text-base sm:text-lg font-semibold text-slate-900 hover:text-blue-900 transition-colors list-none [&::-webkit-details-marker]:hidden">
+              <span className="pr-4 leading-snug">{item.question}</span>
+              <ChevronDown className="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform duration-200 flex-shrink-0" />
+            </summary>
+            <div className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed pr-6">
+              {item.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default ToolFaqAccordion;

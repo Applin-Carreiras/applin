@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+import { getContextualLinks } from "./interlinking";
+import { blogPostsFromRegistry } from "./registry";
+
+describe("getContextualLinks", () => {
+  const published = blogPostsFromRegistry.filter((p) => p.status === "published");
+
+  it("never returns the current post itself", () => {
+    const sample = published[0];
+    const result = getContextualLinks(sample, published);
+    expect(result.article?.slug).not.toBe(sample.slug);
+  });
+
+  it("maps CLT/rescisão articles to calculadora-rescisao-clt", () => {
+    const cltPost = {
+      ...published[0],
+      slug: "como-calcular-rescisao-clt-sem-justa-causa",
+      title: "Como calcular rescisão CLT e multa do FGTS",
+      tags: ["rescisao", "fgts"],
+    };
+    const result = getContextualLinks(cltPost, published);
+    expect(result.tool?.slug).toBe("calculadora-rescisao-clt");
+  });
+
+  it("maps salário líquido / INSS articles to calculadora-salario-liquido-clt", () => {
+    const salaryPost = {
+      ...published[0],
+      slug: "tabela-inss-2026-desconto-salario",
+      title: "Tabela do INSS e IRRF no holerite",
+      tags: ["inss", "salario"],
+    };
+    const result = getContextualLinks(salaryPost, published);
+    expect(result.tool?.slug).toBe("calculadora-salario-liquido-clt");
+  });
+
+  it("maps WhatsApp/entrevista articles to gerador-mensagem-whatsapp", () => {
+    const waPost = {
+      ...published[0],
+      slug: "como-enviar-curriculo-pelo-whatsapp",
+      title: "Como enviar currículo para recrutador no WhatsApp",
+      tags: ["whatsapp"],
+    };
+    const result = getContextualLinks(waPost, published);
+    expect(result.tool?.slug).toBe("gerador-mensagem-whatsapp");
+  });
+});

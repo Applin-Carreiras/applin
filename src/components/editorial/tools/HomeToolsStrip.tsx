@@ -1,0 +1,128 @@
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
+import {
+  RescisaoIllustration,
+  SalarioLiquidoIllustration,
+  WhatsAppIllustration,
+  ObjetivoIllustration,
+} from "./ToolIllustrations";
+
+function renderIllustration(toolSlug: string) {
+  if (toolSlug.includes("salario-liquido")) return <SalarioLiquidoIllustration className="w-full h-32" />;
+  if (toolSlug.includes("rescisao")) return <RescisaoIllustration className="w-full h-32" />;
+  if (toolSlug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-32" />;
+  if (toolSlug.includes("objetivo")) return <ObjetivoIllustration className="w-full h-32" />;
+  return <RescisaoIllustration className="w-full h-32" />;
+}
+
+function getCategoryTheme(toolSlug: string) {
+  if (toolSlug.includes("salario-liquido")) {
+    return {
+      label: "FINANÇAS",
+      pill: "bg-purple-100 text-purple-800 border-purple-200",
+      action: "Calcular salário",
+      actionColor: "text-purple-700 group-hover:text-purple-800",
+    };
+  }
+  if (toolSlug.includes("rescisao")) {
+    return {
+      label: "TRABALHISTA",
+      pill: "bg-sky-100 text-sky-800 border-sky-200",
+      action: "Calcular agora",
+      actionColor: "text-blue-700 group-hover:text-blue-800",
+    };
+  }
+  if (toolSlug.includes("whatsapp")) {
+    return {
+      label: "COMUNICAÇÃO",
+      pill: "bg-emerald-100 text-emerald-800 border-emerald-200",
+      action: "Gerar mensagem",
+      actionColor: "text-emerald-700 group-hover:text-emerald-800",
+    };
+  }
+  return {
+    label: "CURRÍCULO",
+    pill: "bg-amber-100 text-amber-800 border-amber-200",
+    action: "Criar objetivo",
+    actionColor: "text-amber-700 group-hover:text-amber-800",
+  };
+}
+
+/**
+ * Faixa de Ferramentas Gratuitas para a Home (/).
+ * Server Component puro seguindo o padrão visual editorial do Applin.
+ */
+export default function HomeToolsStrip() {
+  return (
+    <section
+      aria-labelledby="home-ferramentas-title"
+      className="my-10 pt-8 border-t border-slate-200"
+    >
+      <div className="flex items-center justify-between gap-4 mb-6">
+        <div className="flex items-center gap-2">
+          <span className="w-1.5 h-6 bg-[#BA2221] rounded-full inline-block" />
+          <h2
+            id="home-ferramentas-title"
+            className="font-serif text-xl sm:text-2xl font-bold text-slate-950 tracking-tight"
+          >
+            Ferramentas gratuitas do Applin
+          </h2>
+        </div>
+
+        <Link
+          href="/ferramentas"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-[#0A2540] hover:underline shrink-0"
+        >
+          <span>Ver todas</span>
+          <ChevronRight className="w-4 h-4" />
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {EDITORIAL_TOOLS.map((tool) => {
+          const theme = getCategoryTheme(tool.slug);
+
+          return (
+            <Link
+              key={tool.slug}
+              href={`/ferramentas/${tool.slug}`}
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-200 cursor-pointer"
+            >
+              <div>
+                <div className="relative">{renderIllustration(tool.slug)}</div>
+
+                <div className="p-5">
+                  <div className="mb-2">
+                    <span
+                      className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${theme.pill}`}
+                    >
+                      {theme.label}
+                    </span>
+                  </div>
+
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-900 transition-colors leading-snug">
+                    {tool.name}
+                  </h3>
+
+                  <p className="mt-1 text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                    {tool.shortDescription}
+                  </p>
+                </div>
+              </div>
+
+              <div className="px-5 pb-5 pt-1">
+                <span
+                  className={`inline-flex items-center gap-1 text-xs font-bold transition-colors ${theme.actionColor}`}
+                >
+                  <span>{theme.action}</span>
+                  <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

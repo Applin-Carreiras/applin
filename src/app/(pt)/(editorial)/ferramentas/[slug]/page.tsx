@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import StructuredData, { buildToolSchema } from "@/components/seo/StructuredData";
+import { AdSenseDisplay, AdSenseMultiplex } from "@/components/blog/AdSenseUnit";
 import { EDITORIAL_TOOLS, getEditorialToolBySlug } from "@/lib/editorial/tools";
 import RescisaoCalculator from "@/components/editorial/tools/RescisaoCalculator";
+import SalarioLiquidoCalculator from "@/components/editorial/tools/SalarioLiquidoCalculator";
 import WhatsAppMessageGenerator from "@/components/editorial/tools/WhatsAppMessageGenerator";
 import ObjetivoCurriculoGenerator from "@/components/editorial/tools/ObjetivoCurriculoGenerator";
-import { ToolSidebar } from "@/components/editorial/tools/ToolSidebar";
+import ToolFaqAccordion from "@/components/editorial/tools/ToolFaqAccordion";
+import {
+  RescisaoIllustration,
+  SalarioLiquidoIllustration,
+  WhatsAppIllustration,
+  ObjetivoIllustration,
+} from "@/components/editorial/tools/ToolIllustrations";
 
 export const revalidate = 3600;
 
@@ -65,36 +75,167 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
     notFound();
   }
 
+  const otherTools = EDITORIAL_TOOLS.filter((t) => t.slug !== tool.slug);
+
+  const renderIllustration = (toolSlug: string) => {
+    if (toolSlug.includes("salario-liquido")) return <SalarioLiquidoIllustration className="w-full h-32" />;
+    if (toolSlug.includes("rescisao")) return <RescisaoIllustration className="w-full h-32" />;
+    if (toolSlug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-32" />;
+    if (toolSlug.includes("objetivo")) return <ObjetivoIllustration className="w-full h-32" />;
+    return <RescisaoIllustration className="w-full h-32" />;
+  };
+
+  const getCategoryTheme = (toolSlug: string) => {
+    if (toolSlug.includes("salario-liquido")) {
+      return {
+        label: "FINANÇAS",
+        pill: "bg-purple-100 text-purple-800 border-purple-200",
+        action: "Calcular salário",
+        actionColor: "text-purple-700 group-hover:text-purple-800",
+      };
+    }
+    if (toolSlug.includes("rescisao")) {
+      return {
+        label: "TRABALHISTA",
+        pill: "bg-sky-100 text-sky-800 border-sky-200",
+        action: "Calcular agora",
+        actionColor: "text-blue-700 group-hover:text-blue-800",
+      };
+    }
+    if (toolSlug.includes("whatsapp")) {
+      return {
+        label: "COMUNICAÇÃO",
+        pill: "bg-emerald-100 text-emerald-800 border-emerald-200",
+        action: "Gerar mensagem",
+        actionColor: "text-emerald-700 group-hover:text-emerald-800",
+      };
+    }
+    return {
+      label: "CURRÍCULO",
+      pill: "bg-amber-100 text-amber-800 border-amber-200",
+      action: "Criar objetivo",
+      actionColor: "text-amber-700 group-hover:text-amber-800",
+    };
+  };
+
   return (
-    <main className="relative mx-auto flex w-full max-w-[1440px] justify-center gap-6 xl:gap-8 px-4 sm:px-6 lg:px-8 my-6 md:my-10 pb-16 md:pb-24">
-      {/* ─── Área Principal (Título, Subtítulo e Execução da Ferramenta) ─── */}
-      <div className="w-full flex-1 min-w-0">
-        <header className="border-b border-slate-200 pb-6 mb-8">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-950 leading-tight">
+    <main className="w-full min-h-screen bg-slate-50/50 pb-20 md:pb-28">
+      {/* ─── Hero Header Dark (Padrão InfoMoney / Identidade Applin Carreiras) ─── */}
+      <section className="bg-[#0A2540] text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+        <div className="max-w-4xl mx-auto">
+          {/* Kicker / Breadcrumb */}
+          <nav aria-label="Navegação da ferramenta" className="mb-3">
+            <Link
+              href="/ferramentas"
+              className="text-xs uppercase tracking-wider text-slate-300 hover:text-white font-semibold inline-flex items-center gap-1.5 transition-colors"
+            >
+              <span>← Voltar para Ferramentas</span>
+            </Link>
+          </nav>
+
+          {/* Título Principal */}
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
             {tool.name}
           </h1>
-          <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
+
+          {/* Subtítulo Rico com SEO Applin Carreiras */}
+          <p className="mt-3 text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
             {tool.shortDescription}
           </p>
-        </header>
+        </div>
+      </section>
 
-        {/* Execução Direta da Utilidade */}
-        <section aria-label={tool.name}>
+      {/* ─── Conteúdo Centralizado em 1 Coluna (Foco Total e Conforto Visual IHC) ─── */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+        {/* Bloco de Anúncio 1: Topo (acima do card da ferramenta) */}
+        <AdSenseDisplay className="!my-0" />
+
+        {/* Card Principal da Ferramenta */}
+        <section
+          aria-label={tool.name}
+          className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-10 shadow-xs"
+        >
           {tool.slug === "calculadora-rescisao-clt" && <RescisaoCalculator />}
+          {tool.slug === "calculadora-salario-liquido-clt" && <SalarioLiquidoCalculator />}
           {tool.slug === "gerador-mensagem-whatsapp" && <WhatsAppMessageGenerator />}
           {tool.slug === "gerador-objetivo-curriculo" && <ObjetivoCurriculoGenerator />}
         </section>
 
-        {/* Em telas menores (mobile/tablet), a coluna lateral é exibida abaixo da ferramenta */}
-        <div className="mt-12 xl:hidden">
-          <ToolSidebar currentSlug={tool.slug} />
-        </div>
-      </div>
+        {/* Bloco de Anúncio 2: Pós-ferramenta (entre o resultado e o FAQ) */}
+        <AdSenseDisplay className="!my-0" />
 
-      {/* ─── Coluna Lateral (Literalmente ao Lado da Área Principal, Padrão de Artigos) ─── */}
-      <aside className="hidden xl:block w-[320px] shrink-0 sticky top-20 self-start">
-        <ToolSidebar currentSlug={tool.slug} />
-      </aside>
+        {/* ─── Dúvidas Frequentes da Ferramenta (Accordion Nativo Server Component) ─── */}
+        <section aria-label="Dúvidas Frequentes">
+          <ToolFaqAccordion toolSlug={tool.slug} />
+        </section>
+
+        {/* Bloco de Anúncio 3: Pré-navegação (entre o FAQ e outras ferramentas) */}
+        <AdSenseDisplay className="!my-0" />
+
+        {/* ─── Explore Outras Ferramentas (Grade Horizontal Padrão InfoMoney) ─── */}
+        <section aria-labelledby="outras-ferramentas-title" className="pt-6 border-t border-slate-200">
+          <div className="flex items-center gap-2 mb-6">
+            <span className="w-1.5 h-6 bg-[#BA2221] rounded-full inline-block" />
+            <h2
+              id="outras-ferramentas-title"
+              className="font-serif text-xl sm:text-2xl font-bold text-slate-950 tracking-tight"
+            >
+              Explore outras ferramentas
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {otherTools.map((other) => {
+              const theme = getCategoryTheme(other.slug);
+
+              return (
+                <Link
+                  key={other.slug}
+                  href={`/ferramentas/${other.slug}`}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-200 cursor-pointer"
+                >
+                  <div>
+                    {/* Banner Ilustrado */}
+                    <div className="relative">
+                      {renderIllustration(other.slug)}
+                    </div>
+
+                    <div className="p-5">
+                      <div className="mb-2">
+                        <span
+                          className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${theme.pill}`}
+                        >
+                          {theme.label}
+                        </span>
+                      </div>
+
+                      <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-900 transition-colors leading-snug">
+                        {other.name}
+                      </h3>
+
+                      <p className="mt-1 text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                        {other.shortDescription}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-5 pb-5 pt-1">
+                    <span
+                      className={`inline-flex items-center gap-1 text-xs font-bold transition-colors ${theme.actionColor}`}
+                    >
+                      <span>{theme.action}</span>
+                      <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Bloco de Anúncio 4: Rodapé (Multiplex / Recomendações) */}
+        <AdSenseMultiplex className="!my-0" />
+      </div>
 
       {/* ─── Injeção de StructuredData JSON-LD ─── */}
       <StructuredData data={buildToolSchema(tool)} />

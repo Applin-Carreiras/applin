@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Calculator, RotateCcw } from "lucide-react";
-import { HoleriteRescisaoMockup } from "./HoleriteRescisaoMockup";
+import React, { useState, useRef } from "react";
+import { Calculator, Copy, Check, Printer, RotateCcw, HelpCircle, ShieldCheck } from "lucide-react";
 
 export type MotivoRescisao =
   | "sem_justa_causa"
@@ -13,6 +12,20 @@ export type MotivoRescisao =
 
 export type AvisoPrevioTipo = "indenizado" | "trabalhado" | "dispensado";
 
+interface RescisaoResultado {
+  saldoSalario: number;
+  decimoTerceiro: number;
+  ferias: number;
+  tercoFerias: number;
+  avisoPrevio: number;
+  totalBruto: number;
+  inss: number;
+  irrf: number;
+  totalDescontos: number;
+  totalLiquido: number;
+  multaFgts: number;
+}
+
 export default function RescisaoCalculator() {
   const [salario, setSalario] = useState<string>("2000");
   const [dataAdmissao, setDataAdmissao] = useState<string>("2024-01-10");
@@ -22,33 +35,30 @@ export default function RescisaoCalculator() {
   const [feriasVencidas, setFeriasVencidas] = useState<boolean>(false);
   const [saldoFgts, setSaldoFgts] = useState<string>("3500");
 
-  const calcularValores = () => {
+  const [resultado, setResultado] = useState<RescisaoResultado | null>(null);
+  const [copiado, setCopiado] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  const formatCurrency = (val: number) =>
+    val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+  const calcularRescisao = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+
     const sal = parseFloat(salario.replace(",", ".")) || 0;
     const fgts = parseFloat(saldoFgts.replace(",", ".")) || 0;
     const adm = new Date(dataAdmissao);
     const dem = new Date(dataDemissao);
 
     if (isNaN(sal) || sal <= 0 || isNaN(adm.getTime()) || isNaN(dem.getTime()) || dem < adm) {
-      return {
-        saldoSalario: 0,
-        decimoTerceiro: 0,
-        ferias: 0,
-        tercoFerias: 0,
-        avisoPrevio: 0,
-        totalBruto: 0,
-        inss: 0,
-        irrf: 0,
-        totalDescontos: 0,
-        totalLiquido: 0,
-        multaFgts: 0,
-      };
+      return;
     }
 
     // 1. Saldo de Salário
     const diaDemissao = dem.getDate();
     const valorDia = sal / 30;
     const diasTrabalhadosMes = Math.min(30, diaDemissao);
-    const saldoSalario = valorDia * diasTrabalhadosMes;
+    const saldoSalario = Math.round(valorDia * diasTrabalhadosMes * 100) / 100;
 
     // 2. Anos completos para cálculo da Lei do Aviso Prévio (Lei 12.506/2011)
     let anosCompletos = dem.getFullYear() - adm.getFullYear();
@@ -75,33 +85,37 @@ export default function RescisaoCalculator() {
     if (dem.getDate() >= 15) mesesFerias += 1;
     mesesFerias = Math.max(0, Math.min(12, mesesFerias));
 
-    let decimoTerceiro = (sal / 12) * meses13;
-    let feriasProporcionais = (sal / 12) * mesesFerias;
-    let tercoFeriasProporcionais = feriasProporcionais / 3;
+    const decimoTerceiro = Math.round(((sal / 12) * meses13) * 100) / 100;
+    const feriasProporcionais = Math.round(((sal / 12) * mesesFerias) * 100) / 100;
+    const tercoFeriasProporcionais = Math.round((feriasProporcionais / 3) * 100) / 100;
 
     const feriasVencidasValor = feriasVencidas ? sal : 0;
-    const tercoFeriasVencidas = feriasVencidas ? sal / 3 : 0;
+    const tercoFeriasVencidas = feriasVencidas ? Math.round((sal / 3) * 100) / 100 : 0;
 
     let avisoPrevioValor = 0;
     if (avisoTipo === "indenizado") {
       if (motivo === "sem_justa_causa") {
-        avisoPrevioValor = (sal / 30) * diasAviso;
+        avisoPrevioValor = Math.round(((sal / 30) * diasAviso) * 100) / 100;
       } else if (motivo === "acordo_comum") {
-        avisoPrevioValor = ((sal / 30) * diasAviso) / 2;
+        avisoPrevioValor = Math.round((((sal / 30) * diasAviso) / 2) * 100) / 100;
       }
     }
 
     let multaFgtsValor = 0;
     if (motivo === "sem_justa_causa") {
-      multaFgtsValor = fgts * 0.4;
+      multaFgtsValor = Math.round((fgts * 0.4) * 100) / 100;
     } else if (motivo === "acordo_comum") {
-      multaFgtsValor = fgts * 0.2;
+      multaFgtsValor = Math.round((fgts * 0.2) * 100) / 100;
     }
 
+    let decimoTerceiroFinal = decimoTerceiro;
+    let totalFerias = feriasProporcionais + feriasVencidasValor;
+    let totalTerco = tercoFeriasProporcionais + tercoFeriasVencidas;
+
     if (motivo === "com_justa_causa") {
-      decimoTerceiro = 0;
-      feriasProporcionais = 0;
-      tercoFeriasProporcionais = 0;
+      decimoTerceiroFinal = 0;
+      totalFerias = feriasVencidasValor;
+      totalTerco = tercoFeriasVencidas;
       avisoPrevioValor = 0;
       multaFgtsValor = 0;
     } else if (motivo === "pedido_demissao") {
@@ -109,18 +123,17 @@ export default function RescisaoCalculator() {
       multaFgtsValor = 0;
     }
 
-    const totalFerias = feriasProporcionais + feriasVencidasValor;
-    const totalTerco = tercoFeriasProporcionais + tercoFeriasVencidas;
-    const totalBruto = saldoSalario + decimoTerceiro + totalFerias + totalTerco + avisoPrevioValor;
+    const totalBruto =
+      Math.round((saldoSalario + decimoTerceiroFinal + totalFerias + totalTerco + avisoPrevioValor) * 100) / 100;
 
-    // Dedução simplificada INSS sobre saldo e 13º
-    const inss = (saldoSalario + decimoTerceiro) * 0.08;
-    const totalDescontos = Math.round(inss * 100) / 100;
-    const totalLiquido = Math.max(0, totalBruto - totalDescontos + multaFgtsValor);
+    // Dedução de INSS estimada sobre saldo e 13º
+    const inss = Math.round((saldoSalario + decimoTerceiroFinal) * 0.08 * 100) / 100;
+    const totalDescontos = inss;
+    const totalLiquido = Math.max(0, Math.round((totalBruto - totalDescontos + multaFgtsValor) * 100) / 100);
 
-    return {
+    setResultado({
       saldoSalario,
-      decimoTerceiro,
+      decimoTerceiro: decimoTerceiroFinal,
       ferias: totalFerias,
       tercoFerias: totalTerco,
       avisoPrevio: avisoPrevioValor,
@@ -130,184 +143,379 @@ export default function RescisaoCalculator() {
       totalDescontos,
       totalLiquido,
       multaFgts: multaFgtsValor,
-    };
-  };
+    });
 
-  const resultadoCalculado = calcularValores();
-  const salarioNum = parseFloat(salario.replace(",", ".")) || 0;
-
-  const motivoLabels: Record<MotivoRescisao, string> = {
-    sem_justa_causa: "Demissão sem justa causa (pelo empregador)",
-    pedido_demissao: "Pedido de demissão (pelo funcionário)",
-    com_justa_causa: "Demissão por justa causa (falta grave)",
-    acordo_comum: "Acordo mútuo (Art. 484-A da CLT)",
-    termino_experiencia: "Término de contrato de experiência",
+    // Rolar suavemente até o resultado após breve delay para renderização
+    setTimeout(() => {
+      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
   };
 
   const handleLimpar = () => {
     setSalario("2000");
     setSaldoFgts("3500");
     setFeriasVencidas(false);
+    setResultado(null);
+  };
+
+  const handleCopiar = async () => {
+    if (!resultado) return;
+    const text = [
+      `--- Simulação de Rescisão Trabalhista CLT (Applin Carreiras) ---`,
+      `Salário Base: ${formatCurrency(parseFloat(salario) || 0)}`,
+      `Saldo de Salário: ${formatCurrency(resultado.saldoSalario)}`,
+      `13º Salário Proporcional: ${formatCurrency(resultado.decimoTerceiro)}`,
+      `Férias + 1/3 Constitucional: ${formatCurrency(resultado.ferias + resultado.tercoFerias)}`,
+      resultado.avisoPrevio > 0 ? `Aviso Prévio Indenizado: ${formatCurrency(resultado.avisoPrevio)}` : null,
+      `Total Bruto: ${formatCurrency(resultado.totalBruto)}`,
+      `Deduções Estimadas (INSS): -${formatCurrency(resultado.totalDescontos)}`,
+      resultado.multaFgts > 0 ? `Multa Rescisória de FGTS: ${formatCurrency(resultado.multaFgts)}` : null,
+      `TOTAL LÍQUIDO A RECEBER: ${formatCurrency(resultado.totalLiquido)}`,
+      `Simulado gratuitamente em: https://applin.com.br/ferramentas/calculadora-rescisao-clt`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2500);
+    } catch {
+      // Fallback
+    }
+  };
+
+  const handleImprimir = () => {
+    if (typeof window !== "undefined") {
+      window.print();
+    }
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      {/* ─── Coluna Esquerda: Formulário de Parâmetros (6 colunas) ─── */}
-      <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-          <div>
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-950">
-              Parâmetros Contratuais
-            </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              O demonstrativo ao lado é recalculado em tempo real
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleLimpar}
-            className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Restaurar</span>
-          </button>
-        </div>
-
-        <div className="space-y-4">
-          {/* Motivo */}
-          <div>
-            <label htmlFor="motivo" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-              Tipo de Rescisão / Demissão
+    <div className="space-y-8">
+      {/* ─── 1. Formulário em Grade de 2 Colunas (Padrão InfoMoney / IHC) ─── */}
+      <form onSubmit={calcularRescisao} className="space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+          {/* Motivo da Rescisão */}
+          <div className="md:col-span-2">
+            <label
+              htmlFor="motivo"
+              className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-slate-900 mb-2"
+            >
+              <span>Tipo de rescisão ou demissão</span>
+              <span
+                className="text-slate-400 hover:text-slate-600 cursor-help"
+                title="Define quais verbas você tem direito a receber (ex: multa do FGTS e seguro-desemprego)"
+              >
+                <HelpCircle className="w-4 h-4" />
+              </span>
             </label>
             <select
               id="motivo"
               value={motivo}
               onChange={(e) => setMotivo(e.target.value as MotivoRescisao)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
+              className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
             >
-              <option value="sem_justa_causa">Demissão sem Justa Causa (Empregador demitiu)</option>
-              <option value="pedido_demissao">Pedido de Demissão (Empregado pediu para sair)</option>
-              <option value="com_justa_causa">Demissão por Justa Causa (Falta grave)</option>
-              <option value="acordo_comum">Acordo Consensual (Reforma Trabalhista - Art. 484-A)</option>
-              <option value="termino_experiencia">Término de Contrato de Experiência</option>
+              <option value="sem_justa_causa">Demissão sem justa causa (pelo empregador)</option>
+              <option value="pedido_demissao">Pedido de demissão (pelo funcionário)</option>
+              <option value="com_justa_causa">Demissão por justa causa (falta grave)</option>
+              <option value="acordo_comum">Acordo consensual (Reforma Trabalhista - Art. 484-A)</option>
+              <option value="termino_experiencia">Término de contrato de experiência</option>
             </select>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Salário Bruto */}
-            <div>
-              <label htmlFor="salario" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Último Salário Bruto (R$)
-              </label>
-              <input
-                id="salario"
-                type="number"
-                step="0.01"
-                value={salario}
-                onChange={(e) => setSalario(e.target.value)}
-                placeholder="Ex: 2000.00"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
-              />
-            </div>
-
-            {/* Saldo FGTS */}
-            <div>
-              <label htmlFor="saldoFgts" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Saldo Total do FGTS (R$)
-              </label>
-              <input
-                id="saldoFgts"
-                type="number"
-                step="0.01"
-                value={saldoFgts}
-                onChange={(e) => setSaldoFgts(e.target.value)}
-                placeholder="Ex: 3500.00"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Data Admissão */}
-            <div>
-              <label htmlFor="admissao" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Data de Admissão
-              </label>
-              <input
-                id="admissao"
-                type="date"
-                value={dataAdmissao}
-                onChange={(e) => setDataAdmissao(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
-              />
-            </div>
-
-            {/* Data Demissão */}
-            <div>
-              <label htmlFor="demissao" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Último Dia Trabalhado
-              </label>
-              <input
-                id="demissao"
-                type="date"
-                value={dataDemissao}
-                onChange={(e) => setDataDemissao(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
-              />
-            </div>
-          </div>
-
-          {/* Aviso Prévio */}
+          {/* Salário Bruto */}
           <div>
-            <label htmlFor="avisoTipo" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-              Tipo de Aviso Prévio
+            <label
+              htmlFor="salario"
+              className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-slate-900 mb-2"
+            >
+              <span>Último salário bruto (R$)</span>
+              <span
+                className="text-slate-400 hover:text-slate-600 cursor-help"
+                title="Valor registrado na sua carteira de trabalho ou holerite antes de qualquer desconto"
+              >
+                <HelpCircle className="w-4 h-4" />
+              </span>
+            </label>
+            <input
+              id="salario"
+              type="number"
+              step="0.01"
+              value={salario}
+              onChange={(e) => setSalario(e.target.value)}
+              placeholder="Ex: 2000.00"
+              className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
+            />
+          </div>
+
+          {/* Saldo FGTS */}
+          <div>
+            <label
+              htmlFor="saldoFgts"
+              className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-slate-900 mb-2"
+            >
+              <span>Saldo total no FGTS (R$)</span>
+              <span
+                className="text-slate-400 hover:text-slate-600 cursor-help"
+                title="Saldo acumulado da conta FGTS para o cálculo da multa rescisória de 40% ou 20%"
+              >
+                <HelpCircle className="w-4 h-4" />
+              </span>
+            </label>
+            <input
+              id="saldoFgts"
+              type="number"
+              step="0.01"
+              value={saldoFgts}
+              onChange={(e) => setSaldoFgts(e.target.value)}
+              placeholder="Ex: 3500.00"
+              className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-2xs focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
+            />
+          </div>
+
+          {/* Data Admissão */}
+          <div>
+            <label
+              htmlFor="admissao"
+              className="block text-sm sm:text-base font-semibold text-slate-900 mb-2"
+            >
+              Data de admissão
+            </label>
+            <input
+              id="admissao"
+              type="date"
+              value={dataAdmissao}
+              onChange={(e) => setDataAdmissao(e.target.value)}
+              className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
+            />
+          </div>
+
+          {/* Data Demissão */}
+          <div>
+            <label
+              htmlFor="demissao"
+              className="block text-sm sm:text-base font-semibold text-slate-900 mb-2"
+            >
+              Último dia trabalhado
+            </label>
+            <input
+              id="demissao"
+              type="date"
+              value={dataDemissao}
+              onChange={(e) => setDataDemissao(e.target.value)}
+              className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
+            />
+          </div>
+
+          {/* Tipo de Aviso Prévio */}
+          <div className="md:col-span-2">
+            <label
+              htmlFor="avisoTipo"
+              className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-slate-900 mb-2"
+            >
+              <span>Aviso prévio</span>
+              <span
+                className="text-slate-400 hover:text-slate-600 cursor-help"
+                title="Indenizado: pago no acerto sem trabalhar. Trabalhado: cumprido os dias antes da saída"
+              >
+                <HelpCircle className="w-4 h-4" />
+              </span>
             </label>
             <select
               id="avisoTipo"
               value={avisoTipo}
               onChange={(e) => setAvisoTipo(e.target.value as AvisoPrevioTipo)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
+              className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
             >
-              <option value="indenizado">Indenizado (Recebe na rescisão sem trabalhar os 30+ dias)</option>
+              <option value="indenizado">Indenizado (Recebe no acerto sem trabalhar os dias)</option>
               <option value="trabalhado">Trabalhado (Cumpriu os dias de aviso antes de sair)</option>
               <option value="dispensado">Dispensado do cumprimento pelo empregador</option>
             </select>
           </div>
 
           {/* Férias Vencidas Checkbox */}
-          <div className="pt-2">
-            <label className="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-slate-50 cursor-pointer">
+          <div className="md:col-span-2 pt-1">
+            <label className="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-50 cursor-pointer transition-colors">
               <input
                 type="checkbox"
                 checked={feriasVencidas}
                 onChange={(e) => setFeriasVencidas(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-[#0A2540] focus:ring-[#0A2540]"
+                className="h-5 w-5 rounded border-slate-300 text-[#0A2540] focus:ring-[#0A2540]"
               />
-              <span className="text-xs text-slate-800 font-medium">
-                Possui 1 período de férias vencidas pendente de descanso/pagamento
+              <span className="text-sm sm:text-base text-slate-800 font-medium">
+                Possuo 1 período de férias vencidas pendente de descanso ou pagamento
               </span>
             </label>
           </div>
+        </div>
 
-          {/* Dica da CLT */}
-          <div className="bg-sky-50/70 border border-sky-200/80 rounded-xl p-3 text-xs text-sky-900 leading-relaxed flex items-start gap-2">
-            <Calculator className="w-4 h-4 text-sky-700 flex-shrink-0 mt-0.5" />
-            <span>
-              Pela Lei 12.506/2011, cada ano completo trabalhado na mesma empresa adiciona <strong>3 dias</strong> ao aviso prévio indenizado, até o limite de 90 dias.
+        {/* ─── Barra de Ações (Limpar à esquerda + Botão Primário à direita) ─── */}
+        <div className="pt-2 flex flex-col-reverse sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
+          <button
+            type="button"
+            onClick={handleLimpar}
+            className="flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors py-2 px-3 rounded-lg hover:bg-slate-100 cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" />
+            <span>Limpar valores</span>
+          </button>
+
+          <button
+            type="submit"
+            className="w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-xl bg-[#0A2540] hover:bg-[#13385e] text-white text-base font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+          >
+            <Calculator className="w-5 h-5 text-sky-400" />
+            <span>Calcular rescisão</span>
+          </button>
+        </div>
+      </form>
+
+      {/* ─── 2. Bloco de Resultados (Aparece abaixo do formulário após o cálculo) ─── */}
+      {resultado && (
+        <div
+          id="resultado-rescisao"
+          ref={resultRef}
+          className="pt-8 border-t-2 border-slate-200 space-y-6 animate-in fade-in duration-300"
+        >
+          <div className="flex items-center justify-between pb-2">
+            <h2 className="font-serif text-2xl font-bold text-slate-950">
+              Resultados da Simulação
+            </h2>
+            <span className="text-xs text-slate-500 font-medium">
+              Conforme regras vigentes da CLT
             </span>
           </div>
-        </div>
-      </div>
 
-      {/* ─── Coluna Direita: Mockup do Holerite / Demonstrativo de Rescisão (6 colunas) ─── */}
-      <div className="lg:col-span-6">
-        <HoleriteRescisaoMockup
-          resultado={resultadoCalculado}
-          salarioBase={salarioNum}
-          motivoLabel={motivoLabels[motivo]}
-        />
-      </div>
+          {/* Hero Card do Resultado Principal */}
+          <div className="bg-[#0A2540] text-white rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <p className="text-xs uppercase tracking-wider text-slate-300 font-bold">
+                Total Líquido Estimado a Receber
+              </p>
+              <p className="text-3xl sm:text-4xl font-serif font-bold text-emerald-400 mt-1">
+                {formatCurrency(resultado.totalLiquido)}
+              </p>
+              <p className="text-xs text-slate-300 mt-2">
+                Prazo legal para pagamento: <strong>até 10 dias corridos</strong> após a rescisão (Art. 477 da CLT).
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-1 border-t sm:border-t-0 sm:border-l border-white/15 pt-3 sm:pt-0 sm:pl-6 text-sm text-slate-300">
+              <div>
+                <span>Total de Proventos: </span>
+                <strong className="text-white">{formatCurrency(resultado.totalBruto)}</strong>
+              </div>
+              <div>
+                <span>Deduções Estimadas: </span>
+                <strong className="text-rose-300">-{formatCurrency(resultado.totalDescontos)}</strong>
+              </div>
+              {resultado.multaFgts > 0 && (
+                <div>
+                  <span>Multa FGTS (depósito): </span>
+                  <strong className="text-amber-300">{formatCurrency(resultado.multaFgts)}</strong>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Tabela Detalhada de Proventos e Descontos */}
+          <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-2xs divide-y divide-slate-100 text-sm">
+            <div className="bg-slate-50/80 px-4 py-3 font-bold text-slate-700 flex justify-between">
+              <span>Rubrica de Verbas Rescisórias</span>
+              <span>Valor Estimado</span>
+            </div>
+
+            <div className="px-4 py-3 flex justify-between hover:bg-slate-50/50">
+              <span className="text-slate-700">Saldo de Salário</span>
+              <span className="font-semibold text-slate-900">{formatCurrency(resultado.saldoSalario)}</span>
+            </div>
+
+            <div className="px-4 py-3 flex justify-between hover:bg-slate-50/50">
+              <span className="text-slate-700">13º Salário Proporcional</span>
+              <span className="font-semibold text-slate-900">{formatCurrency(resultado.decimoTerceiro)}</span>
+            </div>
+
+            <div className="px-4 py-3 flex justify-between hover:bg-slate-50/50">
+              <span className="text-slate-700">Férias Vencidas / Proporcionais</span>
+              <span className="font-semibold text-slate-900">{formatCurrency(resultado.ferias)}</span>
+            </div>
+
+            <div className="px-4 py-3 flex justify-between hover:bg-slate-50/50">
+              <span className="text-slate-700">1/3 Constitucional de Férias</span>
+              <span className="font-semibold text-slate-900">{formatCurrency(resultado.tercoFerias)}</span>
+            </div>
+
+            {resultado.avisoPrevio > 0 && (
+              <div className="px-4 py-3 flex justify-between bg-emerald-50/40">
+                <span className="text-emerald-900 font-medium">Aviso Prévio Indenizado</span>
+                <span className="font-bold text-emerald-900">{formatCurrency(resultado.avisoPrevio)}</span>
+              </div>
+            )}
+
+            {resultado.totalDescontos > 0 && (
+              <div className="px-4 py-3 flex justify-between bg-rose-50/30 text-rose-700 font-medium">
+                <span>Deduções Estimadas (INSS sobre saldo e 13º)</span>
+                <span>- {formatCurrency(resultado.totalDescontos)}</span>
+              </div>
+            )}
+
+            {resultado.multaFgts > 0 && (
+              <div className="px-4 py-3 flex justify-between bg-amber-50/50 text-amber-950 font-semibold">
+                <div>
+                  <span>Multa Rescisória de FGTS (paga via guia GRRF)</span>
+                  <span className="block text-xs font-normal text-amber-800">
+                    Depositada diretamente na conta vinculada da Caixa Econômica
+                  </span>
+                </div>
+                <span className="text-base text-amber-900">{formatCurrency(resultado.multaFgts)}</span>
+              </div>
+            )}
+          </div>
+
+          {/* Botões Grandes de Ação na Base (Padrão de Conclusão) */}
+          <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+            <button
+              type="button"
+              onClick={handleCopiar}
+              className={`w-full sm:flex-1 min-h-[48px] px-6 py-3 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer ${
+                copiado
+                  ? "bg-emerald-700 text-white"
+                  : "bg-slate-900 hover:bg-slate-800 text-white"
+              }`}
+            >
+              {copiado ? (
+                <>
+                  <Check className="w-4 h-4 text-emerald-300" />
+                  Demonstrativo Copiado!
+                </>
+              ) : (
+                <>
+                  <Copy className="w-4 h-4" />
+                  Copiar Demonstrativo
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleImprimir}
+              className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-2xs cursor-pointer"
+            >
+              <Printer className="w-4 h-4 text-slate-600" />
+              <span>Imprimir / Salvar PDF</span>
+            </button>
+          </div>
+
+          {/* Aviso de Transparência E-E-A-T */}
+          <div className="flex items-start gap-2.5 pt-2 text-xs text-slate-500 leading-relaxed">
+            <ShieldCheck className="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5" />
+            <p>
+              Simulação informativa baseada na legislação trabalhista brasileira (CLT). Não substitui a homologação oficial do sindicato da categoria nem o extrato oficial de rescisão gerado pelo departamento pessoal do empregador.
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
