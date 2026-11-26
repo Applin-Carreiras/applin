@@ -134,7 +134,7 @@ export default function InstitutionalLandingClient({
           </section>
 
           {/* ÚLTIMOS GUIAS PUBLICADOS (EXPANDINDO A DISTRIBUIÇÃO NA HOME) */}
-          <div className="my-10 sm:my-14 border-t border-zinc-200/80 pt-10 dark:border-zinc-800">
+          <div className="my-10 sm:my-14">
             <MostRecentArticlesSection
               limit={6}
               heading="Últimos Guias Publicados"
