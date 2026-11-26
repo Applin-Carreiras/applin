@@ -28,11 +28,9 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(html).toContain("Últimos Guias Publicados");
   });
 
-  it("renders WhatsAppQuickCopy with ready-to-copy approach script and direct guide link", () => {
-    expect(html).toContain('id="mensagens-prontas-whatsapp"');
-    expect(html).toContain("Mensagem Pronta para WhatsApp");
-    expect(html).toContain("Copiar Mensagem Pronta");
-    expect(html).toContain("/blog/como-enviar-curriculo-pelo-whatsapp");
+  it("keeps home footer clean without loose WhatsAppQuickCopy block", () => {
+    expect(html).not.toContain('id="mensagens-prontas-whatsapp"');
+    expect(html).not.toContain("Mensagem Pronta para WhatsApp");
   });
 
   it("persists hero highlights in general view and across category tabs", () => {
@@ -45,17 +43,17 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(filteredHtml).toContain("Artigos em alta e mais lidos");
   });
 
-  it("renders continuous editorial clusters layout on home (InfoMoney standard)", () => {
+  it("renders continuous editorial clusters layout on home for categories with at least 3 articles", () => {
     expect(html).toContain('id="feed-artigos"');
     expect(html).toContain('id="clusters-editoriais"');
     expect(html).toContain("Ofícios Práticos");
     expect(html).toContain("Ver todos de Ofícios Práticos");
     expect(html).toContain("Maturidade 45+");
     expect(html).toContain("Ver todos de Maturidade 45+");
-    expect(html).toContain("Trabalho Informal &amp; Bicos");
-    expect(html).toContain("Ver todos de Trabalho Informal &amp; Bicos");
     expect(html).toContain("WhatsApp &amp; Abordagem");
     expect(html).toContain("Ver todos de WhatsApp &amp; Abordagem");
+    // Categorias com menos de 3 artigos (como Trabalho Informal com 2 artigos) não aparecem na visão geral
+    expect(html).not.toContain("Trabalho Informal &amp; Bicos");
     expect(html).toContain('aria-expanded="false"');
   });
 

@@ -22,14 +22,13 @@ import ArticleHistoryTracker from "@/components/blog/ArticleHistoryTracker";
 import CopyKeyTakeawaysButton from "@/components/blog/CopyKeyTakeawaysButton";
 import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOfContents";
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
-import HomeToolsStrip from "@/components/editorial/tools/HomeToolsStrip";
+import ContextualArticleCallout from "@/components/blog/ContextualArticleCallout";
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
 import { AdSenseDisplay, AdSenseMultiplex, AdSenseSidebar } from "@/components/blog/AdSenseUnit";
-import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBox";
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
 import { getBlogHubForCluster } from "@/lib/editorial/hubs";
-import MostReadArticlesSection, { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
-import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
+import { getContextualLinks } from "@/lib/editorial/interlinking";
+import MostReadArticlesSection from "@/components/editorial/MostReadArticlesSection";
 import type { ArticleComment } from "@/lib/editorial/comments";
 
 function textContent(node: ReactNode): string {
@@ -169,12 +168,11 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const isSensitive = isSensitiveTopic(post);
   const targetHub = getBlogHubForCluster(post.cluster);
   const authorEntity = resolveAuthorEntity(post.authorName);
-  const mostReadPosts = resolveMostReadArticles(post.slug, post.locale, undefined, mostReadSlugs);
-  const excludedRecentSlugs = [post.slug, ...mostReadPosts.map((p) => p.slug)];
+  const contextualTool = getContextualLinks(post, []).tool;
 
   return (
     <div className="relative mx-auto flex w-full max-w-[1440px] justify-center gap-6 xl:gap-8 px-2 sm:px-4 lg:px-6 my-6 md:my-10">
-      <article className="blog-layout w-full max-w-4xl min-w-0 px-4 sm:px-6 md:px-8 pb-12 pt-8 md:pb-20 md:pt-14">
+      <article className="blog-layout w-full max-w-[720px] min-w-0 px-4 sm:px-6 md:px-8 pb-12 pt-8 md:pb-20 md:pt-14">
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
       <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
@@ -277,17 +275,6 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           <BlogArticleContent Content={Content} />
         </div>
 
-        {Boolean(post.slug?.includes("whatsapp") || post.tags?.some((t) => t.toLowerCase().includes("whatsapp"))) && (
-          <div className="w-full">
-            <WhatsAppMessageCopyBox
-              title="Modelo Pronto para Enviar Currículo por WhatsApp"
-              roleContext="Modelo Recomendado"
-              messageText={`Olá! Me chamo [Seu Nome Completo] e gostaria de me candidatar à vaga de [Nome da Vaga / Função], conforme anunciado.\n\nTenho experiência prática na área e disponibilidade imediata. Segue em anexo meu currículo completo em PDF para sua avaliação.\n\nFico à disposição para conversar. Muito obrigado pela atenção!`}
-              instructions="Toque no botão abaixo para copiar a mensagem pronta. Depois, cole na conversa com o recrutador e substitua os dados entre colchetes [ ]."
-            />
-          </div>
-        )}
-
         {post.faq && post.faq.length > 0 && (
           <section className="space-y-5 border-t border-zinc-200 dark:border-zinc-800 pt-10 w-full" aria-labelledby="blog-faq-title">
             <h2 id="blog-faq-title" className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100">
@@ -356,11 +343,24 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
           <AdSenseMultiplex />
 
+          {contextualTool && (
+            <div className="space-y-2">
+              <ContextualArticleCallout variant="tool" tool={contextualTool} />
+              <div className="flex justify-end">
+                <Link
+                  href="/ferramentas"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#0A2540] dark:text-zinc-300 hover:underline"
+                >
+                  <span>Ver todas as ferramentas gratuitas</span>
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          )}
+
           <div className="pt-4">
             <RelatedBlogPosts currentPost={post} />
           </div>
-
-          <HomeToolsStrip />
 
           {isSensitive ? (
             <section className="rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 p-6" aria-labelledby="blog-article-support-title">
@@ -389,16 +389,16 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               </div>
             </section>
           ) : (
-            <section className="rounded-xl border border-primary/20 bg-primary/5 p-6" aria-labelledby="blog-article-cta-title">
-              <h2 id="blog-article-cta-title" className="text-xl font-semibold text-foreground">
+            <section
+              className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-y border-zinc-200 dark:border-zinc-800 py-5"
+              aria-labelledby="blog-article-cta-title"
+            >
+              <h2 id="blog-article-cta-title" className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100">
                 Quer aprofundar seus conhecimentos em {targetHub.label}?
               </h2>
-              <p className="mt-2 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100">
-                Confira nossa central temática com modelos práticos, análises de mercado e tutoriais passo a passo preparados pela equipe editorial do Applin.
-              </p>
               <Link
                 href={targetHub.path}
-                className="mt-4 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
+                className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-zinc-900 dark:text-zinc-100 transition hover:bg-zinc-50 dark:hover:bg-zinc-800"
               >
                 Explorar guias de {targetHub.label}
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -407,8 +407,6 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           )}
 
           <MostReadArticlesSection currentSlug={post.slug} locale={post.locale} mostReadSlugs={mostReadSlugs} />
-
-          <MostRecentArticlesSection excludeSlugs={excludedRecentSlugs} locale={post.locale} showAllLink={true} />
 
           <footer aria-label="Transparência editorial" className="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-6 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             <p className="font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">Nota de transparência editorial</p>

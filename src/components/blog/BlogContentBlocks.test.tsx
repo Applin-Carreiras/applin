@@ -42,6 +42,8 @@ describe("BlogContentBlocks", () => {
       expect(html).toContain("Modelo de Mensagem para WhatsApp");
       expect(html).toContain("Olá, tudo bem? Gostaria de enviar meu currículo para a vaga aberta.");
       expect(html).toContain("Copiar Modelo");
+      expect(html).toContain("min-h-[48px]");
+      expect(html).toContain("border-l-4");
       expect(html).toContain('aria-label="Copiar exemplo para a área de transferência"');
       expect(html).toContain('aria-live="polite"');
     });

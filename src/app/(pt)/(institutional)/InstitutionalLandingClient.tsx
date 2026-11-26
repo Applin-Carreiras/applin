@@ -6,7 +6,6 @@ import HomeEditorialHero from "@/components/editorial/HomeEditorialHero";
 import HomeToolsStrip from "@/components/editorial/tools/HomeToolsStrip";
 import { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
-import WhatsAppQuickCopy from "@/components/editorial/WhatsAppQuickCopy";
 import EditorialClusterSection from "@/components/editorial/EditorialClusterSection";
 import type { BlogPost } from "@/lib/seo/blog";
 import {
@@ -118,6 +117,9 @@ export default function InstitutionalLandingClient({
                 const clusterArticles = publishedPtPosts.filter((art) =>
                   matchArticleCategory(art, cluster.id)
                 );
+                // Oculta seções com menos de 3 artigos para evitar sobrecarga e seções órfãs
+                if (clusterArticles.length < 3) return null;
+
                 return (
                   <EditorialClusterSection
                     key={cluster.id}
@@ -132,7 +134,7 @@ export default function InstitutionalLandingClient({
           </section>
 
           {/* ÚLTIMOS GUIAS PUBLICADOS (EXPANDINDO A DISTRIBUIÇÃO NA HOME) */}
-          <div className="my-10 sm:my-14 border-t border-zinc-200/80 pt-10 dark:border-zinc-800">
+          <div className="my-10 sm:my-14">
             <MostRecentArticlesSection
               limit={6}
               heading="Últimos Guias Publicados"
@@ -141,9 +143,6 @@ export default function InstitutionalLandingClient({
               currentSlug={leadArticle?.slug}
             />
           </div>
-
-          {/* MENSAGEM PRÁTICA PARA WHATSAPP (SIMPLES, DIRETA E SEM ANINHAMENTO) */}
-          <WhatsAppQuickCopy />
         </>
       ) : (
         <section
