@@ -46,7 +46,7 @@ export const BLOG_ARTICLES = [
           "self-employed-resume"
         ],
         "publishedAt": "2026-10-07T17:00:00.478+00:00",
-        "updatedAt": "2026-11-26T14:16:34.118Z",
+        "updatedAt": "2026-11-26T20:22:18.716Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "A rescisão de contrato pela CLT reúne as verbas devidas conforme o tipo de encerramento: saldo de salário, férias vencidas ou proporcionais com um terço, 13º salário proporcional e, quando aplicável, aviso prévio e multa do FGTS. Pelo art. 477 da CLT, a empresa tem até 10 dias corridos para quitar as verbas e disponibilizar as guias, sujeita a multa equivalente ao salário do trabalhador em caso de atraso injustificado comprovado.",
