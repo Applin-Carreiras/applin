@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import StructuredData, { buildToolSchema } from "@/components/seo/StructuredData";
+import { AdSenseDisplay, AdSenseMultiplex } from "@/components/blog/AdSenseUnit";
 import { EDITORIAL_TOOLS, getEditorialToolBySlug } from "@/lib/editorial/tools";
 import RescisaoCalculator from "@/components/editorial/tools/RescisaoCalculator";
 import SalarioLiquidoCalculator from "@/components/editorial/tools/SalarioLiquidoCalculator";
@@ -146,6 +147,9 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
 
       {/* ─── Conteúdo Centralizado em 1 Coluna (Foco Total e Conforto Visual IHC) ─── */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+        {/* Bloco de Anúncio 1: Topo (acima do card da ferramenta) */}
+        <AdSenseDisplay className="!my-0" />
+
         {/* Card Principal da Ferramenta */}
         <section
           aria-label={tool.name}
@@ -157,10 +161,16 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
           {tool.slug === "gerador-objetivo-curriculo" && <ObjetivoCurriculoGenerator />}
         </section>
 
+        {/* Bloco de Anúncio 2: Pós-ferramenta (entre o resultado e o FAQ) */}
+        <AdSenseDisplay className="!my-0" />
+
         {/* ─── Dúvidas Frequentes da Ferramenta (Accordion Nativo Server Component) ─── */}
         <section aria-label="Dúvidas Frequentes">
           <ToolFaqAccordion toolSlug={tool.slug} />
         </section>
+
+        {/* Bloco de Anúncio 3: Pré-navegação (entre o FAQ e outras ferramentas) */}
+        <AdSenseDisplay className="!my-0" />
 
         {/* ─── Explore Outras Ferramentas (Grade Horizontal Padrão InfoMoney) ─── */}
         <section aria-labelledby="outras-ferramentas-title" className="pt-6 border-t border-slate-200">
@@ -222,6 +232,9 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
             })}
           </div>
         </section>
+
+        {/* Bloco de Anúncio 4: Rodapé (Multiplex / Recomendações) */}
+        <AdSenseMultiplex className="!my-0" />
       </div>
 
       {/* ─── Injeção de StructuredData JSON-LD ─── */}

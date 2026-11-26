@@ -1,5 +1,6 @@
 import { BLOG_HUBS } from "./hubs";
 import { BLOG_CATEGORY_FILTERS } from "./categories";
+import { EDITORIAL_TOOLS } from "./tools";
 
 export interface NavItem {
   label: string;
@@ -27,7 +28,22 @@ export const MAIN_NAV_LINKS: readonly NavItem[] = [
       ...HEADER_CLUSTER_LINKS,
     ],
   },
-  { label: "Ferramentas", href: "/ferramentas" },
+  {
+    label: "Ferramentas",
+    href: "/ferramentas",
+    subItems: [
+      ...EDITORIAL_TOOLS.map((tool) => ({
+        label: tool.name,
+        href: `/ferramentas/${tool.slug}`,
+        description: tool.shortDescription,
+      })),
+      {
+        label: "Ver todas as ferramentas →",
+        href: "/ferramentas",
+        description: "Catálogo completo de calculadoras e geradores",
+      },
+    ],
+  },
   { label: "Salvos", href: "/salvos" },
   {
     label: "Applin Lê",
