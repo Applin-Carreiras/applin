@@ -364,6 +364,7 @@ function buildDefaultImageObject(caption: string, url = `${SITE_URL}/opengraph-i
     copyrightHolder: {
       "@id": `${SITE_URL}/#organization`,
     },
+    copyrightNotice: "© Applin Carreiras. Todos os direitos reservados.",
     license: `${SITE_URL}/termos`,
     acquireLicensePage: `${SITE_URL}/termos`,
   };
@@ -389,6 +390,9 @@ function buildArticleImageObject(post: BlogPost): Record<string, unknown> {
 
   const license = media.sourcePageUrl || `${SITE_URL}/politica-editorial`;
   const acquireLicensePage = media.sourcePageUrl || `${SITE_URL}/politica-editorial`;
+  const copyrightNotice = media.provider
+    ? `© ${creditText}. Uso editorial no Applin Carreiras.`
+    : "© Applin Carreiras. Todos os direitos reservados.";
 
   const creator = media.photographer
     ? {
@@ -414,6 +418,7 @@ function buildArticleImageObject(post: BlogPost): Record<string, unknown> {
     copyrightHolder: {
       "@id": `${SITE_URL}/#organization`,
     },
+    copyrightNotice,
     license,
     acquireLicensePage,
   };

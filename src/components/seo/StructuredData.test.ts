@@ -389,6 +389,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(image.width).toBe(1200);
       expect(image.height).toBe(630);
       expect(image.creditText).toBe("Applin Carreiras");
+      expect(image.copyrightNotice).toBe("© Applin Carreiras. Todos os direitos reservados.");
       expect(image.creator).toEqual({
         "@type": "Organization",
         name: "Applin Carreiras",
@@ -425,6 +426,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(image.width).toBe(1200);
       expect(image.height).toBe(675);
       expect(image.creditText).toBe("Peter van der Sluijs / Wikimedia Commons");
+      expect(image.copyrightNotice).toBe("© Peter van der Sluijs / Wikimedia Commons. Uso editorial no Applin Carreiras.");
       expect(image.creator).toEqual({
         "@type": "Person",
         name: "Peter van der Sluijs",
