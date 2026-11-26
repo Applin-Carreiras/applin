@@ -39,6 +39,7 @@ npm run news:publish -- <slug-da-noticia>
 ## 2. Regras de Redação e SEO para Notícias (`type: "news"`)
 
 - **Extensão:** entre **450 e 750 palavras** (mínimo técnico obrigatório: 450 palavras).
+- **Teste do WhatsApp (Valor Prático):** antes de publicar, pergunte *"Se o Google não existisse, alguém mandaria este link para um colega no WhatsApp?"*. Sempre responda ao impacto prático (ex.: *"quanto vou receber?"* com exemplo numérico real, prazos e o que fazer se atrasar).
 - **Estilo:** lead direto respondendo *o quê, quem, quanto, quando e como* logo no primeiro parágrafo. Zero clickbait e zero clichês de IA.
 - **Título SEO (`seoTitle`):** 50–60 caracteres, palavra-chave principal à esquerda.
 - **Data e Janela Google News:** `factDate` (`YYYY-MM-DD`) e `publishedAt` (ISO UTC) obrigatórios para entrada na janela de 48h de `/news-sitemap.xml`.

@@ -3268,6 +3268,85 @@ export const BLOG_ARTICLES = [
     }
   },
   {
+    "articleId": "primeira-parcela-13-salario-2026-prazo-calculo",
+    "translations": {
+      "pt-BR": {
+        "slug": "primeira-parcela-13-salario-2026-prazo-calculo",
+        "primaryTopicId": "carreira",
+        "status": "published",
+        "title": "1ª Parcela do 13º Salário 2026: Prazo e Como Calcular",
+        "seoTitle": "1ª Parcela do 13º Salário 2026: Prazo e Como Calcular",
+        "type": "news",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Cédula de 20 reais brasileiros representando o pagamento da primeira parcela do 13º salário de 2026",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/primeira-parcela-13-salario-2026-prazo-calculo/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/primeira-parcela-13-salario-2026-prazo-calculo/cover-square.webp",
+          "photographer": "Oleg Yunakov",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:20_Brazilian_Real_banknote_featuring_a_Golden_Lion_Tamarin_monkey.jpg"
+        },
+        "description": "Prazo da 1ª parcela do 13º salário de 2026 termina em 30 de novembro. Veja quanto vai receber, exemplo para quem entrou no meio do ano e datas da 2ª parcela.",
+        "excerpt": "O prazo legal para pagar a 1ª parcela do 13º salário de 2026 termina em 30 de novembro, sem descontos de INSS ou IR. Veja quanto você recebe e a data da 2ª parcela.",
+        "category": "Carreira & Nichos",
+        "cluster": "carreira",
+        "searchIntent": "informational",
+        "primaryQuestion": "Quando vence e quanto vou receber na 1ª parcela do 13º salário de 2026?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "primeira parcela 13 salario 2026",
+          "secondaryKeywords": [
+            "prazo 13 salario 2026",
+            "como calcular 13 salario",
+            "segunda parcela 13 salario 2026",
+            "descontos 13 salario inss irrf"
+          ],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [],
+        "publishedAt": "2026-11-26T20:40:34.550Z",
+        "updatedAt": "2026-11-26T20:42:11.097Z",
+        "readingTime": "3 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "O pagamento da 1ª parcela do 13º salário de 2026 vence na segunda-feira, 30 de novembro. O valor corresponde a metade do salário bruto proporcional aos meses trabalhados no ano, sem descontos de INSS ou Imposto de Renda, que ficam concentrados na 2ª parcela em 18 de dezembro.",
+        "tags": [
+          "clt",
+          "direitos-trabalhistas",
+          "inss",
+          "irrf",
+          "salario-minimo",
+          "mercado-de-trabalho",
+          "mte"
+        ],
+        "sources": [
+          {
+            "isPrimary": true,
+            "publisher": "Agência Brasil (EBC)",
+            "title": "Empresas têm até 30 de novembro para pagar primeira parcela do 13º",
+            "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/empresas-tem-ate-30-de-novembro-para-pagar-primeira-parcela-do-13o"
+          },
+          {
+            "isPrimary": true,
+            "publisher": "Presidência da República (Planalto)",
+            "title": "Lei nº 4.749, de 12 de agosto de 1965 (Pagamento do 13º Salário)",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l4749.htm"
+          },
+          {
+            "publisher": "Presidência da República (Planalto)",
+            "title": "Lei nº 4.090, de 13 de julho de 1962 (Gratificação de Natal)",
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/l4090.htm"
+          }
+        ]
+      }
+    }
+  },
+  {
     "articleId": "receptionist-resume",
     "translations": {
       "pt-BR": {
