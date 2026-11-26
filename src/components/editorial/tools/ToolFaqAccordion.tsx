@@ -99,6 +99,10 @@ const TOOL_FAQS: Record<string, { title: string; items: FaqItem[] }> = {
   },
 };
 
+export function getToolFaqItems(toolSlug: string): FaqItem[] {
+  return TOOL_FAQS[toolSlug]?.items ?? [];
+}
+
 export function ToolFaqAccordion({ toolSlug }: { toolSlug: string }) {
   const faqData = TOOL_FAQS[toolSlug];
   if (!faqData || faqData.items.length === 0) return null;

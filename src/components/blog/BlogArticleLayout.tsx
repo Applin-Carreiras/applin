@@ -22,6 +22,7 @@ import ArticleHistoryTracker from "@/components/blog/ArticleHistoryTracker";
 import CopyKeyTakeawaysButton from "@/components/blog/CopyKeyTakeawaysButton";
 import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOfContents";
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
+import HomeToolsStrip from "@/components/editorial/tools/HomeToolsStrip";
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
 import { AdSenseDisplay, AdSenseMultiplex, AdSenseSidebar } from "@/components/blog/AdSenseUnit";
 import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBox";
@@ -358,6 +359,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           <div className="pt-4">
             <RelatedBlogPosts currentPost={post} />
           </div>
+
+          <HomeToolsStrip />
 
           {isSensitive ? (
             <section className="rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 p-6" aria-labelledby="blog-article-support-title">

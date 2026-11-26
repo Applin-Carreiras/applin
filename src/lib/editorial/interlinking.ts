@@ -1,0 +1,92 @@
+import type { BlogPost } from "@/lib/seo/blog";
+import { EDITORIAL_TOOLS, type EditorialTool } from "@/lib/editorial/tools";
+
+export interface ContextualLinksResult {
+  article: BlogPost | null;
+  tool: EditorialTool | null;
+}
+
+/**
+ * Resolve o melhor artigo relacionado para interlinkagem contextual in-article.
+ * Prioridade:
+ * 1. Artigo pilar (`parentPillarId`), se o artigo atual for satélite.
+ * 2. Artigo do mesmo `cluster` (mais recente).
+ * 3. Artigo com maior interseção de `tags`.
+ */
+function resolveContextualArticle(
+  currentPost: BlogPost,
+  candidates: readonly BlogPost[]
+): BlogPost | null {
+  if (candidates.length === 0) return null;
+
+  // 1. Artigo do mesmo cluster
+  if (currentPost.cluster) {
+    const sameCluster = candidates.find((p) => p.cluster === currentPost.cluster);
+    if (sameCluster) return sameCluster;
+  }
+
+  // 3. Maior interseção de tags
+  const currentTags = new Set((currentPost.tags ?? []).map((t) => t.toLowerCase()));
+  if (currentTags.size > 0) {
+    let bestMatch: BlogPost | null = null;
+    let bestScore = 0;
+
+    for (const candidate of candidates) {
+      const score = (candidate.tags ?? []).reduce(
+        (acc, tag) => acc + (currentTags.has(tag.toLowerCase()) ? 1 : 0),
+        0
+      );
+      if (score > bestScore) {
+        bestScore = score;
+        bestMatch = candidate;
+      }
+    }
+
+    if (bestMatch) return bestMatch;
+  }
+
+  return candidates[0] ?? null;
+}
+
+/**
+ * Resolve a ferramenta gratuita mais aderente ao contexto do artigo.
+ */
+function resolveContextualTool(currentPost: BlogPost): EditorialTool | null {
+  const haystack = [
+    currentPost.slug,
+    currentPost.cluster ?? "",
+    currentPost.title,
+    ...(currentPost.tags ?? []),
+  ]
+    .join(" ")
+    .toLowerCase();
+
+  let targetSlug = "gerador-objetivo-curriculo";
+
+  if (/(rescisao|demissao|aviso-previo|fgts|clt|trabalhista)/.test(haystack)) {
+    targetSlug = "calculadora-rescisao-clt";
+  } else if (/(salario|liquido|inss|irrf|holerite|contracheque|desconto)/.test(haystack)) {
+    targetSlug = "calculadora-salario-liquido-clt";
+  } else if (/(whatsapp|mensagem|recrutador|entrevista|contato|abordagem)/.test(haystack)) {
+    targetSlug = "gerador-mensagem-whatsapp";
+  }
+
+  return EDITORIAL_TOOLS.find((t) => t.slug === targetSlug) ?? EDITORIAL_TOOLS[0] ?? null;
+}
+
+/**
+ * Retorna os links contextuais (artigo + ferramenta) para injeção determinística in-article.
+ */
+export function getContextualLinks(
+  currentPost: BlogPost,
+  allPosts: readonly BlogPost[]
+): ContextualLinksResult {
+  const candidates = allPosts.filter(
+    (p) => p.status === "published" && p.slug !== currentPost.slug
+  );
+
+  return {
+    article: resolveContextualArticle(currentPost, candidates),
+    tool: resolveContextualTool(currentPost),
+  };
+}

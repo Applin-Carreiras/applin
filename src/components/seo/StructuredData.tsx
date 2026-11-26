@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/lib/seo/blog";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import type { EditorialTool } from "@/lib/editorial/tools";
+import { getToolFaqItems } from "@/components/editorial/tools/ToolFaqAccordion";
 import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
 import { getApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
@@ -732,76 +733,117 @@ export function buildToolsHubSchema() {
  * Constrói o grafo Schema.org canônico para a página individual de uma ferramenta (/ferramentas/[slug]).
  * Utiliza WebApplication sem nós de preços comerciais, declarando isAccessibleForFree: true.
  */
+const TOOL_WIKIDATA_ABOUT: Record<string, Array<{ "@type": "Thing"; name: string; sameAs: string }>> = {
+  "calculadora-rescisao-clt": [
+    { "@type": "Thing", name: "Consolidação das Leis do Trabalho", sameAs: "https://www.wikidata.org/wiki/Q4886861" },
+    { "@type": "Thing", name: "Direito do trabalho", sameAs: "https://www.wikidata.org/wiki/Q29485" },
+  ],
+  "calculadora-salario-liquido-clt": [
+    { "@type": "Thing", name: "Consolidação das Leis do Trabalho", sameAs: "https://www.wikidata.org/wiki/Q4886861" },
+    { "@type": "Thing", name: "Direito do trabalho", sameAs: "https://www.wikidata.org/wiki/Q29485" },
+  ],
+  "gerador-mensagem-whatsapp": [
+    { "@type": "Thing", name: "WhatsApp", sameAs: "https://www.wikidata.org/wiki/Q28913988" },
+    { "@type": "Thing", name: "Emprego", sameAs: "https://www.wikidata.org/wiki/Q650462" },
+  ],
+  "gerador-objetivo-curriculo": [
+    { "@type": "Thing", name: "Curriculum vitae", sameAs: "https://www.wikidata.org/wiki/Q186649" },
+    { "@type": "Thing", name: "Applicant Tracking System", sameAs: "https://www.wikidata.org/wiki/Q738983" },
+  ],
+};
+
 export function buildToolSchema(tool: EditorialTool) {
   const toolUrl = `${SITE_URL}/ferramentas/${tool.slug}`;
   const webPageId = `${toolUrl}#webpage`;
   const appId = `${toolUrl}#app`;
   const breadcrumbId = `${toolUrl}#breadcrumb`;
+  const faqId = `${toolUrl}#faq`;
+  const aboutEntities = TOOL_WIKIDATA_ABOUT[tool.slug] ?? [];
+  const faqItems = getToolFaqItems(tool.slug);
+
+  const graph: Record<string, unknown>[] = [
+    buildApplinOrganization(),
+    buildApplinWebSite(),
+    {
+      "@type": "WebPage",
+      "@id": webPageId,
+      name: tool.seoTitle,
+      url: toolUrl,
+      description: tool.shortDescription,
+      inLanguage: "pt-BR",
+      isPartOf: {
+        "@id": `${SITE_URL}/#website`,
+      },
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      breadcrumb: {
+        "@id": breadcrumbId,
+      },
+      mainEntity: {
+        "@id": appId,
+      },
+      ...(aboutEntities.length > 0 ? { about: aboutEntities } : {}),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": breadcrumbId,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Início",
+          item: SITE_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Ferramentas Gratuitas",
+          item: `${SITE_URL}/ferramentas`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: tool.name,
+          item: toolUrl,
+        },
+      ],
+    },
+    {
+      "@type": "WebApplication",
+      "@id": appId,
+      name: tool.name,
+      description: tool.fullDescription,
+      url: toolUrl,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "All",
+      browserRequirements: "Requires JavaScript. Requires HTML5.",
+      isAccessibleForFree: true,
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      ...(aboutEntities.length > 0 ? { about: aboutEntities } : {}),
+    },
+  ];
+
+  if (faqItems.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": faqId,
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    });
+  }
 
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      buildApplinOrganization(),
-      buildApplinWebSite(),
-      {
-        "@type": "WebPage",
-        "@id": webPageId,
-        name: tool.seoTitle,
-        url: toolUrl,
-        description: tool.shortDescription,
-        inLanguage: "pt-BR",
-        isPartOf: {
-          "@id": `${SITE_URL}/#website`,
-        },
-        publisher: {
-          "@id": `${SITE_URL}/#organization`,
-        },
-        breadcrumb: {
-          "@id": breadcrumbId,
-        },
-        mainEntity: {
-          "@id": appId,
-        },
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": breadcrumbId,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Início",
-            item: SITE_URL,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Ferramentas Gratuitas",
-            item: `${SITE_URL}/ferramentas`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: tool.name,
-            item: toolUrl,
-          },
-        ],
-      },
-      {
-        "@type": "WebApplication",
-        "@id": appId,
-        name: tool.name,
-        description: tool.fullDescription,
-        url: toolUrl,
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "All",
-        browserRequirements: "Requires JavaScript. Requires HTML5.",
-        isAccessibleForFree: true,
-        publisher: {
-          "@id": `${SITE_URL}/#organization`,
-        },
-      },
-    ],
+    "@graph": graph,
   };
 }
 

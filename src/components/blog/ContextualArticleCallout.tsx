@@ -1,0 +1,73 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import type { BlogPost } from "@/lib/seo/blog";
+import type { EditorialTool } from "@/lib/editorial/tools";
+
+type ContextualArticleCalloutProps =
+  | {
+      variant: "article";
+      post: BlogPost;
+    }
+  | {
+      variant: "tool";
+      tool: EditorialTool;
+    };
+
+/**
+ * Callout editorial enxuto para interlinkagem contextual in-article.
+ * Server Component puro, sem JS no cliente e sem badges genéricos.
+ */
+export default function ContextualArticleCallout(props: ContextualArticleCalloutProps) {
+  if (props.variant === "article") {
+    const { post } = props;
+    return (
+      <aside
+        aria-label="Leia também"
+        className="my-8 rounded-r-xl border-l-4 border-[#0A2540] bg-slate-50/80 px-5 py-4 sm:px-6 sm:py-5 transition-colors hover:bg-slate-100/80"
+      >
+        <p className="text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-1">
+          Leia também
+        </p>
+        <Link
+          href={`/blog/${post.slug}`}
+          className="group block focus:outline-none"
+        >
+          <p className="font-serif text-lg sm:text-xl font-bold text-slate-950 group-hover:text-[#0A2540] transition-colors leading-snug">
+            {post.title}
+          </p>
+          <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A2540] group-hover:underline">
+            <span>Ler guia completo</span>
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </Link>
+      </aside>
+    );
+  }
+
+  const { tool } = props;
+  return (
+    <aside
+      aria-label="Ferramenta gratuita relacionada"
+      className="my-8 rounded-r-xl border-l-4 border-[#BA2221] bg-slate-50/80 px-5 py-4 sm:px-6 sm:py-5 transition-colors hover:bg-slate-100/80"
+    >
+      <p className="text-xs font-bold uppercase tracking-wider text-[#BA2221] mb-1">
+        Ferramenta gratuita do Applin
+      </p>
+      <Link
+        href={`/ferramentas/${tool.slug}`}
+        className="group block focus:outline-none"
+      >
+        <p className="font-serif text-lg sm:text-xl font-bold text-slate-950 group-hover:text-[#BA2221] transition-colors leading-snug">
+          {tool.name}
+        </p>
+        <p className="mt-1 text-sm text-slate-600 line-clamp-2 leading-relaxed">
+          {tool.shortDescription}
+        </p>
+        <span className="mt-2.5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#BA2221] group-hover:underline">
+          <span>Acessar ferramenta agora</span>
+          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </Link>
+    </aside>
+  );
+}
