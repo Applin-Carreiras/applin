@@ -139,6 +139,7 @@ Todo artigo deve atingir entre **2.000 e 3.500 palavras**, estruturado com a seg
 * **Zero Jargões de IA:** O linter (`scripts/validate-blog-articles.mjs`) bloqueia frases como *"no cenário atual"*, *"divisor de águas"*, *"de suma importância"*, *"navegar pelas complexidades"*, *"sem mais delongas"*.
 * **Categoria Válida (Obrigatória):** `'Carreira & Nichos'`, `'Currículo ATS'`, `'Experiência profissional'`, `'Formatação & Modelos'`, `'Formatação e legibilidade'`, `'Gupy & Plataformas'`, `'Otimização & IA'`, `'Palavras-chave'`, `'Profissões e ofícios'`, `'Profissionais 50+''`, `'Retorno ao mercado'`.
 * **Zero IDs Órfãos em `relatedArticleIds`:** Todo ID deve ser um UUID ativo e existente no acervo.
+* **Interlinkagem Natural com Ferramentas Gratuitas:** Sempre que o artigo abordar rescisão/CLT, salário/holerite, envio por WhatsApp ou objetivo de currículo, insira **1 link inline natural** (`[texto âncora](/ferramentas/<slug>)`) em um parágrafo explicativo onde a intenção de uso acontece (máximo 2 em guias longos; nunca dentro de `heading` ou caixas copiáveis).
 * **Sincronização no Notion:** Atualize o Briefing do Notion via `API-update-page-markdown` com o conteúdo completo aprovado.
 
 ---

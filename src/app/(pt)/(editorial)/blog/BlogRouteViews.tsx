@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 import BlogBlockRenderer from "@/components/blog/BlogBlockRenderer";
-import ContextualArticleCallout from "@/components/blog/ContextualArticleCallout";
-import { getContextualLinks } from "@/lib/editorial/interlinking";
-import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import ApplinLePlayer from "@/components/blog/ApplinLePlayer";
 import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
 import { getApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
@@ -104,7 +101,6 @@ export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; s
 
   const applinLeVideo = getApplinLeVideo(slug);
   const applinLePodcast = getApplinLePodcast(slug);
-  const contextualLinks = getContextualLinks(resolved.post, blogPostsFromRegistry);
 
   const Content = () => (
     <BlogBlockRenderer
@@ -123,16 +119,6 @@ export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; s
         />
       }
       adSlot={<AdSenseInArticle />}
-      contextualArticleSlot={
-        contextualLinks.article ? (
-          <ContextualArticleCallout variant="article" post={contextualLinks.article} />
-        ) : undefined
-      }
-      contextualToolSlot={
-        contextualLinks.tool ? (
-          <ContextualArticleCallout variant="tool" tool={contextualLinks.tool} />
-        ) : undefined
-      }
     />
   );
 
