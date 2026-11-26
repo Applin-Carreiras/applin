@@ -27,8 +27,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       ...getSeoRedirects(),
-      { source: "/noticias", destination: "/", permanent: true },
-      { source: "/noticias/:slug*", destination: "/blog/:slug*", permanent: true },
       { source: "/artigo/:slug*", destination: "/blog/:slug*", permanent: true },
       { source: "/artigos/:slug*", destination: "/blog/:slug*", permanent: true },
       { source: "/blog/curriculo/:path*", destination: "/?categoria=curriculo", permanent: true },
@@ -36,7 +34,7 @@ const nextConfig: NextConfig = {
       { source: "/blog/emprego/:path*", destination: "/?categoria=emprego", permanent: true },
       { source: "/blog/profissoes/:path*", destination: "/?categoria=profissoes", permanent: true },
       { source: "/blog/mercado-de-trabalho/:path*", destination: "/?categoria=mercado-de-trabalho", permanent: true },
-      { source: "/sitemap-news.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/sitemap-news.xml", destination: "/news-sitemap.xml", permanent: true },
       { source: "/servicos", destination: "/", permanent: true },
       { source: "/servicos/:path*", destination: "/", permanent: true },
     ];

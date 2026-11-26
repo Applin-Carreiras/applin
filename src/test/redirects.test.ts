@@ -4,18 +4,20 @@ import {
   buildBlogArticleRouteMetadata,
   BlogArticleRoute,
   getBlogArticleStaticParams,
+  getNewsArticleStaticParams,
 } from "@/app/(pt)/(editorial)/blog/BlogRouteViews";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import { buildBlogArticleMetadata } from "@/lib/seo/blog";
 import { PRUNED_ARTICLE_SLUGS } from "@/proxy";
 
-describe("eliminação do loop de redirecionamento /noticias e /blog (Issue #94)", () => {
+describe("modelo dual editorial /noticias e /blog sem loops", () => {
   const publishedPosts = (blogPostsFromRegistry as readonly BlogRegistryPost[]).filter(
     (post) => post.status === "published" && post.locale === "pt-BR",
   );
   const newsPosts = publishedPosts.filter((post) => post.type === "news");
+  const guideAndArticlePosts = publishedPosts.filter((post) => post.type !== "news");
 
-  it("garante redirects 301 permanentes de /noticias para /blog no next.config.ts sem loops", async () => {
+  it("garante ausência de wildcard /noticias e ausência de loops no next.config.ts", async () => {
     const redirectsFn = nextConfig.redirects;
     expect(redirectsFn).toBeDefined();
 
@@ -23,13 +25,8 @@ describe("eliminação do loop de redirecionamento /noticias e /blog (Issue #94)
     const noticiasRoot = redirects.find((r) => r.source === "/noticias");
     const noticiasWildcard = redirects.find((r) => r.source === "/noticias/:slug*");
 
-    expect(noticiasRoot).toBeDefined();
-    expect(noticiasRoot?.destination).toBe("/");
-    expect(noticiasRoot?.permanent).toBe(true);
-
-    expect(noticiasWildcard).toBeDefined();
-    expect(noticiasWildcard?.destination).toBe("/blog/:slug*");
-    expect(noticiasWildcard?.permanent).toBe(true);
+    expect(noticiasRoot).toBeUndefined();
+    expect(noticiasWildcard).toBeUndefined();
 
     // Garante que nenhuma regra redireciona /blog para /noticias (prevenção de loop)
     const reverseRedirect = redirects.find(
@@ -38,45 +35,45 @@ describe("eliminação do loop de redirecionamento /noticias e /blog (Issue #94)
     expect(reverseRedirect).toBeUndefined();
   });
 
-  it("garante que artigos do tipo news geram canonical diretamente para /blog/${slug}", async () => {
+  it("garante que artigos do tipo news geram canonical para /noticias/${slug}", async () => {
     if (newsPosts.length > 0) {
       for (const post of newsPosts) {
         const metadata = await buildBlogArticleRouteMetadata("pt-BR", post.slug);
-        expect(metadata.alternates?.canonical).toBe(`https://applin.com.br/blog/${post.slug}`);
-        expect(metadata.alternates?.canonical).not.toContain("/noticias/");
+        expect(metadata.alternates?.canonical).toBe(`https://applin.com.br/noticias/${post.slug}`);
       }
     } else {
-      // Quando não há posts de notícia ativos (ex: após poda de anti-personas),
-      // valida a regra de canonical com um payload de tipo news simulado
       const sampleNewsPost = { ...publishedPosts[0], type: "news" as const };
       const meta = buildBlogArticleMetadata(sampleNewsPost);
-      expect(meta.alternates?.canonical).toBe(`https://applin.com.br/blog/${sampleNewsPost.slug}`);
-      expect(meta.alternates?.canonical).not.toContain("/noticias/");
+      expect(meta.alternates?.canonical).toBe(`https://applin.com.br/noticias/${sampleNewsPost.slug}`);
     }
   });
 
-  it("garante que BlogArticleRoute renderiza artigos do tipo news sem invocar redirect", async () => {
+  it("garante que BlogArticleRoute renderiza artigos de notícia com expectedType='news' sem redirect", async () => {
     for (const post of newsPosts) {
-      // Se houvesse chamada a permanentRedirect, BlogArticleRoute lançaria uma exceção NEXT_REDIRECT
-      const element = await BlogArticleRoute({ locale: "pt-BR", slug: post.slug });
+      const element = await BlogArticleRoute({ locale: "pt-BR", slug: post.slug, expectedType: "news" });
       expect(element).toBeDefined();
     }
   });
 
-  it("inclui artigos de notícia em getBlogArticleStaticParams", () => {
-    const staticParams = getBlogArticleStaticParams("pt-BR");
-    const slugs = new Set(staticParams.map((p) => p.slug));
+  it("separa staticParams entre /blog/[slug] e /noticias/[slug]", () => {
+    const blogSlugs = new Set(getBlogArticleStaticParams("pt-BR").map((p) => p.slug));
+    const newsSlugs = new Set(getNewsArticleStaticParams("pt-BR").map((p) => p.slug));
 
     for (const post of newsPosts) {
-      expect(slugs.has(post.slug)).toBe(true);
+      expect(newsSlugs.has(post.slug)).toBe(true);
+      expect(blogSlugs.has(post.slug)).toBe(false);
+    }
+    for (const post of guideAndArticlePosts) {
+      expect(blogSlugs.has(post.slug)).toBe(true);
+      expect(newsSlugs.has(post.slug)).toBe(false);
     }
   });
 
-  it("assegura que 100% dos artigos publicados apontam canonical para /blog/${slug}", () => {
+  it("assegura que artigos não-news apontam canonical para /blog/${slug} e news para /noticias/${slug}", () => {
     for (const post of publishedPosts) {
       const meta = buildBlogArticleMetadata(post);
-      expect(meta.alternates?.canonical).toBe(`https://applin.com.br/blog/${post.slug}`);
-      expect(meta.alternates?.canonical).not.toContain("/noticias/");
+      const expectedPath = post.type === "news" ? `/noticias/${post.slug}` : `/blog/${post.slug}`;
+      expect(meta.alternates?.canonical).toBe(`https://applin.com.br${expectedPath}`);
     }
   });
 

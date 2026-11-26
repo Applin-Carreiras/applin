@@ -46,7 +46,7 @@ export const BLOG_ARTICLES = [
           "self-employed-resume"
         ],
         "publishedAt": "2026-10-07T17:00:00.478+00:00",
-        "updatedAt": "2026-11-19T15:00:17.355Z",
+        "updatedAt": "2026-11-26T14:16:34.118Z",
         "readingTime": "6 min",
         "authorName": "Equipe Editorial Applin",
         "heroAnswer": "A rescisão de contrato pela CLT reúne as verbas devidas conforme o tipo de encerramento: saldo de salário, férias vencidas ou proporcionais com um terço, 13º salário proporcional e, quando aplicável, aviso prévio e multa do FGTS. Pelo art. 477 da CLT, a empresa tem até 10 dias corridos para quitar as verbas e disponibilizar as guias, sujeita a multa equivalente ao salário do trabalhador em caso de atraso injustificado comprovado.",
@@ -358,7 +358,7 @@ export const BLOG_ARTICLES = [
           "self-employed-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-19T14:04:09.769Z",
+        "updatedAt": "2026-11-26T14:16:50.274Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A inteligência artificial funciona melhor no currículo como um rascunho de apoio. Você pode utilizá-la para sugerir formas mais claras de descrever suas tarefas cotidianas ou corrigir a gramática. Lembre-se sempre de preservar sua privacidade (não inserindo documentos em ferramentas online) e monte a versão final do seu currículo em um editor de texto tradicional em coluna única.",
@@ -1614,7 +1614,7 @@ export const BLOG_ARTICLES = [
             "carta de recomendacao diarista"
           ],
           "contentRole": "satellite",
-          "parentPillarId": "general-services-resume",
+          "parentPillarId": "curriculo-para-servicos-gerais",
           "targetMarket": "BR"
         },
         "commercialTarget": "/",
@@ -1985,7 +1985,7 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-19T12:59:06.491Z",
+        "updatedAt": "2026-11-26T14:16:55.774Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Quando o nome do cargo é genérico, descreva a função com tarefas, contexto, ferramentas, público, frequência e escopo que você consegue comprovar. O objetivo não é trocar o cargo registrado nem aumentar sua senioridade, mas ajudar o recrutador a entender o trabalho que você realmente fazia.",
@@ -2684,7 +2684,7 @@ export const BLOG_ARTICLES = [
           "curriculo-para-auxiliar-de-limpeza"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-25T22:23:18.850Z",
+        "updatedAt": "2026-11-26T14:16:47.457Z",
         "readingTime": "11 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para fazer um currículo para serviços gerais, mostre onde você trabalhou, quais rotinas de limpeza, conservação ou apoio realizava e em quais turnos. Use um objetivo claro e inclua apenas atividades, equipamentos e treinamentos que você realmente consegue explicar.",
@@ -2803,7 +2803,7 @@ export const BLOG_ARTICLES = [
           "older-worker-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-19T15:00:10.965Z",
+        "updatedAt": "2026-11-26T14:16:53.017Z",
         "readingTime": "10 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A Gupy funciona ranqueando perfis por afinidade com os critérios da vaga cadastrados pela empresa contratante. Para melhorar sua aderência de forma honesta, preencha todos os campos do formulário, descreva experiências usando as ferramentas e termos usuais da sua função e anexe um currículo em formato limpo. A decisão de convocar para entrevista é sempre tomada pela equipe de recrutamento.",
@@ -3150,7 +3150,7 @@ export const BLOG_ARTICLES = [
           "driver-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-19T15:00:07.693Z",
+        "updatedAt": "2026-11-26T14:16:44.215Z",
         "readingTime": "8 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "O currículo para profissionais acima de 50 anos deve focar nos últimos 10 a 15 anos de trajetória, destacando resultados práticos comprovados, facilidade de convivência e cursos recentes. Não coloque data de nascimento ou documentos por segurança, priorizando o que você sabe fazer hoje para garantir que seu currículo seja valorizado por quem está contratando.",
@@ -3730,7 +3730,7 @@ export const BLOG_ARTICLES = [
           "general-services-resume"
         ],
         "publishedAt": "2026-07-24T00:00:00+00:00",
-        "updatedAt": "2026-11-25T23:25:50.034Z",
+        "updatedAt": "2026-11-26T14:16:40.985Z",
         "readingTime": "12 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Você pode incluir bicos e trabalho autônomo no currículo quando eles mostram experiência útil para a vaga. Escreva qual serviço realizou, em que período trabalhou e quais tarefas fazia. Use uma descrição honesta e não invente empresa, CNPJ, clientes ou vínculo de carteira.",
@@ -3896,7 +3896,7 @@ export const BLOG_ARTICLES = [
           "como-fazer-curriculo-em-pdf-pelo-celular"
         ],
         "publishedAt": "2026-09-07T00:00:00+00:00",
-        "updatedAt": "2026-11-25T21:35:15.360Z",
+        "updatedAt": "2026-11-26T14:16:37.822Z",
         "readingTime": "5 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "Para enviar currículo pelo WhatsApp, confira se o número e a vaga são confiáveis, anexe o currículo em PDF como documento e escreva uma mensagem curta. Diga seu nome, a vaga que procura e um detalhe verdadeiro sobre sua experiência ou disponibilidade. Não compartilhe documentos pessoais desnecessários.",

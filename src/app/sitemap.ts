@@ -35,6 +35,7 @@ export const STATIC_PAGE_LAST_MODIFIED: Record<string, string> = {
 
 export const staticRoutes = [
   "",
+  "/noticias",
   "/blog/recentes",
   "/ferramentas",
   "/politica-editorial",
@@ -171,7 +172,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     for (const item of remoteItems) {
       if (!item.slug || isNoindexSlug(item.slug)) continue;
-      const path = `/blog/${item.slug}`;
+      const path = item.type === "news" ? `/noticias/${item.slug}` : `/blog/${item.slug}`;
       const url = `${siteUrl}${path}`;
 
       if (seenUrls.has(url)) continue;

@@ -1,0 +1,103 @@
+import { NextResponse } from "next/server";
+import { fetchRemoteArticlesList } from "@/lib/editorial/articleService";
+import { getPublishedBlogPosts } from "@/lib/seo/blog";
+import { isNoindexSlug } from "@/lib/seo/noindex";
+
+export const revalidate = 300;
+
+const SITE_URL = "https://applin.com.br";
+const NEWS_WINDOW_MS = 48 * 60 * 60 * 1000;
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+interface NewsSitemapEntry {
+  slug: string;
+  title: string;
+  publishedAt: string;
+}
+
+export async function GET(): Promise<NextResponse> {
+  const now = Date.now();
+  const cutoff = now - NEWS_WINDOW_MS;
+  const seenSlugs = new Set<string>();
+  const entries: NewsSitemapEntry[] = [];
+
+  try {
+    const remoteArticles = await fetchRemoteArticlesList({
+      limit: 100,
+      status: "published",
+      type: "news",
+    });
+
+    for (const art of remoteArticles) {
+      if (!art.slug || !art.title || art.type !== "news") continue;
+      if (isNoindexSlug(art.slug) || seenSlugs.has(art.slug)) continue;
+      const pubIso = art.publishedAt || art.updatedAt;
+      if (!pubIso) continue;
+      const pubMs = Date.parse(pubIso);
+      if (Number.isNaN(pubMs) || pubMs < cutoff || pubMs > now) continue;
+
+      seenSlugs.add(art.slug);
+      entries.push({
+        slug: art.slug,
+        title: art.title,
+        publishedAt: new Date(pubMs).toISOString(),
+      });
+    }
+  } catch (err) {
+    console.warn("[news-sitemap.xml] Falha ao buscar notícias remotas:", err);
+  }
+
+  for (const post of getPublishedBlogPosts("pt-BR")) {
+    if (post.type !== "news") continue;
+    if (isNoindexSlug(post.slug) || seenSlugs.has(post.slug)) continue;
+    const pubIso = post.publishedAt || post.updatedAt;
+    if (!pubIso) continue;
+    const pubMs = Date.parse(pubIso);
+    if (Number.isNaN(pubMs) || pubMs < cutoff || pubMs > now) continue;
+
+    seenSlugs.add(post.slug);
+    entries.push({
+      slug: post.slug,
+      title: post.title,
+      publishedAt: new Date(pubMs).toISOString(),
+    });
+  }
+
+  const urlNodes = entries
+    .map(
+      (entry) => `  <url>
+    <loc>${SITE_URL}/noticias/${escapeXml(entry.slug)}</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Applin Carreiras</news:name>
+        <news:language>pt</news:language>
+      </news:publication>
+      <news:publication_date>${entry.publishedAt}</news:publication_date>
+      <news:title>${escapeXml(entry.title)}</news:title>
+    </news:news>
+  </url>`,
+    )
+    .join("\n");
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+${urlNodes}
+</urlset>`;
+
+  return new NextResponse(xml, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/xml; charset=utf-8",
+      "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
+    },
+  });
+}

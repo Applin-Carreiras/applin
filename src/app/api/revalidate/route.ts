@@ -49,15 +49,23 @@ export async function POST(request: NextRequest) {
       revalidated.path = path;
       if (path.startsWith("/noticias/")) {
         revalidatePath("/noticias");
+        revalidatePath("/news-sitemap.xml");
         revalidatePath("/sitemap-news.xml");
+        revalidatePath("/sitemap.xml");
+        revalidatePath("/feed.xml");
       } else if (path.startsWith("/blog/")) {
         revalidatePath("/blog");
+        revalidatePath("/sitemap.xml");
+        revalidatePath("/feed.xml");
       }
     }
 
     if (tags.includes("sitemap-news") || tags.includes("news-feed")) {
       revalidatePath("/noticias");
+      revalidatePath("/news-sitemap.xml");
       revalidatePath("/sitemap-news.xml");
+      revalidatePath("/sitemap.xml");
+      revalidatePath("/feed.xml");
     }
 
     if (tags.includes("blog-feed")) {

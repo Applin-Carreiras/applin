@@ -20,6 +20,7 @@ export const HEADER_CLUSTER_LINKS: readonly NavItem[] = BLOG_CATEGORY_FILTERS
 
 export const MAIN_NAV_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
+  { label: "Notícias", href: "/noticias" },
   {
     label: "Guias & Artigos",
     href: "/#feed-artigos",
@@ -74,6 +75,7 @@ export const MAIN_NAV_LINKS: readonly NavItem[] = [
 
 export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
+  { label: "Notícias", href: "/noticias" },
   { label: "Guias & Artigos", href: "/#feed-artigos" },
   { label: "Ferramentas Gratuitas", href: "/ferramentas" },
   { label: "Artigos Salvos", href: "/salvos" },

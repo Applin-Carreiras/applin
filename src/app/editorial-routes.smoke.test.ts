@@ -37,13 +37,14 @@ describe("editorial route integrity", () => {
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/blog/page.tsx"))).toBe(true);
   });
 
-  it("ensures news routes and legacy services route are permanently retired with 301 redirects", () => {
+  it("ensures dual editorial routes (/noticias and /blog) exist while legacy services route remains retired with 301", () => {
     const nextConfigContent = fs.readFileSync(path.resolve(__dirname, "../../next.config.ts"), "utf8");
-    expect(nextConfigContent).toContain('{ source: "/noticias", destination: "/", permanent: true }');
-    expect(nextConfigContent).toContain('{ source: "/noticias/:slug*", destination: "/blog/:slug*", permanent: true }');
-    expect(nextConfigContent).toContain('{ source: "/sitemap-news.xml", destination: "/sitemap.xml", permanent: true }');
+    expect(nextConfigContent).not.toContain('{ source: "/noticias", destination: "/", permanent: true }');
+    expect(nextConfigContent).not.toContain('{ source: "/noticias/:slug*", destination: "/blog/:slug*", permanent: true }');
+    expect(nextConfigContent).toContain('{ source: "/sitemap-news.xml", destination: "/news-sitemap.xml", permanent: true }');
     expect(nextConfigContent).toContain('{ source: "/servicos", destination: "/", permanent: true }');
-    expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/noticias"))).toBe(false);
+    expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/noticias/page.tsx"))).toBe(true);
+    expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/noticias/[slug]/page.tsx"))).toBe(true);
   });
 
   it("defines canonical and openGraph for /contato-redacao", () => {
