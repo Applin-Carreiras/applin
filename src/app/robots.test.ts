@@ -5,7 +5,10 @@ describe("Robots.txt Rules (robots.ts)", () => {
   it("allows general crawling while disallowing private/API endpoints", () => {
     const config = robots();
 
-    expect(config.sitemap).toBe("https://applin.com.br/sitemap.xml");
+    expect(config.sitemap).toEqual([
+      "https://applin.com.br/sitemap.xml",
+      "https://applin.com.br/news-sitemap.xml",
+    ]);
 
     const rules = Array.isArray(config.rules) ? config.rules[0] : config.rules;
     expect(rules.userAgent).toBe("*");

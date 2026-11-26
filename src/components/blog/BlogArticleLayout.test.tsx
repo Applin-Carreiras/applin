@@ -137,6 +137,17 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).not.toContain("Receba o Modelo de Currículo Profissional Padrão Harvard");
   });
 
+  it("renders contextual free tool callout and link to /ferramentas before RelatedBlogPosts", () => {
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout post={basePost} Content={DummyContent} />
+    );
+
+    expect(html).toContain('aria-label="Ferramenta gratuita relacionada"');
+    expect(html).toContain("Ferramenta gratuita do Applin");
+    expect(html).toContain('href="/ferramentas"');
+    expect(html).toContain("Ver todas as ferramentas gratuitas");
+  });
+
   it("renders MostReadArticlesSection ranking before the editorial transparency note without current post", () => {
     const html = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
@@ -151,23 +162,14 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     );
   });
 
-  it("renders MostRecentArticlesSection after MostReadArticlesSection and before transparency note with deduplicated slugs", () => {
+  it("does not render MostRecentArticlesSection after MostReadArticlesSection in article footer to keep recirculation lean", () => {
     const html = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
 
-    expect(html).toContain('id="most-recent-heading"');
-    expect(html).toContain("Mais recentes no Applin");
-    expect(html).toContain("Recém-publicados");
-    expect(html).toContain("Ver arquivo completo →");
-
-    // MostRecentArticlesSection fica entre MostReadArticlesSection e a nota de transparência
-    expect(html.indexOf('id="most-read-heading"')).toBeLessThan(
-      html.indexOf('id="most-recent-heading"')
-    );
-    expect(html.indexOf('id="most-recent-heading"')).toBeLessThan(
-      html.indexOf("Nota de transparência editorial")
-    );
+    expect(html).not.toContain('id="most-recent-heading"');
+    expect(html).not.toContain("Mais recentes no Applin");
+    expect(html).toContain('id="most-read-heading"');
   });
 
   it("renders single-column layout without sidebar grid (Issue #138)", () => {
@@ -190,7 +192,7 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
 
     // HeroAnswer visível no topo com measure confortável e alinhamento unificado
     expect(html).toContain("Resposta rápida utilitária no topo.");
-    expect(html).toContain("max-w-4xl");
+    expect(html).toContain("max-w-[720px]");
     expect(html).toContain("max-w-none");
 
     // KeyTakeaways como details/summary colapsável (Benchmark G1)

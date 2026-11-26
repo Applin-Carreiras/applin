@@ -62,7 +62,7 @@ export default function EditorialClusterSection({
           )}
         </div>
 
-        {hasMore ? (
+        {hasMore && (
           <button
             type="button"
             onClick={() => setExpanded(!expanded)}
@@ -82,10 +82,6 @@ export default function EditorialClusterSection({
               aria-hidden="true"
             />
           </button>
-        ) : (
-          <span className="inline-flex items-center gap-1.5 text-sm sm:text-base font-medium text-zinc-400 dark:text-zinc-500 shrink-0">
-            <span>Ver todos de {category.label}</span>
-          </span>
         )}
       </div>
 
