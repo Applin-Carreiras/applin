@@ -11,7 +11,10 @@ interface ToolSidebarProps {
 export function ToolSidebar({ currentSlug }: ToolSidebarProps) {
   const relatedTools = EDITORIAL_TOOLS.filter((t) => t.slug !== currentSlug);
 
-  const getToolIconType = (slug: string): { color: 'blue' | 'green' | 'amber' | 'red'; icon: 'calc' | 'chat' | 'doc' | 'trend' } => {
+  const getToolIconType = (
+    slug: string
+  ): { color: 'blue' | 'green' | 'amber' | 'red' | 'purple'; icon: 'calc' | 'chat' | 'doc' | 'trend' | 'money' } => {
+    if (slug.includes('salario-liquido')) return { color: 'purple', icon: 'money' };
     if (slug.includes('rescisao')) return { color: 'blue', icon: 'calc' };
     if (slug.includes('whatsapp')) return { color: 'green', icon: 'chat' };
     if (slug.includes('objetivo')) return { color: 'amber', icon: 'doc' };

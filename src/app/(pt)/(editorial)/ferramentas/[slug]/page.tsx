@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import StructuredData, { buildToolSchema } from "@/components/seo/StructuredData";
 import { EDITORIAL_TOOLS, getEditorialToolBySlug } from "@/lib/editorial/tools";
 import RescisaoCalculator from "@/components/editorial/tools/RescisaoCalculator";
+import SalarioLiquidoCalculator from "@/components/editorial/tools/SalarioLiquidoCalculator";
 import WhatsAppMessageGenerator from "@/components/editorial/tools/WhatsAppMessageGenerator";
 import ObjetivoCurriculoGenerator from "@/components/editorial/tools/ObjetivoCurriculoGenerator";
 import { ToolSidebar } from "@/components/editorial/tools/ToolSidebar";
@@ -81,6 +82,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
         {/* Execução Direta da Utilidade */}
         <section aria-label={tool.name}>
           {tool.slug === "calculadora-rescisao-clt" && <RescisaoCalculator />}
+          {tool.slug === "calculadora-salario-liquido-clt" && <SalarioLiquidoCalculator />}
           {tool.slug === "gerador-mensagem-whatsapp" && <WhatsAppMessageGenerator />}
           {tool.slug === "gerador-objetivo-curriculo" && <ObjetivoCurriculoGenerator />}
         </section>

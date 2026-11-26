@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import RescisaoCalculator from "./RescisaoCalculator";
+import SalarioLiquidoCalculator from "./SalarioLiquidoCalculator";
 import WhatsAppMessageGenerator from "./WhatsAppMessageGenerator";
 import ObjetivoCurriculoGenerator from "./ObjetivoCurriculoGenerator";
 import { PhoneWhatsAppMockup } from "./PhoneWhatsAppMockup";
 import { HoleriteRescisaoMockup } from "./HoleriteRescisaoMockup";
+import { ContrachequeMensalMockup } from "./ContrachequeMensalMockup";
 import { CurriculoA4Mockup } from "./CurriculoA4Mockup";
 import { ToolSidebar } from "./ToolSidebar";
 import ToolsGuidesFeed from "../ToolsGuidesFeed";
@@ -18,6 +20,13 @@ describe("Interactive Tool Components & Tactile Mockups", () => {
     expect(html).toContain("Demonstrativo Preliminar de Rescisão");
     expect(html).toContain("Último Salário Bruto");
     expect(html).toContain("Total Líquido Estimado a Receber");
+  });
+
+  it("renders SalarioLiquidoCalculator with live monthly payroll mockup", () => {
+    const html = renderToStaticMarkup(<SalarioLiquidoCalculator />);
+    expect(html).toContain("Salário Bruto Contratual");
+    expect(html).toContain("Demonstrativo de Pagamento (Holerite Mensal)");
+    expect(html).toContain("Salário Líquido no 5º Dia Útil");
   });
 
   it("renders WhatsAppMessageGenerator with Phone Mockup", () => {
@@ -72,6 +81,30 @@ describe("Interactive Tool Components & Tactile Mockups", () => {
     expect(html).toContain("Multa Rescisória de FGTS");
   });
 
+  it("renders ContrachequeMensalMockup standalone with INSS, IRRF, and Net Salary", () => {
+    const fakePayroll = {
+      salarioBruto: 3000,
+      inss: 258.82,
+      aliquotaEfetivaInss: 8.63,
+      irrf: 36.14,
+      aliquotaEfetivaIrrf: 1.20,
+      valeTransporte: 180,
+      outrosDescontos: 50,
+      pensaoAlimenticia: 0,
+      totalDescontos: 524.96,
+      salarioLiquido: 2475.04,
+      depositoFgts: 240,
+      dependentes: 1,
+      tipoDeducaoIrrf: "simplificado" as const,
+    };
+    const html = renderToStaticMarkup(<ContrachequeMensalMockup resultado={fakePayroll} />);
+    expect(html).toContain("Demonstrativo de Pagamento (Holerite Mensal)");
+    expect(html).toContain("INSS (Previdência Social)");
+    expect(html).toContain("IRRF (Imposto de Renda)");
+    expect(html).toContain("Salário Líquido no 5º Dia Útil");
+    expect(html).toContain("FGTS do Mês");
+  });
+
   it("renders CurriculoA4Mockup standalone with ATS compatibility chip", () => {
     const html = renderToStaticMarkup(
       <CurriculoA4Mockup
@@ -93,12 +126,13 @@ describe("Interactive Tool Components & Tactile Mockups", () => {
     expect(html).toContain("Privacidade Garantida");
   });
 
-  it("renders ToolInteractiveSearch successfully with colorful illustrated cards", () => {
+  it("renders ToolInteractiveSearch successfully with 4 colorful illustrated cards", () => {
     const html = renderToStaticMarkup(<ToolInteractiveSearch initialTools={EDITORIAL_TOOLS} />);
     expect(html).toContain("Buscar ferramenta...");
     expect(html).toContain("Calculadora de Rescisão Trabalhista CLT");
-    expect(html).toContain("TRABALHISTA");
-    expect(html).toContain("Calcular agora");
+    expect(html).toContain("Calculadora de Salário Líquido CLT");
+    expect(html).toContain("FINANÇAS");
+    expect(html).toContain("Calcular salário");
   });
 
   it("renders ToolsGuidesFeed with blog articles and Carregar mais button", () => {

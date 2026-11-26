@@ -22,16 +22,17 @@ describe("Dynamic Tool Page (/ferramentas/[slug])", () => {
   it("generateStaticParams pre-renders all registered tools", async () => {
     const params = await generateStaticParams();
     expect(params.length).toBe(EDITORIAL_TOOLS.length);
+    expect(params.length).toBe(4);
     expect(params.map((p) => p.slug)).toEqual(EDITORIAL_TOOLS.map((t) => t.slug));
   });
 
   it("generates correct metadata and canonical for a valid tool", async () => {
     const meta = await generateToolMetadata({
-      params: Promise.resolve({ slug: "gerador-mensagem-whatsapp" }),
+      params: Promise.resolve({ slug: "calculadora-salario-liquido-clt" }),
     });
-    expect(meta.title).toBe("Gerador de Mensagem para WhatsApp de Emprego Grátis | Applin");
+    expect(meta.title).toBe("Calculadora de Salário Líquido CLT 2026 Grátis | Applin");
     expect(meta.alternates?.canonical).toBe(
-      "https://applin.com.br/ferramentas/gerador-mensagem-whatsapp"
+      "https://applin.com.br/ferramentas/calculadora-salario-liquido-clt"
     );
   });
 
@@ -44,7 +45,7 @@ describe("Dynamic Tool Page (/ferramentas/[slug])", () => {
 
   it("renders a tool page successfully for a registered slug", async () => {
     const page = await EditorialToolPage({
-      params: Promise.resolve({ slug: "calculadora-rescisao-clt" }),
+      params: Promise.resolve({ slug: "calculadora-salario-liquido-clt" }),
     });
     expect(page).toBeDefined();
   });

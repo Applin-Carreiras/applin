@@ -6,6 +6,7 @@ import { Search, ChevronRight } from "lucide-react";
 import type { EditorialTool } from "@/lib/editorial/tools";
 import {
   RescisaoIllustration,
+  SalarioLiquidoIllustration,
   WhatsAppIllustration,
   ObjetivoIllustration,
 } from "./tools/ToolIllustrations";
@@ -30,6 +31,7 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
   }, [searchTerm, initialTools]);
 
   const renderIllustration = (slug: string) => {
+    if (slug.includes("salario-liquido")) return <SalarioLiquidoIllustration className="w-full h-36" />;
     if (slug.includes("rescisao")) return <RescisaoIllustration className="w-full h-36" />;
     if (slug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-36" />;
     if (slug.includes("objetivo")) return <ObjetivoIllustration className="w-full h-36" />;
@@ -37,6 +39,14 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
   };
 
   const getCategoryTheme = (slug: string, fallbackLabel: string) => {
+    if (slug.includes("salario-liquido")) {
+      return {
+        label: "FINANÇAS",
+        pill: "bg-purple-100 text-purple-800 border-purple-200",
+        action: "Calcular salário",
+        actionColor: "text-purple-700 group-hover:text-purple-800",
+      };
+    }
     if (slug.includes("rescisao")) {
       return {
         label: "TRABALHISTA",
@@ -87,8 +97,8 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
         />
       </div>
 
-      {/* ─── Grade de Cards Ilustrados (Sem Badges Genéricos) ─── */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* ─── Grade de 4 Cards Ilustrados (Simetria Completa) ─── */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {filteredTools.map((tool) => {
           const theme = getCategoryTheme(tool.slug, tool.categoryLabel);
 

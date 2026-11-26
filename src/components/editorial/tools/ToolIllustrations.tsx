@@ -65,6 +65,70 @@ export function RescisaoIllustration({ className = "w-full h-36" }: Illustration
   );
 }
 
+export function SalarioLiquidoIllustration({ className = "w-full h-36" }: IllustrationProps) {
+  return (
+    <div className={`flex items-center justify-center bg-[#F3E8FF] rounded-t-xl overflow-hidden relative ${className}`}>
+      {/* Elementos decorativos de fundo */}
+      <div className="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-purple-100/70 pointer-events-none" />
+      <div className="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-purple-100/50 pointer-events-none" />
+
+      {/* SVG de Cédulas de Salário, Moedas e Holerite */}
+      <svg
+        viewBox="0 0 160 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-28 w-auto relative z-10 drop-shadow-sm select-none"
+        aria-hidden="true"
+      >
+        {/* Recibo / Contracheque ao Fundo */}
+        <rect x="34" y="20" width="70" height="84" rx="6" fill="#FFFFFF" stroke="#D8B4FE" strokeWidth="2" />
+        <rect x="40" y="28" width="58" height="8" rx="2" fill="#F3E8FF" />
+        <line x1="42" y1="44" x2="80" y2="44" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
+        <line x1="88" y1="44" x2="96" y2="44" stroke="#7C3AED" strokeWidth="2" strokeLinecap="round" />
+        <line x1="42" y1="52" x2="72" y2="52" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
+        <line x1="88" y1="52" x2="96" y2="52" stroke="#EF4444" strokeWidth="2" strokeLinecap="round" />
+        <line x1="42" y1="60" x2="68" y2="60" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
+        <line x1="88" y1="60" x2="96" y2="60" stroke="#EF4444" strokeWidth="2" strokeLinecap="round" />
+        
+        {/* Tarja de Salário Líquido no rodapé do holerite */}
+        <rect x="38" y="74" width="62" height="18" rx="4" fill="#0A2540" />
+        <text x="44" y="86" fill="#A7F3D0" fontSize="8" fontWeight="700" fontFamily="sans-serif">
+          LÍQUIDO R$
+        </text>
+
+        {/* Cédula de Real verde em primeiro plano */}
+        <g transform="translate(68, 48) rotate(-8)">
+          <rect x="0" y="0" width="64" height="38" rx="4" fill="#10B981" stroke="#059669" strokeWidth="2" />
+          <rect x="4" y="4" width="56" height="30" rx="2" fill="#34D399" />
+          <circle cx="32" cy="19" r="10" fill="#059669" />
+          <text x="32" y="23" fill="#FFFFFF" fontSize="12" fontWeight="800" textAnchor="middle" fontFamily="sans-serif">
+            $
+          </text>
+          <text x="8" y="14" fill="#065F46" fontSize="8" fontWeight="700" fontFamily="sans-serif">
+            100
+          </text>
+          <text x="56" y="30" fill="#065F46" fontSize="8" fontWeight="700" textAnchor="end" fontFamily="sans-serif">
+            100
+          </text>
+        </g>
+
+        {/* Moedas douradas de Real empilhadas à direita */}
+        <g transform="translate(112, 70)">
+          <ellipse cx="14" cy="24" rx="14" ry="5" fill="#D97706" />
+          <ellipse cx="14" cy="21" rx="14" ry="5" fill="#F59E0B" />
+          <ellipse cx="14" cy="18" rx="14" ry="5" fill="#D97706" />
+          <ellipse cx="14" cy="15" rx="14" ry="5" fill="#FBBF24" />
+          <ellipse cx="14" cy="12" rx="14" ry="5" fill="#D97706" />
+          <ellipse cx="14" cy="9" rx="14" ry="5" fill="#FDE68A" stroke="#F59E0B" strokeWidth="1" />
+          <text x="14" y="12" fill="#B45309" fontSize="7" fontWeight="800" textAnchor="middle" fontFamily="sans-serif">
+            R$
+          </text>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 export function WhatsAppIllustration({ className = "w-full h-36" }: IllustrationProps) {
   return (
     <div className={`flex items-center justify-center bg-[#E8F8F0] rounded-t-xl overflow-hidden relative ${className}`}>
@@ -174,8 +238,8 @@ export function ObjetivoIllustration({ className = "w-full h-36" }: Illustration
  * Mini ícone estilizado para sidebar e cards compactos
  */
 interface ToolMiniIconProps {
-  color: 'blue' | 'green' | 'amber' | 'red';
-  icon: 'calc' | 'chat' | 'doc' | 'trend';
+  color: 'blue' | 'green' | 'amber' | 'red' | 'purple';
+  icon: 'calc' | 'chat' | 'doc' | 'trend' | 'money';
   className?: string;
 }
 
@@ -185,6 +249,7 @@ export function ToolMiniIcon({ color, icon, className = "w-10 h-10" }: ToolMiniI
     green: "bg-emerald-50 text-emerald-600 border-emerald-200",
     amber: "bg-amber-50 text-amber-600 border-amber-200",
     red: "bg-rose-50 text-rose-600 border-rose-200",
+    purple: "bg-purple-50 text-purple-600 border-purple-200",
   };
 
   return (
@@ -198,6 +263,13 @@ export function ToolMiniIcon({ color, icon, className = "w-10 h-10" }: ToolMiniI
           <line x1="8" y1="14" x2="10" y2="14" />
           <line x1="14" y1="14" x2="16" y2="14" />
           <line x1="8" y1="18" x2="16" y2="18" />
+        </svg>
+      )}
+      {icon === 'money' && (
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <rect x="2" y="6" width="20" height="12" rx="2" />
+          <circle cx="12" cy="12" r="3" />
+          <path d="M6 12h.01M18 12h.01" />
         </svg>
       )}
       {icon === 'chat' && (
