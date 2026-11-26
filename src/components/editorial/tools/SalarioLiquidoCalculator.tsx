@@ -1,8 +1,23 @@
 "use client";
 
-import { useState } from "react";
-import { RotateCcw, HelpCircle } from "lucide-react";
-import { ContrachequeMensalMockup, type SalarioLiquidoResult } from "./ContrachequeMensalMockup";
+import React, { useState, useRef } from "react";
+import { Calculator, Copy, Check, Printer, RotateCcw, HelpCircle, ShieldCheck } from "lucide-react";
+
+export interface SalarioLiquidoResult {
+  salarioBruto: number;
+  inss: number;
+  aliquotaEfetivaInss: number;
+  irrf: number;
+  aliquotaEfetivaIrrf: number;
+  valeTransporte: number;
+  outrosDescontos: number;
+  pensaoAlimenticia: number;
+  totalDescontos: number;
+  salarioLiquido: number;
+  depositoFgts: number;
+  dependentes: number;
+  tipoDeducaoIrrf: "simplificado" | "legal" | "isento";
+}
 
 export default function SalarioLiquidoCalculator() {
   const [salarioBruto, setSalarioBruto] = useState<string>("3000");
@@ -11,39 +26,32 @@ export default function SalarioLiquidoCalculator() {
   const [pensao, setPensao] = useState<string>("0");
   const [outrosDescontos, setOutrosDescontos] = useState<string>("0");
 
-  const calcularSalario = (): SalarioLiquidoResult => {
+  const [resultado, setResultado] = useState<SalarioLiquidoResult | null>(null);
+  const [copiado, setCopiado] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  const formatCurrency = (val: number) =>
+    val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+  const calcularSalario = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+
     const bruto = parseFloat(salarioBruto.replace(",", ".")) || 0;
     const pensaoNum = parseFloat(pensao.replace(",", ".")) || 0;
     const outrosNum = parseFloat(outrosDescontos.replace(",", ".")) || 0;
 
-    if (bruto <= 0) {
-      return {
-        salarioBruto: 0,
-        inss: 0,
-        aliquotaEfetivaInss: 0,
-        irrf: 0,
-        aliquotaEfetivaIrrf: 0,
-        valeTransporte: 0,
-        outrosDescontos: 0,
-        pensaoAlimenticia: 0,
-        totalDescontos: 0,
-        salarioLiquido: 0,
-        depositoFgts: 0,
-        dependentes: 0,
-        tipoDeducaoIrrf: "isento",
-      };
-    }
+    if (bruto <= 0) return;
 
     // ─── 1. Cálculo Progressivo do INSS 2026 ───
     let inssTotal = 0;
 
     // Faixa 1: até R$ 1.518,00 -> 7,5%
-    const faixa1 = Math.min(bruto, 1518.00);
+    const faixa1 = Math.min(bruto, 1518.0);
     inssTotal += faixa1 * 0.075;
 
     // Faixa 2: de R$ 1.518,01 até R$ 2.793,88 -> 9%
-    if (bruto > 1518.00) {
-      const faixa2 = Math.min(bruto, 2793.88) - 1518.00;
+    if (bruto > 1518.0) {
+      const faixa2 = Math.min(bruto, 2793.88) - 1518.0;
       inssTotal += faixa2 * 0.09;
     }
 
@@ -59,22 +67,22 @@ export default function SalarioLiquidoCalculator() {
       inssTotal += faixa4 * 0.14;
     }
 
-    // Teto oficial do INSS: R$ 951,63
+    // Teto oficial do INSS 2026: R$ 951,63
     inssTotal = Math.min(inssTotal, 951.63);
     inssTotal = Math.round(inssTotal * 100) / 100;
     const aliquotaEfetivaInss = (inssTotal / bruto) * 100;
 
-    // ─── 2. Cálculo do IRRF 2026 (Escolha da menor alíquota) ───
+    // ─── 2. Cálculo do IRRF 2026 ───
     const deducaoDependentes = dependentes * 189.59;
     const baseTradicional = Math.max(0, bruto - inssTotal - deducaoDependentes - pensaoNum);
-    const baseSimplificada = Math.max(0, bruto - 564.80);
+    const baseSimplificada = Math.max(0, bruto - 564.8);
 
     const calcularTabelaIrrf = (base: number) => {
-      if (base <= 2259.20) return 0;
+      if (base <= 2259.2) return 0;
       if (base <= 2826.65) return base * 0.075 - 169.44;
       if (base <= 3751.05) return base * 0.15 - 381.44;
       if (base <= 4664.68) return base * 0.225 - 662.77;
-      return base * 0.275 - 896.00;
+      return base * 0.275 - 896.0;
     };
 
     const irrfTradicional = Math.max(0, Math.round(calcularTabelaIrrf(baseTradicional) * 100) / 100);
@@ -103,7 +111,7 @@ export default function SalarioLiquidoCalculator() {
     const salarioLiquido = Math.max(0, Math.round((bruto - totalDescontos) * 100) / 100);
     const depositoFgts = Math.round(bruto * 0.08 * 100) / 100;
 
-    return {
+    const res: SalarioLiquidoResult = {
       salarioBruto: bruto,
       inss: inssTotal,
       aliquotaEfetivaInss,
@@ -118,9 +126,14 @@ export default function SalarioLiquidoCalculator() {
       dependentes,
       tipoDeducaoIrrf: tipoDeducao,
     };
-  };
 
-  const resultado = calcularSalario();
+    setResultado(res);
+
+    // Scroll suave até o resultado
+    setTimeout(() => {
+      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  };
 
   const handleLimpar = () => {
     setSalarioBruto("3000");
@@ -128,37 +141,61 @@ export default function SalarioLiquidoCalculator() {
     setDescontarVt(false);
     setPensao("0");
     setOutrosDescontos("0");
+    setResultado(null);
+  };
+
+  const handleCopiar = async () => {
+    if (!resultado) return;
+
+    const texto = [
+      `--- Demonstrativo de Salário Líquido CLT (Applin Carreiras) ---`,
+      `Salário Bruto Contratual: ${formatCurrency(resultado.salarioBruto)}`,
+      `Desconto INSS (Previdência): -${formatCurrency(resultado.inss)} (Alíquota efetiva: ${resultado.aliquotaEfetivaInss.toFixed(1)}%)`,
+      resultado.irrf > 0 ? `Desconto IRRF (Imposto de Renda): -${formatCurrency(resultado.irrf)}` : `IRRF: Isento`,
+      resultado.valeTransporte > 0 ? `Vale-Transporte (6%): -${formatCurrency(resultado.valeTransporte)}` : null,
+      resultado.pensaoAlimenticia > 0 ? `Pensão Alimentícia: -${formatCurrency(resultado.pensaoAlimenticia)}` : null,
+      resultado.outrosDescontos > 0 ? `Outros Descontos: -${formatCurrency(resultado.outrosDescontos)}` : null,
+      `Total de Descontos Legais: -${formatCurrency(resultado.totalDescontos)}`,
+      `SALÁRIO LÍQUIDO NO 5º DIA ÚTIL: ${formatCurrency(resultado.salarioLiquido)}`,
+      `FGTS depositado pela empresa (sem desconto): ${formatCurrency(resultado.depositoFgts)}`,
+      `Simulado gratuitamente em: https://applin.com.br/ferramentas/calculadora-salario-liquido-clt`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    try {
+      await navigator.clipboard.writeText(texto);
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2500);
+    } catch {
+      // Fallback
+    }
+  };
+
+  const handleImprimir = () => {
+    if (typeof window !== "undefined") {
+      window.print();
+    }
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      {/* ─── Coluna Esquerda: Formulário de Preenchimento (6 colunas) ─── */}
-      <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-          <div>
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-950">
-              Dados do Salário e Descontos
-            </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              O holerite demonstrativo é recalculado instantaneamente
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleLimpar}
-            className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Restaurar</span>
-          </button>
-        </div>
-
-        <div className="space-y-4">
+    <div className="space-y-8">
+      {/* ─── 1. Formulário em Grade de 2 Colunas (Padrão InfoMoney / IHC) ─── */}
+      <form onSubmit={calcularSalario} className="space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
           {/* Salário Bruto */}
           <div>
-            <label htmlFor="salarioBruto" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-              Salário Bruto Contratual (R$)
+            <label
+              htmlFor="salarioBruto"
+              className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-slate-900 mb-2"
+            >
+              <span>Salário bruto contratual (R$)</span>
+              <span
+                className="text-slate-400 hover:text-slate-600 cursor-help"
+                title="Valor registrado na sua carteira de trabalho ou holerite antes de qualquer desconto"
+              >
+                <HelpCircle className="w-4 h-4" />
+              </span>
             </label>
             <input
               id="salarioBruto"
@@ -167,71 +204,73 @@ export default function SalarioLiquidoCalculator() {
               value={salarioBruto}
               onChange={(e) => setSalarioBruto(e.target.value)}
               placeholder="Ex: 3000.00"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
+              className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Dependentes */}
-            <div>
-              <label htmlFor="dependentes" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Número de Dependentes
-              </label>
-              <input
-                id="dependentes"
-                type="number"
-                min="0"
-                max="10"
-                value={dependentes}
-                onChange={(e) => setDependentes(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
-              />
-              <span className="text-[10px] text-slate-400 mt-0.5 block">
-                Dedução de R$ 189,59 por dependente
+          {/* Número de Dependentes */}
+          <div>
+            <label
+              htmlFor="dependentes"
+              className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-slate-900 mb-2"
+            >
+              <span>Número de dependentes</span>
+              <span
+                className="text-slate-400 hover:text-slate-600 cursor-help"
+                title="Filhos menores de 21 anos ou cônjuge. Garante dedução de R$ 189,59 por pessoa na base do IRRF"
+              >
+                <HelpCircle className="w-4 h-4" />
               </span>
-            </div>
-
-            {/* Pensão Alimentícia */}
-            <div>
-              <label htmlFor="pensao" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Pensão Alimentícia Judicial (R$)
-              </label>
-              <input
-                id="pensao"
-                type="number"
-                step="0.01"
-                value={pensao}
-                onChange={(e) => setPensao(e.target.value)}
-                placeholder="Ex: 0.00"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
-              />
-            </div>
+            </label>
+            <input
+              id="dependentes"
+              type="number"
+              min="0"
+              max="10"
+              value={dependentes}
+              onChange={(e) => setDependentes(Math.max(0, parseInt(e.target.value, 10) || 0))}
+              className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
+            />
           </div>
 
-          {/* Vale-Transporte Checkbox */}
-          <div className="pt-1">
-            <label className="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-slate-50 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={descontarVt}
-                onChange={(e) => setDescontarVt(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-[#0A2540] focus:ring-[#0A2540]"
-              />
-              <div>
-                <span className="text-xs text-slate-800 font-medium block">
-                  Optante pelo Vale-Transporte (Desconto legal de até 6%)
-                </span>
-                <span className="text-[11px] text-slate-500">
-                  Desconta 6% do salário base conforme Lei 7.418/85
-                </span>
-              </div>
+          {/* Pensão Alimentícia Judicial */}
+          <div>
+            <label
+              htmlFor="pensao"
+              className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-slate-900 mb-2"
+            >
+              <span>Pensão alimentícia judicial (R$)</span>
+              <span
+                className="text-slate-400 hover:text-slate-600 cursor-help"
+                title="Valor de pensão fixado por ordem judicial e descontado diretamente em folha"
+              >
+                <HelpCircle className="w-4 h-4" />
+              </span>
             </label>
+            <input
+              id="pensao"
+              type="number"
+              step="0.01"
+              value={pensao}
+              onChange={(e) => setPensao(e.target.value)}
+              placeholder="Ex: 0.00"
+              className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
+            />
           </div>
 
           {/* Outros Descontos */}
           <div>
-            <label htmlFor="outrosDescontos" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-              Outros Descontos (Convênio, Coparticipação, Vales) (R$)
+            <label
+              htmlFor="outrosDescontos"
+              className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-slate-900 mb-2"
+            >
+              <span>Outros descontos mensais (R$)</span>
+              <span
+                className="text-slate-400 hover:text-slate-600 cursor-help"
+                title="Soma de convênio médico, odontológico, seguro de vida ou vales descontados em folha"
+              >
+                <HelpCircle className="w-4 h-4" />
+              </span>
             </label>
             <input
               id="outrosDescontos"
@@ -240,24 +279,256 @@ export default function SalarioLiquidoCalculator() {
               value={outrosDescontos}
               onChange={(e) => setOutrosDescontos(e.target.value)}
               placeholder="Ex: 80.00"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20"
+              className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
             />
           </div>
 
-          {/* Nota Educativa da CLT */}
-          <div className="bg-purple-50/70 border border-purple-200/80 rounded-xl p-3 text-xs text-purple-900 leading-relaxed flex items-start gap-2">
-            <HelpCircle className="w-4 h-4 text-purple-700 flex-shrink-0 mt-0.5" />
-            <span>
-              <strong>Dica E-E-A-T:</strong> Desde a Reforma da Previdência, o INSS não é descontado em alíquota cheia, mas em <strong>faixas progressivas</strong>. Isso garante que você pague menos imposto nas primeiras faixas do salário.
-            </span>
+          {/* Vale-Transporte Checkbox */}
+          <div className="md:col-span-2 pt-1">
+            <label className="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-50 cursor-pointer transition-colors">
+              <input
+                type="checkbox"
+                checked={descontarVt}
+                onChange={(e) => setDescontarVt(e.target.checked)}
+                className="h-5 w-5 rounded border-slate-300 text-[#0A2540] focus:ring-[#0A2540]"
+              />
+              <div>
+                <span className="text-sm sm:text-base text-slate-800 font-medium block">
+                  Optante pelo Vale-Transporte (Desconto legal de até 6% do salário base)
+                </span>
+                <span className="text-xs sm:text-sm text-slate-500">
+                  Conforme a Lei 7.418/85, o desconto é de até 6% ou o valor real gasto em passagens.
+                </span>
+              </div>
+            </label>
           </div>
         </div>
-      </div>
 
-      {/* ─── Coluna Direita: Mockup do Holerite / Contracheque (6 colunas) ─── */}
-      <div className="lg:col-span-6">
-        <ContrachequeMensalMockup resultado={resultado} />
-      </div>
+        {/* Barra de Ações: Limpar + Botão de Ação Primária */}
+        <div className="pt-2 flex flex-col-reverse sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
+          <button
+            type="button"
+            onClick={handleLimpar}
+            className="flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors py-2 px-3 rounded-lg hover:bg-slate-100 cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" />
+            <span>Limpar valores</span>
+          </button>
+
+          <button
+            type="submit"
+            className="w-full sm:w-auto min-h-[48px] px-8 py-3 rounded-xl bg-[#0A2540] hover:bg-[#13385e] text-white text-base font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+          >
+            <Calculator className="w-5 h-5 text-sky-400" />
+            <span>Calcular salário líquido</span>
+          </button>
+        </div>
+      </form>
+
+      {/* ─── 2. Resultados Revelados Abaixo do Formulário (IHC Revelação Progressiva) ─── */}
+      {resultado && (
+        <div
+          ref={resultRef}
+          className="pt-8 border-t border-slate-200 space-y-6 animate-in fade-in duration-300"
+        >
+          <div className="flex items-center justify-between">
+            <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-950">
+              Demonstrativo de Pagamento (Holerite Mensal)
+            </h3>
+            <span className="text-xs font-semibold px-2.5 py-1 bg-emerald-50 text-emerald-800 rounded-full border border-emerald-200">
+              Exercício CLT 2026
+            </span>
+          </div>
+
+          {/* Card Hero: Salário Líquido no Bolso */}
+          <div className="bg-[#0A2540] text-white rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+            <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <p className="text-xs uppercase tracking-wider text-slate-300 font-semibold mb-1">
+                  Salário Líquido no 5º Dia Útil
+                </p>
+                <p className="text-xs sm:text-sm text-slate-300 max-w-md">
+                  Valor final a ser depositado na sua conta bancária após todos os descontos obrigatórios e legais.
+                </p>
+              </div>
+              <div className="text-left sm:text-right">
+                <span className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-emerald-400">
+                  {formatCurrency(resultado.salarioLiquido)}
+                </span>
+              </div>
+            </div>
+
+            {/* Sub-métricas no Card Hero */}
+            <div className="mt-6 pt-5 border-t border-slate-700/60 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+              <div>
+                <span className="text-slate-400 block">Salário Bruto</span>
+                <span className="text-white font-semibold text-sm">
+                  {formatCurrency(resultado.salarioBruto)}
+                </span>
+              </div>
+              <div>
+                <span className="text-slate-400 block">Total de Descontos</span>
+                <span className="text-rose-300 font-semibold text-sm">
+                  - {formatCurrency(resultado.totalDescontos)}
+                </span>
+              </div>
+              <div>
+                <span className="text-slate-400 block">FGTS Depositado (8%)</span>
+                <span className="text-emerald-300 font-semibold text-sm">
+                  {formatCurrency(resultado.depositoFgts)}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Tabela de Detalhamento das Rubricas */}
+          <div className="border border-slate-200 rounded-2xl overflow-hidden divide-y divide-slate-100 bg-white shadow-2xs">
+            <div className="bg-slate-50 px-5 py-3.5 font-semibold text-xs sm:text-sm text-slate-700 grid grid-cols-12 gap-2">
+              <span className="col-span-6 sm:col-span-7">Descrição da Rubrica</span>
+              <span className="col-span-3 sm:col-span-3 text-right">Proventos</span>
+              <span className="col-span-3 sm:col-span-2 text-right">Descontos</span>
+            </div>
+
+            {/* Salário Base */}
+            <div className="px-5 py-3.5 grid grid-cols-12 gap-2 hover:bg-slate-50/50 text-sm">
+              <div className="col-span-6 sm:col-span-7 font-medium text-slate-900">
+                001 — Salário Base Contratual
+              </div>
+              <div className="col-span-3 sm:col-span-3 text-right font-medium text-slate-900">
+                {formatCurrency(resultado.salarioBruto)}
+              </div>
+              <div className="col-span-3 sm:col-span-2 text-right text-slate-400">-</div>
+            </div>
+
+            {/* INSS Progressivo */}
+            <div className="px-5 py-3.5 grid grid-cols-12 gap-2 hover:bg-slate-50/50 bg-rose-50/20 text-sm">
+              <div className="col-span-6 sm:col-span-7">
+                <span className="font-medium text-slate-900 block">
+                  101 — INSS (Previdência Social)
+                </span>
+                <span className="text-xs text-slate-500">
+                  Alíquota efetiva progressiva: {resultado.aliquotaEfetivaInss.toFixed(1)}% (Faixas da Reforma da Previdência)
+                </span>
+              </div>
+              <div className="col-span-3 sm:col-span-3 text-right text-slate-400">-</div>
+              <div className="col-span-3 sm:col-span-2 text-right font-semibold text-rose-700">
+                - {formatCurrency(resultado.inss)}
+              </div>
+            </div>
+
+            {/* IRRF */}
+            <div className="px-5 py-3.5 grid grid-cols-12 gap-2 hover:bg-slate-50/50 text-sm">
+              <div className="col-span-6 sm:col-span-7">
+                <span className="font-medium text-slate-900 block">
+                  102 — IRRF (Imposto de Renda Retido na Fonte)
+                </span>
+                <span className="text-xs text-slate-500">
+                  {resultado.tipoDeducaoIrrf === "isento"
+                    ? "Faixa de Isenção Legal (R$ 0,00)"
+                    : resultado.tipoDeducaoIrrf === "simplificado"
+                    ? "Dedução Simplificada da Receita aplicada automaticamente"
+                    : `Deduções Legais por dependentes (${resultado.dependentes} dependentes)`}
+                </span>
+              </div>
+              <div className="col-span-3 sm:col-span-3 text-right text-slate-400">-</div>
+              <div className="col-span-3 sm:col-span-2 text-right font-semibold text-rose-700">
+                {resultado.irrf > 0 ? `- ${formatCurrency(resultado.irrf)}` : "R$ 0,00"}
+              </div>
+            </div>
+
+            {/* Vale-Transporte */}
+            {resultado.valeTransporte > 0 && (
+              <div className="px-5 py-3.5 grid grid-cols-12 gap-2 hover:bg-slate-50/50 text-sm">
+                <div className="col-span-6 sm:col-span-7 font-medium text-slate-900">
+                  103 — Vale-Transporte (Limite de 6% do salário base)
+                </div>
+                <div className="col-span-3 sm:col-span-3 text-right text-slate-400">-</div>
+                <div className="col-span-3 sm:col-span-2 text-right font-semibold text-rose-700">
+                  - {formatCurrency(resultado.valeTransporte)}
+                </div>
+              </div>
+            )}
+
+            {/* Pensão Alimentícia */}
+            {resultado.pensaoAlimenticia > 0 && (
+              <div className="px-5 py-3.5 grid grid-cols-12 gap-2 hover:bg-slate-50/50 text-sm">
+                <div className="col-span-6 sm:col-span-7 font-medium text-slate-900">
+                  104 — Pensão Alimentícia Judicial
+                </div>
+                <div className="col-span-3 sm:col-span-3 text-right text-slate-400">-</div>
+                <div className="col-span-3 sm:col-span-2 text-right font-semibold text-rose-700">
+                  - {formatCurrency(resultado.pensaoAlimenticia)}
+                </div>
+              </div>
+            )}
+
+            {/* Outros Descontos */}
+            {resultado.outrosDescontos > 0 && (
+              <div className="px-5 py-3.5 grid grid-cols-12 gap-2 hover:bg-slate-50/50 text-sm">
+                <div className="col-span-6 sm:col-span-7 font-medium text-slate-900">
+                  105 — Outros Descontos (Convênios e Benefícios)
+                </div>
+                <div className="col-span-3 sm:col-span-3 text-right text-slate-400">-</div>
+                <div className="col-span-3 sm:col-span-2 text-right font-semibold text-rose-700">
+                  - {formatCurrency(resultado.outrosDescontos)}
+                </div>
+              </div>
+            )}
+
+            {/* Totais */}
+            <div className="px-5 py-3.5 grid grid-cols-12 gap-2 bg-slate-50 font-bold text-slate-900 text-sm">
+              <span className="col-span-6 sm:col-span-7">Totais da Folha</span>
+              <span className="col-span-3 sm:col-span-3 text-right">
+                {formatCurrency(resultado.salarioBruto)}
+              </span>
+              <span className="col-span-3 sm:col-span-2 text-right text-rose-700">
+                - {formatCurrency(resultado.totalDescontos)}
+              </span>
+            </div>
+          </div>
+
+          {/* Destaque FGTS da Empresa */}
+          <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm">
+            <div>
+              <p className="font-semibold text-emerald-950">
+                FGTS do Mês — Depósito Patronal (8%): {formatCurrency(resultado.depositoFgts)}
+              </p>
+              <p className="text-xs text-emerald-800">
+                O FGTS é custeado integralmente pelo empregador na Caixa Econômica Federal e não é descontado do seu salário.
+              </p>
+            </div>
+          </div>
+
+          {/* Nota Educativa Legal */}
+          <div className="flex items-start gap-2.5 p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
+            <ShieldCheck className="w-4 h-4 text-emerald-700 flex-shrink-0 mt-0.5" />
+            <p>
+              Simulação em conformidade com as tabelas de incidência progressiva do <strong>INSS</strong> e Instrução Normativa da <strong>Receita Federal do Brasil</strong> para o ano-calendário 2026. Convenções sindicais podem determinar descontos adicionais específicos da categoria.
+            </p>
+          </div>
+
+          {/* Botões Grandes na Base (IHC Recomendação #4) */}
+          <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+            <button
+              type="button"
+              onClick={handleCopiar}
+              className="w-full sm:flex-1 min-h-[48px] px-6 py-3 rounded-xl bg-[#0A2540] hover:bg-[#13385e] text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
+            >
+              {copiado ? <Check className="w-5 h-5 text-emerald-400" /> : <Copy className="w-5 h-5" />}
+              <span>{copiado ? "Demonstrativo Copiado!" : "Copiar Demonstrativo"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleImprimir}
+              className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-2xs transition-all cursor-pointer"
+            >
+              <Printer className="w-5 h-5 text-slate-600" />
+              <span>Imprimir / Salvar PDF</span>
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

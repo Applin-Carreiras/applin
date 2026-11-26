@@ -4,6 +4,7 @@ import RescisaoCalculator from "./RescisaoCalculator";
 import SalarioLiquidoCalculator from "./SalarioLiquidoCalculator";
 import WhatsAppMessageGenerator from "./WhatsAppMessageGenerator";
 import ObjetivoCurriculoGenerator from "./ObjetivoCurriculoGenerator";
+import ToolFaqAccordion from "./ToolFaqAccordion";
 import { PhoneWhatsAppMockup } from "./PhoneWhatsAppMockup";
 import { HoleriteRescisaoMockup } from "./HoleriteRescisaoMockup";
 import { ContrachequeMensalMockup } from "./ContrachequeMensalMockup";
@@ -15,32 +16,44 @@ import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 
 describe("Interactive Tool Components & Tactile Mockups", () => {
-  it("renders RescisaoCalculator with live Holerite mockup", () => {
+  it("renders RescisaoCalculator with 2-step form and calculate button", () => {
     const html = renderToStaticMarkup(<RescisaoCalculator />);
-    expect(html).toContain("Demonstrativo Preliminar de Rescisão");
-    expect(html).toContain("Último Salário Bruto");
-    expect(html).toContain("Total Líquido Estimado a Receber");
+    expect(html).toContain("Tipo de rescisão ou demissão");
+    expect(html).toContain("Último salário bruto (R$)");
+    expect(html).toContain("Calcular rescisão");
+    expect(html).toContain("Limpar valores");
   });
 
-  it("renders SalarioLiquidoCalculator with live monthly payroll mockup", () => {
+  it("renders SalarioLiquidoCalculator with 2-step form and calculate button", () => {
     const html = renderToStaticMarkup(<SalarioLiquidoCalculator />);
-    expect(html).toContain("Salário Bruto Contratual");
-    expect(html).toContain("Demonstrativo de Pagamento (Holerite Mensal)");
-    expect(html).toContain("Salário Líquido no 5º Dia Útil");
+    expect(html).toContain("Salário bruto contratual (R$)");
+    expect(html).toContain("Número de dependentes");
+    expect(html).toContain("Calcular salário líquido");
+    expect(html).toContain("Limpar valores");
   });
 
-  it("renders WhatsAppMessageGenerator with Phone Mockup", () => {
+  it("renders WhatsAppMessageGenerator with 2-step form and generate button", () => {
     const html = renderToStaticMarkup(<WhatsAppMessageGenerator />);
-    expect(html).toContain("Copiar Mensagem");
-    expect(html).toContain("Enviar Direto para o WhatsApp");
-    expect(html).toContain("Situação da Candidatura");
+    expect(html).toContain("Situação da candidatura");
+    expect(html).toContain("Seu nome completo");
+    expect(html).toContain("Gerar mensagem profissional");
+    expect(html).toContain("Limpar campos");
   });
 
-  it("renders ObjetivoCurriculoGenerator with A4 Resume Mockup", () => {
+  it("renders ObjetivoCurriculoGenerator with 2-step form and generate button", () => {
     const html = renderToStaticMarkup(<ObjetivoCurriculoGenerator />);
-    expect(html).toContain("Área de Trabalho");
-    expect(html).toContain("Objetivo Profissional");
-    expect(html).toContain("Copiar Frase de Objetivo");
+    expect(html).toContain("Área de trabalho");
+    expect(html).toContain("Momento de carreira");
+    expect(html).toContain("Gerar opções de objetivo");
+    expect(html).toContain("Restaurar padrão");
+  });
+
+  it("renders ToolFaqAccordion with native details and questions for tools", () => {
+    const html = renderToStaticMarkup(
+      <ToolFaqAccordion toolSlug="calculadora-rescisao-clt" />
+    );
+    expect(html).toContain("Dúvidas Frequentes sobre Rescisão Trabalhista");
+    expect(html).toContain("O que é aviso prévio indenizado e trabalhado?");
   });
 
   it("renders PhoneWhatsAppMockup standalone with recruiter name and action buttons", () => {
@@ -87,7 +100,7 @@ describe("Interactive Tool Components & Tactile Mockups", () => {
       inss: 258.82,
       aliquotaEfetivaInss: 8.63,
       irrf: 36.14,
-      aliquotaEfetivaIrrf: 1.20,
+      aliquotaEfetivaIrrf: 1.2,
       valeTransporte: 180,
       outrosDescontos: 50,
       pensaoAlimenticia: 0,
