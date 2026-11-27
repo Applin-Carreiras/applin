@@ -264,12 +264,13 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden md:flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/90 transition-all hover:border-white/40 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              className="hidden md:inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 lg:px-3.5 text-sm font-medium text-white/90 transition-all hover:border-white/40 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
               style={{ color: COLORS.headerText }}
               aria-label="Buscar artigos, guias e tópicos"
               title="Buscar artigos, guias e temas"
             >
-              <Search className="h-5 w-5" aria-hidden="true" />
+              <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="hidden lg:inline">Buscar</span>
             </button>
 
             <Link
@@ -279,17 +280,16 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
               aria-current={normalizedPath.startsWith("/salvos") ? "page" : undefined}
               aria-label="Artigos salvos"
               title="Artigos salvos"
-              className={`relative hidden md:flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
+              className={`relative hidden md:inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border px-3 lg:px-3.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
                 normalizedPath.startsWith("/salvos")
                   ? "border-white/45 bg-white/20 text-white"
                   : "border-white/20 bg-white/10 text-white/90 hover:border-white/40 hover:bg-white/15"
               }`}
               style={{ color: COLORS.headerText }}
             >
-              <Bookmark className="h-5 w-5" aria-hidden="true" />
-              <span className="absolute -right-1 -top-1">
-                <HeaderSavedBadge />
-              </span>
+              <Bookmark className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="hidden lg:inline">Salvos</span>
+              <HeaderSavedBadge />
             </Link>
 
             <UserMenuButton onOpenAuthModal={() => setAuthModalOpen(true)} />

@@ -29,6 +29,11 @@ loadEnv();
 
 const { getArticleFromDynamo, saveArticleToDynamo, isDynamoConfigured } = await import('../src/lib/db/dynamo.ts');
 const { notifyIndexNow } = await import('../src/lib/seo/indexnow.ts');
+const {
+  getArticlePublicPath,
+  getRevalidatePayload,
+  getIndexNowPaths,
+} = await import('./lib/editorial-paths.mjs');
 
 function parseArgs() {
   const args = process.argv.slice(2);
@@ -102,15 +107,16 @@ async function publishViaAwsSdk(slug, reviewerName) {
   // Dispara purga ISR na Vercel
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://applin.com.br').replace(/\/+$/, '');
   const revalSecret = process.env.REVALIDATION_SECRET || 'applin-editorial-revalidate-secret';
+  const articleType = article.type || 'guide';
+  const publicPath = getArticlePublicPath(slug, articleType);
+  const revalidatePayload = getRevalidatePayload(slug, articleType);
+  const indexNowPaths = getIndexNowPaths(slug, articleType);
 
   try {
-    const revalRes = await fetch(`${baseUrl}/api/revalidate?secret=${revalSecret}&path=/blog/${slug}`, {
+    const revalRes = await fetch(`${baseUrl}/api/revalidate?secret=${revalSecret}&path=${encodeURIComponent(publicPath)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        tags: ['blog-feed', `blog-post-${slug}`],
-        path: `/blog/${slug}`,
-      }),
+      body: JSON.stringify(revalidatePayload),
     });
     if (revalRes.ok) {
       console.log(`   🔄 Cache ISR purgado com sucesso na Vercel.`);
@@ -123,7 +129,7 @@ async function publishViaAwsSdk(slug, reviewerName) {
 
   // Notifica IndexNow
   try {
-    const indexNowRes = await notifyIndexNow([`/blog/${slug}`, '/blog']);
+    const indexNowRes = await notifyIndexNow(indexNowPaths);
     if (indexNowRes?.success) {
       console.log(`   🚀 IndexNow notificado (Google/Bing/Yandex).`);
     }
@@ -131,7 +137,7 @@ async function publishViaAwsSdk(slug, reviewerName) {
     console.warn(`   ⚠️  Aviso IndexNow: ${indexErr.message}`);
   }
 
-  return { article };
+  return { article, publicPath };
 }
 
 async function main() {
@@ -148,19 +154,22 @@ async function main() {
   console.log(`👤 Revisor: ${reviewerName}`);
 
   try {
+    let result;
     if (directApi) {
-      await publishViaHttp(slug, reviewerName);
+      result = await publishViaHttp(slug, reviewerName);
     } else {
       try {
-        await publishViaAwsSdk(slug, reviewerName);
+        result = await publishViaAwsSdk(slug, reviewerName);
       } catch (sdkErr) {
         console.warn(`   ⚠️  Falha via SDK direto (${sdkErr.message}), tentando via endpoint BFF...`);
-        await publishViaHttp(slug, reviewerName);
+        result = await publishViaHttp(slug, reviewerName);
       }
     }
 
+    const publishedType = result?.article?.type || 'guide';
+    const publicPath = result?.publicPath || getArticlePublicPath(slug, publishedType);
     console.log(`\n🎉 Artigo publicado com sucesso!`);
-    console.log(`🔗 URL Pública: https://applin.com.br/blog/${slug}`);
+    console.log(`🔗 URL Pública: https://applin.com.br${publicPath}`);
     console.log('');
   } catch (err) {
     console.error('\n❌ Falha na publicação:');

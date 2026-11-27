@@ -13,7 +13,7 @@ O Applin passou por um pivot estratégico definitivo de consolidação como **Po
   - **Zero Botões Comerciais de WhatsApp:** Proibido reintroduzir botões flutuantes ou links de cabeçalho do tipo "Falar no WhatsApp" ou "Contratar pelo WhatsApp". O botão flutuante (`FloatingAction.tsx`) opera exclusivamente como rolagem suave "Voltar ao topo".
   - **Zero Dependências Pesadas de UI:** O portal não utiliza `react-slick`, `slick-carousel` ou `@radix-ui/react-accordion`. Carrosséis usam CSS Tailwind nativo (`overflow-x-auto snap-x`) e FAQs usam `<details>` e `<summary>` HTML nativos (Server Components puros).
   - **Zero Preços em Schema.org:** Proibido reintroduzir nós de `SoftwareApplication` com `AggregateOffer` ou campos de preços. Toda a marcação estruturada reflete entidades editoriais (`WebPage`, `WebSite`, `Organization`, `BlogPosting`, `NewsArticle`).
-  - **Rotas Legadas Aposentadas com 301 Permanente:** `/servicos`, `/servicos/:path*`, `/reembolso`, `/noticias` e `/noticias/:slug*` possuem redirecionamento permanente 301 em `next.config.ts` e `src/lib/seo/redirects.ts`.
+  - **Rotas Legadas Aposentadas com 301 Permanente:** `/servicos`, `/servicos/:path*` e `/reembolso` possuem redirecionamento permanente 301 em `next.config.ts` e `src/lib/seo/redirects.ts`. A editoria de notícias opera no modelo dual: `/noticias` (hub) e `/noticias/<slug>` para `type === "news"`, enquanto guias/artigos permanecem em `/blog/<slug>`.
 
 ## Identidade Visual, Tipografia & Branding (Applin Carreiras 2.0)
 
@@ -86,6 +86,8 @@ Applin operates on a **Serverless Headless CMS** architecture:
   - `applin-authority-distribution`: Master skill e esteira de distribuição externa, autoridade de marca (Authority Stacking), co-citação e GEO (Generative Engine Optimization) em plataformas DR 50-98 (TabNews, Scribd, LinkedIn Pulse, Medium, Jusbrasil, Substack, Quora, Portal Contábeis e Reddit).
   - `applin-video-intelligence`: Arquitetura audiovisual in-article, player facade de alta performance (Zero CLS/Zero JS inicial), integração com YouTube (Applin Lê), SEO semântico Schema.org VideoObject e retenção de leitura (dwell time).
   - `applin-podcast-le`: Master skill de podcast, infraestrutura de Feed RSS proprietário no S3/Cloudflare CDN, Audio SEO (ASO), distribuição multicanal (Spotify, Amazon Music/Alexa, Apple Podcasts), esteira CLI de upload/sync e flywheel editorial com o Blog.
+  - `applin-editorial-tools`: Guia definitivo para criação, SEO técnico, marcação estruturada Schema.org (WebApplication + Wikidata/GEO) e interlinkagem contextual das ferramentas gratuitas do Applin (/ferramentas) ao longo dos artigos do portal.
+  - `applin-adsense-monetization`: Master skill e governança de monetização via Google AdSense, auditoria via AdSense Management API (v2 CLI), engenharia de blocos de anúncios, estabilidade de layout (CLS zero) e estratégias de alto RPM.
 
 ## User Identity, Authentication & Profile Architecture
 

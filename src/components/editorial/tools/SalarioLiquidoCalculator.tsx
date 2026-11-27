@@ -42,64 +42,77 @@ export default function SalarioLiquidoCalculator() {
 
     if (bruto <= 0) return;
 
-    // ─── 1. Cálculo Progressivo do INSS 2026 ───
+    // ─── 1. Cálculo Progressivo do INSS 2026 (Portaria MPS/MF nº 13/2026) ───
     let inssTotal = 0;
 
-    // Faixa 1: até R$ 1.518,00 -> 7,5%
-    const faixa1 = Math.min(bruto, 1518.0);
+    // Faixa 1: até R$ 1.621,00 -> 7,5%
+    const faixa1 = Math.min(bruto, 1621.0);
     inssTotal += faixa1 * 0.075;
 
-    // Faixa 2: de R$ 1.518,01 até R$ 2.793,88 -> 9%
-    if (bruto > 1518.0) {
-      const faixa2 = Math.min(bruto, 2793.88) - 1518.0;
+    // Faixa 2: de R$ 1.621,01 até R$ 2.902,84 -> 9%
+    if (bruto > 1621.0) {
+      const faixa2 = Math.min(bruto, 2902.84) - 1621.0;
       inssTotal += faixa2 * 0.09;
     }
 
-    // Faixa 3: de R$ 2.793,89 até R$ 4.190,83 -> 12%
-    if (bruto > 2793.88) {
-      const faixa3 = Math.min(bruto, 4190.83) - 2793.88;
+    // Faixa 3: de R$ 2.902,85 até R$ 4.354,27 -> 12%
+    if (bruto > 2902.84) {
+      const faixa3 = Math.min(bruto, 4354.27) - 2902.84;
       inssTotal += faixa3 * 0.12;
     }
 
-    // Faixa 4: de R$ 4.190,84 até R$ 8.157,41 -> 14%
-    if (bruto > 4190.83) {
-      const faixa4 = Math.min(bruto, 8157.41) - 4190.83;
+    // Faixa 4: de R$ 4.354,28 até R$ 8.475,55 -> 14%
+    if (bruto > 4354.27) {
+      const faixa4 = Math.min(bruto, 8475.55) - 4354.27;
       inssTotal += faixa4 * 0.14;
     }
 
-    // Teto oficial do INSS 2026: R$ 951,63
-    inssTotal = Math.min(inssTotal, 951.63);
+    // Teto oficial do INSS 2026: R$ 988,09
+    inssTotal = Math.min(inssTotal, 988.09);
     inssTotal = Math.round(inssTotal * 100) / 100;
     const aliquotaEfetivaInss = (inssTotal / bruto) * 100;
 
-    // ─── 2. Cálculo do IRRF 2026 ───
+    // ─── 2. Cálculo do IRRF 2026 (Tabela Progressiva + Lei nº 15.270/2025) ───
     const deducaoDependentes = dependentes * 189.59;
     const baseTradicional = Math.max(0, bruto - inssTotal - deducaoDependentes - pensaoNum);
-    const baseSimplificada = Math.max(0, bruto - 564.8);
+    const baseSimplificada = Math.max(0, bruto - 607.2);
 
     const calcularTabelaIrrf = (base: number) => {
-      if (base <= 2259.2) return 0;
-      if (base <= 2826.65) return base * 0.075 - 169.44;
-      if (base <= 3751.05) return base * 0.15 - 381.44;
-      if (base <= 4664.68) return base * 0.225 - 662.77;
-      return base * 0.275 - 896.0;
+      if (base <= 2428.8) return 0;
+      if (base <= 2826.65) return base * 0.075 - 182.16;
+      if (base <= 3751.05) return base * 0.15 - 394.16;
+      if (base <= 4664.68) return base * 0.225 - 675.49;
+      return base * 0.275 - 908.73;
     };
 
     const irrfTradicional = Math.max(0, Math.round(calcularTabelaIrrf(baseTradicional) * 100) / 100);
     const irrfSimplificado = Math.max(0, Math.round(calcularTabelaIrrf(baseSimplificada) * 100) / 100);
 
-    let irrfFinal = 0;
+    let irrfBase = 0;
     let tipoDeducao: "isento" | "simplificado" | "legal" = "isento";
 
     if (irrfTradicional === 0 && irrfSimplificado === 0) {
-      irrfFinal = 0;
+      irrfBase = 0;
       tipoDeducao = "isento";
     } else if (irrfSimplificado <= irrfTradicional) {
-      irrfFinal = irrfSimplificado;
+      irrfBase = irrfSimplificado;
       tipoDeducao = "simplificado";
     } else {
-      irrfFinal = irrfTradicional;
+      irrfBase = irrfTradicional;
       tipoDeducao = "legal";
+    }
+
+    // Redutor da Lei nº 15.270/2025: isenção até R$ 5.000,00 e redução gradual até R$ 7.350,00
+    let irrfFinal = irrfBase;
+    if (bruto <= 5000.0) {
+      irrfFinal = Math.max(0, Math.round((irrfBase - 312.89) * 100) / 100);
+    } else if (bruto <= 7350.0) {
+      const redutor = Math.max(0, 978.62 - 0.133145 * bruto);
+      irrfFinal = Math.max(0, Math.round((irrfBase - redutor) * 100) / 100);
+    }
+
+    if (irrfFinal === 0) {
+      tipoDeducao = "isento";
     }
 
     const aliquotaEfetivaIrrf = bruto > 0 ? (irrfFinal / bruto) * 100 : 0;

@@ -88,22 +88,26 @@ export default function WhatsAppQuickCopy({ className = "" }: WhatsAppQuickCopyP
         </div>
       </div>
 
-      {/* Ação de Cópia com 1 Clique */}
+      {/* Ação discreta de cópia com 1 Clique */}
       <div className="mt-4 flex items-center justify-between gap-4">
         <button
           type="button"
           onClick={handleCopy}
           aria-label="Copiar mensagem para o WhatsApp"
-          className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-2.5 text-sm sm:text-base font-bold text-white shadow-xs transition-colors hover:bg-emerald-800 active:scale-[0.98]"
+          className={`inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors active:scale-[0.98] ${
+            copied
+              ? "border-emerald-600/40 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/60 dark:text-emerald-300"
+              : "border-zinc-200 bg-white/80 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-700/80 dark:bg-zinc-800/60 dark:text-zinc-300 dark:hover:bg-zinc-800"
+          }`}
         >
           {copied ? (
             <>
-              <Check className="h-4.5 w-4.5" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
               <span>Mensagem Copiada!</span>
             </>
           ) : (
             <>
-              <Copy className="h-4.5 w-4.5" aria-hidden="true" />
+              <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Copiar Mensagem Pronta</span>
             </>
           )}

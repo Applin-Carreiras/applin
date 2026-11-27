@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
+import { getBlogPostUrl } from "@/lib/seo/blog";
 import { isNoindexSlug } from "@/lib/seo/noindex";
 
 describe("blog performance safeguards", () => {
@@ -30,7 +31,7 @@ describe("blog performance safeguards", () => {
     const urls = new Set(entries.map((entry) => entry.url));
     const missing = blogPostsFromRegistry
       .filter((post) => post.status === "published" && !isNoindexSlug(post.slug))
-      .filter((post) => !urls.has(`https://applin.com.br/blog/${post.slug}`));
+      .filter((post) => !urls.has(`https://applin.com.br${getBlogPostUrl(post)}`));
     expect(missing).toEqual([]);
   });
 });

@@ -82,11 +82,19 @@ const {
 } = await import('../src/lib/db/dynamo.ts');
 
 const { DEFAULT_BLUR_DATA_URL } = await import('../src/lib/editorial/media.ts');
+const {
+  normalizeArticleType,
+  getArticlePublicPath,
+  getRevalidatePayload,
+  getIndexNowPaths,
+} = await import('./lib/editorial-paths.mjs');
 
 function parseArgs() {
   const args = process.argv.slice(2);
   let filePath = '';
   let publish = false;
+  let dryRun = false;
+  let forcedType = '';
   let reviewerName = 'Genildo Burgos';
   let changeSummary = 'Criação/atualização via esteira editorial';
 
@@ -94,6 +102,10 @@ function parseArgs() {
     const arg = args[i];
     if (arg === '--publish' || arg === '-p') {
       publish = true;
+    } else if (arg === '--dry-run') {
+      dryRun = true;
+    } else if (arg === '--type' && args[i + 1]) {
+      forcedType = args[++i].trim().toLowerCase();
     } else if (arg === '--reviewer' && args[i + 1]) {
       reviewerName = args[++i];
     } else if (arg === '--summary' && args[i + 1]) {
@@ -103,15 +115,30 @@ function parseArgs() {
     }
   }
 
-  return { filePath, publish, reviewerName, changeSummary };
+  return { filePath, publish, dryRun, forcedType, reviewerName, changeSummary };
 }
 
 function countWords(str) {
   return str ? str.trim().split(/\s+/).filter(Boolean).length : 0;
 }
 
-function validateArticle(data) {
+function extractBlocksPlainText(blocks) {
+  if (!Array.isArray(blocks)) return '';
+  return blocks
+    .map((b) => {
+      if (typeof b.text === 'string') return b.text;
+      if (typeof b.content === 'string') return b.content;
+      if (Array.isArray(b.items)) return b.items.join(' ');
+      if (Array.isArray(b.rows)) return b.rows.map((r) => (Array.isArray(r) ? r.join(' ') : '')).join(' ');
+      return '';
+    })
+    .filter(Boolean)
+    .join(' ');
+}
+
+function validateArticle(data, resolvedType) {
   const errors = [];
+  const warnings = [];
 
   if (!data.slug || typeof data.slug !== 'string') {
     errors.push("Campo 'slug' obrigatório.");
@@ -121,6 +148,10 @@ function validateArticle(data) {
 
   if (!data.title || typeof data.title !== 'string') {
     errors.push("Campo 'title' obrigatório.");
+  }
+
+  if (!['article', 'guide', 'news'].includes(resolvedType)) {
+    errors.push(`Tipo '${resolvedType}' inválido. Tipos permitidos: article, guide, news.`);
   }
 
   if (!data.category || !APPLIN_BLOG_CATEGORIES.includes(data.category)) {
@@ -143,6 +174,32 @@ function validateArticle(data) {
     errors.push(`'heroAnswer' deve ter no mínimo 35 palavras (atual: ${countWords(data.heroAnswer)}).`);
   }
 
+  if (resolvedType === 'news') {
+    const hasOfficialSource =
+      Array.isArray(data.sources) &&
+      data.sources.some(
+        (s) =>
+          s &&
+          typeof (s.title || s.name || s.label) === 'string' &&
+          (s.title || s.name || s.label).trim() &&
+          typeof s.url === 'string' &&
+          s.url.trim(),
+      );
+    if (!hasOfficialSource) {
+      errors.push("Notícias (type: 'news') exigem ao menos 1 fonte oficial em 'sources' ({ title, url }).");
+    }
+
+    const bodyWords = countWords(extractBlocksPlainText(data.contentBlocks));
+    if (bodyWords < 450) {
+      errors.push(`Notícias (type: 'news') devem ter no mínimo 450 palavras no corpo (atual: ${bodyWords}).`);
+    }
+
+    const serializedBlocks = JSON.stringify(data.contentBlocks || []);
+    if (!/\/(blog|ferramentas)\//.test(serializedBlocks)) {
+      warnings.push("Nenhum interlink interno para '/blog/...' ou '/ferramentas/...' detectado em contentBlocks.");
+    }
+  }
+
   // Validação de padrões de IA proibidos
   const fullText = JSON.stringify(data);
   for (const pattern of BANNED_AI_PATTERNS) {
@@ -151,28 +208,22 @@ function validateArticle(data) {
     }
   }
 
-  return errors;
+  return { errors, warnings };
 }
 
 async function main() {
-  const { filePath, publish, reviewerName, changeSummary } = parseArgs();
+  const { filePath, publish, dryRun, forcedType, reviewerName, changeSummary } = parseArgs();
 
   if (!filePath) {
     console.error('❌ Uso incorreto.');
     console.log('Sintaxe:');
-    console.log('  node scripts/editorial-save-article.mjs <arquivo.json> [--publish] [--reviewer "Nome"] [--summary "Resumo"]');
+    console.log('  node scripts/editorial-save-article.mjs <arquivo.json> [--type news|guide|article] [--dry-run] [--publish] [--reviewer "Nome"] [--summary "Resumo"]');
     process.exit(1);
   }
 
   const resolvedPath = path.isAbsolute(filePath) ? filePath : path.resolve(process.cwd(), filePath);
   if (!existsSync(resolvedPath)) {
     console.error(`❌ Arquivo não encontrado: ${resolvedPath}`);
-    process.exit(1);
-  }
-
-  if (!isDynamoConfigured()) {
-    console.error('❌ DynamoDB não configurado no ambiente local.');
-    console.log('Dica: Execute `npx --yes vercel env pull .env.local --yes --environment=production` para sincronizar credenciais.');
     process.exit(1);
   }
 
@@ -185,12 +236,33 @@ async function main() {
     process.exit(1);
   }
 
-  const validationErrors = validateArticle(data);
+  const resolvedType = normalizeArticleType(forcedType || data.type || 'guide');
+  const { errors: validationErrors, warnings: validationWarnings } = validateArticle(data, resolvedType);
+  if (validationWarnings.length > 0) {
+    console.warn('\n⚠️  Avisos editoriais:');
+    for (const warn of validationWarnings) {
+      console.warn(`   - ${warn}`);
+    }
+  }
   if (validationErrors.length > 0) {
     console.error('\n❌ Erros de validação encontrados:');
     for (const err of validationErrors) {
       console.error(`   - ${err}`);
     }
+    process.exit(1);
+  }
+
+  if (dryRun) {
+    const publicPath = getArticlePublicPath(data.slug, resolvedType);
+    console.log(`\n✅ Dry-run aprovado para '${data.slug}' (type: ${resolvedType}).`);
+    console.log(`   Palavras no corpo: ${countWords(extractBlocksPlainText(data.contentBlocks))}`);
+    console.log(`   Rota pública:      https://applin.com.br${publicPath}\n`);
+    process.exit(0);
+  }
+
+  if (!isDynamoConfigured()) {
+    console.error('❌ DynamoDB não configurado no ambiente local.');
+    console.log('Dica: Execute `npx --yes vercel env pull .env.local --yes --environment=production` para sincronizar credenciais.');
     process.exit(1);
   }
 
@@ -213,7 +285,7 @@ async function main() {
     seoTitle: (data.seoTitle || data.title).trim(),
     locale: data.locale || 'pt-BR',
     status: publish ? 'published' : (data.status || 'draft'),
-    type: data.type || 'guide',
+    type: resolvedType,
     category: data.category,
     cluster: data.cluster,
     searchIntent: data.searchIntent || 'practical',
@@ -222,14 +294,19 @@ async function main() {
     description: (data.description || data.title).trim(),
     excerpt: (data.excerpt || data.description || data.title).trim(),
     heroAnswer: (data.heroAnswer || data.excerpt || data.description || '').trim(),
-    readingTime: data.readingTime || '10 min',
+    readingTime: data.readingTime || (resolvedType === 'news' ? '3 min' : '10 min'),
     authorName: data.authorName || 'Genildo Burgos',
     reviewerName: publish ? reviewerName : (data.reviewerName || existing?.reviewerName),
     factDate: data.factDate || now.slice(0, 10),
-    publishedAt: publish ? (existing?.publishedAt || now) : (data.publishedAt || existing?.publishedAt),
+    publishedAt: publish ? (existing?.publishedAt || data.publishedAt || now) : (data.publishedAt || existing?.publishedAt),
     updatedAt: now,
     reviewedAt: publish ? now : (data.reviewedAt || existing?.reviewedAt),
-    tags: Array.isArray(data.tags) && data.tags.length > 0 ? data.tags : [data.cluster, 'carreira', 'curriculo'],
+    tags:
+      Array.isArray(data.tags) && data.tags.length > 0
+        ? data.tags
+        : resolvedType === 'news'
+          ? [data.cluster, 'noticias', 'mercado-de-trabalho']
+          : [data.cluster, 'carreira', 'curriculo'],
     primaryKeyword: data.primaryKeyword || existing?.primaryKeyword || data.title,
     secondaryKeywords: Array.isArray(data.secondaryKeywords)
       ? data.secondaryKeywords
@@ -286,15 +363,15 @@ async function main() {
     console.log(`\n🚀 Disparando purga de cache ISR e IndexNow...`);
     const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://applin.com.br').replace(/\/+$/, '');
     const revalSecret = process.env.REVALIDATION_SECRET || 'applin-editorial-revalidate-secret';
+    const publicPath = getArticlePublicPath(slug, resolvedType);
+    const revalidatePayload = getRevalidatePayload(slug, resolvedType);
+    const indexNowPaths = getIndexNowPaths(slug, resolvedType);
 
     try {
-      const revalRes = await fetch(`${baseUrl}/api/revalidate?secret=${revalSecret}&path=/blog/${slug}`, {
+      const revalRes = await fetch(`${baseUrl}/api/revalidate?secret=${revalSecret}&path=${encodeURIComponent(publicPath)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          tags: ['blog-feed', `blog-post-${slug}`],
-          path: `/blog/${slug}`,
-        }),
+        body: JSON.stringify(revalidatePayload),
       });
       if (revalRes.ok) {
         console.log(`   🔄 Cache ISR purgado com sucesso na Vercel.`);
@@ -303,14 +380,14 @@ async function main() {
 
     try {
       const { notifyIndexNow } = await import('../src/lib/seo/indexnow.ts');
-      const indexNowRes = await notifyIndexNow([`/blog/${slug}`, '/blog']);
+      const indexNowRes = await notifyIndexNow(indexNowPaths);
       if (indexNowRes?.success) {
         console.log(`   📡 IndexNow notificado (Bing/Yandex/Seznam).`);
       }
     } catch {}
 
     console.log(`\n🎉 Artigo publicado com sucesso!`);
-    console.log(`🔗 URL: https://applin.com.br/blog/${slug}\n`);
+    console.log(`🔗 URL: https://applin.com.br${publicPath}\n`);
   } else {
     console.log(`\n📝 Rascunho salvo com sucesso (não publicado).\n`);
   }

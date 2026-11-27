@@ -127,9 +127,9 @@ export const BLOG_LOCALE_HUB_LABELS = {
     copied: "Link copiado",
     authorAbout: "Sobre o autor",
     authorPhotoAlt: "Foto de",
-    authorRole: "Criador do Applin",
+    authorRole: "Editor do Applin Carreiras",
     authorBio:
-      "Criou o Applin para automatizar a otimização de currículos e ajudar candidatos a estruturarem experiências reais com clareza, relevância e compatibilidade com sistemas ATS.",
+      "Editor do Applin Carreiras, dedicado a orientar profissionais sobre sistemas ATS, formatação de currículos e empregabilidade no Brasil.",
     authorLinkedinAria: "LinkedIn de",
     factChecked: "Conteúdo revisado",
     factualReview: "Revisado e atualizado",
@@ -185,6 +185,9 @@ export function getBlogPostUrlByArticleId(
 export function getBlogPostUrl(
   post: Pick<BlogPost, "locale" | "slug"> & Partial<Pick<BlogPost, "type">>,
 ): string {
+  if (post.type === "news") {
+    return `/noticias/${post.slug}`;
+  }
   return `${getBlogHubPath(post.locale)}/${post.slug}`;
 }
 export function getAbsoluteBlogPostUrl(
@@ -195,11 +198,15 @@ export function getAbsoluteBlogPostUrl(
 export function normalizeInternalContentLink(
   href: string,
   locale: BlogLocale = "pt-BR",
-  _posts: readonly BlogPost[] = blogPosts,
+  posts: readonly BlogPost[] = blogPosts,
 ): string {
   if (!href || typeof href !== "string") return href;
   if (href.startsWith("/noticias/")) {
     const slug = href.replace(/^\/noticias\//, "").split(/[?#]/)[0];
+    const targetPost = posts.find((p) => p.locale === locale && p.slug === slug);
+    if (targetPost?.type === "news") {
+      return href;
+    }
     const rest = href.slice(`/noticias/${slug}`.length);
     return `${getBlogHubPath(locale)}/${slug}${rest}`;
   }

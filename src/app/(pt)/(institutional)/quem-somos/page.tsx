@@ -82,7 +82,7 @@ export default function QuemSomos() {
           <section>
             <h2 className="mb-2 text-xl font-semibold text-[var(--editorial-body-text)]">Fundador e Editor Responsável</h2>
             <p>
-              O Applin foi fundado e é editado por <strong>Genildo Burgos</strong>, pesquisador de ergonomia digital, especialista em arquitetura de software e tecnologia de recrutamento (sistemas ATS), e articulista convidado em portais de referência em Recursos Humanos e Carreira, incluindo o portal RH Pra Você (Grupo TopRH). Conheça sua trajetória e artigos na{" "}
+              O Applin Carreiras foi fundado e é editado por <strong>Genildo Burgos</strong>, pesquisador de ergonomia digital, especialista em arquitetura de software e tecnologia de recrutamento (sistemas ATS), com publicações técnicas no TabNews, Medium e Substack. Conheça sua trajetória e artigos na{" "}
               <Link href="/autor/genildo-burgos" className="font-semibold text-primary underline underline-offset-2">
                 página do autor
               </Link>.

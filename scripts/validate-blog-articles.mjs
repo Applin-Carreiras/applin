@@ -224,6 +224,24 @@ function main() {
         totalWarnings++;
       }
 
+      if (type === 'news') {
+        const sources = manifest.sources;
+        const hasValidSource = Array.isArray(sources) && sources.some((s) => (s?.title || s?.name || s?.label) && s?.url);
+        if (!hasValidSource) {
+          console.error(`[ERROR] Notícia publicada '${articleId}' deve possuir ao menos 1 fonte oficial em 'sources' ({ title, url }).`);
+          hasError = true;
+        }
+        if (!manifest.factDate) {
+          console.warn(`[WARNING] Notícia publicada '${articleId}' está sem 'factDate'.`);
+          totalWarnings++;
+        }
+        const rawAst = JSON.stringify(blocks);
+        if (!/\/(blog|ferramentas)\//.test(rawAst)) {
+          console.warn(`[WARNING] Notícia publicada '${articleId}' não contém interlink interno para '/blog/' ou '/ferramentas/'.`);
+          totalWarnings++;
+        }
+      }
+
       for (const pattern of BANNED_AI_PATTERNS) {
         const match = textOnly.match(pattern);
         if (match) {

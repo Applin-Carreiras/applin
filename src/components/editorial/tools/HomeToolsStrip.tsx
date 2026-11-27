@@ -57,22 +57,22 @@ export default function HomeToolsStrip() {
   return (
     <section
       aria-labelledby="home-ferramentas-title"
-      className="my-10 pt-8 border-t border-slate-200"
+      className="my-8 sm:my-12 pt-8 border-t border-slate-200 dark:border-zinc-800"
     >
       <div className="flex items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-6 bg-[#BA2221] rounded-full inline-block" />
+          <span className="w-1.5 h-6 bg-[#BA2221] rounded-full inline-block shrink-0" />
           <h2
             id="home-ferramentas-title"
-            className="font-serif text-xl sm:text-2xl font-bold text-slate-950 tracking-tight"
+            className="font-serif text-xl sm:text-2xl font-bold text-slate-950 dark:text-zinc-50 tracking-tight"
           >
-            Ferramentas gratuitas do Applin
+            Ferramentas gratuitas do Applin Carreiras
           </h2>
         </div>
 
         <Link
           href="/ferramentas"
-          className="inline-flex items-center gap-1 text-sm font-semibold text-[#0A2540] hover:underline shrink-0"
+          className="inline-flex min-h-[44px] items-center gap-1 px-2 text-sm font-semibold text-[#0A2540] dark:text-zinc-200 hover:text-[#BA2221] hover:underline shrink-0"
         >
           <span>Ver todas</span>
           <ChevronRight className="w-4 h-4" />
