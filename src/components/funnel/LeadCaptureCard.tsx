@@ -283,19 +283,19 @@ export default function LeadCaptureCard({
 
   const defaultTitle =
     variant === "quick_alert"
-      ? "Receba novos artigos e avisos de vagas no seu E-mail"
+      ? "Receba novas notícias e guias práticos no seu E-mail"
       : "Baixe Grátis: Modelo de 1 Página para Celular (Word e PDF)";
 
   const defaultDescription =
     variant === "quick_alert"
-      ? "Resumos objetivos e orientações práticas de recolocação profissional direto na sua caixa de entrada. Sem propagandas."
+      ? "Resumos diretos sobre direitos trabalhistas, salários, INSS e carreira direto na sua caixa de entrada. Sem propagandas."
       : "Modelo simples e direto, pronto para preencher no celular e aprovado para vagas operacionais e sistemas ATS no Brasil. Enviamos para seu e-mail.";
 
   return (
     <section
       aria-label={
         variant === "quick_alert"
-          ? "Acompanhe novidades e vagas"
+          ? "Acompanhe notícias e guias do Applin"
           : "Modelo de Currículo de 1 Página para Celular"
       }
       className={`${containerBaseClasses} ${className}`}
@@ -477,8 +477,9 @@ export default function LeadCaptureCard({
               Você já está cadastrado e seja bem-vindo!
             </h2>
             <p className="mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Para enviarmos os modelos e dicas mais adequados ao seu objetivo,
-              responda rapidinho em 10 segundos:
+              {variant === "quick_alert"
+                ? "Para enviarmos os resumos e guias mais úteis para o seu momento, responda rapidinho em 10 segundos:"
+                : "Para enviarmos os modelos e dicas mais adequados ao seu objetivo, responda rapidinho em 10 segundos:"}
             </p>
           </div>
 

@@ -18,7 +18,8 @@ export async function POST(request: NextRequest) {
     }
 
     const email = typeof body.email === "string" ? body.email.trim() : "";
-    if (!email || !email.includes("@")) {
+    const isValidEmail = /^[^\s@;]+@[^\s@;]+\.[^\s@;]{2,}$/.test(email);
+    if (!email || !isValidEmail) {
       return NextResponse.json(
         { message: "O campo e-mail é obrigatório e deve ser válido." },
         { status: 400 }
