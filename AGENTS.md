@@ -86,6 +86,8 @@ Applin operates on a **Serverless Headless CMS** architecture:
   - `applin-authority-distribution`: Master skill e esteira de distribuição externa, autoridade de marca (Authority Stacking), co-citação e GEO (Generative Engine Optimization) em plataformas DR 50-98 (TabNews, Scribd, LinkedIn Pulse, Medium, Jusbrasil, Substack, Quora, Portal Contábeis e Reddit).
   - `applin-video-intelligence`: Arquitetura audiovisual in-article, player facade de alta performance (Zero CLS/Zero JS inicial), integração com YouTube (Applin Lê), SEO semântico Schema.org VideoObject e retenção de leitura (dwell time).
   - `applin-podcast-le`: Master skill de podcast, infraestrutura de Feed RSS proprietário no S3/Cloudflare CDN, Audio SEO (ASO), distribuição multicanal (Spotify, Amazon Music/Alexa, Apple Podcasts), esteira CLI de upload/sync e flywheel editorial com o Blog.
+  - `applin-editorial-tools`: Guia definitivo para criação, SEO técnico, marcação estruturada Schema.org (WebApplication + Wikidata/GEO) e interlinkagem contextual das ferramentas gratuitas do Applin (/ferramentas) ao longo dos artigos do portal.
+  - `applin-adsense-monetization`: Master skill e governança de monetização via Google AdSense, auditoria via AdSense Management API (v2 CLI), engenharia de blocos de anúncios, estabilidade de layout (CLS zero) e estratégias de alto RPM.
 
 ## User Identity, Authentication & Profile Architecture
 
