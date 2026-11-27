@@ -29,7 +29,12 @@ Este guia complementa o [`applin-editorial-pipeline`](../applin-editorial-pipeli
    * Se o prazo de inscrição ou convocação ainda está aberto;
    * Requisitos, cidade/órgão, quantidade de vagas/cargos e onde se inscrever.
 
-### Etapa 2: Redação Factual (Anti-Spam & LGPD)
+### Etapa 2: Engenharia de Título, SEO & Redação Factual (`applin-strategic-titles` + `applin-seo-growth`)
+* **Título & SEO (obrigatório seguir `applin-strategic-titles`):**
+  * **52 a 60 caracteres** (máximo 63, para não truncar no Google News/Discover);
+  * **Palavra-chave/entidade principal à esquerda** (ex.: cidade/órgão ou termo de busca + dado real);
+  * **Zero clickbait:** todo número, prazo ou região no título deve estar comprovado no lide.
+* **Anti-Canibalização (`applin-seo-growth`):** cheque via `gsc:cannibalization_check` se já existe notícia/guia idêntico ranqueando antes de criar novo slug.
 * **Formato objetivo (500 a 1.000 palavras):**
   1. **Lide direto (40–60 palavras):** *o quê, quem, onde, quando e prazo* logo no primeiro parágrafo.
   2. **Serviço prático:** requisitos, documentos necessários e passo a passo oficial de inscrição/consulta.
@@ -44,12 +49,20 @@ npm run blog:search-image -- "<termo brasileiro, ex: atendimento trabalhador bra
 ```
 Suba a foto aprovada com `npm run blog:upload-cover` informando `--photographer`, `--provider` (Agência Brasil / EBC / Wikimedia Commons) e `--source-url`.
 
-### Etapa 4: Flywheel Interno (Notícia → Guia Evergreen / Ferramentas)
-Toda notícia deve conter **1 a 2 links internos contextuais** conectando o leitor à solução prática no portal:
-* Ex.: guia de como enviar currículo por WhatsApp, modelo de currículo 45+/operacional, ou a calculadora de salário líquido CLT.
+### Etapa 4: Flywheel Interno — Matriz de Interlinkagem (Ferramentas + Evergreen)
+Toda notícia deve conter **2 links internos contextuais** (1 ferramenta + 1 guia evergreen do `/blog`), conforme o tema da pauta:
 
-### Etapa 5: Salvar e Publicar como `type: "news"`
-* Garanta que o registro salvo no DynamoDB (`npm run blog:save` / `npm run blog:publish`) tenha **`type: "news"`** e **`locale: "pt-BR"`** para aparecer automaticamente em `/noticias`, `/noticias/[slug]` e `/news-sitemap.xml`.
+| Tema da Notícia | Ferramenta para Linkar | Guia Evergreen `/blog` para Linkar |
+| :--- | :--- | :--- |
+| **Vagas de emprego, salário, CLT** | Calculadora de Salário Líquido CLT | Como enviar currículo por WhatsApp / Currículo 45+ |
+| **Processos seletivos, editais, PSS** | Calculadora de Salário Líquido CLT | Como passar no currículo ATS/Gupy / Modelos de currículo |
+| **MEI, autônomo, trabalho informal** | Ferramentas trabalhistas do portal | Como colocar trabalho autônomo/informal no currículo |
+
+*(Sempre consulte `npm run blog:list` para pegar os slugs exatos publicados antes de inserir os links internos.)*
+
+### Etapa 5: Salvar, Validar (`applin-seo-growth`) e Publicar como `type: "news"`
+* Salve com **`type: "news"`** e **`locale: "pt-BR"`** (`npm run blog:save` / `npm run blog:publish`) para aparecer em `/noticias`, `/noticias/[slug]` e `/news-sitemap.xml`.
+* Rode `npm run blog:validate` antes do deploy/publicação final.
 
 ### Etapa 6: Verificação & Indexação
 * Confirme que a URL aparece em `/noticias` e `/news-sitemap.xml` após o deploy/revalidação e dispare indexação imediata via GSC / IndexNow.
