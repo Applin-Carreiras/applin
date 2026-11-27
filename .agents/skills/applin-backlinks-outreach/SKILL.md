@@ -53,6 +53,8 @@ flowchart TD
 
 O Applin não compra backlinks, não utiliza redes de blogs privadas (PBN) e rejeita qualquer prática de spam automatizado que viole as diretrizes do Google Search Essentials. O sucesso baseia-se em **troca genuína de valor editorial**.
 
+> **Digital PR com Dados Próprios (`applin-data-intelligence`):** Para abordagens de imprensa local e portais regionais, consulte `https://cdn.applin.com.br/dados/manifesto.json` e utilize os estudos com `ranking_local` + gráficos PNG prontos (`charts/*.png`) como isca factual exclusiva para conquistar backlinks editoriais.
+
 ### Pilar 1: Broken Link Building (Links Quebrados 404)
 * **Objetivo:** Encontrar páginas com alta autoridade de domínio (DR > 35) que apontavam para concorrentes que descontinuaram links ou alteraram URLs sem redirecionamento 301.
 * **Concorrentes Rastreados:** `onlinecurriculo.com`, `meucurriculoperfeito.com.br`, `geradordecurriculo.com.br`, `zety.com/br`.

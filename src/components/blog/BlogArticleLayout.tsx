@@ -162,6 +162,7 @@ function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly s
 }
 
 export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs, initialComments }: BlogArticleLayoutProps) {
+  const isNews = post.type === "news";
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);
   const tocItems = customTocItems ?? getBlogArticleToc(post.articleId);
@@ -229,8 +230,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           className="w-full"
         />
 
-        {/* KeyTakeaways: Collapsible Highlights box (Benchmark G1) */}
-        {post.keyTakeaways && post.keyTakeaways.length > 0 && (
+        {/* KeyTakeaways: Collapsible Highlights box (oculto em notícias para leitura enxuta) */}
+        {!isNews && post.keyTakeaways && post.keyTakeaways.length > 0 && (
           <details
             className="group rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 shadow-xs w-full transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
             aria-labelledby="key-takeaways-title"
@@ -260,8 +261,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           </details>
         )}
 
-        {/* Integrated Table of Contents: Collapsible accordion before article prose */}
-        {tocItems && tocItems.length > 0 && (
+        {/* Integrated Table of Contents: Collapsible accordion before article prose (oculto em notícias) */}
+        {!isNews && tocItems && tocItems.length > 0 && (
           <div className="w-full">
             <BlogTableOfContents items={tocItems} collapsible />
           </div>

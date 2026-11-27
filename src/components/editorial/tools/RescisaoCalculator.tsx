@@ -126,8 +126,21 @@ export default function RescisaoCalculator() {
     const totalBruto =
       Math.round((saldoSalario + decimoTerceiroFinal + totalFerias + totalTerco + avisoPrevioValor) * 100) / 100;
 
-    // Dedução de INSS estimada sobre saldo e 13º
-    const inss = Math.round((saldoSalario + decimoTerceiroFinal) * 0.08 * 100) / 100;
+    // Cálculo progressivo oficial do INSS 2026 (em separado sobre saldo de salário e 13º;
+    // aviso prévio indenizado e férias indenizadas são isentos).
+    const calcularInssProgressivo2026 = (base: number) => {
+      if (base <= 0) return 0;
+      let total = Math.min(base, 1621.0) * 0.075;
+      if (base > 1621.0) total += (Math.min(base, 2902.84) - 1621.0) * 0.09;
+      if (base > 2902.84) total += (Math.min(base, 4354.27) - 2902.84) * 0.12;
+      if (base > 4354.27) total += (Math.min(base, 8475.55) - 4354.27) * 0.14;
+      return Math.round(Math.min(total, 988.09) * 100) / 100;
+    };
+
+    const inss =
+      Math.round(
+        (calcularInssProgressivo2026(saldoSalario) + calcularInssProgressivo2026(decimoTerceiroFinal)) * 100
+      ) / 100;
     const totalDescontos = inss;
     const totalLiquido = Math.max(0, Math.round((totalBruto - totalDescontos + multaFgtsValor) * 100) / 100);
 

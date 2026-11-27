@@ -87,8 +87,10 @@ flowchart TD
 
 ---
 
-### Etapa 2: Pesquisa de Concorrentes na SERP (OpenSEO) e Análise de Gaps
-Em vez de depender apenas de busca manual, use o MCP do OpenSEO para extrair o Top 10 da SERP e identificar lacunas dos concorrentes:
+### Etapa 2: Pesquisa de Dados Próprios (CDN), Concorrentes na SERP (OpenSEO) e Análise de Gaps
+Antes de buscar estatísticas genéricas na web, acione a skill **`applin-data-intelligence`** para consultar `https://cdn.applin.com.br/dados/manifesto.json` e verificar se já existem estudos próprios, séries históricas e gráficos PNG prontos na CDN para enriquecer o artigo com dados originais e links oficiais E-E-A-T.
+
+Em seguida, use o MCP do OpenSEO para extrair o Top 10 da SERP e identificar lacunas dos concorrentes:
 
 ```json
 call_mcp_tool(

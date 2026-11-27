@@ -43,4 +43,31 @@ describe("getContextualLinks", () => {
     const result = getContextualLinks(waPost, published);
     expect(result.tool?.slug).toBe("gerador-mensagem-whatsapp");
   });
+
+  it("prioritizes evergreen articles (type !== 'news') when currentPost is news", () => {
+    const newsCandidate = {
+      ...published[0],
+      slug: "outra-noticia-recente",
+      type: "news" as const,
+      cluster: "carreira" as const,
+    };
+    const evergreenCandidate = {
+      ...published[0],
+      slug: "guia-evergreen-carreira",
+      type: "guide" as const,
+      cluster: "carreira" as const,
+    };
+    const currentNews = {
+      ...published[0],
+      slug: "noticia-salario-minimo-2027",
+      type: "news" as const,
+      cluster: "carreira" as const,
+      title: "Novo salário mínimo e impacto no INSS",
+      tags: ["salario-minimo", "inss"],
+    };
+
+    const result = getContextualLinks(currentNews, [newsCandidate, evergreenCandidate]);
+    expect(result.article?.slug).toBe("guia-evergreen-carreira");
+    expect(result.tool?.slug).toBe("calculadora-salario-liquido-clt");
+  });
 });

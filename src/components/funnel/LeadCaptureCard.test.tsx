@@ -86,10 +86,10 @@ describe("LeadCaptureCard", () => {
         />
       );
 
-      expect(html).toContain("Receba novos artigos e avisos de vagas no seu E-mail");
+      expect(html).toContain("Receba novas notícias e guias práticos no seu E-mail");
       expect(html).toContain("Seu melhor e-mail*");
       expect(html).toContain("Quero Acompanhar →");
-      expect(html).toContain('aria-label="Acompanhe novidades e vagas"');
+      expect(html).toContain('aria-label="Acompanhe notícias e guias do Applin"');
 
       expect(html).not.toContain("Baixar no Word");
       expect(html).not.toContain(".docx");

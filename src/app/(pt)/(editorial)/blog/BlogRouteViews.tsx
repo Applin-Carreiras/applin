@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 import BlogBlockRenderer from "@/components/blog/BlogBlockRenderer";
 import ApplinLePlayer from "@/components/blog/ApplinLePlayer";
@@ -41,7 +41,11 @@ const hubMetadata = {
 } as const satisfies Record<BlogLocale, { title: string; description: string; h1: string; intro: string; notFoundTitle: string }>;
 
 export function getBlogArticleStaticParams(locale: BlogLocale) {
-  return getBlogStaticParams(locale, undefined, ["article", "guide", "news"]);
+  return getBlogStaticParams(locale, undefined, ["article", "guide"]);
+}
+
+export function getNewsArticleStaticParams(locale: BlogLocale) {
+  return getBlogStaticParams(locale, undefined, ["news"]);
 }
 export function buildBlogHubMetadata(locale: BlogLocale): Metadata {
   const content = hubMetadata[locale];
@@ -88,7 +92,15 @@ export async function buildBlogArticleRouteMetadata(locale: BlogLocale, slug: st
   return buildBlogArticleMetadata(resolved.post);
 }
 
-export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; slug: BlogPostSlug }) {
+export async function BlogArticleRoute({
+  locale,
+  slug,
+  expectedType = "blog",
+}: {
+  locale: BlogLocale;
+  slug: BlogPostSlug;
+  expectedType?: "blog" | "news";
+}) {
   const [resolved, mostReadSlugs, approvedComments] = await Promise.all([
     resolveArticleBySlug(locale, slug),
     fetchMostReadSlugs(),
@@ -97,6 +109,14 @@ export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; s
 
   if (!resolved || resolved.post.status !== "published") {
     notFound();
+  }
+
+  const isNewsPost = resolved.post.type === "news";
+  if (expectedType === "news" && !isNewsPost) {
+    permanentRedirect(`/blog/${slug}`);
+  }
+  if (expectedType === "blog" && isNewsPost) {
+    permanentRedirect(`/noticias/${slug}`);
   }
 
   const applinLeVideo = getApplinLeVideo(slug);
@@ -111,12 +131,14 @@ export async function BlogArticleRoute({ locale, slug }: { locale: BlogLocale; s
         ) : undefined
       }
       leadCaptureSlot={
-        <LeadCaptureCard
-          variant={resolved.post.type === "news" ? "quick_alert" : "resume_kit"}
-          sourceSlug={slug}
-          sourceCategory={resolved.post.category}
-          layout="compact"
-        />
+        isNewsPost ? undefined : (
+          <LeadCaptureCard
+            variant="resume_kit"
+            sourceSlug={slug}
+            sourceCategory={resolved.post.category}
+            layout="compact"
+          />
+        )
       }
       adSlot={<AdSenseInArticle />}
     />

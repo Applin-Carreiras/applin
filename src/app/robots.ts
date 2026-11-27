@@ -24,6 +24,9 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/checkout/", "/v1/", "/drafts/"],
       },
     ],
-    sitemap: "https://applin.com.br/sitemap.xml",
+    sitemap: [
+      "https://applin.com.br/sitemap.xml",
+      "https://applin.com.br/news-sitemap.xml",
+    ],
   };
 }

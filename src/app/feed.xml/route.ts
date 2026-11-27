@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { Feed } from "feed";
 import { fetchRemoteArticlesList } from "@/lib/editorial/articleService";
-import { getPublishedBlogPosts } from "@/lib/seo/blog";
+import { getBlogPostUrl, getPublishedBlogPosts } from "@/lib/seo/blog";
 
 export const revalidate = 300;
 
@@ -84,7 +84,10 @@ export async function GET(request: Request): Promise<NextResponse> {
         seenSlugs.add(art.slug);
         if (pubDate > latestDate) latestDate = pubDate;
 
-        const articleUrl = `${SITE_URL}/blog/${art.slug}`;
+        const articleUrl =
+          art.type === "news"
+            ? `${SITE_URL}/noticias/${art.slug}`
+            : `${SITE_URL}/blog/${art.slug}`;
         const description = sanitizeDescription(
           art.description || art.excerpt || art.title,
         );
@@ -127,7 +130,7 @@ export async function GET(request: Request): Promise<NextResponse> {
         seenSlugs.add(post.slug);
         if (pubDate > latestDate) latestDate = pubDate;
 
-        const articleUrl = `${SITE_URL}/blog/${post.slug}`;
+        const articleUrl = `${SITE_URL}${getBlogPostUrl(post)}`;
         const description = sanitizeDescription(
           post.excerpt || post.description || post.title,
         );

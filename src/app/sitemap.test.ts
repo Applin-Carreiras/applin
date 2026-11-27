@@ -243,7 +243,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     );
 
     const remoteNews = entries.find(
-      (e) => e.url === "https://applin.com.br/blog/noticia-remota-de-teste"
+      (e) => e.url === "https://applin.com.br/noticias/noticia-remota-de-teste"
     );
     expect(remoteNews).toBeDefined();
     expect("priority" in (remoteNews ?? {})).toBe(false);
