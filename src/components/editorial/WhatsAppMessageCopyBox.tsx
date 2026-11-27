@@ -87,26 +87,26 @@ export default function WhatsAppMessageCopyBox({
         </div>
       </div>
 
-      {/* Botão ergonômico acessível (alvo de toque generoso >= 48px) */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+      {/* Botão discreto de cópia com 1 toque */}
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={handleCopy}
-          className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-6 py-2.5 text-sm sm:text-base font-semibold transition-all duration-200 cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#0A2540] dark:focus-visible:ring-zinc-400 focus-visible:ring-offset-2 ${
+          className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A2540] dark:focus-visible:ring-zinc-400 focus-visible:ring-offset-2 ${
             copied
-              ? "bg-[#0A2540] text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
-              : "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+              ? "border-emerald-600/40 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/60 dark:text-emerald-300"
+              : "border-zinc-200 bg-white/80 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-700/80 dark:bg-zinc-800/60 dark:text-zinc-300 dark:hover:bg-zinc-800"
           }`}
           aria-label={copied ? "Mensagem copiada para o celular" : "Copiar Mensagem para WhatsApp"}
         >
           {copied ? (
             <>
-              <Check className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-300 dark:text-emerald-700" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
               <span>Mensagem Copiada!</span>
             </>
           ) : (
             <>
-              <Copy className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+              <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Copiar Mensagem Pronta</span>
             </>
           )}

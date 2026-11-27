@@ -171,10 +171,10 @@ export function BlogExampleBox({
               ? "Exemplo copiado para a área de transferência"
               : "Copiar exemplo para a área de transferência"
           }
-          className={`inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 sm:px-5 text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A2540] dark:focus-visible:ring-zinc-100 focus-visible:ring-offset-2 disabled:opacity-50 ${
+          className={`inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A2540] dark:focus-visible:ring-zinc-100 focus-visible:ring-offset-2 disabled:opacity-50 ${
             copied
-              ? "bg-emerald-700 text-white shadow-xs"
-              : "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 shadow-xs"
+              ? "border-emerald-600/40 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/60 dark:text-emerald-300"
+              : "border-zinc-200 bg-white/80 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-700/80 dark:bg-zinc-800/60 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
           }`}
         >
           {copied ? (

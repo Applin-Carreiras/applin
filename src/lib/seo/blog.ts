@@ -127,9 +127,9 @@ export const BLOG_LOCALE_HUB_LABELS = {
     copied: "Link copiado",
     authorAbout: "Sobre o autor",
     authorPhotoAlt: "Foto de",
-    authorRole: "Criador do Applin",
+    authorRole: "Editor do Applin Carreiras",
     authorBio:
-      "Criou o Applin para automatizar a otimização de currículos e ajudar candidatos a estruturarem experiências reais com clareza, relevância e compatibilidade com sistemas ATS.",
+      "Editor do Applin Carreiras, dedicado a orientar profissionais sobre sistemas ATS, formatação de currículos e empregabilidade no Brasil.",
     authorLinkedinAria: "LinkedIn de",
     factChecked: "Conteúdo revisado",
     factualReview: "Revisado e atualizado",

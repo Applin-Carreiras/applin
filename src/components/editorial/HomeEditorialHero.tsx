@@ -114,7 +114,7 @@ export default function HomeEditorialHero({
                   <span className="text-[#BA2221] font-bold text-base leading-none pt-0.5" aria-hidden="true">•</span>
                   <Link
                     href={`/blog/${art.slug}`}
-                    className="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#BA2221] dark:hover:text-[#BA2221] transition-colors leading-snug line-clamp-1"
+                    className="py-1 text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#BA2221] dark:hover:text-[#BA2221] transition-colors leading-snug line-clamp-2 sm:line-clamp-1"
                   >
                     {art.title}
                   </Link>

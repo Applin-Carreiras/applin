@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Rss } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useSafeTranslation } from "@/hooks/useSafeTranslation";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
@@ -86,6 +87,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
         { label: "Canal no YouTube", href: "https://www.youtube.com/@ApplinCarreiras", external: true },
         { label: "Amazon Music", href: "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego", external: true },
         { label: "YouTube Music", href: "https://music.youtube.com/@ApplinCarreiras", external: true },
+        { label: "Feed RSS", href: "/feed.xml", external: true },
       ],
     },
     {
@@ -113,6 +115,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
     { icon: LinkedinIcon, href: "https://www.linkedin.com/company/applin-com-br", label: "LinkedIn" },
     { icon: InstagramIcon, href: "https://www.instagram.com/applin.com.br", label: "Instagram" },
     { icon: FacebookIcon, href: "https://www.facebook.com/applin.com.br", label: "Facebook" },
+    { icon: Rss, href: "/feed.xml", label: "Feed RSS do Applin Carreiras" },
   ];
 
   return (
@@ -219,7 +222,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
               {t("footer.rights", { year: new Date().getFullYear() })}
             </p>
 
-            <div className="flex flex-wrap justify-center gap-4 text-xs" style={{ color: COLORS.footerMuted }}>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs" style={{ color: COLORS.footerMuted }}>
               <Link href={termsHref} className="hover:underline hover:text-white">
                 Termos de Uso
               </Link>

@@ -50,7 +50,7 @@ export default function MostRecentArticlesSection({
   locale = "pt-BR",
   articles: customArticles,
   limit = 5,
-  heading = "Mais recentes no Applin",
+  heading = "Mais recentes no Applin Carreiras",
   description = "Acompanhe em ordem cronológica os últimos guias práticos, análises salariais e tutoriais de carreira.",
   showAllLink = false,
   className = "",

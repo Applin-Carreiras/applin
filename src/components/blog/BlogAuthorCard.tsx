@@ -77,14 +77,22 @@ export default function BlogAuthorCard({
               </Link>
             </p>
             {author.jobTitle && (
-              <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300 mt-0.5">
+              <p className="text-sm font-semibold text-[#0A2540] dark:text-zinc-300 mt-0.5">
                 {author.jobTitle}
               </p>
             )}
           </div>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+          <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
             {author.bio || labels.authorBio}
           </p>
+          <div className="mt-3">
+            <Link
+              href={getBlogAuthorUrl(author.name)}
+              className="inline-flex min-h-[36px] items-center text-xs sm:text-sm font-semibold text-[#0A2540] dark:text-zinc-200 hover:text-[#BA2221] dark:hover:text-red-400 hover:underline transition-colors"
+            >
+              Ver todos os guias do editor →
+            </Link>
+          </div>
         </div>
       </div>
     </section>
