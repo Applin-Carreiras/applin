@@ -406,7 +406,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
             loading="lazy"
             placeholder="blur"
             blurDataURL={getBlurPlaceholder(block.blurDataURL)}
-            className="mx-auto h-auto max-w-full rounded-xl border border-border/40 object-cover shadow-sm aspect-[1200/630]"
+            className="mx-auto h-auto w-auto max-w-full rounded-xl border border-border/40 bg-white object-contain shadow-sm"
           />
           {block.caption && (
             <figcaption className="text-center text-sm sm:text-base text-zinc-700 dark:text-zinc-300">
