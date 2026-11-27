@@ -9,6 +9,8 @@ Este skill é a **especificação canônica de engenharia pré-redação** para 
 
 Ele consolida a tese comprovada do Applin: **o sucesso orgânico e a autoridade do portal não dependem da redação avulsa, mas sim do rigor da engenharia prévia ao texto**. Nenhum artigo é redigido ou gerado por agentes a partir de uma "folha em branco" ou de um prompt solto de IA.
 
+> **Alinhamento Editorial 3.0:** Além de guias de currículo, ofícios e abordagem por WhatsApp, os briefings agora cobrem **Mercado & Dados do Brasil (IBGE/Novo Caged/BCB), Negócios & MEI e Direitos & Dinheiro (CLT/INSS/FGTS)** com diálogo sóbrio e conservador (zero hype de startup/Faria Lima). Defina no briefing a autoria (`Applin Editorial` para boletins/notícias ou autor `Person` para análises) e links obrigatórios para `/indicadores/[slug]` e `/ferramentas/[slug]`.
+
 ---
 
 ## 🧭 1. Os Três Pilares da Engenharia Pré-Redação

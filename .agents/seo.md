@@ -19,12 +19,15 @@ Diretrizes obrigatórias de SEO técnico para o portal editorial Applin (`https:
 ## 2. Governança de Rastreamento e Indexação (Robots)
 
 * **Páginas Indexáveis (`robots: { index: true, follow: true }`):**
-  * Home institucional/editorial (`/`)
-  * Home do blog (`/blog`) e hubs temáticos (`/blog/curriculo`, `/blog/carreira`, `/blog/emprego`, `/blog/profissoes`, `/blog/mercado-de-trabalho`)
-  * Artigos e notícias publicados (`/blog/[slug]`)
-  * Páginas de autor (`/autor/[author]`) e sua paginação canônica
+  * Home editorial (`/`)
+  * Editoria de Notícias (`/noticias` e `/noticias/[slug]`, além de `/news-sitemap.xml`)
+  * Central de Indicadores (`/indicadores` e `/indicadores/[slug]`)
+  * Central de Ferramentas (`/ferramentas` e `/ferramentas/[slug]`)
+  * Hub de Podcasts (`/podcasts`)
+  * Artigos e guias publicados (`/blog/[slug]`) e arquivo paginado (`/blog/recentes`)
+  * Páginas de autor (`/autor/[author]`, incluindo `/autor/applin-editorial`) e sua paginação canônica
   * Páginas de tópicos com densidade suficiente (>= 3 artigos publicados)
-  * Páginas institucionais de transparência (`/politica-editorial`, `/politica-de-correcoes`, `/contato-redacao`, `/termos`, `/privacidade`, `/ajuda`)
+  * Páginas institucionais de transparência (`/quem-somos`, `/politica-editorial`, `/politica-de-correcoes`, `/contato-redacao`, `/termos`, `/privacidade`, `/ajuda`)
 * **Páginas com Noindex Permanente (`robots: { index: false, follow: true }`):**
   * Rota de busca interna (`/busca?q=...`) para prevenir conteúdo ralo (thin content) e loops de crawl.
   * Área de artigos salvos (`/salvos`) para proteger o crawl budget e focar o bot em conteúdo editorial público.
@@ -41,11 +44,11 @@ Centralizados em `src/components/seo/StructuredData.tsx`. O Applin opera estrita
    * Grafo canônico com IDs estáveis (`#website` e `#organization`).
    * `SearchAction` apontando para a rota de busca indexável `/busca?q={search_term_string}`.
    * **Entidade no Wikidata:** Conectado ao item oficial **`Q142264642`** (`https://www.wikidata.org/wiki/Q142264642`).
-   * **Distribuição Multicanal (`sameAs`):** Wikidata, YouTube (`@ApplinCarreiras`), YouTube Music, Spotify (*Applin Lê*), Amazon Music Podcast, Instagram, LinkedIn e Facebook.
+   * **Distribuição Multicanal (`sameAs`):** Wikidata, YouTube (`@ApplinCarreiras`), YouTube Music, Spotify (*Applin Lê*), Amazon Music Podcast e LinkedIn (Instagram e Facebook desativados).
    * **Nó `founder` (`Person`):** Conecta o perfil do fundador (`Genildo Burgos`) com suas publicações e perfis externos de autoridade (Medium, Substack, X, Jusbrasil, LinkedIn, GitHub e Grupo TopRH).
-2. **`WebPage` / `CollectionPage`:**
-   * Home e hubs utilizam grafos de entidades editoriais (`WebPage`, `CollectionPage`).
-   * **PROIBIDO:** Nós de `SoftwareApplication` e `AggregateOffer` (descontinuados no pivot editorial).
+2. **`WebPage` / `CollectionPage` / `Dataset` / `WebApplication`:**
+   * Home, `/noticias`, `/indicadores` (`CollectionPage` + `Dataset`), `/podcasts` (`CollectionPage` + `PodcastSeries`/`PodcastEpisode`) e `/ferramentas` (`CollectionPage` + `WebApplication` gratuita, sem `AggregateOffer` comercial).
+   * **PROIBIDO:** Nós de `AggregateOffer`, preços ou checkout.
 3. **`BlogPosting` e `NewsArticle`:**
    * Inclusão de `author` (`Person`), `publisher` (`Organization`), `image` (array de capas WebP CDN), `isAccessibleForFree: true`.
    * **Entity-First Indexing & GEO (`about`):** O nó `about` é resolvido automaticamente pelo motor taxonômico `src/lib/seo/wikidataTaxonomy.ts`, vinculando tags para entidades globais do Wikidata via `sameAs` (ex: Currículo `Q186649`, ATS `Q738983`, CLT `Q4886861`, Porteiro `Q1414436`, CNH `Q1108253`, etc.).
@@ -71,7 +74,8 @@ Centralizados em `src/components/seo/StructuredData.tsx`. O Applin opera estrita
 * **Redirects Permanentes (em `src/lib/seo/redirects.ts` e `next.config.ts`):**
   * `/servicos` e `/servicos/:path*` &rarr; `/` (pivot editorial)
   * `/reembolso` &rarr; `/termos`
-  * `/noticias` e `/noticias/:slug*` &rarr; `/blog` e `/blog/:slug*`
+  * `/blog` &rarr; `/` e `/blog/<hub>` (`/blog/curriculo`, `/blog/carreira`, `/blog/emprego`, `/blog/profissoes`, `/blog/mercado-de-trabalho`) &rarr; `/?categoria=<hub>`
+  * `/noticias` e `/noticias/[slug]` são rotas canônicas ativas (não possuem redirect para `/blog`).
 * **Links Internos e Silos:**
   * No mínimo 5 links internos contextuais em cada artigo apontando para guias correlatos.
   * Ao final dos artigos, a caixa de recomendação temática direciona o leitor para o Hub do respectivo cluster para reter o usuário e circular PageRank.

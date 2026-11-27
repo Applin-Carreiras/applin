@@ -39,6 +39,7 @@ npm run news:publish -- <slug-da-noticia>
 ## 2. Regras de Redação e SEO para Notícias (`type: "news"`)
 
 - **Extensão:** entre **450 e 750 palavras** (mínimo técnico obrigatório: 450 palavras).
+- **Autoria & Tom:** use **`authorName: "Applin Editorial"`** para boletins, editais e notícias factuais do dia; mantenha tom sóbrio, conservador e sem anglicismos, focado no impacto real para trabalhadores 45+, CLT, autônomos e MEI.
 - **Teste do WhatsApp (Valor Prático):** antes de publicar, pergunte *"Se o Google não existisse, alguém mandaria este link para um colega no WhatsApp?"*. Sempre responda ao impacto prático (ex.: *"quanto vou receber?"* com exemplo numérico real, prazos e o que fazer se atrasar).
 - **Estilo:** lead direto respondendo *o quê, quem, quanto, quando e como* logo no primeiro parágrafo. Zero clickbait e zero clichês de IA.
 - **Título SEO (`seoTitle`):** 50–60 caracteres, palavra-chave principal à esquerda.
@@ -51,11 +52,12 @@ npm run news:publish -- <slug-da-noticia>
 
 Toda notícia deve transferir autoridade e reter o leitor conectando-se ao acervo perene:
 - **Mínimo 1 link** para um guia evergreen em `/blog/<slug>` (ex.: `/blog/guia-completo-curriculo-ats`).
-- **Mínimo 1 link** para uma ferramenta gratuita aderente em `/ferramentas/<slug>`:
+- **Mínimo 1 link** para uma ferramenta ou indicador aderente:
   - `/ferramentas/calculadora-salario-liquido-clt` (salário mínimo, INSS, IRRF, holerite)
   - `/ferramentas/calculadora-rescisao-clt` (rescisão, FGTS, aviso prévio)
   - `/ferramentas/gerador-mensagem-whatsapp` (contato com recrutadores/entrevistas)
   - `/ferramentas/gerador-objetivo-curriculo` (currículo e vagas)
+  - `/indicadores` (ou `/indicadores/desemprego`, `/indicadores/salario-minimo`, `/indicadores/caged`, `/indicadores/ipca-12m`, `/indicadores/selic` — dados sincronizados em `https://cdn.applin.com.br/dados/indicadores.json`)
 
 ---
 

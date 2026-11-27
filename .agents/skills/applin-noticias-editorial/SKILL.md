@@ -1,6 +1,6 @@
 ---
 name: applin-noticias-editorial
-description: Pipeline dedicado à editoria de Notícias (/noticias e /noticias/[slug], type="news", /news-sitemap.xml) na branch feat/noticias-editorial-hub. Orquestra descoberta via applin-data-intelligence (CDN), conferência de PDF oficial e LGPD, fotojornalismo real via applin-editorial-images, links E-E-A-T, flywheel para guias do /blog e publicação no DynamoDB.
+description: Pipeline dedicado à editoria de Notícias (/noticias e /noticias/[slug], type="news", /news-sitemap.xml, bloco Tempo Real da Home). Orquestra descoberta via applin-data-intelligence (CDN), conferência de PDF oficial e LGPD, fotojornalismo real via applin-editorial-images, autoria institucional (Applin Editorial), links para /indicadores e /ferramentas e publicação no DynamoDB.
 ---
 
 # Applin Notícias Editorial (`type: "news"` — `/noticias`)
@@ -30,6 +30,9 @@ Este guia complementa o [`applin-editorial-pipeline`](../applin-editorial-pipeli
    * Requisitos, cidade/órgão, quantidade de vagas/cargos e onde se inscrever.
 
 ### Etapa 2: Engenharia de Título, SEO & Redação Factual (`applin-strategic-titles` + `applin-seo-growth`)
+* **Autoria e Tom de Voz (Modelo Sóbrio):**
+  * **Autoria padrão em notícias rápidas e boletins:** use **`authorName: "Applin Editorial"`** (assinatura institucional equivalente à *Equipe InfoMoney*). Reserve autores nominais (`Person`) para análises aprofundadas de carreira ou legislação.
+  * **Tom conservador e prático:** português claro, zero jargão de startup ou anglicismo, foco em segurança jurídica, trabalho honesto, família, CLT/INSS e MEI pé no chão.
 * **Título & SEO (obrigatório seguir `applin-strategic-titles`):**
   * **52 a 60 caracteres** (máximo 63, para não truncar no Google News/Discover);
   * **Palavra-chave/entidade principal à esquerda** (ex.: cidade/órgão ou termo de busca + dado real);
@@ -49,19 +52,21 @@ npm run blog:search-image -- "<termo brasileiro, ex: atendimento trabalhador bra
 ```
 Suba a foto aprovada com `npm run blog:upload-cover` informando `--photographer`, `--provider` (Agência Brasil / EBC / Wikimedia Commons) e `--source-url`.
 
-### Etapa 4: Flywheel Interno — Matriz de Interlinkagem (Ferramentas + Evergreen)
-Toda notícia deve conter **2 links internos contextuais** (1 ferramenta + 1 guia evergreen do `/blog`), conforme o tema da pauta:
+### Etapa 4: Flywheel Interno — Matriz de Interlinkagem (Ferramentas, Indicadores + Evergreen)
+Toda notícia deve conter **2 a 3 links internos contextuais** (ferramenta/indicador + guia evergreen do `/blog`), conforme o tema da pauta:
 
-| Tema da Notícia | Ferramenta para Linkar | Guia Evergreen `/blog` para Linkar |
+| Tema da Notícia | Ferramenta / Indicador para Linkar | Guia Evergreen `/blog` para Linkar |
 | :--- | :--- | :--- |
-| **Vagas de emprego, salário, CLT** | Calculadora de Salário Líquido CLT | Como enviar currículo por WhatsApp / Currículo 45+ |
-| **Processos seletivos, editais, PSS** | Calculadora de Salário Líquido CLT | Como passar no currículo ATS/Gupy / Modelos de currículo |
-| **MEI, autônomo, trabalho informal** | Ferramentas trabalhistas do portal | Como colocar trabalho autônomo/informal no currículo |
+| **Vagas de emprego, salário, CLT** | `/ferramentas/calculadora-salario-liquido-clt` ou `/indicadores/caged` | Como enviar currículo por WhatsApp / Currículo 45+ |
+| **Desemprego (PNAD), inflação, juros** | `/indicadores/desemprego`, `/indicadores/ipca-12m`, `/indicadores/selic` | Guias de transição de carreira e mercado |
+| **Salário mínimo, INSS, 13º, rescisão** | `/indicadores/salario-minimo` e `/ferramentas/calculadora-rescisao-clt` | Guia de cálculo de rescisão trabalhista CLT |
+| **Processos seletivos, editais, PSS** | `/ferramentas/calculadora-salario-liquido-clt` | Como passar no currículo ATS/Gupy / Modelos de currículo |
+| **MEI, autônomo, trabalho informal** | `/ferramentas` ou `/indicadores/selic` | Como colocar trabalho autônomo/informal no currículo |
 
 *(Sempre consulte `npm run blog:list` para pegar os slugs exatos publicados antes de inserir os links internos.)*
 
 ### Etapa 5: Salvar, Validar (`applin-seo-growth`) e Publicar como `type: "news"`
-* Salve com **`type: "news"`** e **`locale: "pt-BR"`** (`npm run blog:save` / `npm run blog:publish`) para aparecer em `/noticias`, `/noticias/[slug]` e `/news-sitemap.xml`.
+* Salve com **`type: "news"`** e **`locale: "pt-BR"`** (`npm run blog:save` / `npm run blog:publish`) para aparecer automaticamente no bloco **`Tempo real` da Home (`/`)**, em `/noticias`, `/noticias/[slug]` e `/news-sitemap.xml`.
 * Rode `npm run blog:validate` antes do deploy/publicação final.
 
 ### Etapa 6: Verificação & Indexação Imediata (Google + Bing/IndexNow)

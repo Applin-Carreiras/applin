@@ -172,26 +172,26 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const contextualTool = getContextualLinks(post, []).tool;
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[1440px] justify-center gap-6 xl:gap-8 px-2 sm:px-4 lg:px-6 my-6 md:my-10">
-      <article className="blog-layout w-full max-w-[720px] min-w-0 px-4 sm:px-6 md:px-8 pb-12 pt-8 md:pb-20 md:pt-14">
+    <div className="relative mx-auto flex w-full max-w-[1440px] justify-center gap-6 xl:gap-8 px-2 sm:px-4 lg:px-6 my-4 md:my-8">
+      <article className="blog-layout w-full max-w-[720px] min-w-0 px-4 sm:px-6 md:px-8 pb-10 pt-4 md:pb-16 md:pt-8">
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
       <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
-      {/* ARTICLE HEADER */}
-      <header className="mt-8 space-y-5 border-b border-zinc-200 dark:border-zinc-800 pb-8">
-        <h1 className="font-heading text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl md:text-5xl leading-tight text-balance">
+      {/* ARTICLE HEADER (Estilo InfoMoney: compacto no mobile e com hierarquia clara Título -> Lide -> Autor/Ações) */}
+      <header className="mt-4 sm:mt-6 space-y-3.5 sm:space-y-4 border-b border-zinc-200 dark:border-zinc-800 pb-5 sm:pb-6">
+        <h1 className="font-heading text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl md:text-[40px] leading-[1.15] text-balance">
           {post.title}
         </h1>
 
-        <p className="w-full text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 md:text-xl font-normal">
+        <p className="w-full text-base sm:text-lg leading-[1.65] text-zinc-700 dark:text-zinc-300 font-normal">
           {post.heroAnswer}
         </p>
 
-        <div className="flex flex-col gap-3.5 border-t border-zinc-200/80 dark:border-zinc-800/80 pt-4">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm sm:text-base font-medium text-zinc-700 dark:text-zinc-300">
+        <div className="flex flex-col gap-3 border-t border-zinc-200/80 dark:border-zinc-800/80 pt-3.5">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
             <Link
               href={getBlogAuthorUrl(authorEntity.name)}
-              className="font-semibold text-zinc-900 dark:text-zinc-100 hover:text-emerald-700 dark:hover:text-emerald-400 hover:underline"
+              className="font-bold text-zinc-900 dark:text-zinc-100 hover:text-[#BA2221] dark:hover:text-red-400 hover:underline"
             >
               {authorEntity.name}
             </Link>
@@ -207,22 +207,22 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             <span aria-hidden="true">·</span>
             <a
               href="#comentarios"
-              className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
+              className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-[#BA2221] dark:hover:text-red-400 transition-colors"
             >
               <MessageSquare className="size-3.5" aria-hidden="true" />
               <span>{initialComments?.length ?? 0} {initialComments?.length === 1 ? "dúvida" : "dúvidas"}</span>
             </a>
           </div>
 
-          {/* Faixa Editorial de Ações Rápidas em Linha Única (Padrão 4 Colunas) */}
-          <div className="pt-1">
+          {/* Faixa Editorial de Ações Rápidas em Linha Única */}
+          <div>
             <BlogShareBar title={post.title} locale={post.locale} postSlug={post.slug} />
           </div>
         </div>
       </header>
 
       {/* SINGLE COLUMN ARTICLE CONTENT */}
-      <div className="mt-8 flex flex-col gap-8 sm:gap-10">
+      <div className={`mt-5 sm:mt-6 flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"}`}>
         {/* Cover Image: Featured prominently below header and heroAnswer */}
         <BlogArticleCover
           media={post.media}
@@ -359,9 +359,11 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             </div>
           )}
 
-          <div className="pt-4">
-            <RelatedBlogPosts currentPost={post} />
-          </div>
+          {!isNews && (
+            <div className="pt-4">
+              <RelatedBlogPosts currentPost={post} />
+            </div>
+          )}
 
           {isSensitive ? (
             <section className="rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 p-6" aria-labelledby="blog-article-support-title">

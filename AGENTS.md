@@ -64,12 +64,16 @@ Applin operates on a **Serverless Headless CMS** architecture:
   - `npm run blog:upload-cover`: Processamento de capa com `sharp` para WebP 16:9 e 1:1, upload para o bucket S3 público (`gb-core-blog-images-public-prod-genildoburgos`) e distribuição via Cloudflare CDN (`https://cdn.applin.com.br`).
   - `npm run blog:publish`: Promoção para `published` no DynamoDB, snapshot de auditoria em `REVISION#slug`, purga On-Demand ISR na Vercel e notificação instantânea ao IndexNow.
   - `npm run seo:reindex`: Despacho em lote para IndexNow e purga On-Demand ISR na Vercel das páginas ativas e sitemap.
+  - `npm run indicators:sync`: Sincroniza séries do Banco Central (PNAD/IBGE, Salário Mínimo, IPCA, Selic) para `dados/indicadores.json` no S3/Cloudflare CDN (também automatizado diariamente via `.github/workflows/sync-indicators.yml`).
   - `npm run docs:generate`: Geração e auditoria automatizada de Whitepapers em PDF vetorial para Document Stacking (Scribd DR 90+) e GEO.
 - `src/lib/editorial/registry.generated.ts` is a build-time and offline fallback snapshot for when DynamoDB or remote APIs are unreachable.
 - Never write SQL migrations or manual JSON files in the frontend repository for editorial publications.
+- **Autoria Híbrida (Padrão Editorial 3.0):**
+  - Use **`Applin Editorial`** (`/autor/applin-editorial`, `Organization`) para notícias rápidas (`/noticias`), boletins IBGE/Caged/BCB e calendários.
+  - Use autores nominais (`Person`, ex.: `Genildo Burgos`, `Marina Vieira`, `Camila Rocha`) para análises aprofundadas, legislação trabalhista (CLT/INSS) e comparações estratégicas.
 - **Entidade Ontológica no Wikidata & SEO Semântico (Entity-First / GEO):**
   - O portal possui identidade verificada no **Wikidata: `Q142264642`** (`https://www.wikidata.org/wiki/Q142264642`).
-  - O Schema canônico `Organization` (`#organization`) declara o Wikidata e a distribuição multicanal oficial (YouTube, YouTube Music, Spotify *Applin Lê*, Amazon Music, Instagram, LinkedIn e Facebook) em `sameAs`.
+  - O Schema canônico `Organization` (`#organization`) declara o Wikidata e a distribuição multicanal ativa (YouTube, YouTube Music, Spotify *Applin Lê*, Amazon Music e LinkedIn) em `sameAs` (Instagram e Facebook foram desativados do portal).
   - O Schema `Person` do fundador (`Genildo Burgos`) conecta no `sameAs` sua autoridade autoral externa (Medium, Substack, X, Jusbrasil, TabNews, LinkedIn, GitHub e Grupo TopRH).
   - O módulo `src/lib/seo/wikidataTaxonomy.ts` resolve automaticamente tags e tópicos dos artigos para nós ontológicos mundiais do Wikidata (`about` com `sameAs`), eliminando ambiguidades conceituais para robôs do Google e LLMs (ChatGPT Search, Perplexity e Gemini).
 - **As Skills Estratégicas do Applin (Consulte em `.agents/skills/`):**
@@ -144,29 +148,33 @@ npm run blog:sync
 ## Editorial directory map (only the relevant paths)
 
 ```text
-src/app/(pt)/(editorial)/        editorial routes (blog, search; /noticias has 301 permanent redirect)
-  blog/page.tsx                  unified blog home with accessible category tabs (ISR, has try/catch fallback)
+src/app/(pt)/(editorial)/        editorial routes (noticias, indicadores, indicadores/[slug], ferramentas, podcasts, busca; /blog redirects 301 to /)
+  blog/[slug]/page.tsx           article pages (ISR + DynamoDB)
+  noticias/page.tsx              news hub (/noticias, /noticias/[slug], /news-sitemap.xml)
+  indicadores/page.tsx           Brazil labor & economic indicators hub + /indicadores/[slug] (CDN-first 24h + BCB SGS)
 src/app/(pt)/(institutional)/    institutional & editorial home routes
-  page.tsx                       editorial home page (Applin — Guias Práticos de Currículo e Emprego)
-  InstitutionalLandingClient.tsx composition of editorial landing sections
-  ajuda/, termos/, privacidade/  legal and help documentation pages
+  page.tsx                       editorial home page (Applin Carreiras — InfoMoney-inspired layout)
+  InstitutionalLandingClient.tsx composition of Hero, IndicatorsPanel, EmAlta+Podcast, ToolsStrip, SpotlightBand & Clusters
+  quem-somos/, ajuda/, termos/, privacidade/  institutional & legal pages
   politica-editorial/            editorial transparency & methodology guidelines
   politica-de-correcoes/         factual correction policy and report channel
   contato-redacao/               editorial newsroom contact channel
-src/app/(pt)/autor/[author]/     author pages (E-E-A-T and pagination)
+src/app/(pt)/autor/[author]/     author pages (Applin Editorial + specialists, E-E-A-T and pagination)
 src/app/(pt)/topico/[topic]/     topic taxonomy pages with density guard
 src/app/api/revalidate/route.ts  on-demand revalidation endpoint
-src/app/sitemap.ts               sitemap generation (Google Images enriched)
+src/app/sitemap.ts               sitemap generation (Google Images enriched + /indicadores + /podcasts)
 src/components/
   blog/BlogBreadcrumb.tsx        visual breadcrumb
-  blog/BlogArticleLayout.tsx     article layout (consolidates Content and Sources)
-  editorial/                     ArticleCard, EditorialClusterSection, HomeEditorialHero,
-                                 MostReadArticlesSection, MostRecentArticlesSection, SearchOverlay, ...
-  seo/StructuredData.tsx         ALL JSON-LD builders (WebSite, WebPage, Organization, Article)
-  layout/RootHeader.tsx          unified editorial header with search and BlogMegaMenu
-  layout/Footer.tsx              editorial footer with categories and transparency note
+  blog/BlogArticleLayout.tsx     article & news layout (compact header + 4 manual AdSense blocks)
+  editorial/                     HomeEditorialHero, HomeIndicatorsPanel, HomeEmAltaPodcastBand,
+                                 EditorialSpotlightBand, IndicatorSparklineChart, EditorialClusterSection, ...
+  seo/StructuredData.tsx         ALL JSON-LD builders (WebSite, WebPage, Dataset, Organization, Article)
+  layout/RootHeader.tsx          3-column centered header + scrolling editorial sub-bar
+  layout/IndicatorsTickerBar.tsx animated labor & economic ticker bar (CDN-first 24h)
+  layout/Footer.tsx              editorial footer (Spotify, YouTube, LinkedIn, RSS)
 src/lib/
   editorial/hubs.ts              BLOG_HUBS, CLUSTER_TO_HUB, getBlogHubForCluster
+  editorial/indicators.ts        fetchWorkerIndicators (CDN -> BCB SGS -> static fallback)
   editorial/hubFaq.ts            hub FAQ data
   editorial/homeData.ts          home/recent aggregation + date parsing
   editorial/articleService.ts    editorial fetch layer (fetchLiveEditorialPosts)
@@ -177,6 +185,7 @@ src/lib/
   seo/wikidataTaxonomy.ts        Wikidata ontology mapping (Entity-First / GEO)
   seo/redirects.ts               permanent 301 redirect map
 scripts/blog-sync.mjs            regenerates the registry
+scripts/sync-indicators-cdn.mjs  syncs BCB SGS indicators to S3/CDN (dados/indicadores.json)
 scripts/validate-blog-articles.mjs blog:validate
 ```
 
