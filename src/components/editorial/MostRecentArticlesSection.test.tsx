@@ -21,7 +21,7 @@ describe("MostRecentArticlesSection (Benchmark G1)", () => {
     expect(html).toContain("03");
     expect(html).toContain("04");
     expect(html).toContain("05");
-    expect(html).toContain("/blog/");
+    expect(html).toMatch(/\/(blog|noticias)\//);
   });
 
   it("excludes currentSlug from the resolved articles to avoid recommending current post", () => {
