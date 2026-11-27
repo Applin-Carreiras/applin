@@ -2885,7 +2885,7 @@ export const BLOG_ARTICLES = [
           "provider": "Wikimedia Commons",
           "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Our_Lady_Flight_into_Egypt_Cathedral,_Florianopolis,_Santa_Catarina,_Brazil.jpg"
         },
-        "description": "Prefeitura de Florianópolis (SC) homologou o resultado final do Processo Seletivo Simplificado Edital nº 016/2026 para a Rede Municipal de Saúde. Veja como consultar.",
+        "description": "Florianópolis (SC) homologou o resultado final do Processo Seletivo Simplificado Edital nº 016/2026 para a Rede Municipal de Saúde. Veja como consultar.",
         "excerpt": "Portaria nº 177/SMS/GAB/2026, publicada no Diário Oficial de Florianópolis em 26/11/2026, oficializa a classificação final do PSS Edital nº 016/2026 na Saúde.",
         "category": "Carreira & Nichos",
         "cluster": "processos-seletivos",
@@ -2909,7 +2909,7 @@ export const BLOG_ARTICLES = [
         ],
         "relatedArticleIds": [],
         "publishedAt": "2026-11-27T14:00:00-03:00",
-        "updatedAt": "2026-11-27T19:39:28.431Z",
+        "updatedAt": "2026-11-27T19:49:34.455Z",
         "readingTime": "3 min",
         "authorName": "Genildo Burgos",
         "heroAnswer": "A Prefeitura de Florianópolis (SC) homologou o resultado final do Processo Seletivo Simplificado Edital nº 016/2026 para contratação temporária na Rede Municipal de Saúde. A Portaria nº 177/SMS/GAB/2026 foi publicada no Diário Oficial nº 4310 em 26 de novembro de 2026, com consulta disponível no portal oficial da prefeitura.",
