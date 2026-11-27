@@ -131,12 +131,14 @@ export async function BlogArticleRoute({
         ) : undefined
       }
       leadCaptureSlot={
-        <LeadCaptureCard
-          variant={resolved.post.type === "news" ? "quick_alert" : "resume_kit"}
-          sourceSlug={slug}
-          sourceCategory={resolved.post.category}
-          layout="compact"
-        />
+        isNewsPost ? undefined : (
+          <LeadCaptureCard
+            variant="resume_kit"
+            sourceSlug={slug}
+            sourceCategory={resolved.post.category}
+            layout="compact"
+          />
+        )
       }
       adSlot={<AdSenseInArticle />}
     />
