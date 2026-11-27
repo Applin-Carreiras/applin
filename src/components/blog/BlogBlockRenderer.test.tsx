@@ -136,6 +136,9 @@ describe("BlogBlockRenderer", () => {
     expect(html).toContain("infografico-ats.webp");
     expect(html).toContain('alt="Infográfico explicativo sobre funcionamento do ATS"');
     expect(html).toContain('loading="lazy"');
+    expect(html).toContain("object-contain");
+    expect(html).not.toContain("aspect-[1200/630]");
+    expect(html).not.toContain("object-cover");
     expect(html).toContain("<figcaption");
     expect(html).toContain("Figura 1: Fluxo de triagem algorítmica de currículos.");
   });

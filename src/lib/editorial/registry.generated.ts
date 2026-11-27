@@ -550,6 +550,76 @@ export const BLOG_ARTICLES = [
     }
   },
   {
+    "articleId": "busca-por-vaga-de-emprego-cresce-16-por-cento-no-brasil",
+    "translations": {
+      "pt-BR": {
+        "slug": "busca-por-vaga-de-emprego-cresce-16-por-cento-no-brasil",
+        "primaryTopicId": "carreira",
+        "status": "published",
+        "title": "Vaga de Emprego: Busca Sobe 16,1% e Goiás Lidera Ranking",
+        "seoTitle": "Vaga de Emprego: Busca Sobe 16,1% e Goiás Lidera Ranking",
+        "type": "news",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Fachada do Palácio do Trabalhador no bairro da Liberdade em São Paulo, símbolo do movimento trabalhista brasileiro",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/busca-por-vaga-de-emprego-cresce-16-por-cento-no-brasil/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/busca-por-vaga-de-emprego-cresce-16-por-cento-no-brasil/cover-square.webp",
+          "photographer": "Dornicke",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_do_Trabalhador_SP_02.jpg"
+        },
+        "description": "Interesse por vaga de emprego no Brasil cresce 16,1% em novembro de 2026. Goiás (100/100) e Santa Catarina (98/100) lideram o ranking nacional.",
+        "excerpt": "O interesse de busca por vaga de emprego subiu 16,1% no Brasil na passagem para novembro de 2026, com Goiás na liderança nacional do Google Trends.",
+        "category": "Carreira & Nichos",
+        "cluster": "carreira",
+        "searchIntent": "informational",
+        "primaryQuestion": "Quais estados mais buscam vaga de emprego no Brasil em novembro de 2026?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "vaga de emprego",
+          "secondaryKeywords": [
+            "vaga de emprego brasil",
+            "ranking de busca por emprego",
+            "mercado de trabalho novembro 2026"
+          ],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [],
+        "publishedAt": "2026-11-27T00:05:00-03:00",
+        "updatedAt": "2026-11-27T03:17:48.575Z",
+        "readingTime": "3 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "A procura por vaga de emprego no Brasil cresceu 16,1% em novembro de 2026, passando do índice 56 para 65 pontos no Google Trends. Goiás lidera o ranking estadual com pontuação máxima (100/100), seguido por Santa Catarina (98) e Mato Grosso (91).",
+        "tags": [
+          "mercado-de-trabalho",
+          "vaga-de-emprego",
+          "emprego",
+          "carreira"
+        ],
+        "sources": [
+          {
+            "isPrimary": true,
+            "publisher": "Google Trends",
+            "title": "Google Trends Brasil — Interesse por vaga de emprego (12 meses)",
+            "url": "https://trends.google.com.br/trends/explore?date=today%2012-m&geo=BR&q=vaga%20de%20emprego"
+          },
+          {
+            "isPrimary": true,
+            "publisher": "IBGE",
+            "title": "IBGE — Divisão Territorial e Estimativas de População",
+            "url": "https://www.ibge.gov.br/estatisticas/sociais/populacao/9103-estimativas-de-populacao.html"
+          }
+        ]
+      }
+    }
+  },
+  {
     "articleId": "career-change-resume",
     "translations": {
       "pt-BR": {
@@ -1378,6 +1448,76 @@ export const BLOG_ARTICLES = [
             "publisher": "Gupy",
             "title": "Termos de Uso e Política de Privacidade para Candidatos",
             "url": "https://www.gupy.io/termos-de-uso"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "articleId": "curitiba-homologa-inscricoes-pss-engenheiro-civil-2026",
+    "translations": {
+      "pt-BR": {
+        "slug": "curitiba-homologa-inscricoes-pss-engenheiro-civil-2026",
+        "primaryTopicId": "processos-seletivos",
+        "status": "published",
+        "title": "Curitiba Homologa Inscritos no PSS de Engenheiro Civil",
+        "seoTitle": "Curitiba Homologa Inscritos no PSS de Engenheiro Civil",
+        "type": "news",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Vista aérea da infraestrutura urbana e eixos viários de Curitiba, no Paraná, onde a prefeitura homologou inscritos de processo seletivo",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/curitiba-homologa-inscricoes-pss-engenheiro-civil-2026/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/curitiba-homologa-inscricoes-pss-engenheiro-civil-2026/cover-square.webp",
+          "photographer": "mariordo59",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Curitiba_Eixos_e_densidade_78_(24160257688).jpg"
+        },
+        "description": "Prefeitura de Curitiba publica no Diário Oficial de 23/11/2026 a homologação das inscrições do PSS de Engenheiro Civil (Edital nº 9/2026).",
+        "excerpt": "A Secretaria Municipal de Gestão de Pessoal de Curitiba publicou a homologação das inscrições do Processo Seletivo Simplificado para Engenheiro Civil (Edital nº 9/2026).",
+        "category": "Carreira & Nichos",
+        "cluster": "processos-seletivos",
+        "searchIntent": "informational",
+        "primaryQuestion": "Onde conferir a homologação das inscrições do PSS de Engenheiro Civil de Curitiba?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "PSS Curitiba Engenheiro Civil",
+          "secondaryKeywords": [
+            "homologação inscrições PSS Curitiba",
+            "Edital Normativo 9 2026 Curitiba",
+            "processo seletivo prefeitura de curitiba"
+          ],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [],
+        "publishedAt": "2026-11-27T00:05:00-03:00",
+        "updatedAt": "2026-11-27T03:18:02.275Z",
+        "readingTime": "3 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "A Prefeitura de Curitiba (PR) publicou no Diário Oficial Eletrônico de 23 de novembro de 2026 a homologação das inscrições do Processo Seletivo Simplificado (PSS) para Engenheiro Civil, regido pelo Edital Normativo nº 9/2026. A lista completa pode ser conferida no anexo oficial.",
+        "tags": [
+          "processos-seletivos",
+          "curitiba",
+          "engenheiro-civil",
+          "diario-oficial"
+        ],
+        "sources": [
+          {
+            "isPrimary": true,
+            "publisher": "Prefeitura Municipal de Curitiba / Querido Diário (CC BY 4.0)",
+            "title": "Diário Oficial Eletrônico de Curitiba Nº 216 — Suplemento Nº 1 (23/11/2026)",
+            "url": "https://data.queridodiario.ok.org.br/4106902/2026-11-23/df4fb940dc103725ea899c02917083964a30bea9.pdf"
+          },
+          {
+            "isPrimary": false,
+            "publisher": "Open Knowledge Brasil",
+            "title": "Querido Diário — Open Knowledge Brasil (CC BY 4.0)",
+            "url": "https://queridodiario.ok.org.br"
           }
         ]
       }
@@ -3083,6 +3223,82 @@ export const BLOG_ARTICLES = [
             "publisher": "Presidência da República (Planalto)",
             "title": "Lei nº 13.639/2018 — Criação do Conselho Federal dos Técnicos Industriais (CFT)",
             "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13639.htm"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "articleId": "modelo-de-curriculo-vs-abrir-mei-interesse-por-estado",
+    "translations": {
+      "pt-BR": {
+        "slug": "modelo-de-curriculo-vs-abrir-mei-interesse-por-estado",
+        "primaryTopicId": "formatacao-legibilidade",
+        "status": "published",
+        "title": "Modelo de Currículo ou MEI: Acre Lidera Busca no Brasil",
+        "seoTitle": "Modelo de Currículo ou MEI: Acre Lidera Busca no Brasil",
+        "type": "news",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Reunião de trabalho sobre relações laborais e estatuto do trabalho em Brasília, com participantes analisando documentos",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/modelo-de-curriculo-vs-abrir-mei-interesse-por-estado/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/modelo-de-curriculo-vs-abrir-mei-interesse-por-estado/cover-square.webp",
+          "photographer": "Senado Federal",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:CDHET_-_Subcomiss%C3%A3o_Tempor%C3%A1ria_do_Estatuto_do_Trabalho_(37376566861).jpg"
+        },
+        "description": "Levantamento de novembro de 2026 compara buscas por modelo de currículo e abertura de MEI. Acre (32/100) e Amapá (29/100) lideram o ranking.",
+        "excerpt": "O interesse por modelo de currículo frente à abertura de MEI cresceu 16,7% em novembro de 2026, com estados do Norte e Nordeste no topo do ranking.",
+        "category": "Formatação & Modelos",
+        "cluster": "formatacao-legibilidade",
+        "searchIntent": "informational",
+        "primaryQuestion": "Onde a busca por modelo de currículo é maior em comparação a abrir MEI?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "modelo de currículo",
+          "secondaryKeywords": [
+            "modelo de curriculo ou mei",
+            "abrir mei ou emprego clt",
+            "curriculo trabalho autonomo"
+          ],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [],
+        "publishedAt": "2026-11-27T00:05:00-03:00",
+        "updatedAt": "2026-11-27T03:17:56.153Z",
+        "readingTime": "3 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "A busca comparativa por modelo de currículo frente a abrir MEI subiu 16,7% em novembro de 2026 no Brasil, passando do índice 6 para 7 pontos. O Acre lidera o interesse proporcional por currículo no país (32/100), seguido por Amapá (29) e Pará (25).",
+        "tags": [
+          "modelo-de-curriculo",
+          "mei",
+          "autonomo",
+          "formatacao-legibilidade"
+        ],
+        "sources": [
+          {
+            "isPrimary": true,
+            "publisher": "Google Trends",
+            "title": "Google Trends Brasil — Modelo de Currículo vs. Abrir MEI (12 meses)",
+            "url": "https://trends.google.com.br/trends/explore?date=today%2012-m&geo=BR&q=modelo%20de%20curriculo,abrir%20mei"
+          },
+          {
+            "isPrimary": true,
+            "publisher": "IBGE",
+            "title": "IBGE — Divisão Territorial e Estimativas de População",
+            "url": "https://www.ibge.gov.br/estatisticas/sociais/populacao/9103-estimativas-de-populacao.html"
+          },
+          {
+            "isPrimary": false,
+            "publisher": "Governo Federal",
+            "title": "Portal do Empreendedor — Formalização MEI (Gov.br)",
+            "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor"
           }
         ]
       }

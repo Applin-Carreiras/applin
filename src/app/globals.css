@@ -439,9 +439,8 @@
 
 /* Blog prose table mobile responsiveness */
 .blog-layout .prose table {
-  display: block;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  display: table;
+  width: 100%;
   white-space: normal;
 }
 
