@@ -64,5 +64,10 @@ Toda notícia deve conter **2 links internos contextuais** (1 ferramenta + 1 gui
 * Salve com **`type: "news"`** e **`locale: "pt-BR"`** (`npm run blog:save` / `npm run blog:publish`) para aparecer em `/noticias`, `/noticias/[slug]` e `/news-sitemap.xml`.
 * Rode `npm run blog:validate` antes do deploy/publicação final.
 
-### Etapa 6: Verificação & Indexação
-* Confirme que a URL aparece em `/noticias` e `/news-sitemap.xml` após o deploy/revalidação e dispare indexação imediata via GSC / IndexNow.
+### Etapa 6: Verificação & Indexação Imediata (Google + Bing/IndexNow)
+Após o `npm run blog:publish` (que já notifica IndexNow e revalida `news-feed` / `sitemap-news`):
+1. **Validar rotas:** confirme HTTP 200 em `https://applin.com.br/noticias/<slug>` e presença do slug em `https://applin.com.br/news-sitemap.xml`.
+2. **Google (GSC MCP):**
+   * Chame `gsc:submit_url` com `"url": "https://applin.com.br/noticias/<slug>"` e `"action": "URL_UPDATED"`.
+   * Garanta que `https://applin.com.br/news-sitemap.xml` esteja submetido via `gsc:submit_sitemap`.
+3. **Bing / IndexNow:** rode `npm run seo:reindex -- --url https://applin.com.br/noticias/<slug>` (ou `npm run seo:reindex` completo para revalidar `/noticias`, `/news-sitemap.xml` e notificar o Bing).
