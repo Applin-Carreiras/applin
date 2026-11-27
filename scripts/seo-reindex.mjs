@@ -41,7 +41,9 @@ export const DEFAULT_LEADER_SLUGS = [
 export const DEFAULT_STRUCTURAL_PATHS = [
   '/',
   '/blog',
+  '/noticias',
   '/sitemap.xml',
+  '/news-sitemap.xml',
 ];
 
 export const DEFAULT_REVALIDATE_TAGS = [
