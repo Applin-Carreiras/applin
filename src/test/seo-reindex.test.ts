@@ -32,7 +32,13 @@ describe("SEO Reindex Protocol (#149)", () => {
   });
 
   it("contains structural paths and default revalidate tags", () => {
-    expect(DEFAULT_STRUCTURAL_PATHS).toEqual(["/", "/blog", "/sitemap.xml"]);
+    expect(DEFAULT_STRUCTURAL_PATHS).toEqual([
+      "/",
+      "/blog",
+      "/noticias",
+      "/sitemap.xml",
+      "/news-sitemap.xml",
+    ]);
     expect(DEFAULT_REVALIDATE_TAGS).toEqual(["blog-feed", "news-feed", "sitemap-news"]);
   });
 
@@ -43,8 +49,10 @@ describe("SEO Reindex Protocol (#149)", () => {
     const result = await runSeoReindex({ dryRun: true });
 
     expect(fetchMock).not.toHaveBeenCalled();
-    expect(result.urls).toHaveLength(10);
+    expect(result.urls).toHaveLength(12);
     expect(result.urls).toContain("https://applin.com.br/sitemap.xml");
+    expect(result.urls).toContain("https://applin.com.br/news-sitemap.xml");
+    expect(result.urls).toContain("https://applin.com.br/noticias");
     expect(result.urls).toContain("https://applin.com.br/blog/curriculo-para-eletricista");
   });
 
