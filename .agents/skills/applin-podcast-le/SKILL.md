@@ -218,13 +218,30 @@ A integração entre o portal de texto e o podcast gera um ciclo virtuoso de aut
 5. **Ganho de Posições na SERP:** O artigo sobe para as primeiras posições orgânicas.
 
 ### 5.2 Catálogo de Podcasts no Código
-O arquivo [`src/lib/editorial/applinLePodcasts.ts`](file:///c:/Users/GenildoBurgosBarros/Desktop/bitbucket/teste/applin/src/lib/editorial/applinLePodcasts.ts) é o catálogo central consumido pelos componentes React (`ApplinLePlayer.tsx` e `StructuredData.tsx`). Todo novo episódio deve ser registrado lá com:
+O arquivo [`src/lib/editorial/applinLePodcasts.ts`](file:///c:/Users/GenildoBurgosBarros/Desktop/bitbucket/teste/applin/src/lib/editorial/applinLePodcasts.ts) é o catálogo central consumido pelos componentes React (`ApplinLePlayer.tsx`, `PodcastHubClient.tsx`, `GlobalPodcastProvider.tsx` e `StructuredData.tsx`). Todo novo episódio deve ser registrado lá com:
 * `slug`: Slug do artigo correspondente no blog.
 * `title`: Título oficial.
 * `audioUrl`: URL direta no S3/CDN (`https://cdn.applin.com.br/podcast/episodes/<slug>.m4a`).
 * `durationLabel`: Duração em minutos (ex: `"6 min"`).
 * `durationIso`: Duração ISO 8601 (ex: `"PT5M45S"`).
 * `audioPersona`: `"Dora Ramos"`.
+
+### 5.3 Hub `/podcasts`, Retenção no Domínio & Faixa Fixa Global
+Para evitar vazamento de tráfego para agregadores externos, o portal centraliza a experiência de áudio no próprio domínio:
+* **Hub `/podcasts` ([podcasts/page.tsx](file:///c:/Users/GenildoBurgosBarros/Desktop/bitbucket/teste/applin/src/app/(pt)/(editorial)/podcasts/page.tsx)):** Segue o padrão visual de `/ferramentas` (Hero `#0A2540` com `StickySectionHero`, player compacto direto da CDN sem `iframe` de terceiros, busca instantânea, grade de 4 colunas com todos os episódios e `ToolsGuidesFeed` abaixo), além de `buildPodcastsHubSchema()` (`CollectionPage` + `PodcastSeries` + `PodcastEpisode`).
+* **Links internos prioritários:** Menu principal (`navigation.ts`), menu mobile (`RootHeader.tsx`), card da Home (`ApplinLeAudioCard.tsx`) e rodapé (`Footer.tsx` — coluna *Canais & Multimídia*) apontam para `/podcasts`. Links externos (Spotify, Amazon Music) ficam como opção secundária dentro do player/submenu.
+* **Faixa Fixa Persistente ([GlobalPodcastProvider.tsx](file:///c:/Users/GenildoBurgosBarros/Desktop/bitbucket/teste/applin/src/components/editorial/GlobalPodcastProvider.tsx)):** Mantém uma única tag `<audio>` ativa no layout `(pt)` entre navegações de rotas, persiste episódio/posição em `localStorage` (`applin_global_podcast_v1`), exibe barra full-width colada ao rodapé com barra de progresso no topo, botão Play/Pause à direita e controle de volume (deslocando o `FloatingAction` automaticamente para cima quando visível).
+
+### 5.4 Métricas & Auditoria de Áudio (PostHog + GA4)
+Toda a reprodução do `<audio>` global dispara métricas unificadas em [`src/lib/analytics/posthog.ts`](file:///c:/Users/GenildoBurgosBarros/Desktop/bitbucket/teste/applin/src/lib/analytics/posthog.ts) (espelhadas simultaneamente para **PostHog** e **Google Analytics 4** via `trackEvent`), com bloqueio automático em `localhost`, `dev.applin.com.br` e `NODE_ENV === 'development'`:
+
+| Evento | Função | Quando Dispara | Propriedades |
+| :--- | :--- | :--- | :--- |
+| `podcast_play` | `trackPodcastPlay()` | 1x por episódio ao iniciar reprodução (`onPlay`) | `episode_slug`, `episode_title`, `episode_number` |
+| `podcast_listen_depth` | `trackPodcastListenDepth()` | 1x por marco atingido: **25%, 50%, 75% e 100%** (`onTimeUpdate` / `onEnded`) | `episode_slug`, `depth_percent`, `episode_title` |
+| `podcast_listen_summary` | `trackPodcastListenSummary()` | Ao pausar (`onPause`), fechar (`dismiss`) ou concluir (`onEnded`), ignorando sessões `< 3s` | `episode_slug`, `listened_seconds`, `total_seconds` |
+
+* **Regra de evolução (v2):** Quando for necessário exibir o ranking *"Top 10 Mais Escutados"* diretamente na UI de `/podcasts`, criar rota leve `POST /api/podcasts/track` (disparada após 30s ou 25% de áudio) incrementando contador atômico no DynamoDB (`PODCAST_STATS#<slug>`) para leitura via ISR.
 
 ---
 

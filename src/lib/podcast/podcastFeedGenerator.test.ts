@@ -68,7 +68,7 @@ describe("podcastFeedGenerator (Universal RSS Feed for Applin Lê)", () => {
     expect(xml).toContain("<itunes:author>Applin Carreiras</itunes:author>");
     expect(xml).toContain("<itunes:owner>");
     expect(xml).toContain("<itunes:name>Applin Carreiras</itunes:name>");
-    expect(xml).toContain("<itunes:email>gnldburgos@gmail.com</itunes:email>");
+    expect(xml).toContain("<itunes:email>redacao@applin.com.br</itunes:email>");
     expect(xml).toContain(
       '<itunes:category text="Business">\n\t\t\t<itunes:category text="Careers"/>\n\t\t</itunes:category>'
     );
@@ -121,6 +121,18 @@ describe("podcastFeedGenerator (Universal RSS Feed for Applin Lê)", () => {
 
     // Valida que os links com UTM usam &amp; no XML
     expect(xml).toContain("utm_source=spotify&amp;utm_medium=podcast");
+  });
+
+  it("orders episodes in reverse-chronological order (newest first) for aggregator crawlers", () => {
+    const xml = generatePodcastRssFeed(APPLIN_LE_FEED_EPISODES);
+    const itemTitles = [...xml.matchAll(/<title><!\[CDATA\[(.*?)\]\]><\/title>/g)]
+      .map((m) => m[1])
+      .filter((title) => title !== "Applin Lê — Carreiras, Currículo e Emprego");
+
+    // O episódio mais recente deve estar no topo (primeiro <item>)
+    expect(itemTitles[0]).toContain("Cuidador de Idosos");
+    // O episódio mais antigo deve estar no fim (último <item>)
+    expect(itemTitles[itemTitles.length - 1]).toContain("Como Mandar Currículo por WhatsApp");
   });
 
   it("ensures UTM parameters in episode links point to applin.com.br with valid campaigns", () => {

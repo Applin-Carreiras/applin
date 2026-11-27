@@ -34,15 +34,19 @@ npm run adsense:audit
 
 ---
 
-## 2. Inventário Canônico de Blocos de Anúncios
+## 2. Inventário Canônico de Blocos de Anúncios (Auto Ads Desativado)
 
-O portal possui unidades oficiais mapeadas no AdSense sob o cliente `AFC` (*AdSense For Content*):
+> [!IMPORTANT]
+> Os **Anúncios Automáticos (Auto Ads)** do AdSense estão **desativados** no portal. Toda a monetização é controlada manualmente pelos **4 blocos oficiais** abaixo em `src/components/blog/AdSenseUnit.tsx`, garantindo zero poluição visual e CLS zero.
 
-| Bloco / Identificador | ID da Unidade | Formato Oficial | Posicionamento Editorial |
+O portal possui 4 unidades oficiais mapeadas no AdSense sob o cliente `AFC` (*AdSense For Content*):
+
+| Bloco / Identificador | ID da Unidade | Componente | Posicionamento Editorial |
 |---|---|---|---|
-| `applin-artigo-topo` | `4005549296` | `DISPLAY` (Responsivo) | Abaixo do cabeçalho do artigo e antes do primeiro `H2` |
-| `applin-artigo-meio` | `8867546047` | `ARTICLE` (In-Article Nativo) | No miolo do artigo (após tabelas ou caixas práticas de exemplos) |
-| `applin-multiplex-rodape` | `6049811016` | `MATCHED_CONTENT` (Multiplex) | No rodapé, imediatamente antes dos artigos relacionados |
+| `applin-artigo-topo` | `4005549296` | `AdSenseDisplay` | Abaixo da capa/índice e antes do início do texto em `BlogArticleLayout.tsx` |
+| `applin-artigo-meio` | `8867546047` | `AdSenseInArticle` | Injetado automaticamente no miolo do artigo via `BlogRouteViews.tsx` &rarr; `BlogBlockRenderer.tsx` |
+| `applin-multiplex-rodape` | `6049811016` | `AdSenseMultiplex` | No rodapé de `BlogArticleLayout.tsx`, após comentários e antes das ferramentas/relacionados |
+| `applin-sidebar-desktop` | `3689832443` | `AdSenseSidebar` | Barra lateral fixa (*sticky*) exclusiva para telas largas (`hidden xl:block`) |
 
 ---
 

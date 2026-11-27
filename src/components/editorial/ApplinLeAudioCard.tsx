@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Play, Pause, Volume2, VolumeX, Headphones, ArrowUpRight } from "lucide-react";
 import { APPLIN_LE_PODCASTS } from "@/lib/editorial/applinLePodcasts";
+import { useGlobalPodcast } from "@/components/editorial/GlobalPodcastProvider";
 
 interface PodcastItem {
   slug: string;
@@ -47,67 +48,100 @@ interface ApplinLeAudioCardProps {
 }
 
 export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardProps) {
+  const globalPodcast = useGlobalPodcast();
   const [activeSlug, setActiveSlug] = useState<string>(EPISODES[0].slug);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
+  const [localPlaying, setLocalPlaying] = useState(false);
+  const [localMuted, setLocalMuted] = useState(false);
+  const [localTime, setLocalTime] = useState(0);
   const [hasStarted, setHasStarted] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const activeEpisode = EPISODES.find((e) => e.slug === activeSlug) || EPISODES[0];
   const otherEpisodes = EPISODES.filter((e) => e.slug !== activeSlug);
 
+  const isGlobalSynced =
+    Boolean(globalPodcast) && globalPodcast?.activeEpisode?.slug === activeEpisode.slug;
+  const isPlaying = isGlobalSynced ? Boolean(globalPodcast?.isPlaying) : localPlaying;
+  const isMuted = globalPodcast ? globalPodcast.isMuted : localMuted;
+  const currentTime = isGlobalSynced ? (globalPodcast?.currentTime ?? 0) : localTime;
+
   const togglePlay = () => {
+    if (globalPodcast) {
+      if (isGlobalSynced) {
+        globalPodcast.togglePlay();
+      } else {
+        globalPodcast.playEpisode(activeEpisode);
+      }
+      return;
+    }
+
     if (!hasStarted) {
       setHasStarted(true);
       setTimeout(() => {
         if (audioRef.current) {
-          audioRef.current.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+          audioRef.current.play().then(() => setLocalPlaying(true)).catch(() => setLocalPlaying(false));
         }
       }, 50);
       return;
     }
     if (!audioRef.current) return;
-    if (isPlaying) {
+    if (localPlaying) {
       audioRef.current.pause();
-      setIsPlaying(false);
+      setLocalPlaying(false);
     } else {
       audioRef.current
         .play()
         .then(() => {
-          setIsPlaying(true);
+          setLocalPlaying(true);
         })
         .catch(() => {
-          setIsPlaying(false);
+          setLocalPlaying(false);
         });
     }
   };
 
   const selectEpisode = (slug: string) => {
+    const target = EPISODES.find((e) => e.slug === slug);
     setActiveSlug(slug);
-    setCurrentTime(0);
+    if (globalPodcast && target) {
+      globalPodcast.playEpisode(target);
+      return;
+    }
+
+    setLocalTime(0);
     setHasStarted(true);
     setTimeout(() => {
       if (audioRef.current) {
-        audioRef.current.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+        audioRef.current.play().then(() => setLocalPlaying(true)).catch(() => setLocalPlaying(false));
       }
     }, 50);
   };
 
   const toggleMute = () => {
+    if (globalPodcast) {
+      globalPodcast.toggleMute();
+      return;
+    }
     if (!audioRef.current) return;
-    audioRef.current.muted = !isMuted;
-    setIsMuted(!isMuted);
+    audioRef.current.muted = !localMuted;
+    setLocalMuted(!localMuted);
   };
 
   const handleTimeUpdate = () => {
     if (!audioRef.current) return;
-    setCurrentTime(audioRef.current.currentTime);
+    setLocalTime(audioRef.current.currentTime);
   };
 
   const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const time = Number(e.target.value);
-    setCurrentTime(time);
+    if (globalPodcast) {
+      if (!isGlobalSynced) {
+        globalPodcast.playEpisode(activeEpisode);
+      }
+      globalPodcast.seekTo(time);
+      return;
+    }
+    setLocalTime(time);
     if (audioRef.current) {
       audioRef.current.currentTime = time;
     }
@@ -183,19 +217,21 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
 
         {/* Player de Áudio com Stream Direto Sob Demanda (Zero Carga Inicial) */}
         <div className="mt-4 pt-3 border-t border-white/10">
-          <audio
-            ref={audioRef}
-            key={activeEpisode.audioUrl}
-            src={hasStarted ? activeEpisode.audioUrl : undefined}
-            onTimeUpdate={handleTimeUpdate}
-            onLoadedMetadata={() => {
-              if (audioRef.current && isPlaying) {
-                audioRef.current.play().catch(() => setIsPlaying(false));
-              }
-            }}
-            onEnded={() => setIsPlaying(false)}
-            preload="none"
-          />
+          {!globalPodcast && (
+            <audio
+              ref={audioRef}
+              key={activeEpisode.audioUrl}
+              src={hasStarted ? activeEpisode.audioUrl : undefined}
+              onTimeUpdate={handleTimeUpdate}
+              onLoadedMetadata={() => {
+                if (audioRef.current && localPlaying) {
+                  audioRef.current.play().catch(() => setLocalPlaying(false));
+                }
+              }}
+              onEnded={() => setLocalPlaying(false)}
+              preload="none"
+            />
+          )}
 
           <div className="flex items-center gap-3">
             {/* Botão Play / Pause */}
@@ -285,15 +321,13 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
 
       {/* Link de Rodapé */}
       <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between">
-        <a
-          href={activeEpisode.spotifyUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/podcasts"
           className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-200 hover:text-white transition-colors"
         >
           <span>Ouvir todos os podcasts</span>
           <ArrowUpRight className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
-        </a>
+        </Link>
         <span className="text-[10px] text-zinc-400 font-medium">Spotify &amp; Amazon</span>
       </div>
     </aside>

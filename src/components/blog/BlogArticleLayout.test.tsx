@@ -56,37 +56,26 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain("Pesquisador de Ergonomia Digital");
   });
 
-  it("renders transparency note with links to editorial, corrections and contact pages", () => {
+  it("omits redundant footer-duplicated boxes (EditorialCorrectionNotice & Nota de transparência) in streamlined article footer", () => {
     const html = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
 
-    expect(html).toContain('href="/politica-editorial"');
-    expect(html).toContain('href="/politica-de-correcoes"');
-    expect(html).toContain('href="/contato-redacao"');
-    expect(html).toContain("Nota de transparência editorial");
+    expect(html).not.toContain("Compromisso com a exatidão dos dados");
+    expect(html).not.toContain("Nota de transparência editorial");
+    expect(html).not.toContain("Quer aprofundar seus conhecimentos em");
+    // Mantém RelatedBlogPosts único nos guias
+    expect(html).not.toContain('id="most-read-heading"');
   });
 
-  it("renders EditorialCorrectionNotice with feedback channel to newsroom below author card", () => {
+  it("omits redundant hub recommendation CTA on normal career and resume articles", () => {
     const html = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
 
-    expect(html).toContain('aria-label="Aviso de correção e atualização editorial"');
-    expect(html).toContain("Compromisso com a exatidão dos dados");
-    expect(html).toContain("Avise a redação do Applin");
-    expect(html.indexOf("Applin Editorial")).toBeLessThan(
-      html.indexOf("Compromisso com a exatidão dos dados")
-    );
-  });
-
-  it("renders editorial hub recommendation CTA for normal career and resume articles", () => {
-    const html = renderToStaticMarkup(
-      <BlogArticleLayout post={basePost} Content={DummyContent} />
-    );
-
-    expect(html).toContain('id="blog-article-cta-title"');
-    expect(html).toContain('href="/?categoria=curriculo"');
+    expect(html).not.toContain('id="blog-article-cta-title"');
+    expect(html).not.toContain('id="blog-article-support-title"');
+    expect(html).toContain('id="bottom-share-heading"');
   });
 
   it("renders contextual support card instead of commercial CTA for sensitive mental health or harassment articles", () => {
@@ -108,7 +97,12 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).not.toContain('id="blog-article-cta-title"');
   });
 
-  it("renders Content in the reading body before MostReadArticlesSection and editorial transparency note", () => {
+  it("renders Content in the reading body before Últimas notícias on news posts", () => {
+    const newsPost = {
+      ...basePost,
+      type: "news" as const,
+      slug: "noticia-mercado-trabalho-2026" as BlogPostSlug,
+    };
     const ContentWithLead = () => (
       <div>
         <p>Introdução do artigo</p>
@@ -116,16 +110,15 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
       </div>
     );
     const html = renderToStaticMarkup(
-      <BlogArticleLayout post={basePost} Content={ContentWithLead} />
+      <BlogArticleLayout post={newsPost} Content={ContentWithLead} />
     );
 
     expect(html).toContain("LeadCaptureCard no Miolo");
     expect(html.indexOf("LeadCaptureCard no Miolo")).toBeLessThan(
-      html.indexOf('id="most-read-heading"')
+      html.indexOf('id="most-recent-heading"')
     );
-    expect(html.indexOf("LeadCaptureCard no Miolo")).toBeLessThan(
-      html.indexOf("Nota de transparência editorial")
-    );
+    expect(html).toContain("Últimas notícias");
+    expect(html).not.toContain("Nota de transparência editorial");
   });
 
   it("does not render redundant LeadCaptureCard at the bottom of BlogArticleLayout", () => {
@@ -148,28 +141,40 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain("Ver todas as ferramentas gratuitas");
   });
 
-  it("renders MostReadArticlesSection ranking before the editorial transparency note without current post", () => {
+  it("renders Últimas notícias ranking with /noticias link on news posts", () => {
+    const newsPost = {
+      ...basePost,
+      type: "news" as const,
+      title: "Caged aponta recorde de contratações no primeiro trimestre",
+      slug: "recorde-contratacoes-primeiro-trimestre" as BlogPostSlug,
+    };
+
     const html = renderToStaticMarkup(
-      <BlogArticleLayout post={basePost} Content={DummyContent} />
+      <BlogArticleLayout post={newsPost} Content={DummyContent} />
     );
 
-    expect(html).toContain('id="most-read-heading"');
-    expect(html).toContain("Mais lidos no Applin");
+    expect(html).toContain('id="most-recent-heading"');
+    expect(html).toContain("Últimas notícias");
+    expect(html).toContain('href="/noticias"');
+    expect(html).toContain("Ver todas as notícias");
     expect(html).toContain("01");
-
-    expect(html.indexOf('id="most-read-heading"')).toBeLessThan(
-      html.indexOf("Nota de transparência editorial")
-    );
   });
 
-  it("does not render MostRecentArticlesSection after MostReadArticlesSection in article footer to keep recirculation lean", () => {
+  it("renders Últimas notícias on news posts while avoiding MostReadArticlesSection duplication", () => {
+    const newsPost = {
+      ...basePost,
+      type: "news" as const,
+      title: "Caged aponta recorde de contratações no primeiro trimestre",
+      slug: "recorde-contratacoes-primeiro-trimestre" as BlogPostSlug,
+    };
+
     const html = renderToStaticMarkup(
-      <BlogArticleLayout post={basePost} Content={DummyContent} />
+      <BlogArticleLayout post={newsPost} Content={DummyContent} />
     );
 
-    expect(html).not.toContain('id="most-recent-heading"');
-    expect(html).not.toContain("Mais recentes no Applin");
-    expect(html).toContain('id="most-read-heading"');
+    expect(html).toContain('id="most-recent-heading"');
+    expect(html).toContain("Últimas notícias");
+    expect(html).not.toContain('id="most-read-heading"');
   });
 
   it("renders single-column layout without sidebar grid (Issue #138)", () => {

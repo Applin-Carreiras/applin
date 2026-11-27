@@ -57,7 +57,7 @@ export const DEFAULT_APPLIN_LE_CHANNEL: PodcastChannelMetadata = {
   feedUrl: "https://cdn.applin.com.br/podcast/feed.xml",
   author: "Applin Carreiras",
   ownerName: "Applin Carreiras",
-  ownerEmail: "gnldburgos@gmail.com",
+  ownerEmail: "redacao@applin.com.br",
   language: "pt-br",
   copyright: "Applin Carreiras",
   imageUrl: "https://cdn.applin.com.br/podcast/applin-le-podcast-cover-3000x3000.png",
@@ -167,7 +167,7 @@ export const APPLIN_LE_FEED_EPISODES: PodcastFeedEpisode[] = [
     title: "Currículo para Porteiro: O Que Colocar no Objetivo e CBO | Applin Lê",
     descriptionHtml: `<p>Quem busca vaga de porteiro ou controlador de acesso sabe que a profissão mudou: hoje os condomínios exigem sistemas de CFTV, interfonia e livro de ocorrências. Veja como montar seu currículo.</p><p><br></p><p>Neste ensaio do Applin Lê, Dora Ramos investiga a rotina das portarias modernas, a distinção legal do CBO 5174 em relação à vigilância armada, a disponibilidade para escalas 12x36 e como transmitir confiança imediata para síndicos e administradoras.</p><p><br></p><p>📥 3 MODELOS PRONTOS DE CURRÍCULO PARA PORTEIRO:</p><p>Baixe os modelos gratuitos em Word e PDF:</p><p>https://applin.com.br/blog/curriculo-para-porteiro?utm_source=spotify&amp;utm_medium=podcast&amp;utm_campaign=applin_le&amp;utm_content=ep07_porteiro</p><p><br></p><p>⏱️ CAPÍTULOS DO ENSAIO:</p><p>00:00 - Abertura Applin Lê &amp; A Sentinela da Confiança</p><p>01:15 - A Grande Mudança: Da Portaria Antiga ao Sistema Digital</p><p>02:30 - CBO 5174: Porteiro não é Vigilante Armado</p><p>03:50 - O Objetivo Profissional em 2 Linhas Claras</p><p>05:10 - Como Descrever a Rotina: CFTV, Interfonia e Encomendas</p><p>06:30 - A Disponibilidade para Escalas 12x36 e Noturno</p><p><br></p><p>FICHA TÉCNICA:</p><p>Narrado por: Dora Ramos</p><p>Pesquisa e Redação: Equipe Editorial Applin Carreiras</p><p>Portal Oficial: https://applin.com.br</p>`,
     link: "https://applin.com.br/blog/curriculo-para-porteiro?utm_source=spotify&utm_medium=podcast&utm_campaign=applin_le&utm_content=ep07_porteiro",
-    pubDate: "Thu, 26 Nov 2026 12:00:00 GMT",
+    pubDate: "Thu, 26 Nov 2026 13:00:00 GMT",
     enclosure: {
       url: "https://cdn.applin.com.br/podcast/episodes/curriculo-para-porteiro.m4a",
       length: 7877175,
@@ -182,7 +182,7 @@ export const APPLIN_LE_FEED_EPISODES: PodcastFeedEpisode[] = [
     title: "Currículo para Operador de Caixa: O Que Colocar no Objetivo | Applin Lê",
     descriptionHtml: `<p>Disputar vaga de operador de caixa em supermercados ou farmácias gera dúvidas: o que colocar no objetivo e como falar de fechamento de caixa sem medo? Veja o passo a passo.</p><p><br></p><p>Neste ensaio do Applin Lê, Dora Ramos investiga a rotina da frente de caixa (CBO 4211), manuseio seguro de valores (dinheiro, cartões e Pix), sangria e fechamento, e como quem busca o primeiro emprego pode comprovar precisão e honestidade.</p><p><br></p><p>📥 MODELO PRONTO DE OPERADOR DE CAIXA:</p><p>Baixe o modelo formatado para copiar no celular:</p><p>https://applin.com.br/blog/curriculo-operador-de-caixa?utm_source=spotify&amp;utm_medium=podcast&amp;utm_campaign=applin_le&amp;utm_content=ep08_caixa</p><p><br></p><p>⏱️ CAPÍTULOS DO ENSAIO:</p><p>00:00 - Abertura Applin Lê &amp; A Linha de Frente do Comércio</p><p>01:15 - A Responsabilidade Real: Sangria, Troco e Fechamento</p><p>02:30 - CBO 4211: O Que o Varejo Realmente Procura</p><p>03:45 - O Objetivo Profissional em 2 Linhas Claras</p><p>05:00 - Como Descrever Sistemas de Frente de Caixa (PDV)</p><p>06:15 - Primeiro Emprego ou Transição: Valorizando Habilidades</p><p><br></p><p>FICHA TÉCNICA:</p><p>Narrado por: Dora Ramos</p><p>Pesquisa e Redação: Equipe Editorial Applin Carreiras</p><p>Portal Oficial: https://applin.com.br</p>`,
     link: "https://applin.com.br/blog/curriculo-operador-de-caixa?utm_source=spotify&utm_medium=podcast&utm_campaign=applin_le&utm_content=ep08_caixa",
-    pubDate: "Thu, 26 Nov 2026 12:00:00 GMT",
+    pubDate: "Thu, 26 Nov 2026 14:00:00 GMT",
     enclosure: {
       url: "https://cdn.applin.com.br/podcast/episodes/curriculo-operador-de-caixa.m4a",
       length: 6860263,
@@ -197,7 +197,7 @@ export const APPLIN_LE_FEED_EPISODES: PodcastFeedEpisode[] = [
     title: "Currículo para Eletricista: O Que Colocar no Objetivo e NR-10 | Applin Lê",
     descriptionHtml: `<p>Quem disputa vagas de eletricista predial, residencial ou industrial sabe que a segurança vem antes de tudo. Veja como montar um currículo técnico sem erros.</p><p><br></p><p>Neste ensaio do Applin Lê, Dora Ramos investiga o que os encarregados de obras e gestores de manutenção procuram, como comprovar a NR-10 e NR-35, a correta classificação no CBO 7156 e como autônomos podem comprovar experiência prática.</p><p><br></p><p>📥 3 MODELOS DE CURRÍCULO DE ELETRICISTA:</p><p>Baixe gratuitamente os modelos prontos:</p><p>https://applin.com.br/blog/curriculo-para-eletricista?utm_source=spotify&amp;utm_medium=podcast&amp;utm_campaign=applin_le&amp;utm_content=ep09_eletricista</p><p><br></p><p>⏱️ CAPÍTULOS DO ENSAIO:</p><p>00:00 - Abertura Applin Lê &amp; A Responsabilidade do Eletricista</p><p>01:20 - O Requisito Inegociável: NR-10 Básica e Reciclagem</p><p>02:45 - CBO 7156: Eletricista Predial vs Eletricista Industrial</p><p>04:00 - O Objetivo Profissional em 2 Linhas Técnicas</p><p>05:15 - Ferramental e Instrumentos de Medição (Multímetro e Alicate)</p><p>06:30 - Como Autônomos Podem Comprovar Instalações Residenciais</p><p><br></p><p>FICHA TÉCNICA:</p><p>Narrado por: Dora Ramos</p><p>Pesquisa e Redação: Equipe Editorial Applin Carreiras</p><p>Portal Oficial: https://applin.com.br</p>`,
     link: "https://applin.com.br/blog/curriculo-para-eletricista?utm_source=spotify&utm_medium=podcast&utm_campaign=applin_le&utm_content=ep09_eletricista",
-    pubDate: "Thu, 26 Nov 2026 12:00:00 GMT",
+    pubDate: "Thu, 26 Nov 2026 15:00:00 GMT",
     enclosure: {
       url: "https://cdn.applin.com.br/podcast/episodes/curriculo-para-eletricista.m4a",
       length: 6640744,
@@ -212,7 +212,7 @@ export const APPLIN_LE_FEED_EPISODES: PodcastFeedEpisode[] = [
     title: "Currículo para Cuidador de Idosos: O Que Colocar no Objetivo | Applin Lê",
     descriptionHtml: `<p>Cuidar de uma pessoa idosa exige paciência e responsabilidade. Mas o que colocar no currículo para transmitir segurança para famílias e clínicas geriátricas? Veja o passo a passo.</p><p><br></p><p>Neste ensaio do Applin Lê, Dora Ramos investiga a rotina do CBO 5162, a fronteira legal inegociável com a enfermagem, como descrever apoio à higiene, prevenção de quedas e administração de remédios por via oral, e o valor das referências de famílias anteriores.</p><p><br></p><p>📥 MODELO PRONTO PARA CUIDADOR DE IDOSOS:</p><p>Acesse o modelo completo para copiar no seu celular:</p><p>https://applin.com.br/blog/curriculo-cuidador-de-idosos?utm_source=spotify&amp;utm_medium=podcast&amp;utm_campaign=applin_le&amp;utm_content=ep10_cuidador</p><p><br></p><p>⏱️ CAPÍTULOS DO ENSAIO:</p><p>00:00 - Abertura Applin Lê &amp; A Nobreza do Cuidado</p><p>01:20 - O Que o Cuidador Faz: Higiene, Remédios e Mobilidade</p><p>02:40 - A Fronteira Legal com a Enfermagem (O Que Nunca Colocar)</p><p>04:00 - CBO 5162 e o Objetivo Profissional em 2 Linhas</p><p>05:25 - Escalas de Trabalho: Plantão Domiciliar 12x36 e 24h</p><p>06:45 - A Força das Cartas de Referência de Famílias Anteriores</p><p><br></p><p>FICHA TÉCNICA:</p><p>Narrado por: Dora Ramos</p><p>Pesquisa e Redação: Equipe Editorial Applin Carreiras</p><p>Portal Oficial: https://applin.com.br</p>`,
     link: "https://applin.com.br/blog/curriculo-cuidador-de-idosos?utm_source=spotify&utm_medium=podcast&utm_campaign=applin_le&utm_content=ep10_cuidador",
-    pubDate: "Thu, 26 Nov 2026 12:00:00 GMT",
+    pubDate: "Thu, 26 Nov 2026 16:00:00 GMT",
     enclosure: {
       url: "https://cdn.applin.com.br/podcast/episodes/curriculo-cuidador-de-idosos.m4a",
       length: 7201995,
@@ -314,9 +314,15 @@ export function generatePodcastRssFeed(
   // Valida integridade e presença dos GUIDs legados
   validateEpisodes(episodes);
 
+  // Ordena os episódios em ordem cronológica decrescente (mais recente primeiro)
+  // Padrão obrigatório para agregadores de podcast (Spotify, Apple Podcasts, Amazon Music)
+  const sortedEpisodes = [...episodes].sort(
+    (a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime()
+  );
+
   const buildDateStr = formatRfc822Date(lastBuildDate || new Date());
 
-  const itemsXml = episodes
+  const itemsXml = sortedEpisodes
     .map((ep) => {
       const pubDateRfc822 = formatRfc822Date(ep.pubDate);
       const summaryText = ep.summaryText || cleanSummaryText(ep.descriptionHtml);

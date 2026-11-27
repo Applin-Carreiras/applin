@@ -24,10 +24,10 @@ export const BLOG_HUBS: readonly BlogHub[] = [
   {
     id: "curriculo",
     path: "/?categoria=curriculo",
-    label: "Currículo",
-    title: "Currículo: guias práticos para conquistar sua próxima vaga",
-    description: "Confira os guias do Blog Applin para criar, formatar e revisar seu currículo profissional com modelos prontos, palavras-chave e total compatibilidade com ATS.",
-    intro: "Aprenda a estruturar seu currículo, destacar experiências e adaptar cada candidatura com mais clareza.",
+    label: "Currículo & WhatsApp",
+    title: "Currículo e WhatsApp: modelos práticos para conquistar sua vaga",
+    description: "Guias práticos do Applin para montar currículo simples, evitar reprovações em robôs ATS e enviar mensagens profissionais diretas pelo WhatsApp.",
+    intro: "Aprenda a estruturar seu currículo, destacar sua experiência real e abordar recrutadores com segurança.",
     shortcutArticleIds: ["pdf-vs-word-resume", "ats-resume-basics", "ai-resume-writing"],
     clusters: [
       { id: "ats-fundamentos", title: "Currículo ATS", description: "Entenda como preparar um currículo claro para sistemas de recrutamento.", questions: [{ question: "O que é um currículo ATS?", answer: "É um currículo organizado com texto legível e informações relevantes para facilitar a leitura por sistemas de triagem e recrutadores." }] },
@@ -39,9 +39,9 @@ export const BLOG_HUBS: readonly BlogHub[] = [
     id: "carreira",
     path: "/?categoria=carreira",
     label: "Carreira",
-    title: "Carreira: decisões e próximos passos profissionais",
-    description: "Explore conteúdos práticos do Blog Applin para planejar mudanças de área, conquistar seu primeiro emprego, estágio e acelerar sua trajetória profissional.",
-    intro: "Encontre orientações para transformar objetivos profissionais em próximos passos possíveis.",
+    title: "Carreira: decisões seguras, estabilidade e próximos passos",
+    description: "Orientações práticas de carreira para profissionais experientes, transição segura de área, primeiro emprego e valorização da trajetória real.",
+    intro: "Encontre caminhos sólidos para proteger sua trajetória, planejar mudanças e crescer com pé no chão.",
     shortcutArticleIds: [
       "curriculo-para-transicao-de-carreira",
       "transicao-de-carreira-aos-40-anos-passo-a-passo",
@@ -80,10 +80,10 @@ export const BLOG_HUBS: readonly BlogHub[] = [
   {
     id: "emprego",
     path: "/?categoria=emprego",
-    label: "Emprego",
-    title: "Emprego: preparação para processos seletivos",
-    description: "Acesse os guias do Blog Applin sobre triagem na Gupy, plataformas de vagas, testes seletivos e estratégias práticas para conquistar entrevistas de emprego.",
-    intro: "Prepare sua candidatura e entenda melhor as etapas que levam da vaga à entrevista.",
+    label: "Direitos & Dinheiro",
+    title: "Direitos, CLT e Dinheiro: segurança no trabalho e na renda",
+    description: "Guias claros sobre direitos na CLT, rescisão, FGTS, INSS, processos seletivos na Gupy e proteção financeira para quem trabalha e sustenta a família.",
+    intro: "Entenda seus direitos trabalhistas, faça contas com clareza e evite armadilhas na contratação e na renda.",
     shortcutArticleIds: ["gupy-resume-screening", "send-resume-by-whatsapp"],
     clusters: [
       {
@@ -109,10 +109,10 @@ export const BLOG_HUBS: readonly BlogHub[] = [
   {
     id: "profissoes",
     path: "/?categoria=profissoes",
-    label: "Profissões",
-    title: "Profissões: currículos e caminhos para diferentes áreas",
-    description: "Descubra como estruturar seu currículo para diferentes profissões e ofícios com modelos prontos, competências essenciais e dicas práticas para o mercado.",
-    intro: "Veja como valorizar competências e experiências de diferentes profissões em uma candidatura mais forte.",
+    label: "Negócios & MEI",
+    title: "Negócios, MEI e Ofícios: trabalho real e renda própria",
+    description: "Conteúdos práticos para autônomos, microempreendedores (MEI), prestadores de serviços e ofícios essenciais que geram renda com trabalho honesto.",
+    intro: "Orientações pé no chão para organizar serviços próprios, formalizar o MEI e valorizar ofícios essenciais.",
     shortcutArticleIds: ["cashier-resume", "driver-resume", "electrician-resume"],
     clusters: [
       {
@@ -146,10 +146,10 @@ export const BLOG_HUBS: readonly BlogHub[] = [
   {
     id: "mercado-de-trabalho",
     path: "/?categoria=mercado-de-trabalho",
-    label: "Mercado de trabalho",
-    title: "Mercado de trabalho: mudanças, oportunidades e experiência",
-    description: "Acompanhe análises e dicas do Blog Applin sobre tendências de mercado, recolocação após os 50 anos, trabalho autônomo e novos caminhos de empregabilidade.",
-    intro: "Entenda como apresentar sua trajetória e navegar diferentes momentos do mercado de trabalho.",
+    label: "Mercado & Dados",
+    title: "Mercado e Dados do Brasil: emprego, salários e longevidade",
+    description: "Análises com dados do IBGE, Novo Caged e CBO sobre setores que contratam, salários reais, trabalho autônomo e recolocação após os 45 e 50 anos.",
+    intro: "Acompanhe os números reais do emprego no Brasil e entenda onde estão as oportunidades mais seguras.",
     shortcutArticleIds: ["return-to-work-resume", "self-employed-resume", "older-worker-resume"],
     clusters: [
       { id: "profissionais-50-plus", title: "Profissionais 50+", description: "Valorize experiência e atualize sua apresentação profissional.", questions: [{ question: "Como destacar experiência sem deixar o currículo muito longo?", answer: "Priorize experiências recentes e relevantes, resumindo atividades antigas que ainda contribuam para a vaga pretendida." }] },

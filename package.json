@@ -8,6 +8,9 @@
   },
   "scripts": {
     "dev": "next dev",
+    "dev:clean": "npm run clean && next dev",
+    "dev:webpack": "next dev --webpack",
+    "clean": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\"",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -35,6 +38,7 @@
     "blog:comments": "node ./scripts/blog-comments-digest.mjs",
     "seo:bofu": "node ./scripts/seo-bofu-miner.mjs",
     "seo:reindex": "node ./scripts/seo-reindex.mjs",
+    "indicators:sync": "node ./scripts/sync-indicators-cdn.mjs",
     "adsense:audit": "node ./scripts/adsense-audit.mjs",
     "distribution:status": "node ./scripts/distribution-status.mjs",
     "docs:generate": "node ./scripts/generate-document-stacking-pdf.mjs",

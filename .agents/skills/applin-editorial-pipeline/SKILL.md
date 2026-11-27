@@ -9,6 +9,11 @@ Este skill define o **fluxo operacional padrão e acelerado** para criação, il
 
 Ele unifica a esteira editorial ao ecossistema **AWS Serverless Headless CMS** (DynamoDB + S3 público + Cloudflare CDN) em **8 etapas determinísticas**.
 
+### Posicionamento Editorial 3.0 & Autoria Híbrida
+* **Escopo Temático:** além de guias práticos de currículo/ATS/WhatsApp/Ofícios, o Applin Carreiras cobre **Carreira, Mercado & Dados do Brasil (IBGE/Caged/BCB), Negócios & MEI e Direitos & Dinheiro (CLT/INSS/FGTS)** em tom sóbrio, conservador e sem anglicismos.
+* **Autoria Híbrida:** use **`Applin Editorial`** (`Organization`) para notícias rápidas e boletins; use autores nominais (`Person`: `Genildo Burgos`, `Marina Vieira`, `Camila Rocha`) para análises aprofundadas, legislação e comparações estratégicas.
+* **Interlinkagem 3.0:** sempre que o guia tratar de salário, desemprego, inflação ou MEI, inclua links contextuais para `/indicadores/[slug]` e `/ferramentas/[slug]`.
+
 ---
 
 ## ⚡ 1. Infraestrutura Serverless & Credenciais

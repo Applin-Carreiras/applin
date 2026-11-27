@@ -33,4 +33,14 @@ describe("RelatedBlogPosts (Benchmark G1 Horizontal Compact)", () => {
 
     expect(html).toContain("Veja Também");
   });
+
+  it("renders Carregar mais button when more than initialVisible related articles exist", () => {
+    const html = renderToStaticMarkup(
+      <RelatedBlogPosts currentPost={basePost} initialVisible={5} pageSize={5} />
+    );
+
+    expect(html).toContain("Carregar mais");
+    const articleMatches = html.match(/<article\b/g);
+    expect(articleMatches?.length).toBe(5);
+  });
 });

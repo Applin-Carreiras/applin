@@ -4,7 +4,7 @@ import type { EditorialTool } from "@/lib/editorial/tools";
 import { getToolFaqItems } from "@/components/editorial/tools/ToolFaqAccordion";
 import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
-import { getApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
+import { getApplinLePodcast, type ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
 import { resolveWikidataEntity } from "@/lib/seo/wikidataTaxonomy";
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 
@@ -667,6 +667,67 @@ export function buildBlogPostingStructuredData(
  * Constrói o grafo Schema.org canônico para o Hub de Ferramentas Gratuitas (/ferramentas).
  * Declara CollectionPage vinculada à Organização e ao WebSite, com nós ontológicos do Wikidata.
  */
+/**
+ * Constrói o grafo Schema.org canônico para a Central de Indicadores (/indicadores).
+ * Declara CollectionPage + Dataset + BreadcrumbList com fontes oficiais públicas do Brasil.
+ */
+export function buildIndicatorsHubSchema(indicators: readonly { id: string; label: string; value: string; sourceName: string; sourceUrl: string }[]) {
+  const hubUrl = `${SITE_URL}/indicadores`;
+  const collectionId = `${hubUrl}#collection`;
+  const datasetId = `${hubUrl}#dataset`;
+  const breadcrumbId = `${hubUrl}#breadcrumb`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildApplinOrganization(),
+      buildApplinWebSite(),
+      {
+        "@type": "CollectionPage",
+        "@id": collectionId,
+        name: "Indicadores do Trabalho e Economia do Brasil — Applin Carreiras",
+        url: hubUrl,
+        description:
+          "Painel atualizado de indicadores econômicos e trabalhistas do Brasil: taxa de desemprego (PNAD/IBGE), salário mínimo, saldo de vagas CLT (Novo Caged), IPCA e taxa Selic com links para as fontes oficiais.",
+        inLanguage: "pt-BR",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        mainEntity: { "@id": datasetId },
+        about: [
+          { "@type": "Thing", name: "Mercado de trabalho", sameAs: "https://www.wikidata.org/wiki/Q285757" },
+          { "@type": "Thing", name: "Salário mínimo", sameAs: "https://www.wikidata.org/wiki/Q186222" },
+          { "@type": "Thing", name: "Inflação", sameAs: "https://www.wikidata.org/wiki/Q35865" },
+        ],
+        breadcrumb: { "@id": breadcrumbId },
+      },
+      {
+        "@type": "Dataset",
+        "@id": datasetId,
+        name: "Indicadores do Trabalhador e Economia Brasileira (Applin Carreiras)",
+        description:
+          "Série consolidada com dados públicos do Banco Central do Brasil (SGS), IBGE (PNAD Contínua e IPCA) e Ministério do Trabalho e Emprego (Novo Caged).",
+        url: hubUrl,
+        inLanguage: "pt-BR",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+        creator: { "@id": `${SITE_URL}/#organization` },
+        isBasedOn: indicators.map((item) => ({
+          "@type": "CreativeWork",
+          name: item.sourceName,
+          url: item.sourceUrl,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Indicadores do Trabalho", item: hubUrl },
+        ],
+      },
+    ],
+  };
+}
+
 export function buildToolsHubSchema() {
   const hubUrl = `${SITE_URL}/ferramentas`;
   const collectionId = `${hubUrl}#collection`;
@@ -726,6 +787,119 @@ export function buildToolsHubSchema() {
             "@type": "ListItem",
             position: 2,
             name: "Ferramentas Gratuitas",
+            item: hubUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Constrói o grafo Schema.org canônico para o Hub de Podcasts (/podcasts).
+ * Declara CollectionPage + PodcastSeries + PodcastEpisode vinculados à Organização e ao WebSite.
+ */
+export function buildPodcastsHubSchema(episodes: readonly ApplinLePodcastEpisode[]) {
+  const hubUrl = `${SITE_URL}/podcasts`;
+  const collectionId = `${hubUrl}#collection`;
+  const seriesId = `${hubUrl}#series`;
+  const breadcrumbId = `${hubUrl}#breadcrumb`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildApplinOrganization(),
+      buildApplinWebSite(),
+      {
+        "@type": "CollectionPage",
+        "@id": collectionId,
+        name: "Podcast Applin Lê — Guias Narrados de Currículo e Emprego",
+        url: hubUrl,
+        description:
+          "Ouça todos os episódios do podcast Applin Lê narrados por Dora Ramos: orientações práticas de currículo, trabalho autônomo, carreira 45+ e entrevistas.",
+        inLanguage: "pt-BR",
+        isPartOf: {
+          "@id": `${SITE_URL}/#website`,
+        },
+        mainEntity: {
+          "@id": seriesId,
+        },
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        about: [
+          {
+            "@type": "Thing",
+            name: "Podcast",
+            sameAs: "https://www.wikidata.org/wiki/Q24634210",
+          },
+          {
+            "@type": "Thing",
+            name: "Currículo",
+            sameAs: "https://www.wikidata.org/wiki/Q186649",
+          },
+          {
+            "@type": "Thing",
+            name: "Emprego",
+            sameAs: "https://www.wikidata.org/wiki/Q656365",
+          },
+        ],
+        breadcrumb: {
+          "@id": breadcrumbId,
+        },
+      },
+      {
+        "@type": "PodcastSeries",
+        "@id": seriesId,
+        name: "Applin Lê: Carreiras, Currículo e Emprego",
+        description:
+          "Ensaios práticos em áudio sobre currículo, triagem automática (ATS), mercado de trabalho e recolocação profissional no Brasil.",
+        url: hubUrl,
+        webFeed: "https://cdn.applin.com.br/podcast/feed.xml",
+        image: "https://cdn.applin.com.br/podcast/applin-le-podcast-cover-3000x3000.png",
+        inLanguage: "pt-BR",
+        author: {
+          "@type": "Person",
+          name: "Dora Ramos",
+        },
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        sameAs: [
+          "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
+          "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
+          "https://www.youtube.com/@ApplinCarreiras",
+        ],
+        episode: episodes.map((ep, index) => ({
+          "@type": "PodcastEpisode",
+          "@id": `${hubUrl}#${ep.slug}`,
+          episodeNumber: episodes.length - index,
+          name: ep.title,
+          description: ep.description,
+          datePublished: ep.publishedAt,
+          timeRequired: ep.durationIso,
+          url: `${SITE_URL}/blog/${ep.slug}`,
+          associatedMedia: {
+            "@type": "MediaObject",
+            contentUrl: ep.audioUrl ?? ep.spotifyUrl,
+            encodingFormat: "audio/mp4",
+          },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Início",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Podcasts",
             item: hubUrl,
           },
         ],

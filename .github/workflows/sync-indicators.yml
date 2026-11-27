@@ -1,0 +1,37 @@
+name: Sync Brazilian Labor & Economic Indicators (BCB to S3/CDN)
+
+on:
+  schedule:
+    # Executa diariamente às 09:00 UTC (06:00 BRT)
+    - cron: "0 9 * * *"
+  workflow_dispatch: # Permite disparo manual sob demanda no GitHub Actions
+
+concurrency:
+  group: sync-indicators
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    name: Sync BCB SGS Indicators to S3/CDN
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch BCB SGS Series and Upload indicadores.json to S3/CDN
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ secrets.AWS_REGION || 'us-east-2' }}
+        run: node ./scripts/sync-indicators-cdn.mjs

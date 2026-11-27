@@ -19,8 +19,16 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
 
     // Labels
     expect(html).toContain("Início");
-    expect(html).toContain("Guias &amp; Artigos");
-    expect(html).toContain("Salvos");
+    expect(html).toContain("Últimas Notícias");
+    expect(html).toContain("Carreira");
+    expect(html).toContain("Mercado &amp; Dados");
+    expect(html).toContain("Ofícios &amp; Currículo");
+    expect(html).toContain("Maturidade 50+");
+    expect(html).toContain("Negócios &amp; MEI");
+    expect(html).toContain("Direitos &amp; Dinheiro");
+    expect(html).toContain("Podcasts");
+    expect(html).toContain("Ferramentas Grátis");
+    expect(html).toContain("Artigos Salvos");
     expect(html).not.toContain("Contato");
     expect(html).not.toContain("Recursos Gratuitos");
 
@@ -49,11 +57,8 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
     // Single-row mobile header (no second-line full-width search bar)
     expect(html).not.toContain("pb-3 pt-0.5 md:hidden");
 
-    // Strategic dropdowns & drawer clusters, without desktop subheader bar or footer-only institutional links
-    expect(html).not.toContain('aria-label="Clusters e guias editoriais"');
-    expect(html).toContain('aria-label="Submenu Guias &amp; Artigos"');
-    expect(html).toContain('aria-label="Submenu Applin Lê"');
-    expect(html).toContain("Todos os Guias");
+    // Centered subheader & drawer clusters, without footer-only institutional links
+    expect(html).toContain("md:justify-center");
     expect(html).toContain("Ofícios Práticos");
     expect(html).toContain("Maturidade 45+");
     expect(html).not.toContain("Central de Ajuda");

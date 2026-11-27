@@ -97,7 +97,7 @@ export default function PoliticaCorrecoesPage() {
               Se você é leitor, fonte, representante institucional ou assessoria de imprensa e identificou alguma inconsistência em nossos conteúdos, envie sua solicitação fundamentada para o nosso e-mail dedicado:
             </p>
             <p className="mt-3 rounded-lg border border-border/80 bg-muted/40 p-4 font-mono text-sm text-foreground">
-              gnldburgos@gmail.com
+              redacao@applin.com.br
             </p>
             <p className="mt-4">
               Você também pode consultar nossos canais institucionais na página de{" "}

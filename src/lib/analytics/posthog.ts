@@ -3,6 +3,8 @@
  * Não lança erros em SSR nem adiciona dependências ao bundle do cliente.
  */
 
+import { trackEvent } from '@/lib/analytics';
+
 declare global {
   interface Window {
     posthog?: {
@@ -77,5 +79,59 @@ export function trackEditorialSearch(query: string, resultsCount: number): void 
   capturePostHogEvent('editorial_search_performed', {
     query: query.trim(),
     results_count: resultsCount,
+  });
+}
+
+function capturePodcastMetric(eventName: string, properties: Record<string, unknown>): void {
+  capturePostHogEvent(eventName, properties);
+
+  if (typeof window === 'undefined') return;
+  if (process.env.NODE_ENV === 'development') return;
+  if (isInternalHost(window.location?.hostname)) return;
+
+  trackEvent(eventName, properties);
+}
+
+/**
+ * Rastreia o início de reprodução de um episódio do podcast Applin Lê (PostHog + GA4).
+ */
+export function trackPodcastPlay(slug: string, title: string, episodeNumber?: string): void {
+  capturePodcastMetric('podcast_play', {
+    episode_slug: slug,
+    episode_title: title,
+    ...(episodeNumber ? { episode_number: episodeNumber } : {}),
+  });
+}
+
+/**
+ * Rastreia marcos de conclusão de áudio (25%, 50%, 75%, 100%) no PostHog + GA4.
+ */
+export function trackPodcastListenDepth(
+  slug: string,
+  depthPercent: 25 | 50 | 75 | 100,
+  title?: string
+): void {
+  capturePodcastMetric('podcast_listen_depth', {
+    episode_slug: slug,
+    depth_percent: depthPercent,
+    ...(title ? { episode_title: title } : {}),
+  });
+}
+
+/**
+ * Rastreia tempo efetivo escutado ao pausar, trocar de episódio ou concluir (ignora < 3s).
+ */
+export function trackPodcastListenSummary(
+  slug: string,
+  listenedSeconds: number,
+  totalSeconds: number
+): void {
+  const roundedListened = Math.round(listenedSeconds);
+  if (roundedListened < 3) return;
+
+  capturePodcastMetric('podcast_listen_summary', {
+    episode_slug: slug,
+    listened_seconds: roundedListened,
+    total_seconds: Math.round(totalSeconds),
   });
 }
