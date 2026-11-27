@@ -8,6 +8,16 @@ const configDir = path.dirname(fileURLToPath(import.meta.url));
 const nextConfig: NextConfig = {
   output: "standalone",
   turbopack: { root: path.resolve(configDir) },
+  onDemandEntries: {
+    // Libera páginas inativas da memória mais rápido em sessões longas de `next dev`
+    maxInactiveAge: 30 * 1000,
+    pagesBufferLength: 3,
+  },
+  experimental: {
+    // Limita o uso de memória do cache interno do Turbopack (1.5 GB em bytes)
+    turbopackMemoryLimit: 1536 * 1024 * 1024,
+    optimizePackageImports: ["lucide-react", "radix-ui"],
+  },
   images: {
     contentDispositionType: "inline",
     qualities: [75, 90],

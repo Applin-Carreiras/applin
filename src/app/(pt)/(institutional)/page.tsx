@@ -4,6 +4,7 @@ import StructuredData, {
   buildEditorialHomeStructuredData,
 } from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts, fetchMostReadSlugs } from "@/lib/editorial/articleService";
+import { fetchWorkerIndicators, FALLBACK_INDICATORS, type WorkerIndicator } from "@/lib/editorial/indicators";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 
 export const revalidate = 3600;
@@ -54,13 +55,16 @@ export default async function HomePage(props: HomePageProps) {
 
   let livePosts: readonly BlogRegistryPost[];
   let mostReadSlugs: string[] = [];
+  let indicators: readonly WorkerIndicator[] = FALLBACK_INDICATORS;
   try {
-    const [postsResult, mostReadResult] = await Promise.all([
+    const [postsResult, mostReadResult, indicatorsResult] = await Promise.all([
       fetchLiveEditorialPosts(),
       fetchMostReadSlugs(),
+      fetchWorkerIndicators(),
     ]);
     livePosts = postsResult as readonly BlogRegistryPost[];
     mostReadSlugs = mostReadResult;
+    indicators = indicatorsResult;
   } catch {
     livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
   }
@@ -72,7 +76,12 @@ export default async function HomePage(props: HomePageProps) {
   return (
     <>
       <StructuredData data={buildEditorialHomeStructuredData(published.slice(0, 10))} />
-      <InstitutionalLandingClient posts={livePosts} mostReadSlugs={mostReadSlugs} searchParams={searchParams} />
+      <InstitutionalLandingClient
+        posts={livePosts}
+        mostReadSlugs={mostReadSlugs}
+        indicators={indicators}
+        searchParams={searchParams}
+      />
     </>
   );
 }

@@ -19,11 +19,14 @@ import {
   getBlogPostsByTopic,
 } from "@/lib/editorial/topics";
 import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
+import { FALLBACK_INDICATORS } from "@/lib/editorial/indicators";
 
 const siteUrl = "https://applin.com.br";
 
 export const STATIC_PAGE_LAST_MODIFIED: Record<string, string> = {
   "/ferramentas": "2026-11-25T00:00:00.000Z",
+  "/indicadores": "2026-11-27T00:00:00.000Z",
+  "/podcasts": "2026-11-27T00:00:00.000Z",
   "/politica-editorial": "2026-10-21T00:00:00.000Z",
   "/politica-de-correcoes": "2026-09-24T00:00:00.000Z",
   "/quem-somos": "2026-11-11T00:00:00.000Z",
@@ -38,6 +41,9 @@ export const staticRoutes = [
   "/noticias",
   "/blog/recentes",
   "/ferramentas",
+  "/indicadores",
+  ...FALLBACK_INDICATORS.map((item) => `/indicadores/${item.slug}`),
+  "/podcasts",
   "/politica-editorial",
   "/politica-de-correcoes",
   "/contato-redacao",

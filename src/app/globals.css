@@ -587,3 +587,30 @@
   --gemini-purple: #9B72CB;
   --gemini-pink: #D96AAE;
 }
+
+/* ─── InfoMoney-style Workers Indicators Marquee ─── */
+@keyframes applin-ticker-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-applin-ticker {
+  display: flex;
+  width: max-content;
+  animation: applin-ticker-marquee 34s linear infinite;
+}
+
+.animate-applin-ticker:hover,
+.animate-applin-ticker:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-applin-ticker {
+    animation: none;
+  }
+}

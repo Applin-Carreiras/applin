@@ -52,10 +52,10 @@ export default function TermosClient() {
           <p>
             {t("termos.s5Text")}{" "}
             <a
-              href="mailto:gnldburgos@gmail.com"
+              href="mailto:contato@applin.com.br"
               className="font-medium text-foreground underline transition-colors hover:text-brand"
             >
-              gnldburgos@gmail.com
+              contato@applin.com.br
             </a>
             {" "}ou acesse a nossa página de{" "}
             <Link

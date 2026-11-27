@@ -148,3 +148,24 @@ export const APPLIN_LE_PODCASTS: Record<string, ApplinLePodcastEpisode> = {
 export function getApplinLePodcast(slug: string): ApplinLePodcastEpisode | undefined {
   return APPLIN_LE_PODCASTS[slug];
 }
+
+/**
+ * Converte duração ISO 8601 (ex: "PT9M9S") em segundos totais.
+ */
+export function parseIsoDurationSeconds(durationIso: string): number {
+  const match = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/i.exec(durationIso.trim());
+  if (!match) return 0;
+  const hours = Number(match[1] ?? 0);
+  const minutes = Number(match[2] ?? 0);
+  const seconds = Number(match[3] ?? 0);
+  return hours * 3600 + minutes * 60 + seconds;
+}
+
+/**
+ * Retorna todos os episódios cadastrados ordenados do mais recente para o mais antigo.
+ */
+export function getAllApplinLePodcasts(): ApplinLePodcastEpisode[] {
+  return Object.values(APPLIN_LE_PODCASTS).sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
+}

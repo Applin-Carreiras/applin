@@ -48,9 +48,13 @@ export const MAIN_NAV_LINKS: readonly NavItem[] = [
   { label: "Salvos", href: "/salvos" },
   {
     label: "Applin Lê",
-    href: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
-    external: true,
+    href: "/podcasts",
     subItems: [
+      {
+        label: "Todos os episódios →",
+        href: "/podcasts",
+        description: "Ouça todos os episódios direto no portal",
+      },
       {
         label: "Podcast no Spotify",
         href: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
@@ -75,10 +79,29 @@ export const MAIN_NAV_LINKS: readonly NavItem[] = [
 
 export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
-  { label: "Notícias", href: "/noticias" },
+  { label: "Últimas Notícias", href: "/noticias" },
+  { label: "Indicadores", href: "/indicadores" },
+  { label: "Carreira", href: "/?categoria=carreira" },
+  { label: "Mercado & Dados", href: "/?categoria=mercado-de-trabalho" },
+  { label: "Ofícios Práticos", href: "/?categoria=oficios-praticos" },
+  { label: "Negócios & MEI", href: "/?categoria=trabalho-informal" },
+  { label: "Direitos & Dinheiro", href: "/?categoria=emprego" },
   { label: "Guias & Artigos", href: "/#feed-artigos" },
   { label: "Ferramentas Gratuitas", href: "/ferramentas" },
+  { label: "Podcasts", href: "/podcasts" },
   { label: "Artigos Salvos", href: "/salvos" },
+];
+
+export const EDITORIAL_SUBNAV_LINKS: readonly NavItem[] = [
+  { label: "Início", href: "/" },
+  { label: "Últimas Notícias", href: "/noticias" },
+  { label: "Carreira", href: "/?categoria=carreira" },
+  { label: "Mercado & Dados", href: "/?categoria=mercado-de-trabalho" },
+  { label: "Ofícios & Currículo", href: "/?categoria=oficios-praticos" },
+  { label: "Maturidade 50+", href: "/?categoria=maturidade-45" },
+  { label: "Negócios & MEI", href: "/?categoria=trabalho-informal" },
+  { label: "Direitos & Dinheiro", href: "/?categoria=emprego" },
+  { label: "Podcasts", href: "/podcasts" },
 ];
 
 export interface BlogNavigationSection {

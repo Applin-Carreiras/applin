@@ -3,7 +3,11 @@ import { ArrowLeft } from "lucide-react";
 import type { BlogSortOrder } from "@/components/blog/BlogCategoryFilterTabs";
 import BlogArticleFeed from "@/components/blog/BlogArticleFeed";
 import HomeEditorialHero from "@/components/editorial/HomeEditorialHero";
+import HomeIndicatorsPanel from "@/components/editorial/HomeIndicatorsPanel";
+import HomeEmAltaPodcastBand from "@/components/editorial/HomeEmAltaPodcastBand";
 import HomeToolsStrip from "@/components/editorial/tools/HomeToolsStrip";
+import EditorialSpotlightBand from "@/components/editorial/EditorialSpotlightBand";
+import { FALLBACK_INDICATORS, type WorkerIndicator } from "@/lib/editorial/indicators";
 import { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
 import EditorialClusterSection from "@/components/editorial/EditorialClusterSection";
@@ -14,6 +18,7 @@ import {
   BLOG_CATEGORY_FILTERS,
 } from "@/lib/editorial/categories";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
+import { getAllApplinLePodcasts } from "@/lib/editorial/applinLePodcasts";
 import { POSTS_PER_PAGE_RECENTES } from "@/lib/editorial/pagination";
 
 function parseArticleDate(article: BlogRegistryPost): number {
@@ -28,12 +33,14 @@ function parseReadingMinutes(article: BlogRegistryPost): number {
 interface InstitutionalLandingClientProps {
   posts?: readonly BlogRegistryPost[];
   mostReadSlugs?: readonly string[];
+  indicators?: readonly WorkerIndicator[];
   searchParams?: { categoria?: string; pagina?: string; ordem?: string };
 }
 
 export default function InstitutionalLandingClient({
   posts,
   mostReadSlugs,
+  indicators = FALLBACK_INDICATORS,
   searchParams,
 }: InstitutionalLandingClientProps = {}) {
   const allPosts = posts ?? (blogPostsFromRegistry as readonly BlogRegistryPost[]);
@@ -79,9 +86,17 @@ export default function InstitutionalLandingClient({
     BLOG_CATEGORY_FILTERS.find((f) => f.id === activeCategoryId) ||
     BLOG_CATEGORY_FILTERS[0];
 
-  // Matéria de Capa Principal (a publicação mais recente com capa)
+  const publishedAllEditorial = allPosts
+    .filter((p) => p.status === "published" && p.locale === "pt-BR")
+    .toSorted((first, second) => parseArticleDate(second) - parseArticleDate(first));
+
+  const publishedNewsPosts = publishedAllEditorial.filter((p) => p.type === "news");
+
+  // Matéria de Capa Principal: a publicação mais recente (notícia ou guia) com capa
   const leadArticle =
-    publishedPtPosts.find((p) => p.media?.coverHorizontal) || publishedPtPosts[0];
+    publishedAllEditorial.find((p) => p.media?.coverHorizontal) ||
+    publishedAllEditorial[0] ||
+    publishedPtPosts[0];
 
   // Matérias em Alta / Mais Lidos da Semana (excluindo a capa)
   const topReadArticles = resolveMostReadArticles(
@@ -91,22 +106,57 @@ export default function InstitutionalLandingClient({
     mostReadSlugs
   ) as unknown as BlogRegistryPost[];
 
-  // 2 Artigos de apoio para os bullets do rodapé da manchete
-  const bulletArticles = publishedPtPosts
+  // 3 Artigos de apoio para os bullets do rodapé da manchete
+  const bulletArticles = publishedAllEditorial
     .filter((p) => p.slug !== leadArticle?.slug && !topReadArticles.some((t) => t.slug === p.slug))
-    .slice(0, 2);
+    .slice(0, 3);
+
+  // 3 Itens para a faixa coringa full-bleed (Mercado & Trabalho no Brasil, incluindo notícias)
+  const spotlightIds = new Set([
+    ...(leadArticle ? [leadArticle.articleId] : []),
+    ...topReadArticles.slice(0, 4).map((a) => a.articleId),
+    ...bulletArticles.map((a) => a.articleId),
+  ]);
+  const spotlightArticles = publishedAllEditorial
+    .filter((p) => !spotlightIds.has(p.articleId))
+    .slice(0, 3);
+
+  const tempoRealNews = publishedNewsPosts.filter((p) => p.slug !== leadArticle?.slug).slice(0, 4);
+  const emAltaArticles = publishedAllEditorial
+    .filter((p) => !spotlightIds.has(p.articleId) && !spotlightArticles.some((s) => s.articleId === p.articleId))
+    .slice(0, 3);
+  const latestPodcasts = getAllApplinLePodcasts();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
-      {/* HERO EDITORIAL EM 3 COLUNAS (MANCHETE COM BULLETS + FEED CENTRAL + APPLIN LÊ) */}
-      <HomeEditorialHero
-        leadArticle={leadArticle}
-        topReadArticles={topReadArticles}
-        bulletArticles={bulletArticles}
-      />
+    <div>
+      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-10">
+        {/* 1. HERO EDITORIAL EM 3 COLUNAS ESTILO INFOMONEY (MANCHETE + TEMPO REAL + MAIS LIDOS) */}
+        <HomeEditorialHero
+          leadArticle={leadArticle}
+          topReadArticles={topReadArticles}
+          bulletArticles={bulletArticles}
+          newsArticles={tempoRealNews}
+        />
 
-      {/* FAIXA DE FERRAMENTAS GRATUITAS DO APPLIN */}
-      <HomeToolsStrip />
+        {/* 2. PAINEL DE INDICADORES COM GRÁFICO NA HOME (ESTILO COTAÇÕES DO INFOMONEY) */}
+        <HomeIndicatorsPanel indicators={indicators} />
+
+        {/* 3. FAIXA EM ALTA + PODCAST APPLIN LÊ NA LATERAL */}
+        <HomeEmAltaPodcastBand articles={emAltaArticles} episodes={latestPodcasts} />
+
+        {/* 4. FAIXA DEDICADA DE FERRAMENTAS GRATUITAS */}
+        <HomeToolsStrip />
+      </div>
+
+      {/* 5. FAIXA CORINGA FULL-BLEED COM FUNDO SUAVE (ESTILO GLOBAL DO INFOMONEY) */}
+      {activeCategoryId === "todos" && (
+        <EditorialSpotlightBand
+          title="Mercado & Trabalho no Brasil"
+          articles={spotlightArticles}
+        />
+      )}
+
+      <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-12">
 
       {/* RENDERIZAÇÃO: PÁGINA CORRIDA POR CLUSTERS OU TEMA ESPECÍFICO */}
       {activeCategoryId === "todos" ? (
@@ -189,6 +239,7 @@ export default function InstitutionalLandingClient({
           </div>
         </section>
       )}
+      </div>
     </div>
   );
 }

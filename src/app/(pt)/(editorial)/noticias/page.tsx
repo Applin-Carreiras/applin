@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import ArticleCard from "@/components/editorial/ArticleCard";
+import StickySectionHero from "@/components/editorial/StickySectionHero";
+import NoticiasHubClient from "@/components/editorial/NoticiasHubClient";
+import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
 import StructuredData from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
@@ -72,6 +73,13 @@ export default async function NoticiasHubPage() {
     )
     .toSorted((a, b) => parseNewsTimestamp(b) - parseNewsTimestamp(a));
 
+  const guideArticles = livePosts.filter(
+    (article) =>
+      article.status === "published" &&
+      article.locale === "pt-BR" &&
+      article.type !== "news",
+  );
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -116,61 +124,30 @@ export default async function NoticiasHubPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <StructuredData data={structuredData} />
+    <main className="min-h-screen pb-16 md:pb-24 bg-slate-50/50">
+      {/* ─── Cabeçalho Editorial (Padrão /ferramentas e /podcasts) ─── */}
+      <StickySectionHero title="Notícias">
+        <div className="absolute -right-20 -top-20 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute right-1/4 -bottom-24 w-80 h-80 bg-indigo-500/15 rounded-full blur-2xl pointer-events-none" />
 
-      <nav className="mb-6 text-sm font-medium text-zinc-700 dark:text-zinc-300" aria-label="Breadcrumb">
-        <Link href="/" className="hover:underline">
-          Início
-        </Link>
-        <span className="mx-2 text-zinc-400" aria-hidden="true">/</span>
-        <span aria-current="page" className="font-bold text-zinc-950 dark:text-zinc-50">
-          Notícias
-        </span>
-      </nav>
-
-      <header className="border-b border-zinc-200 dark:border-zinc-800 pb-8">
-        <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#BA2221]">
-          Utilidade Prática &amp; Atualidades
-        </span>
-        <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl">
-          Notícias sobre Trabalho, Direitos e Emprego
-        </h1>
-        <p className="mt-3 max-w-3xl text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
-          Mudanças reais no salário mínimo, CLT, INSS, seguro-desemprego, PIS/PASEP, MEI e exigências de contratação explicadas de forma direta.
-        </p>
-      </header>
-
-      {newsArticles.length > 0 ? (
-        <section className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3" aria-label="Notícias recentes">
-          {newsArticles.map((article) => (
-            <ArticleCard key={article.slug} article={article} headingLevel="h2" />
-          ))}
-        </section>
-      ) : (
-        <section className="mt-10 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-8 text-center">
-          <h2 className="font-heading text-2xl font-bold text-zinc-950 dark:text-zinc-50">
-            Novas atualizações em preparação
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
-            Nossa redação está preparando os próximos boletins práticos sobre regras trabalhistas e benefícios. Enquanto isso, explore nossos guias completos de currículo e ferramentas gratuitas.
+        <div className="relative z-10 mx-auto max-w-7xl">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
+            Notícias
+          </h1>
+          <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+            Atualizações práticas sobre salário mínimo, CLT, INSS, seguro-desemprego, PIS/PASEP, MEI e regras do mercado de trabalho brasileiro explicadas de forma direta pelo <strong>Applin Carreiras</strong>.
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/ferramentas"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#0A2540] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#0A2540]/90"
-            >
-              Ver ferramentas gratuitas
-            </Link>
-            <Link
-              href="/#feed-artigos"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-zinc-300 dark:border-zinc-700 px-5 py-2.5 text-sm font-bold text-zinc-900 dark:text-zinc-100 transition hover:bg-zinc-100 dark:hover:bg-zinc-800"
-            >
-              Explorar guias e artigos
-            </Link>
-          </div>
-        </section>
-      )}
-    </div>
+        </div>
+      </StickySectionHero>
+
+      {/* ─── Corpo: Busca + Grade 4 Colunas + Feed de Guias ─── */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
+        <NoticiasHubClient articles={newsArticles} />
+
+        <ToolsGuidesFeed articles={guideArticles} />
+      </div>
+
+      <StructuredData data={structuredData} />
+    </main>
   );
 }

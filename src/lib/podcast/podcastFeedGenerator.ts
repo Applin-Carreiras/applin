@@ -57,7 +57,7 @@ export const DEFAULT_APPLIN_LE_CHANNEL: PodcastChannelMetadata = {
   feedUrl: "https://cdn.applin.com.br/podcast/feed.xml",
   author: "Applin Carreiras",
   ownerName: "Applin Carreiras",
-  ownerEmail: "gnldburgos@gmail.com",
+  ownerEmail: "redacao@applin.com.br",
   language: "pt-br",
   copyright: "Applin Carreiras",
   imageUrl: "https://cdn.applin.com.br/podcast/applin-le-podcast-cover-3000x3000.png",

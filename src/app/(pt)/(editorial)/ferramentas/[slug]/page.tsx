@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import StickySectionHero from "@/components/editorial/StickySectionHero";
 import StructuredData, { buildToolSchema } from "@/components/seo/StructuredData";
 import { AdSenseDisplay, AdSenseMultiplex } from "@/components/blog/AdSenseUnit";
 import { EDITORIAL_TOOLS, getEditorialToolBySlug } from "@/lib/editorial/tools";
@@ -121,7 +122,13 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
   return (
     <main className="w-full min-h-screen bg-slate-50/50 pb-20 md:pb-28">
       {/* ─── Hero Header Dark (Padrão InfoMoney / Identidade Applin Carreiras) ─── */}
-      <section className="bg-[#0A2540] text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+      <StickySectionHero
+        title={tool.name}
+        className="bg-[#0A2540] text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-800"
+        containerClassName="max-w-4xl mx-auto"
+        backHref="/ferramentas"
+        backLabel="← Ferramentas"
+      >
         <div className="max-w-4xl mx-auto">
           {/* Kicker / Breadcrumb */}
           <nav aria-label="Navegação da ferramenta" className="mb-3">
@@ -143,7 +150,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
             {tool.shortDescription}
           </p>
         </div>
-      </section>
+      </StickySectionHero>
 
       {/* ─── Conteúdo Centralizado em 1 Coluna (Foco Total e Conforto Visual IHC) ─── */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">

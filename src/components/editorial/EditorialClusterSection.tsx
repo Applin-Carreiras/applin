@@ -33,7 +33,7 @@ export default function EditorialClusterSection({
     <section
       id={`cluster-${category.id}`}
       aria-labelledby={`cluster-heading-${category.id}`}
-      className={`scroll-mt-20 my-10 sm:my-14 ${isFirst ? "pt-2" : "border-t border-zinc-100 dark:border-zinc-800/50 pt-8 sm:pt-10"}`}
+      className={`scroll-mt-20 my-10 sm:my-12 ${isFirst ? "pt-2" : "border-t border-zinc-200 dark:border-zinc-800 pt-8 sm:pt-10"}`}
     >
       {/* CABEÇALHO DO CLUSTER TEMÁTICO */}
       <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">

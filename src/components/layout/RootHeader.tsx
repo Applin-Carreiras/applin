@@ -3,14 +3,13 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Search, ChevronRight, ChevronDown, User, Headphones, Bookmark } from "lucide-react";
+import { Menu, X, Search, ChevronRight, User, Headphones } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useSafeTranslation } from "@/hooks/useSafeTranslation";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
 import type { RouteUiLanguage } from "@/lib/seo/route-locale";
 import dynamic from "next/dynamic";
-import { MAIN_NAV_LINKS, MOBILE_DRAWER_LINKS, HEADER_CLUSTER_LINKS } from "@/lib/editorial/navigation";
-import UserMenuButton from "@/components/auth/UserMenuButton";
+import { MOBILE_DRAWER_LINKS, HEADER_CLUSTER_LINKS, EDITORIAL_SUBNAV_LINKS } from "@/lib/editorial/navigation";
 import AuthModal from "@/components/auth/AuthModal";
 import HeaderSavedBadge from "@/components/layout/HeaderSavedBadge";
 import { useCurrentUser, logout } from "@/lib/auth/authStore";
@@ -50,7 +49,6 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const user = useCurrentUser();
   const { t } = useSafeTranslation();
   const pathname = usePathname();
@@ -86,30 +84,43 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
 
   return (
     <>
-      {/* ─── Top Header Bar ─── */}
+      {/* ─── Top Header Bar (Estilo InfoMoney: Menu + Busca à esquerda, Logo centralizada, CTA à direita) ─── */}
       <header
         className="sticky top-0 z-50 w-full shadow-md"
         style={{ backgroundColor: COLORS.headerBg }}
       >
-        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Mobile Left: Menu Hambúrguer com Rótulo Textual (IHC anti-ícone misterioso) */}
-          <div className="flex items-center md:hidden">
+        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 md:grid md:grid-cols-3">
+          {/* Left: Hamburger Menu (Mobile + Desktop) + Desktop Search Pill */}
+          <div className="flex items-center gap-2 sm:gap-3 md:justify-self-start">
             <button
               onClick={() => setDrawerOpen(!drawerOpen)}
-              className="flex min-h-[48px] min-w-[48px] flex-col items-center justify-center rounded-lg p-1.5 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              className="flex min-h-[48px] min-w-[48px] flex-col items-center justify-center rounded-lg p-1.5 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 cursor-pointer"
               aria-label={drawerOpen ? t("header.closeMenu") : t("header.openMenu")}
               aria-expanded={drawerOpen}
               style={{ color: COLORS.headerText }}
             >
               {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              <span className="text-[10px] font-bold uppercase tracking-wider leading-none mt-0.5 opacity-90">
+              <span className="text-[10px] font-bold uppercase tracking-wider leading-none mt-0.5 opacity-90 md:sr-only">
                 Menu
               </span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="hidden md:inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-full border border-white/25 bg-white/5 px-4 text-sm font-medium text-white/85 transition-all hover:border-white/45 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              style={{ color: COLORS.headerText }}
+              aria-label="Buscar artigos, guias e tópicos"
+              title="Buscar notícias, guias e temas"
+            >
+              <Search className="h-4 w-4 shrink-0 opacity-80" aria-hidden="true" />
+              <span className="hidden lg:inline">Buscar notícias, guias e temas</span>
+              <span className="lg:hidden">Buscar</span>
+            </button>
           </div>
 
-          {/* Desktop Left / Mobile Center: Brand Logo */}
-          <div className="flex items-center">
+          {/* Center: Brand Logo (Centered on Mobile & Desktop) */}
+          <div className="flex items-center justify-center md:justify-self-center">
             <Link href={homeHref} aria-label={t("header.homeLabel")} className="flex shrink-0 items-center">
               <Logo
                 variant="stacked"
@@ -121,133 +132,8 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
             </Link>
           </div>
 
-          {/* Center: Direct Navigation Links with Hover/Focus Submenus (Desktop) */}
-          <nav className="hidden items-center gap-1 lg:gap-2 md:flex" aria-label="Navegação principal">
-            {MAIN_NAV_LINKS.filter((link) => link.href !== "/" && link.href !== "/salvos").map((link) => {
-              const hasSubItems = Boolean(link.subItems && link.subItems.length > 0);
-              const isActive = !link.external && (
-                link.href === "/"
-                  ? normalizedPath === "/"
-                  : normalizedPath.startsWith(link.href)
-              );
-
-              const linkClasses = `flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 lg:px-3.5 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
-                isActive
-                  ? "text-white"
-                  : "text-white/85 hover:text-white hover:bg-white/10"
-              }`;
-
-              const isDropdownOpen = hasSubItems && openDropdown === link.href;
-
-              const triggerContent = (
-                <>
-                  <span className="flex items-center gap-2">
-                    <span>{link.label}</span>
-                    {link.href === "/salvos" && <HeaderSavedBadge />}
-                  </span>
-                  {hasSubItems ? (
-                    <ChevronDown
-                      className={`h-4 w-4 opacity-75 transition-transform duration-200 ${isDropdownOpen ? "rotate-180" : ""}`}
-                      aria-hidden="true"
-                    />
-                  ) : link.external ? (
-                    <span className="text-xs opacity-70" aria-hidden="true">↗</span>
-                  ) : null}
-                </>
-              );
-
-              return (
-                <div
-                  key={link.href}
-                  className="relative"
-                  onMouseEnter={() => setOpenDropdown(hasSubItems ? link.href : null)}
-                  onMouseLeave={() => setOpenDropdown(null)}
-                >
-                  {link.external ? (
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={linkClasses}
-                      style={{ color: COLORS.headerText }}
-                      aria-haspopup={hasSubItems ? "true" : undefined}
-                    >
-                      {triggerContent}
-                    </a>
-                  ) : (
-                    <Link
-                      href={link.href}
-                      rel={link.href === "/salvos" ? "nofollow" : undefined}
-                      onClick={(e) => handleNavClick(e, link.href)}
-                      aria-current={isActive ? "page" : undefined}
-                      aria-haspopup={hasSubItems ? "true" : undefined}
-                      className={linkClasses}
-                      style={{ color: COLORS.headerText }}
-                    >
-                      {triggerContent}
-                    </Link>
-                  )}
-
-                  {hasSubItems && link.subItems && (
-                    <div
-                      role="menu"
-                      aria-label={`Submenu ${link.label}`}
-                      onClick={() => setOpenDropdown(null)}
-                      className={`absolute left-0 top-full pt-2 transition-all duration-150 z-60 ${
-                        isDropdownOpen
-                          ? "pointer-events-auto visible opacity-100"
-                          : "pointer-events-none invisible opacity-0"
-                      }`}
-                    >
-                      <div className="w-72 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-2 shadow-2xl">
-                        {link.subItems.map((sub) =>
-                          sub.external ? (
-                            <a
-                              key={sub.href}
-                              href={sub.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              role="menuitem"
-                              className="flex min-h-[44px] flex-col justify-center rounded-xl px-3.5 py-2.5 text-left transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A2540]"
-                            >
-                              <span className="flex items-center justify-between text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                                <span>{sub.label}</span>
-                                <span className="text-xs text-zinc-400" aria-hidden="true">↗</span>
-                              </span>
-                              {sub.description && (
-                                <span className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1">
-                                  {sub.description}
-                                </span>
-                              )}
-                            </a>
-                          ) : (
-                            <Link
-                              key={sub.href}
-                              href={sub.href}
-                              role="menuitem"
-                              className="flex min-h-[44px] flex-col justify-center rounded-xl px-3.5 py-2.5 text-left transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A2540]"
-                            >
-                              <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                                {sub.label}
-                              </span>
-                              {sub.description && (
-                                <span className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1">
-                                  {sub.description}
-                                </span>
-                              )}
-                            </Link>
-                          )
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </nav>
-
-          {/* Right: Search trigger (Mobile icon + Desktop pill) & User Account */}
-          <div className="flex items-center gap-1 sm:gap-3">
+          {/* Right: Mobile Search Icon & Desktop Primary CTA */}
+          <div className="flex items-center justify-end gap-1 sm:gap-3 md:justify-self-end">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -261,52 +147,58 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
               </span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="hidden md:inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 lg:px-3.5 text-sm font-medium text-white/90 transition-all hover:border-white/40 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-              style={{ color: COLORS.headerText }}
-              aria-label="Buscar artigos, guias e tópicos"
-              title="Buscar artigos, guias e temas"
-            >
-              <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="hidden lg:inline">Buscar</span>
-            </button>
-
             <Link
-              href="/salvos"
-              rel="nofollow"
-              onClick={(e) => handleNavClick(e, "/salvos")}
-              aria-current={normalizedPath.startsWith("/salvos") ? "page" : undefined}
-              aria-label="Artigos salvos"
-              title="Artigos salvos"
-              className={`relative hidden md:inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border px-3 lg:px-3.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
-                normalizedPath.startsWith("/salvos")
-                  ? "border-white/45 bg-white/20 text-white"
-                  : "border-white/20 bg-white/10 text-white/90 hover:border-white/40 hover:bg-white/15"
-              }`}
-              style={{ color: COLORS.headerText }}
+              href="/ferramentas"
+              className="hidden md:inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#BA2221] hover:bg-[#9d1a19] px-5 text-sm font-bold text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
-              <Bookmark className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="hidden lg:inline">Salvos</span>
-              <HeaderSavedBadge />
+              Ferramentas Grátis
             </Link>
-
-            <UserMenuButton onOpenAuthModal={() => setAuthModalOpen(true)} />
           </div>
         </div>
       </header>
 
-      {/* ─── Mobile Drawer Overlay ─── */}
+      {/* ─── Sub-barra Editorial Centralizada (Rola com a página para dar espaço à leitura) ─── */}
+      <div className="border-t border-white/10 bg-[#061526]">
+        <nav
+          aria-label="Navegação principal"
+          className="mx-auto flex max-w-7xl items-center md:justify-center gap-1 overflow-x-auto px-4 sm:px-6 lg:px-8 no-scrollbar"
+        >
+          {EDITORIAL_SUBNAV_LINKS.map((item) => {
+            const isSubActive =
+              item.href === "/"
+                ? normalizedPath === "/"
+                : item.href.startsWith("/?")
+                  ? false
+                  : normalizedPath.startsWith(item.href);
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isSubActive ? "page" : undefined}
+                className={`relative shrink-0 whitespace-nowrap px-2.5 lg:px-3 py-2.5 text-[13px] font-semibold transition-colors min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+                  isSubActive
+                    ? "text-white after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-0.5 after:bg-[#BA2221]"
+                    : "text-white/80 hover:text-white"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+
+      {/* ─── Drawer Overlay (Mobile + Desktop) ─── */}
       <div
-        className={`fixed inset-0 z-60 bg-black/60 transition-opacity duration-200 md:hidden ${drawerOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`fixed inset-0 z-60 bg-black/60 transition-opacity duration-200 ${drawerOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
         aria-hidden="true"
         onClick={closeDrawer}
       />
 
-      {/* ─── Mobile Drawer ─── */}
+      {/* ─── Side Drawer (Conta, Salvos, Busca e Clusters) ─── */}
       <aside
-        className={`fixed left-0 top-0 z-70 flex h-full w-[82%] max-w-xs flex-col overflow-y-auto transition-transform duration-300 ease-out md:hidden ${drawerOpen ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed left-0 top-0 z-70 flex h-full w-[82%] max-w-xs flex-col overflow-y-auto transition-transform duration-300 ease-out ${drawerOpen ? "translate-x-0" : "-translate-x-full"}`}
         style={{ backgroundColor: COLORS.headerBg }}
         aria-label="Menu lateral"
       >
@@ -449,6 +341,17 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
               Ouça ensaios narrados por Dora Ramos ou assista às análises completas.
             </p>
             <div className="flex flex-col gap-2 pt-1">
+              <Link
+                href="/podcasts"
+                onClick={closeDrawer}
+                className="flex min-h-[44px] items-center justify-between rounded-lg bg-[#BA2221] hover:bg-[#9d1a19] px-3.5 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer"
+              >
+                <span className="flex items-center gap-2.5">
+                  <Headphones className="h-4 w-4 text-white" aria-hidden="true" />
+                  <span>Ouvir todos os episódios</span>
+                </span>
+                <ChevronRight className="h-4 w-4 text-white/80" />
+              </Link>
               <a
                 href="https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR"
                 target="_blank"

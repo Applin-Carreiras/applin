@@ -68,7 +68,7 @@ describe("podcastFeedGenerator (Universal RSS Feed for Applin Lê)", () => {
     expect(xml).toContain("<itunes:author>Applin Carreiras</itunes:author>");
     expect(xml).toContain("<itunes:owner>");
     expect(xml).toContain("<itunes:name>Applin Carreiras</itunes:name>");
-    expect(xml).toContain("<itunes:email>gnldburgos@gmail.com</itunes:email>");
+    expect(xml).toContain("<itunes:email>redacao@applin.com.br</itunes:email>");
     expect(xml).toContain(
       '<itunes:category text="Business">\n\t\t\t<itunes:category text="Careers"/>\n\t\t</itunes:category>'
     );

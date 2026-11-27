@@ -71,7 +71,7 @@ export default function ContatoRedacaoPage() {
               Recebemos releases, estudos salariais, pesquisas sobre mercado de trabalho e anúncios corporativos de relevância para candidatos e profissionais. Envie suas informações diretamente para a nossa redação:
             </p>
             <p className="mt-3 rounded-lg border border-border/80 bg-muted/40 p-4 font-mono text-sm text-foreground">
-              gnldburgos@gmail.com
+              redacao@applin.com.br
             </p>
           </section>
 
@@ -84,7 +84,7 @@ export default function ContatoRedacaoPage() {
               <Link href="/politica-de-correcoes" className="font-semibold text-primary underline underline-offset-2">
                 Política de Correções
               </Link>{" "}
-              ou escreva para <strong>gnldburgos@gmail.com</strong>.
+              ou escreva para <strong>redacao@applin.com.br</strong>.
             </p>
           </section>
 
