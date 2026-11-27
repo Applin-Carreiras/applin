@@ -5,7 +5,10 @@ import Footer from "@/components/layout/Footer";
 import FloatingAction from "@/components/common/FloatingAction";
 import TypebotBubble from "@/components/common/TypebotBubble";
 import ToastNotification from "@/components/ui/ToastNotification";
-import { GlobalPodcastProvider } from "@/components/editorial/GlobalPodcastProvider";
+import {
+  GlobalPodcastProvider,
+  PodcastFooterSpacer,
+} from "@/components/editorial/GlobalPodcastProvider";
 import { defaultMetadata } from "../AppRootLayout";
 import "../globals.css";
 
@@ -27,6 +30,7 @@ export default function PortugueseRootLayout({
           {children}
         </main>
         <Footer />
+        <PodcastFooterSpacer />
         <FloatingAction mode="top" />
         <TypebotBubble />
         <ToastNotification />

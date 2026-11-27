@@ -111,4 +111,42 @@ describe("MostRecentArticlesSection (Benchmark G1)", () => {
     expect(html).toContain("aspect-[16/10]");
     expect(html).toContain("<time");
   });
+
+  it("filters only news posts when filterType is news and supports custom allHref", () => {
+    const resolvedNews = resolveMostRecentArticles(undefined, "pt-BR", undefined, 5, undefined, "news");
+    expect(resolvedNews.length).toBeGreaterThan(0);
+    expect(resolvedNews.every((p) => p.type === "news")).toBe(true);
+
+    const html = renderToStaticMarkup(
+      <MostRecentArticlesSection
+        filterType="news"
+        badgeLabel="Tempo real"
+        heading="Últimas notícias"
+        showAllLink
+        allHref="/noticias"
+        allLabel="Ver todas as notícias →"
+      />
+    );
+
+    expect(html).toContain("Tempo real");
+    expect(html).toContain("Últimas notícias");
+    expect(html).toContain('href="/noticias"');
+    expect(html).toContain("Ver todas as notícias →");
+  });
+
+  it("renders Carregar mais button and slices to initialVisible when more articles exist", () => {
+    const customList = registryPosts.slice(0, 10);
+    const html = renderToStaticMarkup(
+      <MostRecentArticlesSection
+        articles={customList}
+        limit={10}
+        initialVisible={5}
+        pageSize={5}
+      />
+    );
+
+    expect(html).toContain("Carregar mais");
+    expect(html).toContain(">05</span>");
+    expect(html).not.toContain(">06</span>");
+  });
 });

@@ -11,7 +11,19 @@ import {
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Play, Pause, Volume2, VolumeX, X, BookOpen, Headphones } from "lucide-react";
+import {
+  getAllApplinLePodcasts,
+  getApplinLePodcast,
+  parseIsoDurationSeconds,
+  type ApplinLePodcastEpisode,
+} from "@/lib/editorial/applinLePodcasts";
+import {
+  trackPodcastPlay,
+  trackPodcastListenDepth,
+  trackPodcastListenSummary,
+} from "@/lib/analytics/posthog";
 
 export interface GlobalPodcastEpisode {
   slug: string;
@@ -44,11 +56,36 @@ interface GlobalPodcastContextValue {
 }
 
 const STORAGE_KEY = "applin_global_podcast_v1";
+const DISMISSED_SESSION_KEY = "applin_podcast_dismissed";
+
+function toGlobalEpisode(ep: ApplinLePodcastEpisode, episodeNumber?: string): GlobalPodcastEpisode {
+  return {
+    slug: ep.slug,
+    title: ep.title,
+    audioUrl: ep.audioUrl,
+    durationLabel: ep.durationLabel,
+    totalSeconds: parseIsoDurationSeconds(ep.durationIso),
+    audioPersona: ep.audioPersona,
+    episodeNumber,
+  };
+}
 
 const GlobalPodcastContext = createContext<GlobalPodcastContextValue | null>(null);
 
 export function useGlobalPodcast(): GlobalPodcastContextValue | null {
   return useContext(GlobalPodcastContext);
+}
+
+/**
+ * Reserva espaço na base da página (mesma cor do Footer) apenas quando a faixa fixa
+ * de podcast está visível, evitando que o player cubra o rodapé no fim do scroll.
+ */
+export function PodcastFooterSpacer() {
+  const globalPodcast = useGlobalPodcast();
+  if (!globalPodcast?.activeEpisode || !globalPodcast?.isVisible) {
+    return null;
+  }
+  return <div aria-hidden="true" className="h-[72px] w-full bg-[#0A2540]" />;
 }
 
 function formatTime(secs: number): string {
@@ -67,8 +104,19 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
   const [isVisible, setIsVisible] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
 
+  const pathname = usePathname();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const lastSavedRef = useRef<number>(0);
+  const trackedPlaySlugRef = useRef<string | null>(null);
+  const trackedDepthsRef = useRef<Set<25 | 50 | 75 | 100>>(new Set());
+  const listenStartTimestampRef = useRef<number | null>(null);
+
+  const flushListenSummary = useCallback((slug: string, totalSecs: number) => {
+    if (listenStartTimestampRef.current === null) return;
+    const elapsedSeconds = (Date.now() - listenStartTimestampRef.current) / 1000;
+    listenStartTimestampRef.current = null;
+    trackPodcastListenSummary(slug, elapsedSeconds, totalSecs);
+  }, []);
 
   const persistState = useCallback(
     (episode: GlobalPodcastEpisode | null, time: number, visible: boolean) => {
@@ -90,16 +138,48 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
     []
   );
 
-  // Restore saved episode on mount (paused, respecting browser autoplay policies)
+  // Auto-load contextual podcast for current route (or latest episode on Home/hubs), paused, unless dismissed.
   useEffect(() => {
     const timer = window.setTimeout(() => {
       try {
+        if (window.sessionStorage.getItem(DISMISSED_SESSION_KEY) === "1") {
+          return;
+        }
+        if (isPlaying) {
+          return;
+        }
+
+        const allEpisodes = getAllApplinLePodcasts();
+        const blogSlug = pathname?.startsWith("/blog/")
+          ? pathname.slice("/blog/".length).split("/")[0]
+          : undefined;
+        const matched = blogSlug ? getApplinLePodcast(blogSlug) : undefined;
+
+        if (matched) {
+          const idx = allEpisodes.findIndex((e) => e.slug === matched.slug);
+          const epNum = idx >= 0 ? `#${String(allEpisodes.length - idx).padStart(2, "0")}` : undefined;
+          setActiveEpisode(toGlobalEpisode(matched, epNum));
+          setCurrentTime(0);
+          setIsVisible(true);
+          return;
+        }
+
         const raw = window.localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw) as StoredPodcastState;
-        if (parsed?.episode?.slug && parsed.isVisible) {
-          setActiveEpisode(parsed.episode);
-          setCurrentTime(Number.isFinite(parsed.currentTime) ? parsed.currentTime : 0);
+        if (raw) {
+          const parsed = JSON.parse(raw) as StoredPodcastState;
+          if (parsed?.episode?.slug && parsed.isVisible) {
+            setActiveEpisode(parsed.episode);
+            setCurrentTime(Number.isFinite(parsed.currentTime) ? parsed.currentTime : 0);
+            setIsVisible(true);
+            return;
+          }
+        }
+
+        const latest = allEpisodes[0];
+        if (latest) {
+          const epNum = `#${String(allEpisodes.length).padStart(2, "0")}`;
+          setActiveEpisode(toGlobalEpisode(latest, epNum));
+          setCurrentTime(0);
           setIsVisible(true);
         }
       } catch {
@@ -107,10 +187,15 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
       }
     }, 0);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [pathname, isPlaying]);
 
   const playEpisode = useCallback(
     (episode: GlobalPodcastEpisode) => {
+      try {
+        window.sessionStorage.removeItem(DISMISSED_SESSION_KEY);
+      } catch {
+        // Ignore
+      }
       const isSame = activeEpisode?.slug === episode.slug;
       if (isSame && hasInteracted && audioRef.current) {
         if (isPlaying) {
@@ -200,13 +285,21 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const dismiss = useCallback(() => {
+    if (activeEpisode) {
+      flushListenSummary(activeEpisode.slug, activeEpisode.totalSeconds || 360);
+    }
     if (audioRef.current) {
       audioRef.current.pause();
+    }
+    try {
+      window.sessionStorage.setItem(DISMISSED_SESSION_KEY, "1");
+    } catch {
+      // Ignore
     }
     setIsPlaying(false);
     setIsVisible(false);
     persistState(null, 0, false);
-  }, [persistState]);
+  }, [activeEpisode, flushListenSummary, persistState]);
 
   const totalSeconds = activeEpisode?.totalSeconds || 360;
   const progressPercent = Math.min(100, Math.max(0, (currentTime / totalSeconds) * 100));
@@ -243,10 +336,39 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
               }
             }
           }}
+          onPlay={() => {
+            if (trackedPlaySlugRef.current !== activeEpisode.slug) {
+              trackedPlaySlugRef.current = activeEpisode.slug;
+              trackedDepthsRef.current.clear();
+              trackPodcastPlay(
+                activeEpisode.slug,
+                activeEpisode.title,
+                activeEpisode.episodeNumber
+              );
+            }
+            if (listenStartTimestampRef.current === null) {
+              listenStartTimestampRef.current = Date.now();
+            }
+          }}
+          onPause={() => {
+            flushListenSummary(activeEpisode.slug, totalSeconds);
+          }}
           onTimeUpdate={() => {
             if (!audioRef.current) return;
             const t = audioRef.current.currentTime;
             setCurrentTime(t);
+
+            if (totalSeconds > 0) {
+              const percent = (t / totalSeconds) * 100;
+              const milestones: Array<25 | 50 | 75 | 100> = [25, 50, 75, 100];
+              for (const milestone of milestones) {
+                if (percent >= milestone && !trackedDepthsRef.current.has(milestone)) {
+                  trackedDepthsRef.current.add(milestone);
+                  trackPodcastListenDepth(activeEpisode.slug, milestone, activeEpisode.title);
+                }
+              }
+            }
+
             const now = Date.now();
             if (now - lastSavedRef.current > 2000) {
               lastSavedRef.current = now;
@@ -254,6 +376,11 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
             }
           }}
           onEnded={() => {
+            if (!trackedDepthsRef.current.has(100)) {
+              trackedDepthsRef.current.add(100);
+              trackPodcastListenDepth(activeEpisode.slug, 100, activeEpisode.title);
+            }
+            flushListenSummary(activeEpisode.slug, totalSeconds);
             setIsPlaying(false);
             persistState(activeEpisode, 0, isVisible);
           }}

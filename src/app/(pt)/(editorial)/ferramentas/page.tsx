@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import StickySectionHero from "@/components/editorial/StickySectionHero";
 import ToolInteractiveSearch from "@/components/editorial/ToolInteractiveSearch";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
+import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
 import StructuredData, { buildToolsHubSchema } from "@/components/seo/StructuredData";
 import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
@@ -59,6 +60,9 @@ export default function ToolsHubPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
         {/* Campo de Busca + Grid de Cards */}
         <ToolInteractiveSearch initialTools={EDITORIAL_TOOLS} />
+
+        {/* Publicidade Display (Auto Ads Desativado — CLS Zero) */}
+        <AdSenseDisplay className="!my-6" />
 
         {/* Feed "Últimos Guias e Artigos" com Botão "Carregar mais" */}
         <ToolsGuidesFeed articles={publishedArticles} />

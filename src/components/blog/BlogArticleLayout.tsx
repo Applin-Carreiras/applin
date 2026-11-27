@@ -15,7 +15,6 @@ import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import BlogArticleCover from "@/components/blog/BlogArticleCover";
 import BlogAuthorCard from "@/components/blog/BlogAuthorCard";
 import BlogBreadcrumb from "@/components/blog/BlogBreadcrumb";
-import EditorialCorrectionNotice from "@/components/blog/EditorialCorrectionNotice";
 import BlogShareBar from "@/components/blog/BlogShareBar";
 import ArticleCommentsSection from "@/components/blog/ArticleCommentsSection";
 import ArticleHistoryTracker from "@/components/blog/ArticleHistoryTracker";
@@ -29,6 +28,9 @@ import { getBlogArticleToc } from "@/lib/editorial/blogToc";
 import { getBlogHubForCluster } from "@/lib/editorial/hubs";
 import { getContextualLinks } from "@/lib/editorial/interlinking";
 import MostReadArticlesSection from "@/components/editorial/MostReadArticlesSection";
+import MostRecentArticlesSection, {
+  resolveMostRecentArticles,
+} from "@/components/editorial/MostRecentArticlesSection";
 import type { ArticleComment } from "@/lib/editorial/comments";
 
 function textContent(node: ReactNode): string {
@@ -170,6 +172,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const targetHub = getBlogHubForCluster(post.cluster);
   const authorEntity = resolveAuthorEntity(post.authorName);
   const contextualTool = getContextualLinks(post, []).tool;
+  void targetHub;
 
   return (
     <div className="relative mx-auto flex w-full max-w-[1440px] justify-center gap-6 xl:gap-8 px-2 sm:px-4 lg:px-6 my-4 md:my-8">
@@ -304,46 +307,27 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           </section>
         )}
 
-        <div className="space-y-8 sm:space-y-10 w-full">
-          {/* Faixa de Compartilhamento no Fechamento (Benchmark G1) */}
+        <div className="space-y-6 w-full">
+          {/* 1. Compartilhar no Fechamento (linha limpa sem caixa pesada) */}
           <section
             aria-labelledby="bottom-share-heading"
-            className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-5 sm:p-6 shadow-xs"
+            className="border-t border-zinc-200 dark:border-zinc-800 pt-5"
           >
-            <div className="space-y-1.5">
-              <h2
-                id="bottom-share-heading"
-                className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100"
-              >
-                {post.type === "news"
-                  ? "Achou esta notícia útil? Compartilhe com sua rede"
-                  : "Achou este guia útil? Compartilhe com quem está buscando emprego"}
-              </h2>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                Envie diretamente para amigos ou familiares pelo WhatsApp, Facebook ou copie o link.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80">
-              <BlogShareBar title={post.title} locale={post.locale} postSlug={post.slug} />
-            </div>
+            <h2
+              id="bottom-share-heading"
+              className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100 mb-3"
+            >
+              {isNews
+                ? "Achou esta notícia útil? Compartilhe com sua rede"
+                : "Achou este guia útil? Compartilhe com quem está buscando emprego"}
+            </h2>
+            <BlogShareBar title={post.title} locale={post.locale} postSlug={post.slug} />
           </section>
 
+          {/* 2. Fontes Oficiais */}
           <BlogArticleSources sources={post.sources} locale={post.locale} />
 
-          <BlogAuthorCard authorName={authorEntity.name} locale={post.locale} />
-
-          <EditorialCorrectionNotice />
-
-          <BlogTopicTags tags={post.tags} />
-
-          <ArticleCommentsSection
-            articleSlug={post.slug}
-            articleTitle={post.title}
-            initialComments={initialComments}
-          />
-
-          <AdSenseMultiplex />
-
+          {/* 3. Ferramenta Gratuita Contextual (estilo Planner InfoMoney) */}
           {contextualTool && (
             <div className="space-y-2">
               <ContextualArticleCallout variant="tool" tool={contextualTool} />
@@ -359,13 +343,23 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             </div>
           )}
 
-          {!isNews && (
-            <div className="pt-4">
-              <RelatedBlogPosts currentPost={post} />
-            </div>
-          )}
+          {/* 4. Tópicos Relacionados + Card do Autor */}
+          <BlogTopicTags tags={post.tags} />
 
-          {isSensitive ? (
+          <BlogAuthorCard authorName={authorEntity.name} locale={post.locale} />
+
+          {/* 5. Dúvidas e Comentários */}
+          <ArticleCommentsSection
+            articleSlug={post.slug}
+            articleTitle={post.title}
+            initialComments={initialComments}
+          />
+
+          {/* 6. Publicidade Rodapé (Multiplex) */}
+          <AdSenseMultiplex />
+
+          {/* Aviso de bem-estar apenas para temas sensíveis */}
+          {isSensitive && (
             <section className="rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 p-6" aria-labelledby="blog-article-support-title">
               <div className="flex items-start gap-3">
                 <div className="mt-0.5 rounded-full bg-primary/10 p-2 text-primary shrink-0">
@@ -391,42 +385,42 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                 </div>
               </div>
             </section>
-          ) : (
-            <section
-              className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-y border-zinc-200 dark:border-zinc-800 py-5"
-              aria-labelledby="blog-article-cta-title"
-            >
-              <h2 id="blog-article-cta-title" className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-                Quer aprofundar seus conhecimentos em {targetHub.label}?
-              </h2>
-              <Link
-                href={targetHub.path}
-                className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-zinc-900 dark:text-zinc-100 transition hover:bg-zinc-50 dark:hover:bg-zinc-800"
-              >
-                Explorar guias de {targetHub.label}
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </section>
           )}
 
-          <MostReadArticlesSection currentSlug={post.slug} locale={post.locale} mostReadSlugs={mostReadSlugs} />
-
-          <footer aria-label="Transparência editorial" className="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-6 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            <p className="font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">Nota de transparência editorial</p>
-            <p>
-              O Applin publica guias práticos, tutoriais e análises sobre processos seletivos, currículos ATS e mercado de trabalho com base em fontes oficiais e apuração técnica. Conheça nossa{" "}
-              <Link href="/politica-editorial" className="font-medium underline underline-offset-2 text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white">
-                Política Editorial
-              </Link>, consulte nossa{" "}
-              <Link href="/politica-de-correcoes" className="font-medium underline underline-offset-2 text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white">
-                Política de Correções
-              </Link>{" "}
-              ou entre em contato com a equipe pelo canal de{" "}
-              <Link href="/contato-redacao" className="font-medium underline underline-offset-2 text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white">
-                Contato da Redação
-              </Link>.
-            </p>
-          </footer>
+          {/* 7. Grade Única Final de Leitura (Relacionados nos guias OU Últimas Notícias nas notícias) */}
+          {isNews ? (
+            (() => {
+              const recentNews = resolveMostRecentArticles(
+                post.slug,
+                post.locale,
+                undefined,
+                15,
+                undefined,
+                "news"
+              );
+              return recentNews.length > 0 ? (
+                <MostRecentArticlesSection
+                  currentSlug={post.slug}
+                  locale={post.locale}
+                  articles={recentNews}
+                  initialVisible={5}
+                  pageSize={5}
+                  badgeLabel="Tempo real"
+                  heading="Últimas notícias"
+                  description="Acompanhe os últimos editais, concursos, calendários e indicadores do mercado de trabalho."
+                  showAllLink
+                  allHref="/noticias"
+                  allLabel="Ver todas as notícias →"
+                />
+              ) : (
+                <MostReadArticlesSection currentSlug={post.slug} locale={post.locale} mostReadSlugs={mostReadSlugs} />
+              );
+            })()
+          ) : (
+            <div className="pt-2">
+              <RelatedBlogPosts currentPost={post} />
+            </div>
+          )}
         </div>
       </div>
     </article>

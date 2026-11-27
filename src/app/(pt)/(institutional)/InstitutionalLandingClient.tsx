@@ -7,6 +7,7 @@ import HomeIndicatorsPanel from "@/components/editorial/HomeIndicatorsPanel";
 import HomeEmAltaPodcastBand from "@/components/editorial/HomeEmAltaPodcastBand";
 import HomeToolsStrip from "@/components/editorial/tools/HomeToolsStrip";
 import EditorialSpotlightBand from "@/components/editorial/EditorialSpotlightBand";
+import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
 import { FALLBACK_INDICATORS, type WorkerIndicator } from "@/lib/editorial/indicators";
 import { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
@@ -140,6 +141,9 @@ export default function InstitutionalLandingClient({
 
         {/* 2. PAINEL DE INDICADORES COM GRÁFICO NA HOME (ESTILO COTAÇÕES DO INFOMONEY) */}
         <HomeIndicatorsPanel indicators={indicators} />
+
+        {/* PUBLICIDADE DISPLAY (AUTO ADS DESATIVADO — CLS ZERO) */}
+        <AdSenseDisplay className="!my-6" />
 
         {/* 3. FAIXA EM ALTA + PODCAST APPLIN LÊ NA LATERAL */}
         <HomeEmAltaPodcastBand articles={emAltaArticles} episodes={latestPodcasts} />

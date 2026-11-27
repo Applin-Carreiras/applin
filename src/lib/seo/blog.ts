@@ -248,6 +248,7 @@ export function getBlogPostsByAuthor(
 export function getRelatedBlogPosts(
   post: BlogPost,
   posts: readonly BlogPost[] = blogPosts,
+  limit: number = 3,
 ): BlogPost[] {
   if (post.status !== "published") return [];
 
@@ -257,8 +258,8 @@ export function getRelatedBlogPosts(
     .map((id) => getBlogPostByArticleId(id, post.locale, posts))
     .filter((p): p is BlogPost => p?.status === "published");
 
-  if (manual.length >= 3) {
-    return manual.slice(0, 3);
+  if (manual.length >= limit) {
+    return manual.slice(0, limit);
   }
 
   // 2. Fallback automático: preencher com artigos do mesmo cluster/categoria
@@ -271,8 +272,8 @@ export function getRelatedBlogPosts(
 
   const combined = [...manual, ...clusterFallback];
 
-  // 3. Fallback secundário: se o cluster tiver menos de 3, preencher com os mais recentes publicados do locale
-  if (combined.length < 3) {
+  // 3. Fallback secundário: se o cluster tiver menos que limit, preencher com os mais recentes publicados do locale
+  if (combined.length < limit) {
     const recentFallback = getPublishedBlogPosts(post.locale, posts).filter(
       (p) =>
         !selectedIds.has(p.articleId) &&
@@ -281,7 +282,7 @@ export function getRelatedBlogPosts(
     combined.push(...recentFallback);
   }
 
-  return combined.slice(0, 3);
+  return combined.slice(0, limit);
 }
 export function getRecommendedBlogPosts(
   target: BlogCommercialTarget,

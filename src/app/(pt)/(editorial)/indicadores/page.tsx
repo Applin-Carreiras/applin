@@ -4,6 +4,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import StickySectionHero from "@/components/editorial/StickySectionHero";
 import IndicatorSparklineChart from "@/components/editorial/IndicatorSparklineChart";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
+import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
 import StructuredData, { buildIndicatorsHubSchema } from "@/components/seo/StructuredData";
 import { fetchWorkerIndicators, type WorkerIndicator } from "@/lib/editorial/indicators";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
@@ -323,6 +324,9 @@ export default async function IndicatorsHubPage() {
             ))}
           </div>
         </section>
+
+        {/* ─── Publicidade Display (Auto Ads Desativado — CLS Zero) ─── */}
+        <AdSenseDisplay className="!my-4" />
 
         {/* ─── Metodologia e Transparência (FAQ Interativo) ─── */}
         <section aria-label="Perguntas frequentes sobre os indicadores" className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6">

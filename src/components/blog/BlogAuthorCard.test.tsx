@@ -14,7 +14,7 @@ describe("BlogAuthorCard", () => {
   it("renders compact author card for Applin Editorial", () => {
     const html = renderToStaticMarkup(<BlogAuthorCard authorName="Applin Editorial" locale="pt-BR" compact />);
     expect(html).toContain("Applin Editorial");
-    expect(html).toContain("logo-full.png");
+    expect(html).toContain("favicon-512.png");
   });
 
   it("renders expanded author card with bio and credentials", () => {

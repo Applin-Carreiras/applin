@@ -20,6 +20,8 @@ export default function BlogAuthorCard({
   const authorImage = author.image?.startsWith("https://applin.com.br/")
     ? author.image.replace("https://applin.com.br", "")
     : author.image;
+  const isOrganization = author.type === "Organization";
+  const avatarFitClass = isOrganization ? "object-contain bg-white p-1" : "object-cover";
 
   if (compact) {
     return (
@@ -31,7 +33,7 @@ export default function BlogAuthorCard({
               alt={author.name}
               width={44}
               height={44}
-              className="size-11 rounded-full object-cover border border-zinc-200 dark:border-zinc-700 shadow-xs shrink-0"
+              className={`size-11 rounded-full ${avatarFitClass} border border-zinc-200 dark:border-zinc-700 shadow-xs shrink-0`}
             />
           )}
           <div className="min-w-0">
@@ -63,7 +65,7 @@ export default function BlogAuthorCard({
             alt={author.name}
             width={80}
             height={80}
-            className="size-16 sm:size-20 rounded-full object-cover border border-zinc-300 dark:border-zinc-700 shadow-xs shrink-0"
+            className={`size-16 sm:size-20 rounded-full ${avatarFitClass} border border-zinc-300 dark:border-zinc-700 shadow-xs shrink-0`}
           />
         )}
         <div className="min-w-0 flex-1">

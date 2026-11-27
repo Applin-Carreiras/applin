@@ -4,6 +4,7 @@ import type { BlogLocale, BlogPost } from "@/lib/seo/blog";
 import { getBlogPostUrl, getPublishedBlogPosts } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 import { formatEditorialDate } from "@/lib/editorial/formatDate";
+import LoadMoreArticleList from "@/components/editorial/LoadMoreArticleList";
 
 export function parseArticleDate(article: Pick<BlogPost, "publishedAt" | "updatedAt">): number {
   return Date.parse(article.publishedAt || article.updatedAt || "") || 0;
@@ -14,10 +15,16 @@ export interface MostRecentArticlesSectionProps {
   excludeSlugs?: readonly string[];
   locale?: BlogLocale;
   articles?: readonly BlogPost[];
+  filterType?: "article" | "news";
   limit?: number;
+  initialVisible?: number;
+  pageSize?: number;
+  badgeLabel?: string;
   heading?: string;
   description?: string;
   showAllLink?: boolean;
+  allHref?: string;
+  allLabel?: string;
   className?: string;
 }
 
@@ -26,7 +33,8 @@ export function resolveMostRecentArticles(
   locale: BlogLocale = "pt-BR",
   customArticles?: readonly BlogPost[],
   limit: number = 5,
-  excludeSlugs?: readonly string[]
+  excludeSlugs?: readonly string[],
+  filterType?: "article" | "news"
 ): BlogPost[] {
   const excluded = new Set<string>();
   if (currentSlug) excluded.add(currentSlug);
@@ -39,7 +47,13 @@ export function resolveMostRecentArticles(
   const source = customArticles !== undefined ? customArticles : getPublishedBlogPosts(locale);
 
   return [...source]
-    .filter((post) => !excluded.has(post.slug) && (post.status === undefined || post.status === "published"))
+    .filter((post) => {
+      if (excluded.has(post.slug)) return false;
+      if (post.status !== undefined && post.status !== "published") return false;
+      if (filterType === "news") return post.type === "news";
+      if (filterType === "article") return post.type !== "news";
+      return true;
+    })
     .sort((a, b) => parseArticleDate(b) - parseArticleDate(a))
     .slice(0, limit);
 }
@@ -49,17 +63,104 @@ export default function MostRecentArticlesSection({
   excludeSlugs,
   locale = "pt-BR",
   articles: customArticles,
+  filterType,
   limit = 5,
+  initialVisible,
+  pageSize = 5,
+  badgeLabel = "Recém-publicados",
   heading = "Mais recentes no Applin Carreiras",
   description = "Acompanhe em ordem cronológica os últimos guias práticos, análises salariais e tutoriais de carreira.",
   showAllLink = false,
+  allHref = "/blog/recentes",
+  allLabel = "Ver arquivo completo →",
   className = "",
 }: MostRecentArticlesSectionProps) {
-  const posts = resolveMostRecentArticles(currentSlug, locale, customArticles, limit, excludeSlugs);
+  const posts = resolveMostRecentArticles(currentSlug, locale, customArticles, limit, excludeSlugs, filterType);
 
   if (posts.length === 0) {
     return null;
   }
+
+  const listItems = posts.map((post, idx) => {
+    const coverImage = post.media?.coverHorizontal || post.media?.coverSquare;
+    const altText =
+      post.media?.coverAlt ||
+      (post.title ? `Ilustração do guia: ${post.title}` : "Ilustração do guia");
+    const formattedDate = formatEditorialDate(post.publishedAt || post.updatedAt, "short");
+
+    return (
+      <li key={post.slug} className="py-4 sm:py-5 first:pt-1 last:pb-1">
+        <article className="flex items-center gap-3 sm:gap-4 md:gap-5">
+          {/* Número tipográfico grande (Benchmark G1) */}
+          <span
+            aria-hidden="true"
+            className="select-none font-bold text-2xl sm:text-3xl text-zinc-500 dark:text-zinc-400 shrink-0 w-8 sm:w-10 text-right tabular-nums"
+          >
+            {String(idx + 1).padStart(2, "0")}
+          </span>
+
+          {/* Informações e título do artigo (meio) */}
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
+              <span>{post.category}</span>
+              {formattedDate && (
+                <>
+                  <span aria-hidden="true" className="text-zinc-500 dark:text-zinc-400">·</span>
+                  <time
+                    dateTime={post.publishedAt || post.updatedAt}
+                    className="text-zinc-500 dark:text-zinc-400 normal-case tracking-normal"
+                  >
+                    {formattedDate}
+                  </time>
+                </>
+              )}
+              {post.readingTime && (
+                <>
+                  <span aria-hidden="true" className="text-zinc-500 dark:text-zinc-400">·</span>
+                  <span className="text-zinc-500 dark:text-zinc-400 normal-case tracking-normal">
+                    {post.readingTime} de leitura
+                  </span>
+                </>
+              )}
+            </div>
+
+            <h3 className="text-base sm:text-lg font-bold leading-snug text-zinc-900 dark:text-zinc-100">
+              <Link
+                href={getBlogPostUrl(post)}
+                className="hover:underline hover:text-emerald-800 dark:hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100 transition-colors"
+              >
+                {post.title}
+              </Link>
+            </h3>
+          </div>
+
+          {/* Thumbnail à direita (Benchmark G1) */}
+          {coverImage && (
+            <Link
+              href={getBlogPostUrl(post)}
+              tabIndex={-1}
+              aria-hidden="true"
+              className="group/thumb relative shrink-0 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 w-24 sm:w-32 md:w-36 aspect-[16/10] bg-zinc-100 dark:bg-zinc-800 shadow-2xs"
+            >
+              <Image
+                src={coverImage}
+                alt={altText}
+                width={320}
+                height={200}
+                sizes="(min-width: 640px) 144px, 96px"
+                loading="lazy"
+                placeholder="blur"
+                blurDataURL={getBlurPlaceholder(post.media?.blurDataURL)}
+                className="h-full w-full object-cover transition-transform duration-300 group-hover/thumb:scale-105"
+              />
+            </Link>
+          )}
+        </article>
+      </li>
+    );
+  });
+
+  const listClassName = "divide-y divide-zinc-100 dark:divide-zinc-800/40";
 
   return (
     <section
@@ -70,7 +171,7 @@ export default function MostRecentArticlesSection({
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
             <span aria-hidden="true">⏱️</span>
-            <span>Recém-publicados</span>
+            <span>{badgeLabel}</span>
           </span>
         </div>
         <h2
@@ -85,95 +186,26 @@ export default function MostRecentArticlesSection({
         {showAllLink && (
           <div className="pt-1">
             <Link
-              href="/blog/recentes"
+              href={allHref}
               className="inline-flex min-h-[44px] items-center text-sm font-bold text-emerald-800 dark:text-emerald-400 hover:underline"
             >
-              Ver arquivo completo →
+              {allLabel}
             </Link>
           </div>
         )}
       </div>
 
-      <ol className="divide-y divide-zinc-100 dark:divide-zinc-800/40">
-        {posts.map((post, idx) => {
-          const coverImage = post.media?.coverHorizontal || post.media?.coverSquare;
-          const altText =
-            post.media?.coverAlt ||
-            (post.title ? `Ilustração do guia: ${post.title}` : "Ilustração do guia");
-          const formattedDate = formatEditorialDate(post.publishedAt || post.updatedAt, "short");
-
-          return (
-            <li key={post.slug} className="py-4 sm:py-5 first:pt-1 last:pb-1">
-              <article className="flex items-center gap-3 sm:gap-4 md:gap-5">
-                {/* Número tipográfico grande (Benchmark G1) */}
-                <span
-                  aria-hidden="true"
-                  className="select-none font-bold text-2xl sm:text-3xl text-zinc-500 dark:text-zinc-400 shrink-0 w-8 sm:w-10 text-right tabular-nums"
-                >
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-
-                {/* Informações e título do artigo (meio) */}
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
-                    <span>{post.category}</span>
-                    {formattedDate && (
-                      <>
-                        <span aria-hidden="true" className="text-zinc-500 dark:text-zinc-400">·</span>
-                        <time
-                          dateTime={post.publishedAt || post.updatedAt}
-                          className="text-zinc-500 dark:text-zinc-400 normal-case tracking-normal"
-                        >
-                          {formattedDate}
-                        </time>
-                      </>
-                    )}
-                    {post.readingTime && (
-                      <>
-                        <span aria-hidden="true" className="text-zinc-500 dark:text-zinc-400">·</span>
-                        <span className="text-zinc-500 dark:text-zinc-400 normal-case tracking-normal">
-                          {post.readingTime} de leitura
-                        </span>
-                      </>
-                    )}
-                  </div>
-
-                  <h3 className="text-base sm:text-lg font-bold leading-snug text-zinc-900 dark:text-zinc-100">
-                    <Link
-                      href={getBlogPostUrl(post)}
-                      className="hover:underline hover:text-emerald-800 dark:hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100 transition-colors"
-                    >
-                      {post.title}
-                    </Link>
-                  </h3>
-                </div>
-
-                {/* Thumbnail à direita (Benchmark G1) */}
-                {coverImage && (
-                  <Link
-                    href={getBlogPostUrl(post)}
-                    tabIndex={-1}
-                    aria-hidden="true"
-                    className="group/thumb relative shrink-0 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 w-24 sm:w-32 md:w-36 aspect-[16/10] bg-zinc-100 dark:bg-zinc-800 shadow-2xs"
-                  >
-                    <Image
-                      src={coverImage}
-                      alt={altText}
-                      width={320}
-                      height={200}
-                      sizes="(min-width: 640px) 144px, 96px"
-                      loading="lazy"
-                      placeholder="blur"
-                      blurDataURL={getBlurPlaceholder(post.media?.blurDataURL)}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover/thumb:scale-105"
-                    />
-                  </Link>
-                )}
-              </article>
-            </li>
-          );
-        })}
-      </ol>
+      {initialVisible !== undefined && posts.length > initialVisible ? (
+        <LoadMoreArticleList
+          items={listItems}
+          initialVisible={initialVisible}
+          pageSize={pageSize}
+          listTag="ol"
+          listClassName={listClassName}
+        />
+      ) : (
+        <ol className={listClassName}>{listItems}</ol>
+      )}
     </section>
   );
 }

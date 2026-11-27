@@ -40,6 +40,12 @@ Aplique a diretiva `'use client'` **estritamente nos nós-folha da árvore** que
 1. **NUNCA marque rotas (`page.tsx`) ou layouts (`layout.tsx`) com `'use client'`.** Isso destrói o streaming de HTML e prejudica a indexação orgânica.
 2. **Passe dados serializados do Server Component para o Client Component via props.** Evite disparar requisições adicionais de `useEffect` no cliente para dados que o servidor já possui.
 
+### 1.3 Padrão Visual de Hubs & Mini-Header Sticky (`StickySectionHero`)
+Os hubs temáticos (`/ferramentas`, `/podcasts`, `/noticias`, `/indicadores`) e suas páginas internas compartilham a mesma arquitetura visual:
+* **Hero `#0A2540` com Mini-Header no Scroll ([StickySectionHero.tsx](file:///c:/Users/GenildoBurgosBarros/Desktop/bitbucket/teste/applin/src/components/editorial/StickySectionHero.tsx)):** Renderiza o Hero completo no servidor e, quando sai da viewport ao rolar, fixa uma faixa compacta (`z-40`) logo abaixo do `RootHeader` medindo a altura real do `<header>` via `ResizeObserver` (desktop e mobile).
+* **Layout de Hub:** Container `max-w-7xl`, barra de busca client-leaf, grade simétrica `lg:grid-cols-4 gap-6` e seção final de flywheel `ToolsGuidesFeed` (`Últimos Guias e Artigos`).
+* **Player Global Persistente ([GlobalPodcastProvider.tsx](file:///c:/Users/GenildoBurgosBarros/Desktop/bitbucket/teste/applin/src/components/editorial/GlobalPodcastProvider.tsx)):** Envolve o layout `(pt)` mantendo a faixa fixa de áudio colada ao rodapé (`bottom-0 inset-x-0 z-50`) entre navegações, deslocando o `FloatingAction` automaticamente quando visível.
+
 ### 1.3 Arquitetura Visual Applin 3.0 (Padrão Editorial Estilo InfoMoney)
 * **Navegação (`RootHeader.tsx` + `IndicatorsTickerBar.tsx`):**
   * Barra superior fixa (`sticky top-0`) em 3 colunas simétricas: menu drawer (mobile + desktop) + busca à esquerda, logo centralizada e CTA `Ferramentas Grátis` à direita.
