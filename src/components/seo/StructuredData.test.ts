@@ -609,7 +609,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
     it("não injeta VideoObject quando o artigo não possui vídeo cadastrado", () => {
       const postWithoutVideo: BlogPost = {
         ...basePost,
-        slug: "curriculo-para-porteiro" as BlogPost["slug"],
+        slug: "curriculo-jovem-aprendiz" as BlogPost["slug"],
       };
 
       const result = buildBlogPostingStructuredData(postWithoutVideo);
@@ -663,7 +663,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
     it("não injeta AudioObject quando o artigo não possui podcast cadastrado", () => {
       const postWithoutAudio: BlogPost = {
         ...basePost,
-        slug: "curriculo-para-porteiro" as BlogPost["slug"],
+        slug: "curriculo-jovem-aprendiz" as BlogPost["slug"],
       };
 
       const result = buildBlogPostingStructuredData(postWithoutAudio);
