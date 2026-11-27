@@ -186,6 +186,76 @@ export const BLOG_ARTICLES = [
     }
   },
   {
+    "articleId": "abono-salarial-pis-pasep-2026-prazo-saque-dezembro",
+    "translations": {
+      "pt-BR": {
+        "slug": "abono-salarial-pis-pasep-2026-prazo-saque-dezembro",
+        "primaryTopicId": "carreira",
+        "status": "published",
+        "title": "PIS/PASEP 2026: Saque de Até R$ 1.621 Termina em 30/12",
+        "seoTitle": "PIS/PASEP 2026: Saque de Até R$ 1.621 Termina em 30/12",
+        "type": "news",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Fachada de agência da Caixa Econômica Federal responsável pelo pagamento do PIS no Brasil",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/abono-salarial-pis-pasep-2026-prazo-saque-dezembro/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/abono-salarial-pis-pasep-2026-prazo-saque-dezembro/cover-square.webp",
+          "photographer": "Paulo rsmenezes",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Caixa_Economica_Federal_em_Sert%C3%A3o_Santana.JPG"
+        },
+        "description": "Prazo para sacar o Abono Salarial PIS/PASEP 2026 (ano-base 2024) termina em 30 de dezembro. Valores variam de R$ 136 a R$ 1.621. Veja quem tem direito.",
+        "excerpt": "Trabalhadores com carteira assinada no ano-base 2024 têm até 30 de dezembro de 2026 para movimentar ou sacar o Abono Salarial PIS/PASEP de até R$ 1.621,00.",
+        "category": "Carreira & Nichos",
+        "cluster": "carreira",
+        "searchIntent": "informational",
+        "primaryQuestion": "Até quando posso sacar o Abono Salarial PIS/PASEP 2026 e quem tem direito ao valor de até R$ 1.621?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "pis pasep 2026 prazo saque dezembro",
+          "secondaryKeywords": [
+            "abono salarial 2026 até 30 de dezembro",
+            "valor pis 2026 1621 reais",
+            "consultar pis pasep carteira de trabalho digital"
+          ],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [],
+        "publishedAt": "2026-11-27T14:05:00-03:00",
+        "updatedAt": "2026-11-27T19:39:30.731Z",
+        "readingTime": "4 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "O prazo final para sacar o Abono Salarial PIS/PASEP 2026, referente ao ano-base 2024, termina em 30 de dezembro de 2026. Os valores pagos variam de R$ 136,00 a R$ 1.621,00 conforme os meses trabalhados com carteira assinada, e a consulta pode ser feita na Carteira de Trabalho Digital.",
+        "tags": [
+          "carreira",
+          "pis-pasep",
+          "abono-salarial",
+          "clt"
+        ],
+        "sources": [
+          {
+            "isPrimary": true,
+            "publisher": "Governo Federal",
+            "title": "Ministério do Trabalho e Emprego — Abono Salarial",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/abono-salarial"
+          },
+          {
+            "isPrimary": true,
+            "publisher": "Caixa Econômica Federal",
+            "title": "Caixa Econômica Federal — PIS",
+            "url": "https://www.caixa.gov.br/beneficios-trabalhador/pis/Paginas/default.aspx"
+          }
+        ]
+      }
+    }
+  },
+  {
     "articleId": "administrative-assistant-resume",
     "translations": {
       "pt-BR": {
@@ -1454,6 +1524,82 @@ export const BLOG_ARTICLES = [
     }
   },
   {
+    "articleId": "contratacoes-45-mais-santa-catarina-lidera-novo-caged-2026",
+    "translations": {
+      "pt-BR": {
+        "slug": "contratacoes-45-mais-santa-catarina-lidera-novo-caged-2026",
+        "primaryTopicId": "profissionais-50-plus",
+        "status": "published",
+        "title": "Contratações 45+: SC Lidera Vagas com Salário de R$ 2.541",
+        "seoTitle": "Contratações 45+: SC Lidera Vagas com Salário de R$ 2.541",
+        "type": "news",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Audiência pública no Senado Federal sobre o Estatuto do Trabalho e relações trabalhistas no Brasil",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/contratacoes-45-mais-santa-catarina-lidera-novo-caged-2026/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/contratacoes-45-mais-santa-catarina-lidera-novo-caged-2026/cover-square.webp",
+          "photographer": "Senado Federal",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:CDHET_-_Subcomiss%C3%A3o_Tempor%C3%A1ria_do_Estatuto_do_Trabalho_(43042775215).jpg"
+        },
+        "description": "Santa Catarina liderou as contratações formais 45+ em março de 2026 com 31,46 admissões por 10 mil habitantes e salário médio inicial de R$ 2.541,99.",
+        "excerpt": "Brasil somou 420.879 admissões formais de profissionais com 45 anos ou mais em março de 2026, alta de 4,2% sobre fevereiro. Veja o ranking completo por estado.",
+        "category": "Profissionais 50+",
+        "cluster": "profissionais-50-plus",
+        "searchIntent": "informational",
+        "primaryQuestion": "Quais estados mais contrataram profissionais 45+ com carteira assinada em 2026?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "contratações 45+ novo caged",
+          "secondaryKeywords": [
+            "emprego 45 mais por estado",
+            "salário médio inicial 45+",
+            "mercado de trabalho maduro 2026"
+          ],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [],
+        "publishedAt": "2026-11-27T14:00:00-03:00",
+        "updatedAt": "2026-11-27T19:39:22.875Z",
+        "readingTime": "4 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "Em março de 2026, o Brasil registrou 420.879 contratações formais de trabalhadores com 45 anos ou mais, alta de 4,2% em relação a fevereiro. Santa Catarina liderou o ranking proporcional do Novo CAGED com 31,46 admissões por 10 mil habitantes, 26.150 vagas preenchidas e salário médio inicial de R$ 2.541,99.",
+        "tags": [
+          "profissionais-50-plus",
+          "mercado-de-trabalho",
+          "novo-caged",
+          "clt"
+        ],
+        "sources": [
+          {
+            "isPrimary": true,
+            "publisher": "Base dos Dados",
+            "title": "Base dos Dados — Novo CAGED",
+            "url": "https://basedosdados.org/dataset/562b56a3-0b01-4735-a049-eeac5681f056"
+          },
+          {
+            "isPrimary": true,
+            "publisher": "Governo Federal",
+            "title": "Ministério do Trabalho e Emprego — Novo CAGED",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged"
+          },
+          {
+            "isPrimary": false,
+            "publisher": "IBGE",
+            "title": "IBGE — Estimativas de População",
+            "url": "https://www.ibge.gov.br/estatisticas/sociais/populacao/9103-estimativas-de-populacao.html"
+          }
+        ]
+      }
+    }
+  },
+  {
     "articleId": "curitiba-homologa-inscricoes-pss-engenheiro-civil-2026",
     "translations": {
       "pt-BR": {
@@ -2182,6 +2328,76 @@ export const BLOG_ARTICLES = [
     }
   },
   {
+    "articleId": "desemprego-por-estado-pnad-continua-3-trimestre-2026",
+    "translations": {
+      "pt-BR": {
+        "slug": "desemprego-por-estado-pnad-continua-3-trimestre-2026",
+        "primaryTopicId": "carreira",
+        "status": "published",
+        "title": "Desemprego por Estado no 3º Tri de 2026: Ranking do IBGE",
+        "seoTitle": "Desemprego por Estado no 3º Tri de 2026: Ranking do IBGE",
+        "type": "news",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Sede do Centro de Documentação e Disseminação de Informações do IBGE no Brasil",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/desemprego-por-estado-pnad-continua-3-trimestre-2026/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/desemprego-por-estado-pnad-continua-3-trimestre-2026/cover-square.webp",
+          "photographer": "Spoladore",
+          "provider": "IBGE",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Sede_do_CDDI_-_IBGE.JPG"
+        },
+        "description": "Taxa de desocupação no Brasil caiu para 5,17% no 3º trimestre de 2026 segundo a PNAD Contínua do IBGE. Pernambuco lidera com 8,6% e SC tem a menor taxa (2,2%).",
+        "excerpt": "PNAD Contínua do IBGE mostra recuo de 7,2% na taxa nacional de desemprego no 3º trimestre de 2026 frente ao trimestre anterior. Confira o ranking por estado.",
+        "category": "Carreira & Nichos",
+        "cluster": "carreira",
+        "searchIntent": "informational",
+        "primaryQuestion": "Qual foi a taxa de desemprego por estado no 3º trimestre de 2026 segundo o IBGE?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "desemprego por estado pnad contínua 2026",
+          "secondaryKeywords": [
+            "taxa de desocupação ibge 3 trimestre 2026",
+            "ranking desemprego estados brasil",
+            "pnad contínua tabela 4093"
+          ],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [],
+        "publishedAt": "2026-11-27T14:00:00-03:00",
+        "updatedAt": "2026-11-27T19:39:26.185Z",
+        "readingTime": "4 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "A taxa de desocupação no Brasil caiu para 5,17% no 3º trimestre de 2026 segundo a PNAD Contínua do IBGE, recuo de 7,2% ante os 5,57% do 2º trimestre. No recorte estadual, Pernambuco registrou a maior taxa (8,6%) e Santa Catarina manteve o menor índice do país (2,2%).",
+        "tags": [
+          "carreira",
+          "ibge",
+          "pnad-continua",
+          "mercado-de-trabalho"
+        ],
+        "sources": [
+          {
+            "isPrimary": true,
+            "publisher": "IBGE",
+            "title": "IBGE SIDRA — Tabela 4093 (PNAD Contínua)",
+            "url": "https://sidra.ibge.gov.br/tabela/4093"
+          },
+          {
+            "isPrimary": true,
+            "publisher": "IBGE",
+            "title": "IBGE — PNAD Contínua Trimestral",
+            "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html"
+          }
+        ]
+      }
+    }
+  },
+  {
     "articleId": "doorman-access-controller-resume",
     "translations": {
       "pt-BR": {
@@ -2645,6 +2861,82 @@ export const BLOG_ARTICLES = [
             "publisher": "Presidência da República (Planalto)",
             "title": "Lei nº 13.639/2018 — Conselho dos Técnicos Industriais (CFT/CRT)",
             "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13639.htm"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "articleId": "florianopolis-homologa-resultado-pss-saude-016-2026",
+    "translations": {
+      "pt-BR": {
+        "slug": "florianopolis-homologa-resultado-pss-saude-016-2026",
+        "primaryTopicId": "processos-seletivos",
+        "status": "published",
+        "title": "Florianópolis Homologa Resultado Final do PSS Saúde 2026",
+        "seoTitle": "Florianópolis Homologa Resultado Final do PSS Saúde 2026",
+        "type": "news",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Região central de Florianópolis em Santa Catarina com arquitetura histórica",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/florianopolis-homologa-resultado-pss-saude-016-2026/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/florianopolis-homologa-resultado-pss-saude-016-2026/cover-square.webp",
+          "photographer": "Leandro Neumann Ciuffo",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Our_Lady_Flight_into_Egypt_Cathedral,_Florianopolis,_Santa_Catarina,_Brazil.jpg"
+        },
+        "description": "Prefeitura de Florianópolis (SC) homologou o resultado final do Processo Seletivo Simplificado Edital nº 016/2026 para a Rede Municipal de Saúde. Veja como consultar.",
+        "excerpt": "Portaria nº 177/SMS/GAB/2026, publicada no Diário Oficial de Florianópolis em 26/11/2026, oficializa a classificação final do PSS Edital nº 016/2026 na Saúde.",
+        "category": "Carreira & Nichos",
+        "cluster": "processos-seletivos",
+        "searchIntent": "informational",
+        "primaryQuestion": "Onde consultar o resultado final homologado do PSS Saúde Edital 016/2026 de Florianópolis?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "florianópolis pss saúde 016/2026 resultado",
+          "secondaryKeywords": [
+            "portaria 177 sms gab 2026 florianópolis",
+            "processo seletivo saúde florianópolis 2026",
+            "diário oficial florianópolis edital 016/2026"
+          ],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [],
+        "publishedAt": "2026-11-27T14:00:00-03:00",
+        "updatedAt": "2026-11-27T19:39:28.431Z",
+        "readingTime": "3 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "A Prefeitura de Florianópolis (SC) homologou o resultado final do Processo Seletivo Simplificado Edital nº 016/2026 para contratação temporária na Rede Municipal de Saúde. A Portaria nº 177/SMS/GAB/2026 foi publicada no Diário Oficial nº 4310 em 26 de novembro de 2026, com consulta disponível no portal oficial da prefeitura.",
+        "tags": [
+          "processos-seletivos",
+          "florianopolis",
+          "saude",
+          "edital"
+        ],
+        "sources": [
+          {
+            "isPrimary": true,
+            "publisher": "Prefeitura Municipal de Florianópolis",
+            "title": "Diário Oficial de Florianópolis — Edição nº 4310 (PDF Oficial)",
+            "url": "https://data.queridodiario.ok.org.br/4205407/2026-11-26/83ca9bea26dba2f7326a20128fe3e085caab6de9.pdf"
+          },
+          {
+            "isPrimary": true,
+            "publisher": "Prefeitura Municipal de Florianópolis",
+            "title": "Prefeitura de Florianópolis — Processos Seletivos (GPSS)",
+            "url": "https://www.pmf.sc.gov.br/sites/gpss"
+          },
+          {
+            "isPrimary": false,
+            "publisher": "Open Knowledge Brasil",
+            "title": "Querido Diário / Open Knowledge Brasil (CC BY 4.0)",
+            "url": "https://queridodiario.ok.org.br"
           }
         ]
       }
@@ -3305,6 +3597,71 @@ export const BLOG_ARTICLES = [
     }
   },
   {
+    "articleId": "novo-caged-2026-brasil-soma-vagas-formais-setores",
+    "translations": {
+      "pt-BR": {
+        "slug": "novo-caged-2026-brasil-soma-vagas-formais-setores",
+        "primaryTopicId": "carreira",
+        "status": "published",
+        "title": "Novo CAGED 2026: Brasil Soma 1,24 Milhão de Vagas Formais",
+        "seoTitle": "Novo CAGED 2026: Brasil Soma 1,24 Milhão de Vagas Formais",
+        "type": "news",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Audiência pública no Senado Federal sobre trabalho formal e relações trabalhistas no Brasil",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/novo-caged-2026-brasil-soma-vagas-formais-setores/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/novo-caged-2026-brasil-soma-vagas-formais-setores/cover-square.webp",
+          "photographer": "Senado Federal",
+          "provider": "Wikimedia Commons",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:CDHET_-_Subcomiss%C3%A3o_Tempor%C3%A1ria_do_Estatuto_do_Trabalho_(42737550841).jpg"
+        },
+        "description": "Dados do Novo CAGED do MTE mostram 1,24 milhão de novas vagas com carteira assinada em 2026 até setembro e estoque de 48,3 milhões de vínculos formais.",
+        "excerpt": "Antes da divulgação dos dados de outubro marcada para 30 de novembro, o Novo CAGED registra saldo positivo de 1,24 milhão de empregos formais no acumulado de 2026.",
+        "category": "Carreira & Nichos",
+        "cluster": "carreira",
+        "searchIntent": "informational",
+        "primaryQuestion": "Qual é o saldo de empregos formais no Brasil em 2026 segundo o Novo CAGED e quais setores mais contrataram?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "novo caged 2026 vagas formais setores",
+          "secondaryKeywords": [
+            "saldo empregos formais brasil 2026 mte",
+            "setores que mais contratam clt 2026",
+            "divulgação caged outubro 30 novembro 2026"
+          ],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [],
+        "publishedAt": "2026-11-27T14:15:00-03:00",
+        "updatedAt": "2026-11-27T19:39:34.952Z",
+        "readingTime": "4 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "O Brasil acumulou 1,24 milhão de novas vagas com carteira assinada entre janeiro e setembro de 2026, segundo dados oficiais do Novo CAGED do Ministério do Trabalho e Emprego (MTE). Com o avanço, o estoque nacional atingiu 48,3 milhões de vínculos formais antes da divulgação de outubro, marcada para 30 de novembro.",
+        "tags": [
+          "carreira",
+          "novo-caged",
+          "mte",
+          "mercado-de-trabalho",
+          "clt"
+        ],
+        "sources": [
+          {
+            "isPrimary": true,
+            "publisher": "Governo Federal",
+            "title": "Ministério do Trabalho e Emprego — Novo CAGED",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged"
+          }
+        ]
+      }
+    }
+  },
+  {
     "articleId": "older-worker-resume",
     "translations": {
       "pt-BR": {
@@ -3875,6 +4232,76 @@ export const BLOG_ARTICLES = [
             "publisher": "Harvard Business Review",
             "title": "Como explicar uma lacuna em seu currículo",
             "url": "https://hbr.org/2023/06/how-to-explain-a-gap-in-your-resume?language=pt"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "articleId": "seguro-desemprego-2026-valores-parcelas-como-pedir",
+    "translations": {
+      "pt-BR": {
+        "slug": "seguro-desemprego-2026-valores-parcelas-como-pedir",
+        "primaryTopicId": "carreira",
+        "status": "published",
+        "title": "Seguro-Desemprego 2026: Novos Valores e Como Pedir no App",
+        "seoTitle": "Seguro-Desemprego 2026: Novos Valores e Como Pedir no App",
+        "type": "news",
+        "media": {
+          "blurDataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZmlsdGVyIGlkPSJiIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBmMTcyYSIvPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxZTI5M2IiIG9wYWNpdHk9IjAuNiIgZmlsdGVyPSJ1cmwoI2IpIi8+PC9zdmc+",
+          "coverAlt": "Edifício histórico do Ministério do Trabalho no Rio de Janeiro, órgão responsável pelo Seguro-Desemprego",
+          "coverHorizontal": "https://cdn.applin.com.br/blog/articles/seguro-desemprego-2026-valores-parcelas-como-pedir/cover-horizontal.webp",
+          "coverSquare": "https://cdn.applin.com.br/blog/articles/seguro-desemprego-2026-valores-parcelas-como-pedir/cover-square.webp",
+          "photographer": "Donatas Dabravolskas",
+          "provider": "Agência Brasil",
+          "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Antigo_Minist%C3%A9rio_do_Trabalho_-_Rio_de_Janeiro_-_20210326125016.jpg"
+        },
+        "description": "Tabela do Seguro-Desemprego 2026 paga parcelas entre R$ 1.621,00 e R$ 2.518,65 conforme a média salarial. Veja regras, prazos e como solicitar pelo celular.",
+        "excerpt": "Reajustado pelo INPC e pelo salário mínimo vigente, o Seguro-Desemprego 2026 garante piso de R$ 1.621,00 e teto de R$ 2.518,65 para demitidos sem justa causa.",
+        "category": "Carreira & Nichos",
+        "cluster": "carreira",
+        "searchIntent": "informational",
+        "primaryQuestion": "Quais são os valores do Seguro-Desemprego 2026 e como solicitar pelo celular?",
+        "editorial": {
+          "source": "internal",
+          "priority": "B",
+          "primaryKeyword": "seguro desemprego 2026 novos valores",
+          "secondaryKeywords": [
+            "tabela seguro desemprego 2026 teto",
+            "como pedir seguro desemprego carteira digital",
+            "quantas parcelas seguro desemprego clt"
+          ],
+          "contentRole": "satellite",
+          "targetMarket": "BR"
+        },
+        "commercialTarget": "/",
+        "recommendedOn": [
+          "/"
+        ],
+        "relatedArticleIds": [],
+        "publishedAt": "2026-11-27T14:15:00-03:00",
+        "updatedAt": "2026-11-27T19:39:32.736Z",
+        "readingTime": "4 min",
+        "authorName": "Genildo Burgos",
+        "heroAnswer": "A tabela do Seguro-Desemprego 2026 define parcelas entre R$ 1.621,00 (piso) e R$ 2.518,65 (teto) para trabalhadores com carteira assinada demitidos sem justa causa. O pedido pode ser feito diretamente pelo aplicativo Carteira de Trabalho Digital ou pelo Portal Gov.br, com pagamento em 3 a 5 parcelas.",
+        "tags": [
+          "carreira",
+          "seguro-desemprego",
+          "clt",
+          "direitos-trabalhistas"
+        ],
+        "sources": [
+          {
+            "isPrimary": true,
+            "publisher": "Governo Federal",
+            "title": "Ministério do Trabalho e Emprego — Seguro-Desemprego",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/seguro-desemprego"
+          },
+          {
+            "isPrimary": true,
+            "publisher": "Governo Federal",
+            "title": "Portal Gov.br — Solicitar o Seguro-Desemprego",
+            "url": "https://www.gov.br/pt-br/servicos/solicitar-o-seguro-desemprego"
           }
         ]
       }
