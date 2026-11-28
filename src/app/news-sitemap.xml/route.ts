@@ -21,6 +21,24 @@ interface NewsSitemapEntry {
   slug: string;
   title: string;
   publishedAt: string;
+  images: string[];
+}
+
+function collectEntryImages(
+  media?: { coverHorizontal?: string; coverSquare?: string },
+  inlineImages?: readonly string[],
+): string[] {
+  const urls = new Set<string>();
+  const addUrl = (raw?: string) => {
+    if (!raw) return;
+    urls.add(raw.startsWith("http") ? raw : `${SITE_URL}${raw}`);
+  };
+  addUrl(media?.coverHorizontal);
+  addUrl(media?.coverSquare);
+  if (Array.isArray(inlineImages)) {
+    for (const img of inlineImages) addUrl(img);
+  }
+  return Array.from(urls);
 }
 
 export async function GET(): Promise<NextResponse> {
@@ -49,6 +67,7 @@ export async function GET(): Promise<NextResponse> {
         slug: art.slug,
         title: art.title,
         publishedAt: new Date(pubMs).toISOString(),
+        images: collectEntryImages(art.media, art.inlineImages),
       });
     }
   } catch (err) {
@@ -68,12 +87,21 @@ export async function GET(): Promise<NextResponse> {
       slug: post.slug,
       title: post.title,
       publishedAt: new Date(pubMs).toISOString(),
+      images: collectEntryImages(post.media),
     });
   }
 
   const urlNodes = entries
     .map(
-      (entry) => `  <url>
+      (entry) => {
+        const imageTags = entry.images
+          .map(
+            (imgUrl) => `    <image:image>
+      <image:loc>${escapeXml(imgUrl)}</image:loc>
+    </image:image>`,
+          )
+          .join("\n");
+        return `  <url>
     <loc>${SITE_URL}/noticias/${escapeXml(entry.slug)}</loc>
     <news:news>
       <news:publication>
@@ -82,14 +110,16 @@ export async function GET(): Promise<NextResponse> {
       </news:publication>
       <news:publication_date>${entry.publishedAt}</news:publication_date>
       <news:title>${escapeXml(entry.title)}</news:title>
-    </news:news>
-  </url>`,
+    </news:news>${imageTags ? `\n${imageTags}` : ""}
+  </url>`;
+      },
     )
     .join("\n");
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urlNodes}
 </urlset>`;
 

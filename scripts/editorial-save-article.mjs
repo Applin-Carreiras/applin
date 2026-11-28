@@ -168,6 +168,27 @@ function validateArticle(data, resolvedType) {
 
   if (!Array.isArray(data.contentBlocks) || data.contentBlocks.length === 0) {
     errors.push("Campo 'contentBlocks' deve ser um array não-vazio de EditorialBlock.");
+  } else {
+    for (let i = 0; i < data.contentBlocks.length; i++) {
+      const block = data.contentBlocks[i];
+      if (!block || block.type !== 'image') continue;
+      const imgUrl = String(block.src || block.url || '').trim();
+      const isAllowedUrl =
+        imgUrl.startsWith('https://cdn.applin.com.br/') ||
+        imgUrl.startsWith('https://applin.com.br/') ||
+        imgUrl.startsWith('/');
+      if (!imgUrl || !isAllowedUrl) {
+        errors.push(
+          `Bloco image[${i}] deve usar URL da CDN ('https://cdn.applin.com.br/...') ou caminho interno ('/...'). Recebido: '${imgUrl}'.`,
+        );
+      }
+      const altText = String(block.alt || '').trim();
+      if (altText.length < 15) {
+        errors.push(
+          `Bloco image[${i}] exige 'alt' descritivo com no mínimo 15 caracteres para Google Imagens e acessibilidade (atual: ${altText.length}).`,
+        );
+      }
+    }
   }
 
   if (data.heroAnswer && countWords(data.heroAnswer) < 35) {

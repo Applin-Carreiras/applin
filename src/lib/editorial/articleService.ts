@@ -19,6 +19,7 @@ import {
 import type { BlogPost, BlogPostSlug } from "@/lib/seo/blog";
 import { getBlogPostBySlug } from "@/lib/seo/blog";
 import { extractTocFromBlocks } from "@/lib/editorial/blogToc";
+import { extractInlineImagesFromBlocks } from "@/lib/editorial/imageBlocks";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 
 export interface ResolvedArticle {
@@ -65,6 +66,7 @@ export interface RemoteArticleListItem {
     coverAlt?: string;
     blurDataURL?: string;
   };
+  inlineImages?: string[];
 }
 
 /**
@@ -90,24 +92,30 @@ export async function fetchRemoteArticlesList(options?: {
       });
 
       if (dynamoItems && dynamoItems.length > 0) {
-        return dynamoItems.map((item) => ({
-          id: item.id,
-          sourceUri: `applin/blog/${item.slug}`,
-          title: item.title,
-          seoTitle: item.seoTitle,
-          status: item.status,
-          type: item.type,
-          cluster: item.cluster,
-          category: item.category ?? "Carreira & Nichos",
-          slug: item.slug,
-          publishedAt: item.publishedAt,
-          updatedAt: item.updatedAt,
-          reviewedAt: item.reviewedAt,
-          description: item.description,
-          excerpt: item.excerpt,
-          authorName: item.authorName,
-          media: item.media,
-        }));
+        return dynamoItems.map((item) => {
+          const inlineImages = extractInlineImagesFromBlocks(item.contentBlocks).map(
+            (img) => img.url,
+          );
+          return {
+            id: item.id,
+            sourceUri: `applin/blog/${item.slug}`,
+            title: item.title,
+            seoTitle: item.seoTitle,
+            status: item.status,
+            type: item.type,
+            cluster: item.cluster,
+            category: item.category ?? "Carreira & Nichos",
+            slug: item.slug,
+            publishedAt: item.publishedAt,
+            updatedAt: item.updatedAt,
+            reviewedAt: item.reviewedAt,
+            description: item.description,
+            excerpt: item.excerpt,
+            authorName: item.authorName,
+            media: item.media,
+            ...(inlineImages.length > 0 ? { inlineImages } : {}),
+          };
+        });
       }
     } catch (err) {
       console.warn("[articleService] Falha ao consultar DynamoDB para listar artigos:", err);

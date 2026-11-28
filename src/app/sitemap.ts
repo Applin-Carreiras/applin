@@ -80,10 +80,10 @@ function resolvePostSitemapImages(post: BlogPost): string[] {
 }
 
 function resolveRemoteItemSitemapImages(item: RemoteArticleListItem): string[] {
-  const images: string[] = [];
+  const images = new Set<string>();
 
   if (item.media?.coverHorizontal) {
-    images.push(
+    images.add(
       item.media.coverHorizontal.startsWith("http")
         ? item.media.coverHorizontal
         : `${siteUrl}${item.media.coverHorizontal}`,
@@ -91,14 +91,23 @@ function resolveRemoteItemSitemapImages(item: RemoteArticleListItem): string[] {
   }
 
   if (item.media?.coverSquare) {
-    images.push(
+    images.add(
       item.media.coverSquare.startsWith("http")
         ? item.media.coverSquare
         : `${siteUrl}${item.media.coverSquare}`,
     );
   }
 
-  return images;
+  if (Array.isArray(item.inlineImages)) {
+    for (const inlineUrl of item.inlineImages) {
+      if (!inlineUrl) continue;
+      images.add(
+        inlineUrl.startsWith("http") ? inlineUrl : `${siteUrl}${inlineUrl}`,
+      );
+    }
+  }
+
+  return Array.from(images);
 }
 
 /**

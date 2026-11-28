@@ -436,6 +436,38 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(image.caption).toBe("Profissional de serviços gerais limpando piso corporativo");
     });
 
+    it("emits image as ImageObject[] including inline chart blocks when blocks contain type=image", () => {
+      const postWithMedia: BlogPost = {
+        ...basePost,
+        media: {
+          coverHorizontal: "https://cdn.applin.com.br/blog/articles/teste/cover-horizontal.webp",
+          coverAlt: "Capa editorial do artigo",
+        },
+      };
+      const blocks = [
+        {
+          type: "image" as const,
+          src: "https://cdn.applin.com.br/dados/charts/trends_vaga_emprego_ranking_uf.png",
+          alt: "Gráfico dos 10 estados com maior interesse em vaga de emprego (2026-11)",
+          caption: "Fonte: Google Trends (referência 2026-11), cruzado com códigos IBGE.",
+          width: 1200,
+          height: 675,
+        },
+      ];
+
+      const result = buildBlogPostingStructuredData(postWithMedia, blocks);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+      const blogPosting = graph.find((n) => n["@type"] === "BlogPosting") as Record<string, unknown>;
+      expect(Array.isArray(blogPosting.image)).toBe(true);
+
+      const images = blogPosting.image as Array<Record<string, unknown>>;
+      expect(images).toHaveLength(2);
+      expect(images[0].url).toBe("https://cdn.applin.com.br/blog/articles/teste/cover-horizontal.webp");
+      expect(images[1]["@type"]).toBe("ImageObject");
+      expect(images[1].contentUrl).toBe("https://cdn.applin.com.br/dados/charts/trends_vaga_emprego_ranking_uf.png");
+      expect(images[1].caption).toBe("Fonte: Google Trends (referência 2026-11), cruzado com códigos IBGE.");
+    });
+
     it("generates institutional home structured data with WebPage, WebSite, and Organization", () => {
       const result = buildInstitutionalHomeStructuredData();
       const graph = result["@graph"] as Array<Record<string, unknown>>;

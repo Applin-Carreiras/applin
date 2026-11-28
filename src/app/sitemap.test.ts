@@ -322,4 +322,38 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
       ).toBe(false);
     }
   });
+
+  it("includes inlineImages alongside cover images in sitemap entries for remote articles and news", async () => {
+    vi.spyOn(articleService, "fetchRemoteArticlesList").mockResolvedValueOnce([
+      {
+        id: "chart-news",
+        sourceUri: "https://applin.com.br/noticias/vaga-de-emprego-novembro",
+        title: "Vaga de Emprego Novembro",
+        status: "published",
+        type: "news",
+        cluster: "carreira",
+        category: "Carreira & Nichos",
+        slug: "vaga-de-emprego-novembro",
+        publishedAt: "2026-11-27T00:05:00-03:00",
+        media: {
+          coverHorizontal: "https://cdn.applin.com.br/blog/articles/vaga-de-emprego-novembro/cover-horizontal.webp",
+        },
+        inlineImages: [
+          "https://cdn.applin.com.br/dados/charts/trends_vaga_emprego_ranking_uf.png",
+        ],
+      },
+    ]);
+
+    const entries = await sitemap();
+    const newsEntry = entries.find(
+      (e) => e.url === "https://applin.com.br/noticias/vaga-de-emprego-novembro",
+    );
+    expect(newsEntry).toBeDefined();
+    expect(newsEntry?.images).toContain(
+      "https://cdn.applin.com.br/blog/articles/vaga-de-emprego-novembro/cover-horizontal.webp",
+    );
+    expect(newsEntry?.images).toContain(
+      "https://cdn.applin.com.br/dados/charts/trends_vaga_emprego_ranking_uf.png",
+    );
+  });
 });
