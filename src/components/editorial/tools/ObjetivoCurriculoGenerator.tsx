@@ -3,6 +3,7 @@
 import React, { useState, useRef } from "react";
 import { Sparkles, Copy, Check, RotateCcw, HelpCircle, ShieldCheck } from "lucide-react";
 import { CurriculoA4Mockup } from "./CurriculoA4Mockup";
+import ToolSharePrompt from "./ToolSharePrompt";
 
 type AreaAtuacao =
   | "servicos_gerais"
@@ -476,6 +477,14 @@ export default function ObjetivoCurriculoGenerator() {
               <span>{copiado ? "Objetivo Copiado com Sucesso!" : "Copiar Frase de Objetivo"}</span>
             </button>
           </div>
+
+          <ToolSharePrompt
+            toolSlug="gerador-objetivo-curriculo"
+            toolName="Gerador de Objetivo Profissional"
+            visible={true}
+            headline="Objetivo pronto! Ajude quem também está montando currículo"
+            description="Compartilhe esta ferramenta gratuita com um amigo ou grupo de vagas no WhatsApp."
+          />
         </div>
       )}
     </div>

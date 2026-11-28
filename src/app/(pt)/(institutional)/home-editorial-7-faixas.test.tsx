@@ -32,8 +32,10 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(html).not.toContain("ESCUTE TAMBÉM");
   });
 
-  it("renders MostRecentArticlesSection with recent articles on home", () => {
+  it("renders MostRecentArticlesSection and HomeVideosSection on home", () => {
     expect(html).toContain("Últimos Guias Publicados");
+    expect(html).toContain("Vídeos em Destaque");
+    expect(html).toContain('href="/videos"');
   });
 
   it("keeps home footer clean without loose WhatsAppQuickCopy block", () => {

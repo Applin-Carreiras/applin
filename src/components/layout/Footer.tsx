@@ -82,6 +82,8 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
     {
       title: "Canais & Multimídia",
       links: [
+        { label: "Vídeos", href: "/videos" },
+        { label: "Web Stories", href: "/web-stories" },
         { label: "Podcast Applin Lê", href: "/podcasts" },
         { label: "Canal no YouTube", href: "https://www.youtube.com/@ApplinCarreiras", external: true },
         { label: "Feed RSS", href: "/feed.xml", external: true },

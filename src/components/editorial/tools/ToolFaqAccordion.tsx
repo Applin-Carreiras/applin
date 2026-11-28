@@ -97,6 +97,31 @@ const TOOL_FAQS: Record<string, { title: string; items: FaqItem[] }> = {
       },
     ],
   },
+  'gerador-curriculo-ats': {
+    title: 'Dúvidas sobre Currículo ATS (Gupy, Kenoby e Sólides)',
+    items: [
+      {
+        question: 'O que é um currículo compatível com ATS (Gupy, Kenoby, Sólides)?',
+        answer:
+          'ATS (Sistema de Rastreamento de Candidatos) é o robô usado por empresas e portais de emprego para ler currículos automaticamente. Um currículo compatível usa estrutura linear de 1 coluna, títulos de seção claros (Experiência Profissional, Formação, Habilidades) e texto selecionável sem gráficos ou barras de progresso.',
+      },
+      {
+        question: 'Por que o PDF de 1 coluna funciona melhor que modelos do Canva?',
+        answer:
+          'Muitos modelos visuais com duas colunas, ícones e caixas de texto fazem o robô de triagem embaralhar a ordem das frases ou ignorar informações importantes. O formato de 1 coluna garante leitura limpa tanto pelos robôs quanto pelos recrutadores.',
+      },
+      {
+        question: 'Posso importar um currículo pronto em PDF ou Word (.docx)?',
+        answer:
+          'Sim! Na primeira etapa do gerador, você pode selecionar seu arquivo .pdf, .docx, .md ou .txt. A ferramenta extrai os dados automaticamente e mostra uma tela de conferência antes de preencher os campos.',
+      },
+      {
+        question: 'Meus dados pessoais ficam salvos em algum servidor?',
+        answer:
+          'Não. Todo o processo de leitura do arquivo, edição e geração do PDF ou Word acontece diretamente no seu navegador, sem cadastro e sem envio dos seus dados para terceiros.',
+      },
+    ],
+  },
 };
 
 export function getToolFaqItems(toolSlug: string): FaqItem[] {

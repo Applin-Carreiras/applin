@@ -21,6 +21,8 @@ export const HEADER_CLUSTER_LINKS: readonly NavItem[] = BLOG_CATEGORY_FILTERS
 export const MAIN_NAV_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
   { label: "Notícias", href: "/noticias" },
+  { label: "Vídeos", href: "/videos" },
+  { label: "Web Stories", href: "/web-stories" },
   {
     label: "Guias & Artigos",
     href: "/#feed-artigos",
@@ -90,6 +92,8 @@ export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
   { label: "Guias & Artigos", href: "/#feed-artigos" },
   { label: "Ferramentas Gratuitas", href: "/ferramentas" },
   { label: "Podcasts", href: "/podcasts" },
+  { label: "Vídeos", href: "/videos" },
+  { label: "Web Stories", href: "/web-stories" },
   { label: "Artigos Salvos", href: "/salvos" },
 ];
 
@@ -103,6 +107,8 @@ export const EDITORIAL_SUBNAV_LINKS: readonly NavItem[] = [
   { label: "Negócios & MEI", href: "/categoria/negocios-e-mei" },
   { label: "Direitos & Dinheiro", href: "/categoria/direitos-e-dinheiro" },
   { label: "Podcasts", href: "/podcasts" },
+  { label: "Vídeos", href: "/videos" },
+  { label: "Web Stories", href: "/web-stories" },
 ];
 
 export interface BlogNavigationSection {

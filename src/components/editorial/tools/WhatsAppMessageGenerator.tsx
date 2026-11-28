@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { MessageSquare, Copy, Check, Send, RotateCcw, HelpCircle, ShieldCheck } from "lucide-react";
+import ToolSharePrompt from "./ToolSharePrompt";
 
 type SituacaoVaga = "anuncio" | "primeiro_emprego" | "indicacao" | "experiente" | "followup";
 
@@ -306,6 +307,14 @@ export default function WhatsAppMessageGenerator() {
               <span>Enviar Direto para o WhatsApp</span>
             </a>
           </div>
+
+          <ToolSharePrompt
+            toolSlug="gerador-mensagem-whatsapp"
+            toolName="Gerador de Mensagem de WhatsApp para Vagas"
+            visible={true}
+            headline="Mensagem pronta! Compartilhe com quem está buscando vaga"
+            description="Muita gente perde oportunidades por enviar apenas o arquivo solto. Indique esta ferramenta no WhatsApp."
+          />
         </div>
       )}
     </div>

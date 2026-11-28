@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import StickySectionHero from "@/components/editorial/StickySectionHero";
 import PodcastHubClient, { type PodcastHubEpisodeItem } from "@/components/editorial/PodcastHubClient";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
-import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
+import { AdSenseDisplay, AdSenseSidebar } from "@/components/blog/AdSenseUnit";
 import StructuredData, { buildPodcastsHubSchema } from "@/components/seo/StructuredData";
 import {
   getAllApplinLePodcasts,
@@ -85,11 +85,18 @@ export default function PodcastsHubPage() {
         </div>
       </StickySectionHero>
 
-      {/* ─── Corpo: Player em Destaque + Busca + Grade de Episódios + Guias ─── */}
+      {/* ─── Corpo: Lista 1 Coluna + Sidebar AdSense (Desktop) + Guias ─── */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
-        <PodcastHubClient episodes={episodes} />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-8">
+            <PodcastHubClient episodes={episodes} />
+          </div>
+          <aside className="hidden lg:block lg:col-span-4 sticky top-24">
+            <AdSenseSidebar className="!my-0" />
+          </aside>
+        </div>
 
-        <AdSenseDisplay className="!my-6" />
+        <AdSenseDisplay className="!my-6 lg:hidden" />
 
         <ToolsGuidesFeed articles={publishedArticles} />
       </div>

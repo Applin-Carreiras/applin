@@ -57,6 +57,12 @@ export async function POST(request: NextRequest) {
         revalidatePath("/blog");
         revalidatePath("/sitemap.xml");
         revalidatePath("/feed.xml");
+      } else if (path.startsWith("/web-stories/")) {
+        revalidatePath("/web-stories");
+        revalidatePath("/sitemap.xml");
+      } else if (path === "/videos") {
+        revalidatePath("/videos");
+        revalidatePath("/sitemap.xml");
       }
     }
 

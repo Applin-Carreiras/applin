@@ -1,0 +1,38 @@
+name: Sync YouTube Videos (@ApplinCarreiras to S3/CDN)
+
+on:
+  schedule:
+    # Executa diariamente às 09:00 UTC (06:00 BRT)
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-videos
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    name: Sync YouTube RSS Feed to S3/CDN
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync YouTube Feed and Upload dados/videos.json to S3/CDN
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ secrets.AWS_REGION || 'us-east-2' }}
+          REVALIDATION_SECRET: ${{ secrets.REVALIDATION_SECRET }}
+        run: node ./scripts/sync-videos-cdn.mjs

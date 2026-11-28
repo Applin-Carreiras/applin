@@ -22,7 +22,7 @@ describe("Dynamic Tool Page (/ferramentas/[slug])", () => {
   it("generateStaticParams pre-renders all registered tools", async () => {
     const params = await generateStaticParams();
     expect(params.length).toBe(EDITORIAL_TOOLS.length);
-    expect(params.length).toBe(4);
+    expect(params.length).toBe(5);
     expect(params.map((p) => p.slug)).toEqual(EDITORIAL_TOOLS.map((t) => t.slug));
   });
 

@@ -9,6 +9,7 @@ import {
   SalarioLiquidoIllustration,
   WhatsAppIllustration,
   ObjetivoIllustration,
+  CurriculoAtsIllustration,
 } from "./tools/ToolIllustrations";
 
 interface ToolInteractiveSearchProps {
@@ -34,6 +35,7 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
     if (slug.includes("salario-liquido")) return <SalarioLiquidoIllustration className="w-full h-36" />;
     if (slug.includes("rescisao")) return <RescisaoIllustration className="w-full h-36" />;
     if (slug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-36" />;
+    if (slug.includes("curriculo-ats")) return <CurriculoAtsIllustration className="w-full h-36" />;
     if (slug.includes("objetivo")) return <ObjetivoIllustration className="w-full h-36" />;
     return <RescisaoIllustration className="w-full h-36" />;
   };
@@ -61,6 +63,14 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
         pill: "bg-emerald-100 text-emerald-800 border-emerald-200",
         action: "Gerar mensagem",
         actionColor: "text-emerald-700 group-hover:text-emerald-800",
+      };
+    }
+    if (slug.includes("curriculo-ats")) {
+      return {
+        label: "CURRÍCULO ATS",
+        pill: "bg-blue-100 text-blue-900 border-blue-200",
+        action: "Criar currículo",
+        actionColor: "text-[#0A2540] group-hover:text-blue-900",
       };
     }
     if (slug.includes("objetivo")) {
@@ -112,6 +122,11 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
                 {/* Banner Ilustrado Superior */}
                 <div className="relative">
                   {renderIllustration(tool.slug)}
+                  {tool.isFeatured ? (
+                    <span className="absolute top-3 right-3 z-20 rounded-full bg-[#BA2221] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
+                      Destaque
+                    </span>
+                  ) : null}
                 </div>
 
                 {/* Conteúdo do Card */}

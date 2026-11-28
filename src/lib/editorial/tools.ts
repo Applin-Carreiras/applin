@@ -50,9 +50,32 @@ export interface EditorialTool {
   readonly features: readonly string[];
   readonly iconName: string;
   readonly isNew?: boolean;
+  readonly isFeatured?: boolean;
 }
 
 export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
+  {
+    slug: "gerador-curriculo-ats",
+    name: "Gerador de Currículo ATS Grátis (PDF e Word)",
+    seoTitle: "Gerador de Currículo ATS Grátis para Gupy (PDF/Word) | Applin",
+    shortDescription:
+      "Importe seu currículo ou preencha passo a passo para baixar em PDF e Word (1 coluna) compatível com Gupy e sistemas ATS, sem cadastro.",
+    fullDescription:
+      "Crie ou converta seu currículo para o formato linear de 1 coluna aceito por robôs de triagem (ATS) como Gupy, Kenoby e Sólides, com prévia ao vivo e download gratuito.",
+    category: "curriculo-ats",
+    categoryLabel: "Currículo & Modelos",
+    targetArticleSlug: "curriculo-para-servicos-gerais",
+    status: "active",
+    hostingMode: "native",
+    features: [
+      "100% gratuito, sem cadastro e privado no seu aparelho",
+      "Importa seu PDF ou Word atual para formatar em 1 coluna",
+      "Download imediato em PDF, Word (.docx) e Texto (.md)",
+    ],
+    iconName: "FileText",
+    isNew: true,
+    isFeatured: true,
+  },
   {
     slug: "calculadora-rescisao-clt",
     name: "Calculadora de Rescisão Trabalhista CLT",
