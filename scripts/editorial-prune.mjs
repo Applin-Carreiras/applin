@@ -33,6 +33,11 @@ const {
   listArticlesFromDynamo,
   isDynamoConfigured
 } = await import('../src/lib/db/dynamo.ts');
+const { isS3Configured } = await import('../src/lib/aws/s3.ts');
+const {
+  publishArticleToCdn,
+  removeArticleFromCdn,
+} = await import('../src/lib/editorial/cdnStore.ts');
 
 export const PRUNED_SLUGS = [
   "curriculo-para-programador-junior",
@@ -234,6 +239,9 @@ async function main() {
     art.status = 'archived';
     art.updatedAt = now;
     await saveArticleToDynamo(art);
+    if (isS3Configured()) {
+      await removeArticleFromCdn(slug, { purgeCloudflare: false }).catch(() => {});
+    }
     archivedCount++;
     console.log(`   ✅ [${archivedCount}/28] Arquivado: ${slug}`);
   }
@@ -270,6 +278,9 @@ async function main() {
     if (modified) {
       art.updatedAt = now;
       await saveArticleToDynamo(art);
+      if (isS3Configured() && art.status === 'published') {
+        await publishArticleToCdn(art, { saveRevision: true, purgeCloudflare: false }).catch(() => {});
+      }
       sanitizedCount++;
       console.log(`   ✨ Artigo higienizado no DynamoDB: ${art.slug}`);
     }
