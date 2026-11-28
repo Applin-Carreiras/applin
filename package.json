@@ -20,10 +20,7 @@
     "validate:env": "node ./scripts/validate-env.mjs",
     "cache:warm": "node ./scripts/warm-cache.mjs",
     "prebuild": "node scripts/validate-redirect-targets.mjs",
-    "validate:redirects": "node scripts/validate-redirects.mjs",
-    "story:generate": "node ./scripts/story-generate.mjs",
-    "story:publish": "node ./scripts/story-publish.mjs",
-    "videos:sync": "node ./scripts/sync-videos-cdn.mjs"
+    "validate:redirects": "node scripts/validate-redirects.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1159.0",
