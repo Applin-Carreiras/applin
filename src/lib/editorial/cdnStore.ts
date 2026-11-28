@@ -5,8 +5,8 @@ import {
   deleteS3Object,
   getS3JsonObject,
   putS3JsonObject,
-} from "@/lib/aws/s3";
-import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
+} from "../aws/s3.ts";
+import type { EditorialBlock } from "./editorial-ast.ts";
 
 export const EDITORIAL_CDN_INDEX_KEY = "editorial/index.json";
 export const EDITORIAL_CDN_PUBLISHED_PREFIX = "editorial/published";

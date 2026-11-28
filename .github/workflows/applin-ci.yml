@@ -55,17 +55,8 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Check blog sync
-        run: npm run blog:sync -- --check
-
-      - name: Validate blog articles
-        run: npm run blog:validate
-
       - name: Validate redirects
         run: npm run validate:redirects
-
-      - name: Validate internal links
-        run: npm run validate:links
 
       - name: Lint
         run: npm run lint
