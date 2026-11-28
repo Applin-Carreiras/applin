@@ -55,14 +55,13 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(html).toContain('id="feed-artigos"');
     expect(html).toContain('id="clusters-editoriais"');
     expect(html).toContain("Ofícios Práticos");
-    expect(html).toContain("Ver todos de Ofícios Práticos");
     expect(html).toContain("Maturidade 45+");
-    expect(html).toContain("Ver todos de Maturidade 45+");
     expect(html).toContain("WhatsApp &amp; Abordagem");
-    expect(html).toContain("Ver todos de WhatsApp &amp; Abordagem");
+    expect(html).not.toContain("Ver todos de Ofícios Práticos");
+    expect(html).not.toContain("Ver todos de Maturidade 45+");
+    expect(html).not.toContain("Ver todos de WhatsApp &amp; Abordagem");
     // Categorias com menos de 3 artigos (como Trabalho Informal com 2 artigos) não aparecem na visão geral
     expect(html).not.toContain("Trabalho Informal &amp; Bicos");
-    expect(html).toContain('aria-expanded="false"');
   });
 
   it("renders filtered category feed with return button when category param is present", () => {

@@ -60,11 +60,23 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
       title: "Editorial",
       links: [
         { label: "Início", href: "/" },
-        { label: "Notícias", href: "/noticias" },
+        { label: "Últimas Notícias", href: "/noticias" },
         { label: "Guias & Artigos", href: "/#feed-artigos" },
+        { label: "Indicadores do Trabalho", href: "/indicadores" },
+        { label: "Carreira", href: "/categoria/carreira" },
+        { label: "Mercado & Dados", href: "/categoria/mercado-e-dados" },
+        { label: "Ofícios & Currículo", href: "/categoria/oficios-e-curriculo" },
+        { label: "Maturidade 50+", href: "/categoria/maturidade-50" },
+        { label: "Negócios & MEI", href: "/categoria/negocios-e-mei" },
+        { label: "Direitos & Dinheiro", href: "/categoria/direitos-e-dinheiro" },
+      ],
+    },
+    {
+      title: "Aprenda & Explore",
+      links: [
         { label: "Ferramentas Gratuitas", href: "/ferramentas" },
-        { label: "Artigos Salvos", href: "/salvos" },
-        { label: "Política Editorial", href: "/politica-editorial" },
+        { label: "Guias Recentes", href: "/blog/recentes" },
+        { label: "Quem Somos", href: "/quem-somos" },
       ],
     },
     {
@@ -72,25 +84,20 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
       links: [
         { label: "Podcast Applin Lê", href: "/podcasts" },
         { label: "Canal no YouTube", href: "https://www.youtube.com/@ApplinCarreiras", external: true },
-        { label: "YouTube Music", href: "https://music.youtube.com/@ApplinCarreiras", external: true },
         { label: "Feed RSS", href: "/feed.xml", external: true },
       ],
     },
     {
-      title: "Redação & Suporte",
+      title: "Transparência & Suporte",
       links: [
-        { label: "Contato da Redação", href: "/contato-redacao" },
-        { label: "Central de Ajuda", href: helpHref },
+        { label: "Política Editorial", href: "/politica-editorial" },
         { label: "Política de Correções", href: "/politica-de-correcoes" },
-        { label: "redacao@applin.com.br", href: "mailto:redacao@applin.com.br", external: true },
-      ],
-    },
-    {
-      title: "Transparência",
-      links: [
+        { label: "Diretrizes de IA", href: "/politica-editorial#inteligencia-artificial" },
         { label: "Termos de Uso", href: termsHref },
         { label: "Política de Privacidade", href: privacyHref },
-        { label: "Diretrizes de IA", href: "/politica-editorial#inteligencia-artificial" },
+        { label: "Central de Ajuda", href: helpHref },
+        { label: "Contato da Redação", href: "/contato-redacao" },
+        { label: "redacao@applin.com.br", href: "mailto:redacao@applin.com.br", external: true },
       ],
     },
   ];
@@ -201,28 +208,10 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
         style={{ borderColor: COLORS.footerBorder }}
       >
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 pb-24 sm:pb-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+          <div className="flex flex-col items-center justify-center gap-2 text-center">
             <p className="text-xs" style={{ color: COLORS.footerMuted }}>
               {t("footer.rights", { year: new Date().getFullYear() })}
             </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs" style={{ color: COLORS.footerMuted }}>
-              <Link href={termsHref} className="hover:underline hover:text-white">
-                Termos de Uso
-              </Link>
-              <span aria-hidden="true">·</span>
-              <Link href={privacyHref} className="hover:underline hover:text-white">
-                Política de Privacidade
-              </Link>
-              <span aria-hidden="true">·</span>
-              <Link href="/politica-editorial" className="hover:underline hover:text-white">
-                Política Editorial
-              </Link>
-              <span aria-hidden="true">·</span>
-              <Link href="/politica-de-correcoes" className="hover:underline hover:text-white">
-                Política de Correções
-              </Link>
-            </div>
           </div>
 
           {/* AI Disclosure Note */}
