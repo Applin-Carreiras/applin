@@ -6,6 +6,7 @@ import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
 import { getApplinLePodcast, type ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
 import { resolveWikidataEntity } from "@/lib/seo/wikidataTaxonomy";
+import { buildArticleCoverImageObject, buildArticleImagesField } from "@/lib/editorial/imageBlocks";
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 
 const SITE_URL = "https://applin.com.br";
@@ -371,57 +372,11 @@ function buildDefaultImageObject(caption: string, url = `${SITE_URL}/opengraph-i
 }
 
 function buildArticleImageObject(post: BlogPost): Record<string, unknown> {
-  const media = post.media;
-  if (!media?.coverHorizontal) {
-    return buildDefaultImageObject(media?.coverAlt || `${post.title} | Blog Applin`, getBlogArticleOgImageUrl(post));
-  }
-
-  const imageUrl = media.coverHorizontal.startsWith("http")
-    ? media.coverHorizontal
-    : `${SITE_URL}${media.coverHorizontal}`;
-
-  const creditText = media.photographer && media.provider
-    ? `${media.photographer} / ${media.provider}`
-    : media.photographer
-      ? media.photographer
-      : media.provider
-        ? media.provider
-        : "Applin Carreiras";
-
-  const license = media.sourcePageUrl || `${SITE_URL}/politica-editorial`;
-  const acquireLicensePage = media.sourcePageUrl || `${SITE_URL}/politica-editorial`;
-  const copyrightNotice = media.provider
-    ? `© ${creditText}. Uso editorial no Applin Carreiras.`
-    : "© Applin Carreiras. Todos os direitos reservados.";
-
-  const creator = media.photographer
-    ? {
-        "@type": "Person",
-        name: media.photographer,
-      }
-    : {
-        "@type": "Organization",
-        name: media.provider || "Applin Carreiras",
-        url: SITE_URL,
-      };
-
-  return {
-    "@type": "ImageObject",
-    "@id": `${imageUrl}#image`,
-    url: imageUrl,
-    contentUrl: imageUrl,
-    width: 1200,
-    height: 675,
-    caption: media.coverAlt || `${post.title} | Blog Applin`,
-    creditText,
-    creator,
-    copyrightHolder: {
-      "@id": `${SITE_URL}/#organization`,
-    },
-    copyrightNotice,
-    license,
-    acquireLicensePage,
-  };
+  return buildArticleCoverImageObject(
+    post,
+    buildDefaultImageObject(post.media?.coverAlt || `${post.title} | Blog Applin`, getBlogArticleOgImageUrl(post)),
+    SITE_URL,
+  );
 }
 
 export interface ArticleStructuredComment {
@@ -472,7 +427,12 @@ export function buildBlogPostingStructuredData(
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", ".hero-answer", "article > p:first-of-type"],
     },
-    image: buildArticleImageObject(post),
+    image: buildArticleImagesField({
+      coverImage: buildArticleImageObject(post),
+      postTitle: post.title,
+      blocks,
+      siteUrl: SITE_URL,
+    }),
     author: {
       "@type": authorEntity.type || "Organization",
       "@id": authorId,
