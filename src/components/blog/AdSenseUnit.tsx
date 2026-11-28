@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Script from "next/script";
+
+const ADSENSE_SCRIPT_SRC =
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1617947243547979";
 
 export interface AdSenseUnitProps {
   slot: string;
@@ -27,6 +29,15 @@ export default function AdSenseUnit({
     if (pushedRef.current) return;
     const element = adRef.current;
     if (!element || typeof window === "undefined") return;
+
+    // Injeta o script do AdSense sem `data-nscript` do next/script (evita aviso no console)
+    if (!document.querySelector(`script[src*="adsbygoogle.js"]`)) {
+      const script = document.createElement("script");
+      script.src = ADSENSE_SCRIPT_SRC;
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      document.head.appendChild(script);
+    }
 
     const pushAd = () => {
       if (pushedRef.current) return;
@@ -75,17 +86,10 @@ export default function AdSenseUnit({
   }, [format]);
 
   return (
-    <>
-      <Script
-        id="google-adsense"
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1617947243547979"
-        strategy="lazyOnload"
-        crossOrigin="anonymous"
-      />
-      <aside
-        className={`my-8 w-full min-h-[280px] overflow-hidden text-center rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 px-0 py-2 sm:p-4 border border-zinc-100 dark:border-zinc-800/80 ${className}`}
-        {...(label ? { "aria-label": label } : {})}
-      >
+    <aside
+      className={`my-8 w-full min-h-[280px] overflow-hidden text-center rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 px-0 py-2 sm:p-4 border border-zinc-100 dark:border-zinc-800/80 ${className}`}
+      {...(label ? { "aria-label": label } : {})}
+    >
       {label ? (
         <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
           {label}
@@ -102,7 +106,6 @@ export default function AdSenseUnit({
         {...(responsive ? { "data-full-width-responsive": "true" } : {})}
       />
     </aside>
-    </>
   );
 }
 
