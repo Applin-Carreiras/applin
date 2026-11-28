@@ -34,6 +34,8 @@
     "news:validate": "node ./scripts/editorial-save-article.mjs --type news --dry-run",
     "news:save": "node ./scripts/editorial-save-article.mjs --type news",
     "news:publish": "node ./scripts/editorial-publish.mjs",
+    "editorial:cdn-sync": "node ./scripts/editorial-cdn-sync.mjs",
+    "editorial:process-inbox": "node ./scripts/editorial-cdn-sync.mjs --process-inbox",
     "blog:sync-most-read": "node ./scripts/sync-most-read.mjs",
     "blog:comments": "node ./scripts/blog-comments-digest.mjs",
     "seo:bofu": "node ./scripts/seo-bofu-miner.mjs",
