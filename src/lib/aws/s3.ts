@@ -155,9 +155,11 @@ export interface UploadWebStoryMediaResult {
   success: boolean;
   posterPortraitUrl: string;
   slideBackgroundUrl: string;
+  slideBackgroundUrls: string[];
   s3Keys: {
     posterPortrait: string;
     slideBackground: string;
+    slideBackgrounds: string[];
   };
   bytes: {
     posterPortrait: number;
@@ -168,7 +170,7 @@ export interface UploadWebStoryMediaResult {
 /**
  * Converte a imagem fonte em WebP nas proporções exigidas pelo Google Web Stories:
  * - 3:4 (900x1200) para `poster-portrait-src`
- * - 9:16 (1080x1920) para fundo full-bleed dos slides
+ * - 3 variações 9:16 (1080x1920) para evitar repetição visual entre slides
  */
 export async function uploadWebStoryMedia(
   options: UploadArticleMediaOptions,
@@ -193,17 +195,29 @@ export async function uploadWebStoryMedia(
     .webp({ quality: 85, effort: 6 })
     .toBuffer();
 
-  const slideBgBuffer = await sharp(imageBuffer)
-    .resize(1080, 1920, {
-      fit: "cover",
-      position: "attention",
-    })
-    .webp({ quality: 84, effort: 6 })
-    .toBuffer();
+  const [bgCenterBuffer, bgWestBlurBuffer, bgEastBuffer] = await Promise.all([
+    sharp(imageBuffer)
+      .resize(1080, 1920, { fit: "cover", position: "attention" })
+      .webp({ quality: 84, effort: 6 })
+      .toBuffer(),
+    sharp(imageBuffer)
+      .resize(1080, 1920, { fit: "cover", position: "west" })
+      .blur(2.2)
+      .modulate({ brightness: 0.88 })
+      .webp({ quality: 82, effort: 6 })
+      .toBuffer(),
+    sharp(imageBuffer)
+      .resize(1080, 1920, { fit: "cover", position: "east" })
+      .modulate({ brightness: 0.92 })
+      .webp({ quality: 84, effort: 6 })
+      .toBuffer(),
+  ]);
 
   const suffix = version ? `-${version}` : "";
   const keyPoster = `web-stories/${cleanSlug}/poster-3x4${suffix}.webp`;
-  const keySlideBg = `web-stories/${cleanSlug}/slide-bg-9x16${suffix}.webp`;
+  const keySlideBg1 = `web-stories/${cleanSlug}/slide-bg-9x16${suffix}.webp`;
+  const keySlideBg2 = `web-stories/${cleanSlug}/slide-bg-2-9x16${suffix}.webp`;
+  const keySlideBg3 = `web-stories/${cleanSlug}/slide-bg-3-9x16${suffix}.webp`;
 
   await Promise.all([
     s3.send(
@@ -218,25 +232,51 @@ export async function uploadWebStoryMedia(
     s3.send(
       new PutObjectCommand({
         Bucket: bucket,
-        Key: keySlideBg,
-        Body: slideBgBuffer,
+        Key: keySlideBg1,
+        Body: bgCenterBuffer,
+        ContentType: "image/webp",
+        CacheControl: "public, max-age=31536000, immutable",
+      }),
+    ),
+    s3.send(
+      new PutObjectCommand({
+        Bucket: bucket,
+        Key: keySlideBg2,
+        Body: bgWestBlurBuffer,
+        ContentType: "image/webp",
+        CacheControl: "public, max-age=31536000, immutable",
+      }),
+    ),
+    s3.send(
+      new PutObjectCommand({
+        Bucket: bucket,
+        Key: keySlideBg3,
+        Body: bgEastBuffer,
         ContentType: "image/webp",
         CacheControl: "public, max-age=31536000, immutable",
       }),
     ),
   ]);
 
+  const slideBackgroundUrls = [
+    `${CDN_BASE_URL}/${keySlideBg1}`,
+    `${CDN_BASE_URL}/${keySlideBg2}`,
+    `${CDN_BASE_URL}/${keySlideBg3}`,
+  ];
+
   return {
     success: true,
     posterPortraitUrl: `${CDN_BASE_URL}/${keyPoster}`,
-    slideBackgroundUrl: `${CDN_BASE_URL}/${keySlideBg}`,
+    slideBackgroundUrl: slideBackgroundUrls[0],
+    slideBackgroundUrls,
     s3Keys: {
       posterPortrait: keyPoster,
-      slideBackground: keySlideBg,
+      slideBackground: keySlideBg1,
+      slideBackgrounds: [keySlideBg1, keySlideBg2, keySlideBg3],
     },
     bytes: {
       posterPortrait: posterBuffer.length,
-      slideBackground: slideBgBuffer.length,
+      slideBackground: bgCenterBuffer.length,
     },
   };
 }

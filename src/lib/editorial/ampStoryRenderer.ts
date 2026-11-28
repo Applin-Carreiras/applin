@@ -1,4 +1,5 @@
 import {
+  WEB_STORY_BRAND_OVERLAY_LOGO_URL,
   WEB_STORY_PUBLISHER_LOGO_URL,
   WEB_STORY_PUBLISHER_NAME,
   WEB_STORY_SITE_URL,
@@ -30,23 +31,39 @@ const AMP_CUSTOM_CSS = `
   .applin-scrim {
     background: linear-gradient(
       to top,
-      rgba(6, 21, 38, 0.94) 0%,
-      rgba(10, 37, 64, 0.82) 48%,
-      rgba(10, 37, 64, 0.18) 100%
+      rgba(6, 21, 38, 0.95) 0%,
+      rgba(10, 37, 64, 0.78) 52%,
+      rgba(6, 21, 38, 0.42) 100%
     );
   }
   .applin-scrim-center {
-    background: rgba(6, 21, 38, 0.78);
+    background: linear-gradient(
+      to bottom,
+      rgba(6, 21, 38, 0.76) 0%,
+      rgba(10, 37, 64, 0.84) 50%,
+      rgba(6, 21, 38, 0.90) 100%
+    );
+  }
+  .applin-brand-layer {
+    align-content: start;
+    justify-items: end;
+    padding: 50px 18px 0;
+    pointer-events: none;
+  }
+  .applin-brand-logo {
+    opacity: 0.94;
   }
   .applin-layer {
     align-content: end;
-    padding: 28px 22px 42px;
-    gap: 10px;
+    padding: 28px 24px 44px;
+    gap: 12px;
   }
   .applin-layer-center {
     align-content: center;
-    padding: 28px 24px;
-    gap: 12px;
+    justify-items: center;
+    text-align: center;
+    padding: 72px 28px 56px;
+    gap: 14px;
   }
   .applin-kicker {
     display: inline-block;
@@ -57,27 +74,49 @@ const AMP_CUSTOM_CSS = `
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 4px 10px;
+    padding: 5px 12px;
     border-radius: 4px;
+  }
+  .applin-step-pill {
+    display: inline-block;
+    width: fit-content;
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    background: rgba(10, 37, 64, 0.75);
+    color: #FACC15;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
   }
   .applin-title {
     font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 27px;
-    line-height: 1.18;
+    font-size: 28px;
+    line-height: 1.2;
     font-weight: 700;
     color: #ffffff;
     margin: 0;
   }
+  .applin-layer-center .applin-title {
+    font-size: 26px;
+    line-height: 1.24;
+  }
   .applin-text {
-    font-size: 16px;
-    line-height: 1.48;
+    font-size: 18px;
+    line-height: 1.5;
     color: #f1f5f9;
     margin: 0;
+  }
+  .applin-layer-center .applin-text {
+    font-size: 19px;
+    line-height: 1.48;
+    max-width: 310px;
   }
   .applin-meta {
     font-size: 12px;
     color: #cbd5e1;
-    margin-top: 6px;
+    margin-top: 4px;
   }
 `;
 
@@ -128,6 +167,13 @@ export function renderAmpStoryHtml(story: WebStoryRecord): string {
       const scrimClass = isCenter ? "applin-scrim-center" : "applin-scrim";
       const layerClass = isCenter ? "applin-layer-center" : "applin-layer";
       const headingTag = index === 0 ? "h1" : "h2";
+      const isStepKicker =
+        slide.kicker &&
+        (/^\d+\/\d+$/.test(slide.kicker) ||
+          slide.kicker.toLowerCase().includes("passo") ||
+          slide.kicker.toLowerCase().includes("ponto") ||
+          slide.kicker.toLowerCase().includes("regra"));
+      const kickerClass = isStepKicker ? "applin-step-pill" : "applin-kicker";
 
       return `      <amp-story-page id="${escapeHtml(slide.id || `slide-${index + 1}`)}">
         <amp-story-grid-layer template="fill">
@@ -137,14 +183,34 @@ export function renderAmpStoryHtml(story: WebStoryRecord): string {
             height="1920"
             layout="responsive"
             alt="${escapeHtml(slide.imageAlt || slide.title)}"
+            animate-in="zoom-in"
+            animate-in-duration="8s"
           ></amp-img>
         </amp-story-grid-layer>
         <amp-story-grid-layer template="fill" class="${scrimClass}"></amp-story-grid-layer>
+        <amp-story-grid-layer template="vertical" class="applin-brand-layer">
+          <amp-img
+            src="${escapeHtml(WEB_STORY_BRAND_OVERLAY_LOGO_URL)}"
+            width="96"
+            height="40"
+            layout="fixed"
+            alt="Applin Carreiras"
+            class="applin-brand-logo"
+          ></amp-img>
+        </amp-story-grid-layer>
         <amp-story-grid-layer template="vertical" class="${layerClass}">
-          ${slide.kicker ? `<span class="applin-kicker">${escapeHtml(slide.kicker)}</span>` : ""}
-          <${headingTag} class="applin-title">${escapeHtml(slide.title)}</${headingTag}>
-          ${slide.text ? `<p class="applin-text">${escapeHtml(slide.text)}</p>` : ""}
-          ${index === 0 ? `<p class="applin-meta">Por ${escapeHtml(story.authorName || "Applin Editorial")}</p>` : ""}
+          ${
+            slide.kicker
+              ? `<span class="${kickerClass}" animate-in="fade-in" animate-in-duration="0.45s">${escapeHtml(slide.kicker)}</span>`
+              : ""
+          }
+          <${headingTag} class="applin-title" animate-in="fly-in-bottom" animate-in-duration="0.55s" animate-in-delay="0.08s">${escapeHtml(slide.title)}</${headingTag}>
+          ${
+            slide.text
+              ? `<p class="applin-text" animate-in="fly-in-bottom" animate-in-duration="0.6s" animate-in-delay="0.16s">${escapeHtml(slide.text)}</p>`
+              : ""
+          }
+          ${index === 0 ? `<p class="applin-meta" animate-in="fade-in" animate-in-duration="0.6s" animate-in-delay="0.22s">Por ${escapeHtml(story.authorName || "Applin Editorial")}</p>` : ""}
         </amp-story-grid-layer>
         ${
           isLast

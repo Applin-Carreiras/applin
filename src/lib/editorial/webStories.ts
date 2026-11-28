@@ -13,6 +13,8 @@ export const WEB_STORY_SITE_URL = "https://applin.com.br";
 export const WEB_STORY_PUBLISHER_NAME = "Applin";
 export const WEB_STORY_PUBLISHER_LOGO_URL =
   "https://applin.com.br/apple-touch-icon.png";
+export const WEB_STORY_BRAND_OVERLAY_LOGO_URL =
+  "https://cdn.applin.com.br/brand/applin-story-logo-white.png";
 
 export const WEB_STORY_LIMITS = {
   minSlides: 4,

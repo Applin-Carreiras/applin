@@ -89,7 +89,12 @@ function truncateText(text, maxChars) {
   return `${clean.slice(0, maxChars - 1).trimEnd()}…`;
 }
 
-function extractSlidesFromArticle(article, bgImageUrl) {
+function extractSlidesFromArticle(article, bgImageUrls) {
+  const bgPool = Array.isArray(bgImageUrls) && bgImageUrls.length > 0
+    ? bgImageUrls
+    : [String(bgImageUrls || "")];
+  const pickBg = (idx) => bgPool[idx % bgPool.length];
+
   const slides = [];
   const category = article.category || "Carreira";
   const coverAlt = article.media?.coverAlt || article.title;
@@ -103,7 +108,7 @@ function extractSlidesFromArticle(article, bgImageUrl) {
       article.heroAnswer || article.description || "",
       WEB_STORY_LIMITS.maxSlideTextChars,
     ),
-    imageUrl: bgImageUrl,
+    imageUrl: pickBg(0),
     imageAlt: coverAlt,
     layout: "bottom",
   });
@@ -113,10 +118,21 @@ function extractSlidesFromArticle(article, bgImageUrl) {
     : Array.isArray(article.blocks)
       ? article.blocks
       : [];
+
+  // Coleta imagens internas do artigo (se existirem) para enriquecer o pool visual
+  for (const block of blocks) {
+    const extraSrc = block?.type === "image" ? block.src || block.url : "";
+    if (extraSrc && extraSrc.startsWith("https://") && !bgPool.includes(extraSrc)) {
+      bgPool.push(extraSrc);
+    }
+  }
+
   let currentTitle = "";
+  let listCounter = 0;
 
   for (const block of blocks) {
-    if (slides.length >= 8) break;
+    if (slides.length >= 9) break;
+
     if (block?.type === "heading" && block.text) {
       currentTitle = truncateText(
         block.text,
@@ -129,35 +145,68 @@ function extractSlidesFromArticle(article, bgImageUrl) {
           id: `slide-${slides.length + 1}`,
           title: currentTitle,
           text: truncateText(rawText, WEB_STORY_LIMITS.maxSlideTextChars),
-          imageUrl: bgImageUrl,
+          imageUrl: pickBg(slides.length),
           imageAlt: coverAlt,
-          layout: "bottom",
+          layout: "center",
         });
         currentTitle = "";
+      } else if (slides.length < 3) {
+        slides.push({
+          id: `slide-${slides.length + 1}`,
+          kicker: "Contexto",
+          title: "O que está em jogo agora",
+          text: truncateText(rawText, WEB_STORY_LIMITS.maxSlideTextChars),
+          imageUrl: pickBg(slides.length),
+          imageAlt: coverAlt,
+          layout: "center",
+        });
+      }
+    } else if (
+      block?.type === "table" &&
+      Array.isArray(block.rows) &&
+      block.rows.length > 0
+    ) {
+      for (const row of block.rows.slice(0, 2)) {
+        if (slides.length >= 9) break;
+        if (Array.isArray(row) && row.length >= 2) {
+          slides.push({
+            id: `slide-${slides.length + 1}`,
+            kicker: "Resumo em dados",
+            title: truncateText(row[0], WEB_STORY_LIMITS.maxSlideTitleChars),
+            text: truncateText(row[1], WEB_STORY_LIMITS.maxSlideTextChars),
+            imageUrl: pickBg(slides.length),
+            imageAlt: coverAlt,
+            layout: "center",
+          });
+        }
       }
     } else if (
       (block?.type === "list" || block?.type === "checklist") &&
       Array.isArray(block.items) &&
-      block.items.length > 0 &&
-      currentTitle
+      block.items.length > 0
     ) {
-      const summary = block.items.slice(0, 2).join(" • ");
-      slides.push({
-        id: `slide-${slides.length + 1}`,
-        title: currentTitle,
-        text: truncateText(summary, WEB_STORY_LIMITS.maxSlideTextChars),
-        imageUrl: bgImageUrl,
-        imageAlt: coverAlt,
-        layout: "bottom",
-      });
+      const itemsToUse = block.items.slice(0, 3);
+      for (const item of itemsToUse) {
+        if (slides.length >= 9) break;
+        listCounter += 1;
+        slides.push({
+          id: `slide-${slides.length + 1}`,
+          kicker: `Ponto ${listCounter}`,
+          title: currentTitle || "Fique atento a este requisito",
+          text: truncateText(item, WEB_STORY_LIMITS.maxSlideTextChars),
+          imageUrl: pickBg(slides.length),
+          imageAlt: coverAlt,
+          layout: "center",
+        });
+      }
       currentTitle = "";
-    } else if (block?.type === "callout" && block.text && currentTitle) {
+    } else if (block?.type === "callout" && block.text) {
       slides.push({
         id: `slide-${slides.length + 1}`,
         kicker: "Atenção",
-        title: currentTitle,
+        title: currentTitle || "Alerta importante",
         text: truncateText(block.text, WEB_STORY_LIMITS.maxSlideTextChars),
-        imageUrl: bgImageUrl,
+        imageUrl: pickBg(slides.length),
         imageAlt: coverAlt,
         layout: "center",
       });
@@ -165,16 +214,17 @@ function extractSlidesFromArticle(article, bgImageUrl) {
     }
   }
 
-  // Fallback com keyTakeaways caso o artigo tenha poucos blocos heading+paragraph
-  if (slides.length < 4 && Array.isArray(article.keyTakeaways)) {
+  // Fallback com keyTakeaways caso ainda tenha menos de 6 slides
+  if (slides.length < 6 && Array.isArray(article.keyTakeaways)) {
     for (const takeaway of article.keyTakeaways) {
-      if (slides.length >= 6) break;
+      if (slides.length >= 8) break;
+      listCounter += 1;
       slides.push({
         id: `slide-${slides.length + 1}`,
-        kicker: "Ponto-chave",
+        kicker: `Ponto ${listCounter}`,
         title: "O que você precisa saber",
         text: truncateText(takeaway, WEB_STORY_LIMITS.maxSlideTextChars),
-        imageUrl: bgImageUrl,
+        imageUrl: pickBg(slides.length),
         imageAlt: coverAlt,
         layout: "center",
       });
@@ -191,7 +241,7 @@ function extractSlidesFromArticle(article, bgImageUrl) {
     kicker: "Saiba mais",
     title: "Confira todos os detalhes e fontes oficiais",
     text: `Toque abaixo para ${ctaLabel.toLowerCase()} no portal Applin.`,
-    imageUrl: bgImageUrl,
+    imageUrl: pickBg(slides.length),
     imageAlt: coverAlt,
     layout: "center",
   });
@@ -223,7 +273,7 @@ async function main() {
   const sourceCoverUrl =
     article.media?.coverHorizontal || article.media?.coverSquare || "";
   let posterPortraitUrl = sourceCoverUrl;
-  let slideBgUrl = sourceCoverUrl;
+  let slideBgUrls = [sourceCoverUrl];
 
   if (uploadMedia) {
     if (!isS3Configured()) {
@@ -247,8 +297,8 @@ async function main() {
       imageBuffer: imgBuf,
     });
     posterPortraitUrl = mediaResult.posterPortraitUrl;
-    slideBgUrl = mediaResult.slideBackgroundUrl;
-    console.log(`✅ Mídia gerada na CDN:\n   - Poster 3:4: ${posterPortraitUrl}\n   - Fundo 9:16: ${slideBgUrl}`);
+    slideBgUrls = mediaResult.slideBackgroundUrls;
+    console.log(`✅ Mídia gerada na CDN:\n   - Poster 3:4: ${posterPortraitUrl}\n   - Fundos 9:16: ${slideBgUrls.length} variações`);
   }
 
   const sourceType = article.type === "news" ? "news" : "article";
@@ -276,7 +326,7 @@ async function main() {
     outlinkUrl: `${WEB_STORY_SITE_URL}${outlinkPath}`,
     outlinkLabel:
       sourceType === "news" ? "Ler notícia completa" : "Ler guia completo",
-    slides: extractSlidesFromArticle(article, slideBgUrl),
+    slides: extractSlidesFromArticle(article, slideBgUrls),
     publishedAt: article.publishedAt || now,
     updatedAt: now,
   };
