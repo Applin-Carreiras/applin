@@ -95,6 +95,9 @@ function isKnownRoute(pathname, routes, blogSlugs) {
   if (pathname.startsWith("/indicadores/")) {
     return true;
   }
+  if (pathname.startsWith("/categoria/")) {
+    return true;
+  }
   return pathname.startsWith("/blog/") && blogSlugs.has(pathname.slice("/blog/".length));
 }
 

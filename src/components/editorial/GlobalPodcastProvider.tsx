@@ -106,6 +106,7 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
 
   const pathname = usePathname();
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const pendingAutoPlayRef = useRef<boolean>(false);
   const lastSavedRef = useRef<number>(0);
   const trackedPlaySlugRef = useRef<string | null>(null);
   const trackedDepthsRef = useRef<Set<25 | 50 | 75 | 100>>(new Set());
@@ -197,59 +198,94 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
         // Ignore
       }
       const isSame = activeEpisode?.slug === episode.slug;
-      if (isSame && hasInteracted && audioRef.current) {
+      const audio = audioRef.current;
+
+      if (isSame && hasInteracted && audio) {
         if (isPlaying) {
-          audioRef.current.pause();
+          audio.pause();
           setIsPlaying(false);
         } else {
-          audioRef.current.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+          if (episode.audioUrl && audio.getAttribute("src") !== episode.audioUrl) {
+            audio.src = episode.audioUrl;
+          }
+          audio
+            .play()
+            .then(() => setIsPlaying(true))
+            .catch(() => setIsPlaying(false));
         }
         setIsVisible(true);
         return;
       }
 
       const resumeTime = isSame ? currentTime : 0;
+      pendingAutoPlayRef.current = true;
       setActiveEpisode(episode);
       setCurrentTime(resumeTime);
       setIsVisible(true);
       setHasInteracted(true);
       persistState(episode, resumeTime, true);
 
-      setTimeout(() => {
-        if (audioRef.current) {
-          if (resumeTime > 0 && Number.isFinite(audioRef.current.duration)) {
-            audioRef.current.currentTime = resumeTime;
-          }
-          audioRef.current.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+      if (audio && episode.audioUrl) {
+        if (audio.getAttribute("src") !== episode.audioUrl) {
+          audio.src = episode.audioUrl;
         }
-      }, 60);
+        audio.volume = volume;
+        audio.muted = isMuted;
+        if (resumeTime > 0 && Number.isFinite(audio.duration)) {
+          audio.currentTime = resumeTime;
+        }
+        audio
+          .play()
+          .then(() => {
+            pendingAutoPlayRef.current = false;
+            setIsPlaying(true);
+          })
+          .catch(() => setIsPlaying(false));
+      }
     },
-    [activeEpisode?.slug, currentTime, hasInteracted, isPlaying, persistState]
+    [activeEpisode?.slug, currentTime, hasInteracted, isMuted, isPlaying, persistState, volume]
   );
 
   const togglePlay = useCallback(() => {
     if (!activeEpisode) return;
+    const audio = audioRef.current;
+    if (!audio) return;
+
     if (!hasInteracted) {
       setHasInteracted(true);
-      setTimeout(() => {
-        if (audioRef.current) {
-          if (currentTime > 0) {
-            audioRef.current.currentTime = currentTime;
-          }
-          audioRef.current.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
-        }
-      }, 60);
+      if (activeEpisode.audioUrl && audio.getAttribute("src") !== activeEpisode.audioUrl) {
+        audio.src = activeEpisode.audioUrl;
+      }
+      audio.volume = volume;
+      audio.muted = isMuted;
+      if (currentTime > 0 && Number.isFinite(audio.duration)) {
+        audio.currentTime = currentTime;
+      }
+      pendingAutoPlayRef.current = true;
+      audio
+        .play()
+        .then(() => {
+          pendingAutoPlayRef.current = false;
+          setIsPlaying(true);
+        })
+        .catch(() => setIsPlaying(false));
       return;
     }
-    if (!audioRef.current) return;
+
     if (isPlaying) {
-      audioRef.current.pause();
+      audio.pause();
       setIsPlaying(false);
-      persistState(activeEpisode, audioRef.current.currentTime, isVisible);
+      persistState(activeEpisode, audio.currentTime, isVisible);
     } else {
-      audioRef.current.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+      if (activeEpisode.audioUrl && audio.getAttribute("src") !== activeEpisode.audioUrl) {
+        audio.src = activeEpisode.audioUrl;
+      }
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
     }
-  }, [activeEpisode, currentTime, hasInteracted, isPlaying, isVisible, persistState]);
+  }, [activeEpisode, currentTime, hasInteracted, isMuted, isPlaying, isVisible, persistState, volume]);
 
   const seekTo = useCallback(
     (seconds: number) => {
@@ -321,81 +357,90 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
     >
       {children}
 
-      {/* Single persistent audio element across route transitions */}
-      {activeEpisode && (
-        <audio
-          ref={audioRef}
-          key={activeEpisode.audioUrl ?? activeEpisode.slug}
-          src={hasInteracted ? activeEpisode.audioUrl : undefined}
-          onLoadedMetadata={() => {
-            if (audioRef.current) {
-              audioRef.current.volume = volume;
-              audioRef.current.muted = isMuted;
-              if (currentTime > 0 && Math.abs(audioRef.current.currentTime - currentTime) > 1.5) {
-                audioRef.current.currentTime = currentTime;
-              }
+      {/* Single persistent audio element across route transitions (always mounted for 1-click play) */}
+      <audio
+        ref={audioRef}
+        preload="metadata"
+        onCanPlay={() => {
+          if (pendingAutoPlayRef.current && audioRef.current) {
+            pendingAutoPlayRef.current = false;
+            audioRef.current.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+          }
+        }}
+        onLoadedMetadata={() => {
+          if (audioRef.current) {
+            audioRef.current.volume = volume;
+            audioRef.current.muted = isMuted;
+            if (currentTime > 0 && Math.abs(audioRef.current.currentTime - currentTime) > 1.5) {
+              audioRef.current.currentTime = currentTime;
             }
-          }}
-          onPlay={() => {
-            if (trackedPlaySlugRef.current !== activeEpisode.slug) {
-              trackedPlaySlugRef.current = activeEpisode.slug;
-              trackedDepthsRef.current.clear();
-              trackPodcastPlay(
-                activeEpisode.slug,
-                activeEpisode.title,
-                activeEpisode.episodeNumber
-              );
-            }
-            if (listenStartTimestampRef.current === null) {
-              listenStartTimestampRef.current = Date.now();
-            }
-          }}
-          onPause={() => {
+          }
+        }}
+        onPlay={() => {
+          setIsPlaying(true);
+          if (!activeEpisode) return;
+          if (trackedPlaySlugRef.current !== activeEpisode.slug) {
+            trackedPlaySlugRef.current = activeEpisode.slug;
+            trackedDepthsRef.current.clear();
+            trackPodcastPlay(
+              activeEpisode.slug,
+              activeEpisode.title,
+              activeEpisode.episodeNumber
+            );
+          }
+          if (listenStartTimestampRef.current === null) {
+            listenStartTimestampRef.current = Date.now();
+          }
+        }}
+        onPause={() => {
+          setIsPlaying(false);
+          if (activeEpisode) {
             flushListenSummary(activeEpisode.slug, totalSeconds);
-          }}
-          onTimeUpdate={() => {
-            if (!audioRef.current) return;
-            const t = audioRef.current.currentTime;
-            setCurrentTime(t);
+          }
+        }}
+        onTimeUpdate={() => {
+          if (!audioRef.current || !activeEpisode) return;
+          const t = audioRef.current.currentTime;
+          setCurrentTime(t);
 
-            if (totalSeconds > 0) {
-              const percent = (t / totalSeconds) * 100;
-              const milestones: Array<25 | 50 | 75 | 100> = [25, 50, 75, 100];
-              for (const milestone of milestones) {
-                if (percent >= milestone && !trackedDepthsRef.current.has(milestone)) {
-                  trackedDepthsRef.current.add(milestone);
-                  trackPodcastListenDepth(activeEpisode.slug, milestone, activeEpisode.title);
-                }
+          if (totalSeconds > 0) {
+            const percent = (t / totalSeconds) * 100;
+            const milestones: Array<25 | 50 | 75 | 100> = [25, 50, 75, 100];
+            for (const milestone of milestones) {
+              if (percent >= milestone && !trackedDepthsRef.current.has(milestone)) {
+                trackedDepthsRef.current.add(milestone);
+                trackPodcastListenDepth(activeEpisode.slug, milestone, activeEpisode.title);
               }
             }
+          }
 
-            const now = Date.now();
-            if (now - lastSavedRef.current > 2000) {
-              lastSavedRef.current = now;
-              persistState(activeEpisode, t, isVisible);
-            }
-          }}
-          onEnded={() => {
+          const now = Date.now();
+          if (now - lastSavedRef.current > 2000) {
+            lastSavedRef.current = now;
+            persistState(activeEpisode, t, isVisible);
+          }
+        }}
+        onEnded={() => {
+          if (activeEpisode) {
             if (!trackedDepthsRef.current.has(100)) {
               trackedDepthsRef.current.add(100);
               trackPodcastListenDepth(activeEpisode.slug, 100, activeEpisode.title);
             }
             flushListenSummary(activeEpisode.slug, totalSeconds);
-            setIsPlaying(false);
             persistState(activeEpisode, 0, isVisible);
-          }}
-          preload="none"
-        />
-      )}
+          }
+          setIsPlaying(false);
+        }}
+      />
 
       {/* Sticky Full-Width Footer Audio Bar (Desktop & Mobile) */}
       {activeEpisode && isVisible && (
         <aside
           aria-label="Reprodutor de podcast fixo"
-          className="fixed bottom-0 inset-x-0 z-50 bg-[#0A2540]/95 backdrop-blur-md text-white border-t border-white/15 shadow-[0_-6px_24px_rgba(0,0,0,0.25)]"
+          className="fixed bottom-0 inset-x-0 z-50 bg-[#0A2540] text-white shadow-[0_-6px_24px_rgba(0,0,0,0.25)]"
         >
-          {/* Barra de progresso fina e interativa colada no topo da faixa */}
-          <div className="relative h-1.5 w-full bg-white/15">
+          {/* Barra de progresso fina e interativa colada no topo da faixa (sem linha cinza) */}
+          <div className="relative h-1.5 w-full bg-[#0A2540]">
             <div
               className="h-full bg-[#BA2221] transition-[width] duration-150"
               style={{ width: `${progressPercent}%` }}

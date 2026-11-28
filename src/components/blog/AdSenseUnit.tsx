@@ -44,8 +44,10 @@ export default function AdSenseUnit({
       }
     };
 
-    // Só dispara se o elemento estiver renderizado com largura positiva para evitar TagError (availableWidth=0)
-    if (element.clientWidth > 0) {
+    const minWidth = format === "fluid" ? 250 : 1;
+
+    // Só dispara se o elemento estiver renderizado com largura mínima exigida (evita TagError availableWidth=0 ou <250px no fluid)
+    if (element.clientWidth >= minWidth) {
       pushAd();
       return;
     }
@@ -53,7 +55,7 @@ export default function AdSenseUnit({
     if (typeof ResizeObserver !== "undefined") {
       const observer = new ResizeObserver((entries) => {
         for (const entry of entries) {
-          if (entry.contentRect.width > 0) {
+          if (entry.contentRect.width >= minWidth) {
             pushAd();
             observer.disconnect();
             break;
@@ -64,13 +66,13 @@ export default function AdSenseUnit({
       return () => observer.disconnect();
     } else {
       const raf = requestAnimationFrame(() => {
-        if (element.clientWidth > 0) {
+        if (element.clientWidth >= minWidth) {
           pushAd();
         }
       });
       return () => cancelAnimationFrame(raf);
     }
-  }, []);
+  }, [format]);
 
   return (
     <>
@@ -81,7 +83,7 @@ export default function AdSenseUnit({
         crossOrigin="anonymous"
       />
       <aside
-        className={`my-8 w-full min-h-[280px] overflow-hidden text-center rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 p-2 sm:p-4 border border-zinc-100 dark:border-zinc-800/80 ${className}`}
+        className={`my-8 w-full min-h-[280px] overflow-hidden text-center rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 px-0 py-2 sm:p-4 border border-zinc-100 dark:border-zinc-800/80 ${className}`}
         {...(label ? { "aria-label": label } : {})}
       >
       {label ? (

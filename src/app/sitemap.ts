@@ -20,6 +20,7 @@ import {
 } from "@/lib/editorial/topics";
 import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
 import { FALLBACK_INDICATORS } from "@/lib/editorial/indicators";
+import { getAllEditorialClusterSlugs } from "@/lib/editorial/editorialClusters";
 
 const siteUrl = "https://applin.com.br";
 
@@ -43,6 +44,7 @@ export const staticRoutes = [
   "/ferramentas",
   "/indicadores",
   ...FALLBACK_INDICATORS.map((item) => `/indicadores/${item.slug}`),
+  ...getAllEditorialClusterSlugs().map((slug) => `/categoria/${slug}`),
   "/podcasts",
   "/politica-editorial",
   "/politica-de-correcoes",
