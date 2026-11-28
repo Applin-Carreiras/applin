@@ -3,12 +3,7 @@
 import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Search,
-  Play,
-  Pause,
-  ArrowRight,
-} from "lucide-react";
+import { Search, Play, Pause, ArrowRight } from "lucide-react";
 import { useGlobalPodcast } from "@/components/editorial/GlobalPodcastProvider";
 
 export interface PodcastHubEpisodeItem {
@@ -33,13 +28,17 @@ interface PodcastHubClientProps {
   episodes: readonly PodcastHubEpisodeItem[];
 }
 
+const INITIAL_VISIBLE_EPISODES = 8;
+
 export default function PodcastHubClient({ episodes }: PodcastHubClientProps) {
   const globalPodcast = useGlobalPodcast();
   const [localSlug, setLocalSlug] = useState<string>("");
   const [searchTerm, setSearchTerm] = useState("");
+  const [showAll, setShowAll] = useState(false);
 
   const activeSlug =
-    globalPodcast?.activeEpisode && episodes.some((e) => e.slug === globalPodcast.activeEpisode?.slug)
+    globalPodcast?.activeEpisode &&
+    episodes.some((e) => e.slug === globalPodcast.activeEpisode?.slug)
       ? globalPodcast.activeEpisode.slug
       : localSlug;
 
@@ -52,7 +51,7 @@ export default function PodcastHubClient({ episodes }: PodcastHubClientProps) {
       (ep) =>
         ep.title.toLowerCase().includes(term) ||
         ep.description.toLowerCase().includes(term) ||
-        ep.categoryLabel.toLowerCase().includes(term)
+        ep.categoryLabel.toLowerCase().includes(term),
     );
   }, [searchTerm, episodes]);
 
@@ -69,6 +68,15 @@ export default function PodcastHubClient({ episodes }: PodcastHubClientProps) {
       globalPodcast.playEpisode(target);
     }
   };
+
+  const visibleEpisodes =
+    showAll || searchTerm.trim().length > 0
+      ? filteredEpisodes
+      : filteredEpisodes.slice(0, INITIAL_VISIBLE_EPISODES);
+  const hasMore =
+    searchTerm.trim().length === 0 &&
+    filteredEpisodes.length > INITIAL_VISIBLE_EPISODES &&
+    !showAll;
 
   return (
     <div className="space-y-6">
@@ -88,114 +96,135 @@ export default function PodcastHubClient({ episodes }: PodcastHubClientProps) {
         />
       </div>
 
-      {/* ─── Grade de 4 Colunas Simétrica (Idêntica a /ferramentas) ─── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {filteredEpisodes.map((ep) => {
-          const isCurrent = ep.slug === activeSlug;
-          const isCurrentPlaying = isCurrent && isGlobalPlaying;
+      {/* ─── Lista Editorial em 1 Coluna (Estilo G1 Podcasts) ─── */}
+      {visibleEpisodes.length > 0 && (
+        <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-2xs">
+          {visibleEpisodes.map((ep) => {
+            const isCurrent = ep.slug === activeSlug;
+            const isCurrentPlaying = isCurrent && isGlobalPlaying;
 
-          return (
-            <article
-              key={ep.slug}
-              className={`group flex flex-col justify-between rounded-2xl border bg-white overflow-hidden shadow-xs hover:shadow-lg transition-all duration-200 ${
-                isCurrent ? "border-[#BA2221] ring-1 ring-[#BA2221]/30" : "border-slate-200/90 hover:border-slate-300"
-              }`}
-            >
-              <div>
-                {/* Capa Compacta com Botão de Player Destacado */}
+            return (
+              <article
+                key={ep.slug}
+                className={`group flex flex-col sm:flex-row items-start gap-5 p-5 sm:p-6 transition-colors ${
+                  isCurrent ? "bg-red-50/35" : "hover:bg-slate-50/70"
+                }`}
+              >
+                {/* Capa 16:9 Limpa com Play no Canto Inferior Esquerdo + Minutagem */}
                 <button
                   type="button"
                   onClick={() => handleSelectEpisode(ep.slug)}
-                  aria-label={isCurrentPlaying ? `Pausar ${ep.title}` : `Ouvir ${ep.title}`}
-                  className="relative block h-36 w-full overflow-hidden bg-slate-900 text-left cursor-pointer"
+                  aria-label={
+                    isCurrentPlaying
+                      ? `Pausar ${ep.title}`
+                      : `Ouvir ${ep.title}`
+                  }
+                  className="relative aspect-video w-full sm:w-64 shrink-0 overflow-hidden rounded-xl bg-[#0A2540] text-left cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#BA2221]"
                 >
                   <Image
                     src={ep.coverImage}
                     alt={ep.title}
                     fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 640px) 256px, 100vw"
                     loading="lazy"
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
-                  <span className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/35 transition-colors">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#BA2221] text-white shadow-lg transition-transform duration-200 group-hover:scale-105">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                  <div className="absolute bottom-2.5 left-2.5 flex items-center gap-2">
+                    <span
+                      className={`flex h-9 w-9 items-center justify-center rounded-full shadow-md transition-transform group-hover:scale-110 ${
+                        isCurrentPlaying
+                          ? "bg-[#BA2221] text-white"
+                          : "bg-white text-[#BA2221]"
+                      }`}
+                    >
                       {isCurrentPlaying ? (
-                        <Pause className="h-5 w-5 fill-current" aria-hidden="true" />
+                        <Pause
+                          className="h-4 w-4 fill-current"
+                          aria-hidden="true"
+                        />
                       ) : (
-                        <Play className="h-5 w-5 fill-current ml-0.5" aria-hidden="true" />
+                        <Play
+                          className="h-4 w-4 fill-current ml-0.5"
+                          aria-hidden="true"
+                        />
                       )}
                     </span>
-                  </span>
-                  <span className="absolute top-2.5 left-2.5 rounded-sm bg-[#0A2540]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-                    {ep.episodeNumber}
-                  </span>
-                  <span className="absolute bottom-2.5 right-2.5 rounded-md bg-black/75 px-2 py-0.5 text-[10px] font-semibold text-white">
-                    {ep.durationLabel}
-                  </span>
-                </button>
-
-                {/* Conteúdo */}
-                <div className="p-5">
-                  <div className="mb-2.5">
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border bg-red-50 text-[#BA2221] border-red-200">
-                      {ep.categoryLabel}
+                    <span className="text-xs font-bold text-white drop-shadow">
+                      {ep.durationLabel}
                     </span>
                   </div>
-
-                  <h3 className="text-base font-bold text-slate-900 leading-snug">
-                    {ep.title}
-                  </h3>
-
-                  <p className="mt-1.5 text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                    {ep.description}
-                  </p>
-                </div>
-              </div>
-
-              {/* Rodapé com Player Destacado + Ler Guia */}
-              <div className="px-5 pb-5 pt-0 flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleSelectEpisode(ep.slug)}
-                  aria-label={isCurrentPlaying ? `Pausar ${ep.title}` : `Ouvir ${ep.title}`}
-                  className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold shadow-xs transition-all cursor-pointer ${
-                    isCurrentPlaying
-                      ? "bg-[#BA2221] text-white hover:bg-[#9d1a19]"
-                      : "bg-[#0A2540] text-white hover:bg-[#0f3459]"
-                  }`}
-                >
-                  <span
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                      isCurrentPlaying ? "bg-white text-[#BA2221]" : "bg-[#BA2221] text-white"
-                    }`}
-                  >
-                    {isCurrentPlaying ? (
-                      <Pause className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
-                    ) : (
-                      <Play className="h-2.5 w-2.5 fill-current ml-0.5" aria-hidden="true" />
-                    )}
-                  </span>
-                  <span>
-                    {isCurrentPlaying
-                      ? "Pausar"
-                      : isCurrent
-                        ? "Continuar"
-                        : "Ouvir episódio"}
-                  </span>
                 </button>
 
-                <Link
-                  href={`/blog/${ep.slug}`}
-                  className="inline-flex min-h-[40px] items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#0A2540] transition-colors"
-                >
-                  <span>Ler guia</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+                {/* Conteúdo Editorial Amplo */}
+                <div className="flex flex-1 flex-col justify-between min-w-0">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#BA2221]">
+                      <span>{ep.episodeNumber}</span>
+                      <span aria-hidden="true" className="text-slate-300">
+                        •
+                      </span>
+                      <span className="text-slate-600">{ep.categoryLabel}</span>
+                    </div>
+
+                    <h2 className="mt-1.5 font-serif text-lg sm:text-xl font-bold leading-snug text-[#0A2540]">
+                      <button
+                        type="button"
+                        onClick={() => handleSelectEpisode(ep.slug)}
+                        className="text-left hover:text-[#BA2221] transition-colors cursor-pointer"
+                      >
+                        {ep.title}
+                      </button>
+                    </h2>
+
+                    <p className="mt-2 text-sm text-slate-600 line-clamp-2 leading-relaxed">
+                      {ep.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectEpisode(ep.slug)}
+                      className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition cursor-pointer ${
+                        isCurrentPlaying
+                          ? "bg-[#BA2221] text-white hover:bg-[#9d1a19]"
+                          : "bg-[#0A2540] text-white hover:bg-[#0f3459]"
+                      }`}
+                    >
+                      {isCurrentPlaying
+                        ? "Pausar episódio"
+                        : isCurrent
+                          ? "Continuar ouvindo"
+                          : "Ouvir episódio"}
+                    </button>
+
+                    <Link
+                      href={`/blog/${ep.slug}`}
+                      className="inline-flex min-h-[40px] items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#BA2221] transition-colors"
+                    >
+                      <span>Ler guia completo</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {hasMore && (
+        <div className="flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-2.5 text-sm font-bold text-[#0A2540] shadow-2xs transition hover:bg-slate-50"
+          >
+            Ver mais episódios ({filteredEpisodes.length - INITIAL_VISIBLE_EPISODES})
+          </button>
+        </div>
+      )}
 
       {filteredEpisodes.length === 0 && (
         <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-12 text-center text-sm text-slate-500 shadow-2xs">

@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { Play, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState } from "react";
+import { Play } from "lucide-react";
 import type { EditorialVideoItem } from "@/lib/editorial/videos";
 
 interface VideoPlaylistSectionProps {
@@ -9,56 +9,42 @@ interface VideoPlaylistSectionProps {
   onOpenVideo: (video: EditorialVideoItem) => void;
 }
 
+const INITIAL_VISIBLE_VIDEOS = 8;
+
 export default function VideoPlaylistSection({
   videos,
   onOpenVideo,
 }: VideoPlaylistSectionProps) {
-  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   if (videos.length === 0) return null;
 
-  const scrollCarousel = (direction: "prev" | "next") => {
-    if (!carouselRef.current) return;
-    const offset = direction === "next" ? 360 : -360;
-    carouselRef.current.scrollBy({ left: offset, behavior: "smooth" });
-  };
+  const visibleVideos = showAll
+    ? videos
+    : videos.slice(0, INITIAL_VISIBLE_VIDEOS);
+  const hasMore = videos.length > INITIAL_VISIBLE_VIDEOS && !showAll;
 
   return (
-    <section aria-label="Vídeos longos do canal">
-      <div className="mb-4 flex items-center justify-between">
+    <section
+      aria-label="Vídeos longos do canal"
+      className="space-y-6 border-t border-slate-200 pt-8"
+    >
+      <div className="flex items-center justify-between">
         <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
           Vídeos em destaque
         </h2>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => scrollCarousel("prev")}
-            aria-label="Vídeos anteriores"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100"
-          >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollCarousel("next")}
-            aria-label="Próximos vídeos"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100"
-          >
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+        <span className="text-xs sm:text-sm font-medium text-slate-500">
+          {videos.length} {videos.length === 1 ? "vídeo" : "vídeos"}
+        </span>
       </div>
 
-      <div
-        ref={carouselRef}
-        className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2 scrollbar-none"
-      >
-        {videos.map((video) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {visibleVideos.map((video) => (
           <button
             key={video.youtubeId}
             type="button"
             onClick={() => onOpenVideo(video)}
-            className="group w-[280px] sm:w-[310px] shrink-0 snap-start text-left focus:outline-none"
+            className="group flex flex-col text-left focus:outline-none"
           >
             <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#0A2540]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -87,6 +73,18 @@ export default function VideoPlaylistSection({
           </button>
         ))}
       </div>
+
+      {hasMore && (
+        <div className="flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-2.5 text-sm font-bold text-[#0A2540] shadow-2xs transition hover:bg-slate-50"
+          >
+            Ver mais vídeos ({videos.length - INITIAL_VISIBLE_VIDEOS})
+          </button>
+        </div>
+      )}
     </section>
   );
 }

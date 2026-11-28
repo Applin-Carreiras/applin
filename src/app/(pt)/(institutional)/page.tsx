@@ -5,6 +5,11 @@ import StructuredData, {
 } from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts, fetchMostReadSlugs } from "@/lib/editorial/articleService";
 import { fetchWorkerIndicators, FALLBACK_INDICATORS, type WorkerIndicator } from "@/lib/editorial/indicators";
+import {
+  fetchLiveEditorialVideos,
+  getFallbackEditorialVideos,
+  type EditorialVideoItem,
+} from "@/lib/editorial/videos";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 
 export const revalidate = 3600;
@@ -56,15 +61,19 @@ export default async function HomePage(props: HomePageProps) {
   let livePosts: readonly BlogRegistryPost[];
   let mostReadSlugs: string[] = [];
   let indicators: readonly WorkerIndicator[] = FALLBACK_INDICATORS;
+  let videos: readonly EditorialVideoItem[] = getFallbackEditorialVideos();
   try {
-    const [postsResult, mostReadResult, indicatorsResult] = await Promise.all([
-      fetchLiveEditorialPosts(),
-      fetchMostReadSlugs(),
-      fetchWorkerIndicators(),
-    ]);
+    const [postsResult, mostReadResult, indicatorsResult, videosResult] =
+      await Promise.all([
+        fetchLiveEditorialPosts(),
+        fetchMostReadSlugs(),
+        fetchWorkerIndicators(),
+        fetchLiveEditorialVideos(),
+      ]);
     livePosts = postsResult as readonly BlogRegistryPost[];
     mostReadSlugs = mostReadResult;
     indicators = indicatorsResult;
+    videos = videosResult;
   } catch {
     livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
   }
@@ -80,6 +89,7 @@ export default async function HomePage(props: HomePageProps) {
         posts={livePosts}
         mostReadSlugs={mostReadSlugs}
         indicators={indicators}
+        videos={videos}
         searchParams={searchParams}
       />
     </>

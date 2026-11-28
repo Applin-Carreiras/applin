@@ -74,16 +74,16 @@ export default function VideosHubClient({ videos }: VideosHubClientProps) {
         />
       </div>
 
-      {/* ─── Carrossel de Vídeos Longos (16:9) ─── */}
-      <VideoPlaylistSection
-        videos={longVideos}
-        onOpenVideo={handleOpenLongVideo}
-      />
-
       {/* ─── Carrossel de Shorts (9:16) ─── */}
       <ShortsCarouselSection
         shorts={shorts}
         onOpenShort={(index) => setActiveShortIndex(index)}
+      />
+
+      {/* ─── Grade de Vídeos Longos (16:9) ─── */}
+      <VideoPlaylistSection
+        videos={longVideos}
+        onOpenVideo={handleOpenLongVideo}
       />
 
       {/* ─── Modal Fullscreen de Vídeo Longo + Outros Vídeos ao Lado ─── */}

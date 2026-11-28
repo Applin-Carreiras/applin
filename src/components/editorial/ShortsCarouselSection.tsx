@@ -28,7 +28,6 @@ export default function ShortsCarouselSection({
   return (
     <section
       aria-label="Shorts: dicas rápidas"
-      className="border-t border-slate-200 pt-8"
     >
       <div className="mb-4 flex items-center justify-between">
         <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
@@ -80,10 +79,10 @@ export default function ShortsCarouselSection({
               {short.durationLabel}
             </span>
 
-            {/* Play central sutil */}
-            <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-xs transition-transform group-hover:scale-110 group-hover:bg-[#BA2221]">
+            {/* Play no canto inferior esquerdo (não obstrui o título central da capa) */}
+            <span className="absolute bottom-2.5 left-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#BA2221] shadow-md transition-transform group-hover:scale-110">
               <Play
-                className="h-5 w-5 fill-current ml-0.5"
+                className="h-4 w-4 fill-current ml-0.5"
                 aria-hidden="true"
               />
             </span>

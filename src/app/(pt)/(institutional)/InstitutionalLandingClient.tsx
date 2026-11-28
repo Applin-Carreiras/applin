@@ -11,7 +11,12 @@ import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
 import { FALLBACK_INDICATORS, type WorkerIndicator } from "@/lib/editorial/indicators";
 import { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
+import HomeVideosSection from "@/components/editorial/HomeVideosSection";
 import EditorialClusterSection from "@/components/editorial/EditorialClusterSection";
+import {
+  getFallbackEditorialVideos,
+  type EditorialVideoItem,
+} from "@/lib/editorial/videos";
 import type { BlogPost } from "@/lib/seo/blog";
 import {
   normalizeCategoryQuery,
@@ -35,6 +40,7 @@ interface InstitutionalLandingClientProps {
   posts?: readonly BlogRegistryPost[];
   mostReadSlugs?: readonly string[];
   indicators?: readonly WorkerIndicator[];
+  videos?: readonly EditorialVideoItem[];
   searchParams?: { categoria?: string; pagina?: string; ordem?: string };
 }
 
@@ -42,8 +48,10 @@ export default function InstitutionalLandingClient({
   posts,
   mostReadSlugs,
   indicators = FALLBACK_INDICATORS,
+  videos,
   searchParams,
 }: InstitutionalLandingClientProps = {}) {
+  const editorialVideos = videos ?? getFallbackEditorialVideos();
   const allPosts = posts ?? (blogPostsFromRegistry as readonly BlogRegistryPost[]);
   const publishedPtPosts = allPosts
     .filter((p) => p.status === "published" && p.locale === "pt-BR" && p.type !== "news")
@@ -197,6 +205,9 @@ export default function InstitutionalLandingClient({
               currentSlug={leadArticle?.slug}
             />
           </div>
+
+          {/* VÍDEOS EM DESTAQUE (ENXUTO + MODAL LIGHTBOX) */}
+          <HomeVideosSection videos={editorialVideos} />
         </>
       ) : (
         <section
