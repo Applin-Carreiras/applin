@@ -92,26 +92,26 @@ const AMP_CUSTOM_CSS = `
   }
   .applin-title {
     font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 28px;
-    line-height: 1.2;
+    font-size: 24px;
+    line-height: 1.22;
     font-weight: 700;
     color: #ffffff;
     margin: 0;
   }
   .applin-layer-center .applin-title {
-    font-size: 26px;
-    line-height: 1.24;
+    font-size: 22px;
+    line-height: 1.25;
   }
   .applin-text {
-    font-size: 18px;
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.48;
     color: #f1f5f9;
     margin: 0;
   }
   .applin-layer-center .applin-text {
-    font-size: 19px;
+    font-size: 16px;
     line-height: 1.48;
-    max-width: 310px;
+    max-width: 290px;
   }
   .applin-meta {
     font-size: 12px;
@@ -183,8 +183,6 @@ export function renderAmpStoryHtml(story: WebStoryRecord): string {
             height="1920"
             layout="responsive"
             alt="${escapeHtml(slide.imageAlt || slide.title)}"
-            animate-in="zoom-in"
-            animate-in-duration="8s"
           ></amp-img>
         </amp-story-grid-layer>
         <amp-story-grid-layer template="fill" class="${scrimClass}"></amp-story-grid-layer>
@@ -201,16 +199,16 @@ export function renderAmpStoryHtml(story: WebStoryRecord): string {
         <amp-story-grid-layer template="vertical" class="${layerClass}">
           ${
             slide.kicker
-              ? `<span class="${kickerClass}" animate-in="fade-in" animate-in-duration="0.45s">${escapeHtml(slide.kicker)}</span>`
+              ? `<span class="${kickerClass}">${escapeHtml(slide.kicker)}</span>`
               : ""
           }
-          <${headingTag} class="applin-title" animate-in="fly-in-bottom" animate-in-duration="0.55s" animate-in-delay="0.08s">${escapeHtml(slide.title)}</${headingTag}>
+          <${headingTag} class="applin-title" animate-in="fade-in" animate-in-duration="0.35s">${escapeHtml(slide.title)}</${headingTag}>
           ${
             slide.text
-              ? `<p class="applin-text" animate-in="fly-in-bottom" animate-in-duration="0.6s" animate-in-delay="0.16s">${escapeHtml(slide.text)}</p>`
+              ? `<p class="applin-text" animate-in="fade-in" animate-in-duration="0.35s">${escapeHtml(slide.text)}</p>`
               : ""
           }
-          ${index === 0 ? `<p class="applin-meta" animate-in="fade-in" animate-in-duration="0.6s" animate-in-delay="0.22s">Por ${escapeHtml(story.authorName || "Applin Editorial")}</p>` : ""}
+          ${index === 0 ? `<p class="applin-meta">Por ${escapeHtml(story.authorName || "Applin Editorial")}</p>` : ""}
         </amp-story-grid-layer>
         ${
           isLast

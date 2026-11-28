@@ -131,7 +131,7 @@ function extractSlidesFromArticle(article, bgImageUrls) {
   let listCounter = 0;
 
   for (const block of blocks) {
-    if (slides.length >= 9) break;
+    if (slides.length >= 6) break;
 
     if (block?.type === "heading" && block.text) {
       currentTitle = truncateText(
@@ -214,10 +214,10 @@ function extractSlidesFromArticle(article, bgImageUrls) {
     }
   }
 
-  // Fallback com keyTakeaways caso ainda tenha menos de 6 slides
-  if (slides.length < 6 && Array.isArray(article.keyTakeaways)) {
+  // Fallback com keyTakeaways caso ainda tenha menos de 5 slides
+  if (slides.length < 5 && Array.isArray(article.keyTakeaways)) {
     for (const takeaway of article.keyTakeaways) {
-      if (slides.length >= 8) break;
+      if (slides.length >= 6) break;
       listCounter += 1;
       slides.push({
         id: `slide-${slides.length + 1}`,

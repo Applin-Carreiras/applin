@@ -20,8 +20,8 @@ export const WEB_STORY_LIMITS = {
   minSlides: 4,
   maxSlides: 30,
   maxTitleChars: 60,
-  maxSlideTitleChars: 70,
-  maxSlideTextChars: 240,
+  maxSlideTitleChars: 55,
+  maxSlideTextChars: 140,
 } as const;
 
 export interface WebStorySlide {
