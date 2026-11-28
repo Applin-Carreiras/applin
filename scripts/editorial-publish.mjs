@@ -28,6 +28,8 @@ function loadEnv() {
 loadEnv();
 
 const { getArticleFromDynamo, saveArticleToDynamo, isDynamoConfigured } = await import('../src/lib/db/dynamo.ts');
+const { publishArticleToCdn } = await import('../src/lib/editorial/cdnStore.ts');
+const { isS3Configured } = await import('../src/lib/aws/s3.ts');
 const { notifyIndexNow } = await import('../src/lib/seo/indexnow.ts');
 const {
   getArticlePublicPath,
@@ -103,6 +105,16 @@ async function publishViaAwsSdk(slug, reviewerName) {
 
   await saveArticleToDynamo(article);
   console.log(`   ✅ Artigo '${slug}' marcado como 'published' no DynamoDB.`);
+
+  // Projeta payload imutável + index.json no barramento S3/CDN
+  if (isS3Configured()) {
+    try {
+      const cdnRes = await publishArticleToCdn(article);
+      console.log(`   ☁️  Projetado na CDN: ${cdnRes.payloadPath} (hash ${cdnRes.contentHash})`);
+    } catch (cdnErr) {
+      console.warn(`   ⚠️  Falha ao projetar na CDN S3: ${cdnErr.message}`);
+    }
+  }
 
   // Dispara purga ISR na Vercel
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://applin.com.br').replace(/\/+$/, '');

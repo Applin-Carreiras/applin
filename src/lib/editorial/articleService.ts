@@ -21,6 +21,14 @@ import { getBlogPostBySlug } from "@/lib/seo/blog";
 import { extractTocFromBlocks } from "@/lib/editorial/blogToc";
 import { extractInlineImagesFromBlocks } from "@/lib/editorial/imageBlocks";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
+import {
+  fetchCdnEditorialIndex,
+  fetchCdnArticleBySlug,
+} from "@/lib/editorial/cdnStore";
+
+function isCdnEditorialFirst(): boolean {
+  return process.env.EDITORIAL_SOURCE?.trim().toLowerCase() !== "dynamo-first";
+}
 
 export interface ResolvedArticle {
   post: BlogPost & { slug: BlogPostSlug };
@@ -81,6 +89,54 @@ export async function fetchRemoteArticlesList(options?: {
   type?: string;
   skipCache?: boolean;
 }): Promise<RemoteArticleListItem[]> {
+  const wantsPublished = !options?.status || options.status === "published";
+  if (!options?.skipCache && wantsPublished && isCdnEditorialFirst()) {
+    try {
+      const cdnIndex = await fetchCdnEditorialIndex({ skipCache: options?.skipCache });
+      if (cdnIndex && cdnIndex.items.length > 0) {
+        let filtered = cdnIndex.items;
+        if (options?.cluster) {
+          const c = options.cluster.trim().toLowerCase();
+          filtered = filtered.filter((item) => item.cluster === c);
+        }
+        if (options?.category) {
+          filtered = filtered.filter((item) => item.category === options.category);
+        }
+        if (options?.type) {
+          filtered = filtered.filter((item) => item.type === options.type);
+        }
+        if (options?.offset && options.offset > 0) {
+          filtered = filtered.slice(options.offset);
+        }
+        if (options?.limit && options.limit > 0) {
+          filtered = filtered.slice(0, options.limit);
+        }
+        if (filtered.length > 0) {
+          return filtered.map((item) => ({
+            id: item.id,
+            sourceUri: `applin/blog/${item.slug}`,
+            title: item.title,
+            seoTitle: item.seoTitle,
+            status: item.status,
+            type: item.type,
+            cluster: item.cluster,
+            category: item.category ?? "Carreira & Nichos",
+            slug: item.slug,
+            publishedAt: item.publishedAt,
+            updatedAt: item.updatedAt,
+            reviewedAt: item.reviewedAt,
+            description: item.description,
+            excerpt: item.excerpt,
+            authorName: item.authorName,
+            media: item.media,
+          }));
+        }
+      }
+    } catch (err) {
+      console.warn("[articleService] Falha ao consultar CDN editorial:", err);
+    }
+  }
+
   if (isDynamoConfigured()) {
     try {
       const dynamoItems = await listArticlesFromDynamo({
@@ -402,6 +458,48 @@ export const fetchRemoteArticleData = cache(
   slugOrId: string,
   options?: { skipCache?: boolean }
 ): Promise<RemoteArticlePayload | null> {
+  if (!options?.skipCache && isCdnEditorialFirst()) {
+    try {
+      const cdnArticle = await fetchCdnArticleBySlug(slugOrId, options);
+      if (cdnArticle && cdnArticle.status === "published") {
+        return {
+          articleId: cdnArticle.articleId ?? cdnArticle.id,
+          slug: cdnArticle.slug,
+          title: cdnArticle.title,
+          seoTitle: cdnArticle.seoTitle,
+          locale: cdnArticle.locale ?? "pt-BR",
+          status: cdnArticle.status,
+          type: cdnArticle.type ?? "article",
+          category: cdnArticle.category ?? "Carreira & Nichos",
+          cluster: cdnArticle.cluster,
+          description: cdnArticle.description,
+          excerpt: cdnArticle.excerpt,
+          heroAnswer: cdnArticle.heroAnswer,
+          primaryQuestion: cdnArticle.primaryQuestion,
+          primaryTopicId: cdnArticle.primaryTopicId,
+          primaryKeyword: cdnArticle.primaryKeyword,
+          authorName: cdnArticle.authorName ?? "Genildo Burgos",
+          publishedAt: cdnArticle.publishedAt,
+          updatedAt: cdnArticle.updatedAt,
+          readingTime: cdnArticle.readingTime ?? "6 min",
+          tags: cdnArticle.tags,
+          relatedArticleIds: cdnArticle.relatedArticleIds,
+          keyTakeaways: cdnArticle.keyTakeaways,
+          sources: cdnArticle.sources,
+          faq: cdnArticle.faq,
+          media: cdnArticle.media,
+          commercialTarget: cdnArticle.commercialTarget,
+          recommendedOn: cdnArticle.recommendedOn,
+          searchIntent: cdnArticle.searchIntent,
+          persona: cdnArticle.persona,
+          contentBlocks: cdnArticle.contentBlocks,
+        };
+      }
+    } catch (err) {
+      console.warn(`[articleService] Falha ao consultar CDN para '${slugOrId}':`, err);
+    }
+  }
+
   if (isDynamoConfigured()) {
     try {
       const item = await getArticleFromDynamo(slugOrId);

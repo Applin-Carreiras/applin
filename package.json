@@ -51,7 +51,8 @@
     "podcast:sync": "node ./scripts/podcast-sync.mjs --upload",
     "podcast:upload": "node ./scripts/podcast-upload-episode.mjs",
     "story:generate": "node ./scripts/story-generate.mjs",
-    "story:publish": "node ./scripts/story-publish.mjs"
+    "story:publish": "node ./scripts/story-publish.mjs",
+    "videos:sync": "node ./scripts/sync-videos-cdn.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1159.0",
