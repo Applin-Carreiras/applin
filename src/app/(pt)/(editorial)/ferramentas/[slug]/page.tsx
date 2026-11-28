@@ -10,12 +10,14 @@ import RescisaoCalculator from "@/components/editorial/tools/RescisaoCalculator"
 import SalarioLiquidoCalculator from "@/components/editorial/tools/SalarioLiquidoCalculator";
 import WhatsAppMessageGenerator from "@/components/editorial/tools/WhatsAppMessageGenerator";
 import ObjetivoCurriculoGenerator from "@/components/editorial/tools/ObjetivoCurriculoGenerator";
+import CurriculoAtsGenerator from "@/components/editorial/tools/curriculo-ats/CurriculoAtsGenerator";
 import ToolFaqAccordion from "@/components/editorial/tools/ToolFaqAccordion";
 import {
   RescisaoIllustration,
   SalarioLiquidoIllustration,
   WhatsAppIllustration,
   ObjetivoIllustration,
+  CurriculoAtsIllustration,
 } from "@/components/editorial/tools/ToolIllustrations";
 
 export const revalidate = 3600;
@@ -82,6 +84,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
     if (toolSlug.includes("salario-liquido")) return <SalarioLiquidoIllustration className="w-full h-32" />;
     if (toolSlug.includes("rescisao")) return <RescisaoIllustration className="w-full h-32" />;
     if (toolSlug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-32" />;
+    if (toolSlug.includes("curriculo-ats")) return <CurriculoAtsIllustration className="w-full h-32" />;
     if (toolSlug.includes("objetivo")) return <ObjetivoIllustration className="w-full h-32" />;
     return <RescisaoIllustration className="w-full h-32" />;
   };
@@ -109,6 +112,14 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
         pill: "bg-emerald-100 text-emerald-800 border-emerald-200",
         action: "Gerar mensagem",
         actionColor: "text-emerald-700 group-hover:text-emerald-800",
+      };
+    }
+    if (toolSlug.includes("curriculo-ats")) {
+      return {
+        label: "CURRÍCULO ATS",
+        pill: "bg-blue-100 text-blue-900 border-blue-200",
+        action: "Criar currículo",
+        actionColor: "text-[#0A2540] group-hover:text-blue-900",
       };
     }
     return {
@@ -152,20 +163,22 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
         </div>
       </StickySectionHero>
 
-      {/* ─── Conteúdo Centralizado em 1 Coluna (Foco Total e Conforto Visual IHC) ─── */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
-        {/* Bloco de Anúncio 1: Topo (acima do card da ferramenta) */}
-        <AdSenseDisplay className="!my-0" />
-
+      {/* ─── Conteúdo Centralizado (2 colunas no Gerador ATS, 1 coluna nas demais) ─── */}
+      <div
+        className={`${
+          tool.slug === "gerador-curriculo-ats" ? "max-w-6xl" : "max-w-4xl"
+        } mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12`}
+      >
         {/* Card Principal da Ferramenta */}
         <section
           aria-label={tool.name}
-          className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-10 shadow-xs"
+          className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-xs"
         >
           {tool.slug === "calculadora-rescisao-clt" && <RescisaoCalculator />}
           {tool.slug === "calculadora-salario-liquido-clt" && <SalarioLiquidoCalculator />}
           {tool.slug === "gerador-mensagem-whatsapp" && <WhatsAppMessageGenerator />}
           {tool.slug === "gerador-objetivo-curriculo" && <ObjetivoCurriculoGenerator />}
+          {tool.slug === "gerador-curriculo-ats" && <CurriculoAtsGenerator />}
         </section>
 
         {/* Bloco de Anúncio 2: Pós-ferramenta (entre o resultado e o FAQ) */}

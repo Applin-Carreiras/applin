@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { Calculator, Copy, Check, Printer, RotateCcw, HelpCircle, ShieldCheck } from "lucide-react";
+import ToolSharePrompt from "./ToolSharePrompt";
 
 export interface SalarioLiquidoResult {
   salarioBruto: number;
@@ -540,6 +541,14 @@ export default function SalarioLiquidoCalculator() {
               <span>Imprimir / Salvar PDF</span>
             </button>
           </div>
+
+          <ToolSharePrompt
+            toolSlug="calculadora-salario-liquido-clt"
+            toolName="Calculadora de Salário Líquido CLT"
+            visible={true}
+            headline="Cálculo conferido! Ajude um colega a conferir o holerite"
+            description="Envie esta calculadora gratuita de INSS e IRRF 2026 para colegas de trabalho no WhatsApp."
+          />
         </div>
       )}
     </div>

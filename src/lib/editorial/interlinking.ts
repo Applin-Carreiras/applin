@@ -76,6 +76,8 @@ function resolveContextualTool(currentPost: BlogPost): EditorialTool | null {
     targetSlug = "calculadora-salario-liquido-clt";
   } else if (/(whatsapp|mensagem|recrutador|entrevista|contato|abordagem)/.test(haystack)) {
     targetSlug = "gerador-mensagem-whatsapp";
+  } else if (/(ats|gupy|kenoby|modelo|formatar|pdf|harvard|curriculo-pronto)/.test(haystack)) {
+    targetSlug = "gerador-curriculo-ats";
   }
 
   return EDITORIAL_TOOLS.find((t) => t.slug === targetSlug) ?? EDITORIAL_TOOLS[0] ?? null;

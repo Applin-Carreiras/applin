@@ -290,3 +290,33 @@ export function ToolMiniIcon({ color, icon, className = "w-10 h-10" }: ToolMiniI
     </div>
   );
 }
+
+export function CurriculoAtsIllustration({ className = "w-full h-36" }: IllustrationProps) {
+  return (
+    <div className={`flex items-center justify-center bg-[#EEF3FA] rounded-t-xl overflow-hidden relative ${className}`}>
+      <div className="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-blue-100/70 pointer-events-none" />
+      <div className="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-blue-100/50 pointer-events-none" />
+
+      <svg
+        viewBox="0 0 160 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-28 w-auto relative z-10 drop-shadow-sm select-none"
+        aria-hidden="true"
+      >
+        <rect x="42" y="14" width="76" height="92" rx="6" fill="#FFFFFF" stroke="#0A2540" strokeWidth="2" />
+        <rect x="52" y="24" width="56" height="6" rx="2" fill="#0A2540" />
+        <line x1="52" y1="36" x2="108" y2="36" stroke="#BA2221" strokeWidth="2" strokeLinecap="round" />
+        <line x1="52" y1="46" x2="108" y2="46" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="52" y1="53" x2="96" y2="53" stroke="#CBD5E1" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="52" y1="64" x2="108" y2="64" stroke="#0A2540" strokeWidth="2" strokeLinecap="round" />
+        <line x1="52" y1="72" x2="104" y2="72" stroke="#CBD5E1" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="52" y1="79" x2="90" y2="79" stroke="#CBD5E1" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="52" y1="90" x2="108" y2="90" stroke="#0A2540" strokeWidth="2" strokeLinecap="round" />
+        <line x1="52" y1="97" x2="94" y2="97" stroke="#CBD5E1" strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx="114" cy="92" r="14" fill="#10B981" stroke="#FFFFFF" strokeWidth="2.5" />
+        <path d="M108 92L112 96L120 88" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </div>
+  );
+}

@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { Calculator, Copy, Check, Printer, RotateCcw, HelpCircle, ShieldCheck } from "lucide-react";
+import ToolSharePrompt from "./ToolSharePrompt";
 
 export type MotivoRescisao =
   | "sem_justa_causa"
@@ -527,6 +528,14 @@ export default function RescisaoCalculator() {
               Simulação informativa baseada na legislação trabalhista brasileira (CLT). Não substitui a homologação oficial do sindicato da categoria nem o extrato oficial de rescisão gerado pelo departamento pessoal do empregador.
             </p>
           </div>
+
+          <ToolSharePrompt
+            toolSlug="calculadora-rescisao-clt"
+            toolName="Calculadora de Rescisão Trabalhista CLT"
+            visible={true}
+            headline="Simulação pronta! Compartilhe com quem precisa conferir a rescisão"
+            description="Ajude um colega a calcular aviso prévio, férias, 13º e multa do FGTS gratuitamente."
+          />
         </div>
       )}
     </div>

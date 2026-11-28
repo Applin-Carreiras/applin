@@ -889,6 +889,10 @@ const TOOL_WIKIDATA_ABOUT: Record<string, Array<{ "@type": "Thing"; name: string
     { "@type": "Thing", name: "Curriculum vitae", sameAs: "https://www.wikidata.org/wiki/Q186649" },
     { "@type": "Thing", name: "Applicant Tracking System", sameAs: "https://www.wikidata.org/wiki/Q738983" },
   ],
+  "gerador-curriculo-ats": [
+    { "@type": "Thing", name: "Curriculum vitae", sameAs: "https://www.wikidata.org/wiki/Q186649" },
+    { "@type": "Thing", name: "Applicant Tracking System", sameAs: "https://www.wikidata.org/wiki/Q738983" },
+  ],
 };
 
 export function buildToolSchema(tool: EditorialTool) {
