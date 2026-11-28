@@ -1,12 +1,19 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import {
   fetchLiveEditorialVideos,
+  formatShortDurationLabel,
   getFallbackEditorialVideos,
 } from "./videos";
 
 describe("editorial videos service", () => {
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  it("formata duração ISO-8601 no padrão curto estilo G1", () => {
+    expect(formatShortDurationLabel("PT24S")).toBe("24 seg");
+    expect(formatShortDurationLabel("PT6M25S")).toBe("6 min");
+    expect(formatShortDurationLabel("PT1H15M")).toBe("1h 15min");
   });
 
   it("retorna vídeos de fallback ordenados por data decrescente", () => {

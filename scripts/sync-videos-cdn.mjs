@@ -37,6 +37,9 @@ const {
 const { APPLIN_LE_VIDEOS } = await import(
   "../src/lib/editorial/applinLeVideos.ts"
 );
+const { formatShortDurationLabel } = await import(
+  "../src/lib/editorial/videos.ts"
+);
 const { notifyIndexNow } = await import("../src/lib/seo/indexnow.ts");
 
 const CHANNEL_HANDLE_URL = "https://www.youtube.com/@ApplinCarreiras";
@@ -56,6 +59,21 @@ function extractTag(block, tagName) {
     new RegExp(`<${escaped}[^>]*>([\\s\\S]*?)</${escaped}>`, "i"),
   );
   return match ? decodeXmlEntities(match[1].trim()) : "";
+}
+
+function parseIsoSeconds(durationIso) {
+  const m = String(durationIso || "").match(
+    /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/i,
+  );
+  if (!m) return 0;
+  return Number(m[1] || 0) * 3600 + Number(m[2] || 0) * 60 + Number(m[3] || 0);
+}
+
+function extractBlogSlugFromDescription(description) {
+  const match = String(description || "").match(
+    /https?:\/\/(?:www\.)?applin\.com\.br\/blog\/([a-z0-9-]+)/i,
+  );
+  return match ? match[1].toLowerCase() : undefined;
 }
 
 async function resolveChannelId() {
@@ -89,7 +107,105 @@ async function resolveChannelId() {
   return match[1];
 }
 
-function parseAtomFeed(xml) {
+async function fetchPublicVideoMeta(youtubeId) {
+  try {
+    const res = await fetch(
+      `https://www.youtube.com/watch?v=${encodeURIComponent(youtubeId)}`,
+      {
+        headers: {
+          "User-Agent":
+            "Mozilla/5.0 (compatible; ApplinBot/1.0; +https://applin.com.br)",
+        },
+      },
+    );
+    if (!res.ok) return {};
+    const html = await res.text();
+    const durationMatch = html.match(
+      /<meta[^>]+itemprop="duration"[^>]+content="(PT[^"]+)"/i,
+    );
+    const embedDisabled = html.includes('"playableInEmbed":false');
+    return {
+      durationIso: durationMatch?.[1] || "",
+      embeddable: !embedDisabled,
+    };
+  } catch {
+    return {};
+  }
+}
+
+async function fetchFromYouTubeDataApi(channelId, apiKey) {
+  const uploadsPlaylistId = `UU${channelId.slice(2)}`;
+  const plUrl = `https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&playlistId=${encodeURIComponent(uploadsPlaylistId)}&maxResults=50&key=${encodeURIComponent(apiKey)}`;
+  const plRes = await fetch(plUrl);
+  if (!plRes.ok) {
+    throw new Error(`YouTube playlistItems HTTP ${plRes.status}`);
+  }
+  const plData = await plRes.json();
+  const ids = (plData.items || [])
+    .map((item) => item?.contentDetails?.videoId)
+    .filter(Boolean);
+
+  if (ids.length === 0) return [];
+
+  const vidsUrl = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,status&id=${ids.join(",")}&key=${encodeURIComponent(apiKey)}`;
+  const vidsRes = await fetch(vidsUrl);
+  if (!vidsRes.ok) {
+    throw new Error(`YouTube videos HTTP ${vidsRes.status}`);
+  }
+  const vidsData = await vidsRes.json();
+
+  const knownByYoutubeId = new Map();
+  for (const [slug, item] of Object.entries(APPLIN_LE_VIDEOS)) {
+    knownByYoutubeId.set(item.youtubeId, { slug, ...item });
+  }
+
+  return (vidsData.items || [])
+    .filter((v) => v?.status?.privacyStatus === "public")
+    .map((v) => {
+      const youtubeId = v.id;
+      const title = v.snippet?.title || "";
+      const description = v.snippet?.description || "";
+      const durationIso = v.contentDetails?.duration || "PT5M";
+      const totalSeconds = parseIsoSeconds(durationIso);
+      const isShort =
+        (totalSeconds > 0 && totalSeconds <= 62) ||
+        /#shorts\b/i.test(title) ||
+        /#shorts\b/i.test(description);
+      const known = knownByYoutubeId.get(youtubeId);
+      const articleSlug =
+        known?.slug || extractBlogSlugFromDescription(description);
+
+      return {
+        id: youtubeId,
+        youtubeId,
+        title,
+        durationLabel: formatShortDurationLabel(durationIso),
+        durationIso,
+        publishedAt: v.snippet?.publishedAt || new Date().toISOString(),
+        thumbnailUrl: `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`,
+        audioPersona: known?.audioPersona || "Applin Carreiras",
+        youtubeUrl: isShort
+          ? `https://www.youtube.com/shorts/${youtubeId}`
+          : `https://www.youtube.com/watch?v=${youtubeId}`,
+        embedUrl: `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`,
+        description:
+          description.replace(/\s+/g, " ").trim().slice(0, 260) ||
+          `${title} — canal Applin Carreiras no YouTube.`,
+        ...(articleSlug ? { articleSlug } : {}),
+        isShort,
+        embeddable: v.status?.embeddable !== false,
+      };
+    });
+}
+
+async function fetchFromAtomRss(channelId) {
+  const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`;
+  const feedRes = await fetch(feedUrl);
+  if (!feedRes.ok) {
+    throw new Error(`Falha ao buscar feed RSS do YouTube (HTTP ${feedRes.status}).`);
+  }
+
+  const xml = await feedRes.text();
   const entries = [];
   const entryRegex = /<entry>([\s\S]*?)<\/entry>/gi;
   let match;
@@ -112,17 +228,24 @@ function parseAtomFeed(xml) {
     if (!youtubeId || !title) continue;
 
     const known = knownByYoutubeId.get(youtubeId);
+    const publicMeta = known ? {} : await fetchPublicVideoMeta(youtubeId);
+    const durationIso =
+      known?.durationIso || publicMeta.durationIso || "PT5M";
+    const totalSeconds = parseIsoSeconds(durationIso);
     const isShort =
       youtubeUrl.includes("/shorts/") ||
+      (totalSeconds > 0 && totalSeconds <= 62) ||
       /#shorts\b/i.test(title) ||
       /#shorts\b/i.test(description);
+    const articleSlug =
+      known?.slug || extractBlogSlugFromDescription(description);
 
     entries.push({
       id: youtubeId,
       youtubeId,
       title,
-      durationLabel: known?.durationLabel || (isShort ? "Short" : "Vídeo"),
-      durationIso: known?.durationIso || (isShort ? "PT59S" : "PT5M"),
+      durationLabel: formatShortDurationLabel(durationIso),
+      durationIso,
       publishedAt: publishedAt || known?.publishedAt || new Date().toISOString(),
       thumbnailUrl: `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`,
       audioPersona: known?.audioPersona || "Applin Carreiras",
@@ -131,8 +254,9 @@ function parseAtomFeed(xml) {
       description:
         description.replace(/\s+/g, " ").trim().slice(0, 260) ||
         `${title} — canal Applin Carreiras no YouTube.`,
-      ...(known?.slug ? { articleSlug: known.slug } : {}),
+      ...(articleSlug ? { articleSlug } : {}),
       isShort,
+      embeddable: publicMeta.embeddable !== false,
     });
   }
 
@@ -148,15 +272,20 @@ async function main() {
   const channelId = await resolveChannelId();
   console.log(`📺 Canal resolvido: ${channelId} (${CHANNEL_HANDLE_URL})`);
 
-  const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`;
-  const feedRes = await fetch(feedUrl);
-  if (!feedRes.ok) {
-    throw new Error(`Falha ao buscar feed RSS do YouTube (HTTP ${feedRes.status}).`);
+  const apiKey = process.env.YOUTUBE_API_KEY?.trim();
+  let videos;
+  if (apiKey) {
+    try {
+      videos = await fetchFromYouTubeDataApi(channelId, apiKey);
+      console.log(`🎬 ${videos.length} vídeo(s) público(s) via YouTube Data API v3.`);
+    } catch (err) {
+      console.warn(`⚠️ YouTube Data API falhou (${err.message}), usando Atom RSS...`);
+      videos = await fetchFromAtomRss(channelId);
+    }
+  } else {
+    videos = await fetchFromAtomRss(channelId);
+    console.log(`🎬 ${videos.length} vídeo(s) extraído(s) do feed oficial do YouTube.`);
   }
-
-  const xml = await feedRes.text();
-  const videos = parseAtomFeed(xml);
-  console.log(`🎬 ${videos.length} vídeo(s) extraído(s) do feed oficial do YouTube.`);
 
   const payload = {
     channelId,
@@ -178,7 +307,6 @@ async function main() {
 
   console.log(`✅ Publicado na CDN: ${CDN_BASE_URL}/${key}`);
 
-  // Purga ISR na Vercel
   const baseUrl = (
     process.env.NEXT_PUBLIC_SITE_URL || "https://applin.com.br"
   ).replace(/\/+$/, "");
