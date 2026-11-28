@@ -150,3 +150,93 @@ export async function uploadArticleMedia(
     },
   };
 }
+
+export interface UploadWebStoryMediaResult {
+  success: boolean;
+  posterPortraitUrl: string;
+  slideBackgroundUrl: string;
+  s3Keys: {
+    posterPortrait: string;
+    slideBackground: string;
+  };
+  bytes: {
+    posterPortrait: number;
+    slideBackground: number;
+  };
+}
+
+/**
+ * Converte a imagem fonte em WebP nas proporções exigidas pelo Google Web Stories:
+ * - 3:4 (900x1200) para `poster-portrait-src`
+ * - 9:16 (1080x1920) para fundo full-bleed dos slides
+ */
+export async function uploadWebStoryMedia(
+  options: UploadArticleMediaOptions,
+): Promise<UploadWebStoryMediaResult> {
+  const { slug, imageBuffer, bucket = S3_BUCKET_NAME, version } = options;
+  const cleanSlug = slug.trim().toLowerCase();
+
+  if (!cleanSlug) {
+    throw new Error("Slug do Web Story é obrigatório para upload de mídia.");
+  }
+  if (!imageBuffer || imageBuffer.length === 0) {
+    throw new Error("Buffer da imagem está vazio.");
+  }
+
+  const s3 = getS3Client();
+
+  const posterBuffer = await sharp(imageBuffer)
+    .resize(900, 1200, {
+      fit: "cover",
+      position: "attention",
+    })
+    .webp({ quality: 85, effort: 6 })
+    .toBuffer();
+
+  const slideBgBuffer = await sharp(imageBuffer)
+    .resize(1080, 1920, {
+      fit: "cover",
+      position: "attention",
+    })
+    .webp({ quality: 84, effort: 6 })
+    .toBuffer();
+
+  const suffix = version ? `-${version}` : "";
+  const keyPoster = `web-stories/${cleanSlug}/poster-3x4${suffix}.webp`;
+  const keySlideBg = `web-stories/${cleanSlug}/slide-bg-9x16${suffix}.webp`;
+
+  await Promise.all([
+    s3.send(
+      new PutObjectCommand({
+        Bucket: bucket,
+        Key: keyPoster,
+        Body: posterBuffer,
+        ContentType: "image/webp",
+        CacheControl: "public, max-age=31536000, immutable",
+      }),
+    ),
+    s3.send(
+      new PutObjectCommand({
+        Bucket: bucket,
+        Key: keySlideBg,
+        Body: slideBgBuffer,
+        ContentType: "image/webp",
+        CacheControl: "public, max-age=31536000, immutable",
+      }),
+    ),
+  ]);
+
+  return {
+    success: true,
+    posterPortraitUrl: `${CDN_BASE_URL}/${keyPoster}`,
+    slideBackgroundUrl: `${CDN_BASE_URL}/${keySlideBg}`,
+    s3Keys: {
+      posterPortrait: keyPoster,
+      slideBackground: keySlideBg,
+    },
+    bytes: {
+      posterPortrait: posterBuffer.length,
+      slideBackground: slideBgBuffer.length,
+    },
+  };
+}

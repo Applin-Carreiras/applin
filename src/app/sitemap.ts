@@ -21,6 +21,7 @@ import {
 import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
 import { FALLBACK_INDICATORS } from "@/lib/editorial/indicators";
 import { getAllEditorialClusterSlugs } from "@/lib/editorial/editorialClusters";
+import { listWebStoriesFromDynamo } from "@/lib/db/dynamoWebStories";
 
 const siteUrl = "https://applin.com.br";
 
@@ -28,6 +29,7 @@ export const STATIC_PAGE_LAST_MODIFIED: Record<string, string> = {
   "/ferramentas": "2026-11-25T00:00:00.000Z",
   "/indicadores": "2026-11-27T00:00:00.000Z",
   "/podcasts": "2026-11-27T00:00:00.000Z",
+  "/web-stories": "2026-11-28T00:00:00.000Z",
   "/politica-editorial": "2026-10-21T00:00:00.000Z",
   "/politica-de-correcoes": "2026-09-24T00:00:00.000Z",
   "/quem-somos": "2026-11-11T00:00:00.000Z",
@@ -46,6 +48,7 @@ export const staticRoutes = [
   ...FALLBACK_INDICATORS.map((item) => `/indicadores/${item.slug}`),
   ...getAllEditorialClusterSlugs().map((slug) => `/categoria/${slug}`),
   "/podcasts",
+  "/web-stories",
   "/politica-editorial",
   "/politica-de-correcoes",
   "/contato-redacao",
@@ -306,5 +309,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  return staticPages.concat(remoteEntries, blogPages, authorPages, topicPages, toolPages);
+  // 7. Web Stories publicados (com poster 3:4 em <image:image>)
+  const webStoryPages: MetadataRoute.Sitemap = [];
+  try {
+    const stories = await listWebStoriesFromDynamo({ status: "published", limit: 100 });
+    for (const story of stories) {
+      if (!story.slug) continue;
+      const url = `${siteUrl}/web-stories/${story.slug}`;
+      if (seenUrls.has(url)) continue;
+      seenUrls.add(url);
+      webStoryPages.push({
+        url,
+        ...(story.updatedAt || story.publishedAt
+          ? { lastModified: story.updatedAt || story.publishedAt }
+          : {}),
+        ...(story.posterPortraitUrl ? { images: [story.posterPortraitUrl] } : {}),
+      });
+    }
+  } catch (err) {
+    console.warn("[sitemap] Falha ao listar Web Stories:", err);
+  }
+
+  return staticPages.concat(
+    remoteEntries,
+    blogPages,
+    authorPages,
+    topicPages,
+    toolPages,
+    webStoryPages,
+  );
 }
