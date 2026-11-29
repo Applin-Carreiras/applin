@@ -160,7 +160,7 @@ export async function fetchCdnEditorialIndex(options?: {
         ? { cache: "no-store" as RequestCache }
         : {
             next: {
-              revalidate: 3600,
+              revalidate: 86400,
               tags: ["blog-feed", "news-feed", "sitemap-news"],
             },
           }),
@@ -562,7 +562,7 @@ export async function fetchCdnMostReadSlugs(options?: {
         ? { cache: "no-store" as RequestCache }
         : {
             next: {
-              revalidate: 300,
+              revalidate: 86400,
               tags: ["most-read", "blog-feed"],
             },
           }),
@@ -622,7 +622,7 @@ export async function fetchCdnWebStoriesIndex(options?: {
         ? { cache: "no-store" as RequestCache }
         : {
             next: {
-              revalidate: 60,
+              revalidate: 86400,
               tags: ["web-stories-feed"],
             },
           }),

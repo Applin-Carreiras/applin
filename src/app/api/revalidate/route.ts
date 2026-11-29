@@ -78,6 +78,15 @@ export async function POST(request: NextRequest) {
       revalidatePath("/blog");
     }
 
+    if (tags.includes("most-read")) {
+      revalidatePath("/");
+    }
+
+    if (tags.includes("web-stories-feed")) {
+      revalidatePath("/web-stories");
+      revalidatePath("/sitemap.xml");
+    }
+
     return NextResponse.json({
       revalidated: true,
       now: Date.now(),

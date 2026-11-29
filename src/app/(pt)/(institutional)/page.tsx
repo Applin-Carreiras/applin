@@ -12,7 +12,7 @@ import {
 } from "@/lib/editorial/videos";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const title = "Applin Carreiras — Guias Práticos de Currículo e Emprego";
 const description =

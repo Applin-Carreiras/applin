@@ -10,7 +10,7 @@ import {
 } from "@/lib/editorial/applinLePodcasts";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const SITE_URL = "https://applin.com.br";
 const DEFAULT_PODCAST_COVER = "https://cdn.applin.com.br/podcast/applin-le-podcast-cover-3000x3000.png";

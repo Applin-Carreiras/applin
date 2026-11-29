@@ -11,6 +11,7 @@ interface BlogArticlePageProps {
 }
 
 export const dynamicParams = true;
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return getBlogArticleStaticParams("pt-BR");

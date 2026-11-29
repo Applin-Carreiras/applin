@@ -3,7 +3,7 @@ import { fetchRemoteArticlesList } from "@/lib/editorial/articleService";
 import { getPublishedBlogPosts } from "@/lib/seo/blog";
 import { isNoindexSlug } from "@/lib/seo/noindex";
 
-export const revalidate = 1800;
+export const revalidate = 3600;
 
 const SITE_URL = "https://applin.com.br";
 const NEWS_WINDOW_MS = 48 * 60 * 60 * 1000;

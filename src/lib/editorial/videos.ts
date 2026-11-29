@@ -77,7 +77,7 @@ export async function fetchLiveEditorialVideos(): Promise<
 > {
   try {
     const res = await fetch(VIDEOS_CDN_URL, {
-      next: { revalidate: 1800, tags: ["videos-feed"] },
+      next: { revalidate: 86400, tags: ["videos-feed"] },
     });
 
     if (!res.ok) {

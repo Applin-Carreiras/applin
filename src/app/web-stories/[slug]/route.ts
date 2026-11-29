@@ -3,7 +3,7 @@ import { fetchCdnWebStoryBySlug } from "@/lib/editorial/cdnStore";
 import { renderAmpStoryHtml } from "@/lib/editorial/ampStoryRenderer";
 import type { WebStoryRecord } from "@/lib/editorial/webStories";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export async function GET(
   _request: Request,
