@@ -248,7 +248,7 @@ function computeDelta(
 const INDICATORS_REVALIDATE_SECONDS = 86400;
 const INDICATORS_CDN_URL =
   process.env.INDICATORS_CDN_URL?.trim() ||
-  "https://cdn.applin.com.br/dados/indicadores.json";
+  "https://cdn.applin.com.br/editorial/indicators.json";
 
 async function fetchBcbSeries(spec: BcbSeriesSpec): Promise<WorkerIndicator> {
   const url = `https://api.bcb.gov.br/dados/serie/bcdata.sgs.${spec.seriesCode}/dados/ultimos/12?formato=json`;

@@ -20,7 +20,7 @@ export interface VideosCdnPayload {
   videos: EditorialVideoItem[];
 }
 
-export const VIDEOS_CDN_URL = "https://cdn.applin.com.br/dados/videos.json";
+export const VIDEOS_CDN_URL = "https://cdn.applin.com.br/editorial/videos.json";
 export const YOUTUBE_CHANNEL_HANDLE_URL =
   "https://www.youtube.com/@ApplinCarreiras";
 

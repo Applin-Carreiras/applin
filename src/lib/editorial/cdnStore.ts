@@ -489,7 +489,7 @@ export async function removeArticleFromCdn(
 // Mais Lidas (dados/most-read.json) & Web Stories (web-stories/) na CDN S3
 // ============================================================================
 
-export const MOST_READ_CDN_KEY = "dados/most-read.json";
+export const MOST_READ_CDN_KEY = "editorial/most-read.json";
 export const WEB_STORIES_CDN_INDEX_KEY = "web-stories/index.json";
 export const WEB_STORIES_CDN_PUBLISHED_PREFIX = "web-stories/published";
 export const WEB_STORIES_CDN_REVISIONS_PREFIX = "web-stories/revisions";

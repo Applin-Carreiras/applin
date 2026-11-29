@@ -334,7 +334,7 @@ describe("cdnStore", () => {
     const pubRes = await publishMostReadToCdn(["slug-1", "slug-2"], {
       purgeCloudflare: false,
     });
-    expect(pubRes.key).toBe("dados/most-read.json");
+    expect(pubRes.key).toBe("editorial/most-read.json");
     expect(sendMock).toHaveBeenCalledTimes(1);
 
     vi.stubGlobal(

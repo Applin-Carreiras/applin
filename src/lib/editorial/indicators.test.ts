@@ -8,7 +8,7 @@ describe("fetchWorkerIndicators", () => {
 
   it("prefers pre-synced Cloudflare CDN JSON without calling BCB API", async () => {
     const fetchMock = vi.fn().mockImplementation((url: string) => {
-      if (url.includes("cdn.applin.com.br/dados/indicadores.json")) {
+      if (url.includes("cdn.applin.com.br/editorial/indicators.json")) {
         return Promise.resolve(
           new Response(JSON.stringify({ updatedAt: "2026-11-27T00:00:00Z", indicators: FALLBACK_INDICATORS }), { status: 200 })
         );
