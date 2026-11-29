@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Applin Editorial CDN Shared Contract",
+  "schemaVersion": 1,
+  "cdnBaseUrl": "https://cdn.applin.com.br",
+  "s3Keys": {
+    "editorialIndex": "editorial/index.json",
+    "editorialPublishedPrefix": "editorial/published",
+    "editorialRevisionsPrefix": "editorial/revisions",
+    "editorialDraftsPrefix": "editorial/drafts",
+    "editorialInboxPrefix": "editorial/inbox",
+    "editorialTriggersPrefix": "editorial/triggers",
+    "editorialIndicators": "editorial/indicators.json",
+    "editorialVideos": "editorial/videos.json",
+    "editorialMostRead": "editorial/most-read.json",
+    "webStoriesIndex": "web-stories/index.json",
+    "webStoriesPublishedPrefix": "web-stories/published",
+    "webStoriesRevisionsPrefix": "web-stories/revisions"
+  },
+  "edgeRules": {
+    "blockedPrefixes": [
+      "/editorial/inbox/",
+      "/editorial/drafts/",
+      "/editorial/revisions/",
+      "/editorial/triggers/",
+      "/web-stories/drafts/",
+      "/web-stories/revisions/"
+    ],
+    "shortJsonIndexes": [
+      "/editorial/index.json",
+      "/web-stories/index.json"
+    ],
+    "feedJsonKeys": [
+      "/editorial/indicators.json",
+      "/editorial/videos.json",
+      "/editorial/most-read.json"
+    ],
+    "podcastFeedPaths": [
+      "/podcast/feed.xml",
+      "/podcast/rss.xml"
+    ]
+  },
+  "entities": {
+    "EditorialCdnIndex": {
+      "required": ["schemaVersion", "generatedAt", "totalCount", "items"],
+      "properties": {
+        "schemaVersion": { "type": "number", "const": 1 },
+        "generatedAt": { "type": "string" },
+        "totalCount": { "type": "number" },
+        "items": { "type": "array" }
+      }
+    },
+    "EditorialCdnIndexEntry": {
+      "required": [
+        "id",
+        "slug",
+        "type",
+        "status",
+        "cluster",
+        "category",
+        "title",
+        "updatedAt",
+        "outboundLinks",
+        "contentHash",
+        "payloadPath"
+      ],
+      "enumValues": {
+        "type": ["article", "guide", "news"],
+        "status": ["published"]
+      }
+    },
+    "EditorialCdnArticlePayload": {
+      "required": ["schemaVersion", "contentHash", "slug", "title", "status"],
+      "properties": {
+        "schemaVersion": { "type": "number", "const": 1 }
+      }
+    },
+    "MostReadCdnPayload": {
+      "required": ["schemaVersion", "slugs", "updatedAt"],
+      "properties": {
+        "schemaVersion": { "type": "number", "const": 1 },
+        "slugs": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "WebStoryCdnIndex": {
+      "required": ["schemaVersion", "generatedAt", "totalCount", "items"],
+      "properties": {
+        "schemaVersion": { "type": "number", "const": 1 }
+      }
+    },
+    "WebStoryCdnIndexEntry": {
+      "required": [
+        "slug",
+        "title",
+        "description",
+        "status",
+        "posterPortraitUrl",
+        "outlinkUrl",
+        "updatedAt",
+        "contentHash",
+        "payloadPath"
+      ],
+      "enumValues": {
+        "status": ["published"]
+      }
+    },
+    "EditorialTriggerPayload": {
+      "required": [
+        "schemaVersion",
+        "source",
+        "estudo_id",
+        "titulo",
+        "ultimo_periodo_referencia",
+        "status_frescor"
+      ],
+      "enumValues": {
+        "source": ["applin-dados"],
+        "status_frescor": ["fresco_noticia_rapida"]
+      }
+    }
+  }
+}
