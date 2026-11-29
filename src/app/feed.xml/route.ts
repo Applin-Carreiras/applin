@@ -4,7 +4,7 @@ import { Feed } from "feed";
 import { fetchRemoteArticlesList } from "@/lib/editorial/articleService";
 import { getBlogPostUrl, getPublishedBlogPosts } from "@/lib/seo/blog";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 
 const SITE_URL = "https://applin.com.br";
 

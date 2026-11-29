@@ -159,7 +159,7 @@ export async function fetchCdnEditorialIndex(options?: {
         ? { cache: "no-store" as RequestCache }
         : {
             next: {
-              revalidate: 60,
+              revalidate: 3600,
               tags: ["blog-feed", "news-feed", "sitemap-news"],
             },
           }),

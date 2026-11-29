@@ -12,7 +12,7 @@ import {
   getBlogPostUrl,
 } from "@/lib/seo/blog";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 
 const NEWS_HUB_URL = `${BLOG_SITE_URL}/noticias`;
 

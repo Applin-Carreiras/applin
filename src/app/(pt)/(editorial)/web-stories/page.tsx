@@ -13,7 +13,7 @@ import {
 import { BLOG_SITE_URL, buildIndexableRobots } from "@/lib/seo/blog";
 import { getWebStoryUrl } from "@/lib/editorial/webStories";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 const WEB_STORIES_HUB_URL = `${BLOG_SITE_URL}/web-stories`;
 

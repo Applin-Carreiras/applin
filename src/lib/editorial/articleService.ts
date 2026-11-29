@@ -198,7 +198,7 @@ export async function fetchRemoteArticlesList(options?: {
         ? { cache: "no-store" as RequestCache }
         : {
             next: {
-              revalidate: options?.type === "news" ? 300 : 3600,
+              revalidate: options?.type === "news" ? 1800 : 3600,
               tags: [
                 "blog-feed",
                 ...(options?.type === "news" ? ["news-feed", "sitemap-news"] : []),
