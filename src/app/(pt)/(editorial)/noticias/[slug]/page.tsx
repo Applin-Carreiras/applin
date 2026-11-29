@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import {
   BlogArticleRoute,
   buildBlogArticleRouteMetadata,
-  getNewsArticleStaticParams,
 } from "@/app/(pt)/(editorial)/blog/BlogRouteViews";
 import type { BlogPostSlug } from "@/lib/seo/blog";
 
@@ -17,8 +16,8 @@ interface NewsArticlePageProps {
 export const dynamicParams = true;
 export const revalidate = 86400;
 
-export function generateStaticParams() {
-  return getNewsArticleStaticParams("pt-BR");
+export function generateStaticParams(): Array<{ slug: string }> {
+  return [];
 }
 
 export async function generateMetadata({ params }: NewsArticlePageProps): Promise<Metadata> {

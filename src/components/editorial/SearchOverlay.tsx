@@ -2,7 +2,7 @@
 
 import { X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { blogPostsFromRegistry } from "@/lib/editorial/registry";
+import type { BlogRegistryPost } from "@/lib/editorial/registry";
 import { searchArticles } from "@/lib/editorial/searchArticles";
 import SearchInput from "./SearchInput";
 import SearchResults from "./SearchResults";
@@ -12,20 +12,58 @@ interface SearchOverlayProps {
   onClose: () => void;
 }
 
+const EDITORIAL_INDEX_CDN_URL = "https://cdn.applin.com.br/editorial/index.json";
+let cachedSearchArticles: BlogRegistryPost[] | null = null;
+
 export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
   const [query, setQuery] = useState("");
+  const [articles, setArticles] = useState<BlogRegistryPost[]>(
+    () => cachedSearchArticles ?? []
+  );
   const updateQuery = useCallback((value: string) => setQuery(value), []);
 
   useEffect(() => {
     if (!open) return;
-    const closeOnEscape = (event: KeyboardEvent) => event.key === "Escape" && onClose();
+    const closeOnEscape = (event: KeyboardEvent) =>
+      event.key === "Escape" && onClose();
     document.addEventListener("keydown", closeOnEscape);
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [onClose, open]);
 
+  useEffect(() => {
+    if (!open || cachedSearchArticles) return;
+    let active = true;
+    fetch(EDITORIAL_INDEX_CDN_URL)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { items?: Array<Record<string, unknown>> } | null) => {
+        if (!active || !data?.items) return;
+        const mapped = data.items
+          .filter((item) => item.status === "published")
+          .map((item) => ({
+            articleId: (item.id || item.slug) as BlogRegistryPost["articleId"],
+            slug: item.slug as BlogRegistryPost["slug"],
+            title: String(item.title || ""),
+            description: String(item.description || item.title || ""),
+            excerpt: String(
+              item.excerpt || item.description || item.title || ""
+            ),
+            category: String(item.category || "Carreira & Nichos"),
+            type: (item.type as BlogRegistryPost["type"]) || "article",
+            status: "published" as const,
+            locale: "pt-BR" as const,
+            cluster: (item.cluster as BlogRegistryPost["cluster"]) || "carreira",
+          })) as BlogRegistryPost[];
+        cachedSearchArticles = mapped;
+        setArticles(mapped);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [open]);
+
   if (!open) return null;
-  const publishedArticles = blogPostsFromRegistry.filter((p) => p.status === "published");
-  const results = searchArticles(publishedArticles, query);
+  const results = searchArticles(articles, query);
 
   return (
     <div
