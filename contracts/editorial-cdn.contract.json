@@ -15,7 +15,10 @@
     "editorialMostRead": "editorial/most-read.json",
     "webStoriesIndex": "web-stories/index.json",
     "webStoriesPublishedPrefix": "web-stories/published",
-    "webStoriesRevisionsPrefix": "web-stories/revisions"
+    "webStoriesRevisionsPrefix": "web-stories/revisions",
+    "webStoriesInboxPrefix": "web-stories/inbox",
+    "podcastInboxPrefix": "podcast/inbox",
+    "podcastCatalogKey": "podcast/episodes.json"
   },
   "edgeRules": {
     "blockedPrefixes": [
@@ -24,7 +27,9 @@
       "/editorial/revisions/",
       "/editorial/triggers/",
       "/web-stories/drafts/",
-      "/web-stories/revisions/"
+      "/web-stories/revisions/",
+      "/web-stories/inbox/",
+      "/podcast/inbox/"
     ],
     "shortJsonIndexes": [
       "/editorial/index.json",
