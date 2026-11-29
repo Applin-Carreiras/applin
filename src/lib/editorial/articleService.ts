@@ -69,6 +69,7 @@ export interface RemoteArticleListItem {
   description?: string;
   excerpt?: string;
   authorName?: string;
+  tags?: string[];
   media?: {
     coverHorizontal?: string;
     coverSquare?: string;
@@ -129,6 +130,7 @@ export async function fetchRemoteArticlesList(options?: {
             description: item.description,
             excerpt: item.excerpt,
             authorName: item.authorName,
+            tags: item.tags,
             media: item.media,
           }));
         }
@@ -169,6 +171,7 @@ export async function fetchRemoteArticlesList(options?: {
             description: item.description,
             excerpt: item.excerpt,
             authorName: item.authorName,
+            tags: item.tags,
             media: item.media,
             ...(inlineImages.length > 0 ? { inlineImages } : {}),
           };
@@ -266,7 +269,7 @@ export function mapRemoteListItemToBlogPost(
       item.excerpt ||
       item.description ||
       item.title,
-    tags: localFallback?.tags || [],
+    tags: item.tags || localFallback?.tags || [],
     keyTakeaways: localFallback?.keyTakeaways,
     sources: localFallback?.sources,
     faq: localFallback?.faq,
@@ -287,7 +290,6 @@ export async function fetchLiveEditorialPosts(options?: {
   cluster?: string;
   skipCache?: boolean;
 }): Promise<BlogPost[]> {
-  const localPosts = blogPostsFromRegistry as readonly BlogPost[];
   try {
     const remoteItems = await fetchRemoteArticlesList({
       limit: options?.limit ?? 100,
@@ -298,36 +300,16 @@ export async function fetchLiveEditorialPosts(options?: {
     });
 
     if (remoteItems && remoteItems.length > 0) {
-      const localBySlug = new Map<string, BlogPost>();
-      for (const p of localPosts) {
-        localBySlug.set(p.slug, p);
-      }
-
       const seenSlugs = new Set<string>();
-      const combined: BlogPost[] = [];
+      const posts: BlogPost[] = [];
 
-      // 1. Processa artigos remotos da API (fonte autoritativa em tempo de execução)
       for (const item of remoteItems) {
         if (!item.slug || seenSlugs.has(item.slug)) continue;
         seenSlugs.add(item.slug);
-        const fallback = localBySlug.get(item.slug);
-        combined.push(mapRemoteListItemToBlogPost(item, fallback));
+        posts.push(mapRemoteListItemToBlogPost(item));
       }
 
-      // 2. Se houver artigos locais não retornados na API, inclui como fallback resiliente
-      for (const local of localPosts) {
-        if (
-          local.status === (options?.status ?? "published") &&
-          !seenSlugs.has(local.slug) &&
-          (!options?.type || local.type === options.type) &&
-          (!options?.cluster || local.cluster === options.cluster)
-        ) {
-          seenSlugs.add(local.slug);
-          combined.push(local);
-        }
-      }
-
-      return combined.sort((a, b) => {
+      return posts.sort((a, b) => {
         const dateA = a.publishedAt ?? a.updatedAt;
         const dateB = b.publishedAt ?? b.updatedAt;
         return Date.parse(dateB) - Date.parse(dateA);
@@ -338,6 +320,7 @@ export async function fetchLiveEditorialPosts(options?: {
   }
 
   // Fallback offline / build local
+  const localPosts = blogPostsFromRegistry as readonly BlogPost[];
   return localPosts
     .filter(
       (p) =>
