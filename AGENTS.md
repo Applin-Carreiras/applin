@@ -54,6 +54,22 @@ npm run validate:redirects
 
 Umbrella shortcut: `npm run verify` runs `typecheck + lint + validate:links + validate:redirects + test` (it does NOT run `blog:sync --check` or `blog:validate`, so run those separately when you touch editorial data).
 
+## Arquitetura Multi-Repositório (applin + applin-editorial + applin-dados)
+
+O ecossistema Applin é dividido em **3 repositórios desacoplados** que se comunicam via **AWS S3 + Cloudflare CDN (`https://cdn.applin.com.br`)** e **On-Demand ISR (`POST /api/revalidate`)**:
+
+1. **`applin` (este repo — Front-end Web / Vercel):**
+   - Next.js 16 App Router, UI, ferramentas (`/ferramentas`), SEO runtime, auth/comentários/salvos.
+   - Lê conteúdo editorial e feeds exclusivamente de `https://cdn.applin.com.br/editorial/` (`editorial/index.json`, `editorial/published/*`, `editorial/indicators.json`, `editorial/videos.json`, `editorial/most-read.json`) e `web-stories/`.
+   - **Contrato Compartilhado:** [contracts/editorial-cdn.contract.json](contracts/editorial-cdn.contract.json) (espelhado de `applin-editorial`) é validado em todo `npm test` via `src/lib/editorial/cdnContract.test.ts` para impedir *schema drift* em `cdnStore.ts`.
+2. **`applin-editorial` (Esteira Editorial & Borda CDN):**
+   - Scripts CLI de publicação, podcast, Web Stories, outreach e sincronização de feeds.
+   - Workflows autônomos: `sync-editorial-feeds.yml` (2x/dia: indicadores, vídeos e mais lidas para `/editorial/*.json`) e `process-inbox.yml` (a cada 2h: ingere e publica `editorial/inbox/`).
+   - Mantém o código versionado e testado do Cloudflare Worker em `infra/cloudflare/cdn-worker.js`.
+3. **`applin-dados` (Pipeline Python Medallion):**
+   - Coleta IBGE/PNAD, CAGED/BigQuery, Google Trends e Querido Diário, publicando a camada Gold em `s3://<bucket>/dados/` (`pipeline_applin.yml`).
+   - Etapa pós-publicação (`pos_publicacao_applin.py`) dispara `POST https://applin.com.br/api/revalidate` e grava triggers em `s3://<bucket>/editorial/triggers/` quando `manifesto.json` acusa `status_frescor === "fresco_noticia_rapida"`.
+
 ## Editorial Architecture — AWS Serverless & Headless CMS
 
 Applin operates on a **Serverless Headless CMS** architecture:
@@ -64,7 +80,7 @@ Applin operates on a **Serverless Headless CMS** architecture:
   - `npm run blog:upload-cover`: Processamento de capa com `sharp` para WebP 16:9 e 1:1, upload para o bucket S3 público (`gb-core-blog-images-public-prod-genildoburgos`) e distribuição via Cloudflare CDN (`https://cdn.applin.com.br`).
   - `npm run blog:publish`: Promoção para `published` no DynamoDB, snapshot de auditoria em `REVISION#slug`, purga On-Demand ISR na Vercel e notificação instantânea ao IndexNow.
   - `npm run seo:reindex`: Despacho em lote para IndexNow e purga On-Demand ISR na Vercel das páginas ativas e sitemap.
-  - `npm run indicators:sync`: Sincroniza séries do Banco Central (PNAD/IBGE, Salário Mínimo, IPCA, Selic) para `dados/indicadores.json` no S3/Cloudflare CDN (também automatizado diariamente via `.github/workflows/sync-indicators.yml`).
+  - `npm run indicators:sync`: (no repo `applin-editorial`) sincroniza séries do Banco Central (PNAD/IBGE, Salário Mínimo, IPCA, Selic) para `editorial/indicators.json` no S3/Cloudflare CDN (automatizado 2x/dia via `applin-editorial/.github/workflows/sync-editorial-feeds.yml`).
   - `npm run docs:generate`: Geração e auditoria automatizada de Whitepapers em PDF vetorial para Document Stacking (Scribd DR 90+) e GEO.
 - `src/lib/editorial/registry.generated.ts` is a build-time and offline fallback snapshot for when DynamoDB or remote APIs are unreachable.
 - Never write SQL migrations or manual JSON files in the frontend repository for editorial publications.

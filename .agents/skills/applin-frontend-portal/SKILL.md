@@ -53,7 +53,9 @@ Os hubs temáticos (`/ferramentas`, `/podcasts`, `/noticias`, `/indicadores`) e 
 * **Home (`InstitutionalLandingClient.tsx`):**
   * `HomeEditorialHero` (3 colunas: Manchete + `Tempo real` + `Mais Lidos`) &rarr; `HomeIndicatorsPanel` (gráfico SVG SSR + tabelas) &rarr; `HomeEmAltaPodcastBand` (`Em alta` + `Podcast Applin Lê`) &rarr; `HomeToolsStrip` &rarr; `EditorialSpotlightBand` (faixa full-bleed `#F7F8FA`) &rarr; Clusters & Últimos Guias.
 * **Indicadores Econômicos e do Trabalho (`/indicadores` e `/indicadores/[slug]`):**
-  * `src/lib/editorial/indicators.ts` lê prioritariamente `https://cdn.applin.com.br/dados/indicadores.json` (cache 24h, atualizado diariamente por `.github/workflows/sync-indicators.yml` via `npm run indicators:sync`), com fallback para BCB SGS e snapshot estático. Gráficos renderizados em SVG puro SSR via `IndicatorSparklineChart.tsx` (zero JS no cliente).
+  * `src/lib/editorial/indicators.ts` lê prioritariamente `https://cdn.applin.com.br/editorial/indicators.json` (cache 24h + On-Demand ISR, atualizado 2x/dia por `applin-editorial/.github/workflows/sync-editorial-feeds.yml` via `npm run indicators:sync`), com fallback para BCB SGS e snapshot estático. Gráficos renderizados em SVG puro SSR via `IndicatorSparklineChart.tsx` (zero JS no cliente).
+* **Contrato Compartilhado S3/CDN (`applin` ↔ `applin-editorial`):**
+  * Qualquer alteração em chaves S3 ou payloads (`EditorialCdnIndexEntry`, `WebStoryCdnIndexEntry`, `MostReadCdnPayload`) deve manter `contracts/editorial-cdn.contract.json` sincronizado entre os dois repositórios; `src/lib/editorial/cdnContract.test.ts` valida a conformidade no CI.
 
 ---
 
