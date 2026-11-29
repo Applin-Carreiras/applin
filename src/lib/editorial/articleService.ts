@@ -24,6 +24,7 @@ import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import {
   fetchCdnEditorialIndex,
   fetchCdnArticleBySlug,
+  fetchCdnMostReadSlugs,
 } from "@/lib/editorial/cdnStore";
 
 function isCdnEditorialFirst(): boolean {
@@ -788,6 +789,13 @@ export async function publishRemoteArticle(
  */
 export const fetchMostReadSlugs = cache(
   async function fetchMostReadSlugs(fallbackSlugs: readonly string[] = []): Promise<string[]> {
+    if (isCdnEditorialFirst()) {
+      const cdnSlugs = await fetchCdnMostReadSlugs();
+      if (cdnSlugs && cdnSlugs.length > 0) {
+        return cdnSlugs;
+      }
+    }
+
     if (isDynamoConfigured()) {
       try {
         const record = await getMostReadFromDynamo();

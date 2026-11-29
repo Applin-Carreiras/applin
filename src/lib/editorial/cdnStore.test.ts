@@ -13,6 +13,11 @@ import {
   publishArticleToCdn,
   removeArticleFromCdn,
   updateEditorialIndexWithRetry,
+  fetchCdnMostReadSlugs,
+  publishMostReadToCdn,
+  fetchCdnWebStoriesIndex,
+  fetchCdnWebStoryBySlug,
+  publishWebStoryToCdn,
   IMMUTABLE_CACHE_CONTROL,
   INDEX_CACHE_CONTROL,
   PRIVATE_CACHE_CONTROL,
@@ -319,5 +324,136 @@ describe("cdnStore", () => {
     expect(deleteCalls[0].input.Key).toBe(
       "editorial/published/artigo-podado.aaaa1111.json"
     );
+  });
+
+  it("publishes and fetches most-read slugs from CDN", async () => {
+    const sendMock = vi
+      .spyOn(S3Client.prototype, "send")
+      .mockResolvedValue({ ETag: '"mr-etag"' } as never);
+
+    const pubRes = await publishMostReadToCdn(["slug-1", "slug-2"], {
+      purgeCloudflare: false,
+    });
+    expect(pubRes.key).toBe("dados/most-read.json");
+    expect(sendMock).toHaveBeenCalledTimes(1);
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          schemaVersion: 1,
+          slugs: ["slug-1", "slug-2"],
+          updatedAt: "2026-11-28T21:00:00.000Z",
+        }),
+      })
+    );
+
+    const slugs = await fetchCdnMostReadSlugs();
+    expect(slugs).toEqual(["slug-1", "slug-2"]);
+  });
+
+  it("publishes and fetches Web Stories from CDN with immutable hash", async () => {
+    const emptyStoriesIndex = {
+      schemaVersion: 1,
+      generatedAt: "2026-11-28T20:00:00.000Z",
+      totalCount: 0,
+      items: [],
+    };
+
+    vi.spyOn(S3Client.prototype, "send").mockImplementation(
+      async (command: unknown) => {
+        if (command instanceof GetObjectCommand) {
+          return {
+            ETag: '"ws-etag-1"',
+            Body: createBodyStream(emptyStoriesIndex),
+          } as never;
+        }
+        return { ETag: '"ws-etag-2"' } as never;
+      }
+    );
+
+    const pub = await publishWebStoryToCdn(
+      {
+        slug: "story-teste",
+        title: "Story Teste",
+        description: "Descrição do story",
+        status: "published",
+        posterPortraitUrl: "https://cdn.applin.com.br/web-stories/story-teste/poster.webp",
+        outlinkUrl: "https://applin.com.br/blog/teste",
+        slides: [
+          {
+            id: "s1",
+            title: "Slide 1",
+            text: "Corpo",
+            imageUrl: "https://cdn.applin.com.br/web-stories/story-teste/bg.webp",
+            imageAlt: "Fundo",
+          },
+        ],
+        updatedAt: "2026-11-28T21:00:00.000Z",
+      },
+      { purgeCloudflare: false }
+    );
+
+    expect(pub.payloadPath).toBe(
+      `web-stories/published/story-teste.${pub.contentHash}.json`
+    );
+    expect(pub.revisionPath).toMatch(/^web-stories\/revisions\/story-teste\//);
+
+    const mockIndex = {
+      schemaVersion: 1,
+      generatedAt: "2026-11-28T21:00:00.000Z",
+      totalCount: 1,
+      items: [
+        {
+          slug: "story-teste",
+          title: "Story Teste",
+          description: "Descrição do story",
+          status: "published",
+          posterPortraitUrl: "https://cdn.applin.com.br/web-stories/story-teste/poster.webp",
+          outlinkUrl: "https://applin.com.br/blog/teste",
+          updatedAt: "2026-11-28T21:00:00.000Z",
+          contentHash: pub.contentHash,
+          payloadPath: pub.payloadPath,
+        },
+      ],
+    };
+
+    const mockPayload = {
+      schemaVersion: 1,
+      contentHash: pub.contentHash,
+      slug: "story-teste",
+      title: "Story Teste",
+      description: "Descrição do story",
+      status: "published",
+      posterPortraitUrl: "https://cdn.applin.com.br/web-stories/story-teste/poster.webp",
+      outlinkUrl: "https://applin.com.br/blog/teste",
+      slides: [
+        {
+          id: "s1",
+          title: "Slide 1",
+          text: "Corpo",
+          imageUrl: "https://cdn.applin.com.br/web-stories/story-teste/bg.webp",
+          imageAlt: "Fundo",
+        },
+      ],
+      updatedAt: "2026-11-28T21:00:00.000Z",
+    };
+
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce({ ok: true, json: async () => mockIndex })
+        .mockResolvedValueOnce({ ok: true, json: async () => mockIndex })
+        .mockResolvedValueOnce({ ok: true, json: async () => mockPayload })
+    );
+
+    const idx = await fetchCdnWebStoriesIndex();
+    expect(idx?.totalCount).toBe(1);
+
+    const story = await fetchCdnWebStoryBySlug("story-teste");
+    expect(story?.slug).toBe("story-teste");
+    expect(story?.contentHash).toBe(pub.contentHash);
   });
 });

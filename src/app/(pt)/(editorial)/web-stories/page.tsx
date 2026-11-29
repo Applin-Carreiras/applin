@@ -5,13 +5,14 @@ import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
 import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
 import StructuredData from "@/components/seo/StructuredData";
 import { listWebStoriesFromDynamo } from "@/lib/db/dynamoWebStories";
+import { fetchCdnWebStoriesIndex } from "@/lib/editorial/cdnStore";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import {
   blogPostsFromRegistry,
   type BlogRegistryPost,
 } from "@/lib/editorial/registry";
 import { BLOG_SITE_URL, buildIndexableRobots } from "@/lib/seo/blog";
-import { getWebStoryUrl } from "@/lib/editorial/webStories";
+import { getWebStoryUrl, type WebStoryRecord } from "@/lib/editorial/webStories";
 
 export const revalidate = 3600;
 
@@ -37,9 +38,30 @@ export const metadata: Metadata = {
 };
 
 export default async function WebStoriesHubPage() {
-  let stories: Awaited<ReturnType<typeof listWebStoriesFromDynamo>> = [];
+  let stories: WebStoryRecord[] = [];
   try {
-    stories = await listWebStoriesFromDynamo({ status: "published", limit: 48 });
+    const cdnIndex = await fetchCdnWebStoriesIndex();
+    if (cdnIndex && cdnIndex.items.length > 0) {
+      stories = cdnIndex.items.slice(0, 48).map((item) => ({
+        slug: item.slug,
+        title: item.title,
+        description: item.description,
+        status: "published",
+        locale: "pt-BR",
+        category: item.category || "Carreira",
+        authorName: item.authorName || "Applin Editorial",
+        sourceSlug: item.sourceSlug,
+        sourceType: item.sourceType,
+        posterPortraitUrl: item.posterPortraitUrl,
+        outlinkUrl: item.outlinkUrl,
+        outlinkLabel: "Ler matéria completa",
+        slides: [],
+        publishedAt: item.publishedAt || item.updatedAt,
+        updatedAt: item.updatedAt,
+      }));
+    } else {
+      stories = await listWebStoriesFromDynamo({ status: "published", limit: 48 });
+    }
   } catch (err) {
     console.warn("[WebStoriesHubPage] Falha ao listar Web Stories:", err);
   }

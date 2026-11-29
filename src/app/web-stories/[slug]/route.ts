@@ -1,4 +1,5 @@
 import { getWebStoryFromDynamo } from "@/lib/db/dynamoWebStories";
+import { fetchCdnWebStoryBySlug } from "@/lib/editorial/cdnStore";
 import { renderAmpStoryHtml } from "@/lib/editorial/ampStoryRenderer";
 import type { WebStoryRecord } from "@/lib/editorial/webStories";
 
@@ -15,7 +16,9 @@ export async function GET(
     return new Response("Not Found", { status: 404 });
   }
 
-  const record = await getWebStoryFromDynamo(cleanSlug);
+  const record =
+    (await fetchCdnWebStoryBySlug(cleanSlug)) ??
+    (await getWebStoryFromDynamo(cleanSlug));
   if (!record || record.status !== "published") {
     return new Response("Not Found", { status: 404 });
   }
@@ -24,8 +27,8 @@ export async function GET(
     slug: record.slug,
     title: record.title,
     description: record.description,
-    status: record.status,
-    locale: record.locale || "pt-BR",
+    status: record.status === "published" ? "published" : "draft",
+    locale: "pt-BR",
     category: record.category || "Carreira",
     authorName: record.authorName || "Applin Editorial",
     sourceSlug: record.sourceSlug,
@@ -35,7 +38,7 @@ export async function GET(
     outlinkUrl: record.outlinkUrl,
     outlinkLabel: record.outlinkLabel || "Ler matéria completa",
     slides: record.slides || [],
-    publishedAt: record.publishedAt,
+    publishedAt: record.publishedAt || record.updatedAt,
     updatedAt: record.updatedAt,
   };
 

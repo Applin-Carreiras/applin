@@ -3,10 +3,10 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
-import type { DynamoWebStoryRecord } from "@/lib/db/dynamoWebStories";
+import type { WebStoryRecord } from "@/lib/editorial/webStories";
 
 interface WebStoriesHubClientProps {
-  stories: readonly DynamoWebStoryRecord[];
+  stories: readonly WebStoryRecord[];
 }
 
 export default function WebStoriesHubClient({

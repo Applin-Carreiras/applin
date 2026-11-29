@@ -22,6 +22,7 @@ import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
 import { FALLBACK_INDICATORS } from "@/lib/editorial/indicators";
 import { getAllEditorialClusterSlugs } from "@/lib/editorial/editorialClusters";
 import { listWebStoriesFromDynamo } from "@/lib/db/dynamoWebStories";
+import { fetchCdnWebStoriesIndex } from "@/lib/editorial/cdnStore";
 
 const siteUrl = "https://applin.com.br";
 
@@ -314,7 +315,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 7. Web Stories publicados (com poster 3:4 em <image:image>)
   const webStoryPages: MetadataRoute.Sitemap = [];
   try {
-    const stories = await listWebStoriesFromDynamo({ status: "published", limit: 100 });
+    const cdnWebStories = await fetchCdnWebStoriesIndex();
+    const stories =
+      cdnWebStories && cdnWebStories.items.length > 0
+        ? cdnWebStories.items.slice(0, 100)
+        : await listWebStoriesFromDynamo({ status: "published", limit: 100 });
     for (const story of stories) {
       if (!story.slug) continue;
       const url = `${siteUrl}/web-stories/${story.slug}`;
