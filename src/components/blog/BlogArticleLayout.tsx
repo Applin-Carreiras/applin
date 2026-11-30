@@ -7,16 +7,15 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, MessageSquare } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import type { BlogPost, BlogPostSlug, BlogLocale, BlogSource } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
-import { formatBlogDate } from "@/lib/seo/date";
+import { formatBlogDateTime } from "@/lib/seo/date";
 import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import BlogArticleCover from "@/components/blog/BlogArticleCover";
 import BlogAuthorCard from "@/components/blog/BlogAuthorCard";
 import BlogBreadcrumb from "@/components/blog/BlogBreadcrumb";
 import BlogShareBar from "@/components/blog/BlogShareBar";
-import ArticleCommentsSection from "@/components/blog/ArticleCommentsSection";
 import ArticleHistoryTracker from "@/components/blog/ArticleHistoryTracker";
 import CopyKeyTakeawaysButton from "@/components/blog/CopyKeyTakeawaysButton";
 import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOfContents";
@@ -25,13 +24,11 @@ import ContextualArticleCallout from "@/components/blog/ContextualArticleCallout
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
 import { AdSenseDisplay, AdSenseMultiplex, AdSenseSidebar } from "@/components/blog/AdSenseUnit";
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
-import { getBlogHubForCluster } from "@/lib/editorial/hubs";
 import { getContextualLinks } from "@/lib/editorial/interlinking";
 import MostReadArticlesSection from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection, {
   resolveMostRecentArticles,
 } from "@/components/editorial/MostRecentArticlesSection";
-import type { ArticleComment } from "@/lib/editorial/comments";
 
 function textContent(node: ReactNode): string {
   return Children.toArray(node)
@@ -129,7 +126,6 @@ interface BlogArticleLayoutProps {
   Content: ComponentType;
   tocItems?: TocItem[];
   mostReadSlugs?: readonly string[];
-  initialComments?: readonly ArticleComment[];
 }
 
 function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly string[] }): boolean {
@@ -163,16 +159,45 @@ function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly s
   return sensitiveKeywords.some((keyword) => textToSearch.includes(keyword));
 }
 
-export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs, initialComments }: BlogArticleLayoutProps) {
+export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs }: BlogArticleLayoutProps) {
   const isNews = post.type === "news";
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);
   const tocItems = customTocItems ?? getBlogArticleToc(post.articleId);
   const isSensitive = isSensitiveTopic(post);
-  const targetHub = getBlogHubForCluster(post.cluster);
   const authorEntity = resolveAuthorEntity(post.authorName);
   const contextualTool = getContextualLinks(post, []).tool;
-  void targetHub;
+  const publishedAt = isNews ? post.publishedAt : post.publishedAt || post.updatedAt;
+  const editorialUpdatedAt = isNews ? post.editorialUpdatedAt : post.updatedAt;
+  const hasMeaningfulUpdate = Boolean(
+    post.publishedAt &&
+      editorialUpdatedAt &&
+      Date.parse(editorialUpdatedAt) > Date.parse(post.publishedAt),
+  );
+  const discoverySection = isNews ? (
+    (() => {
+      const recentNews = resolveMostRecentArticles(post.slug, post.locale, undefined, 15, undefined, "news");
+      return recentNews.length > 0 ? (
+        <MostRecentArticlesSection
+          currentSlug={post.slug}
+          locale={post.locale}
+          articles={recentNews}
+          initialVisible={5}
+          pageSize={5}
+          badgeLabel="Tempo real"
+          heading="Últimas notícias"
+          description="Acompanhe os últimos editais, concursos, calendários e indicadores do mercado de trabalho."
+          showAllLink
+          allHref="/noticias"
+          allLabel="Ver todas as notícias →"
+        />
+      ) : (
+        <MostReadArticlesSection currentSlug={post.slug} locale={post.locale} mostReadSlugs={mostReadSlugs} />
+      );
+    })()
+  ) : (
+    <RelatedBlogPosts currentPost={post} />
+  );
 
   return (
     <div className="relative mx-auto flex w-full max-w-[1440px] justify-center gap-6 xl:gap-8 px-2 sm:px-4 lg:px-6 my-4 md:my-8">
@@ -199,22 +224,31 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               {authorEntity.name}
             </Link>
             <span aria-hidden="true">·</span>
-            <span>
-              {labels.updatedAt}{" "}
-              <time dateTime={post.updatedAt || post.publishedAt || "2026-10-21"}>
-                {formatBlogDate(post.updatedAt || post.publishedAt || "2026-10-21", post.locale)}
-              </time>
-            </span>
+            {publishedAt && (
+              <span>
+                {labels.publishedAt}{" "}
+                <time
+                  dateTime={publishedAt}
+                  {...(isNews ? { "data-news-publication-date": "true" } : {})}
+                >
+                  {formatBlogDateTime(publishedAt, post.locale)}
+                </time>
+              </span>
+            )}
+            {hasMeaningfulUpdate && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>
+                  {labels.updatedAt}{" "}
+                  <time dateTime={editorialUpdatedAt} data-news-editorial-update-date={isNews ? "true" : undefined}>
+                    {formatBlogDateTime(editorialUpdatedAt!, post.locale)}
+                  </time>
+                </span>
+              </>
+            )}
             <span aria-hidden="true">·</span>
             <span>{post.readingTime} de leitura</span>
             <span aria-hidden="true">·</span>
-            <a
-              href="#comentarios"
-              className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-[#BA2221] dark:hover:text-red-400 transition-colors"
-            >
-              <MessageSquare className="size-3.5" aria-hidden="true" />
-              <span>{initialComments?.length ?? 0} {initialComments?.length === 1 ? "dúvida" : "dúvidas"}</span>
-            </a>
           </div>
 
           {/* Faixa Editorial de Ações Rápidas em Linha Única */}
@@ -348,12 +382,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
           <BlogAuthorCard authorName={authorEntity.name} locale={post.locale} />
 
-          {/* 5. Dúvidas e Comentários */}
-          <ArticleCommentsSection
-            articleSlug={post.slug}
-            articleTitle={post.title}
-            initialComments={initialComments}
-          />
+          {/* 5. Descoberta editorial: ocupa o espaço da participação suspensa. */}
+          {discoverySection}
 
           {/* 6. Publicidade Rodapé (Multiplex) */}
           <AdSenseMultiplex />
@@ -387,40 +417,6 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             </section>
           )}
 
-          {/* 7. Grade Única Final de Leitura (Relacionados nos guias OU Últimas Notícias nas notícias) */}
-          {isNews ? (
-            (() => {
-              const recentNews = resolveMostRecentArticles(
-                post.slug,
-                post.locale,
-                undefined,
-                15,
-                undefined,
-                "news"
-              );
-              return recentNews.length > 0 ? (
-                <MostRecentArticlesSection
-                  currentSlug={post.slug}
-                  locale={post.locale}
-                  articles={recentNews}
-                  initialVisible={5}
-                  pageSize={5}
-                  badgeLabel="Tempo real"
-                  heading="Últimas notícias"
-                  description="Acompanhe os últimos editais, concursos, calendários e indicadores do mercado de trabalho."
-                  showAllLink
-                  allHref="/noticias"
-                  allLabel="Ver todas as notícias →"
-                />
-              ) : (
-                <MostReadArticlesSection currentSlug={post.slug} locale={post.locale} mostReadSlugs={mostReadSlugs} />
-              );
-            })()
-          ) : (
-            <div className="pt-2">
-              <RelatedBlogPosts currentPost={post} />
-            </div>
-          )}
         </div>
       </div>
     </article>

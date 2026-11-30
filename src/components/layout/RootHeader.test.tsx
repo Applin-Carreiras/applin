@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import RootHeader from "./RootHeader";
+import RootHeader, { isEditorialNavItemActive } from "./RootHeader";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/salvos",
@@ -59,8 +59,8 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
 
     // Centered subheader & drawer clusters, without footer-only institutional links
     expect(html).toContain("md:justify-center");
-    expect(html).toContain("Ofícios Práticos");
-    expect(html).toContain("Maturidade 45+");
+    expect(html).toContain("Ofícios &amp; Currículo");
+    expect(html).toContain("Maturidade 50+");
     expect(html).not.toContain("Central de Ajuda");
     expect(html).not.toContain("Política Editorial");
   });
@@ -70,5 +70,10 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
     // Current pathname is '/salvos'
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('href="/salvos"');
+  });
+
+  it("marks only the primary section on a news article", () => {
+    expect(isEditorialNavItemActive("/noticias", "/noticias/novo-caged-2026", "mercado-e-dados")).toBe(false);
+    expect(isEditorialNavItemActive("/mercado-e-dados", "/noticias/novo-caged-2026", "mercado-e-dados")).toBe(true);
   });
 });

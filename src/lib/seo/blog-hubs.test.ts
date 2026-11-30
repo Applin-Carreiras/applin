@@ -62,8 +62,8 @@ describe("unified blog and hub redirects (Issues #137 e #140)", () => {
       path.resolve(__dirname, "../../components/blog/BlogTopicTags.tsx"),
       "utf8",
     );
-    expect(tagsSource).toContain("<Link");
-    expect(tagsSource).toContain("getTopicUrl");
+    expect(tagsSource).not.toContain("<Link");
+    expect(tagsSource).not.toContain("getTopicUrl");
     expect(tagsSource).not.toContain("/blog/topicos/");
   });
 

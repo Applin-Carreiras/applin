@@ -5,6 +5,7 @@ import { Rss } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useSafeTranslation } from "@/hooks/useSafeTranslation";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
+import { EDITORIAL_SECTIONS, getEditorialSectionPath } from "@/lib/editorial/taxonomy";
 
 /* ─── Color Tokens ─── */
 const COLORS = {
@@ -63,12 +64,10 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
         { label: "Últimas Notícias", href: "/noticias" },
         { label: "Guias & Artigos", href: "/#feed-artigos" },
         { label: "Indicadores do Trabalho", href: "/indicadores" },
-        { label: "Carreira", href: "/categoria/carreira" },
-        { label: "Mercado & Dados", href: "/categoria/mercado-e-dados" },
-        { label: "Ofícios & Currículo", href: "/categoria/oficios-e-curriculo" },
-        { label: "Maturidade 50+", href: "/categoria/maturidade-50" },
-        { label: "Negócios & MEI", href: "/categoria/negocios-e-mei" },
-        { label: "Direitos & Dinheiro", href: "/categoria/direitos-e-dinheiro" },
+        ...EDITORIAL_SECTIONS.map((section) => ({
+          label: section.label,
+          href: getEditorialSectionPath(section.slug),
+        })),
       ],
     },
     {

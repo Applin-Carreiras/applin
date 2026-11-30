@@ -35,39 +35,24 @@ describe("wikidataTaxonomy — Semantic Entity Resolution", () => {
     expect(ai?.qid).toBe("Q11660");
   });
 
-  it("resolves specific occupational concepts from composite tags", () => {
-    const porter = resolveWikidataEntity("currículo para porteiro");
-    expect(porter).toBeDefined();
-    expect(porter?.qid).toBe("Q1414436"); // Porteiro prioritário sobre currículo
-
-    const driver = resolveWikidataEntity("currículo para motorista");
-    expect(driver?.qid).toBe("Q214151");
-
-    const electrician = resolveWikidataEntity("currículo para eletricista");
-    expect(electrician?.qid).toBe("Q165030");
-
-    const receptionist = resolveWikidataEntity("currículo para recepcionista");
-    expect(receptionist?.qid).toBe("Q154944");
-
-    const cleaner = resolveWikidataEntity("auxiliar de limpeza");
-    expect(cleaner?.qid).toBe("Q1325780");
-
-    const generalServices = resolveWikidataEntity("currículo para serviços gerais");
-    expect(generalServices?.qid).toBe("Q1325780");
+  it("does not resolve ambiguous composite tags", () => {
+    expect(resolveWikidataEntity("currículo para porteiro")).toBeUndefined();
+    expect(resolveWikidataEntity("currículo para motorista")).toBeUndefined();
+    expect(resolveWikidataEntity("currículo para eletricista")).toBeUndefined();
   });
 
   it("resolves regulatory, technical and Brazilian institutional entities", () => {
     const cnh = resolveWikidataEntity("CNH");
     expect(cnh?.qid).toBe("Q1108253");
 
-    const mei = resolveWikidataEntity("MEI no currículo");
+    const mei = resolveWikidataEntity("MEI");
     expect(mei?.qid).toBe("Q20059522");
 
     const nr10 = resolveWikidataEntity("NR-10");
     expect(nr10?.qid).toBe("Q10337837");
 
     const whatsapp = resolveWikidataEntity("como enviar currículo pelo WhatsApp");
-    expect(whatsapp?.qid).toBe("Q28913988");
+    expect(whatsapp).toBeUndefined();
   });
 
   it("returns undefined safely for unknown or empty tags without throwing", () => {

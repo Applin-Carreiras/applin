@@ -8,6 +8,7 @@ import {
 } from "../aws/s3.ts";
 import type { EditorialBlock } from "./editorial-ast.ts";
 import type { WebStorySlide } from "./webStories.ts";
+import type { EditorialSection } from "./taxonomy.ts";
 
 export const EDITORIAL_CDN_INDEX_KEY = "editorial/index.json";
 export const EDITORIAL_CDN_PUBLISHED_PREFIX = "editorial/published";
@@ -25,6 +26,7 @@ export interface EditorialCdnIndexEntry {
   slug: string;
   type: "article" | "guide" | "news";
   status: "published";
+  section?: EditorialSection;
   cluster: string;
   category: string;
   title: string;
@@ -34,9 +36,11 @@ export interface EditorialCdnIndexEntry {
   authorName?: string;
   publishedAt?: string;
   updatedAt: string;
+  editorialUpdatedAt?: string;
   reviewedAt?: string;
   media?: {
     coverHorizontal?: string;
+    coverLandscape43?: string;
     coverSquare?: string;
     coverAlt?: string;
     blurDataURL?: string;
@@ -66,6 +70,7 @@ export interface EditorialCdnArticlePayload {
   locale?: string;
   status: string;
   type?: string;
+  section?: EditorialSection;
   category?: string;
   cluster?: string;
   description?: string;
@@ -78,6 +83,7 @@ export interface EditorialCdnArticlePayload {
   reviewerName?: string;
   publishedAt?: string;
   updatedAt?: string;
+  editorialUpdatedAt?: string;
   reviewedAt?: string;
   factDate?: string;
   readingTime?: string;
@@ -95,6 +101,7 @@ export interface EditorialCdnArticlePayload {
   faq?: Array<{ question: string; answer: string }>;
   media?: {
     coverHorizontal?: string;
+    coverLandscape43?: string;
     coverSquare?: string;
     coverAlt?: string;
     blurDataURL?: string;
@@ -110,7 +117,7 @@ export interface EditorialCdnArticlePayload {
 }
 
 const INTERNAL_LINK_REGEX =
-  /\]\((\/(?:blog|noticias|ferramentas|indicadores|podcasts|autor|topico|temas)[^)\s#?]*)/g;
+  /\]\((\/(?:blog|noticias|ferramentas|indicadores|podcasts|autor|temas)[^)\s#?]*)/g;
 
 /**
  * Calcula hash SHA-256 curto (8 caracteres hex) determinístico para versionamento imutável.
@@ -369,6 +376,7 @@ export async function publishArticleToCdn(
     id: article.articleId || article.id || cleanSlug,
     slug: cleanSlug,
     type: normalizeArticleType(article.type),
+    ...(article.section ? { section: article.section } : {}),
     status: "published",
     cluster: (article.cluster || "carreira").trim().toLowerCase(),
     category: article.category || "Carreira & Nichos",

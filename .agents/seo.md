@@ -54,7 +54,8 @@ Centralizados em `src/components/seo/StructuredData.tsx`. O Applin opera estrita
    * **Entity-First Indexing & GEO (`about`):** O nó `about` é resolvido automaticamente pelo motor taxonômico `src/lib/seo/wikidataTaxonomy.ts`, vinculando tags para entidades globais do Wikidata via `sameAs` (ex: Currículo `Q186649`, ATS `Q738983`, CLT `Q4886861`, Porteiro `Q1414436`, CNH `Q1108253`, etc.).
    * Nós complementares automáticos: `HowTo` (quando o artigo possui passos sequenciais ou checklist), `FAQPage` (quando possui FAQ estruturada) e `VideoObject` (quando possui vídeo do ecossistema *Applin Lê* via `src/lib/editorial/applinLeVideos.ts`).
 4. **`BreadcrumbList`:**
-   * Trilha unificada com paridade 1:1 com o breadcrumb visual: Início &rarr; Hub temático &rarr; Título do Artigo.
+   * Trilha unificada com paridade 1:1 com o breadcrumb visual: Início &rarr; seção editorial explícita &rarr; Título do Artigo.
+   * A seção primária é o campo `section` do artigo; `cluster` e tags não classificam hubs nem URLs.
 5. **`Comment` (UGC & Interação de Leitores):**
    * Artigos com comentários aprovados emitem nós Schema.org `Comment` com autor `Person`, `dateCreated`, `text` sanitizado e entidade `interactionStatistic` com contagem agregada de `UserComments` para qualificar o artigo em snippets de discussão sem sobrecarregar o orçamento de rastreamento.
 
@@ -74,11 +75,12 @@ Centralizados em `src/components/seo/StructuredData.tsx`. O Applin opera estrita
 * **Redirects Permanentes (em `src/lib/seo/redirects.ts` e `next.config.ts`):**
   * `/servicos` e `/servicos/:path*` &rarr; `/` (pivot editorial)
   * `/reembolso` &rarr; `/termos`
-  * `/blog` &rarr; `/` e `/blog/<hub>` (`/blog/curriculo`, `/blog/carreira`, `/blog/emprego`, `/blog/profissoes`, `/blog/mercado-de-trabalho`) &rarr; `/?categoria=<hub>`
+  * `/categoria/<section>` &rarr; `/<section>` para as seis seções canônicas (`carreira`, `mercado-e-dados`, `oficios-e-curriculo`, `maturidade-50`, `negocios-e-mei`, `direitos-e-dinheiro`).
+  * `/topico/<topic>` não gera páginas públicas; somente redirects históricos semanticamente equivalentes são mantidos.
   * `/noticias` e `/noticias/[slug]` são rotas canônicas ativas (não possuem redirect para `/blog`).
 * **Links Internos e Silos:**
   * No mínimo 5 links internos contextuais em cada artigo apontando para guias correlatos.
-  * Ao final dos artigos, a caixa de recomendação temática direciona o leitor para o Hub do respectivo cluster para reter o usuário e circular PageRank.
+  * Ao final dos artigos, a caixa de recomendação temática direciona o leitor para a seção explícita do artigo para reter o usuário e circular PageRank.
 
 ---
 

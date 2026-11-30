@@ -94,14 +94,23 @@ export function buildArticleCoverImageObject(
   fallbackImage: Record<string, unknown>,
   siteUrl = SITE_URL,
 ): Record<string, unknown> {
-  const media = post.media;
+  const media = post.media ?? {};
   if (!media?.coverHorizontal) {
     return fallbackImage;
   }
 
-  const imageUrl = media.coverHorizontal.startsWith("http")
-    ? media.coverHorizontal
-    : `${siteUrl}${media.coverHorizontal}`;
+  return buildArticleImageObject(post, media.coverHorizontal, 1200, 675, siteUrl);
+}
+
+function buildArticleImageObject(
+  post: BlogPost,
+  rawUrl: string,
+  width: number,
+  height: number,
+  siteUrl: string,
+): Record<string, unknown> {
+  const media = post.media ?? {};
+  const imageUrl = rawUrl.startsWith("http") ? rawUrl : `${siteUrl}${rawUrl}`;
 
   const creditText = media.photographer && media.provider
     ? `${media.photographer} / ${media.provider}`
@@ -133,8 +142,8 @@ export function buildArticleCoverImageObject(
     "@id": `${imageUrl}#image`,
     url: imageUrl,
     contentUrl: imageUrl,
-    width: 1200,
-    height: 675,
+    width,
+    height,
     caption: media.coverAlt || `${post.title} | Blog Applin`,
     creditText,
     creator,
@@ -147,25 +156,76 @@ export function buildArticleCoverImageObject(
   };
 }
 
+export function buildArticleCoverImageObjects(
+  post: BlogPost,
+  fallbackImage: Record<string, unknown>,
+  siteUrl = SITE_URL,
+): Record<string, unknown>[] {
+  const images: Record<string, unknown>[] = [
+    buildArticleCoverImageObject(post, fallbackImage, siteUrl),
+  ];
+  const seenUrls = new Set(
+    images
+      .map((image) => image.url)
+      .filter((url): url is string => typeof url === "string"),
+  );
+
+  const variants = [
+    { url: post.media?.coverLandscape43, width: 1200, height: 900 },
+    { url: post.media?.coverSquare, width: 800, height: 800 },
+  ];
+
+  for (const variant of variants) {
+    if (!variant.url) continue;
+    const absoluteUrl = variant.url.startsWith("http")
+      ? variant.url
+      : `${siteUrl}${variant.url}`;
+    if (seenUrls.has(absoluteUrl)) continue;
+    seenUrls.add(absoluteUrl);
+    images.push(
+      buildArticleImageObject(
+        post,
+        variant.url,
+        variant.width,
+        variant.height,
+        siteUrl,
+      ),
+    );
+  }
+
+  return images;
+}
+
 /**
  * Builds Schema.org `ImageObject` nodes for inline `image` blocks and merges them
  * with the cover `ImageObject` when present (keeping a single object if none exist).
  */
 export function buildArticleImagesField(params: {
   coverImage: Record<string, unknown>;
+  coverImages?: readonly Record<string, unknown>[];
   postTitle: string;
   blocks?: readonly EditorialBlock[] | readonly Record<string, unknown>[];
   siteUrl?: string;
 }): Record<string, unknown> | Array<Record<string, unknown>> {
-  const { coverImage, postTitle, blocks, siteUrl = SITE_URL } = params;
+  const {
+    coverImage,
+    coverImages = [coverImage],
+    postTitle,
+    blocks,
+    siteUrl = SITE_URL,
+  } = params;
   const inlineImages = extractInlineImagesFromBlocks(blocks);
   if (inlineImages.length === 0) {
-    return coverImage;
+    return coverImages.length === 1 ? coverImages[0] : [...coverImages];
   }
 
-  const coverUrl = typeof coverImage.url === "string" ? coverImage.url : "";
+  const coverUrls = new Set(
+    coverImages
+      .map((image) => image.url)
+      .filter((url): url is string => typeof url === "string"),
+  );
   const extraImages = inlineImages
-    .filter((img) => img.url !== coverUrl)
+    .filter((img) => !coverUrls.has(img.url))
     .map((img) => ({
       "@type": "ImageObject",
       "@id": `${img.url}#image`,
@@ -186,8 +246,8 @@ export function buildArticleImagesField(params: {
     }));
 
   if (extraImages.length === 0) {
-    return coverImage;
+    return coverImages.length === 1 ? coverImages[0] : [...coverImages];
   }
 
-  return [coverImage, ...extraImages];
+  return [...coverImages, ...extraImages];
 }

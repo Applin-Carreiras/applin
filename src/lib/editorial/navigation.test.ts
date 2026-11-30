@@ -2,11 +2,12 @@ import { describe, expect, it } from "vitest";
 import { BLOG_HUBS, CLUSTER_TO_HUB } from "./hubs";
 import { BLOG_NAVIGATION, HEADER_CLUSTER_LINKS, MAIN_NAV_LINKS, MOBILE_DRAWER_LINKS } from "./navigation";
 import { blogPostsFromRegistry } from "./registry";
+import { EDITORIAL_SECTIONS } from "./taxonomy";
 
 describe("editorial navigation", () => {
-  it("configures exactly five hubs and derives navigation from them", () => {
-    expect(BLOG_HUBS).toHaveLength(5);
-    expect(BLOG_NAVIGATION.map((item) => item.href)).toEqual(BLOG_HUBS.map((hub) => hub.path));
+  it("configures the six canonical editorial sections", () => {
+    expect(EDITORIAL_SECTIONS).toHaveLength(6);
+    expect(BLOG_NAVIGATION.map((item) => item.href)).toEqual(EDITORIAL_SECTIONS.map((section) => `/${section.slug}`));
     expect(BLOG_NAVIGATION.every(({ label, href }) => Boolean(label && href))).toBe(true);
   });
 
@@ -33,8 +34,8 @@ describe("editorial navigation", () => {
   });
 
   it("exposes editorial clusters for header subnav and drawer", () => {
-    expect(HEADER_CLUSTER_LINKS).toHaveLength(4);
-    expect(HEADER_CLUSTER_LINKS.every((item) => item.href.startsWith("/?categoria="))).toBe(true);
+    expect(HEADER_CLUSTER_LINKS).toHaveLength(6);
+    expect(HEADER_CLUSTER_LINKS.every((item) => item.href.startsWith("/"))).toBe(true);
 
     const guiasNav = MAIN_NAV_LINKS.find((item) => item.label === "Guias & Artigos");
     expect(guiasNav?.subItems?.length).toBeGreaterThanOrEqual(5);

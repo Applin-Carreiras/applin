@@ -12,6 +12,7 @@ import type {
   BlogSearchIntent,
   BlogTargetMarket,
 } from "./config";
+import type { EditorialSection } from "./taxonomy";
 
 interface BlogArticleFaqItem {
   question: string;
@@ -41,6 +42,7 @@ type BlogArticleContentLoader = () => Promise<ComponentType>;
 
 export interface BlogArticleMedia {
   coverHorizontal?: string;
+  coverLandscape43?: string;
   coverSquare?: string;
   coverAlt?: string;
   blurDataURL?: string;
@@ -59,6 +61,7 @@ interface BlogArticleTranslationBase {
   description: string;
   excerpt: string;
   category: string;
+  section?: EditorialSection;
   cluster: BlogCluster;
   searchIntent: BlogSearchIntent;
   primaryQuestion: string;
@@ -66,6 +69,7 @@ interface BlogArticleTranslationBase {
   recommendedOn?: readonly BlogCommercialTarget[];
   relatedArticleIds: readonly string[];
   updatedAt: string;
+  editorialUpdatedAt?: string;
   reviewedAt?: string;
   lastReviewedAt?: string;
   factDate?: string;

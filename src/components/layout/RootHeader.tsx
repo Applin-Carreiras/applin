@@ -13,6 +13,7 @@ import { MOBILE_DRAWER_LINKS, HEADER_CLUSTER_LINKS, EDITORIAL_SUBNAV_LINKS } fro
 import AuthModal from "@/components/auth/AuthModal";
 import HeaderSavedBadge from "@/components/layout/HeaderSavedBadge";
 import { useCurrentUser, logout } from "@/lib/auth/authStore";
+import { getEditorialSectionFromPath } from "@/lib/editorial/taxonomy";
 
 const SearchOverlay = dynamic(() => import("@/components/editorial/SearchOverlay"), { ssr: false });
 
@@ -45,6 +46,16 @@ export interface RootHeaderProps {
   variant?: "landing" | "blog";
 }
 
+export function isEditorialNavItemActive(
+  href: string,
+  normalizedPath: string,
+  activeEditorialSection?: string,
+): boolean {
+  if (href === "/") return normalizedPath === "/";
+  if (href === "/noticias") return normalizedPath === "/noticias";
+  return normalizedPath.startsWith(href) || activeEditorialSection === href.slice(1);
+}
+
 export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -56,24 +67,22 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
 
   const homeHref = getInstitutionalRoutePath("home", routeLocale);
   const normalizedPath = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  const activeEditorialSection = getEditorialSectionFromPath(normalizedPath);
 
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
-  const handleNavClick = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-      if (href.includes("#feed-artigos") && (normalizedPath === "/" || normalizedPath === "")) {
-        const target = document.getElementById("feed-artigos");
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: "smooth" });
-          if (typeof window !== "undefined" && window.location.hash !== "#feed-artigos") {
-            window.history.pushState(null, "", "/#feed-artigos");
-          }
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.includes("#feed-artigos") && (normalizedPath === "/" || normalizedPath === "")) {
+      const target = document.getElementById("feed-artigos");
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth" });
+        if (typeof window !== "undefined" && window.location.hash !== "#feed-artigos") {
+          window.history.pushState(null, "", "/#feed-artigos");
         }
       }
-    },
-    [normalizedPath]
-  );
+    }
+  };
 
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
@@ -164,12 +173,9 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           className="mx-auto flex max-w-7xl items-center md:justify-center gap-1 overflow-x-auto px-4 sm:px-6 lg:px-8 no-scrollbar"
         >
           {EDITORIAL_SUBNAV_LINKS.map((item) => {
-            const isSubActive =
-              item.href === "/"
-                ? normalizedPath === "/"
-                : item.href.startsWith("/?")
-                  ? false
-                  : normalizedPath.startsWith(item.href);
+            const isSubActive = item.href.startsWith("/?")
+              ? false
+              : isEditorialNavItemActive(item.href, normalizedPath, activeEditorialSection);
 
             return (
               <Link
@@ -277,10 +283,11 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           </h3>
           <ul className="space-y-1">
             {MOBILE_DRAWER_LINKS.map((link) => {
-              const isActive =
-                link.href === "/"
-                  ? normalizedPath === "/"
-                  : normalizedPath.startsWith(link.href);
+              const isActive = isEditorialNavItemActive(
+                link.href,
+                normalizedPath,
+                activeEditorialSection,
+              );
               return (
                 <li key={link.href}>
                   <Link

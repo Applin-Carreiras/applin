@@ -18,6 +18,7 @@ import {
 } from "@/lib/editorial/config";
 import type { BlogPost, BlogPostSlug } from "@/lib/seo/blog";
 import { getBlogPostBySlug } from "@/lib/seo/blog";
+import { getEditorialSectionBySlug } from "@/lib/editorial/taxonomy";
 import { extractTocFromBlocks } from "@/lib/editorial/blogToc";
 import { extractInlineImagesFromBlocks } from "@/lib/editorial/imageBlocks";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
@@ -59,11 +60,13 @@ export interface RemoteArticleListItem {
   seoTitle?: string;
   status: string;
   type?: string;
+  section?: string;
   cluster: string;
   category: string;
   slug: string;
   publishedAt?: string;
   updatedAt?: string;
+  editorialUpdatedAt?: string;
   reviewedAt?: string;
   lastReviewedAt?: string;
   description?: string;
@@ -72,6 +75,7 @@ export interface RemoteArticleListItem {
   tags?: string[];
   media?: {
     coverHorizontal?: string;
+    coverLandscape43?: string;
     coverSquare?: string;
     coverAlt?: string;
     blurDataURL?: string;
@@ -121,11 +125,13 @@ export async function fetchRemoteArticlesList(options?: {
             seoTitle: item.seoTitle,
             status: item.status,
             type: item.type,
+            section: item.section,
             cluster: item.cluster,
             category: item.category ?? "Carreira & Nichos",
             slug: item.slug,
             publishedAt: item.publishedAt,
             updatedAt: item.updatedAt,
+            editorialUpdatedAt: item.editorialUpdatedAt,
             reviewedAt: item.reviewedAt,
             description: item.description,
             excerpt: item.excerpt,
@@ -162,11 +168,13 @@ export async function fetchRemoteArticlesList(options?: {
             seoTitle: item.seoTitle,
             status: item.status,
             type: item.type,
+            section: item.section,
             cluster: item.cluster,
             category: item.category ?? "Carreira & Nichos",
             slug: item.slug,
             publishedAt: item.publishedAt,
             updatedAt: item.updatedAt,
+            editorialUpdatedAt: item.editorialUpdatedAt,
             reviewedAt: item.reviewedAt,
             description: item.description,
             excerpt: item.excerpt,
@@ -262,6 +270,7 @@ export function mapRemoteListItemToBlogPost(
     relatedArticleIds: localFallback?.relatedArticleIds || [],
     publishedAt,
     updatedAt,
+    editorialUpdatedAt: item.editorialUpdatedAt || localFallback?.editorialUpdatedAt,
     readingTime: localFallback?.readingTime || "6 min",
     authorName: item.authorName || localFallback?.authorName || "Genildo Burgos",
     heroAnswer:
@@ -409,6 +418,7 @@ interface RemoteArticlePayload {
   locale?: string;
   status?: string;
   type?: string;
+  section?: string;
   category?: string;
   cluster?: string;
   description?: string;
@@ -420,13 +430,14 @@ interface RemoteArticlePayload {
   authorName?: string;
   publishedAt?: string;
   updatedAt?: string;
+  editorialUpdatedAt?: string;
   readingTime?: string;
   tags?: string[];
   relatedArticleIds?: string[];
   keyTakeaways?: string[];
   sources?: Array<{ title: string; url: string; publisher?: string; accessedAt?: string; isPrimary?: boolean }>;
   faq?: Array<{ question: string; answer: string }>;
-  media?: { coverHorizontal?: string; coverSquare?: string; coverAlt?: string };
+  media?: { coverHorizontal?: string; coverLandscape43?: string; coverSquare?: string; coverAlt?: string };
   commercialTarget?: string;
   recommendedOn?: string[];
   searchIntent?: string;
@@ -454,6 +465,7 @@ export const fetchRemoteArticleData = cache(
           locale: cdnArticle.locale ?? "pt-BR",
           status: cdnArticle.status,
           type: cdnArticle.type ?? "article",
+          section: cdnArticle.section,
           category: cdnArticle.category ?? "Carreira & Nichos",
           cluster: cdnArticle.cluster,
           description: cdnArticle.description,
@@ -465,6 +477,7 @@ export const fetchRemoteArticleData = cache(
           authorName: cdnArticle.authorName ?? "Genildo Burgos",
           publishedAt: cdnArticle.publishedAt,
           updatedAt: cdnArticle.updatedAt,
+          editorialUpdatedAt: cdnArticle.editorialUpdatedAt,
           readingTime: cdnArticle.readingTime ?? "6 min",
           tags: cdnArticle.tags,
           relatedArticleIds: cdnArticle.relatedArticleIds,
@@ -496,6 +509,7 @@ export const fetchRemoteArticleData = cache(
           locale: item.locale ?? "pt-BR",
           status: item.status,
           type: item.type ?? "article",
+          section: item.section,
           category: item.category ?? "Carreira & Nichos",
           cluster: item.cluster,
           description: item.description,
@@ -507,6 +521,7 @@ export const fetchRemoteArticleData = cache(
           authorName: item.authorName ?? "Genildo Burgos",
           publishedAt: item.publishedAt,
           updatedAt: item.updatedAt,
+          editorialUpdatedAt: item.editorialUpdatedAt,
           readingTime: item.readingTime ?? "6 min",
           tags: item.tags,
           relatedArticleIds: item.relatedArticleIds,
@@ -595,6 +610,11 @@ function mapRemotePayloadToBlogPost(
   const status = (meta.status || remote.status || localFallback?.status || "published") as BlogArticleStatus;
   const type = (meta.type || remote.type || localFallback?.type || "article") as BlogContentType;
   const category = meta.category || remote.category || localFallback?.category || "Carreira & Nichos";
+  const remoteSection = meta.section || remote.section;
+  const section =
+    (remoteSection ? getEditorialSectionBySlug(remoteSection) : undefined) ??
+    localFallback?.section ??
+    getEditorialSectionBySlug(slug);
   const cluster = (meta.cluster || remote.cluster || localFallback?.cluster || "carreira") as BlogCluster;
   const description = meta.description || remote.description || localFallback?.description || title;
   const excerpt = meta.excerpt || remote.excerpt || localFallback?.excerpt || description;
@@ -603,6 +623,10 @@ function mapRemotePayloadToBlogPost(
   const authorName = meta.authorName || remote.authorName || localFallback?.authorName || "Genildo Burgos";
   const publishedAt = meta.publishedAt || remote.publishedAt || localFallback?.publishedAt;
   const updatedAt = meta.updatedAt || remote.updatedAt || localFallback?.updatedAt || new Date().toISOString();
+  const editorialUpdatedAt =
+    meta.editorialUpdatedAt ||
+    remote.editorialUpdatedAt ||
+    localFallback?.editorialUpdatedAt;
   const readingTime = meta.readingTime || remote.readingTime || localFallback?.readingTime || "6 min";
   const tags = Array.isArray(meta.tags) ? meta.tags : (localFallback?.tags ?? []);
   const relatedArticleIds = Array.isArray(meta.relatedArticleIds) ? meta.relatedArticleIds : (localFallback?.relatedArticleIds ?? []);
@@ -631,6 +655,7 @@ function mapRemotePayloadToBlogPost(
     description,
     excerpt,
     category,
+    section,
     cluster,
     searchIntent,
     primaryQuestion,
@@ -640,6 +665,7 @@ function mapRemotePayloadToBlogPost(
     relatedArticleIds,
     publishedAt,
     updatedAt,
+    editorialUpdatedAt,
     readingTime,
     authorName,
     heroAnswer,

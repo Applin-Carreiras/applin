@@ -1,4 +1,5 @@
 import type { BlogPost } from "@/lib/seo/blog";
+import { isCommentsFeatureEnabled } from "@/lib/features";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import type { EditorialTool } from "@/lib/editorial/tools";
 import { getToolFaqItems } from "@/components/editorial/tools/ToolFaqAccordion";
@@ -6,7 +7,7 @@ import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
 import { getApplinLePodcast, type ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
 import { resolveWikidataEntity } from "@/lib/seo/wikidataTaxonomy";
-import { buildArticleCoverImageObject, buildArticleImagesField } from "@/lib/editorial/imageBlocks";
+import { buildArticleCoverImageObject, buildArticleCoverImageObjects, buildArticleImagesField } from "@/lib/editorial/imageBlocks";
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 
 const SITE_URL = "https://applin.com.br";
@@ -412,8 +413,13 @@ export function buildBlogPostingStructuredData(
     "@id": articleId,
     headline: post.title,
     description: post.description,
-    ...(post.status === "published" ? { datePublished: post.publishedAt ?? post.updatedAt } : {}),
-    dateModified: post.updatedAt,
+    ...(post.status === "published"
+      ? { datePublished: isNews ? post.publishedAt : post.publishedAt ?? post.updatedAt }
+      : {}),
+    dateModified:
+      isNews
+        ? post.editorialUpdatedAt ?? post.publishedAt ?? post.updatedAt
+        : post.updatedAt,
     inLanguage: post.locale,
     mainEntityOfPage: {
       "@id": webPageId,
@@ -429,6 +435,7 @@ export function buildBlogPostingStructuredData(
     },
     image: buildArticleImagesField({
       coverImage: buildArticleImageObject(post),
+      coverImages: buildArticleCoverImageObjects(post, buildArticleImageObject(post)),
       postTitle: post.title,
       blocks,
       siteUrl: SITE_URL,
@@ -470,7 +477,7 @@ export function buildBlogPostingStructuredData(
     }));
   }
 
-  if (comments && comments.length > 0) {
+  if (isCommentsFeatureEnabled() && comments && comments.length > 0) {
     const approvedComments = comments.filter((c) => !c.status || c.status === "approved");
     if (approvedComments.length > 0) {
       articleNode.commentCount = approvedComments.length;

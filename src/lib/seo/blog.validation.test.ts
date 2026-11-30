@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { blogPostsFromRegistry, BLOG_ARTICLES } from "@/lib/editorial/registry";
 import { BLOG_HUBS, CLUSTER_TO_HUB } from "@/lib/editorial/hubs";
+import { EDITORIAL_SECTIONS } from "@/lib/editorial/taxonomy";
 import {
   buildBlogArticleMetadata,
   getBlogArticleOgImageUrl,
@@ -48,6 +49,21 @@ describe("blog editorial integrity", () => {
     for (const post of published)
       expect(ids.has(CLUSTER_TO_HUB[post.cluster])).toBe(true);
   });
+
+  it("keeps hub shortcuts mapped to published registry articles", () => {
+    const publishedKeys = new Set(
+      published.flatMap((post) => [post.articleId, post.slug]),
+    );
+
+    for (const hub of BLOG_HUBS) {
+      for (const articleId of hub.shortcutArticleIds) {
+        expect(
+          publishedKeys.has(articleId),
+          `Hub '${hub.id}' references unpublished shortcut '${articleId}'`,
+        ).toBe(true);
+      }
+    }
+  });
   it("keeps visual and JSON-LD breadcrumbs on the same hub", () => {
     for (const post of published) {
       const breadcrumb = getBlogBreadcrumb(post);
@@ -64,9 +80,9 @@ describe("blog editorial integrity", () => {
           "",
         ),
       );
-      expect(breadcrumb.href).toBe(
-        BLOG_HUBS.find((hub) => hub.label === breadcrumb.label)?.path,
-      );
+      expect(EDITORIAL_SECTIONS.some((section) =>
+        section.label === breadcrumb.label && `/${section.slug}` === breadcrumb.href,
+      )).toBe(true);
     }
   });
   it("keeps article metadata and OG image URLs canonical", () => {
@@ -87,9 +103,14 @@ describe("blog editorial integrity", () => {
     if (withCover) {
       const graph = buildBlogPostingStructuredData(withCover)[
         "@graph"
-      ] as Array<{ "@type"?: string; image?: { url: string } }>;
+      ] as Array<{
+        "@type"?: string;
+        image?: { url: string } | Array<{ url: string }>;
+      }>;
+      const image = graph.find((node) => node["@type"] === "BlogPosting")?.image;
+      const imageUrl = Array.isArray(image) ? image[0]?.url : image?.url;
       expect(
-        graph.find((node) => node["@type"] === "BlogPosting")?.image?.url,
+        imageUrl,
       ).toBe(getBlogArticleOgImageUrl(withCover));
     }
   });

@@ -114,6 +114,7 @@ export interface DynamoArticleRecord {
   locale?: string;
   status: string;
   type?: string;
+  section?: string;
   title: string;
   seoTitle?: string;
   description?: string;
@@ -140,6 +141,7 @@ export interface DynamoArticleRecord {
   }>;
   media?: {
     coverHorizontal?: string;
+    coverLandscape43?: string;
     coverSquare?: string;
     coverAlt?: string;
     blurDataURL?: string;
@@ -157,6 +159,7 @@ export interface DynamoArticleRecord {
   publishedAt?: string;
   scheduledFor?: string;
   reviewedAt?: string;
+  editorialUpdatedAt?: string;
   createdAt?: string;
   updatedAt?: string;
 }

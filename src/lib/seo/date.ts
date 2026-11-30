@@ -29,3 +29,17 @@ export function formatBlogDate(date: string, locale: BlogLocale): string {
     timeZone: "UTC",
   }).format(new Date(Date.UTC(year, month - 1, day)));
 }
+
+export function formatBlogDateTime(date: string, locale: BlogLocale): string {
+  const parsedDate = new Date(date);
+  if (isNaN(parsedDate.getTime())) return date;
+
+  return new Intl.DateTimeFormat(localeMap[locale], {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "America/Sao_Paulo",
+  }).format(parsedDate).replace(", ", " às ");
+}

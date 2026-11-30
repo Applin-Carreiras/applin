@@ -5,6 +5,7 @@ import {
   saveArticleCommentInDynamo,
 } from "@/lib/db/dynamo";
 import { validateCommentSubmission } from "@/lib/editorial/comments";
+import { isCommentsFeatureEnabled } from "@/lib/features";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +13,13 @@ export async function GET(
   _request: Request,
   props: { params: Promise<{ slug: string }> }
 ) {
+  if (!isCommentsFeatureEnabled()) {
+    return NextResponse.json(
+      { error: "A participação dos leitores está temporariamente suspensa." },
+      { status: 410, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   const { slug } = await props.params;
 
   if (!slug || slug.trim() === "") {
@@ -35,6 +43,13 @@ export async function POST(
   request: Request,
   props: { params: Promise<{ slug: string }> }
 ) {
+  if (!isCommentsFeatureEnabled()) {
+    return NextResponse.json(
+      { error: "A participação dos leitores está temporariamente suspensa." },
+      { status: 410, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   const { slug } = await props.params;
 
   if (!slug || slug.trim() === "") {

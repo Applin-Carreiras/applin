@@ -28,7 +28,11 @@ export const BLOG_HUBS: readonly BlogHub[] = [
     title: "Currículo e WhatsApp: modelos práticos para conquistar sua vaga",
     description: "Guias práticos do Applin para montar currículo simples, evitar reprovações em robôs ATS e enviar mensagens profissionais diretas pelo WhatsApp.",
     intro: "Aprenda a estruturar seu currículo, destacar sua experiência real e abordar recrutadores com segurança.",
-    shortcutArticleIds: ["pdf-vs-word-resume", "ats-resume-basics", "ai-resume-writing"],
+    shortcutArticleIds: [
+      "como-fazer-curriculo-em-pdf-pelo-celular",
+      "como-estruturar-a-secao-de-habilidades-no-curriculo-para-passar-no-ats",
+      "ai-resume-writing",
+    ],
     clusters: [
       { id: "ats-fundamentos", title: "Currículo ATS", description: "Entenda como preparar um currículo claro para sistemas de recrutamento.", questions: [{ question: "O que é um currículo ATS?", answer: "É um currículo organizado com texto legível e informações relevantes para facilitar a leitura por sistemas de triagem e recrutadores." }] },
       { id: "formatacao-legibilidade", title: "Formatação e legibilidade", description: "Escolha formatos, estruturas e elementos que tornam seu currículo mais fácil de ler.", questions: [{ question: "Qual formato de currículo é mais indicado?", answer: "O formato ideal depende da vaga, mas deve priorizar leitura simples, seções claras e compatibilidade com o canal de candidatura." }] },
