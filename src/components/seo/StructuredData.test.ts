@@ -46,6 +46,8 @@ interface BlogPostingNode {
 interface NewsArticleNode {
   "@type": string;
   headline?: string;
+  datePublished?: string;
+  dateModified?: string;
   isAccessibleForFree?: boolean;
   dateline?: string;
   citation?: Array<{
@@ -340,6 +342,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
           coverLandscape43: "/images/news/mte-landscape-43.webp",
           coverSquare: "/images/news/mte-square.webp",
         },
+        editorialUpdatedAt: "2026-09-29T09:00:00Z",
       };
 
       const result = buildBlogPostingStructuredData(newsPost);
@@ -348,6 +351,8 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       const newsArticle = graph.find((n) => n["@type"] === "NewsArticle") as NewsArticleNode | undefined;
       expect(newsArticle).toBeDefined();
       expect(newsArticle!.headline).toBe(newsPost.title);
+      expect(newsArticle!.datePublished).toBe(newsPost.publishedAt);
+      expect(newsArticle!.dateModified).toBe(newsPost.editorialUpdatedAt);
       expect(newsArticle!.isAccessibleForFree).toBe(true);
       expect(newsArticle!.dateline).toBe("2026-09-28 — Redação Applin Carreiras");
       expect(newsArticle!.citation).toBeDefined();

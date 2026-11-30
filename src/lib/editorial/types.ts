@@ -67,6 +67,7 @@ interface BlogArticleTranslationBase {
   recommendedOn?: readonly BlogCommercialTarget[];
   relatedArticleIds: readonly string[];
   updatedAt: string;
+  editorialUpdatedAt?: string;
   reviewedAt?: string;
   lastReviewedAt?: string;
   factDate?: string;

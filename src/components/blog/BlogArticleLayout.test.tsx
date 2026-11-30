@@ -47,6 +47,23 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain("Atualizado em <time dateTime=\"2026-11-30T00:02:41.000Z\">29 de novembro de 2026 às 21:02");
   });
 
+  it("uses editorialUpdatedAt for news and ignores technical updatedAt changes", () => {
+    const post = {
+      ...basePost,
+      type: "news" as const,
+      publishedAt: "2026-11-29T00:02:41.000Z",
+      updatedAt: "2026-11-30T00:02:41.000Z",
+      editorialUpdatedAt: "2026-11-29T00:02:41.000Z",
+    };
+
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout post={post} Content={DummyContent} />,
+    );
+
+    expect(html).toContain('data-news-publication-date="true"');
+    expect(html).not.toContain("Atualizado em");
+  });
+
   it("renders clean minimalist byline with Applin Editorial without reviewer citation (Issue #136)", () => {
     const postWithReviewer = {
       ...basePost,

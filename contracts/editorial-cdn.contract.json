@@ -82,7 +82,8 @@
             "coverSquare": { "type": "string" },
             "coverAlt": { "type": "string" }
           }
-        }
+        },
+        "editorialUpdatedAt": { "type": "string" }
       }
     },
     "EditorialCdnArticlePayload": {
@@ -97,7 +98,8 @@
             "coverSquare": { "type": "string" },
             "coverAlt": { "type": "string" }
           }
-        }
+        },
+        "editorialUpdatedAt": { "type": "string" }
       }
     },
     "MostReadCdnPayload": {

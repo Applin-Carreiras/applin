@@ -34,6 +34,7 @@ export interface EditorialCdnIndexEntry {
   authorName?: string;
   publishedAt?: string;
   updatedAt: string;
+  editorialUpdatedAt?: string;
   reviewedAt?: string;
   media?: {
     coverHorizontal?: string;
@@ -79,6 +80,7 @@ export interface EditorialCdnArticlePayload {
   reviewerName?: string;
   publishedAt?: string;
   updatedAt?: string;
+  editorialUpdatedAt?: string;
   reviewedAt?: string;
   factDate?: string;
   readingTime?: string;

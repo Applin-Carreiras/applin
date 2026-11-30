@@ -158,6 +158,7 @@ export interface DynamoArticleRecord {
   publishedAt?: string;
   scheduledFor?: string;
   reviewedAt?: string;
+  editorialUpdatedAt?: string;
   createdAt?: string;
   updatedAt?: string;
 }

@@ -172,11 +172,12 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const targetHub = getBlogHubForCluster(post.cluster);
   const authorEntity = resolveAuthorEntity(post.authorName);
   const contextualTool = getContextualLinks(post, []).tool;
-  const publishedAt = post.publishedAt || post.updatedAt;
+  const publishedAt = isNews ? post.publishedAt : post.publishedAt || post.updatedAt;
+  const editorialUpdatedAt = isNews ? post.editorialUpdatedAt : post.updatedAt;
   const hasMeaningfulUpdate = Boolean(
     post.publishedAt &&
-      post.updatedAt &&
-      Date.parse(post.updatedAt) > Date.parse(post.publishedAt),
+      editorialUpdatedAt &&
+      Date.parse(editorialUpdatedAt) > Date.parse(post.publishedAt),
   );
   void targetHub;
 
@@ -205,19 +206,24 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               {authorEntity.name}
             </Link>
             <span aria-hidden="true">·</span>
-            <span>
-              {labels.publishedAt}{" "}
-              <time dateTime={publishedAt}>
-                {formatBlogDateTime(publishedAt, post.locale)}
-              </time>
-            </span>
+            {publishedAt && (
+              <span>
+                {labels.publishedAt}{" "}
+                <time
+                  dateTime={publishedAt}
+                  {...(isNews ? { "data-news-publication-date": "true" } : {})}
+                >
+                  {formatBlogDateTime(publishedAt, post.locale)}
+                </time>
+              </span>
+            )}
             {hasMeaningfulUpdate && (
               <>
                 <span aria-hidden="true">·</span>
                 <span>
                   {labels.updatedAt}{" "}
-                  <time dateTime={post.updatedAt}>
-                    {formatBlogDateTime(post.updatedAt, post.locale)}
+                  <time dateTime={editorialUpdatedAt} data-news-editorial-update-date={isNews ? "true" : undefined}>
+                    {formatBlogDateTime(editorialUpdatedAt!, post.locale)}
                   </time>
                 </span>
               </>

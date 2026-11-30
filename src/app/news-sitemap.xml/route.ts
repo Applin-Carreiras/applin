@@ -7,6 +7,8 @@ export const revalidate = 3600;
 
 const SITE_URL = "https://applin.com.br";
 const NEWS_WINDOW_MS = 48 * 60 * 60 * 1000;
+const NEWS_PAGE_SIZE = 100;
+const MAX_NEWS_ENTRIES = 1000;
 
 function escapeXml(value: string): string {
   return value
@@ -49,11 +51,17 @@ export async function GET(): Promise<NextResponse> {
   const entries: NewsSitemapEntry[] = [];
 
   try {
-    const remoteArticles = await fetchRemoteArticlesList({
-      limit: 100,
-      status: "published",
-      type: "news",
-    });
+    const remoteArticles = [];
+    for (let offset = 0; offset < MAX_NEWS_ENTRIES; offset += NEWS_PAGE_SIZE) {
+      const page = await fetchRemoteArticlesList({
+        limit: NEWS_PAGE_SIZE,
+        offset,
+        status: "published",
+        type: "news",
+      });
+      remoteArticles.push(...page);
+      if (page.length < NEWS_PAGE_SIZE) break;
+    }
 
     for (const art of remoteArticles) {
       if (!art.slug || !art.title || art.type !== "news") continue;

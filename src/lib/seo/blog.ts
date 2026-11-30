@@ -47,6 +47,7 @@ export interface BlogPost {
   relatedArticleIds: readonly string[];
   publishedAt?: string;
   updatedAt: string;
+  editorialUpdatedAt?: string;
   reviewedAt?: string;
   lastReviewedAt?: string;
   factDate?: string;

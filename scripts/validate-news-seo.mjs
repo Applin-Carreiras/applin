@@ -1,4 +1,6 @@
-const BASE_URL = (process.env.NEWS_SEO_BASE_URL || "https://applin.com.br").replace(/\/$/, "");
+const baseUrlArgIndex = process.argv.indexOf("--base-url");
+const baseUrlArg = baseUrlArgIndex >= 0 ? process.argv[baseUrlArgIndex + 1] : "";
+const BASE_URL = (baseUrlArg || process.env.NEWS_SEO_BASE_URL || "https://applin.com.br").replace(/\/$/, "");
 const SITEMAP_URL = `${BASE_URL}/news-sitemap.xml`;
 
 function decodeEntities(value) {
@@ -72,7 +74,13 @@ async function main() {
       continue;
     }
 
-    const response = await fetch(entry.url, { redirect: "follow" });
+    let response;
+    try {
+      response = await fetch(entry.url, { redirect: "error" });
+    } catch (error) {
+      addError(errors, entry.url, `URL não respondeu diretamente sem redirecionamento: ${error.message}`);
+      continue;
+    }
     if (!response.ok) {
       addError(errors, entry.url, `página retornou HTTP ${response.status}`);
       continue;
@@ -83,7 +91,8 @@ async function main() {
     const htmlTitle = normalizeText(firstMatch(html, /<title>([\s\S]*?)<\/title>/i));
     const h1 = normalizeText(firstMatch(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i));
     const article = extractNewsArticle(html);
-    const visibleDate = firstMatch(html, /<time\b[^>]+dateTime=["']([^"']+)["']/i);
+    const visibleDate = firstMatch(html, /<time\b(?=[^>]*data-news-publication-date=["']true["'])(?=[^>]*dateTime=["']([^"']+)["'])[^>]*>/i);
+    const visibleUpdateDate = firstMatch(html, /<time\b(?=[^>]*data-news-editorial-update-date=["']true["'])(?=[^>]*dateTime=["']([^"']+)["'])[^>]*>/i);
 
     if (canonical !== entry.url) addError(errors, entry.url, `canonical divergente: ${canonical || "ausente"}`);
     if (!article) {
@@ -109,8 +118,16 @@ async function main() {
     if (jsonPublished !== null && jsonModified !== null && jsonPublished > jsonModified) {
       addError(errors, entry.url, "datePublished é posterior a dateModified");
     }
-    if (visiblePublished && jsonPublished !== null && visiblePublished !== jsonPublished) {
+    if (visiblePublished === null) addError(errors, entry.url, "data de publicação visível ausente ou inválida");
+    if (visiblePublished !== null && jsonPublished !== null && visiblePublished !== jsonPublished) {
       addError(errors, entry.url, "data visível diverge de datePublished");
+    }
+    const visibleModified = instant(visibleUpdateDate);
+    if (visibleModified !== null && jsonModified !== null && visibleModified !== jsonModified) {
+      addError(errors, entry.url, "data editorial visível diverge de dateModified");
+    }
+    if (visibleModified === null && jsonPublished !== null && jsonModified !== null && jsonPublished !== jsonModified) {
+      addError(errors, entry.url, "dateModified não possui atualização editorial visível correspondente");
     }
   }
 

@@ -64,6 +64,7 @@ export interface RemoteArticleListItem {
   slug: string;
   publishedAt?: string;
   updatedAt?: string;
+  editorialUpdatedAt?: string;
   reviewedAt?: string;
   lastReviewedAt?: string;
   description?: string;
@@ -127,6 +128,7 @@ export async function fetchRemoteArticlesList(options?: {
             slug: item.slug,
             publishedAt: item.publishedAt,
             updatedAt: item.updatedAt,
+            editorialUpdatedAt: item.editorialUpdatedAt,
             reviewedAt: item.reviewedAt,
             description: item.description,
             excerpt: item.excerpt,
@@ -168,6 +170,7 @@ export async function fetchRemoteArticlesList(options?: {
             slug: item.slug,
             publishedAt: item.publishedAt,
             updatedAt: item.updatedAt,
+            editorialUpdatedAt: item.editorialUpdatedAt,
             reviewedAt: item.reviewedAt,
             description: item.description,
             excerpt: item.excerpt,
@@ -263,6 +266,7 @@ export function mapRemoteListItemToBlogPost(
     relatedArticleIds: localFallback?.relatedArticleIds || [],
     publishedAt,
     updatedAt,
+    editorialUpdatedAt: item.editorialUpdatedAt || localFallback?.editorialUpdatedAt,
     readingTime: localFallback?.readingTime || "6 min",
     authorName: item.authorName || localFallback?.authorName || "Genildo Burgos",
     heroAnswer:
@@ -421,6 +425,7 @@ interface RemoteArticlePayload {
   authorName?: string;
   publishedAt?: string;
   updatedAt?: string;
+  editorialUpdatedAt?: string;
   readingTime?: string;
   tags?: string[];
   relatedArticleIds?: string[];
@@ -466,6 +471,7 @@ export const fetchRemoteArticleData = cache(
           authorName: cdnArticle.authorName ?? "Genildo Burgos",
           publishedAt: cdnArticle.publishedAt,
           updatedAt: cdnArticle.updatedAt,
+          editorialUpdatedAt: cdnArticle.editorialUpdatedAt,
           readingTime: cdnArticle.readingTime ?? "6 min",
           tags: cdnArticle.tags,
           relatedArticleIds: cdnArticle.relatedArticleIds,
@@ -508,6 +514,7 @@ export const fetchRemoteArticleData = cache(
           authorName: item.authorName ?? "Genildo Burgos",
           publishedAt: item.publishedAt,
           updatedAt: item.updatedAt,
+          editorialUpdatedAt: item.editorialUpdatedAt,
           readingTime: item.readingTime ?? "6 min",
           tags: item.tags,
           relatedArticleIds: item.relatedArticleIds,
@@ -604,6 +611,10 @@ function mapRemotePayloadToBlogPost(
   const authorName = meta.authorName || remote.authorName || localFallback?.authorName || "Genildo Burgos";
   const publishedAt = meta.publishedAt || remote.publishedAt || localFallback?.publishedAt;
   const updatedAt = meta.updatedAt || remote.updatedAt || localFallback?.updatedAt || new Date().toISOString();
+  const editorialUpdatedAt =
+    meta.editorialUpdatedAt ||
+    remote.editorialUpdatedAt ||
+    localFallback?.editorialUpdatedAt;
   const readingTime = meta.readingTime || remote.readingTime || localFallback?.readingTime || "6 min";
   const tags = Array.isArray(meta.tags) ? meta.tags : (localFallback?.tags ?? []);
   const relatedArticleIds = Array.isArray(meta.relatedArticleIds) ? meta.relatedArticleIds : (localFallback?.relatedArticleIds ?? []);
@@ -641,6 +652,7 @@ function mapRemotePayloadToBlogPost(
     relatedArticleIds,
     publishedAt,
     updatedAt,
+    editorialUpdatedAt,
     readingTime,
     authorName,
     heroAnswer,
