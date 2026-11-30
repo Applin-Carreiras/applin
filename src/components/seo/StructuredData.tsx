@@ -6,7 +6,7 @@ import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
 import { getApplinLePodcast, type ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
 import { resolveWikidataEntity } from "@/lib/seo/wikidataTaxonomy";
-import { buildArticleCoverImageObject, buildArticleImagesField } from "@/lib/editorial/imageBlocks";
+import { buildArticleCoverImageObject, buildArticleCoverImageObjects, buildArticleImagesField } from "@/lib/editorial/imageBlocks";
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 
 const SITE_URL = "https://applin.com.br";
@@ -429,6 +429,7 @@ export function buildBlogPostingStructuredData(
     },
     image: buildArticleImagesField({
       coverImage: buildArticleImageObject(post),
+      coverImages: buildArticleCoverImageObjects(post, buildArticleImageObject(post)),
       postTitle: post.title,
       blocks,
       siteUrl: SITE_URL,

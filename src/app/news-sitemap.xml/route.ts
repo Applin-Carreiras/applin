@@ -25,7 +25,7 @@ interface NewsSitemapEntry {
 }
 
 function collectEntryImages(
-  media?: { coverHorizontal?: string; coverSquare?: string },
+  media?: { coverHorizontal?: string; coverLandscape43?: string; coverSquare?: string },
   inlineImages?: readonly string[],
 ): string[] {
   const urls = new Set<string>();
@@ -34,6 +34,7 @@ function collectEntryImages(
     urls.add(raw.startsWith("http") ? raw : `${SITE_URL}${raw}`);
   };
   addUrl(media?.coverHorizontal);
+  addUrl(media?.coverLandscape43);
   addUrl(media?.coverSquare);
   if (Array.isArray(inlineImages)) {
     for (const img of inlineImages) addUrl(img);
@@ -57,7 +58,9 @@ export async function GET(): Promise<NextResponse> {
     for (const art of remoteArticles) {
       if (!art.slug || !art.title || art.type !== "news") continue;
       if (isNoindexSlug(art.slug) || seenSlugs.has(art.slug)) continue;
-      const pubIso = art.publishedAt || art.updatedAt;
+      // The News Sitemap date must be the article's first publication date.
+      // Never substitute updatedAt, because that can make an old story look new.
+      const pubIso = art.publishedAt;
       if (!pubIso) continue;
       const pubMs = Date.parse(pubIso);
       if (Number.isNaN(pubMs) || pubMs < cutoff || pubMs > now) continue;
@@ -77,7 +80,8 @@ export async function GET(): Promise<NextResponse> {
   for (const post of getPublishedBlogPosts("pt-BR")) {
     if (post.type !== "news") continue;
     if (isNoindexSlug(post.slug) || seenSlugs.has(post.slug)) continue;
-    const pubIso = post.publishedAt || post.updatedAt;
+    // News Sitemap publication_date represents the original publication only.
+    const pubIso = post.publishedAt;
     if (!pubIso) continue;
     const pubMs = Date.parse(pubIso);
     if (Number.isNaN(pubMs) || pubMs < cutoff || pubMs > now) continue;

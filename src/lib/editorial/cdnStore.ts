@@ -37,6 +37,7 @@ export interface EditorialCdnIndexEntry {
   reviewedAt?: string;
   media?: {
     coverHorizontal?: string;
+    coverLandscape43?: string;
     coverSquare?: string;
     coverAlt?: string;
     blurDataURL?: string;
@@ -95,6 +96,7 @@ export interface EditorialCdnArticlePayload {
   faq?: Array<{ question: string; answer: string }>;
   media?: {
     coverHorizontal?: string;
+    coverLandscape43?: string;
     coverSquare?: string;
     coverAlt?: string;
     blurDataURL?: string;

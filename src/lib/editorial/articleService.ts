@@ -72,6 +72,7 @@ export interface RemoteArticleListItem {
   tags?: string[];
   media?: {
     coverHorizontal?: string;
+    coverLandscape43?: string;
     coverSquare?: string;
     coverAlt?: string;
     blurDataURL?: string;
@@ -426,7 +427,7 @@ interface RemoteArticlePayload {
   keyTakeaways?: string[];
   sources?: Array<{ title: string; url: string; publisher?: string; accessedAt?: string; isPrimary?: boolean }>;
   faq?: Array<{ question: string; answer: string }>;
-  media?: { coverHorizontal?: string; coverSquare?: string; coverAlt?: string };
+  media?: { coverHorizontal?: string; coverLandscape43?: string; coverSquare?: string; coverAlt?: string };
   commercialTarget?: string;
   recommendedOn?: string[];
   searchIntent?: string;

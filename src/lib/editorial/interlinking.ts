@@ -1,6 +1,24 @@
 import type { BlogPost } from "@/lib/seo/blog";
 import { EDITORIAL_TOOLS, type EditorialTool } from "@/lib/editorial/tools";
 
+type ContextualToolSlug = EditorialTool["slug"];
+
+/**
+ * Exceções editoriais para artigos cuja intenção não pode ser inferida
+ * corretamente apenas por título, slug e tags. `null` desativa o cartão.
+ */
+const CONTEXTUAL_TOOL_OVERRIDES: Readonly<Record<string, ContextualToolSlug | null>> = {
+  "novo-caged-2026-brasil-soma-vagas-formais-setores":
+    "calculadora-salario-liquido-clt",
+  "abono-salarial-pis-pasep-2026-prazo-saque-dezembro":
+    "calculadora-salario-liquido-clt",
+  "primeira-parcela-13-salario-2026-prazo-calculo":
+    "calculadora-salario-liquido-clt",
+  "guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt":
+    "calculadora-rescisao-clt",
+  "como-comprovar-experiencia-sem-carteira-assinada": null,
+};
+
 export interface ContextualLinksResult {
   article: BlogPost | null;
   tool: EditorialTool | null;
@@ -59,6 +77,13 @@ function resolveContextualArticle(
  * Resolve a ferramenta gratuita mais aderente ao contexto do artigo.
  */
 function resolveContextualTool(currentPost: BlogPost): EditorialTool | null {
+  if (Object.prototype.hasOwnProperty.call(CONTEXTUAL_TOOL_OVERRIDES, currentPost.slug)) {
+    const override = CONTEXTUAL_TOOL_OVERRIDES[currentPost.slug];
+    return override
+      ? EDITORIAL_TOOLS.find((tool) => tool.slug === override) ?? null
+      : null;
+  }
+
   const haystack = [
     currentPost.slug,
     currentPost.cluster ?? "",
@@ -70,10 +95,10 @@ function resolveContextualTool(currentPost: BlogPost): EditorialTool | null {
 
   let targetSlug = "gerador-objetivo-curriculo";
 
-  if (/(rescisao|demissao|aviso-previo|fgts|clt|trabalhista)/.test(haystack)) {
-    targetSlug = "calculadora-rescisao-clt";
-  } else if (/(salario|liquido|inss|irrf|holerite|contracheque|desconto)/.test(haystack)) {
+  if (/(salario|liquido|inss|irrf|holerite|contracheque|desconto|13|pis|pasep)/.test(haystack)) {
     targetSlug = "calculadora-salario-liquido-clt";
+  } else if (/(rescisao|demissao|aviso-previo|fgts|clt|trabalhista)/.test(haystack)) {
+    targetSlug = "calculadora-rescisao-clt";
   } else if (/(whatsapp|mensagem|recrutador|entrevista|contato|abordagem)/.test(haystack)) {
     targetSlug = "gerador-mensagem-whatsapp";
   } else if (/(ats|gupy|kenoby|modelo|formatar|pdf|harvard|curriculo-pronto)/.test(haystack)) {

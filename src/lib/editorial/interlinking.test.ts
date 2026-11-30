@@ -44,6 +44,34 @@ describe("getContextualLinks", () => {
     expect(result.tool?.slug).toBe("gerador-mensagem-whatsapp");
   });
 
+  it("uses editorial overrides for salary-focused news with generic CLT tags", () => {
+    const result = getContextualLinks(
+      {
+        ...published[0],
+        slug: "novo-caged-2026-brasil-soma-vagas-formais-setores",
+        title: "Novo CAGED 2026: Brasil soma vagas formais",
+        tags: ["novo-caged", "mercado-de-trabalho", "clt"],
+      },
+      published,
+    );
+
+    expect(result.tool?.slug).toBe("calculadora-salario-liquido-clt");
+  });
+
+  it("can disable an irrelevant automatic tool card", () => {
+    const result = getContextualLinks(
+      {
+        ...published[0],
+        slug: "como-comprovar-experiencia-sem-carteira-assinada",
+        title: "Como comprovar experiência sem carteira assinada",
+        tags: ["experiência", "trabalho informal", "CLT"],
+      },
+      published,
+    );
+
+    expect(result.tool).toBeNull();
+  });
+
   it("prioritizes evergreen articles (type !== 'news') when currentPost is news", () => {
     const newsCandidate = {
       ...published[0],

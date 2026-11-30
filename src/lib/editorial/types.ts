@@ -41,6 +41,7 @@ type BlogArticleContentLoader = () => Promise<ComponentType>;
 
 export interface BlogArticleMedia {
   coverHorizontal?: string;
+  coverLandscape43?: string;
   coverSquare?: string;
   coverAlt?: string;
   blurDataURL?: string;

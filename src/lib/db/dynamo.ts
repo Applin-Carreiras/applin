@@ -140,6 +140,7 @@ export interface DynamoArticleRecord {
   }>;
   media?: {
     coverHorizontal?: string;
+    coverLandscape43?: string;
     coverSquare?: string;
     coverAlt?: string;
     blurDataURL?: string;
