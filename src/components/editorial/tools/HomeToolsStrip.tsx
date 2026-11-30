@@ -7,6 +7,7 @@ import {
   WhatsAppIllustration,
   ObjetivoIllustration,
   CurriculoAtsIllustration,
+  VagasIllustration,
 } from "./ToolIllustrations";
 
 function renderIllustration(toolSlug: string) {
@@ -14,6 +15,7 @@ function renderIllustration(toolSlug: string) {
   if (toolSlug.includes("rescisao")) return <RescisaoIllustration className="w-full h-32" />;
   if (toolSlug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-32" />;
   if (toolSlug.includes("curriculo-ats")) return <CurriculoAtsIllustration className="w-full h-32" />;
+  if (toolSlug.includes("vagas")) return <VagasIllustration className="w-full h-32" />;
   if (toolSlug.includes("objetivo")) return <ObjetivoIllustration className="w-full h-32" />;
   return <RescisaoIllustration className="w-full h-32" />;
 }
@@ -96,7 +98,7 @@ export default function HomeToolsStrip() {
           return (
             <Link
               key={tool.slug}
-              href={`/ferramentas/${tool.slug}`}
+              href={tool.slug === "buscador-vagas-nacionais" ? "/vagas" : `/ferramentas/${tool.slug}`}
               className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs hover:shadow-md hover:border-slate-300 transition-all duration-200 cursor-pointer"
             >
               <div>

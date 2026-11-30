@@ -77,22 +77,6 @@ export default async function VagasCargoPage({ params }: { params: Params }) {
 
   return (
     <main className="min-h-screen pb-16 md:pb-24 bg-slate-50/50">
-      {/* ── Breadcrumb ───────────────────────────────────────────────── */}
-      <nav aria-label="Caminho" className="border-b border-zinc-100 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5">
-          <ol className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-500">
-            <li>
-              <Link href="/" className="hover:text-[#0A2540] transition-colors">Início</Link>
-            </li>
-            <li aria-hidden="true">›</li>
-            <li>
-              <Link href="/vagas" className="hover:text-[#0A2540] transition-colors">Vagas</Link>
-            </li>
-            <li aria-hidden="true">›</li>
-            <li className="font-medium text-zinc-800" aria-current="page">{label}</li>
-          </ol>
-        </div>
-      </nav>
 
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <StickySectionHero title={`Vagas de ${label}`}>

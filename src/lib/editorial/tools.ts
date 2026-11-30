@@ -152,6 +152,26 @@ export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
     iconName: "FileText",
     isNew: true,
   },
+  {
+    slug: "buscador-vagas-nacionais",
+    name: "Buscador de Vagas Nacionais",
+    seoTitle: "Buscador de Vagas de Emprego no Brasil Grátis | Applin",
+    shortDescription:
+      "Encontre vagas presenciais, híbridas e remotas em todo o Brasil sem cadastro e com envio direto.",
+    fullDescription:
+      "Pesquise oportunidades de emprego atualizadas por cargo, cidade e modalidade em todo o Brasil, com apoio de ferramentas gratuitas de currículo ATS e WhatsApp.",
+    category: "carreira-planejamento",
+    categoryLabel: "Carreira & Planejamento",
+    status: "active",
+    hostingMode: "native",
+    features: [
+      "Vagas presenciais, híbridas e remotas em todo o Brasil",
+      "Busca rápida por cargo, empresa ou cidade sem cadastro",
+      "Integrado ao Gerador de Currículo ATS e WhatsApp",
+    ],
+    iconName: "Briefcase",
+    isNew: true,
+  },
 ];
 
 export function getEditorialTools(): readonly EditorialTool[] {

@@ -320,3 +320,28 @@ export function CurriculoAtsIllustration({ className = "w-full h-36" }: Illustra
     </div>
   );
 }
+
+export function VagasIllustration({ className = "w-full h-36" }: IllustrationProps) {
+  return (
+    <div className={`flex items-center justify-center bg-[#EEF6F2] rounded-t-xl overflow-hidden relative ${className}`}>
+      <div className="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-emerald-100/70 pointer-events-none" />
+      <div className="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-emerald-100/50 pointer-events-none" />
+
+      <svg
+        viewBox="0 0 160 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-28 w-auto relative z-10 drop-shadow-sm select-none"
+        aria-hidden="true"
+      >
+        <rect x="34" y="34" width="92" height="62" rx="8" fill="#FFFFFF" stroke="#0A2540" strokeWidth="2.5" />
+        <path d="M62 34V26C62 22.6863 64.6863 20 68 20H92C95.3137 20 98 22.6863 98 26V34" stroke="#0A2540" strokeWidth="2.5" />
+        <path d="M34 54H126" stroke="#0A2540" strokeWidth="2" />
+        <rect x="72" y="48" width="16" height="12" rx="3" fill="#BA2221" />
+        <circle cx="118" cy="86" r="15" fill="#0A2540" stroke="#FFFFFF" strokeWidth="2.5" />
+        <circle cx="116" cy="84" r="5" stroke="#FFFFFF" strokeWidth="2" />
+        <path d="M120 88L125 93" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    </div>
+  );
+}

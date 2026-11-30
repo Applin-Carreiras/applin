@@ -10,6 +10,7 @@ import {
   WhatsAppIllustration,
   ObjetivoIllustration,
   CurriculoAtsIllustration,
+  VagasIllustration,
 } from "./tools/ToolIllustrations";
 
 interface ToolInteractiveSearchProps {
@@ -36,6 +37,7 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
     if (slug.includes("rescisao")) return <RescisaoIllustration className="w-full h-36" />;
     if (slug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-36" />;
     if (slug.includes("curriculo-ats")) return <CurriculoAtsIllustration className="w-full h-36" />;
+    if (slug.includes("vagas")) return <VagasIllustration className="w-full h-36" />;
     if (slug.includes("objetivo")) return <ObjetivoIllustration className="w-full h-36" />;
     return <RescisaoIllustration className="w-full h-36" />;
   };
@@ -71,6 +73,14 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
         pill: "bg-blue-100 text-blue-900 border-blue-200",
         action: "Criar currículo",
         actionColor: "text-[#0A2540] group-hover:text-blue-900",
+      };
+    }
+    if (slug.includes("vagas")) {
+      return {
+        label: "VAGAS",
+        pill: "bg-emerald-100 text-emerald-900 border-emerald-200",
+        action: "Buscar vagas",
+        actionColor: "text-emerald-800 group-hover:text-emerald-950",
       };
     }
     if (slug.includes("objetivo")) {
@@ -115,7 +125,7 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
           return (
             <Link
               key={tool.slug}
-              href={`/ferramentas/${tool.slug}`}
+              href={tool.slug === "buscador-vagas-nacionais" ? "/vagas" : `/ferramentas/${tool.slug}`}
               className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs hover:shadow-lg hover:border-slate-300 transition-all duration-200 cursor-pointer"
             >
               <div>

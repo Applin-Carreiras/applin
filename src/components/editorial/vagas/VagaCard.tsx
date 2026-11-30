@@ -52,14 +52,15 @@ export default function VagaCard({ job }: VagaCardProps) {
     job.state === "BR" ? job.city : `${job.city} — ${job.state}`;
 
   return (
-    <article className="group relative flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md hover:border-[#0A2540]/30">
-      {/* Cabeçalho: título + badge de modalidade */}
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-        <h3 className="text-base font-semibold leading-snug text-zinc-900 sm:text-lg line-clamp-2 pr-2">
-          {job.title}
-        </h3>
-        <ModalityBadge modality={job.modality} />
-      </div>
+    <article className="group relative flex h-full flex-col justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs transition-all hover:shadow-md hover:border-[#0A2540]/40">
+      <div className="space-y-2.5">
+        {/* Cabeçalho: título + badge de modalidade */}
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-serif text-base font-bold leading-snug text-slate-900 sm:text-lg line-clamp-2 min-h-[3rem] group-hover:text-[#0A2540] transition-colors">
+            {job.title}
+          </h3>
+          <ModalityBadge modality={job.modality} />
+        </div>
 
       {/* Empresa e localização */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-600">
@@ -70,6 +71,7 @@ export default function VagaCard({ job }: VagaCardProps) {
           </>
         )}
         <span>{locationLabel}</span>
+      </div>
       </div>
 
       {/* Salário (opcional) */}
@@ -93,7 +95,7 @@ export default function VagaCard({ job }: VagaCardProps) {
           href={job.applyUrl}
           rel="nofollow noopener noreferrer"
           target="_blank"
-          className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#0A2540] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0A2540]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A2540] focus-visible:ring-offset-2"
+          className="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center justify-center rounded-lg bg-[#0A2540] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#13385f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A2540] focus-visible:ring-offset-2"
           aria-label={`Ver vaga de ${job.title}${job.company ? ` na ${job.company}` : ""} — abre em nova aba`}
         >
           Ver vaga

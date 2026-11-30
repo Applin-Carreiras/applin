@@ -40,13 +40,27 @@ export default function VagasSearchClient({
 }: VagasSearchClientProps) {
   const [query, setQuery] = useState("");
   const [modality, setModality] = useState<ModalityFilter>("todos");
+  const [selectedCity, setSelectedCity] = useState<string>("todas");
   const [page, setPage] = useState(1);
   const [, startTransition] = useTransition();
+
+  const cityOptions = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const job of jobs) {
+      const label = job.state === "BR" ? job.city : `${job.city} — ${job.state}`;
+      if (!map.has(label)) map.set(label, label);
+    }
+    return Array.from(map.values()).sort((a, b) => a.localeCompare(b, "pt-BR"));
+  }, [jobs]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return jobs.filter((job) => {
       if (modality !== "todos" && job.modality !== modality) return false;
+      if (selectedCity !== "todas") {
+        const label = job.state === "BR" ? job.city : `${job.city} — ${job.state}`;
+        if (label !== selectedCity) return false;
+      }
       if (!q) return true;
       return (
         job.title.toLowerCase().includes(q) ||
@@ -54,7 +68,7 @@ export default function VagasSearchClient({
         job.city.toLowerCase().includes(q)
       );
     });
-  }, [jobs, query, modality]);
+  }, [jobs, query, modality, selectedCity]);
 
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
   const visible = filtered.slice(0, page * PAGE_SIZE);
@@ -100,6 +114,34 @@ export default function VagasSearchClient({
             />
           </div>
         </div>
+
+        {/* Filtro de Cidade / Região */}
+        {cityOptions.length > 1 && (
+          <div className="sm:w-56">
+            <label htmlFor="vagas-city" className="mb-1.5 block text-sm font-medium text-zinc-700">
+              Região / Cidade
+            </label>
+            <select
+              id="vagas-city"
+              value={selectedCity}
+              onChange={(e) => {
+                const val = e.target.value;
+                startTransition(() => {
+                  setSelectedCity(val);
+                  setPage(1);
+                });
+              }}
+              className="w-full min-h-[44px] rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20"
+            >
+              <option value="todas">Todas as regiões</option>
+              {cityOptions.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
         {/* Filtro de modalidade */}
         <fieldset>
