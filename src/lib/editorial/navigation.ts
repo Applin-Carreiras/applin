@@ -82,6 +82,7 @@ export const MAIN_NAV_LINKS: readonly NavItem[] = [
 export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
   { label: "Últimas Notícias", href: "/noticias" },
+  { label: "Vagas de Emprego", href: "/vagas" },
   { label: "Indicadores", href: "/indicadores" },
   { label: "Carreira", href: "/categoria/carreira" },
   { label: "Mercado & Dados", href: "/categoria/mercado-e-dados" },
@@ -100,6 +101,7 @@ export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
 export const EDITORIAL_SUBNAV_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
   { label: "Últimas Notícias", href: "/noticias" },
+  { label: "Vagas", href: "/vagas" },
   { label: "Carreira", href: "/categoria/carreira" },
   { label: "Mercado & Dados", href: "/categoria/mercado-e-dados" },
   { label: "Ofícios & Currículo", href: "/categoria/oficios-e-curriculo" },

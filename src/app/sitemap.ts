@@ -23,10 +23,16 @@ import { FALLBACK_INDICATORS } from "@/lib/editorial/indicators";
 import { getAllEditorialClusterSlugs } from "@/lib/editorial/editorialClusters";
 import { listWebStoriesFromDynamo } from "@/lib/db/dynamoWebStories";
 import { fetchCdnWebStoriesIndex } from "@/lib/editorial/cdnStore";
+import {
+  fetchJobsIndex,
+  isVagasRouteIndexable,
+  fetchJobsCargo,
+} from "@/lib/editorial/vagas";
 
 const siteUrl = "https://applin.com.br";
 
 export const STATIC_PAGE_LAST_MODIFIED: Record<string, string> = {
+  "/vagas": "2026-11-29T00:00:00.000Z",
   "/ferramentas": "2026-11-25T00:00:00.000Z",
   "/indicadores": "2026-11-27T00:00:00.000Z",
   "/podcasts": "2026-11-27T00:00:00.000Z",
@@ -45,6 +51,7 @@ export const staticRoutes = [
   "",
   "/noticias",
   "/blog/recentes",
+  "/vagas",
   "/ferramentas",
   "/indicadores",
   ...FALLBACK_INDICATORS.map((item) => `/indicadores/${item.slug}`),
@@ -312,7 +319,42 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // 7. Web Stories publicados (com poster 3:4 em <image:image>)
+  // 7. Páginas de vagas (Density Guard: activeCount >= 3)
+  const vagasPages: MetadataRoute.Sitemap = [];
+  try {
+    const jobsIndex = await fetchJobsIndex();
+    if (jobsIndex) {
+      for (const cargo of jobsIndex.cargos) {
+        if (!isVagasRouteIndexable(cargo.activeCount)) continue;
+        const cargoUrl = `${siteUrl}/vagas/${cargo.slug}`;
+        if (!seenUrls.has(cargoUrl)) {
+          seenUrls.add(cargoUrl);
+          vagasPages.push({ url: cargoUrl, lastModified: jobsIndex.generatedAt });
+        }
+
+        // Páginas de cidade — só inclui pares com >= 3 vagas
+        const payload = await fetchJobsCargo(cargo.slug);
+        if (payload) {
+          const cityCount: Record<string, number> = {};
+          for (const job of payload.jobs) {
+            cityCount[job.citySlug] = (cityCount[job.citySlug] ?? 0) + 1;
+          }
+          for (const [cidadeSlug, count] of Object.entries(cityCount)) {
+            if (!isVagasRouteIndexable(count)) continue;
+            const cidadeUrl = `${siteUrl}/vagas/${cargo.slug}/${cidadeSlug}`;
+            if (!seenUrls.has(cidadeUrl)) {
+              seenUrls.add(cidadeUrl);
+              vagasPages.push({ url: cidadeUrl, lastModified: jobsIndex.generatedAt });
+            }
+          }
+        }
+      }
+    }
+  } catch (err) {
+    console.warn("[sitemap] Falha ao listar páginas de vagas:", err);
+  }
+
+  // 8. Web Stories publicados (com poster 3:4 em <image:image>)
   const webStoryPages: MetadataRoute.Sitemap = [];
   try {
     const cdnWebStories = await fetchCdnWebStoriesIndex();
@@ -343,6 +385,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     authorPages,
     topicPages,
     toolPages,
+    vagasPages,
     webStoryPages,
   );
 }

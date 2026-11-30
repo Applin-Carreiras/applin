@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Applin Vagas CDN Shared Contract",
+  "schemaVersion": 1,
+  "cdnBaseUrl": "https://cdn.applin.com.br",
+  "s3Keys": {
+    "vagasIndex": "dados/vagas/index.json",
+    "vagasCargosPrefix": "dados/vagas/cargos"
+  },
+  "edgeRules": {
+    "blockedPrefixes": [
+      "/dados/vagas/inbox/",
+      "/dados/vagas/drafts/"
+    ],
+    "shortJsonIndexes": [
+      "/dados/vagas/index.json"
+    ],
+    "feedJsonKeys": [
+      "/dados/vagas/index.json"
+    ]
+  },
+  "entities": {
+    "VagasCdnIndex": {
+      "required": ["schemaVersion", "generatedAt", "totalActiveJobs", "cargos"],
+      "properties": {
+        "schemaVersion": { "type": "number", "const": 1 },
+        "generatedAt": { "type": "string" },
+        "totalActiveJobs": { "type": "number" },
+        "cargos": { "type": "array" }
+      }
+    },
+    "VagasCdnIndexEntry": {
+      "required": ["slug", "label", "cboCode", "activeCount", "avgSalaryBrl", "topCities"],
+      "properties": {
+        "slug": { "type": "string" },
+        "label": { "type": "string" },
+        "cboCode": { "type": ["string", "null"] },
+        "activeCount": { "type": "number" },
+        "avgSalaryBrl": { "type": ["number", "null"] },
+        "topCities": { "type": "array" }
+      }
+    },
+    "VagasCdnCargoPayload": {
+      "required": ["schemaVersion", "generatedAt", "slug", "label", "cboCode", "avgSalaryBrl", "salarySource", "commonRequirements", "jobs"],
+      "properties": {
+        "schemaVersion": { "type": "number", "const": 1 },
+        "generatedAt": { "type": "string" }
+      }
+    },
+    "VagasCdnJob": {
+      "required": ["id", "title", "company", "city", "state", "citySlug", "modality", "salaryLabel", "publishedAt", "sourceName", "applyUrl"],
+      "enumValues": {
+        "modality": ["presencial", "hibrido", "remoto"]
+      }
+    }
+  }
+}

@@ -990,6 +990,11 @@ export function buildToolSchema(tool: EditorialTool) {
   };
 }
 
+// ── Vagas Nacionais (/vagas) ─────────────────────────────────────────────────
+// Schemas implementados em JobsSchemas.ts para manter este arquivo abaixo do
+// limite de linhas configurado no ESLint (max-lines: 1000).
+export { buildJobsHubSchema, buildJobsCargoSchema, buildJobsCidadeSchema } from "./JobsSchemas";
+
 export default function StructuredData({ data }: StructuredDataProps) {
   return (
     <script
