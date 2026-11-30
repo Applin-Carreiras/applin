@@ -13,6 +13,7 @@ import { MOBILE_DRAWER_LINKS, HEADER_CLUSTER_LINKS, EDITORIAL_SUBNAV_LINKS } fro
 import AuthModal from "@/components/auth/AuthModal";
 import HeaderSavedBadge from "@/components/layout/HeaderSavedBadge";
 import { useCurrentUser, logout } from "@/lib/auth/authStore";
+import { getEditorialSectionFromPath } from "@/lib/editorial/taxonomy";
 
 const SearchOverlay = dynamic(() => import("@/components/editorial/SearchOverlay"), { ssr: false });
 
@@ -56,6 +57,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
 
   const homeHref = getInstitutionalRoutePath("home", routeLocale);
   const normalizedPath = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  const activeEditorialSection = getEditorialSectionFromPath(normalizedPath);
 
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
@@ -169,7 +171,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                 ? normalizedPath === "/"
                 : item.href.startsWith("/?")
                   ? false
-                  : normalizedPath.startsWith(item.href);
+                  : normalizedPath.startsWith(item.href) || activeEditorialSection === item.href.slice(1);
 
             return (
               <Link
@@ -280,7 +282,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
               const isActive =
                 link.href === "/"
                   ? normalizedPath === "/"
-                  : normalizedPath.startsWith(link.href);
+                  : normalizedPath.startsWith(link.href) || activeEditorialSection === link.href.slice(1);
               return (
                 <li key={link.href}>
                   <Link

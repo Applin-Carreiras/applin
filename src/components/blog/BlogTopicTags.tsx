@@ -1,6 +1,3 @@
-import Link from "next/link";
-import { getTopicUrl } from "@/lib/editorial/topics";
-
 export default function BlogTopicTags({ tags }: { tags: readonly string[] }) {
   if (tags.length === 0) return null;
 
@@ -12,15 +9,13 @@ export default function BlogTopicTags({ tags }: { tags: readonly string[] }) {
       </h2>
       <div className="mt-4 flex flex-wrap gap-2.5">
         {tags.map((tag) => {
-          const url = getTopicUrl(tag);
           return (
-            <Link
+            <span
               key={tag}
-              href={url}
-              className="inline-flex min-h-[40px] items-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3.5 py-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-950 dark:hover:text-white shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
+              className="inline-flex min-h-[40px] items-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3.5 py-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200 shadow-2xs"
             >
               #{tag}
-            </Link>
+            </span>
           );
         })}
       </div>

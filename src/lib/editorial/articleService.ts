@@ -18,6 +18,7 @@ import {
 } from "@/lib/editorial/config";
 import type { BlogPost, BlogPostSlug } from "@/lib/seo/blog";
 import { getBlogPostBySlug } from "@/lib/seo/blog";
+import { getEditorialSectionBySlug } from "@/lib/editorial/taxonomy";
 import { extractTocFromBlocks } from "@/lib/editorial/blogToc";
 import { extractInlineImagesFromBlocks } from "@/lib/editorial/imageBlocks";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
@@ -59,6 +60,7 @@ export interface RemoteArticleListItem {
   seoTitle?: string;
   status: string;
   type?: string;
+  section?: string;
   cluster: string;
   category: string;
   slug: string;
@@ -123,6 +125,7 @@ export async function fetchRemoteArticlesList(options?: {
             seoTitle: item.seoTitle,
             status: item.status,
             type: item.type,
+            section: item.section,
             cluster: item.cluster,
             category: item.category ?? "Carreira & Nichos",
             slug: item.slug,
@@ -165,6 +168,7 @@ export async function fetchRemoteArticlesList(options?: {
             seoTitle: item.seoTitle,
             status: item.status,
             type: item.type,
+            section: item.section,
             cluster: item.cluster,
             category: item.category ?? "Carreira & Nichos",
             slug: item.slug,
@@ -414,6 +418,7 @@ interface RemoteArticlePayload {
   locale?: string;
   status?: string;
   type?: string;
+  section?: string;
   category?: string;
   cluster?: string;
   description?: string;
@@ -460,6 +465,7 @@ export const fetchRemoteArticleData = cache(
           locale: cdnArticle.locale ?? "pt-BR",
           status: cdnArticle.status,
           type: cdnArticle.type ?? "article",
+          section: cdnArticle.section,
           category: cdnArticle.category ?? "Carreira & Nichos",
           cluster: cdnArticle.cluster,
           description: cdnArticle.description,
@@ -503,6 +509,7 @@ export const fetchRemoteArticleData = cache(
           locale: item.locale ?? "pt-BR",
           status: item.status,
           type: item.type ?? "article",
+          section: item.section,
           category: item.category ?? "Carreira & Nichos",
           cluster: item.cluster,
           description: item.description,
@@ -603,6 +610,11 @@ function mapRemotePayloadToBlogPost(
   const status = (meta.status || remote.status || localFallback?.status || "published") as BlogArticleStatus;
   const type = (meta.type || remote.type || localFallback?.type || "article") as BlogContentType;
   const category = meta.category || remote.category || localFallback?.category || "Carreira & Nichos";
+  const remoteSection = meta.section || remote.section;
+  const section =
+    (remoteSection ? getEditorialSectionBySlug(remoteSection) : undefined) ??
+    localFallback?.section ??
+    getEditorialSectionBySlug(slug);
   const cluster = (meta.cluster || remote.cluster || localFallback?.cluster || "carreira") as BlogCluster;
   const description = meta.description || remote.description || localFallback?.description || title;
   const excerpt = meta.excerpt || remote.excerpt || localFallback?.excerpt || description;
@@ -643,6 +655,7 @@ function mapRemotePayloadToBlogPost(
     description,
     excerpt,
     category,
+    section,
     cluster,
     searchIntent,
     primaryQuestion,

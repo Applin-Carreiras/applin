@@ -12,6 +12,7 @@ import type {
   BlogSearchIntent,
   BlogTargetMarket,
 } from "./config";
+import type { EditorialSection } from "./taxonomy";
 
 interface BlogArticleFaqItem {
   question: string;
@@ -60,6 +61,7 @@ interface BlogArticleTranslationBase {
   description: string;
   excerpt: string;
   category: string;
+  section?: EditorialSection;
   cluster: BlogCluster;
   searchIntent: BlogSearchIntent;
   primaryQuestion: string;

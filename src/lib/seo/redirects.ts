@@ -37,6 +37,13 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/blog", destination: "/", statusCode: 301 },
   { source: "/artigo", destination: "/", statusCode: 301 },
   { source: "/artigos", destination: "/", statusCode: 301 },
+  // Taxonomia editorial canônica: /categoria/* -> /<section>, sem cadeia.
+  { source: "/categoria/carreira", destination: "/carreira", statusCode: 301 },
+  { source: "/categoria/mercado-e-dados", destination: "/mercado-e-dados", statusCode: 301 },
+  { source: "/categoria/oficios-e-curriculo", destination: "/oficios-e-curriculo", statusCode: 301 },
+  { source: "/categoria/maturidade-50", destination: "/maturidade-50", statusCode: 301 },
+  { source: "/categoria/negocios-e-mei", destination: "/negocios-e-mei", statusCode: 301 },
+  { source: "/categoria/direitos-e-dinheiro", destination: "/direitos-e-dinheiro", statusCode: 301 },
   // Hubs unificados para /?categoria=... (evita chain de redirect)
   { source: "/blog/curriculo", destination: "/?categoria=curriculo", statusCode: 301 },
   { source: "/blog/carreira", destination: "/?categoria=carreira", statusCode: 301 },

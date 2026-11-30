@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { blogPostsFromRegistry, BLOG_ARTICLES } from "@/lib/editorial/registry";
 import { BLOG_HUBS, CLUSTER_TO_HUB } from "@/lib/editorial/hubs";
+import { EDITORIAL_SECTIONS } from "@/lib/editorial/taxonomy";
 import {
   buildBlogArticleMetadata,
   getBlogArticleOgImageUrl,
@@ -79,9 +80,9 @@ describe("blog editorial integrity", () => {
           "",
         ),
       );
-      expect(breadcrumb.href).toBe(
-        BLOG_HUBS.find((hub) => hub.label === breadcrumb.label)?.path,
-      );
+      expect(EDITORIAL_SECTIONS.some((section) =>
+        section.label === breadcrumb.label && `/${section.slug}` === breadcrumb.href,
+      )).toBe(true);
     }
   });
   it("keeps article metadata and OG image URLs canonical", () => {

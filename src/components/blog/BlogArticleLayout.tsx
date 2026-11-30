@@ -25,7 +25,6 @@ import ContextualArticleCallout from "@/components/blog/ContextualArticleCallout
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
 import { AdSenseDisplay, AdSenseMultiplex, AdSenseSidebar } from "@/components/blog/AdSenseUnit";
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
-import { getBlogHubForCluster } from "@/lib/editorial/hubs";
 import { getContextualLinks } from "@/lib/editorial/interlinking";
 import MostReadArticlesSection from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection, {
@@ -169,7 +168,6 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const breadcrumb = getBlogBreadcrumb(post);
   const tocItems = customTocItems ?? getBlogArticleToc(post.articleId);
   const isSensitive = isSensitiveTopic(post);
-  const targetHub = getBlogHubForCluster(post.cluster);
   const authorEntity = resolveAuthorEntity(post.authorName);
   const contextualTool = getContextualLinks(post, []).tool;
   const publishedAt = isNews ? post.publishedAt : post.publishedAt || post.updatedAt;
@@ -179,7 +177,6 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
       editorialUpdatedAt &&
       Date.parse(editorialUpdatedAt) > Date.parse(post.publishedAt),
   );
-  void targetHub;
 
   return (
     <div className="relative mx-auto flex w-full max-w-[1440px] justify-center gap-6 xl:gap-8 px-2 sm:px-4 lg:px-6 my-4 md:my-8">

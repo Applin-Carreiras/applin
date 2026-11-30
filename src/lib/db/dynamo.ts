@@ -114,6 +114,7 @@ export interface DynamoArticleRecord {
   locale?: string;
   status: string;
   type?: string;
+  section?: string;
   title: string;
   seoTitle?: string;
   description?: string;

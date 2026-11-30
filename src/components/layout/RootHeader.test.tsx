@@ -59,8 +59,8 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
 
     // Centered subheader & drawer clusters, without footer-only institutional links
     expect(html).toContain("md:justify-center");
-    expect(html).toContain("Ofícios Práticos");
-    expect(html).toContain("Maturidade 45+");
+    expect(html).toContain("Ofícios &amp; Currículo");
+    expect(html).toContain("Maturidade 50+");
     expect(html).not.toContain("Central de Ajuda");
     expect(html).not.toContain("Política Editorial");
   });

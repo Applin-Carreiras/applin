@@ -98,6 +98,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
     description: "Aprenda o passo a passo completo para montar um currículo campeão e passar na triagem da Gupy.",
     excerpt: "Guia prático definitivo com passos sequenciais e exemplos reais.",
     category: "Carreira & Nichos",
+    section: "carreira",
     cluster: "carreira",
     searchIntent: "informational",
     primaryQuestion: "Como fazer um currículo do zero?",
@@ -362,7 +363,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       // Verify breadcrumb points to cluster hub
       const breadcrumb = graph.find((n) => n["@type"] === "BreadcrumbList") as BreadcrumbListNode | undefined;
       expect(breadcrumb!.itemListElement[1].name).toBe("Carreira");
-      expect(breadcrumb!.itemListElement[1].item).toBe("https://applin.com.br/?categoria=carreira");
+      expect(breadcrumb!.itemListElement[1].item).toBe("https://applin.com.br/carreira");
     });
 
     it("generates rich FAQPage structured data for curriculo-com-ia answering high-intent queries", () => {
