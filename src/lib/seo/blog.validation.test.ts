@@ -48,6 +48,21 @@ describe("blog editorial integrity", () => {
     for (const post of published)
       expect(ids.has(CLUSTER_TO_HUB[post.cluster])).toBe(true);
   });
+
+  it("keeps hub shortcuts mapped to published registry articles", () => {
+    const publishedKeys = new Set(
+      published.flatMap((post) => [post.articleId, post.slug]),
+    );
+
+    for (const hub of BLOG_HUBS) {
+      for (const articleId of hub.shortcutArticleIds) {
+        expect(
+          publishedKeys.has(articleId),
+          `Hub '${hub.id}' references unpublished shortcut '${articleId}'`,
+        ).toBe(true);
+      }
+    }
+  });
   it("keeps visual and JSON-LD breadcrumbs on the same hub", () => {
     for (const post of published) {
       const breadcrumb = getBlogBreadcrumb(post);
@@ -87,9 +102,14 @@ describe("blog editorial integrity", () => {
     if (withCover) {
       const graph = buildBlogPostingStructuredData(withCover)[
         "@graph"
-      ] as Array<{ "@type"?: string; image?: { url: string } }>;
+      ] as Array<{
+        "@type"?: string;
+        image?: { url: string } | Array<{ url: string }>;
+      }>;
+      const image = graph.find((node) => node["@type"] === "BlogPosting")?.image;
+      const imageUrl = Array.isArray(image) ? image[0]?.url : image?.url;
       expect(
-        graph.find((node) => node["@type"] === "BlogPosting")?.image?.url,
+        imageUrl,
       ).toBe(getBlogArticleOgImageUrl(withCover));
     }
   });

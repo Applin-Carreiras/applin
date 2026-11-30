@@ -82,6 +82,14 @@ function resolvePostSitemapImages(post: BlogPost): string[] {
     );
   }
 
+  if (post.media?.coverLandscape43) {
+    images.push(
+      post.media.coverLandscape43.startsWith("http")
+        ? post.media.coverLandscape43
+        : `${siteUrl}${post.media.coverLandscape43}`,
+    );
+  }
+
   return images;
 }
 
@@ -101,6 +109,14 @@ function resolveRemoteItemSitemapImages(item: RemoteArticleListItem): string[] {
       item.media.coverSquare.startsWith("http")
         ? item.media.coverSquare
         : `${siteUrl}${item.media.coverSquare}`,
+    );
+  }
+
+  if (item.media?.coverLandscape43) {
+    images.add(
+      item.media.coverLandscape43.startsWith("http")
+        ? item.media.coverLandscape43
+        : `${siteUrl}${item.media.coverLandscape43}`,
     );
   }
 

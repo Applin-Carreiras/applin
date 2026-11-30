@@ -60,6 +60,17 @@ describe("GET /news-sitemap.xml", () => {
         type: "article",
         publishedAt: recentIso,
       },
+      {
+        id: "news-without-publication-date",
+        sourceUri: "https://applin.com.br/noticias/noticia-sem-data-original",
+        status: "published",
+        cluster: "mercado",
+        category: "Mercado de Trabalho",
+        slug: "noticia-sem-data-original",
+        title: "Notícia sem data original não deve entrar",
+        type: "news",
+        updatedAt: recentIso,
+      },
     ]);
 
     const res = await GET();
@@ -74,5 +85,35 @@ describe("GET /news-sitemap.xml", () => {
     expect(xml).toContain("<image:loc>https://cdn.applin.com.br/dados/charts/trends_vaga_emprego_ranking_uf.png</image:loc>");
     expect(xml).not.toContain("noticia-antiga-fora-janela");
     expect(xml).not.toContain("guia-evergreen-curriculo");
+    expect(xml).not.toContain("noticia-sem-data-original");
+  });
+
+  it("paginates remote news beyond the first 100 items", async () => {
+    const now = Date.now();
+    const items = Array.from({ length: 150 }, (_, index) => ({
+      id: `news-${index}`,
+      sourceUri: `https://applin.com.br/noticias/noticia-${index}`,
+      status: "published",
+      cluster: "mercado",
+      category: "Mercado de Trabalho",
+      slug: `noticia-${index}`,
+      title: `Notícia ${index}`,
+      type: "news",
+      publishedAt: new Date(now - index * 60_000).toISOString(),
+    }));
+
+    vi.mocked(articleService.fetchRemoteArticlesList).mockImplementation(
+      async (options) =>
+        items.slice(
+          options?.offset ?? 0,
+          (options?.offset ?? 0) + (options?.limit ?? 100),
+        ),
+    );
+
+    const res = await GET();
+    const xml = await res.text();
+
+    expect((xml.match(/<news:title>/g) || []).length).toBe(150);
+    expect(articleService.fetchRemoteArticlesList).toHaveBeenCalledTimes(2);
   });
 });

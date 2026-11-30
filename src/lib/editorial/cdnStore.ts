@@ -34,9 +34,11 @@ export interface EditorialCdnIndexEntry {
   authorName?: string;
   publishedAt?: string;
   updatedAt: string;
+  editorialUpdatedAt?: string;
   reviewedAt?: string;
   media?: {
     coverHorizontal?: string;
+    coverLandscape43?: string;
     coverSquare?: string;
     coverAlt?: string;
     blurDataURL?: string;
@@ -78,6 +80,7 @@ export interface EditorialCdnArticlePayload {
   reviewerName?: string;
   publishedAt?: string;
   updatedAt?: string;
+  editorialUpdatedAt?: string;
   reviewedAt?: string;
   factDate?: string;
   readingTime?: string;
@@ -95,6 +98,7 @@ export interface EditorialCdnArticlePayload {
   faq?: Array<{ question: string; answer: string }>;
   media?: {
     coverHorizontal?: string;
+    coverLandscape43?: string;
     coverSquare?: string;
     coverAlt?: string;
     blurDataURL?: string;

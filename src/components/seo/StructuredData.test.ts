@@ -46,6 +46,8 @@ interface BlogPostingNode {
 interface NewsArticleNode {
   "@type": string;
   headline?: string;
+  datePublished?: string;
+  dateModified?: string;
   isAccessibleForFree?: boolean;
   dateline?: string;
   citation?: Array<{
@@ -337,8 +339,10 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
         ],
         media: {
           coverHorizontal: "/images/news/mte-horizontal.webp",
+          coverLandscape43: "/images/news/mte-landscape-43.webp",
           coverSquare: "/images/news/mte-square.webp",
         },
+        editorialUpdatedAt: "2026-09-29T09:00:00Z",
       };
 
       const result = buildBlogPostingStructuredData(newsPost);
@@ -347,6 +351,8 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       const newsArticle = graph.find((n) => n["@type"] === "NewsArticle") as NewsArticleNode | undefined;
       expect(newsArticle).toBeDefined();
       expect(newsArticle!.headline).toBe(newsPost.title);
+      expect(newsArticle!.datePublished).toBe(newsPost.publishedAt);
+      expect(newsArticle!.dateModified).toBe(newsPost.editorialUpdatedAt);
       expect(newsArticle!.isAccessibleForFree).toBe(true);
       expect(newsArticle!.dateline).toBe("2026-09-28 — Redação Applin Carreiras");
       expect(newsArticle!.citation).toBeDefined();
@@ -405,6 +411,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
         ...basePost,
         media: {
           coverHorizontal: "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/coverHorizontal.webp",
+          coverLandscape43: "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/coverLandscape43.webp",
           coverSquare: "https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/coverSquare.webp",
           coverAlt: "Profissional de serviços gerais limpando piso corporativo",
           photographer: "Peter van der Sluijs",
@@ -418,13 +425,21 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       const blogPosting = graph.find((n) => n["@type"] === "BlogPosting") as Record<string, unknown> | undefined;
       expect(blogPosting).toBeDefined();
 
-      const image = blogPosting!.image as Record<string, unknown>;
-      expect(image).toBeDefined();
+      const images = blogPosting!.image as Array<Record<string, unknown>>;
+      expect(Array.isArray(images)).toBe(true);
+      expect(images).toHaveLength(3);
+      const image = images[0];
       expect(image["@type"]).toBe("ImageObject");
       expect(image.url).toBe("https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/coverHorizontal.webp");
       expect(image.contentUrl).toBe("https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/coverHorizontal.webp");
       expect(image.width).toBe(1200);
       expect(image.height).toBe(675);
+      expect(images[1].url).toBe("https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/coverLandscape43.webp");
+      expect(images[1].width).toBe(1200);
+      expect(images[1].height).toBe(900);
+      expect(images[2].url).toBe("https://cdn.applin.com.br/blog/articles/curriculo-para-servicos-gerais/coverSquare.webp");
+      expect(images[2].width).toBe(800);
+      expect(images[2].height).toBe(800);
       expect(image.creditText).toBe("Peter van der Sluijs / Wikimedia Commons");
       expect(image.copyrightNotice).toBe("© Peter van der Sluijs / Wikimedia Commons. Uso editorial no Applin Carreiras.");
       expect(image.creator).toEqual({

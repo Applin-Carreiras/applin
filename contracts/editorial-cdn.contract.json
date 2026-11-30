@@ -72,12 +72,34 @@
       "enumValues": {
         "type": ["article", "guide", "news"],
         "status": ["published"]
+      },
+      "properties": {
+        "media": {
+          "type": "object",
+          "properties": {
+            "coverHorizontal": { "type": "string" },
+            "coverLandscape43": { "type": "string" },
+            "coverSquare": { "type": "string" },
+            "coverAlt": { "type": "string" }
+          }
+        },
+        "editorialUpdatedAt": { "type": "string" }
       }
     },
     "EditorialCdnArticlePayload": {
       "required": ["schemaVersion", "contentHash", "slug", "title", "status"],
       "properties": {
-        "schemaVersion": { "type": "number", "const": 1 }
+        "schemaVersion": { "type": "number", "const": 1 },
+        "media": {
+          "type": "object",
+          "properties": {
+            "coverHorizontal": { "type": "string" },
+            "coverLandscape43": { "type": "string" },
+            "coverSquare": { "type": "string" },
+            "coverAlt": { "type": "string" }
+          }
+        },
+        "editorialUpdatedAt": { "type": "string" }
       }
     },
     "MostReadCdnPayload": {
