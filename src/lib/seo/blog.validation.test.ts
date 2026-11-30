@@ -102,9 +102,14 @@ describe("blog editorial integrity", () => {
     if (withCover) {
       const graph = buildBlogPostingStructuredData(withCover)[
         "@graph"
-      ] as Array<{ "@type"?: string; image?: { url: string } }>;
+      ] as Array<{
+        "@type"?: string;
+        image?: { url: string } | Array<{ url: string }>;
+      }>;
+      const image = graph.find((node) => node["@type"] === "BlogPosting")?.image;
+      const imageUrl = Array.isArray(image) ? image[0]?.url : image?.url;
       expect(
-        graph.find((node) => node["@type"] === "BlogPosting")?.image?.url,
+        imageUrl,
       ).toBe(getBlogArticleOgImageUrl(withCover));
     }
   });
