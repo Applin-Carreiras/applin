@@ -74,6 +74,10 @@
         "status": ["published"]
       },
       "properties": {
+        "section": {
+          "type": "string",
+          "enum": ["carreira", "mercado-e-dados", "oficios-e-curriculo", "maturidade-50", "negocios-e-mei", "direitos-e-dinheiro"]
+        },
         "media": {
           "type": "object",
           "properties": {
@@ -90,6 +94,10 @@
       "required": ["schemaVersion", "contentHash", "slug", "title", "status"],
       "properties": {
         "schemaVersion": { "type": "number", "const": 1 },
+        "section": {
+          "type": "string",
+          "enum": ["carreira", "mercado-e-dados", "oficios-e-curriculo", "maturidade-50", "negocios-e-mei", "direitos-e-dinheiro"]
+        },
         "media": {
           "type": "object",
           "properties": {

@@ -14,13 +14,9 @@ import {
   type RemoteArticleListItem,
 } from "@/lib/editorial/articleService";
 import { isNoindexSlug } from "@/lib/seo/noindex";
-import {
-  getPublishedTopics,
-  getBlogPostsByTopic,
-} from "@/lib/editorial/topics";
 import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
 import { FALLBACK_INDICATORS } from "@/lib/editorial/indicators";
-import { getAllEditorialClusterSlugs } from "@/lib/editorial/editorialClusters";
+import { EDITORIAL_SECTIONS, getEditorialSectionPath } from "@/lib/editorial/taxonomy";
 import { listWebStoriesFromDynamo } from "@/lib/db/dynamoWebStories";
 import { fetchCdnWebStoriesIndex } from "@/lib/editorial/cdnStore";
 
@@ -48,7 +44,7 @@ export const staticRoutes = [
   "/ferramentas",
   "/indicadores",
   ...FALLBACK_INDICATORS.map((item) => `/indicadores/${item.slug}`),
-  ...getAllEditorialClusterSlugs().map((slug) => `/categoria/${slug}`),
+  ...EDITORIAL_SECTIONS.map(({ slug }) => getEditorialSectionPath(slug)),
   "/podcasts",
   "/videos",
   "/web-stories",
@@ -279,25 +275,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // 4. Páginas de tópicos editoriais consolidados (mínimo de 3 artigos para evitar thin content)
-  const topicPages: MetadataRoute.Sitemap = [];
-  const publishedTopics = getPublishedTopics().filter((topic) => topic.count >= 3);
-  for (const topic of publishedTopics) {
-    const url = `${siteUrl}/topico/${topic.slug}`;
-    if (seenUrls.has(url)) continue;
-    seenUrls.add(url);
-
-    const topicPosts = getBlogPostsByTopic(topic.slug);
-    const lastModified =
-      resolveLatestArticleDate(topicPosts) || latestGlobalArticleDate;
-
-    topicPages.push({
-      url,
-      ...(lastModified ? { lastModified } : {}),
-    });
-  }
-
-  // 5. Páginas dinâmicas de ferramentas editoriais
+  // 4. Páginas dinâmicas de ferramentas editoriais
   const toolPages: MetadataRoute.Sitemap = [];
   for (const tool of EDITORIAL_TOOLS) {
     const url = `${siteUrl}/ferramentas/${tool.slug}`;
@@ -357,7 +335,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     remoteEntries,
     blogPages,
     authorPages,
-    topicPages,
     toolPages,
     webStoryPages,
   );

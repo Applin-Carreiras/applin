@@ -1,7 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import sitemap, { resolveArticleLastModified } from "./sitemap";
 import * as articleService from "@/lib/editorial/articleService";
-import { getPublishedTopics } from "@/lib/editorial/topics";
 
 describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
   beforeEach(() => {
@@ -284,29 +283,21 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     expect(urls).not.toContain("https://applin.com.br/noticias/ceo-sap-empresa-autonoma-caminho-sem-volta");
   });
 
-  it("only includes consolidated topics (>= 3 articles) and prunes thin topics from sitemap", async () => {
+  it("does not publish topic pages and includes only canonical editorial sections", async () => {
     const entries = await sitemap();
     const topicUrls = entries
       .filter((e) => e.url.startsWith("https://applin.com.br/topico/"))
       .map((e) => e.url);
-
-    expect(topicUrls.length).toBeGreaterThan(0);
-    // Poda expressiva de thin content: apenas tópicos consolidados
-    expect(topicUrls.length).toBeLessThan(30);
-
-    const publishedTopics = getPublishedTopics("pt-BR");
-    const thinTopics = publishedTopics.filter((t) => t.count < 3);
-    const consolidatedTopics = publishedTopics.filter((t) => t.count >= 3);
-
-    expect(consolidatedTopics.length).toBeGreaterThan(0);
-    expect(thinTopics.length).toBeGreaterThan(0);
-
-    for (const thin of thinTopics) {
-      expect(topicUrls).not.toContain(`https://applin.com.br/topico/${thin.slug}`);
-    }
-
-    for (const consolidated of consolidatedTopics) {
-      expect(topicUrls).toContain(`https://applin.com.br/topico/${consolidated.slug}`);
+    expect(topicUrls).toEqual([]);
+    for (const slug of [
+      "carreira",
+      "mercado-e-dados",
+      "oficios-e-curriculo",
+      "maturidade-50",
+      "negocios-e-mei",
+      "direitos-e-dinheiro",
+    ]) {
+      expect(entries.some((entry) => entry.url === `https://applin.com.br/${slug}`)).toBe(true);
     }
   });
 

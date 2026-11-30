@@ -1,6 +1,7 @@
 import type { BlogRegistryPost } from "@/lib/editorial/registry";
 import type { BlogCluster } from "@/lib/editorial/config";
 import { CLUSTER_TO_HUB, getBlogHubForCluster } from "@/lib/editorial/hubs";
+import { getEditorialSectionForPost } from "@/lib/editorial/taxonomy";
 
 export interface HomeEditorialData {
   featured: BlogRegistryPost | null;
@@ -56,7 +57,7 @@ export function buildHomeEditorialData(articles: readonly BlogRegistryPost[]): H
 
   const byTheme: Record<string, BlogRegistryPost[]> = {};
   for (const article of remaining) {
-    const section = getBlogHubForCluster(article.cluster)?.id;
+    const section = getEditorialSectionForPost(article);
     if (section && (byTheme[section]?.length ?? 0) < 6) {
       (byTheme[section] ??= []).push(article);
     }

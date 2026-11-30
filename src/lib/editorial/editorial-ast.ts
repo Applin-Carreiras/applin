@@ -10,6 +10,7 @@ import type {
   BlogTargetMarket,
 } from "./config";
 import type { BlogArticleMedia, BlogArticleSource } from "./types";
+import type { EditorialSection } from "./taxonomy";
 
 export type EditorialBlock =
   | {
@@ -91,6 +92,7 @@ export interface EditorialArticleManifest {
   description: string;
   excerpt: string;
   category: string;
+  section?: EditorialSection;
   cluster: BlogCluster;
   searchIntent: BlogSearchIntent;
   primaryQuestion: string;

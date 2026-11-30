@@ -1,6 +1,6 @@
 import fc from "fast-check";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
-import { buildHomeEditorialData, CLUSTER_TO_HUB_MAP, getBlogSectionHref } from "./homeData";
+import { buildHomeEditorialData, getBlogSectionHref } from "./homeData";
 
 describe("buildHomeEditorialData", () => {
   // Feature: seo-media-portal-foundation, Property 4: Home Section Data Transformation Preserves Articles
@@ -12,7 +12,7 @@ describe("buildHomeEditorialData", () => {
       for (const [section, sectionArticles] of Object.entries(data.byTheme)) {
         for (const article of sectionArticles) {
           expect(articles).toContain(article);
-          expect(CLUSTER_TO_HUB_MAP[article.cluster]).toBe(section);
+          expect(article.section).toBe(section);
         }
       }
     }), { numRuns: 100 });

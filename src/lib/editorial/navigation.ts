@@ -1,6 +1,5 @@
-import { BLOG_HUBS } from "./hubs";
-import { BLOG_CATEGORY_FILTERS } from "./categories";
 import { EDITORIAL_TOOLS } from "./tools";
+import { EDITORIAL_SECTIONS, getEditorialSectionPath } from "./taxonomy";
 
 export interface NavItem {
   label: string;
@@ -10,13 +9,11 @@ export interface NavItem {
   subItems?: readonly NavItem[];
 }
 
-export const HEADER_CLUSTER_LINKS: readonly NavItem[] = BLOG_CATEGORY_FILTERS
-  .filter((c) => c.id !== "todos")
-  .map((c) => ({
-    label: c.label,
-    href: `/?categoria=${c.queryValue}`,
-    description: c.description,
-  }));
+export const HEADER_CLUSTER_LINKS: readonly NavItem[] = EDITORIAL_SECTIONS.map((section) => ({
+  label: section.label,
+  href: getEditorialSectionPath(section.slug),
+  description: section.description,
+}));
 
 export const MAIN_NAV_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
@@ -83,12 +80,7 @@ export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
   { label: "Últimas Notícias", href: "/noticias" },
   { label: "Indicadores", href: "/indicadores" },
-  { label: "Carreira", href: "/categoria/carreira" },
-  { label: "Mercado & Dados", href: "/categoria/mercado-e-dados" },
-  { label: "Ofícios & Currículo", href: "/categoria/oficios-e-curriculo" },
-  { label: "Maturidade 50+", href: "/categoria/maturidade-50" },
-  { label: "Negócios & MEI", href: "/categoria/negocios-e-mei" },
-  { label: "Direitos & Dinheiro", href: "/categoria/direitos-e-dinheiro" },
+  ...EDITORIAL_SECTIONS.map((section) => ({ label: section.label, href: getEditorialSectionPath(section.slug) })),
   { label: "Guias & Artigos", href: "/#feed-artigos" },
   { label: "Ferramentas Gratuitas", href: "/ferramentas" },
   { label: "Podcasts", href: "/podcasts" },
@@ -100,12 +92,7 @@ export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
 export const EDITORIAL_SUBNAV_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
   { label: "Últimas Notícias", href: "/noticias" },
-  { label: "Carreira", href: "/categoria/carreira" },
-  { label: "Mercado & Dados", href: "/categoria/mercado-e-dados" },
-  { label: "Ofícios & Currículo", href: "/categoria/oficios-e-curriculo" },
-  { label: "Maturidade 50+", href: "/categoria/maturidade-50" },
-  { label: "Negócios & MEI", href: "/categoria/negocios-e-mei" },
-  { label: "Direitos & Dinheiro", href: "/categoria/direitos-e-dinheiro" },
+  ...EDITORIAL_SECTIONS.map((section) => ({ label: section.label, href: getEditorialSectionPath(section.slug) })),
   { label: "Podcasts", href: "/podcasts" },
   { label: "Vídeos", href: "/videos" },
   { label: "Web Stories", href: "/web-stories" },
@@ -116,7 +103,7 @@ export interface BlogNavigationSection {
   href: string;
 }
 
-export const BLOG_NAVIGATION: readonly BlogNavigationSection[] = BLOG_HUBS.map((hub) => ({
-  label: hub.label,
-  href: hub.path,
+export const BLOG_NAVIGATION: readonly BlogNavigationSection[] = EDITORIAL_SECTIONS.map((section) => ({
+  label: section.label,
+  href: getEditorialSectionPath(section.slug),
 }));

@@ -2,20 +2,39 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { GET, POST } from "./[slug]/comments/route";
 
 describe("API Route - /api/articles/[slug]/comments", () => {
+  const enableComments = () => {
+    process.env.APPLIN_COMMENTS_ENABLED = "true";
+  };
+
   beforeEach(() => {
     vi.restoreAllMocks();
+    delete process.env.APPLIN_COMMENTS_ENABLED;
   });
 
-  it("GET retorna 400 se slug for vazio", async () => {
+  it("GET retorna 410 sem consultar comentários quando a participação está suspensa", async () => {
     const response = await GET(new Request("https://applin.com.br/api/articles//comments"), {
       params: Promise.resolve({ slug: "" }),
     });
-    expect(response.status).toBe(400);
+    expect(response.status).toBe(410);
     const data = await response.json();
-    expect(data.error).toBe("Slug inválido");
+    expect(data.error).toContain("temporariamente suspensa");
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
   });
 
-  it("GET retorna lista de comentários com headers de cache", async () => {
+  it("POST retorna 410 e não processa o payload quando a participação está suspensa", async () => {
+    const response = await POST(new Request("https://applin.com.br/api/articles/curriculo-ats/comments", {
+      method: "POST",
+      body: "não deve ser lido",
+    }), {
+      params: Promise.resolve({ slug: "curriculo-ats" }),
+    });
+
+    expect(response.status).toBe(410);
+    expect((await response.json()).error).toContain("temporariamente suspensa");
+  });
+
+  it("mantém o contrato de leitura quando a flag é reativada", async () => {
+    process.env.APPLIN_COMMENTS_ENABLED = "true";
     const response = await GET(new Request("https://applin.com.br/api/articles/curriculo-ats/comments"), {
       params: Promise.resolve({ slug: "curriculo-ats" }),
     });
@@ -26,6 +45,7 @@ describe("API Route - /api/articles/[slug]/comments", () => {
   });
 
   it("POST rejeita envio de comentário sem autenticação (401)", async () => {
+    enableComments();
     const request = new Request("https://applin.com.br/api/articles/curriculo-ats/comments", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -46,6 +66,7 @@ describe("API Route - /api/articles/[slug]/comments", () => {
   });
 
   it("POST rejeita envio de comentário com texto curto (422)", async () => {
+    enableComments();
     const request = new Request("https://applin.com.br/api/articles/curriculo-ats/comments", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -66,6 +87,7 @@ describe("API Route - /api/articles/[slug]/comments", () => {
   });
 
   it("POST rejeita envio com spam ou cassino (422)", async () => {
+    enableComments();
     const request = new Request("https://applin.com.br/api/articles/curriculo-ats/comments", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -86,6 +108,7 @@ describe("API Route - /api/articles/[slug]/comments", () => {
   });
 
   it("POST rejeita envio com link externo (422)", async () => {
+    enableComments();
     const request = new Request("https://applin.com.br/api/articles/curriculo-ats/comments", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -106,6 +129,7 @@ describe("API Route - /api/articles/[slug]/comments", () => {
   });
 
   it("POST aceita comentário legítimo de usuário autenticado e retorna 201 com approved", async () => {
+    enableComments();
     const request = new Request("https://applin.com.br/api/articles/curriculo-ats/comments", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

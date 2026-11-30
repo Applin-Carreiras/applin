@@ -38,7 +38,6 @@ export const WIKIDATA_TOPIC_TAXONOMY: Readonly<Record<string, WikidataEntityRef>
   "clt": { qid: "Q4886861", name: "Consolidação das Leis do Trabalho", url: "https://www.wikidata.org/wiki/Q4886861" },
   "direitos-trabalhistas": { qid: "Q29485", name: "Direito do trabalho", url: "https://www.wikidata.org/wiki/Q29485" },
   "mte": { qid: "Q10330366", name: "Ministério do Trabalho e Emprego", url: "https://www.wikidata.org/wiki/Q10330366" },
-  "caged": { qid: "Q10330366", name: "Ministério do Trabalho e Emprego", url: "https://www.wikidata.org/wiki/Q10330366" },
   "cnh": { qid: "Q1108253", name: "Carteira Nacional de Habilitação", url: "https://www.wikidata.org/wiki/Q1108253" },
   "mei": { qid: "Q20059522", name: "Microempreendedor Individual", url: "https://www.wikidata.org/wiki/Q20059522" },
   "nr-10": { qid: "Q10337837", name: "Norma Regulamentadora 10", url: "https://www.wikidata.org/wiki/Q10337837" },
@@ -88,62 +87,13 @@ function toSlug(value: string): string {
 
 /**
  * Resolve entidade do Wikidata correspondente a uma tag ou termo livre.
- * Prioriza correspondência exata de slug e, secundariamente, identifica
- * ocupações ou conceitos centrais contidos na expressão composta.
+ * Somente correspondências exatas são aceitas. Tags compostas ou ambiguas
+ * permanecem em `keywords`, sem receber um `sameAs` inventado.
  */
 export function resolveWikidataEntity(tag: string): WikidataEntityRef | undefined {
   if (!tag) return undefined;
   const slug = toSlug(tag);
   if (!slug) return undefined;
 
-  // 1. Correspondência exata
-  if (WIKIDATA_TOPIC_TAXONOMY[slug]) {
-    return WIKIDATA_TOPIC_TAXONOMY[slug];
-  }
-
-  // 2. Correspondência para termos ocupacionais ou conceitos específicos contidos no slug
-  // Ex: "currículo para porteiro" -> porteiro (Q1414436)
-  const prioritizedOccupationalKeys = [
-    "porteiro",
-    "controlador-de-acesso",
-    "motorista",
-    "eletricista",
-    "recepcionista",
-    "cuidador",
-    "auxiliar-de-limpeza",
-    "servicos-gerais",
-    "operador-de-caixa",
-    "auxiliar-administrativo",
-    "mecanico",
-    "salario-minimo",
-    "seguro-desemprego",
-    "pis-pasep",
-    "imposto-de-renda",
-    "inss",
-    "irrf",
-    "fgts",
-    "rescisao",
-    "ibge",
-    "caged",
-    "clt",
-    "mte",
-    "cnh",
-    "mei",
-    "nr-10",
-    "whatsapp",
-    "linkedin",
-    "inteligencia-artificial",
-    "metodo-star",
-    "ats",
-    "entrevista",
-    "curriculo",
-  ];
-
-  for (const key of prioritizedOccupationalKeys) {
-    if (slug === key || slug.startsWith(`${key}-`) || slug.endsWith(`-${key}`) || slug.includes(`-${key}-`)) {
-      return WIKIDATA_TOPIC_TAXONOMY[key];
-    }
-  }
-
-  return undefined;
+  return WIKIDATA_TOPIC_TAXONOMY[slug];
 }

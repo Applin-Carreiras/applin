@@ -10,9 +10,13 @@ import {
   type BlogSearchIntent,
 } from "@/lib/editorial/config";
 import type { BlogArticleMedia } from "@/lib/editorial/types";
-import { getBlogHubForCluster } from "@/lib/editorial/hubs";
 import { normalizeAuthorSlug } from "@/lib/editorial/authors";
 import { isNoindexSlug } from "@/lib/seo/noindex";
+import {
+  EDITORIAL_SECTION_BY_SLUG,
+  getEditorialSectionPath,
+  type EditorialSection,
+} from "@/lib/editorial/taxonomy";
 
 export type { BlogCommercialTarget, BlogContentType, BlogLocale };
 export interface BlogSource {
@@ -38,6 +42,7 @@ export interface BlogPost {
   description: string;
   excerpt: string;
   category: string;
+  section?: EditorialSection;
   cluster: BlogCluster;
   searchIntent: BlogSearchIntent;
   primaryQuestion: string;
@@ -220,12 +225,10 @@ export function getBlogAuthorSlug(authorName: string): string {
 export function getBlogAuthorUrl(authorName: string): string {
   return `/autor/${getBlogAuthorSlug(authorName)}`;
 }
-export function getBlogBreadcrumbHref(cluster: BlogCluster): string {
-  return getBlogHubForCluster(cluster).path;
-}
-export function getBlogBreadcrumb(post: Pick<BlogPost, "cluster" | "type">) {
-  const hub = getBlogHubForCluster(post.cluster);
-  return { label: hub.label, href: hub.path };
+export function getBlogBreadcrumb(post: Pick<BlogPost, "section">) {
+  if (!post.section) return { label: "Guias", href: "/" };
+  const section = EDITORIAL_SECTION_BY_SLUG[post.section];
+  return { label: section.label, href: getEditorialSectionPath(post.section) };
 }
 export function getBlogAuthors(
   locale: BlogLocale = "pt-BR",
