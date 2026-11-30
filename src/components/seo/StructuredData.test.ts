@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import {
   buildBlogPostingStructuredData,
   buildHowToNode,
@@ -7,6 +7,10 @@ import {
 import type { BlogPost } from "@/lib/seo/blog";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
+
+afterEach(() => {
+  delete process.env.APPLIN_COMMENTS_ENABLED;
+});
 
 interface HowToStep {
   "@type": string;
@@ -526,6 +530,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
     });
 
     it("adiciona nós de schema Comment, commentCount e interactionStatistic no BlogPosting quando há comentários aprovados", () => {
+      process.env.APPLIN_COMMENTS_ENABLED = "true";
       const mockComments = [
         {
           id: "c-101",
@@ -587,6 +592,23 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
         name: "Equipe Editorial Applin Carreiras",
         url: "https://applin.com.br",
       });
+    });
+
+    it("omite dados estruturados UGC enquanto a participação está suspensa", () => {
+      const result = buildBlogPostingStructuredData(basePost, undefined, [
+        {
+          id: "c-disabled",
+          authorName: "Leitor",
+          text: "Comentário preservado, mas temporariamente fora do schema.",
+          status: "approved",
+        },
+      ]);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+      const articleNode = graph.find((n) => n["@type"] === "BlogPosting") as Record<string, unknown>;
+
+      expect(articleNode.commentCount).toBeUndefined();
+      expect(articleNode.comment).toBeUndefined();
+      expect(articleNode.interactionStatistic).toBeUndefined();
     });
 
     it("omite commentCount, comment e interactionStatistic quando não há comentários aprovados", () => {

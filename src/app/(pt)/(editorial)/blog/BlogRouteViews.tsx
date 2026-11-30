@@ -10,6 +10,7 @@ import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
 import { resolveArticleBySlug, fetchMostReadSlugs } from "@/lib/editorial/articleService";
 import { fetchApprovedArticleComments } from "@/lib/db/dynamo";
+import { isCommentsFeatureEnabled } from "@/lib/features";
 import type { BlogLocale, BlogPostSlug } from "@/lib/seo/blog";
 import {
   BLOG_SITE_URL,
@@ -101,10 +102,13 @@ export async function BlogArticleRoute({
   slug: BlogPostSlug;
   expectedType?: "blog" | "news";
 }) {
+  const commentsPromise = isCommentsFeatureEnabled()
+    ? fetchApprovedArticleComments(slug)
+    : Promise.resolve(undefined);
   const [resolved, mostReadSlugs, approvedComments] = await Promise.all([
     resolveArticleBySlug(locale, slug),
     fetchMostReadSlugs(),
-    fetchApprovedArticleComments(slug),
+    commentsPromise,
   ]);
 
   if (!resolved || resolved.post.status !== "published") {
@@ -158,7 +162,6 @@ export async function BlogArticleRoute({
         Content={Content}
         tocItems={resolved.tocItems}
         mostReadSlugs={mostReadSlugs}
-        initialComments={approvedComments}
       />
     </>
   );

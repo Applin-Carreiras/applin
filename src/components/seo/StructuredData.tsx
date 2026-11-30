@@ -1,4 +1,5 @@
 import type { BlogPost } from "@/lib/seo/blog";
+import { isCommentsFeatureEnabled } from "@/lib/features";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import type { EditorialTool } from "@/lib/editorial/tools";
 import { getToolFaqItems } from "@/components/editorial/tools/ToolFaqAccordion";
@@ -476,7 +477,7 @@ export function buildBlogPostingStructuredData(
     }));
   }
 
-  if (comments && comments.length > 0) {
+  if (isCommentsFeatureEnabled() && comments && comments.length > 0) {
     const approvedComments = comments.filter((c) => !c.status || c.status === "approved");
     if (approvedComments.length > 0) {
       articleNode.commentCount = approvedComments.length;
