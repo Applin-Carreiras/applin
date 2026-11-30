@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import RootHeader from "./RootHeader";
+import RootHeader, { isEditorialNavItemActive } from "./RootHeader";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/salvos",
@@ -70,5 +70,10 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
     // Current pathname is '/salvos'
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('href="/salvos"');
+  });
+
+  it("marks only the primary section on a news article", () => {
+    expect(isEditorialNavItemActive("/noticias", "/noticias/novo-caged-2026", "mercado-e-dados")).toBe(false);
+    expect(isEditorialNavItemActive("/mercado-e-dados", "/noticias/novo-caged-2026", "mercado-e-dados")).toBe(true);
   });
 });

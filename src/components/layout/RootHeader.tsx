@@ -46,6 +46,16 @@ export interface RootHeaderProps {
   variant?: "landing" | "blog";
 }
 
+export function isEditorialNavItemActive(
+  href: string,
+  normalizedPath: string,
+  activeEditorialSection?: string,
+): boolean {
+  if (href === "/") return normalizedPath === "/";
+  if (href === "/noticias") return normalizedPath === "/noticias";
+  return normalizedPath.startsWith(href) || activeEditorialSection === href.slice(1);
+}
+
 export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -166,12 +176,9 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           className="mx-auto flex max-w-7xl items-center md:justify-center gap-1 overflow-x-auto px-4 sm:px-6 lg:px-8 no-scrollbar"
         >
           {EDITORIAL_SUBNAV_LINKS.map((item) => {
-            const isSubActive =
-              item.href === "/"
-                ? normalizedPath === "/"
-                : item.href.startsWith("/?")
-                  ? false
-                  : normalizedPath.startsWith(item.href) || activeEditorialSection === item.href.slice(1);
+            const isSubActive = item.href.startsWith("/?")
+              ? false
+              : isEditorialNavItemActive(item.href, normalizedPath, activeEditorialSection);
 
             return (
               <Link
@@ -279,10 +286,11 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           </h3>
           <ul className="space-y-1">
             {MOBILE_DRAWER_LINKS.map((link) => {
-              const isActive =
-                link.href === "/"
-                  ? normalizedPath === "/"
-                  : normalizedPath.startsWith(link.href) || activeEditorialSection === link.href.slice(1);
+              const isActive = isEditorialNavItemActive(
+                link.href,
+                normalizedPath,
+                activeEditorialSection,
+              );
               return (
                 <li key={link.href}>
                   <Link
