@@ -111,6 +111,10 @@ export function getEditorialSectionFromPath(pathname: string): EditorialSection 
   const cleanPath = pathname.split(/[?#]/)[0].replace(/\/$/, "");
   const direct = cleanPath.slice(1);
   if (direct in EDITORIAL_SECTION_BY_SLUG) return direct as EditorialSection;
+  const sectionedNewsMatch = cleanPath.match(/^\/noticias\/([^/]+)\/[^/]+$/);
+  if (sectionedNewsMatch && isEditorialSection(sectionedNewsMatch[1])) {
+    return sectionedNewsMatch[1];
+  }
   const match = cleanPath.match(/^\/(?:blog|noticias)\/([^/]+)$/);
   return match ? getEditorialSectionBySlug(match[1]) : undefined;
 }

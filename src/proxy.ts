@@ -159,7 +159,7 @@ export function proxy(request: NextRequest) {
   if (pathname.startsWith("/blog/")) {
     slug = pathname.slice("/blog/".length);
   } else if (pathname.startsWith("/noticias/")) {
-    slug = pathname.slice("/noticias/".length);
+    slug = pathname.slice("/noticias/".length).split("/").at(-1) || "";
   } else if (pathname.startsWith("/")) {
     slug = pathname.slice(1);
   }
