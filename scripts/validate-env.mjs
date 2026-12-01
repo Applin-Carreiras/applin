@@ -18,12 +18,16 @@ const REQUIRED_VARS = [
 ];
 
 /**
+ * Obrigatórias apenas em produção (NODE_ENV ou VERCEL_ENV = production)
+ */
+const PRODUCTION_REQUIRED_VARS = ['REVALIDATION_SECRET'];
+
+/**
  * Variáveis recomendadas (warnings se ausentes)
  */
 const RECOMMENDED_VARS = [
   'BLOG_IMAGES_BUCKET',
   'BLOG_CDN_BASE_URL',
-  'REVALIDATION_SECRET',
   'APPLIN_PROJECT_API_KEY',
   'INDEXNOW_KEY',
   'INDEXNOW_HOST',
@@ -140,9 +144,18 @@ function validateEnvironment() {
   let hasErrors = false;
   let hasWarnings = false;
 
+  const isProduction =
+    process.env.NODE_ENV === 'production' ||
+    process.env.VERCEL_ENV === 'production';
+  const requiredVars = isProduction
+    ? [...REQUIRED_VARS, ...PRODUCTION_REQUIRED_VARS]
+    : REQUIRED_VARS;
+  const recommendedVars = isProduction
+    ? RECOMMENDED_VARS
+    : [...RECOMMENDED_VARS, ...PRODUCTION_REQUIRED_VARS];
   // Valida variáveis obrigatórias
   console.log('✅ Variáveis Obrigatórias:\n');
-  for (const varName of REQUIRED_VARS) {
+  for (const varName of requiredVars) {
     const value = process.env[varName];
     const validation = validateValue(varName, value);
 
@@ -164,7 +177,7 @@ function validateEnvironment() {
 
   // Valida variáveis recomendadas
   console.log('\n⚠️  Variáveis Recomendadas:\n');
-  for (const varName of RECOMMENDED_VARS) {
+  for (const varName of recommendedVars) {
     const value = process.env[varName];
     const validation = validateValue(varName, value);
 

@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
 
 vi.mock("next/cache", () => ({
@@ -7,30 +7,58 @@ vi.mock("next/cache", () => ({
   revalidateTag: vi.fn(),
 }));
 
-describe("POST /api/revalidate", () => {
-  it("rejects request with invalid secret", async () => {
-    const request = new NextRequest(
-      "http://localhost:3000/api/revalidate?secret=wrong",
-      {
-        method: "POST",
-      },
-    );
+const TEST_SECRET = "fake-test-value-not-a-real-secret";
+const BASE = "http://localhost:3000/api/revalidate";
 
-    const response = await POST(request);
+function req(query: string, init: { body?: string; headers?: Record<string, string> } = {}) {
+  return new NextRequest(`${BASE}?${query}`, { method: "POST", ...init });
+}
+
+describe("POST /api/revalidate", () => {
+  beforeEach(() => {
+    process.env.REVALIDATION_SECRET = TEST_SECRET;
+  });
+
+  afterEach(() => {
+    delete process.env.REVALIDATION_SECRET;
+  });
+
+  it("returns 500 when REVALIDATION_SECRET is not configured", async () => {
+    delete process.env.REVALIDATION_SECRET;
+    const response = await POST(req(`secret=${TEST_SECRET}&tag=x`));
+    expect(response.status).toBe(500);
+    const json = await response.json();
+    expect(json.message).toBe("Revalidação não configurada");
+  });
+
+  it("rejects request with invalid secret", async () => {
+    const response = await POST(req("secret=wrong&tag=x"));
     expect(response.status).toBe(401);
     const json = await response.json();
     expect(json.message).toBe("Invalid revalidation secret");
   });
 
-  it("revalidates tag and path when secret is valid", async () => {
-    const request = new NextRequest(
-      "http://localhost:3000/api/revalidate?secret=applin-editorial-revalidate-secret&tag=blog-post-curriculo-operador-de-caixa&path=/blog/curriculo-operador-de-caixa",
-      {
-        method: "POST",
-      },
-    );
+  it("rejects request without any secret", async () => {
+    const response = await POST(req("tag=x"));
+    expect(response.status).toBe(401);
+  });
 
-    const response = await POST(request);
+  it("accepts the secret via x-revalidate-secret header", async () => {
+    const response = await POST(
+      req("tag=blog-feed", { headers: { "x-revalidate-secret": TEST_SECRET } }),
+    );
+    expect(response.status).toBe(200);
+    const json = await response.json();
+    expect(json.revalidated).toBe(true);
+    expect(json.tag).toBe("blog-feed");
+  });
+
+  it("revalidates tag and path when secret query is valid", async () => {
+    const response = await POST(
+      req(
+        `secret=${TEST_SECRET}&tag=blog-post-curriculo-operador-de-caixa&path=/blog/curriculo-operador-de-caixa`,
+      ),
+    );
     expect(response.status).toBe(200);
     const json = await response.json();
     expect(json.revalidated).toBe(true);
@@ -39,36 +67,20 @@ describe("POST /api/revalidate", () => {
   });
 
   it("returns 400 if neither tag nor path is provided", async () => {
-    const request = new NextRequest(
-      "http://localhost:3000/api/revalidate?secret=applin-editorial-revalidate-secret",
-      {
-        method: "POST",
-      },
-    );
-
-    const response = await POST(request);
+    const response = await POST(req(`secret=${TEST_SECRET}`));
     expect(response.status).toBe(400);
   });
 
   it("revalidates multiple tags via body.tags array", async () => {
-    const request = new NextRequest(
-      "http://localhost:3000/api/revalidate?secret=applin-editorial-revalidate-secret",
-      {
-        method: "POST",
+    const response = await POST(
+      req(`secret=${TEST_SECRET}`, {
         body: JSON.stringify({
-          tags: [
-            "blog-feed",
-            "blog-post-novo-artigo",
-            "blog-category-carreira",
-          ],
+          tags: ["blog-feed", "blog-post-novo-artigo", "blog-category-carreira"],
         }),
-      },
+      }),
     );
-
-    const response = await POST(request);
     expect(response.status).toBe(200);
     const json = await response.json();
-    expect(json.revalidated).toBe(true);
     expect(json.tags).toEqual([
       "blog-feed",
       "blog-post-novo-artigo",
@@ -76,18 +88,12 @@ describe("POST /api/revalidate", () => {
     ]);
   });
 
-  it("revalidates news tags and revalidates /noticias and /sitemap-news.xml", async () => {
-    const request = new NextRequest(
-      "http://localhost:3000/api/revalidate?secret=applin-editorial-revalidate-secret&tag=news-feed&path=/noticias/nova-vaga",
-      {
-        method: "POST",
-      },
+  it("revalidates news tags and /noticias paths", async () => {
+    const response = await POST(
+      req(`secret=${TEST_SECRET}&tag=news-feed&path=/noticias/nova-vaga`),
     );
-
-    const response = await POST(request);
     expect(response.status).toBe(200);
     const json = await response.json();
-    expect(json.revalidated).toBe(true);
     expect(json.tag).toBe("news-feed");
     expect(json.path).toBe("/noticias/nova-vaga");
   });
