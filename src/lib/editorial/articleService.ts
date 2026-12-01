@@ -250,7 +250,10 @@ export function mapRemoteListItemToBlogPost(
     new Date().toISOString();
 
   const rawCluster = item.cluster ? item.cluster.trim().toLowerCase() : undefined;
-  const cluster = (rawCluster as BlogCluster) || localFallback?.cluster || "carreira";
+  const cluster = rawCluster || localFallback?.cluster;
+  if (!cluster) {
+    throw new Error(`Artigo remoto '${item.slug}' sem cluster editorial válido.`);
+  }
 
   return {
     articleId: (localFallback?.articleId || item.slug) as BlogPost["articleId"],
@@ -264,7 +267,7 @@ export function mapRemoteListItemToBlogPost(
     excerpt:
       item.excerpt || localFallback?.excerpt || item.description || item.title,
     category: item.category || localFallback?.category || "Carreira & Nichos",
-    cluster,
+    cluster: cluster as BlogCluster,
     searchIntent: localFallback?.searchIntent || "informational",
     primaryQuestion: localFallback?.primaryQuestion || item.title,
     locale: "pt-BR",
@@ -625,7 +628,10 @@ function mapRemotePayloadToBlogPost(
     (remotePublishedSection ? getEditorialSectionBySlug(remotePublishedSection) : undefined) ??
     localFallback?.publishedSection ??
     section;
-  const cluster = (meta.cluster || remote.cluster || localFallback?.cluster || "carreira") as BlogCluster;
+  const cluster = meta.cluster || remote.cluster || localFallback?.cluster;
+  if (!cluster) {
+    throw new Error(`Artigo remoto '${slug}' sem cluster editorial válido.`);
+  }
   const description = meta.description || remote.description || localFallback?.description || title;
   const excerpt = meta.excerpt || remote.excerpt || localFallback?.excerpt || description;
   const heroAnswer = meta.heroAnswer || remote.heroAnswer || localFallback?.heroAnswer || description;
@@ -667,7 +673,7 @@ function mapRemotePayloadToBlogPost(
     category,
     section,
     publishedSection,
-    cluster,
+    cluster: cluster as BlogCluster,
     searchIntent,
     primaryQuestion,
     locale,

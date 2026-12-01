@@ -39,6 +39,10 @@ export const EDITORIAL_SECTION_BY_SLUG = Object.fromEntries(
   EDITORIAL_SECTIONS.map((section) => [section.slug, section]),
 ) as Record<EditorialSection, (typeof EDITORIAL_SECTIONS)[number]>;
 
+export function isEditorialSection(value: string): value is EditorialSection {
+  return value in EDITORIAL_SECTION_BY_SLUG;
+}
+
 /**
  * Compatibility map for the existing generated snapshot. It is intentionally
  * exact and temporary: new published content must carry `section` itself.
@@ -100,7 +104,7 @@ export function getEditorialSectionForPost(
 }
 
 export function getEditorialSectionBySlug(slug: string): EditorialSection | undefined {
-  return EDITORIAL_SECTION_BY_SLUG[slug as EditorialSection]?.slug ?? LEGACY_SECTION_BY_SLUG[slug];
+  return isEditorialSection(slug) ? slug : LEGACY_SECTION_BY_SLUG[slug];
 }
 
 export function getEditorialSectionFromPath(pathname: string): EditorialSection | undefined {

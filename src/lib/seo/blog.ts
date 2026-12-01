@@ -233,10 +233,14 @@ export function getBlogAuthorUrl(authorName: string): string {
   return `/autor/${getBlogAuthorSlug(authorName)}`;
 }
 export function getBlogBreadcrumb(
-  post: Pick<BlogPost, "section" | "slug"> & Partial<Pick<BlogPost, "publishedSection">>,
+  post: Pick<BlogPost, "section" | "slug"> & Partial<Pick<BlogPost, "publishedSection" | "type">>,
 ) {
   const resolvedSection = post.publishedSection ?? post.section ?? getEditorialSectionBySlug(post.slug);
-  if (!resolvedSection) return { label: "Guias", href: "/" };
+  if (!resolvedSection) {
+    return post.type === "news"
+      ? { label: "Notícias", href: "/noticias" }
+      : { label: "Guias", href: "/" };
+  }
   const section = EDITORIAL_SECTION_BY_SLUG[resolvedSection];
   return { label: section.label, href: getEditorialSectionPath(resolvedSection) };
 }
@@ -314,6 +318,7 @@ export function getBlogArticleOgImageUrl(
 ): string {
   const cover = post.media?.coverHorizontal;
   if (cover?.startsWith("http")) return cover;
+  if (post.type === "news") return `${SITE_URL}/opengraph-image`;
   return `${SITE_URL}${cover ?? `${getBlogPostUrl(post)}/opengraph-image`}`;
 }
 export function getBlogStaticParams(

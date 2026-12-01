@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { fetchRemoteArticlesList } from "@/lib/editorial/articleService";
 import { getBlogPostUrl, getPublishedBlogPosts } from "@/lib/seo/blog";
+import { getEditorialSectionBySlug } from "@/lib/editorial/taxonomy";
 import { isNoindexSlug } from "@/lib/seo/noindex";
 
 export const revalidate = 3600;
@@ -25,6 +26,16 @@ interface NewsSitemapEntry {
   publishedAt: string;
   images: string[];
   url: string;
+}
+
+function getRemoteArticleUrl(article: { slug: string; type?: string; section?: string; publishedSection?: string }): string {
+  return `${SITE_URL}${getBlogPostUrl({
+    locale: "pt-BR",
+    slug: article.slug,
+    type: article.type === "news" ? "news" : undefined,
+    section: getEditorialSectionBySlug(article.publishedSection || article.section || ""),
+    publishedSection: getEditorialSectionBySlug(article.publishedSection || ""),
+  })}`;
 }
 
 function collectEntryImages(
@@ -80,7 +91,7 @@ export async function GET(): Promise<NextResponse> {
         title: art.title,
         publishedAt: new Date(pubMs).toISOString(),
         images: collectEntryImages(art.media, art.inlineImages),
-        url: `${SITE_URL}/noticias/${art.publishedSection || art.section || ""}/${art.slug}`.replace("/noticias//", "/noticias/"),
+        url: getRemoteArticleUrl(art),
       });
     }
   } catch (err) {

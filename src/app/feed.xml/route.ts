@@ -3,6 +3,7 @@ import crypto from "crypto";
 import { Feed } from "feed";
 import { fetchRemoteArticlesList } from "@/lib/editorial/articleService";
 import { getBlogPostUrl, getPublishedBlogPosts } from "@/lib/seo/blog";
+import { getEditorialSectionBySlug } from "@/lib/editorial/taxonomy";
 
 export const revalidate = 3600;
 
@@ -84,10 +85,13 @@ export async function GET(request: Request): Promise<NextResponse> {
         seenSlugs.add(art.slug);
         if (pubDate > latestDate) latestDate = pubDate;
 
-        const articleUrl =
-          art.type === "news"
-            ? `${SITE_URL}/noticias/${art.slug}`
-            : `${SITE_URL}/blog/${art.slug}`;
+        const articleUrl = `${SITE_URL}${getBlogPostUrl({
+          locale: "pt-BR",
+          slug: art.slug,
+          type: art.type === "news" ? "news" : undefined,
+          section: getEditorialSectionBySlug(art.publishedSection || art.section || ""),
+          publishedSection: getEditorialSectionBySlug(art.publishedSection || ""),
+        })}`;
         const description = sanitizeDescription(
           art.description || art.excerpt || art.title,
         );
