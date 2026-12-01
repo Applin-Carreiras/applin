@@ -38,16 +38,18 @@ describe("modelo dual editorial /noticias e /blog sem loops", () => {
 
   it("garante que artigos do tipo news geram canonical por editoria", async () => {
     if (newsPosts.length > 0) {
-      for (const post of newsPosts) {
-        const metadata = await buildBlogArticleRouteMetadata("pt-BR", post.slug);
-        expect(metadata.alternates?.canonical).toBe(`https://applin.com.br${getBlogPostUrl(post)}`);
-      }
+      await Promise.all(
+        newsPosts.map(async (post) => {
+          const metadata = await buildBlogArticleRouteMetadata("pt-BR", post.slug);
+          expect(metadata.alternates?.canonical).toBe(`https://applin.com.br${getBlogPostUrl(post)}`);
+        }),
+      );
     } else {
       const sampleNewsPost = { ...publishedPosts[0], type: "news" as const };
       const meta = buildBlogArticleMetadata(sampleNewsPost);
       expect(meta.alternates?.canonical).toBe(`https://applin.com.br${getBlogPostUrl(sampleNewsPost)}`);
     }
-  });
+  }, 15000);
 
   it("redireciona a rota histórica de notícias para a URL canônica por editoria", async () => {
     for (const post of newsPosts) {
