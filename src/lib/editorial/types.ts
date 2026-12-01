@@ -62,6 +62,7 @@ interface BlogArticleTranslationBase {
   excerpt: string;
   category: string;
   section?: EditorialSection;
+  publishedSection?: EditorialSection;
   cluster: BlogCluster;
   searchIntent: BlogSearchIntent;
   primaryQuestion: string;

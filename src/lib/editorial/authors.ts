@@ -61,7 +61,7 @@ export const EDITORIAL_AUTHORS: readonly EditorialAuthorEntity[] = [
     bio: "A Applin Editorial reúne editores e pesquisadores dedicados à apuração factual de notícias, indicadores econômicos (IBGE, Banco Central e Novo Caged), direitos trabalhistas (CLT/INSS), pequenos negócios (MEI) e guias de empregabilidade. O Applin Carreiras preza pela clareza e checagem em fontes oficiais públicas; conteúdos informativos não substituem consultoria jurídica ou contábil individual.",
     metaDescription: "Notícias, indicadores do trabalho, direitos CLT, negócios MEI e guias práticos produzidos pela redação da Applin Editorial com checagem em fontes oficiais.",
     shortBio: "Redação do Applin Carreiras especializada em mercado de trabalho, economia real, negócios MEI e carreira.",
-    image: "/favicon-512.png",
+    image: "/images/favicon-512.png",
     sameAs: [
       "https://applin.com.br",
       "https://applin.com.br/quem-somos",
@@ -223,7 +223,7 @@ export function resolveAuthorEntity(authorNameOrSlug?: string | null): Editorial
     bio: `Equipe editorial especializada em carreira e mercado de trabalho. Produz análises e orientações práticas para candidatos e profissionais no Blog Applin.`,
     metaDescription: `Confira todos os artigos e guias práticos publicados por ${safeName} no Blog Applin sobre currículo, carreira e empregabilidade no mercado.`,
     shortBio: `Redação especializada do Blog Applin.`,
-    image: `${SITE_URL}/favicon-512.png`,
+    image: `${SITE_URL}/images/favicon-512.png`,
     sameAs: [`${SITE_URL}/autor/${normalized}`],
     knowsAbout: ["Currículo", "Carreira", "Empregabilidade"],
   };

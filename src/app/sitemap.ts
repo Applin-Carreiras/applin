@@ -16,7 +16,7 @@ import {
 import { isNoindexSlug } from "@/lib/seo/noindex";
 import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
 import { FALLBACK_INDICATORS } from "@/lib/editorial/indicators";
-import { EDITORIAL_SECTIONS, getEditorialSectionPath } from "@/lib/editorial/taxonomy";
+import { EDITORIAL_SECTIONS, getEditorialSectionBySlug, getEditorialSectionPath } from "@/lib/editorial/taxonomy";
 import { listWebStoriesFromDynamo } from "@/lib/db/dynamoWebStories";
 import { fetchCdnWebStoriesIndex } from "@/lib/editorial/cdnStore";
 
@@ -207,8 +207,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     for (const item of remoteItems) {
       if (!item.slug || isNoindexSlug(item.slug)) continue;
-      const path = item.type === "news" ? `/noticias/${item.slug}` : `/blog/${item.slug}`;
-      const url = `${siteUrl}${path}`;
+      const url = `${siteUrl}${getBlogPostUrl({
+        locale: "pt-BR",
+        slug: item.slug,
+        type: item.type === "news" ? "news" : undefined,
+        section: getEditorialSectionBySlug(item.publishedSection || item.section || ""),
+        publishedSection: getEditorialSectionBySlug(item.publishedSection || ""),
+      })}`;
 
       if (seenUrls.has(url)) continue;
       seenUrls.add(url);

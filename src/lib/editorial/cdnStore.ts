@@ -27,6 +27,7 @@ export interface EditorialCdnIndexEntry {
   type: "article" | "guide" | "news";
   status: "published";
   section?: EditorialSection;
+  publishedSection?: EditorialSection;
   cluster: string;
   category: string;
   title: string;
@@ -71,6 +72,7 @@ export interface EditorialCdnArticlePayload {
   status: string;
   type?: string;
   section?: EditorialSection;
+  publishedSection?: EditorialSection;
   category?: string;
   cluster?: string;
   description?: string;
