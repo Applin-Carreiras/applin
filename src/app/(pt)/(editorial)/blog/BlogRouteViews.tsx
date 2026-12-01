@@ -19,6 +19,7 @@ import {
   getBlogHubPath,
   getBlogOpenGraphLocale,
   getBlogStaticParams,
+  getBlogPostUrl,
   RSS_FEED_ALTERNATE_TYPES,
 } from "@/lib/seo/blog";
 
@@ -97,10 +98,12 @@ export async function BlogArticleRoute({
   locale,
   slug,
   expectedType = "blog",
+  requestedSection,
 }: {
   locale: BlogLocale;
   slug: BlogPostSlug;
   expectedType?: "blog" | "news";
+  requestedSection?: string;
 }) {
   const commentsPromise = isCommentsFeatureEnabled()
     ? fetchApprovedArticleComments(slug)
@@ -120,7 +123,16 @@ export async function BlogArticleRoute({
     permanentRedirect(`/blog/${slug}`);
   }
   if (expectedType === "blog" && isNewsPost) {
-    permanentRedirect(`/noticias/${slug}`);
+    permanentRedirect(getBlogPostUrl(resolved.post));
+  }
+  if (expectedType === "news" && isNewsPost) {
+    const canonicalUrl = getBlogPostUrl(resolved.post);
+    const expectedPath = requestedSection
+      ? `/noticias/${requestedSection}/${slug}`
+      : `/noticias/${slug}`;
+    if (canonicalUrl !== expectedPath) {
+      permanentRedirect(canonicalUrl);
+    }
   }
 
   const applinLeVideo = getApplinLeVideo(slug);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Search, ChevronRight, User, Headphones } from "lucide-react";
@@ -60,6 +60,10 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [isSubnavFloating, setIsSubnavFloating] = useState(false);
+  const [isSubnavVisible, setIsSubnavVisible] = useState(true);
+  const lastScrollY = useRef(0);
+  const accumulatedScrollUp = useRef(0);
   const user = useCurrentUser();
   const { t } = useSafeTranslation();
   const pathname = usePathname();
@@ -90,6 +94,43 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
       document.body.style.overflow = "";
     };
   }, [drawerOpen]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const currentScrollY = Math.max(window.scrollY, 0);
+      const scrollDelta = currentScrollY - lastScrollY.current;
+
+      if (currentScrollY <= 80) {
+        setIsSubnavFloating(false);
+        setIsSubnavVisible(true);
+        accumulatedScrollUp.current = 0;
+      } else if (scrollDelta > 0) {
+        accumulatedScrollUp.current = 0;
+        setIsSubnavFloating(true);
+        setIsSubnavVisible(false);
+      } else if (scrollDelta < 0) {
+        accumulatedScrollUp.current += Math.abs(scrollDelta);
+        setIsSubnavFloating(true);
+        if (accumulatedScrollUp.current >= 16) {
+          setIsSubnavVisible(true);
+        }
+      }
+
+      lastScrollY.current = currentScrollY;
+    };
+
+    lastScrollY.current = window.scrollY;
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.editorialNavState = !isSubnavFloating
+      ? "top"
+      : isSubnavVisible
+        ? "floating"
+        : "hidden";
+  }, [isSubnavFloating, isSubnavVisible]);
 
   return (
     <>
@@ -167,7 +208,15 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
       </header>
 
       {/* ─── Sub-barra Editorial Centralizada (Rola com a página para dar espaço à leitura) ─── */}
-      <div className="border-t border-white/10 bg-[#061526]">
+      <div
+        className={`border-t border-white/10 bg-[#061526] transition-transform duration-200 ease-out ${
+          isSubnavFloating
+            ? `fixed inset-x-0 top-16 z-40 shadow-md ${isSubnavVisible ? "translate-y-0" : "-translate-y-full pointer-events-none"}`
+            : "relative translate-y-0"
+        }`}
+        aria-hidden={isSubnavFloating && !isSubnavVisible}
+        inert={isSubnavFloating && !isSubnavVisible ? true : undefined}
+      >
         <nav
           aria-label="Navegação principal"
           className="mx-auto flex max-w-7xl items-center md:justify-center gap-1 overflow-x-auto px-4 sm:px-6 lg:px-8 no-scrollbar"

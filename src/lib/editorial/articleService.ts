@@ -61,6 +61,7 @@ export interface RemoteArticleListItem {
   status: string;
   type?: string;
   section?: string;
+  publishedSection?: string;
   cluster: string;
   category: string;
   slug: string;
@@ -126,6 +127,7 @@ export async function fetchRemoteArticlesList(options?: {
             status: item.status,
             type: item.type,
             section: item.section,
+            publishedSection: item.publishedSection,
             cluster: item.cluster,
             category: item.category ?? "Carreira & Nichos",
             slug: item.slug,
@@ -169,6 +171,7 @@ export async function fetchRemoteArticlesList(options?: {
             status: item.status,
             type: item.type,
             section: item.section,
+            publishedSection: item.publishedSection,
             cluster: item.cluster,
             category: item.category ?? "Carreira & Nichos",
             slug: item.slug,
@@ -247,7 +250,10 @@ export function mapRemoteListItemToBlogPost(
     new Date().toISOString();
 
   const rawCluster = item.cluster ? item.cluster.trim().toLowerCase() : undefined;
-  const cluster = (rawCluster as BlogCluster) || localFallback?.cluster || "carreira";
+  const cluster = rawCluster || localFallback?.cluster;
+  if (!cluster) {
+    throw new Error(`Artigo remoto '${item.slug}' sem cluster editorial válido.`);
+  }
 
   return {
     articleId: (localFallback?.articleId || item.slug) as BlogPost["articleId"],
@@ -261,7 +267,7 @@ export function mapRemoteListItemToBlogPost(
     excerpt:
       item.excerpt || localFallback?.excerpt || item.description || item.title,
     category: item.category || localFallback?.category || "Carreira & Nichos",
-    cluster,
+    cluster: cluster as BlogCluster,
     searchIntent: localFallback?.searchIntent || "informational",
     primaryQuestion: localFallback?.primaryQuestion || item.title,
     locale: "pt-BR",
@@ -419,6 +425,7 @@ interface RemoteArticlePayload {
   status?: string;
   type?: string;
   section?: string;
+  publishedSection?: string;
   category?: string;
   cluster?: string;
   description?: string;
@@ -466,6 +473,7 @@ export const fetchRemoteArticleData = cache(
           status: cdnArticle.status,
           type: cdnArticle.type ?? "article",
           section: cdnArticle.section,
+          publishedSection: cdnArticle.publishedSection,
           category: cdnArticle.category ?? "Carreira & Nichos",
           cluster: cdnArticle.cluster,
           description: cdnArticle.description,
@@ -611,11 +619,19 @@ function mapRemotePayloadToBlogPost(
   const type = (meta.type || remote.type || localFallback?.type || "article") as BlogContentType;
   const category = meta.category || remote.category || localFallback?.category || "Carreira & Nichos";
   const remoteSection = meta.section || remote.section;
+  const remotePublishedSection = meta.publishedSection || remote.publishedSection;
   const section =
     (remoteSection ? getEditorialSectionBySlug(remoteSection) : undefined) ??
     localFallback?.section ??
     getEditorialSectionBySlug(slug);
-  const cluster = (meta.cluster || remote.cluster || localFallback?.cluster || "carreira") as BlogCluster;
+  const publishedSection =
+    (remotePublishedSection ? getEditorialSectionBySlug(remotePublishedSection) : undefined) ??
+    localFallback?.publishedSection ??
+    section;
+  const cluster = meta.cluster || remote.cluster || localFallback?.cluster;
+  if (!cluster) {
+    throw new Error(`Artigo remoto '${slug}' sem cluster editorial válido.`);
+  }
   const description = meta.description || remote.description || localFallback?.description || title;
   const excerpt = meta.excerpt || remote.excerpt || localFallback?.excerpt || description;
   const heroAnswer = meta.heroAnswer || remote.heroAnswer || localFallback?.heroAnswer || description;
@@ -656,7 +672,8 @@ function mapRemotePayloadToBlogPost(
     excerpt,
     category,
     section,
-    cluster,
+    publishedSection,
+    cluster: cluster as BlogCluster,
     searchIntent,
     primaryQuestion,
     locale,

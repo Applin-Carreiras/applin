@@ -115,6 +115,7 @@ export interface DynamoArticleRecord {
   status: string;
   type?: string;
   section?: string;
+  publishedSection?: string;
   title: string;
   seoTitle?: string;
   description?: string;

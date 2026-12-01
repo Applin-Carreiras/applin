@@ -407,6 +407,16 @@ export function buildBlogPostingStructuredData(
   const authorEntity = resolveAuthorEntity(post.authorName);
   const authorUrl = `${SITE_URL}${getBlogAuthorUrl(authorEntity.name)}`;
   const authorId = `${authorUrl}#author`;
+  const newsPublishedAt = isNews ? post.publishedAt : undefined;
+  const newsEditorialModifiedAt = isNews
+    ? post.editorialUpdatedAt ?? post.publishedAt ?? post.updatedAt
+    : undefined;
+  const newsDateModified =
+    newsPublishedAt &&
+    newsEditorialModifiedAt &&
+    Date.parse(newsEditorialModifiedAt) < Date.parse(newsPublishedAt)
+      ? newsPublishedAt
+      : newsEditorialModifiedAt;
 
   const articleNode: Record<string, unknown> = {
     "@type": isNews ? "NewsArticle" : "BlogPosting",
@@ -416,10 +426,7 @@ export function buildBlogPostingStructuredData(
     ...(post.status === "published"
       ? { datePublished: isNews ? post.publishedAt : post.publishedAt ?? post.updatedAt }
       : {}),
-    dateModified:
-      isNews
-        ? post.editorialUpdatedAt ?? post.publishedAt ?? post.updatedAt
-        : post.updatedAt,
+    dateModified: isNews ? newsDateModified : post.updatedAt,
     inLanguage: post.locale,
     mainEntityOfPage: {
       "@id": webPageId,

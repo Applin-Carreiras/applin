@@ -8,6 +8,7 @@ import {
 } from "@/app/(pt)/(editorial)/blog/BlogRouteViews";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import { buildBlogArticleMetadata } from "@/lib/seo/blog";
+import { getBlogPostUrl } from "@/lib/seo/blog";
 import { PRUNED_ARTICLE_SLUGS } from "@/proxy";
 
 describe("modelo dual editorial /noticias e /blog sem loops", () => {
@@ -35,23 +36,26 @@ describe("modelo dual editorial /noticias e /blog sem loops", () => {
     expect(reverseRedirect).toBeUndefined();
   });
 
-  it("garante que artigos do tipo news geram canonical para /noticias/${slug}", async () => {
+  it("garante que artigos do tipo news geram canonical por editoria", async () => {
     if (newsPosts.length > 0) {
-      for (const post of newsPosts) {
-        const metadata = await buildBlogArticleRouteMetadata("pt-BR", post.slug);
-        expect(metadata.alternates?.canonical).toBe(`https://applin.com.br/noticias/${post.slug}`);
-      }
+      await Promise.all(
+        newsPosts.map(async (post) => {
+          const metadata = await buildBlogArticleRouteMetadata("pt-BR", post.slug);
+          expect(metadata.alternates?.canonical).toBe(`https://applin.com.br${getBlogPostUrl(post)}`);
+        }),
+      );
     } else {
       const sampleNewsPost = { ...publishedPosts[0], type: "news" as const };
       const meta = buildBlogArticleMetadata(sampleNewsPost);
-      expect(meta.alternates?.canonical).toBe(`https://applin.com.br/noticias/${sampleNewsPost.slug}`);
+      expect(meta.alternates?.canonical).toBe(`https://applin.com.br${getBlogPostUrl(sampleNewsPost)}`);
     }
-  });
+  }, 15000);
 
-  it("garante que BlogArticleRoute renderiza artigos de notícia com expectedType='news' sem redirect", async () => {
+  it("redireciona a rota histórica de notícias para a URL canônica por editoria", async () => {
     for (const post of newsPosts) {
-      const element = await BlogArticleRoute({ locale: "pt-BR", slug: post.slug, expectedType: "news" });
-      expect(element).toBeDefined();
+      await expect(
+        BlogArticleRoute({ locale: "pt-BR", slug: post.slug, expectedType: "news" }),
+      ).rejects.toMatchObject({ digest: expect.stringContaining(getBlogPostUrl(post)) });
     }
   });
 
@@ -69,10 +73,10 @@ describe("modelo dual editorial /noticias e /blog sem loops", () => {
     }
   });
 
-  it("assegura que artigos não-news apontam canonical para /blog/${slug} e news para /noticias/${slug}", () => {
+  it("assegura que artigos não-news apontam para /blog e news para a rota por editoria", () => {
     for (const post of publishedPosts) {
       const meta = buildBlogArticleMetadata(post);
-      const expectedPath = post.type === "news" ? `/noticias/${post.slug}` : `/blog/${post.slug}`;
+      const expectedPath = getBlogPostUrl(post);
       expect(meta.alternates?.canonical).toBe(`https://applin.com.br${expectedPath}`);
     }
   });

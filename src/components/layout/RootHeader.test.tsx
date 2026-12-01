@@ -75,5 +75,12 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
   it("marks only the primary section on a news article", () => {
     expect(isEditorialNavItemActive("/noticias", "/noticias/novo-caged-2026", "mercado-e-dados")).toBe(false);
     expect(isEditorialNavItemActive("/mercado-e-dados", "/noticias/novo-caged-2026", "mercado-e-dados")).toBe(true);
+    expect(
+      isEditorialNavItemActive(
+        "/direitos-e-dinheiro",
+        "/noticias/direitos-e-dinheiro/distribuidoras-energia-oferecem-descontos-dividas-13-salario-2026",
+        "direitos-e-dinheiro",
+      ),
+    ).toBe(true);
   });
 });

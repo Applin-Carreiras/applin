@@ -57,4 +57,11 @@ describe("Edge Proxy - HTTP 410 Gone Pruning (Next.js 16)", () => {
       expect(res.headers.get("x-middleware-next")).toBe("1");
     }
   });
+
+  it("retorna HTTP 410 Gone para slugs podadas no padrão /noticias/<editoria>/<slug>", () => {
+    const firstPruned = Array.from(PRUNED_ARTICLE_SLUGS)[0];
+    const req = new NextRequest(`https://applin.com.br/noticias/carreira/${firstPruned}`);
+    const res = proxy(req);
+    expect(res.status).toBe(410);
+  });
 });
