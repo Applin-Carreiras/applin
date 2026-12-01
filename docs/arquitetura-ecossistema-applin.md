@@ -1,137 +1,301 @@
-# Arquitetura Técnica do Ecossistema Applin (`applin`, `applin-editorial`, `applin-dados`)
+# Arquitetura do Ecossistema Applin
 
-> **Escopo:** Documentação de referência da arquitetura distribuída do portal **Applin** (`https://applin.com.br`), cobrindo a separação entre **produção de dados**, **esteira editorial**, **barramento S3 + Cloudflare CDN**, **persistência transacional no DynamoDB**, **renderização Next.js 16 na Vercel** e **auditoria de gargalos e oportunidades de automação**.
+> Documento-mãe arquitetural do portal Applin (https://applin.com.br).
+> Descreve os limites entre os repositórios, contratos de integração, fluxos
+> de dados/publicação e decisões que devem permanecer estáveis.
+>
+> Estado documentado: 30 de novembro de 2026. Comandos, secrets e
+> troubleshooting permanecem nos AGENTS.md, READMEs, skills e workflows de
+> cada repositório.
 
----
+## 1. Visão arquitetural
 
-## 1. Visão Geral & Topologia Multi-Repo
+O Applin é uma plataforma editorial e de dados distribuída em três
+repositórios, separando produção, publicação e leitura:
 
-O ecossistema Applin opera em um modelo **CQRS pragmático** (*Command Query Responsibility Segregation*) distribuído em **3 repositórios** e **3 provedores de nuvem**:
-
-| Repositório | Runtime Principal | Papel na Arquitetura | Nuvem / Destino |
+| Repositório | Responsabilidade | Runtime | Saídas |
 | :--- | :--- | :--- | :--- |
-| **`applin-dados`** | Python 3 + BigQuery / APIs públicas | Coleta, normalização (Medallion) e geração de séries Gold e gráficos PNG | AWS S3 (`/dados/*`) |
-| **`applin-editorial`** | Node.js 20 + AWS SDK + `sharp` | Validação editorial, mídia, Web Stories AMP, publicação e reindexação | AWS DynamoDB + AWS S3 + Vercel + IndexNow |
-| **`applin`** | Next.js 16 (App Router) + React 19 | Motor de renderização SSR/ISR, SEO semântico, Edge `proxy.ts` e BFF autenticado | Vercel (lendo `cdn.applin.com.br` + DynamoDB) |
+| applin-dados | Coleta, normalização, curadoria e Gold | Python 3.12, APIs e BigQuery | s3://<bucket>/dados/* e triggers |
+| applin-editorial | Validação, mídia, publicação, feeds, Stories, podcast e CDN | Node.js, AWS SDK, sharp, Actions | DynamoDB, S3/CDN, revalidação e indexação |
+| applin | Portal, renderização, SEO, ferramentas, autenticação e BFF | Next.js 16, React 19, Vercel | HTML/AMP, APIs e páginas ISR |
 
-![Topologia do Ecossistema Applin](./assets/01-topologia-ecossistema-applin.png)
+~~~mermaid
+flowchart LR
+  D[applin-dados\nBronze → Silver → Gold] -->|dados/* + triggers| S3[(AWS S3)]
+  E[applin-editorial\nInbox → publicação] -->|projeções| S3
+  E --> DB[(DynamoDB)]
+  S3 --> CF[Cloudflare Worker\ncdn.applin.com.br]
+  DB --> APP[applin\nNext.js / Vercel]
+  CF --> APP
+  E -->|IndexNow / GSC| I[Buscadores]
+~~~
 
-### Princípio Central
-* **Escrita e processamento pesado** ficam isolados na retaguarda (`applin-dados` e `applin-editorial`).
-* **Leitura pública** no portal (`applin`) consome prioritariamente objetos pré-processados na borda via **`https://cdn.applin.com.br`** (S3 + Cloudflare Worker), usando o **DynamoDB** como fonte transacional, auditoria de revisões e fallback de leitura.
-* **Resultado operacional:** publicar uma notícia, guia, Web Story, episódio de podcast ou indicador econômico **não exige rebuild nem deploy de código** no Next.js.
+### Princípios
 
----
+- Produção e processamento pesado ficam fora do frontend.
+- O frontend lê projeções públicas; não publica artigos nem edita Gold.
+- Conteúdo publicado não depende de rebuild do Next.js.
+- Contratos compartilhados são APIs versionadas.
+- Dados analíticos e decisão editorial são etapas diferentes.
+- Prefixos de trabalho, revisão e gatilho são privados na borda.
 
-## 2. A Mecânica do Amazon S3 como Pilar de Entrega
+## 2. Responsabilidade por repositório
 
-O bucket S3 **`gb-core-blog-images-public-prod-genildoburgos`** (`us-east-2`) não funciona apenas como "pasta de imagens". Ele atua como **barramento público de estado materializado** (*materialized view* em object storage) para quase todas as superfícies do portal.
+### applin-dados
 
-![Mecânica Interna do S3 e Borda Cloudflare](./assets/02-mecanica-s3-cloudflare-cache.png)
+É o produto de dados do ecossistema:
 
-### 2.1. Anatomia de Prefixos no Bucket S3
+~~~text
+fontes públicas / BigQuery
+  → 02_dados_brutos (Bronze)
+  → 03_dados_tratados (Silver)
+  → 04_gold_api (Gold)
+  → S3 /dados/
+  → revalidação ISR + editorial/triggers/
+~~~
 
-| Prefixo S3 | Conteúdo | Produtor | Consumidor no `applin` |
+Coleta CAGED, IBGE/PNAD, BCB, Google Trends, Querido Diário, RSS e vagas;
+preserva dados crus; normaliza séries por código IBGE; aplica frescor e
+triagem; gera JSONs, catálogos e gráficos; publica exclusivamente a Gold em
+/dados/; e emite triggers para estudos frescos.
+
+O repositório não define URL canônica, rota pública ou data de publicação.
+Essas decisões pertencem ao applin-editorial.
+
+### applin-editorial
+
+É a esteira editorial e proprietária da borda CDN. Cria, valida, salva e
+publica artigos/notícias; processa inboxes; mantém revisões e estado no
+DynamoDB; processa mídia; materializa payloads e índices; sincroniza feeds,
+Web Stories e podcast; mantém o Worker; e dispara revalidação, IndexNow e GSC.
+
+| Workflow | Frequência | Função |
+| :--- | :--- | :--- |
+| editorial-ci.yml | push/PR | typecheck e testes |
+| process-inbox.yml | a cada 2 horas | artigos, Web Stories e podcast |
+| sync-editorial-feeds.yml | duas vezes ao dia | indicadores, vídeos e mais lidos |
+
+### applin
+
+É a camada pública: renderiza conteúdo e ferramentas; converte AST em HTML;
+agrega CDN, dados e estado transacional; fornece autenticação, perfil,
+salvos, comentários e leads; executa SEO, sitemaps, RSS, AMP e redirects; e
+usa ISR e fallback local para resiliência.
+
+O frontend não deve conter publicação manual, migração SQL editorial ou JSON
+de conteúdo mantido à mão.
+
+## 3. Contratos e fontes de verdade
+
+O contrato canônico entre applin-editorial e applin é
+contracts/editorial-cdn.contract.json, mantido nos dois repositórios e
+validado por testes de conformidade. Alteração de prefixo, entidade ou enum
+exige atualização coordenada.
+
+| Domínio | Fonte de escrita | Projeção pública | Consumidor |
 | :--- | :--- | :--- | :--- |
-| `editorial/index.json` | Índice mestre de artigos e notícias publicados (`slug`, `cluster`, `contentHash`, `payloadPath`) | `applin-editorial` (`cdnStore.ts`) | `fetchCdnEditorialIndex()` em `src/lib/editorial/cdnStore.ts` |
-| `editorial/published/<slug>.<hash8>.json` | Payload completo e imutável (AST de blocos, metadados SEO, fontes, takeaways) | `applin-editorial` (`publishArticleToCdn`) | `fetchCdnArticleBySlug()` em `src/lib/editorial/cdnStore.ts` |
-| `editorial/inbox/`, `drafts/`, `revisions/` | Pautas autônomas de IA, rascunhos e snapshots históricos | Automação / `applin-editorial` | **Bloqueado na borda (`403`)** — uso exclusivo CLI/AWS SDK |
-| `web-stories/index.json` | Catálogo mestre de Google Web Stories publicados | `applin-editorial` (`web-stories-cdn-sync.mjs`) | `fetchCdnWebStoriesIndex()` em `src/lib/editorial/cdnStore.ts` |
-| `web-stories/published/<slug>.<hash8>.json` | Slides, `posterPortraitUrl`, `outlinkUrl` e metadados AMP | `applin-editorial` (`publishWebStoryToCdn`) | `src/app/web-stories/[slug]/route.ts` |
-| `dados/indicadores.json` | Séries econômicas e trabalhistas (BCB SGS, IBGE, Salário Mínimo, Selic, IPCA) | `applin-editorial` (`sync-indicators-cdn.mjs`) | `fetchWorkerIndicators()` em `src/lib/editorial/indicators.ts` |
-| `dados/videos.json` | Índice sincronizado de vídeos e Shorts do YouTube (`@ApplinCarreiras`) | `applin-editorial` (`sync-videos-cdn.mjs`) | `fetchLiveEditorialVideos()` em `src/lib/editorial/videos.ts` |
-| `dados/most-read.json` | Ranking de artigos mais lidos ("Em Alta") | `applin-editorial` (`sync-most-read.mjs`) | `fetchCdnMostRead()` em `src/lib/editorial/cdnStore.ts` |
-| `dados/<estudo>/latest.json` & `manifesto.json` | Camada Gold do `applin-dados` (CAGED 45+, PNAD, Google Trends, Querido Diário) | `applin-dados` (`publicar_s3.py`) | Pautas de Digital PR, notícias rápidas e automações |
-| `dados/charts/*.png` | Gráficos PNG gerados a partir das séries Gold | `applin-dados` (`publicar_s3.py`) | Incorporação visual em artigos e notícias |
-| `podcast/feed.xml` & `podcast/rss.xml` | Feed RSS proprietário do podcast *Applin Lê* | `applin-editorial` (`podcast-sync.mjs`) | `/podcasts`, Spotify, Amazon Music, Apple Podcasts |
-| `blog/*.webp` & `brand/*` | Capas 16:9 e 1:1 processadas com `sharp` e ativos visuais | `applin-editorial` (`editorial-upload-cover.mjs`) | `BlogArticleCover`, `WebStories` |
+| Artigos publicados | DynamoDB editorial | editorial/index.json + payload hash | applin |
+| Rascunhos/revisões | DynamoDB e S3 privado | nenhuma | CLI editorial |
+| Dados analíticos | Gold versionada | /dados/* | portal e automações |
+| Indicadores/vídeos/mais lidos | applin-editorial | /editorial/*.json | portal |
+| Triggers de notícia | manifesto e Gold | editorial/triggers/* privado | processador de inbox |
+| Web Stories | estado editorial + S3 | web-stories/index.json + payload | portal AMP |
+| Podcast | catálogo e arquivos S3 | RSS/XML + catálogo JSON | portal e plataformas |
+| Usuários/salvos/comentários | DynamoDB | APIs BFF | leitor autenticado |
 
-### 2.2. Por que *Content-Addressing* (`<slug>.<hash8>.json`) + Índice Leve Funciona Tão Bem
+## 4. Barramento S3 e contrato CDN
 
-O maior problema de servir JSONs em CDN é o **cache obsoleto (*stale cache*)**: se você sobrescreve `editorial/published/meu-artigo.json` no mesmo caminho, a borda pode continuar entregando a versão antiga até o TTL expirar.
+O bucket gb-core-blog-images-public-prod-genildoburgos, em us-east-2, é
+armazenamento de mídia e barramento de projeções. O domínio público é
+https://cdn.applin.com.br.
 
-O Applin resolve isso em `src/lib/editorial/cdnStore.ts` com duas peças acopladas:
+### Prefixos públicos
 
-1. **Payload imutável endereçado por conteúdo (`<slug>.<hash8>.json`):**
-   * `computeContentHash(payload)` calcula um hash SHA-256 truncado para 8 caracteres sobre o conteúdo normalizado.
-   * Qualquer alteração no texto, título ou bloco gera um **novo arquivo** no S3 (`meu-artigo.a1b2c3d4.json` → `meu-artigo.e5f60718.json`).
-   * Por ser imutável, esse objeto pode receber `Cache-Control: public, max-age=31536000, immutable` (1 ano) na AWS e na Cloudflare, e `revalidate: 31536000` no `fetch()` do Next.js.
+| Prefixo | Conteúdo | Produtor |
+| :--- | :--- | :--- |
+| editorial/index.json | índice de artigos/notícias publicados | editorial |
+| editorial/published/<slug>.<hash8>.json | payload editorial imutável | editorial |
+| editorial/indicators.json | indicadores econômicos/trabalhistas | editorial |
+| editorial/videos.json | vídeos e Shorts | editorial |
+| editorial/most-read.json | ranking “Em Alta” | editorial |
+| web-stories/index.json e published/* | catálogo e payloads AMP | editorial |
+| podcast/feed.xml, rss.xml, episodes.json | podcast Applin Lê | editorial |
+| dados/* | Gold, gráficos e vagas | dados |
+| blog/*, brand/* | mídia processada | editorial |
 
-2. **Ponteiro mutável leve (`index.json`) com trava otimista (`ETag`):**
-   * O arquivo `editorial/index.json` (e `web-stories/index.json`) guarda apenas os metadados de listagem e o `payloadPath` atual de cada slug.
-   * Ao atualizar o índice, `cdnStore.ts` faz:
-     1. `GET` do `index.json` atual capturando o `ETag` do objeto no S3;
-     2. *Upsert* da entrada do slug publicado no array `items`;
-     3. `PUT` condicional enviando `IfMatch: currentETag`;
-     4. *Retry* automático em caso de `PreconditionFailed` / `412` (se dois processos publicarem ao mesmo tempo).
-   * Esse padrão dá ao S3 um comportamento equivalente a um **commit atômico de índice** sem precisar de banco SQL.
+### Prefixos privados
 
----
+O Worker responde 403 e evita cache público para:
 
-## 3. A Ponte DynamoDB ↔ S3 ↔ Next.js
+~~~text
+editorial/inbox/       editorial/drafts/
+editorial/revisions/   editorial/triggers/
+web-stories/inbox/     web-stories/drafts/
+web-stories/revisions/ podcast/inbox/
+~~~
 
-O S3 **não substitui** o DynamoDB; os dois exercem papéis complementares dentro do mesmo fluxo:
+Payloads publicados usam slug.hash8.json: uma alteração cria novo objeto e
+evita cache obsoleto. O índice é o ponteiro mutável e é atualizado com ETag,
+If-Match e retry em 412 PreconditionFailed.
 
-### 3.1. O que vive no DynamoDB (`src/lib/db/dynamo.ts` e `dynamoWebStories.ts`)
-* **Ciclo de vida editorial e auditoria:** `ARTICLE#<slug>`, `REVISION#<slug>` (snapshots de revisão) e `WEB_STORY#<slug>` (rascunhos, arquivados e publicados).
-* **Interação e estado do leitor:**
-  * `COMMENT#<id>` — comentários UGC moderados (`fetchApprovedArticleComments` em `src/app/(pt)/(editorial)/blog/BlogRouteViews.tsx`);
-  * `USER#<userId>` e `SAVED#<slug>` — perfil e artigos salvos (`/api/user/profile`, `/api/user/saved`);
-  * Tokens OTP de 6 dígitos (`dynamoOtp.ts`) e Magic Links (`/api/auth/*`);
-  * Leads e eventos de funil (`/api/leads/*`);
-  * Fonte primária de escrita do ranking `most-read` antes da projeção em `dados/most-read.json`.
+## 5. Fluxo editorial ponta a ponta
 
-### 3.2. Fallback Automático em Tempo de Execução
-Em `src/lib/editorial/articleService.ts` e `src/app/web-stories/[slug]/route.ts`, a leitura segue uma cascata resiliente:
-1. **CDN S3 (`cdn.applin.com.br`)** — caminho padrão (`isCdnEditorialFirst()`);
-2. **DynamoDB** — acionado automaticamente se a CDN estiver indisponível ou `EDITORIAL_SOURCE=dynamo-first`;
-3. **`registry.generated.ts`** — snapshot local gerado em build-time (`npm run blog:sync`) como última linha de defesa offline.
+~~~mermaid
+sequenceDiagram
+  participant A as Editor/Automação
+  participant I as S3 Inbox
+  participant W as GitHub Actions
+  participant E as applin-editorial
+  participant D as DynamoDB
+  participant C as S3/CDN
+  participant V as Vercel
+  participant B as Buscadores
+  A->>I: grava payload privado
+  W->>I: lê inbox a cada 2h
+  W->>E: valida e processa
+  E->>D: estado e revisão
+  E->>C: payload hash + índice
+  E->>V: POST /api/revalidate
+  E->>B: IndexNow e sitemaps/GSC
+  V->>C: lê projeção publicada
+~~~
 
----
+O fluxo manual usa as CLIs editoriais; o autônomo usa os mesmos validadores e
+publicadores através de editorial/inbox/, web-stories/inbox/ e podcast/inbox/.
+Estados conceituais:
 
-## 4. Borda Cloudflare (`cdn.applin.com.br` / Worker `bold-glade-347d`)
+~~~text
+inbox → validated → draft → published
+                         ↘ revision/audit
+~~~
 
-O Cloudflare Worker fica na frente do bucket S3 (`gb-core-blog-images-public-prod-genildoburgos.s3.us-east-2.amazonaws.com`) com 5 responsabilidades claras:
+Falha de validação não promove o item. Falha de revalidação ou indexação deve
+ser observável e reexecutável sem duplicar a publicação.
 
-1. **Segurança na borda (`403 Forbidden` + `no-store`):** Bloqueia acesso público a prefixos internos antes mesmo de chegar ao S3.
-2. **Cache-busting automático para índices vivos:** Para `/editorial/index.json`, aplica `max-age=30, s-maxage=30, stale-while-revalidate=120` e rotaciona `?_cb=${Math.floor(Date.now() / 30000)}` na requisição à origem S3.
-3. **Cache intermediário para dados e feeds (`300s`):** `/dados/*.json` e feeds RSS (`/podcast/feed.xml`, `/podcast/rss.xml`) recebem TTL de 5 minutos.
-4. **Cache imutável (`1 ano`) + cabeçalhos de Core Web Vitals:** Injeta `Access-Control-Allow-Origin: *`, `Timing-Allow-Origin: *` e `X-Content-Type-Options: nosniff`.
-5. **Proteção contra cache negativo e suporte a crawlers:** Respostas `4xx/5xx` da origem recebem `Cache-Control: no-store` (`cacheTtlByStatus: { "400-599": 0 }`), e `/robots.txt` libera `User-agent: * / Allow: /` para indexação de imagens pelo `Googlebot-Image`.
+## 6. Dados: Medallion, curadoria e triggers
 
----
+- Bronze (02_dados_brutos/): cópia imutável da fonte e data de coleta.
+- Silver (03_dados_tratados/): normalização, código IBGE, registro_id e
+  controle temporal.
+- Gold (04_gold_api/): JSONs leves, manifesto, gráficos, catálogos e pacotes
+  para automação.
 
-## 5. O Motor Next.js (`applin` na Vercel)
+Os registros distinguem periodo_referencia, coletado_em,
+valido_para_noticia_ate e status_frescor: fresco_noticia_rapida,
+evergreen_digital_pr ou expirado_revalidar.
 
-Embora o **ISR On-Demand** seja o mecanismo que conecta a publicação no S3 à atualização imediata das páginas, o Next.js 16 (App Router) cumpre 5 papéis que um bucket S3 estático sozinho não entrega:
+RSS e Querido Diário passam por elegibilidade antes do score:
 
-![Fluxo Ponta a Ponta: Escrita -> S3/CDN -> Next.js ISR -> Reindex](./assets/03-fluxo-publicacao-isr-reindex.png)
+~~~text
+approved → Gold/catalogável
+review   → permanece para revisão
+rejected → não chega ao catálogo editorial
+~~~
 
-1. **ISR On-Demand (`POST /api/revalidate`):**
-   * Protegido por `REVALIDATION_SECRET`, purga tags semânticas (`blog-feed`, `news-feed`, `videos-feed`, `most-read`, `web-stories-feed`, `sitemap-news`) e rotas específicas (`/noticias/[slug]`, `/blog/[slug]`, `/web-stories/[slug]`, `/sitemap.xml`, `/news-sitemap.xml`, `/feed.xml`).
-   * Permite manter `revalidate: 86400` (24h) nas leituras em `cdnStore.ts` para economizar *Fluid Active CPU* na Vercel sem sacrificar frescor na publicação.
-2. **Server Components (AST → HTML Semântico):**
-   * Converte os blocos AST salvos no JSON do S3 em HTML completo no servidor, com largura de leitura editorial, tipografia (`Source Serif 4` / `Source Sans 3`) e zero bibliotecas pesadas no bundle do cliente.
-3. **SEO Semântico, Schema.org & Wikidata (`StructuredData.tsx`):**
-   * Gera JSON-LD estruturado por rota (`WebSite`, `WebPage`, `Organization` `Q142264642`, `BlogPosting`, `NewsArticle`, `Dataset`, `Comment` UGC e mapeamento ontológico via `wikidataTaxonomy.ts`) diretamente no HTML inicial para Googlebot, Bing e LLMs (GEO).
-4. **Agregação Multi-Fonte no Servidor:**
-   * Uma mesma rota agrega em paralelo o payload do artigo (S3/CDN), comentários aprovados (DynamoDB), vídeos/podcasts/indicadores (CDN) e ranking Em Alta.
-5. **Edge (`src/proxy.ts`), AMP & BFF no mesmo deploy:**
-   * `src/proxy.ts` devolve `410 Gone` imediato no Edge para `PRUNED_ARTICLE_SLUGS`.
-   * `/web-stories/[slug]` (`route.ts`) renderiza HTML AMP válido (`renderAmpStoryHtml`) com `s-maxage=86400`.
-   * `/api/auth/*`, `/api/user/*` e `/api/articles/[slug]/comments` operam como BFF autenticado integrado ao DynamoDB e Amazon SES.
+editorialSuggestion.section é apenas sugestão. Canonical, rota e data de
+publicação pertencem ao editorial. A curadoria preserva evidência, motivo e
+data original, evita duplicação e não revive itens fora da janela de frescor.
 
----
+Após a Gold, pos_publicacao_applin.py revalida tags de dados, identifica
+estudos frescos, grava editorial/triggers/<estudo_id>.json com no-store,
+evita repetir o mesmo período e atualiza triggers/index.json.
 
-## 6. Engenharia de Dados (`applin-dados`) & Esteira Editorial (`applin-editorial`)
+### Domínio de vagas
 
-### 6.1. `applin-dados` (Arquitetura Medallion)
-* **Bronze (`02_dados_brutos/`):** Extrações brutas imutáveis (Base dos Dados/BigQuery, SIDRA/IBGE, BCB SGS, Google Trends, Querido Diário).
-* **Silver (`03_dados_tratados/`):** Séries históricas normalizadas por `codigo_ibge` e chave idempotente `registro_id` (`<estudo_id>|<indicador>|<periodo_referencia>|<codigo_ibge>`).
-* **Gold (`04_gold_api/`):** JSONs enxutos (`latest.json`, `manifesto.json`, `noticias_rapidas_querido_diario.json`) e gráficos PNG (`charts/*.png`) com travas temporais anti-notícia-velha (`fresco_noticia_rapida`, `evergreen_digital_pr`, `expirado_revalidar`).
-* **Entrega:** `publicar_s3.py` envia toda a camada Gold para `s3://<bucket>/dados/` (`max-age=300` para JSONs e `86400` para PNGs).
+~~~text
+fontes de vagas
+  → Silver normalizada
+  → dados/vagas/index.json
+  → dados/vagas/vagas_ativas.json
+  → dados/vagas/cargos/<slug>.json
+~~~
 
-### 6.2. `applin-editorial` (Esteira de Escrita e Publicação)
-* **Scripts principais:** `blog:save`, `blog:upload-cover`, `blog:publish`, `news:*`, `editorial:process-inbox`, `story:generate`, `story:publish`, `podcast:sync`, `videos:sync`, `indicators:sync`, `seo:reindex`.
-* **Workflows ativos (`.github/workflows/`):** `editorial-ci.yml`, `sync-indicators.yml`, `sync-videos.yml`, `sync-most-read.yml`.
-* **Reindexação push:** Após publicar, `editorial-publish.mjs` e `seo-reindex.mjs` purgam o ISR na Vercel e notificam o **IndexNow** (`api.indexnow.org` para Bing, Yandex, Seznam e Naver). A descoberta pelo Google ocorre via atualização imediata dos sitemaps (`/sitemap.xml`, `/news-sitemap.xml`) e consultas/submissões ao GSC.
+O publicador remove cargos órfãos no S3 quando eles deixam de existir na Gold
+local, sem tocar nos demais prefixos de dados.
+
+## 7. Runtime do portal
+
+Para editorial publicado, a ordem operacional é:
+
+1. CDN pública, caminho normal de produção;
+2. DynamoDB como fallback ou quando configurado como fonte preferencial;
+3. registry.generated.ts, snapshot gerado para operação offline.
+
+O fallback não é uma segunda fonte de publicação. O Next.js cuida de Server
+Components, AST, ISR, /api/revalidate, JSON-LD, sitemaps, RSS, redirects,
+AMP, agregação server-side e APIs BFF autenticadas.
+
+### Taxonomia editorial oficial
+
+~~~text
+carreira
+mercado-e-dados
+oficios-e-curriculo
+maturidade-50
+negocios-e-mei
+direitos-e-dinheiro
+~~~
+
+Artigos novos carregam section. Mapeamentos legados são temporários e não
+devem criar uma segunda taxonomia pública.
+
+## 8. Persistência, identidade e segurança
+
+O DynamoDB mantém ARTICLE#<slug>, REVISION#<slug>, WEB_STORY#<slug>,
+USER#<userId>, SAVED#<slug>, tokens OTP/magic link, COMMENT#<id>, leads e
+dados intermediários de “Em Alta”.
+
+O portal usa OTP via SES, magic link e Google Identity Services. Comentários
+são moderados, persistidos e podem participar do JSON-LD e da revalidação.
+
+O Cloudflare Worker bloqueia prefixos internos com 403; usa TTL curto para
+índices/feeds e longo para payloads imutáveis; impede cache negativo de
+4xx/5xx; injeta CORS, Timing-Allow-Origin e nosniff; e restringe o acesso
+público às projeções previstas no contrato.
+
+Secrets de AWS, DynamoDB, revalidação, IndexNow e GSC ficam somente em CI/Vercel.
+
+## 9. Ambientes, descoberta e invariantes
+
+| Ambiente | Branch | Uso |
+| :--- | :--- | :--- |
+| Produção | main | applin.com.br |
+| Homologação | developer | dev.applin.com.br / web.applin.com.br |
+| Local | — | desenvolvimento e testes |
+
+Uma publicação válida deve atualizar o CDN, chamar /api/revalidate, purgar
+tags/rotas, notificar IndexNow e atualizar/submeter sitemaps quando aplicável.
+
+Regras normativas:
+
+1. applin não publica conteúdo nem altera a Gold.
+2. /editorial/* pertence ao editorial; /dados/*, aos dados.
+3. Inbox, drafts, revisions e triggers não são públicos.
+4. Payloads publicados são imutáveis e endereçados por hash.
+5. Índices usam controle otimista e podem ser reprocessados.
+6. Gold evidencia e sugere; editorial decide e publica.
+7. Publicação não exige rebuild.
+8. Mudança de contrato exige sincronização e testes entre repos.
+9. Dado fresco não pode gerar notícia velha ou duplicada.
+10. Arquivos gerados, como registry.generated.ts, não são editados à mão.
+
+## 10. Validação e evolução
+
+Validações mínimas:
+
+- testes do contrato CDN em applin e applin-editorial;
+- testes do Cloudflare Worker;
+- typecheck e testes da esteira editorial;
+- validação de links, redirects e SEO do portal;
+- testes de curadoria e vagas em applin-dados;
+- dry-run para operações manuais;
+- conferência de workflows, comandos e prefixos documentados.
+
+Toda mudança que atravesse repositórios deve registrar contrato afetado,
+produtor/consumidores, compatibilidade, migração/backfill e teste ponta a ponta.
+
+Detalhes operacionais ficam em:
+
+- applin/AGENTS.md e docs/configuracao-ambiente.md;
+- applin-editorial/AGENTS.md e .github/workflows/;
+- applin-dados/README.md e 00_arquitetura_e_schemas/.
