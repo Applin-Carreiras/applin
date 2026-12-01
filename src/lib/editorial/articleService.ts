@@ -61,6 +61,7 @@ export interface RemoteArticleListItem {
   status: string;
   type?: string;
   section?: string;
+  publishedSection?: string;
   cluster: string;
   category: string;
   slug: string;
@@ -126,6 +127,7 @@ export async function fetchRemoteArticlesList(options?: {
             status: item.status,
             type: item.type,
             section: item.section,
+            publishedSection: item.publishedSection,
             cluster: item.cluster,
             category: item.category ?? "Carreira & Nichos",
             slug: item.slug,
@@ -169,6 +171,7 @@ export async function fetchRemoteArticlesList(options?: {
             status: item.status,
             type: item.type,
             section: item.section,
+            publishedSection: item.publishedSection,
             cluster: item.cluster,
             category: item.category ?? "Carreira & Nichos",
             slug: item.slug,
@@ -419,6 +422,7 @@ interface RemoteArticlePayload {
   status?: string;
   type?: string;
   section?: string;
+  publishedSection?: string;
   category?: string;
   cluster?: string;
   description?: string;
@@ -466,6 +470,7 @@ export const fetchRemoteArticleData = cache(
           status: cdnArticle.status,
           type: cdnArticle.type ?? "article",
           section: cdnArticle.section,
+          publishedSection: cdnArticle.publishedSection,
           category: cdnArticle.category ?? "Carreira & Nichos",
           cluster: cdnArticle.cluster,
           description: cdnArticle.description,
@@ -611,10 +616,15 @@ function mapRemotePayloadToBlogPost(
   const type = (meta.type || remote.type || localFallback?.type || "article") as BlogContentType;
   const category = meta.category || remote.category || localFallback?.category || "Carreira & Nichos";
   const remoteSection = meta.section || remote.section;
+  const remotePublishedSection = meta.publishedSection || remote.publishedSection;
   const section =
     (remoteSection ? getEditorialSectionBySlug(remoteSection) : undefined) ??
     localFallback?.section ??
     getEditorialSectionBySlug(slug);
+  const publishedSection =
+    (remotePublishedSection ? getEditorialSectionBySlug(remotePublishedSection) : undefined) ??
+    localFallback?.publishedSection ??
+    section;
   const cluster = (meta.cluster || remote.cluster || localFallback?.cluster || "carreira") as BlogCluster;
   const description = meta.description || remote.description || localFallback?.description || title;
   const excerpt = meta.excerpt || remote.excerpt || localFallback?.excerpt || description;
@@ -656,6 +666,7 @@ function mapRemotePayloadToBlogPost(
     excerpt,
     category,
     section,
+    publishedSection,
     cluster,
     searchIntent,
     primaryQuestion,

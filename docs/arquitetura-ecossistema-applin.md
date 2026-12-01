@@ -135,35 +135,3 @@ Embora o **ISR On-Demand** seja o mecanismo que conecta a publicação no S3 à 
 * **Scripts principais:** `blog:save`, `blog:upload-cover`, `blog:publish`, `news:*`, `editorial:process-inbox`, `story:generate`, `story:publish`, `podcast:sync`, `videos:sync`, `indicators:sync`, `seo:reindex`.
 * **Workflows ativos (`.github/workflows/`):** `editorial-ci.yml`, `sync-indicators.yml`, `sync-videos.yml`, `sync-most-read.yml`.
 * **Reindexação push:** Após publicar, `editorial-publish.mjs` e `seo-reindex.mjs` purgam o ISR na Vercel e notificam o **IndexNow** (`api.indexnow.org` para Bing, Yandex, Seznam e Naver). A descoberta pelo Google ocorre via atualização imediata dos sitemaps (`/sitemap.xml`, `/news-sitemap.xml`) e consultas/submissões ao GSC.
-
----
-
-## 7. Auditoria Técnica: Gargalos Reais & Oportunidades de Automação
-
-Sem falsos positivos — abaixo estão os pontos reais de atrito, acoplamento e oportunidade de melhoria identificados diretamente nos 3 repositórios:
-
-![Matriz de Cache e Pontos de Atenção](./assets/04-matriz-gargalos-ttl.png)
-
-### 7.1. Desacoplamento entre `applin-dados` e o Next.js / `applin-editorial`
-* **O que acontece hoje:** O workflow `pipeline_applin.yml` no `applin-dados` roda `publicar_s3.py` e atualiza `/dados/*` no S3, mas **não dispara** `POST /api/revalidate` na Vercel nem cria pauta automática em `editorial/inbox/`.
-* **Impacto:** Como os JSONs no Next.js usam `revalidate: 86400` (ou `1800` em vídeos), páginas que consumam séries do `applin-dados` podem demorar até o próximo ciclo de revalidação para refletir atualizações, e a transformação de gatilhos `fresco_noticia_rapida` em notícias ainda depende de acionamento externo.
-* **Automação recomendada:** Adicionar ao final do `pipeline_applin.yml` (ou em um webhook pós-`publicar_s3.py`) uma etapa condicional que:
-  1. Dispare `POST /api/revalidate` para as tags afetadas;
-  2. Quando `manifesto.json` acusar `status_frescor === "fresco_noticia_rapida"`, notifique ou gere rascunho em `editorial/inbox/`.
-
-### 7.2. Duplicação de Contratos e Clientes entre `applin` e `applin-editorial`
-* **O que acontece hoje:** Ambos os repositórios mantêm cópias separadas de `src/lib/editorial/cdnStore.ts`, `src/lib/aws/s3.ts` e `src/lib/db/dynamo.ts` (com risco de divergência silenciosa quando um dos lados evolui primeiro).
-* **Impacto:** Qualquer mudança de schema no payload S3 (ex.: novo campo obrigatório em `EditorialCdnIndexEntry` ou `WebStoryCdnIndexEntry`) exige espelhamento manual entre os dois repositórios.
-* **Automação recomendada:** Definir um contrato versionado (`schemaVersion` + JSON Schema validado no CI dos dois repositórios) ou extrair o núcleo compartilhado (`cdnStore` + `s3` + tipos AST) para um pacote interno compartilhado.
-
-### 7.3. Ingestão Autônoma de `editorial/inbox/` Ainda Depende de Disparo CLI
-* **O que acontece hoje:** O script `npm run editorial:process-inbox` (`editorial-cdn-sync.mjs --process-inbox`) já valida AST, bloqueia clichês de IA (`BANNED_AI_PATTERNS`), projeta no S3 e limpa o inbox, mas ainda não possui um workflow agendado no `.github/workflows/` do `applin-editorial` (ao contrário de `sync-indicators`, `sync-videos` e `sync-most-read`).
-* **Automação recomendada:** Criar `.github/workflows/process-inbox.yml` com `schedule` (ex.: a cada 15–30 min) + `workflow_dispatch` para tornar o pipeline `IA/Automação -> S3 inbox -> Publicação -> Vercel ISR -> IndexNow` 100% autônomo.
-
-### 7.4. Ambiente Único de Bucket S3 (`prod` vs `dev`) e Acúmulo de Versões `<hash8>.json`
-* **O que acontece hoje:**
-  * `applin` (`main` e `developer`) e os scripts apontam para o mesmo bucket S3 de produção (`gb-core-blog-images-public-prod-genildoburgos`). Testes de escrita em `developer` podem afetar índices ou arquivos públicos se não usarem `--dry-run`.
-  * A cada edição de artigo ou Web Story, um novo `<slug>.<hash8>.json` é criado no S3 sem rotina automática de limpeza (*garbage collection*) dos hashes antigos que não são mais referenciados em `index.json`.
-* **Automação recomendada:**
-  * Usar prefixo isolado ou bucket de staging para `developer` quando houver testes de escrita;
-  * Adicionar uma política de ciclo de vida no S3 ou um passo periódico de GC em `editorial-cdn-sync.mjs` preservando apenas o hash ativo e os últimos *N* snapshots (já que o histórico completo vive em `REVISION#` no DynamoDB).

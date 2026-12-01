@@ -43,6 +43,17 @@ describe("blog editorial integrity", () => {
       ),
     ).toBeUndefined();
   });
+  it("resolves news URLs by the stable published section", () => {
+    expect(
+      getBlogPostUrl({
+        locale: "pt-BR",
+        slug: "novo-caged",
+        type: "news",
+        section: "mercado-e-dados",
+        publishedSection: "mercado-e-dados",
+      }),
+    ).toBe("/noticias/mercado-e-dados/novo-caged");
+  });
   it("has exactly five hubs and no article without a hub", () => {
     expect(BLOG_HUBS).toHaveLength(5);
     const ids = new Set(BLOG_HUBS.map((hub) => hub.id));

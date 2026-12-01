@@ -100,7 +100,7 @@ export function getEditorialSectionForPost(
 }
 
 export function getEditorialSectionBySlug(slug: string): EditorialSection | undefined {
-  return LEGACY_SECTION_BY_SLUG[slug];
+  return EDITORIAL_SECTION_BY_SLUG[slug as EditorialSection]?.slug ?? LEGACY_SECTION_BY_SLUG[slug];
 }
 
 export function getEditorialSectionFromPath(pathname: string): EditorialSection | undefined {

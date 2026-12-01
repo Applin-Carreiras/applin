@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { fetchRemoteArticlesList } from "@/lib/editorial/articleService";
-import { getPublishedBlogPosts } from "@/lib/seo/blog";
+import { getBlogPostUrl, getPublishedBlogPosts } from "@/lib/seo/blog";
 import { isNoindexSlug } from "@/lib/seo/noindex";
 
 export const revalidate = 3600;
@@ -24,6 +24,7 @@ interface NewsSitemapEntry {
   title: string;
   publishedAt: string;
   images: string[];
+  url: string;
 }
 
 function collectEntryImages(
@@ -79,6 +80,7 @@ export async function GET(): Promise<NextResponse> {
         title: art.title,
         publishedAt: new Date(pubMs).toISOString(),
         images: collectEntryImages(art.media, art.inlineImages),
+        url: `${SITE_URL}/noticias/${art.publishedSection || art.section || ""}/${art.slug}`.replace("/noticias//", "/noticias/"),
       });
     }
   } catch (err) {
@@ -100,6 +102,7 @@ export async function GET(): Promise<NextResponse> {
       title: post.title,
       publishedAt: new Date(pubMs).toISOString(),
       images: collectEntryImages(post.media),
+      url: `${SITE_URL}${getBlogPostUrl(post)}`,
     });
   }
 
@@ -114,7 +117,7 @@ export async function GET(): Promise<NextResponse> {
           )
           .join("\n");
         return `  <url>
-    <loc>${SITE_URL}/noticias/${escapeXml(entry.slug)}</loc>
+    <loc>${escapeXml(entry.url)}</loc>
     <news:news>
       <news:publication>
         <news:name>Applin Carreiras</news:name>

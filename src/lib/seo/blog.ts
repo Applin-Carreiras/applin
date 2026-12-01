@@ -14,6 +14,7 @@ import { normalizeAuthorSlug } from "@/lib/editorial/authors";
 import { isNoindexSlug } from "@/lib/seo/noindex";
 import {
   EDITORIAL_SECTION_BY_SLUG,
+  getEditorialSectionBySlug,
   getEditorialSectionPath,
   type EditorialSection,
 } from "@/lib/editorial/taxonomy";
@@ -43,6 +44,7 @@ export interface BlogPost {
   excerpt: string;
   category: string;
   section?: EditorialSection;
+  publishedSection?: EditorialSection;
   cluster: BlogCluster;
   searchIntent: BlogSearchIntent;
   primaryQuestion: string;
@@ -189,10 +191,12 @@ export function getBlogPostUrlByArticleId(
   return post ? getBlogPostUrl(post) : undefined;
 }
 export function getBlogPostUrl(
-  post: Pick<BlogPost, "locale" | "slug"> & Partial<Pick<BlogPost, "type">>,
+  post: Pick<BlogPost, "locale" | "slug"> &
+    Partial<Pick<BlogPost, "type" | "section" | "publishedSection">>,
 ): string {
   if (post.type === "news") {
-    return `/noticias/${post.slug}`;
+    const section = post.publishedSection ?? post.section ?? getEditorialSectionBySlug(post.slug);
+    return section ? `/noticias/${section}/${post.slug}` : `/noticias/${post.slug}`;
   }
   return `${getBlogHubPath(post.locale)}/${post.slug}`;
 }
@@ -208,10 +212,13 @@ export function normalizeInternalContentLink(
 ): string {
   if (!href || typeof href !== "string") return href;
   if (href.startsWith("/noticias/")) {
-    const slug = href.replace(/^\/noticias\//, "").split(/[?#]/)[0];
+    const pathAndQuery = href.replace(/^\/noticias\//, "");
+    const pathOnly = pathAndQuery.split(/[?#]/)[0];
+    const slug = pathOnly.split("/").at(-1) || "";
     const targetPost = posts.find((p) => p.locale === locale && p.slug === slug);
     if (targetPost?.type === "news") {
-      return href;
+      const suffix = href.slice(`/noticias/${pathOnly}`.length);
+      return `${getBlogPostUrl(targetPost)}${suffix}`;
     }
     const rest = href.slice(`/noticias/${slug}`.length);
     return `${getBlogHubPath(locale)}/${slug}${rest}`;
@@ -225,10 +232,13 @@ export function getBlogAuthorSlug(authorName: string): string {
 export function getBlogAuthorUrl(authorName: string): string {
   return `/autor/${getBlogAuthorSlug(authorName)}`;
 }
-export function getBlogBreadcrumb(post: Pick<BlogPost, "section">) {
-  if (!post.section) return { label: "Guias", href: "/" };
-  const section = EDITORIAL_SECTION_BY_SLUG[post.section];
-  return { label: section.label, href: getEditorialSectionPath(post.section) };
+export function getBlogBreadcrumb(
+  post: Pick<BlogPost, "section" | "slug"> & Partial<Pick<BlogPost, "publishedSection">>,
+) {
+  const resolvedSection = post.publishedSection ?? post.section ?? getEditorialSectionBySlug(post.slug);
+  if (!resolvedSection) return { label: "Guias", href: "/" };
+  const section = EDITORIAL_SECTION_BY_SLUG[resolvedSection];
+  return { label: section.label, href: getEditorialSectionPath(resolvedSection) };
 }
 export function getBlogAuthors(
   locale: BlogLocale = "pt-BR",
