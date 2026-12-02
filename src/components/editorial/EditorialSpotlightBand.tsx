@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { BlogRegistryPost } from "@/lib/editorial/registry";
 import { getBlogPostUrl } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
+import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 interface EditorialSpotlightBandProps {
   title?: string;
@@ -50,7 +51,7 @@ export default function EditorialSpotlightBand({
             </div>
           )}
           <span className="mt-3 block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-            {article.category || "Mercado & Dados"}
+            {getPostKicker(article) || "Mercado & Dados"}
           </span>
           <h3
             className={`mt-1 font-serif font-bold text-[#0A2540] dark:text-white group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug ${

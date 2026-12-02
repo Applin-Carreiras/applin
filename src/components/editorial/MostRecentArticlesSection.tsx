@@ -5,6 +5,7 @@ import { getBlogPostUrl, getPublishedBlogPosts } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 import { formatEditorialDate } from "@/lib/editorial/formatDate";
 import LoadMoreArticleList from "@/components/editorial/LoadMoreArticleList";
+import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 export function parseArticleDate(article: Pick<BlogPost, "publishedAt" | "updatedAt">): number {
   return Date.parse(article.publishedAt || article.updatedAt || "") || 0;
@@ -102,7 +103,7 @@ export default function MostRecentArticlesSection({
           {/* Informações e título do artigo (meio) */}
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
-              <span>{post.category}</span>
+              <span>{getPostKicker(post)}</span>
               {formattedDate && (
                 <>
                   <span aria-hidden="true" className="text-zinc-500 dark:text-zinc-400">·</span>

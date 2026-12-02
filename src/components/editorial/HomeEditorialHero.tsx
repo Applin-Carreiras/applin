@@ -5,6 +5,7 @@ import type { BlogRegistryPost } from "@/lib/editorial/registry";
 import { getBlogPostUrl } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 import { formatEditorialDate } from "@/lib/editorial/formatDate";
+import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 interface HomeEditorialHeroProps {
   leadArticle: BlogRegistryPost;
@@ -81,7 +82,7 @@ export default function HomeEditorialHero({
             />
             <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
               <span className="inline-block rounded bg-[#BA2221] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white mb-2">
-                {leadArticle.category || "Destaque"}
+                {getPostKicker(leadArticle) || "Destaque"}
               </span>
               <h1 className="font-serif text-xl sm:text-2xl md:text-[28px] font-extrabold tracking-tight text-white leading-tight line-clamp-3">
                 {leadArticle.title}
@@ -151,10 +152,10 @@ export default function HomeEditorialHero({
                       <span className={itemDate === "Hoje" ? "font-bold text-[#BA2221]" : ""}>
                         {itemDate}
                       </span>
-                      {item.category && (
+                      {getPostKicker(item) && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="truncate">{item.category}</span>
+                          <span className="truncate">{getPostKicker(item)}</span>
                         </>
                       )}
                     </div>
@@ -216,7 +217,7 @@ export default function HomeEditorialHero({
                       )}
                       <div className="min-w-0 flex-1">
                         <span className="block text-[11px] font-bold uppercase tracking-wider text-[#BA2221] dark:text-red-400 mb-1 truncate">
-                          {art.category || "Carreira"}
+                          {getPostKicker(art) || "Carreira"}
                         </span>
                         <h3 className="font-sans text-sm font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug line-clamp-3">
                           {art.title}

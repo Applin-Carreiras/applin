@@ -5,6 +5,7 @@ import type { BlogRegistryPost } from "@/lib/editorial/registry";
 import { getBlogPostUrl } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 import { formatEditorialDate } from "@/lib/editorial/formatDate";
+import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 interface BlogFeaturedSpotlightProps {
   heroArticle: BlogRegistryPost;
@@ -139,9 +140,9 @@ export default function BlogFeaturedSpotlight({
                       <h4 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100 group-hover:underline leading-snug line-clamp-2">
                         {article.title}
                       </h4>
-                      {article.category && (
+                      {getPostKicker(article) && (
                         <span className="inline-block mt-1 text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                          {article.category}
+                          {getPostKicker(article)}
                         </span>
                       )}
                     </div>

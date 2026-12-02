@@ -4,6 +4,7 @@ import type { BlogCommercialTarget, BlogLocale, BlogPost, BlogPostSlug } from "@
 import { BLOG_LOCALE_HUB_LABELS, getBlogPostUrl, getRecommendedBlogPosts, getRelatedBlogPosts } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 import LoadMoreArticleList from "@/components/editorial/LoadMoreArticleList";
+import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 type RelatedBlogPostsProps =
   | {
@@ -71,7 +72,7 @@ export default function RelatedBlogPosts(props: RelatedBlogPostsProps) {
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
-            <span>{post.category}</span>
+            <span>{getPostKicker(post)}</span>
             {post.readingTime && (
               <>
                 <span aria-hidden="true" className="text-zinc-400">·</span>

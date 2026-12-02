@@ -3,6 +3,7 @@ import crypto from "crypto";
 import { Feed } from "feed";
 import { fetchRemoteArticlesList } from "@/lib/editorial/articleService";
 import { getBlogPostUrl, getPublicPostPath, getPublishedBlogPosts } from "@/lib/seo/blog";
+import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 export const revalidate = 3600;
 
@@ -101,7 +102,7 @@ export async function GET(request: Request): Promise<NextResponse> {
           category: [
             {
               name: sanitizeXmlText(
-                art.category || art.cluster || "Carreira",
+                getPostKicker(art) || art.cluster || "Carreira",
               ),
             },
           ],
@@ -144,7 +145,7 @@ export async function GET(request: Request): Promise<NextResponse> {
           category: [
             {
               name: sanitizeXmlText(
-                post.category || post.cluster || "Carreira",
+                getPostKicker(post) || post.cluster || "Carreira",
               ),
             },
           ],

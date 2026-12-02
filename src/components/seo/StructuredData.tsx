@@ -9,6 +9,7 @@ import { getApplinLePodcast, type ApplinLePodcastEpisode } from "@/lib/editorial
 import { resolveWikidataEntity } from "@/lib/seo/wikidataTaxonomy";
 import { buildArticleCoverImageObject, buildArticleCoverImageObjects, buildArticleImagesField } from "@/lib/editorial/imageBlocks";
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
+import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 const SITE_URL = "https://applin.com.br";
 const LOGO_URL = `${SITE_URL}/images/logo-full.png`;
@@ -434,7 +435,7 @@ export function buildBlogPostingStructuredData(
     },
     isAccessibleForFree: true,
     creativeWorkStatus: post.status === "published" ? "Published" : "Draft",
-    ...(post.category ? { articleSection: post.category } : {}),
+    ...(getPostKicker(post) ? { articleSection: getPostKicker(post) } : {}),
     ...(post.tags && post.tags.length > 0 ? { keywords: post.tags.join(", ") } : {}),
     ...(isNews && post.factDate ? { dateline: `${post.factDate} — Redação Applin Carreiras` } : {}),
     speakable: {

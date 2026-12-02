@@ -4,6 +4,7 @@ import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import { fetchCdnEditorialIndex } from "@/lib/editorial/cdnStore";
 import { searchArticles, searchArticlesFromIndex } from "@/lib/editorial/searchArticles";
 import { getBlogPostUrl } from "@/lib/seo/blog";
+import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 const SITE_URL = "https://applin.com.br";
 
@@ -111,7 +112,7 @@ export default async function BuscaPage({
                   href={getBlogPostUrl(article)}
                   className="block py-3 focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
                 >
-                  <p className="text-xs font-bold text-[var(--cta-bg)]">{article.category}</p>
+                  <p className="text-xs font-bold text-[var(--cta-bg)]">{getPostKicker(article)}</p>
                   <h2 className="mt-1 text-lg font-bold leading-tight group-hover:underline">
                     {article.title}
                   </h2>
