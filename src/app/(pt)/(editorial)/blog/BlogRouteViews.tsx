@@ -8,7 +8,7 @@ import { getApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
 import { AdSenseInArticle } from "@/components/blog/AdSenseUnit";
 import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
-import { resolveArticleBySlug, fetchMostReadSlugs } from "@/lib/editorial/articleService";
+import { resolveArticleBySlug, fetchMostReadSlugs, fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { fetchApprovedArticleComments } from "@/lib/db/dynamo";
 import { isCommentsFeatureEnabled } from "@/lib/features";
 import type { BlogLocale, BlogPostSlug } from "@/lib/seo/blog";
@@ -108,10 +108,11 @@ export async function BlogArticleRoute({
   const commentsPromise = isCommentsFeatureEnabled()
     ? fetchApprovedArticleComments(slug)
     : Promise.resolve(undefined);
-  const [resolved, mostReadSlugs, approvedComments] = await Promise.all([
+  const [resolved, mostReadSlugs, approvedComments, livePosts] = await Promise.all([
     resolveArticleBySlug(locale, slug),
     fetchMostReadSlugs(),
     commentsPromise,
+    fetchLiveEditorialPosts().catch(() => undefined),
   ]);
 
   if (!resolved || resolved.post.status !== "published") {
@@ -174,6 +175,7 @@ export async function BlogArticleRoute({
         Content={Content}
         tocItems={resolved.tocItems}
         mostReadSlugs={mostReadSlugs}
+        livePosts={livePosts}
       />
     </>
   );
