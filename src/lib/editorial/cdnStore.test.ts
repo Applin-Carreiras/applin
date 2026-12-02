@@ -127,6 +127,32 @@ describe("cdnStore", () => {
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
+  it("keeps the original news section in both published objects and rejects a conflicting update", async () => {
+    const article = {
+      slug: "noticia-nova", title: "Notícia nova", cluster: "carreira",
+      type: "news" as const, status: "published", section: "carreira" as const,
+    };
+    const objects = new Map<string, string>();
+    vi.spyOn(S3Client.prototype, "send").mockImplementation(async (command: unknown) => {
+      if (command instanceof GetObjectCommand) {
+        const body = objects.get(command.input.Key!) || JSON.stringify({ items: [] });
+        return { ETag: '"catalog"', Body: createBodyStream(JSON.parse(body)) } as never;
+      }
+      if (command instanceof PutObjectCommand) objects.set(command.input.Key!, String(command.input.Body));
+      return {} as never;
+    });
+    const options = { saveRevision: false, purgeCloudflare: false };
+    await publishArticleToCdn(article, options);
+    const reclassified = { ...article, section: "mercado-e-dados" as const, publishedSection: article.section };
+    const result = await publishArticleToCdn(reclassified, options);
+    const index = objects.get("editorial/index.json")!;
+    expect(JSON.parse(index).items[0]).toMatchObject(reclassified);
+    expect(JSON.parse(objects.get(result.payloadPath)!)).toMatchObject(reclassified);
+    await expect(publishArticleToCdn({ ...reclassified, publishedSection: reclassified.section }, options))
+      .rejects.toThrow("editoria de publicação");
+    expect(objects.get("editorial/index.json")).toBe(index);
+  });
+
   it("publishes revision, immutable payload, and updates index with If-Match ETag", async () => {
     const existingIndex: EditorialCdnIndex = {
       schemaVersion: 1,

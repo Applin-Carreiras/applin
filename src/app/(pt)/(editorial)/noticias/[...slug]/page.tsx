@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { BlogArticleRoute, buildBlogArticleRouteMetadata } from "@/app/(pt)/(editorial)/blog/BlogRouteViews";
 import { isEditorialSection } from "@/lib/editorial/taxonomy";
-import { getBlogPostBySlug, getBlogPostUrl } from "@/lib/seo/blog";
 
 type Props = { params: Promise<{ slug: string[] }> };
 export const dynamicParams = true;
@@ -26,13 +25,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function NewsRoute({ params }: Props) {
   const { articleSlug, requestedSection } = await resolve(params);
-  const post = getBlogPostBySlug("pt-BR", articleSlug);
-  if (post && post.type !== "news") permanentRedirect(getBlogPostUrl(post));
-  if (post?.type === "news" && !requestedSection) {
-    const targetUrl = getBlogPostUrl(post);
-    if (targetUrl !== `/noticias/${articleSlug}`) {
-      permanentRedirect(targetUrl);
-    }
-  }
-  return <BlogArticleRoute locale="pt-BR" slug={articleSlug as never} expectedType="news" requestedSection={requestedSection} />;
+  return <BlogArticleRoute locale="pt-BR" slug={articleSlug} expectedType="news" requestedSection={requestedSection} />;
 }

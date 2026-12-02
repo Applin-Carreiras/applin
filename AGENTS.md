@@ -13,7 +13,7 @@ O Applin passou por um pivot estratégico definitivo de consolidação como **Po
   - **Zero Botões Comerciais de WhatsApp:** Proibido reintroduzir botões flutuantes ou links de cabeçalho do tipo "Falar no WhatsApp" ou "Contratar pelo WhatsApp". O botão flutuante (`FloatingAction.tsx`) opera exclusivamente como rolagem suave "Voltar ao topo".
   - **Zero Dependências Pesadas de UI:** O portal não utiliza `react-slick`, `slick-carousel` ou `@radix-ui/react-accordion`. Carrosséis usam CSS Tailwind nativo (`overflow-x-auto snap-x`) e FAQs usam `<details>` e `<summary>` HTML nativos (Server Components puros).
   - **Zero Preços em Schema.org:** Proibido reintroduzir nós de `SoftwareApplication` com `AggregateOffer` ou campos de preços. Toda a marcação estruturada reflete entidades editoriais (`WebPage`, `WebSite`, `Organization`, `BlogPosting`, `NewsArticle`).
-  - **Rotas Legadas Aposentadas com 301 Permanente:** `/servicos`, `/servicos/:path*` e `/reembolso` possuem redirecionamento permanente 301 em `next.config.ts` e `src/lib/seo/redirects.ts`. A editoria de notícias opera no modelo dual: `/noticias` (hub) e `/noticias/<slug>` para `type === "news"`, enquanto guias/artigos permanecem em `/blog/<slug>`.
+  - **Rotas Legadas Aposentadas com 301 Permanente:** `/servicos`, `/servicos/:path*` e `/reembolso` possuem redirecionamento permanente 301 em `next.config.ts` e `src/lib/seo/redirects.ts`. A editoria de notícias opera no modelo dual: `/noticias` (hub) e `/noticias/<publishedSection>/<slug>` para `type === "news"`, enquanto guias/artigos permanecem em `/blog/<slug>`.
 
 ## Identidade Visual, Tipografia & Branding (Applin Carreiras 2.0)
 
@@ -166,7 +166,7 @@ npm run blog:sync
 ```text
 src/app/(pt)/(editorial)/        editorial routes (noticias, indicadores, indicadores/[slug], ferramentas, podcasts, busca; /blog redirects 301 to /)
   blog/[slug]/page.tsx           article pages (ISR + DynamoDB)
-  noticias/page.tsx              news hub (/noticias, /noticias/[slug], /news-sitemap.xml)
+  noticias/page.tsx              news hub (/noticias, /noticias/<publishedSection>/<slug>, /news-sitemap.xml)
   indicadores/page.tsx           Brazil labor & economic indicators hub + /indicadores/[slug] (CDN-first 24h + BCB SGS)
 src/app/(pt)/(institutional)/    institutional & editorial home routes
   page.tsx                       editorial home page (Applin Carreiras — InfoMoney-inspired layout)

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
-import { searchArticles } from "@/lib/editorial/searchArticles";
+import { fetchCdnEditorialIndex } from "@/lib/editorial/cdnStore";
+import { searchArticles, searchArticlesFromIndex } from "@/lib/editorial/searchArticles";
 import { getBlogPostUrl } from "@/lib/seo/blog";
 
 const SITE_URL = "https://applin.com.br";
@@ -63,7 +64,8 @@ export default async function BuscaPage({
   const { q } = await searchParams;
   const query = normalizeQuery(q);
   const hasQuery = query.length >= 2;
-  const publishedArticles = blogPostsFromRegistry.filter((p) => p.status === "published");
+  const index = hasQuery ? await fetchCdnEditorialIndex() : null;
+  const publishedArticles = index ? searchArticlesFromIndex(index.items) : blogPostsFromRegistry;
   const results = searchArticles(publishedArticles, query);
 
   return (

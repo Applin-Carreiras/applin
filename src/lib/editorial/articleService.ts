@@ -18,7 +18,7 @@ import {
 } from "@/lib/editorial/config";
 import type { BlogPost, BlogPostSlug } from "@/lib/seo/blog";
 import { getBlogPostBySlug } from "@/lib/seo/blog";
-import { getEditorialSectionBySlug } from "@/lib/editorial/taxonomy";
+import { resolvePostSections } from "@/lib/editorial/taxonomy";
 import { extractTocFromBlocks } from "@/lib/editorial/blogToc";
 import { extractInlineImagesFromBlocks } from "@/lib/editorial/imageBlocks";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
@@ -267,6 +267,7 @@ export function mapRemoteListItemToBlogPost(
     excerpt:
       item.excerpt || localFallback?.excerpt || item.description || item.title,
     category: item.category || localFallback?.category || "Carreira & Nichos",
+    ...resolvePostSections(item, localFallback),
     cluster: cluster as BlogCluster,
     searchIntent: localFallback?.searchIntent || "informational",
     primaryQuestion: localFallback?.primaryQuestion || item.title,
@@ -321,7 +322,9 @@ export async function fetchLiveEditorialPosts(options?: {
       for (const item of remoteItems) {
         if (!item.slug || seenSlugs.has(item.slug)) continue;
         seenSlugs.add(item.slug);
-        posts.push(mapRemoteListItemToBlogPost(item));
+        const post = mapRemoteListItemToBlogPost(item);
+        if (post.type === "news" && !post.publishedSection) continue;
+        posts.push(post);
       }
 
       return posts.sort((a, b) => {
@@ -518,6 +521,7 @@ export const fetchRemoteArticleData = cache(
           status: item.status,
           type: item.type ?? "article",
           section: item.section,
+          publishedSection: item.publishedSection,
           category: item.category ?? "Carreira & Nichos",
           cluster: item.cluster,
           description: item.description,
@@ -620,14 +624,10 @@ function mapRemotePayloadToBlogPost(
   const category = meta.category || remote.category || localFallback?.category || "Carreira & Nichos";
   const remoteSection = meta.section || remote.section;
   const remotePublishedSection = meta.publishedSection || remote.publishedSection;
-  const section =
-    (remoteSection ? getEditorialSectionBySlug(remoteSection) : undefined) ??
-    localFallback?.section ??
-    getEditorialSectionBySlug(slug);
-  const publishedSection =
-    (remotePublishedSection ? getEditorialSectionBySlug(remotePublishedSection) : undefined) ??
-    localFallback?.publishedSection ??
-    section;
+  const { section, publishedSection } = resolvePostSections(
+    { slug, section: remoteSection, publishedSection: remotePublishedSection },
+    localFallback,
+  );
   const cluster = meta.cluster || remote.cluster || localFallback?.cluster;
   if (!cluster) {
     throw new Error(`Artigo remoto '${slug}' sem cluster editorial válido.`);
@@ -714,6 +714,7 @@ export const resolveArticleBySlug = cache(
   const remoteData = await fetchRemoteArticleData(slug, options);
   if (remoteData) {
     const { post, blocks } = mapRemotePayloadToBlogPost(remoteData, locale, slug, localPost);
+    if (post.type === "news" && !post.publishedSection) return null;
     return {
       post,
       blocks,

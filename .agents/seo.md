@@ -20,7 +20,7 @@ Diretrizes obrigatórias de SEO técnico para o portal editorial Applin (`https:
 
 * **Páginas Indexáveis (`robots: { index: true, follow: true }`):**
   * Home editorial (`/`)
-  * Editoria de Notícias (`/noticias` e `/noticias/[slug]`, além de `/news-sitemap.xml`)
+  * Editoria de Notícias (`/noticias` e `/noticias/<publishedSection>/<slug>`, além de `/news-sitemap.xml`)
   * Central de Indicadores (`/indicadores` e `/indicadores/[slug]`)
   * Central de Ferramentas (`/ferramentas` e `/ferramentas/[slug]`)
   * Hub de Podcasts (`/podcasts`)
@@ -77,7 +77,7 @@ Centralizados em `src/components/seo/StructuredData.tsx`. O Applin opera estrita
   * `/reembolso` &rarr; `/termos`
   * `/categoria/<section>` &rarr; `/<section>` para as seis seções canônicas (`carreira`, `mercado-e-dados`, `oficios-e-curriculo`, `maturidade-50`, `negocios-e-mei`, `direitos-e-dinheiro`).
   * `/topico/<topic>` não gera páginas públicas; somente redirects históricos semanticamente equivalentes são mantidos.
-  * `/noticias` e `/noticias/[slug]` são rotas canônicas ativas (não possuem redirect para `/blog`).
+  * `/noticias` e `/noticias/<publishedSection>/<slug>` são rotas canônicas ativas (não possuem redirect para `/blog`).
 * **Links Internos e Silos:**
   * No mínimo 5 links internos contextuais em cada artigo apontando para guias correlatos.
   * Ao final dos artigos, a caixa de recomendação temática direciona o leitor para a seção explícita do artigo para reter o usuário e circular PageRank.

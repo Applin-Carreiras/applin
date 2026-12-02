@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { getBlogPostUrlByArticleId, normalizeInternalContentLink, type BlogPost } from "@/lib/seo/blog";
 import { Fragment, type ReactNode } from "react";
 import { BlogChecklist, BlogComparisonTable, BlogExampleBox, BlogInlineLink } from "@/components/blog/BlogContentBlocks";
 import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBox";
@@ -8,6 +10,7 @@ import { getBlurPlaceholder } from "@/lib/editorial/media";
 export function renderInlineContent(
   text: string,
   options?: { highlightPlaceholders?: boolean },
+  posts?: readonly BlogPost[],
 ): ReactNode {
   if (!text) return "";
   const pattern = options?.highlightPlaceholders
@@ -29,6 +32,13 @@ export function renderInlineContent(
     const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (linkMatch) {
       const [, label, target] = linkMatch;
+      const internal = target.replace(/^https:\/\/(?:www\.)?applin\.com\.br(?=\/)/i, "");
+      if (posts) {
+        const href = target.startsWith("article:")
+          ? getBlogPostUrlByArticleId(target.slice("article:".length), "pt-BR", posts)
+          : internal.startsWith("/") ? normalizeInternalContentLink(internal, "pt-BR", posts) : undefined;
+        if (href) return <Link key={index} href={href} className="blog-link font-semibold">{label}</Link>;
+      }
       if (target.startsWith("article:")) {
         return (
           <BlogInlineLink key={index} articleId={target.slice("article:".length)}>
@@ -76,6 +86,7 @@ export function renderInlineContent(
 
 export interface BlogBlockRendererProps {
   blocks: EditorialBlock[];
+  posts?: readonly BlogPost[];
   videoSlot?: ReactNode;
   leadCaptureSlot?: ReactNode;
   adSlot?: ReactNode;
@@ -204,7 +215,9 @@ export function findAdInsertionIndex(
   return -1;
 }
 
-export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactNode {
+export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?: readonly BlogPost[]): ReactNode {
+  const inline = (text: string, options?: { highlightPlaceholders?: boolean }) =>
+    renderInlineContent(text, options, posts);
   switch (block.type) {
     case "heading": {
       if (block.level === 2) {
@@ -231,7 +244,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
     case "paragraph":
       return (
         <p key={idx} className="text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100">
-          {renderInlineContent(block.content)}
+          {inline(block.content)}
         </p>
       );
     case "comparison_table": {
@@ -248,8 +261,8 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
             const avoid = String(col3 ?? "").trim();
             return {
               label,
-              recommended: renderInlineContent(recommended),
-              avoid: renderInlineContent(avoid),
+              recommended: inline(recommended),
+              avoid: inline(avoid),
             };
           }
           if (row && typeof row === "object") {
@@ -259,8 +272,8 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
             const avoid = String(r.avoid ?? "").trim();
             return {
               label,
-              recommended: renderInlineContent(recommended),
-              avoid: renderInlineContent(avoid),
+              recommended: inline(recommended),
+              avoid: inline(avoid),
             };
           }
           return null;
@@ -310,7 +323,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
                       key={cIdx}
                       className={`py-3.5 px-4 ${cIdx === 0 ? "font-semibold text-zinc-900 dark:text-zinc-100" : ""}`}
                     >
-                      {renderInlineContent(cell)}
+                      {inline(cell)}
                     </td>
                   ))}
                 </tr>
@@ -339,7 +352,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
             .filter((p): p is string => typeof p === "string")
             .map((para, pIdx) => (
               <p key={pIdx}>
-                {renderInlineContent(para, { highlightPlaceholders: true })}
+                {inline(para, { highlightPlaceholders: true })}
               </p>
             ))}
         </BlogExampleBox>
@@ -348,7 +361,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
       return (
         <BlogChecklist
           key={idx}
-          items={block.items.map((item) => renderInlineContent(item))}
+          items={block.items.map((item) => inline(item))}
         />
       );
     case "list":
@@ -359,7 +372,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
             className="my-6 list-decimal space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100"
           >
             {block.items.map((item, lIdx) => (
-              <li key={lIdx}>{renderInlineContent(item)}</li>
+              <li key={lIdx}>{inline(item)}</li>
             ))}
           </ol>
         );
@@ -370,7 +383,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
           className="my-6 list-disc space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100"
         >
           {block.items.map((item, lIdx) => (
-            <li key={lIdx}>{renderInlineContent(item)}</li>
+            <li key={lIdx}>{inline(item)}</li>
           ))}
         </ul>
       );
@@ -389,7 +402,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
             <span aria-hidden="true">{block.variant === "warning" ? "⚠️" : "💡"}</span>
             <span>{block.variant === "warning" ? "Fique Atento:" : "Dica Prática:"}</span>
           </div>
-          <div>{renderInlineContent(block.text)}</div>
+          <div>{inline(block.text)}</div>
         </aside>
       );
     case "image": {
@@ -410,7 +423,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number): ReactN
           />
           {block.caption && (
             <figcaption className="text-center text-sm sm:text-base text-zinc-700 dark:text-zinc-300">
-              {renderInlineContent(block.caption)}
+              {inline(block.caption)}
             </figcaption>
           )}
         </figure>
@@ -449,6 +462,7 @@ function findNthH2InsertionIndex(blocks: EditorialBlock[], targetH2Count: number
 
 export default function BlogBlockRenderer({
   blocks,
+  posts,
   videoSlot,
   leadCaptureSlot,
   adSlot,
@@ -464,7 +478,7 @@ export default function BlogBlockRenderer({
   return (
     <div className="space-y-10 text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 w-full">
       {blocks.map((block, idx) => {
-        const blockElement = renderEditorialBlock(block, idx);
+        const blockElement = renderEditorialBlock(block, idx, posts);
         const isVideo = idx === videoIndex && videoSlot;
         const isLead = idx === leadIndex && leadCaptureSlot;
         const isAd = idx === adIndex && adSlot;

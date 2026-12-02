@@ -30,6 +30,7 @@ describe("GET /news-sitemap.xml", () => {
         slug: "salario-minimo-2027-regras",
         title: "Novo salário mínimo entra em vigor",
         type: "news",
+        publishedSection: "mercado-e-dados",
         publishedAt: recentIso,
         media: {
           coverHorizontal: "https://cdn.applin.com.br/blog/articles/salario-minimo-2027-regras/cover-horizontal.webp",
@@ -47,6 +48,7 @@ describe("GET /news-sitemap.xml", () => {
         slug: "noticia-antiga-fora-janela",
         title: "Notícia fora das 48h",
         type: "news",
+        publishedSection: "mercado-e-dados",
         publishedAt: oldIso,
       },
       {
@@ -69,6 +71,7 @@ describe("GET /news-sitemap.xml", () => {
         slug: "noticia-sem-data-original",
         title: "Notícia sem data original não deve entrar",
         type: "news",
+        publishedSection: "mercado-e-dados",
         updatedAt: recentIso,
       },
     ]);
@@ -80,7 +83,7 @@ describe("GET /news-sitemap.xml", () => {
     const xml = await res.text();
     expect(xml).toContain('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"');
     expect(xml).toContain('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"');
-    expect(xml).toContain("https://applin.com.br/noticias/salario-minimo-2027-regras");
+    expect(xml).toContain("https://applin.com.br/noticias/mercado-e-dados/salario-minimo-2027-regras");
     expect(xml).toContain("<image:loc>https://cdn.applin.com.br/blog/articles/salario-minimo-2027-regras/cover-horizontal.webp</image:loc>");
     expect(xml).toContain("<image:loc>https://cdn.applin.com.br/dados/charts/trends_vaga_emprego_ranking_uf.png</image:loc>");
     expect(xml).not.toContain("noticia-antiga-fora-janela");
@@ -99,6 +102,7 @@ describe("GET /news-sitemap.xml", () => {
       slug: `noticia-${index}`,
       title: `Notícia ${index}`,
       type: "news",
+      publishedSection: "mercado-e-dados",
       publishedAt: new Date(now - index * 60_000).toISOString(),
     }));
 

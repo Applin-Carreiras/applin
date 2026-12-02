@@ -43,8 +43,8 @@ describe("🛡️ RSS Feed 2.0 Hardening & W3C Integrity", () => {
 
     for (const itemXml of itemMatches) {
       expect(itemXml).toMatch(/<title>[\s\S]*?<\/title>/);
-      expect(itemXml).toMatch(/<link>https:\/\/applin\.com\.br\/(?:blog|noticias)(?:\/[a-z0-9-]+){1,2}<\/link>/);
-      expect(itemXml).toMatch(/<guid[\s\S]*?>https:\/\/applin\.com\.br\/(?:blog|noticias)(?:\/[a-z0-9-]+){1,2}<\/guid>/);
+      expect(itemXml).toMatch(/<link>https:\/\/applin\.com\.br\/(?:blog\/[a-z0-9-]+|noticias\/[a-z0-9-]+\/[a-z0-9-]+)<\/link>/);
+      expect(itemXml).toMatch(/<guid[\s\S]*?>https:\/\/applin\.com\.br\/(?:blog\/[a-z0-9-]+|noticias\/[a-z0-9-]+\/[a-z0-9-]+)<\/guid>/);
       expect(itemXml).toMatch(/<pubDate>[A-Za-z]{3}, \d{2} [A-Za-z]{3} \d{4} \d{2}:\d{2}:\d{2} GMT<\/pubDate>/);
       expect(itemXml).toMatch(/<description>[\s\S]*?<\/description>/);
     }

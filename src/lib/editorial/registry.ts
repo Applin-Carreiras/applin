@@ -6,7 +6,7 @@ import type {
   BlogArticleManifest,
   BlogArticleTranslation,
 } from "./types";
-import { getEditorialSectionBySlug } from "./taxonomy";
+import { resolvePostSections } from "./taxonomy";
 
 export { BLOG_ARTICLES } from "./registry.generated";
 
@@ -53,7 +53,7 @@ function getArticleTranslations(
           description: translation.description,
           excerpt: translation.excerpt,
           category: translation.category,
-          section: translation.section ?? getEditorialSectionBySlug(translation.slug),
+          ...resolvePostSections(translation),
           cluster: translation.cluster,
           searchIntent: translation.searchIntent,
           primaryQuestion: translation.primaryQuestion,

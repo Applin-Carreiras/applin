@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { revalidateTag } from "next/cache";
 import { POST } from "./route";
 
 vi.mock("next/cache", () => ({
@@ -90,11 +91,12 @@ describe("POST /api/revalidate", () => {
 
   it("revalidates news tags and /noticias paths", async () => {
     const response = await POST(
-      req(`secret=${TEST_SECRET}&tag=news-feed&path=/noticias/nova-vaga`),
+      req(`secret=${TEST_SECRET}&tag=news-feed&path=/noticias/carreira/nova-vaga`),
     );
     expect(response.status).toBe(200);
     const json = await response.json();
     expect(json.tag).toBe("news-feed");
-    expect(json.path).toBe("/noticias/nova-vaga");
+    expect(revalidateTag).toHaveBeenCalledWith("news-feed", { expire: 0 });
+    expect(json.path).toBe("/noticias/carreira/nova-vaga");
   });
 });

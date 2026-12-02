@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import {
   getPublishedBlogPosts,
   getBlogPostUrl,
+  getPublicPostPath,
   getBlogAuthorSlug,
   getBlogAuthors,
   getBlogPostsByAuthor,
@@ -16,7 +17,7 @@ import {
 import { isNoindexSlug } from "@/lib/seo/noindex";
 import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
 import { FALLBACK_INDICATORS } from "@/lib/editorial/indicators";
-import { EDITORIAL_SECTIONS, getEditorialSectionBySlug, getEditorialSectionPath } from "@/lib/editorial/taxonomy";
+import { EDITORIAL_SECTIONS, getEditorialSectionPath } from "@/lib/editorial/taxonomy";
 import { listWebStoriesFromDynamo } from "@/lib/db/dynamoWebStories";
 import { fetchCdnWebStoriesIndex } from "@/lib/editorial/cdnStore";
 
@@ -198,6 +199,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 1. Busca artigos e notícias publicados remotamente na VPS/API
   const remoteEntries: MetadataRoute.Sitemap = [];
+  const remoteSlugs = new Set<string>();
   const remoteItemsList: RemoteArticleListItem[] = [];
   try {
     const remoteItems = await fetchRemoteArticlesList({
@@ -207,16 +209,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     for (const item of remoteItems) {
       if (!item.slug || isNoindexSlug(item.slug)) continue;
-      const url = `${siteUrl}${getBlogPostUrl({
-        locale: "pt-BR",
-        slug: item.slug,
-        type: item.type === "news" ? "news" : undefined,
-        section: getEditorialSectionBySlug(item.publishedSection || item.section || ""),
-        publishedSection: getEditorialSectionBySlug(item.publishedSection || ""),
-      })}`;
+      const path = getPublicPostPath(item, "pt-BR");
+      if (!path) continue;
+      const url = `${siteUrl}${path}`;
 
       if (seenUrls.has(url)) continue;
       seenUrls.add(url);
+      remoteSlugs.add(item.slug);
       remoteItemsList.push(item);
 
       const images = resolveRemoteItemSitemapImages(item);
@@ -236,7 +235,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogPages: MetadataRoute.Sitemap = [];
   const localPosts = getPublishedBlogPosts();
   for (const post of localPosts) {
-    if (isNoindexSlug(post.slug)) continue;
+    if (isNoindexSlug(post.slug) || remoteSlugs.has(post.slug)) continue;
     const url = `${siteUrl}${getBlogPostUrl(post)}`;
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);

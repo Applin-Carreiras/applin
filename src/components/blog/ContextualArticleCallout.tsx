@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { BlogPost } from "@/lib/seo/blog";
+import { getBlogPostUrl, type BlogPost } from "@/lib/seo/blog";
 import type { EditorialTool } from "@/lib/editorial/tools";
 
 type ContextualArticleCalloutProps =
@@ -29,7 +29,7 @@ export default function ContextualArticleCallout(props: ContextualArticleCallout
           Leia também
         </p>
         <Link
-          href={`/blog/${post.slug}`}
+          href={getBlogPostUrl(post)}
           className="group block focus:outline-none"
         >
           <p className="font-serif text-lg sm:text-xl font-bold text-slate-950 group-hover:text-[#0A2540] transition-colors leading-snug">

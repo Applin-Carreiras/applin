@@ -7,13 +7,13 @@ import { showApplinToast } from "@/lib/ui/toast";
 interface CopyKeyTakeawaysButtonProps {
   title: string;
   takeaways: readonly string[];
-  slug?: string;
+  articleUrl: string;
 }
 
 export default function CopyKeyTakeawaysButton({
   title,
   takeaways,
-  slug,
+  articleUrl,
 }: CopyKeyTakeawaysButtonProps) {
   const [copied, setCopied] = useState(false);
 
@@ -21,7 +21,7 @@ export default function CopyKeyTakeawaysButton({
     if (!takeaways || takeaways.length === 0) return;
 
     const bullets = takeaways.map((t) => `• ${t}`).join("\n");
-    const sourceUrl = slug ? `\n\nGuia completo no Applin Carreiras: https://applin.com.br/blog/${slug}` : "";
+    const sourceUrl = `\n\nLeia no Applin Carreiras: ${articleUrl}`;
     const textToCopy = `📋 Resumo Rápido — ${title}\n\n${bullets}${sourceUrl}`;
 
     try {
@@ -32,7 +32,7 @@ export default function CopyKeyTakeawaysButton({
     } catch {
       // Fallback para navegadores sem permissão de clipboard
     }
-  }, [title, takeaways, slug]);
+  }, [title, takeaways, articleUrl]);
 
   return (
     <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">

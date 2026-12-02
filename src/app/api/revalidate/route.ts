@@ -46,8 +46,9 @@ export async function POST(request: NextRequest) {
     const revalidated: { tag?: string; tags?: string[]; path?: string } = {};
 
     if (tags.length > 0) {
+      const publishingNews = tags.includes("news-feed");
       for (const t of tags) {
-        revalidateTag(t, "default");
+        revalidateTag(t, publishingNews ? { expire: 0 } : "default");
       }
       revalidated.tags = tags;
       if (tags.length === 1) {
