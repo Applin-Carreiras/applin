@@ -126,6 +126,7 @@ interface BlogArticleLayoutProps {
   Content: ComponentType;
   tocItems?: TocItem[];
   mostReadSlugs?: readonly string[];
+  livePosts?: readonly BlogPost[];
 }
 
 function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly string[] }): boolean {
@@ -159,7 +160,7 @@ function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly s
   return sensitiveKeywords.some((keyword) => textToSearch.includes(keyword));
 }
 
-export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs }: BlogArticleLayoutProps) {
+export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs, livePosts }: BlogArticleLayoutProps) {
   const isNews = post.type === "news";
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);
@@ -176,7 +177,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   );
   const discoverySection = isNews ? (
     (() => {
-      const recentNews = resolveMostRecentArticles(post.slug, post.locale, undefined, 15, undefined, "news");
+      const recentNews = resolveMostRecentArticles(post.slug, post.locale, livePosts, 15, undefined, "news");
       return recentNews.length > 0 ? (
         <MostRecentArticlesSection
           currentSlug={post.slug}
