@@ -1,20 +1,31 @@
+import { timingSafeEqual } from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { type NextRequest, NextResponse } from "next/server";
 
+function safeEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  return bufA.length === bufB.length && timingSafeEqual(bufA, bufB);
+}
+
 export async function POST(request: NextRequest) {
+  const expectedSecret = (process.env.REVALIDATION_SECRET ?? "").trim();
+  if (!expectedSecret) {
+    return NextResponse.json(
+      { message: "Revalidação não configurada" },
+      { status: 500 },
+    );
+  }
   const secret =
     request.nextUrl.searchParams.get("secret") ||
-    request.headers.get("x-revalidate-secret");
-  const expectedSecret =
-    process.env.REVALIDATION_SECRET || "applin-editorial-revalidate-secret";
-
-  if (secret !== expectedSecret) {
+    request.headers.get("x-revalidate-secret") ||
+    "";
+  if (!safeEqual(secret, expectedSecret)) {
     return NextResponse.json(
       { message: "Invalid revalidation secret" },
       { status: 401 },
     );
   }
-
   try {
     const body = (await request.json().catch(() => ({}))) as {
       tag?: string;

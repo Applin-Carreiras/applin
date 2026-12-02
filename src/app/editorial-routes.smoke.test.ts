@@ -45,6 +45,9 @@ describe("editorial route integrity", () => {
     expect(nextConfigContent).toContain('{ source: "/servicos", destination: "/", permanent: true }');
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/noticias/page.tsx"))).toBe(true);
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/noticias/[...slug]/page.tsx"))).toBe(true);
+    const noticiasPage = read("(pt)/(editorial)/noticias/[...slug]/page.tsx");
+    expect(noticiasPage).toContain("export function generateStaticParams");
+    expect(noticiasPage).toContain("export const revalidate");
   });
 
   it("defines canonical and openGraph for /contato-redacao", () => {
