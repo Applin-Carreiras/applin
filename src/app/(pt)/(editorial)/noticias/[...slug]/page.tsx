@@ -8,6 +8,10 @@ type Props = { params: Promise<{ slug: string[] }> };
 export const dynamicParams = true;
 export const revalidate = 86400;
 
+export function generateStaticParams(): Array<{ slug: string[] }> {
+  return [];
+}
+
 async function resolve(params: Props["params"]) {
   const { slug: parts } = await params;
   if (parts.length === 1) return { articleSlug: parts[0], requestedSection: undefined };

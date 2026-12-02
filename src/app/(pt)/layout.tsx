@@ -26,7 +26,7 @@ export default function PortugueseRootLayout({
       <div className="editorial flex min-h-screen flex-col bg-[var(--editorial-bg)] text-[var(--editorial-body-text)]">
         <RootHeader />
         <IndicatorsTickerBar />
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="flex-1 min-h-[70vh]">
           {children}
         </main>
         <Footer />
