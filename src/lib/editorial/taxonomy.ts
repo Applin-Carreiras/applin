@@ -39,8 +39,8 @@ export const EDITORIAL_SECTION_BY_SLUG = Object.fromEntries(
   EDITORIAL_SECTIONS.map((section) => [section.slug, section]),
 ) as Record<EditorialSection, (typeof EDITORIAL_SECTIONS)[number]>;
 
-export function isEditorialSection(value: string): value is EditorialSection {
-  return value in EDITORIAL_SECTION_BY_SLUG;
+export function isEditorialSection(value: unknown): value is EditorialSection {
+  return typeof value === "string" && Object.hasOwn(EDITORIAL_SECTION_BY_SLUG, value);
 }
 
 /**
@@ -100,17 +100,31 @@ export const LEGACY_SECTION_BY_SLUG: Record<string, EditorialSection> = {
 export function getEditorialSectionForPost(
   post: Pick<BlogRegistryPost, "slug" | "section">,
 ): EditorialSection | undefined {
-  return post.section ?? LEGACY_SECTION_BY_SLUG[post.slug];
+  return post.section ?? getEditorialSectionBySlug(post.slug);
 }
 
 export function getEditorialSectionBySlug(slug: string): EditorialSection | undefined {
-  return isEditorialSection(slug) ? slug : LEGACY_SECTION_BY_SLUG[slug];
+  if (isEditorialSection(slug)) return slug;
+  return Object.hasOwn(LEGACY_SECTION_BY_SLUG, slug) ? LEGACY_SECTION_BY_SLUG[slug] : undefined;
+}
+
+export function resolvePostSections(
+  post: { slug: string; section?: unknown; publishedSection?: unknown },
+  fallback?: { section?: EditorialSection; publishedSection?: EditorialSection },
+) {
+  const section = isEditorialSection(post.section)
+    ? post.section
+    : fallback?.section ?? getEditorialSectionBySlug(post.slug);
+  const publishedSection = isEditorialSection(post.publishedSection)
+    ? post.publishedSection
+    : fallback?.publishedSection ?? section;
+  return { section, publishedSection };
 }
 
 export function getEditorialSectionFromPath(pathname: string): EditorialSection | undefined {
   const cleanPath = pathname.split(/[?#]/)[0].replace(/\/$/, "");
   const direct = cleanPath.slice(1);
-  if (direct in EDITORIAL_SECTION_BY_SLUG) return direct as EditorialSection;
+  if (isEditorialSection(direct)) return direct;
   const sectionedNewsMatch = cleanPath.match(/^\/noticias\/([^/]+)\/[^/]+$/);
   if (sectionedNewsMatch && isEditorialSection(sectionedNewsMatch[1])) {
     return sectionedNewsMatch[1];

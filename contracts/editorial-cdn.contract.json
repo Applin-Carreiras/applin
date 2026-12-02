@@ -87,9 +87,14 @@
             "coverAlt": { "type": "string" }
           }
         },
-        "editorialUpdatedAt": { "type": "string" }
-        ,"publishedSection": { "type": "string" }
-      }
+        "editorialUpdatedAt": { "type": "string" },
+        "publishedSection": {
+          "type": "string",
+          "enum": ["carreira", "mercado-e-dados", "oficios-e-curriculo", "maturidade-50", "negocios-e-mei", "direitos-e-dinheiro"]
+        }
+      },
+      "if": { "required": ["type"], "properties": { "type": { "const": "news" } } },
+      "then": { "required": ["publishedSection"] }
     },
     "EditorialCdnArticlePayload": {
       "required": ["schemaVersion", "contentHash", "slug", "title", "status"],
@@ -108,9 +113,14 @@
             "coverAlt": { "type": "string" }
           }
         },
-        "editorialUpdatedAt": { "type": "string" }
-        ,"publishedSection": { "type": "string" }
-      }
+        "editorialUpdatedAt": { "type": "string" },
+        "publishedSection": {
+          "type": "string",
+          "enum": ["carreira", "mercado-e-dados", "oficios-e-curriculo", "maturidade-50", "negocios-e-mei", "direitos-e-dinheiro"]
+        }
+      },
+      "if": { "required": ["type"], "properties": { "type": { "const": "news" } } },
+      "then": { "required": ["publishedSection"] }
     },
     "MostReadCdnPayload": {
       "required": ["schemaVersion", "slugs", "updatedAt"],

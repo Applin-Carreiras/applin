@@ -9,7 +9,7 @@ import {
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import type { BlogPost, BlogPostSlug, BlogLocale, BlogSource } from "@/lib/seo/blog";
-import { BLOG_LOCALE_HUB_LABELS, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
+import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 import { formatBlogDateTime } from "@/lib/seo/date";
 import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import BlogArticleCover from "@/components/blog/BlogArticleCover";
@@ -294,7 +294,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                   <li key={takeaway}>{takeaway}</li>
                 ))}
               </ul>
-              <CopyKeyTakeawaysButton title={post.title} takeaways={post.keyTakeaways} slug={post.slug} />
+              <CopyKeyTakeawaysButton title={post.title} takeaways={post.keyTakeaways} articleUrl={getAbsoluteBlogPostUrl(post)} />
             </div>
           </details>
         )}

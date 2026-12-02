@@ -1,7 +1,33 @@
 import type { BlogRegistryPost } from "@/lib/editorial/registry";
 
+import type { EditorialCdnIndexEntry } from "./cdnStore";
+import { resolvePostSections } from "./taxonomy";
+
+export type SearchArticle = Pick<BlogRegistryPost,
+  "slug" | "title" | "description" | "excerpt" | "category" | "locale" | "type" | "status" | "section" | "publishedSection"
+> & { articleId: string };
+
+export function searchArticlesFromIndex(items: EditorialCdnIndexEntry[]): SearchArticle[] {
+  return items.flatMap((item) => {
+    const sections = resolvePostSections(item);
+    if (item.status !== "published" || (item.type === "news" && !sections.publishedSection)) return [];
+    return [{
+      articleId: item.id || item.slug,
+      slug: item.slug,
+      type: item.type,
+      status: item.status,
+      locale: "pt-BR",
+      title: item.title,
+      description: item.description || item.title,
+      excerpt: item.excerpt || item.description || item.title,
+      category: item.category || "Carreira & Nichos",
+      ...sections,
+    }];
+  });
+}
+
 export interface SearchResult {
-  article: BlogRegistryPost;
+  article: SearchArticle;
   matchField: "title" | "description" | "excerpt" | "category";
 }
 
@@ -10,7 +36,7 @@ function normalize(value: string): string {
 }
 
 export function searchArticles(
-  articles: readonly BlogRegistryPost[],
+  articles: readonly SearchArticle[],
   query: string,
   locale = "pt-BR",
 ): SearchResult[] {

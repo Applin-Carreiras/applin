@@ -1,9 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   getProjectApiKey,
+  fetchLiveEditorialPosts,
   getWorkspaceId,
   resolveArticleBySlug,
 } from "./articleService";
+
+import { getAbsoluteBlogPostUrl, getBlogPostUrl, getPublicPostPath, normalizeInternalContentLink } from "@/lib/seo/blog";
 
 describe("articleService - Dynamic Runtime Configuration", () => {
   const originalEnv = { ...process.env };
@@ -40,6 +43,25 @@ describe("articleService - Local Fast-Path & Remote Fallback", () => {
   afterEach(() => {
     global.fetch = originalFetch;
     process.env = originalEnv;
+  });
+
+  it("links a CDN-only news item directly to its original section after recategorization", async () => {
+    const item = {
+      id: "noticia-nova", slug: "noticia-nova", type: "news", title: "Notícia nova",
+      cluster: "carreira", status: "published", section: "carreira",
+      publishedSection: "mercado-e-dados", payloadPath: "editorial/published/noticia-nova.12345678.json",
+    };
+    global.fetch = vi.fn(async (url) => Response.json(
+      String(url).endsWith("/index.json") ? { items: [item] } : { ...item, contentBlocks: [] },
+    ));
+    const [listed] = await fetchLiveEditorialPosts();
+    const resolved = await resolveArticleBySlug("pt-BR", item.slug);
+    const path = "/noticias/mercado-e-dados/noticia-nova";
+    expect(listed.section).toBe("carreira");
+    expect(getBlogPostUrl(listed)).toBe(path);
+    expect(getAbsoluteBlogPostUrl(resolved!.post)).toBe(`https://applin.com.br${path}`);
+    expect(normalizeInternalContentLink(`${path}?a=1#b`)).toBe(`${path}?a=1#b`);
+    expect(getPublicPostPath({ slug: item.slug, type: "news" }, "pt-BR")).toBeUndefined();
   });
 
   it("should resolve article from remote API (remote-first) using runtime credentials", async () => {

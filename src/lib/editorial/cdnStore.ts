@@ -8,7 +8,7 @@ import {
 } from "../aws/s3.ts";
 import type { EditorialBlock } from "./editorial-ast.ts";
 import type { WebStorySlide } from "./webStories.ts";
-import type { EditorialSection } from "./taxonomy.ts";
+import { resolvePostSections, type EditorialSection } from "./taxonomy.ts";
 
 export const EDITORIAL_CDN_INDEX_KEY = "editorial/index.json";
 export const EDITORIAL_CDN_PUBLISHED_PREFIX = "editorial/published";
@@ -169,7 +169,7 @@ export async function fetchCdnEditorialIndex(options?: {
         ? { cache: "no-store" as RequestCache }
         : {
             next: {
-              revalidate: 86400,
+              revalidate: 300,
               tags: ["blog-feed", "news-feed", "sitemap-news"],
             },
           }),
@@ -210,7 +210,7 @@ export async function fetchCdnArticleBySlug(
         : {
             next: {
               revalidate: 31536000,
-              tags: [`article-${cleanSlug}`, "blog-feed"],
+              tags: [`article-${cleanSlug}`],
             },
           }),
     };
@@ -343,8 +343,13 @@ export async function publishArticleToCdn(
   const now = new Date().toISOString();
   const outboundLinks = extractOutboundLinks(article.contentBlocks);
 
+  const { publishedSection } = resolvePostSections(article);
+  if (article.type === "news" && !publishedSection) {
+    throw new Error(`Notícia sem editoria de publicação: ${article.slug}`);
+  }
   const hashablePayload = {
     ...article,
+    ...(article.type === "news" ? { publishedSection } : {}),
     slug: cleanSlug,
     status: "published",
     outboundLinks,
@@ -379,6 +384,7 @@ export async function publishArticleToCdn(
     slug: cleanSlug,
     type: normalizeArticleType(article.type),
     ...(article.section ? { section: article.section } : {}),
+    ...(hashablePayload.publishedSection ? { publishedSection: hashablePayload.publishedSection } : {}),
     status: "published",
     cluster: (article.cluster || "carreira").trim().toLowerCase(),
     category: article.category || "Carreira & Nichos",
@@ -404,6 +410,10 @@ export async function publishArticleToCdn(
   await updateEditorialIndexWithRetry(
     (current) => {
       const existingEntry = current.items.find((i) => i.slug === cleanSlug);
+      const originalSection = existingEntry?.publishedSection ?? existingEntry?.section;
+      if (existingEntry?.type === "news" && entry.type === "news" && originalSection && originalSection !== entry.publishedSection) {
+        throw new Error(`A editoria de publicação de '${cleanSlug}' já é '${originalSection}'.`);
+      }
       if (existingEntry && existingEntry.payloadPath !== payloadPath) {
         previousPayloadPath = existingEntry.payloadPath;
       }

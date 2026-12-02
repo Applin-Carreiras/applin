@@ -142,6 +142,7 @@ export async function BlogArticleRoute({
   const Content = () => (
     <BlogBlockRenderer
       blocks={resolved.blocks}
+      posts={livePosts}
       videoSlot={
         applinLeVideo ? (
           <ApplinLePlayer video={applinLeVideo} podcast={applinLePodcast} />

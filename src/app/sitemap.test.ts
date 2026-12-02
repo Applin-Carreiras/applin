@@ -223,6 +223,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
         title: "Notícia Remota de Teste",
         status: "published",
         type: "news",
+        publishedSection: "mercado-e-dados",
         cluster: "mercado",
         category: "Notícias",
         slug: "noticia-remota-de-teste",
@@ -242,7 +243,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     );
 
     const remoteNews = entries.find(
-      (e) => e.url === "https://applin.com.br/noticias/noticia-remota-de-teste"
+      (e) => e.url === "https://applin.com.br/noticias/mercado-e-dados/noticia-remota-de-teste"
     );
     expect(remoteNews).toBeDefined();
     expect("priority" in (remoteNews ?? {})).toBe(false);
@@ -256,6 +257,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
         title: "Ghost Jobs Artigo Fora do ICP",
         status: "published",
         type: "news",
+        publishedSection: "mercado-e-dados",
         cluster: "mercado",
         category: "Notícias",
         slug: "ghost-jobs-fake-applicants-hiring-trust-gap",
@@ -322,6 +324,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
         title: "Vaga de Emprego Novembro",
         status: "published",
         type: "news",
+        publishedSection: "mercado-e-dados",
         cluster: "carreira",
         category: "Carreira & Nichos",
         slug: "vaga-de-emprego-novembro",
@@ -337,7 +340,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
 
     const entries = await sitemap();
     const newsEntry = entries.find(
-      (e) => e.url === "https://applin.com.br/noticias/vaga-de-emprego-novembro",
+      (e) => e.url === "https://applin.com.br/noticias/mercado-e-dados/vaga-de-emprego-novembro",
     );
     expect(newsEntry).toBeDefined();
     expect(newsEntry?.images).toContain(

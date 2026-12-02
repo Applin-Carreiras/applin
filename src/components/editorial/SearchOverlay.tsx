@@ -2,8 +2,8 @@
 
 import { X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import type { BlogRegistryPost } from "@/lib/editorial/registry";
-import { searchArticles } from "@/lib/editorial/searchArticles";
+import type { EditorialCdnIndex } from "@/lib/editorial/cdnStore";
+import { searchArticles, searchArticlesFromIndex, type SearchArticle } from "@/lib/editorial/searchArticles";
 import SearchInput from "./SearchInput";
 import SearchResults from "./SearchResults";
 
@@ -13,11 +13,12 @@ interface SearchOverlayProps {
 }
 
 const EDITORIAL_INDEX_CDN_URL = "https://cdn.applin.com.br/editorial/index.json";
-let cachedSearchArticles: BlogRegistryPost[] | null = null;
+let searchCacheExpiresAt = 0;
+let cachedSearchArticles: SearchArticle[] | null = null;
 
 export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
   const [query, setQuery] = useState("");
-  const [articles, setArticles] = useState<BlogRegistryPost[]>(
+  const [articles, setArticles] = useState<SearchArticle[]>(
     () => cachedSearchArticles ?? []
   );
   const updateQuery = useCallback((value: string) => setQuery(value), []);
@@ -31,28 +32,14 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
   }, [onClose, open]);
 
   useEffect(() => {
-    if (!open || cachedSearchArticles) return;
+    if (!open || Date.now() < searchCacheExpiresAt) return;
     let active = true;
     fetch(EDITORIAL_INDEX_CDN_URL)
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { items?: Array<Record<string, unknown>> } | null) => {
+      .then((data: EditorialCdnIndex | null) => {
         if (!active || !data?.items) return;
-        const mapped = data.items
-          .filter((item) => item.status === "published")
-          .map((item) => ({
-            articleId: (item.id || item.slug) as BlogRegistryPost["articleId"],
-            slug: item.slug as BlogRegistryPost["slug"],
-            title: String(item.title || ""),
-            description: String(item.description || item.title || ""),
-            excerpt: String(
-              item.excerpt || item.description || item.title || ""
-            ),
-            category: String(item.category || "Carreira & Nichos"),
-            type: (item.type as BlogRegistryPost["type"]) || "article",
-            status: "published" as const,
-            locale: "pt-BR" as const,
-            cluster: (item.cluster as BlogRegistryPost["cluster"]) || "carreira",
-          })) as BlogRegistryPost[];
+        const mapped = searchArticlesFromIndex(data.items);
+        searchCacheExpiresAt = Date.now() + 300_000;
         cachedSearchArticles = mapped;
         setArticles(mapped);
       })

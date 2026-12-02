@@ -16,6 +16,7 @@ import {
   EDITORIAL_SECTION_BY_SLUG,
   getEditorialSectionBySlug,
   getEditorialSectionPath,
+  resolvePostSections,
   type EditorialSection,
 } from "@/lib/editorial/taxonomy";
 
@@ -190,38 +191,37 @@ export function getBlogPostUrlByArticleId(
   const post = getBlogPostByArticleId(articleId, locale, posts);
   return post ? getBlogPostUrl(post) : undefined;
 }
-export function getBlogPostUrl(
-  post: Pick<BlogPost, "locale" | "slug"> &
-    Partial<Pick<BlogPost, "type" | "section" | "publishedSection">>,
-): string {
-  if (post.type === "news") {
-    const section = post.publishedSection ?? post.section ?? getEditorialSectionBySlug(post.slug);
-    return section ? `/noticias/${section}/${post.slug}` : `/noticias/${post.slug}`;
-  }
-  return `${getBlogHubPath(post.locale)}/${post.slug}`;
+type PostRoute = { slug: string; type?: string; section?: string; publishedSection?: string };
+
+// Remote feeds may include incomplete historical records. Never advertise a temporary URL.
+export function getPublicPostPath(post: PostRoute, locale: BlogLocale): string | undefined {
+  if (post.type !== "news") return `${getBlogHubPath(locale)}/${post.slug}`;
+  const { publishedSection } = resolvePostSections(post);
+  return publishedSection ? `/noticias/${publishedSection}/${post.slug}` : undefined;
 }
-export function getAbsoluteBlogPostUrl(
-  post: Pick<BlogPost, "locale" | "slug"> & Partial<Pick<BlogPost, "type">>,
-): string {
+
+export function getBlogPostUrl(post: PostRoute & { locale: BlogLocale }): string {
+  const path = getPublicPostPath(post, post.locale);
+  if (!path) throw new Error(`Notícia sem editoria de publicação: ${post.slug}`);
+  return path;
+}
+
+export function getAbsoluteBlogPostUrl(post: PostRoute & { locale: BlogLocale }): string {
   return `${SITE_URL}${getBlogPostUrl(post)}`;
 }
+
 export function normalizeInternalContentLink(
   href: string,
   locale: BlogLocale = "pt-BR",
   posts: readonly BlogPost[] = blogPosts,
 ): string {
   if (!href || typeof href !== "string") return href;
-  if (href.startsWith("/noticias/")) {
-    const pathAndQuery = href.replace(/^\/noticias\//, "");
-    const pathOnly = pathAndQuery.split(/[?#]/)[0];
-    const slug = pathOnly.split("/").at(-1) || "";
-    const targetPost = posts.find((p) => p.locale === locale && p.slug === slug);
-    if (targetPost?.type === "news") {
-      const suffix = href.slice(`/noticias/${pathOnly}`.length);
-      return `${getBlogPostUrl(targetPost)}${suffix}`;
-    }
-    const rest = href.slice(`/noticias/${slug}`.length);
-    return `${getBlogHubPath(locale)}/${slug}${rest}`;
+  if (posts === blogPosts && /^\/noticias\/[^/?#]+\/[^/?#]+/.test(href)) return href;
+  const match = /^\/(?:noticias\/(?:[^/?#]+\/)?|blog\/)([^/?#]+)\/?([?#].*)?$/.exec(href);
+  if (match) {
+    const [, slug, suffix = ""] = match;
+    const post = posts.find((p) => p.locale === locale && p.slug === slug);
+    if (post) return `${getBlogPostUrl(post)}${suffix}`;
   }
   return href;
 }
