@@ -16,6 +16,7 @@ import {
   EDITORIAL_SECTION_BY_SLUG,
   getEditorialSectionBySlug,
   getEditorialSectionPath,
+  getPostKicker,
   resolvePostSections,
   type EditorialSection,
 } from "@/lib/editorial/taxonomy";
@@ -364,7 +365,7 @@ export function buildBlogArticleMetadata(post: BlogPost): Metadata {
       modifiedTime: post.updatedAt,
       authors: [post.authorName],
       tags: [...post.tags],
-      section: post.category,
+      section: getPostKicker(post),
       images: [image],
     },
     twitter: {

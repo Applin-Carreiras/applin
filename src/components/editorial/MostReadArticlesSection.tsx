@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { BlogLocale, BlogPost } from "@/lib/seo/blog";
 import { getBlogPostUrl, getPublishedBlogPosts } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
+import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 // Slugs mais acessados segundo dados consolidados do Google Search Console
 export const TOP_EVERGREEN_SLUGS = [
@@ -155,7 +156,7 @@ export default function MostReadArticlesSection({
                 {/* Informações e título do artigo (meio) */}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
-                    <span>{post.category}</span>
+                    <span>{getPostKicker(post)}</span>
                     {post.readingTime && (
                       <>
                         <span aria-hidden="true" className="text-zinc-500 dark:text-zinc-400">·</span>

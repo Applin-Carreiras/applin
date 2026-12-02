@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import type { BlogLocale } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS, getBlogPostBySlug } from "@/lib/seo/blog";
+import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 export const blogArticleOpenGraphImageSize = {
   width: 1200,
@@ -47,7 +48,7 @@ export function renderBlogArticleOpenGraphImage({ locale, slug }: RenderBlogArti
       <div style={containerStyle}>
         <div style={brandStyle}>applin</div>
         <div style={badgeStyle}>
-          {labels.blogName} · {post.category}
+          {labels.blogName} · {getPostKicker(post)}
         </div>
         <div style={titleStyle}>{post.title}</div>
       </div>

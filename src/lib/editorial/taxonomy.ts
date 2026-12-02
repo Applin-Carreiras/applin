@@ -140,3 +140,22 @@ export function getEditorialSectionPath(section: EditorialSection): string {
 export function getEditorialSectionLabel(section: EditorialSection): string {
   return EDITORIAL_SECTION_BY_SLUG[section].label;
 }
+
+/**
+ * Rótulo exibido acima do título (kicker). Notícias usam a editoria de
+ * publicação; `category` é a taxonomia dos guias e chega com o padrão
+ * "Carreira & Nichos" na maioria das notícias.
+ */
+export function getPostKicker(post: {
+  slug: string;
+  type?: string;
+  category?: string;
+  section?: unknown;
+  publishedSection?: unknown;
+}): string | undefined {
+  if (post.type === "news") {
+    const { publishedSection } = resolvePostSections(post);
+    if (publishedSection) return getEditorialSectionLabel(publishedSection);
+  }
+  return post.category || undefined;
+}

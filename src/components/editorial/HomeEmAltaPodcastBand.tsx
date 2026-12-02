@@ -5,6 +5,7 @@ import type { BlogRegistryPost } from "@/lib/editorial/registry";
 import type { ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
 import { getBlogPostUrl } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
+import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 interface HomeEmAltaPodcastBandProps {
   articles: readonly BlogRegistryPost[];
@@ -65,7 +66,7 @@ export default function HomeEmAltaPodcastBand({
                       </div>
                     )}
                     <span className="mt-2.5 block text-[11px] font-bold uppercase tracking-wider text-[#BA2221] dark:text-red-400">
-                      {article.category || "Carreira"}
+                      {getPostKicker(article) || "Carreira"}
                     </span>
                     <h3 className="mt-1 font-serif text-base font-bold text-[#0A2540] dark:text-white group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug line-clamp-3">
                       {article.title}

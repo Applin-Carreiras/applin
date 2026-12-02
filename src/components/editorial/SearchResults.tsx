@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { SearchResult } from "@/lib/editorial/searchArticles";
 import { getBlogPostUrl } from "@/lib/seo/blog";
+import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 interface SearchResultsProps {
   results: SearchResult[];
@@ -39,7 +40,7 @@ export default function SearchResults({ results, query, onSelect }: SearchResult
                   className="group block min-h-[48px] py-3.5 px-3 rounded-lg hover:bg-zinc-50 dark:hover:bg-zinc-800/60 focus-visible:outline-2 focus-visible:outline-zinc-900 transition-colors"
                 >
                   <span className="inline-block text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-                    {article.category}
+                    {getPostKicker(article)}
                   </span>
                   <h3 className="mt-1 text-lg sm:text-xl font-bold leading-snug text-zinc-900 dark:text-zinc-100 group-hover:underline">
                     {article.title}

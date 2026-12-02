@@ -4,6 +4,7 @@ import type { BlogPost } from "@/lib/seo/blog";
 import { getBlogPostUrl, getBlogAuthorUrl } from "@/lib/seo/blog";
 import { formatEditorialDate } from "@/lib/editorial/formatDate";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
+import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 export default function BlogArchiveGrid({ posts }: { posts: readonly BlogPost[] }) {
   return (
@@ -43,7 +44,7 @@ export default function BlogArchiveGrid({ posts }: { posts: readonly BlogPost[] 
                 ) : (
                   <div className="flex aspect-[40/21] w-full items-center justify-center bg-zinc-100 dark:bg-zinc-800 p-4 text-center">
                     <span className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
-                      {post.category || "Applin Editorial"}
+                      {getPostKicker(post) || "Applin Editorial"}
                     </span>
                   </div>
                 )}
@@ -52,7 +53,7 @@ export default function BlogArchiveGrid({ posts }: { posts: readonly BlogPost[] 
               <div className="p-5">
                 <div className="mb-2 flex items-center justify-between">
                   <span className="inline-flex items-center rounded-full bg-emerald-100 dark:bg-emerald-950/40 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-300">
-                    {post.category}
+                    {getPostKicker(post)}
                   </span>
                   {post.readingTime && (
                     <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">

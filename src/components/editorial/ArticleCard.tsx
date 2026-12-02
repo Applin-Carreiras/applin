@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { BlogRegistryPost } from "@/lib/editorial/registry";
 import { getBlogPostUrl } from "@/lib/seo/blog";
+import { getPostKicker } from "@/lib/editorial/taxonomy";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 import { formatEditorialDate } from "@/lib/editorial/formatDate";
 
@@ -41,7 +42,9 @@ export default function ArticleCard({
     article.media?.coverAlt ||
     (article.title ? `Ilustração do artigo: ${article.title}` : "Ilustração do artigo");
 
-  const categoryLabel = getCategoryLabel(article.category, article.slug);
+  const categoryLabel =
+    (article.type === "news" ? getPostKicker(article) : undefined) ??
+    getCategoryLabel(article.category, article.slug);
 
   return (
     <article className="group flex flex-row-reverse sm:flex-col items-start justify-between sm:justify-start gap-4 sm:gap-3 border-b border-zinc-100 dark:border-zinc-800/60 pb-5 sm:border-b-0 sm:pb-0 transition-colors">
