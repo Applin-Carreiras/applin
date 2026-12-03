@@ -4,6 +4,8 @@ import StructuredData, {
   buildEditorialHomeStructuredData,
 } from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts, fetchMostReadSlugs } from "@/lib/editorial/articleService";
+import { fetchPublishedWebStories } from "@/lib/editorial/webStoriesService";
+import type { WebStoryRecord } from "@/lib/editorial/webStories";
 import { fetchWorkerIndicators, FALLBACK_INDICATORS, type WorkerIndicator } from "@/lib/editorial/indicators";
 import {
   fetchLiveEditorialVideos,
@@ -62,18 +64,21 @@ export default async function HomePage(props: HomePageProps) {
   let mostReadSlugs: string[] = [];
   let indicators: readonly WorkerIndicator[] = FALLBACK_INDICATORS;
   let videos: readonly EditorialVideoItem[] = getFallbackEditorialVideos();
+  let webStories: readonly WebStoryRecord[] = [];
   try {
-    const [postsResult, mostReadResult, indicatorsResult, videosResult] =
+    const [postsResult, mostReadResult, indicatorsResult, videosResult, webStoriesResult] =
       await Promise.all([
         fetchLiveEditorialPosts(),
         fetchMostReadSlugs(),
         fetchWorkerIndicators(),
         fetchLiveEditorialVideos(),
+        fetchPublishedWebStories(6),
       ]);
     livePosts = postsResult as readonly BlogRegistryPost[];
     mostReadSlugs = mostReadResult;
     indicators = indicatorsResult;
     videos = videosResult;
+    webStories = webStoriesResult;
   } catch {
     livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
   }
@@ -90,6 +95,7 @@ export default async function HomePage(props: HomePageProps) {
         mostReadSlugs={mostReadSlugs}
         indicators={indicators}
         videos={videos}
+        webStories={webStories}
         searchParams={searchParams}
       />
     </>

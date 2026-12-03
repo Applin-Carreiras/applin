@@ -12,6 +12,8 @@ import { FALLBACK_INDICATORS, type WorkerIndicator } from "@/lib/editorial/indic
 import { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
 import HomeVideosSection from "@/components/editorial/HomeVideosSection";
+import WebStoriesStripSection from "@/components/editorial/WebStoriesStripSection";
+import type { WebStoryRecord } from "@/lib/editorial/webStories";
 import EditorialClusterSection from "@/components/editorial/EditorialClusterSection";
 import {
   getFallbackEditorialVideos,
@@ -41,6 +43,7 @@ interface InstitutionalLandingClientProps {
   mostReadSlugs?: readonly string[];
   indicators?: readonly WorkerIndicator[];
   videos?: readonly EditorialVideoItem[];
+  webStories?: readonly WebStoryRecord[];
   searchParams?: { categoria?: string; pagina?: string; ordem?: string };
 }
 
@@ -49,6 +52,7 @@ export default function InstitutionalLandingClient({
   mostReadSlugs,
   indicators = FALLBACK_INDICATORS,
   videos,
+  webStories = [],
   searchParams,
 }: InstitutionalLandingClientProps = {}) {
   const editorialVideos = videos ?? getFallbackEditorialVideos();
@@ -208,6 +212,14 @@ export default function InstitutionalLandingClient({
 
           {/* VÍDEOS EM DESTAQUE (ENXUTO + MODAL LIGHTBOX) */}
           <HomeVideosSection videos={editorialVideos} />
+
+          {/* WEB STORIES RECENTES (LINKS DIRETOS AMP PARA DISCOVERY & GOOGLEBOT) */}
+          <WebStoriesStripSection
+            stories={webStories}
+            heading="Web Stories em Destaque"
+            description="Resumos visuais rápidos sobre salário, benefícios, vagas e currículo para ler no celular."
+            maxItems={6}
+          />
         </>
       ) : (
         <section

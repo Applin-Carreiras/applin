@@ -3,9 +3,14 @@ import { notFound } from "next/navigation";
 import StickySectionHero from "@/components/editorial/StickySectionHero";
 import ClusterHubClient from "@/components/editorial/ClusterHubClient";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
+import WebStoriesStripSection from "@/components/editorial/WebStoriesStripSection";
 import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
 import StructuredData from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
+import {
+  fetchPublishedWebStories,
+  filterWebStoriesForSection,
+} from "@/lib/editorial/webStoriesService";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import {
   EDITORIAL_SECTIONS,
@@ -68,12 +73,14 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
   if (!section) notFound();
 
   let livePosts: readonly BlogRegistryPost[];
-  try {
-    livePosts = (await fetchLiveEditorialPosts()) as readonly BlogRegistryPost[];
-  } catch (err) {
-    console.warn(`[EditorialSectionPage:${slug}] Fallback para registro local:`, err);
-    livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
-  }
+  const [postsResult, allStories] = await Promise.all([
+    fetchLiveEditorialPosts().catch((err) => {
+      console.warn(`[EditorialSectionPage:${slug}] Fallback para registro local:`, err);
+      return blogPostsFromRegistry as readonly BlogRegistryPost[];
+    }),
+    fetchPublishedWebStories(48),
+  ]);
+  livePosts = postsResult as readonly BlogRegistryPost[];
 
   const publishedAll = livePosts
     .filter((article) => article.status === "published" && article.locale === "pt-BR")
@@ -81,6 +88,7 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
   const sectionArticles = publishedAll.filter(
     (article) => getEditorialSectionForPost(article) === section.slug,
   );
+  const sectionStories = filterWebStoriesForSection(allStories, sectionArticles, section.slug, 4);
   const guideArticles = publishedAll.filter((article) => article.type !== "news");
   const canonicalUrl = `${BLOG_SITE_URL}/${section.slug}`;
   const structuredData = {
@@ -137,6 +145,12 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
           articles={sectionArticles}
           searchPlaceholder={`Buscar em ${section.label.toLowerCase()}...`}
           clusterLabel={section.label}
+        />
+        <WebStoriesStripSection
+          stories={sectionStories}
+          heading={`Web Stories em ${section.label}`}
+          description={`Resumos visuais rápidos sobre ${section.label.toLowerCase()} para ler no celular.`}
+          maxItems={4}
         />
         <AdSenseDisplay className="!my-6" />
         <ToolsGuidesFeed articles={guideArticles} />
