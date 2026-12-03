@@ -34,6 +34,8 @@ export async function GET(
     sourceSlug: record.sourceSlug,
     sourceType: record.sourceType,
     posterPortraitUrl: record.posterPortraitUrl,
+    posterSquareUrl: record.posterSquareUrl,
+    posterLandscapeUrl: record.posterLandscapeUrl,
     publisherLogoUrl: record.publisherLogoUrl,
     outlinkUrl: record.outlinkUrl,
     outlinkLabel: record.outlinkLabel || "Ler matéria completa",
