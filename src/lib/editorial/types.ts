@@ -79,6 +79,11 @@ interface BlogArticleTranslationBase {
   authorName: string;
   heroAnswer: string;
   tags: readonly string[];
+  wikidata?: readonly {
+    qid: string;
+    label?: string;
+    url: string;
+  }[];
   keyTakeaways?: readonly string[];
   sources?: readonly BlogArticleSource[];
   faq?: readonly BlogArticleFaqItem[];

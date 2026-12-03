@@ -104,12 +104,44 @@ function buildApplinWebSite() {
   };
 }
 
+function buildArticleAboutEntities(post: BlogPost): Array<{ "@type": "Thing"; name: string; sameAs?: string }> {
+  const seenSameAs = new Set<string>();
+  const seenNames = new Set<string>();
+  const items: Array<{ "@type": "Thing"; name: string; sameAs?: string }> = [];
+  for (const entity of post.wikidata ?? []) {
+    if (!entity?.url || seenSameAs.has(entity.url)) continue;
+    seenSameAs.add(entity.url);
+    const name = entity.label || entity.qid;
+    seenNames.add(name.toLowerCase());
+    items.push({ "@type": "Thing", name, sameAs: entity.url });
+  }
+  for (const tag of post.tags) {
+    const wikiEntity = resolveWikidataEntity(tag);
+    if (wikiEntity && !seenSameAs.has(wikiEntity.url)) {
+      seenSameAs.add(wikiEntity.url);
+      items.push({ "@type": "Thing", name: tag, sameAs: wikiEntity.url });
+    } else if (!wikiEntity && !seenNames.has(tag.toLowerCase())) {
+      seenNames.add(tag.toLowerCase());
+      items.push({ "@type": "Thing", name: tag });
+    }
+  }
+  return items;
+}
+
 function cleanTextForSchema(raw: string): string {
   return raw
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/[*_`#]/g, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function truncateAtWordBoundary(raw: string, maxLength = 70): string {
+  const text = raw.trim();
+  if (text.length <= maxLength) return text;
+  const sliced = text.slice(0, maxLength);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return (lastSpace > 20 ? sliced.slice(0, lastSpace) : sliced).trim();
 }
 
 export function buildHowToNode(
@@ -155,13 +187,13 @@ export function buildHowToNode(
       methodologyBox.paragraphs.forEach((p: string, idx: number) => {
         const cleaned = cleanTextForSchema(p);
         if (cleaned) {
-          const shortName = cleaned.split(/[.:—–-]/)[0].trim().slice(0, 70);
+          const shortName = truncateAtWordBoundary(cleaned.split(/[.:—–-]/)[0], 70);
           steps.push({
             "@type": "HowToStep",
             position: idx + 1,
             name: shortName || `Etapa ${idx + 1}`,
             text: cleaned,
-            url: `${pageUrl}#step-${idx + 1}`,
+            url: pageUrl,
           });
         }
       });
@@ -177,13 +209,13 @@ export function buildHowToNode(
         checklistBlock.items.forEach((item: string, idx: number) => {
           const cleaned = cleanTextForSchema(item);
           if (cleaned) {
-            const shortName = cleaned.split(/[.:-]/)[0].trim().slice(0, 70);
+            const shortName = truncateAtWordBoundary(cleaned.split(/[.:-]/)[0], 70);
             steps.push({
               "@type": "HowToStep",
               position: idx + 1,
               name: `Passo ${idx + 1}: ${shortName || `Etapa ${idx + 1}`}`,
               text: cleaned,
-              url: `${pageUrl}#step-${idx + 1}`,
+              url: pageUrl,
             });
           }
         });
@@ -200,13 +232,13 @@ export function buildHowToNode(
         orderedList.items.forEach((item: string, idx: number) => {
           const cleaned = cleanTextForSchema(item);
           if (cleaned) {
-            const shortName = cleaned.split(/[.:-]/)[0].trim().slice(0, 70);
+            const shortName = truncateAtWordBoundary(cleaned.split(/[.:-]/)[0], 70);
             steps.push({
               "@type": "HowToStep",
               position: idx + 1,
               name: `Passo ${idx + 1}: ${shortName || `Etapa ${idx + 1}`}`,
               text: cleaned,
-              url: `${pageUrl}#step-${idx + 1}`,
+              url: pageUrl,
             });
           }
         });
@@ -440,7 +472,7 @@ export function buildBlogPostingStructuredData(
     ...(isNews && post.factDate ? { dateline: `${post.factDate} — Redação Applin Carreiras` } : {}),
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: ["h1", ".hero-answer", "article > p:first-of-type"],
+      cssSelector: ["h1", ".hero-answer"],
     },
     image: buildArticleImagesField({
       coverImage: buildArticleImageObject(post),
@@ -467,14 +499,7 @@ export function buildBlogPostingStructuredData(
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
-    about: post.tags.map((tag) => {
-      const wikiEntity = resolveWikidataEntity(tag);
-      return {
-        "@type": "Thing",
-        name: tag,
-        ...(wikiEntity ? { sameAs: wikiEntity.url } : {}),
-      };
-    }),
+    about: buildArticleAboutEntities(post),
   };
 
   if (post.sources && post.sources.length > 0) {

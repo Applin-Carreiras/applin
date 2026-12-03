@@ -160,7 +160,7 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(steps[0].position).toBe(1);
       expect(steps[0].name).toContain("Passo 1");
       expect(steps[0].text).toBe("Defina seus dados de contato e LinkedIn atualizado");
-      expect(steps[0].url).toBe("https://applin.com.br/blog/como-fazer-curriculo-perfeito#step-1");
+      expect(steps[0].url).toBe("https://applin.com.br/blog/como-fazer-curriculo-perfeito");
     });
 
     it("extracts HowToSteps from ordered list blocks in AST", () => {

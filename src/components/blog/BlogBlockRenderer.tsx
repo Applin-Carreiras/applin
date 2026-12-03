@@ -14,8 +14,8 @@ export function renderInlineContent(
 ): ReactNode {
   if (!text) return "";
   const pattern = options?.highlightPlaceholders
-    ? /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\)|\[[A-Za-z0-9À-ÿ][^\]\n]{0,50}\])/g
-    : /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
+    ? /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|\[[A-Za-z0-9À-ÿ][^\]\n]{0,50}\])/g
+    : /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
   const parts = text.split(pattern);
 
   return parts.map((part, index) => {
@@ -28,6 +28,16 @@ export function renderInlineContent(
     }
     if (part.startsWith("*") && part.endsWith("*")) {
       return <em key={index}>{part.slice(1, -1)}</em>;
+    }
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return (
+        <code
+          key={index}
+          className="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 font-mono text-[0.9em] text-zinc-900 dark:text-zinc-100"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
     }
     const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (linkMatch) {

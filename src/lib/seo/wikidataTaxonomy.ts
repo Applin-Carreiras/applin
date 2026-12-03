@@ -19,8 +19,10 @@ export const WIKIDATA_TOPIC_TAXONOMY: Readonly<Record<string, WikidataEntityRef>
   "modelo-de-curriculo": { qid: "Q186649", name: "Curriculum vitae", url: "https://www.wikidata.org/wiki/Q186649" },
 
   // Processo Seletivo e Entrevistas
-  "entrevista-de-emprego": { qid: "Q149999", name: "Entrevista de emprego", url: "https://www.wikidata.org/wiki/Q149999" },
-  "entrevista": { qid: "Q149999", name: "Entrevista de emprego", url: "https://www.wikidata.org/wiki/Q149999" },
+  "entrevista-de-emprego": { qid: "Q850171", name: "Entrevista de emprego", url: "https://www.wikidata.org/wiki/Q850171" },
+  "entrevista": { qid: "Q850171", name: "Entrevista de emprego", url: "https://www.wikidata.org/wiki/Q850171" },
+  "entrevista-50-mais": { qid: "Q850171", name: "Entrevista de emprego", url: "https://www.wikidata.org/wiki/Q850171" },
+  "etarismo": { qid: "Q438946", name: "Etarismo", url: "https://www.wikidata.org/wiki/Q438946" },
   "processo-seletivo": { qid: "Q724395", name: "Recrutamento e seleção", url: "https://www.wikidata.org/wiki/Q724395" },
   "processos-seletivos": { qid: "Q724395", name: "Recrutamento e seleção", url: "https://www.wikidata.org/wiki/Q724395" },
   "metodo-star": { qid: "Q7600867", name: "Técnica STAR de entrevista", url: "https://www.wikidata.org/wiki/Q7600867" },

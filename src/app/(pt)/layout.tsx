@@ -9,6 +9,7 @@ import {
   GlobalPodcastProvider,
   PodcastFooterSpacer,
 } from "@/components/editorial/GlobalPodcastProvider";
+import { EditorialSectionProvider } from "@/components/layout/EditorialSectionContext";
 import { defaultMetadata } from "../AppRootLayout";
 import "../globals.css";
 
@@ -22,19 +23,21 @@ export default function PortugueseRootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <GlobalPodcastProvider>
-      <div className="editorial flex min-h-screen flex-col bg-[var(--editorial-bg)] text-[var(--editorial-body-text)]">
-        <RootHeader />
-        <IndicatorsTickerBar />
-        <main id="main-content" className="flex-1 min-h-[70vh]">
-          {children}
-        </main>
-        <Footer />
-        <PodcastFooterSpacer />
-        <FloatingAction mode="top" />
-        <TypebotBubble />
-        <ToastNotification />
-      </div>
-    </GlobalPodcastProvider>
+    <EditorialSectionProvider>
+      <GlobalPodcastProvider>
+        <div className="editorial flex min-h-screen flex-col bg-[var(--editorial-bg)] text-[var(--editorial-body-text)]">
+          <RootHeader />
+          <IndicatorsTickerBar />
+          <main id="main-content" className="flex-1 min-h-[70vh]">
+            {children}
+          </main>
+          <Footer />
+          <PodcastFooterSpacer />
+          <FloatingAction mode="top" />
+          <TypebotBubble />
+          <ToastNotification />
+        </div>
+      </GlobalPodcastProvider>
+    </EditorialSectionProvider>
   );
 }

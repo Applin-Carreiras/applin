@@ -12,6 +12,8 @@ import type { BlogPost, BlogPostSlug, BlogLocale, BlogSource } from "@/lib/seo/b
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 import { formatBlogDateTime } from "@/lib/seo/date";
 import { resolveAuthorEntity } from "@/lib/editorial/authors";
+import { resolvePostSections } from "@/lib/editorial/taxonomy";
+import { EditorialSectionSync } from "@/components/layout/EditorialSectionContext";
 import BlogArticleCover from "@/components/blog/BlogArticleCover";
 import BlogAuthorCard from "@/components/blog/BlogAuthorCard";
 import BlogBreadcrumb from "@/components/blog/BlogBreadcrumb";
@@ -164,6 +166,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const isNews = post.type === "news";
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);
+  const { section: resolvedSection } = resolvePostSections(post);
   const tocItems = customTocItems ?? getBlogArticleToc(post.articleId);
   const isSensitive = isSensitiveTopic(post);
   const authorEntity = resolveAuthorEntity(post.authorName);
@@ -203,6 +206,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   return (
     <div className="relative mx-auto flex w-full max-w-[1440px] justify-center gap-6 xl:gap-8 px-2 sm:px-4 lg:px-6 my-4 md:my-8">
       <article className="blog-layout w-full max-w-[720px] min-w-0 px-4 sm:px-6 md:px-8 pb-10 pt-4 md:pb-16 md:pt-8">
+        <EditorialSectionSync section={resolvedSection} />
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
       <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
@@ -212,7 +216,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           {post.title}
         </h1>
 
-        <p className="w-full text-base sm:text-lg leading-[1.65] text-zinc-700 dark:text-zinc-300 font-normal">
+        <p className="hero-answer w-full text-base sm:text-lg leading-[1.65] text-zinc-700 dark:text-zinc-300 font-normal">
           {post.heroAnswer}
         </p>
 

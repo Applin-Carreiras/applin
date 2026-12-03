@@ -47,9 +47,9 @@ Os hubs temáticos (`/ferramentas`, `/podcasts`, `/noticias`, `/indicadores`) e 
 * **Player Global Persistente ([GlobalPodcastProvider.tsx](file:///c:/Users/GenildoBurgosBarros/Desktop/bitbucket/teste/applin/src/components/editorial/GlobalPodcastProvider.tsx)):** Envolve o layout `(pt)` mantendo a faixa fixa de áudio colada ao rodapé (`bottom-0 inset-x-0 z-50`) entre navegações, deslocando o `FloatingAction` automaticamente quando visível.
 
 ### 1.3 Arquitetura Visual Applin 3.0 (Padrão Editorial Estilo InfoMoney)
-* **Navegação (`RootHeader.tsx` + `IndicatorsTickerBar.tsx`):**
+* **Navegação (`RootHeader.tsx` + `EditorialSectionContext.tsx` + `IndicatorsTickerBar.tsx`):**
   * Barra superior fixa (`sticky top-0`) em 3 colunas simétricas: menu drawer (mobile + desktop) + busca à esquerda, logo centralizada e CTA `Ferramentas Grátis` à direita.
-  * Sub-barra editorial centralizada (9 pilares: `Início`, `Últimas Notícias`, `Carreira`, `Mercado & Dados`, `Ofícios & Currículo`, `Maturidade 50+`, `Negócios & MEI`, `Direitos & Dinheiro`, `Podcasts`) e faixa animada `IndicatorsTickerBar` que rolam naturalmente com a página para liberar espaço de leitura.
+  * Sub-barra editorial centralizada (9 pilares: `Início`, `Últimas Notícias`, `Carreira`, `Mercado & Dados`, `Ofícios & Currículo`, `Maturidade 50+`, `Negócios & MEI`, `Direitos & Dinheiro`, `Podcasts`) com destaque dinâmico via `EditorialSectionSync` em artigos `/blog/<slug>`, e faixa animada `IndicatorsTickerBar` que rolam naturalmente com a página para liberar espaço de leitura.
 * **Home (`InstitutionalLandingClient.tsx`):**
   * `HomeEditorialHero` (3 colunas: Manchete + `Tempo real` + `Mais Lidos`) &rarr; `HomeIndicatorsPanel` (gráfico SVG SSR + tabelas) &rarr; `HomeEmAltaPodcastBand` (`Em alta` + `Podcast Applin Lê`) &rarr; `HomeToolsStrip` &rarr; `EditorialSpotlightBand` (faixa full-bleed `#F7F8FA`) &rarr; Clusters & Últimos Guias.
 * **Indicadores Econômicos e do Trabalho (`/indicadores` e `/indicadores/[slug]`):**

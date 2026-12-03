@@ -18,7 +18,7 @@ describe("wikidataTaxonomy — Semantic Entity Resolution", () => {
 
     const interview = resolveWikidataEntity("entrevista-de-emprego");
     expect(interview).toBeDefined();
-    expect(interview?.qid).toBe("Q149999");
+    expect(interview?.qid).toBe("Q850171");
   });
 
   it("handles case insensitivity, accents and punctuation gracefully", () => {
@@ -29,7 +29,7 @@ describe("wikidataTaxonomy — Semantic Entity Resolution", () => {
     expect(atsCaps?.qid).toBe("Q738983");
 
     const interviewAccented = resolveWikidataEntity("Entrevista de Emprego");
-    expect(interviewAccented?.qid).toBe("Q149999");
+    expect(interviewAccented?.qid).toBe("Q850171");
 
     const ai = resolveWikidataEntity("Inteligência Artificial");
     expect(ai?.qid).toBe("Q11660");
