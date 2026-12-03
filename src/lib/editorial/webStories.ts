@@ -20,8 +20,9 @@ export const WEB_STORY_LIMITS = {
   minSlides: 4,
   maxSlides: 30,
   maxTitleChars: 60,
-  maxSlideTitleChars: 55,
-  maxSlideTextChars: 140,
+  maxSlideTitleChars: 50,
+  maxSlideTextChars: 125,
+  maxSlideTotalChars: 175,
 } as const;
 
 export interface WebStorySlide {
@@ -46,9 +47,13 @@ export interface WebStoryRecord {
   sourceSlug?: string;
   sourceType?: "article" | "news";
   posterPortraitUrl: string;
+  posterSquareUrl?: string;
+  posterLandscapeUrl?: string;
   publisherLogoUrl?: string;
   outlinkUrl: string;
   outlinkLabel: string;
+  sourceContentHash?: string;
+  queuedAt?: string;
   slides: WebStorySlide[];
   publishedAt: string;
   updatedAt: string;
@@ -103,19 +108,29 @@ export function validateWebStoryPayload(
     if (!slide.imageUrl?.startsWith("https://")) {
       errors.push(`Slide ${pos}: imageUrl deve ser HTTPS absoluto.`);
     }
-    if (!slide.title?.trim()) {
+    const slideTitle = slide.title?.trim() ?? "";
+    const slideText = slide.text?.trim() ?? "";
+
+    if (!slideTitle) {
       errors.push(`Slide ${pos}: title é obrigatório.`);
-    } else if (slide.title.trim().length > WEB_STORY_LIMITS.maxSlideTitleChars) {
+    } else if (slideTitle.length > WEB_STORY_LIMITS.maxSlideTitleChars) {
       errors.push(
         `Slide ${pos}: title excede ${WEB_STORY_LIMITS.maxSlideTitleChars} caracteres.`,
       );
     }
-    if (
-      slide.text &&
-      slide.text.trim().length > WEB_STORY_LIMITS.maxSlideTextChars
-    ) {
+    if (slideText.length > WEB_STORY_LIMITS.maxSlideTextChars) {
       errors.push(
-        `Slide ${pos}: text excede ${WEB_STORY_LIMITS.maxSlideTextChars} caracteres (${slide.text.trim().length}).`,
+        `Slide ${pos}: text excede ${WEB_STORY_LIMITS.maxSlideTextChars} caracteres (${slideText.length}).`,
+      );
+    }
+    if (slideTitle.length + slideText.length > WEB_STORY_LIMITS.maxSlideTotalChars) {
+      errors.push(
+        `Slide ${pos}: soma title + text excede ${WEB_STORY_LIMITS.maxSlideTotalChars} caracteres (${slideTitle.length + slideText.length}).`,
+      );
+    }
+    if (/(?:\.\.\.|…)$/.test(slideTitle) || /(?:\.\.\.|…)$/.test(slideText)) {
+      errors.push(
+        `Slide ${pos}: texto não deve terminar truncado com reticências ('…' ou '...').`,
       );
     }
   });

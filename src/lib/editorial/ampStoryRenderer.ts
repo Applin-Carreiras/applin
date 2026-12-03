@@ -228,7 +228,15 @@ export function renderAmpStoryHtml(story: WebStoryRecord): string {
     <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1" />
     <title>${escapeHtml(story.title)} | Applin</title>
     <meta name="description" content="${escapeHtml(story.description)}" />
+    <meta name="robots" content="max-image-preview:large" />
     <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="${escapeHtml(WEB_STORY_PUBLISHER_NAME)}" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="${escapeHtml(story.title)}" />
+    <meta property="og:description" content="${escapeHtml(story.description)}" />
+    <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
+    <meta property="og:image" content="${escapeHtml(story.posterPortraitUrl)}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -247,7 +255,15 @@ export function renderAmpStoryHtml(story: WebStoryRecord): string {
       title="${escapeHtml(story.title)}"
       publisher="${escapeHtml(WEB_STORY_PUBLISHER_NAME)}"
       publisher-logo-src="${escapeHtml(publisherLogoUrl)}"
-      poster-portrait-src="${escapeHtml(story.posterPortraitUrl)}"
+      poster-portrait-src="${escapeHtml(story.posterPortraitUrl)}"${
+        story.posterSquareUrl
+          ? `\n      poster-square-src="${escapeHtml(story.posterSquareUrl)}"`
+          : ""
+      }${
+        story.posterLandscapeUrl
+          ? `\n      poster-landscape-src="${escapeHtml(story.posterLandscapeUrl)}"`
+          : ""
+      }
     >
 ${slidesHtml}
     </amp-story>
