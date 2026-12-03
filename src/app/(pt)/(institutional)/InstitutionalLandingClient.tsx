@@ -218,7 +218,7 @@ export default function InstitutionalLandingClient({
             stories={webStories}
             heading="Web Stories em Destaque"
             description="Resumos visuais rápidos sobre salário, benefícios, vagas e currículo para ler no celular."
-            maxItems={6}
+            maxItems={5}
           />
         </>
       ) : (

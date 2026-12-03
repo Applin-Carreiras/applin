@@ -72,7 +72,7 @@ export default async function HomePage(props: HomePageProps) {
         fetchMostReadSlugs(),
         fetchWorkerIndicators(),
         fetchLiveEditorialVideos(),
-        fetchPublishedWebStories(6),
+        fetchPublishedWebStories(5),
       ]);
     livePosts = postsResult as readonly BlogRegistryPost[];
     mostReadSlugs = mostReadResult;

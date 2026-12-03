@@ -72,7 +72,6 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
   const section = getSection(slug);
   if (!section) notFound();
 
-  let livePosts: readonly BlogRegistryPost[];
   const [postsResult, allStories] = await Promise.all([
     fetchLiveEditorialPosts().catch((err) => {
       console.warn(`[EditorialSectionPage:${slug}] Fallback para registro local:`, err);
@@ -80,7 +79,7 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
     }),
     fetchPublishedWebStories(48),
   ]);
-  livePosts = postsResult as readonly BlogRegistryPost[];
+  const livePosts = postsResult as readonly BlogRegistryPost[];
 
   const publishedAll = livePosts
     .filter((article) => article.status === "published" && article.locale === "pt-BR")
