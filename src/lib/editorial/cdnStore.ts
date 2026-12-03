@@ -534,6 +534,8 @@ export interface WebStoryCdnPayload {
   sourceSlug?: string;
   sourceType?: "article" | "news";
   posterPortraitUrl: string;
+  posterSquareUrl?: string;
+  posterLandscapeUrl?: string;
   publisherLogoUrl?: string;
   outlinkUrl: string;
   outlinkLabel?: string;
