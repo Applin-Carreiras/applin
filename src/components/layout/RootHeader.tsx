@@ -14,6 +14,7 @@ import AuthModal from "@/components/auth/AuthModal";
 import HeaderSavedBadge from "@/components/layout/HeaderSavedBadge";
 import { useCurrentUser, logout } from "@/lib/auth/authStore";
 import { getEditorialSectionFromPath } from "@/lib/editorial/taxonomy";
+import { useActiveEditorialSection } from "@/components/layout/EditorialSectionContext";
 
 const SearchOverlay = dynamic(() => import("@/components/editorial/SearchOverlay"), { ssr: false });
 
@@ -71,7 +72,8 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
 
   const homeHref = getInstitutionalRoutePath("home", routeLocale);
   const normalizedPath = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
-  const activeEditorialSection = getEditorialSectionFromPath(normalizedPath);
+  const contextEditorialSection = useActiveEditorialSection();
+  const activeEditorialSection = getEditorialSectionFromPath(normalizedPath) ?? contextEditorialSection;
 
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 

@@ -443,6 +443,7 @@ interface RemoteArticlePayload {
   editorialUpdatedAt?: string;
   readingTime?: string;
   tags?: string[];
+  wikidata?: Array<{ qid: string; label?: string; url: string }>;
   relatedArticleIds?: string[];
   keyTakeaways?: string[];
   sources?: Array<{ title: string; url: string; publisher?: string; accessedAt?: string; isPrimary?: boolean }>;
@@ -491,6 +492,7 @@ export const fetchRemoteArticleData = cache(
           editorialUpdatedAt: cdnArticle.editorialUpdatedAt,
           readingTime: cdnArticle.readingTime ?? "6 min",
           tags: cdnArticle.tags,
+          wikidata: cdnArticle.wikidata,
           relatedArticleIds: cdnArticle.relatedArticleIds,
           keyTakeaways: cdnArticle.keyTakeaways,
           sources: cdnArticle.sources,
@@ -645,6 +647,7 @@ function mapRemotePayloadToBlogPost(
     localFallback?.editorialUpdatedAt;
   const readingTime = meta.readingTime || remote.readingTime || localFallback?.readingTime || "6 min";
   const tags = Array.isArray(meta.tags) ? meta.tags : (localFallback?.tags ?? []);
+  const wikidata = Array.isArray(meta.wikidata) ? meta.wikidata : localFallback?.wikidata;
   const relatedArticleIds = Array.isArray(meta.relatedArticleIds) ? meta.relatedArticleIds : (localFallback?.relatedArticleIds ?? []);
   const keyTakeaways = meta.keyTakeaways || localFallback?.keyTakeaways;
   const sources = meta.sources || localFallback?.sources;
@@ -687,6 +690,7 @@ function mapRemotePayloadToBlogPost(
     authorName,
     heroAnswer,
     tags,
+    wikidata,
     keyTakeaways,
     sources,
     faq,

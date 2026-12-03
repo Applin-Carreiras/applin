@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const ADSENSE_SCRIPT_SRC =
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1617947243547979";
@@ -12,6 +12,7 @@ export interface AdSenseUnitProps {
   className?: string;
   label?: string;
   responsive?: boolean;
+  collapseWhenUnfilled?: boolean;
 }
 
 export default function AdSenseUnit({
@@ -21,9 +22,27 @@ export default function AdSenseUnit({
   className = "",
   label = "Publicidade",
   responsive = false,
+  collapseWhenUnfilled = false,
 }: AdSenseUnitProps) {
   const adRef = useRef<HTMLModElement>(null);
   const pushedRef = useRef(false);
+  const [isUnfilled, setIsUnfilled] = useState(false);
+
+  useEffect(() => {
+    const element = adRef.current;
+    if (!collapseWhenUnfilled || !element || typeof MutationObserver === "undefined") return;
+
+    const checkStatus = () => {
+      if (element.getAttribute("data-ad-status") === "unfilled") {
+        setIsUnfilled(true);
+      }
+    };
+    checkStatus();
+
+    const statusObserver = new MutationObserver(checkStatus);
+    statusObserver.observe(element, { attributes: true, attributeFilter: ["data-ad-status"] });
+    return () => statusObserver.disconnect();
+  }, [collapseWhenUnfilled]);
 
   useEffect(() => {
     if (pushedRef.current) return;
@@ -84,6 +103,10 @@ export default function AdSenseUnit({
       return () => cancelAnimationFrame(raf);
     }
   }, [format]);
+
+  if (collapseWhenUnfilled && isUnfilled) {
+    return null;
+  }
 
   return (
     <aside
@@ -155,12 +178,38 @@ export function AdSenseSidebar({
   slot?: string;
   className?: string;
 }) {
+  const containerRef = useRef<HTMLElement>(null);
+  const [sidebarUnfilled, setSidebarUnfilled] = useState(false);
+
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root || typeof MutationObserver === "undefined") return;
+    const ins = root.querySelector("ins.adsbygoogle");
+    if (!ins) return;
+
+    const sync = () => {
+      if (ins.getAttribute("data-ad-status") === "unfilled") {
+        setSidebarUnfilled(true);
+      }
+    };
+    sync();
+
+    const observer = new MutationObserver(sync);
+    observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+    return () => observer.disconnect();
+  }, []);
+
+  if (sidebarUnfilled) {
+    return null;
+  }
+
   return (
     <aside
-      className={`hidden xl:block shrink-0 ${className}`}
+      ref={containerRef}
+      className={`hidden xl:block shrink-0 z-10 ${className}`}
       aria-label="Publicidade Lateral"
     >
-      <div className="sticky top-24 w-[160px] 2xl:w-[300px]">
+      <div className="sticky top-24 z-10 w-[160px] 2xl:w-[300px]">
         <div className="w-full overflow-hidden text-center rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 p-2 border border-zinc-100 dark:border-zinc-800/80 shadow-xs">
           <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
             Publicidade
@@ -170,6 +219,7 @@ export function AdSenseSidebar({
               slot={slot}
               format="auto"
               responsive
+              collapseWhenUnfilled
               className="!my-0 !p-0 !border-0 !bg-transparent w-full"
               label=""
             />

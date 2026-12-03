@@ -47,6 +47,7 @@ export interface EditorialCdnIndexEntry {
     blurDataURL?: string;
   };
   tags?: string[];
+  wikidata?: Array<{ qid: string; label?: string; url: string }>;
   relatedArticleIds?: string[];
   outboundLinks: string[];
   contentHash: string;
@@ -90,6 +91,7 @@ export interface EditorialCdnArticlePayload {
   factDate?: string;
   readingTime?: string;
   tags?: string[];
+  wikidata?: Array<{ qid: string; label?: string; url: string }>;
   relatedArticleIds?: string[];
   outboundLinks?: string[];
   keyTakeaways?: string[];

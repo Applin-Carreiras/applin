@@ -65,6 +65,7 @@ export interface BlogPost {
   authorName: string;
   heroAnswer: string;
   tags: readonly string[];
+  wikidata?: readonly { qid: string; label?: string; url: string }[];
   keyTakeaways?: readonly string[];
   sources?: readonly BlogSource[];
   faq?: readonly BlogFaqItem[];
