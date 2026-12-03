@@ -52,12 +52,14 @@ describe("modelo dual editorial /noticias e /blog sem loops", () => {
   }, 15000);
 
   it("redireciona a rota histórica de notícias para a URL canônica por editoria", async () => {
-    for (const post of newsPosts) {
-      await expect(
-        BlogArticleRoute({ locale: "pt-BR", slug: post.slug, expectedType: "news" }),
-      ).rejects.toMatchObject({ digest: expect.stringContaining(getBlogPostUrl(post)) });
-    }
-  });
+    await Promise.all(
+      newsPosts.map((post) =>
+        expect(
+          BlogArticleRoute({ locale: "pt-BR", slug: post.slug, expectedType: "news" }),
+        ).rejects.toMatchObject({ digest: expect.stringContaining(getBlogPostUrl(post)) }),
+      ),
+    );
+  }, 15000);
 
   it("separa staticParams entre /blog/[slug] e /noticias/[slug]", () => {
     const blogSlugs = new Set(getBlogArticleStaticParams("pt-BR").map((p) => p.slug));
