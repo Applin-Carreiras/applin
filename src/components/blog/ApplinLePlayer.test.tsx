@@ -64,20 +64,20 @@ describe("ApplinLePlayer (Lite Facade & Audio/Video Flywheel)", () => {
     expect(html).not.toContain("<iframe");
   });
 
-  it("renders audio streaming options for Spotify and Amazon Music with >= 40px touch targets", () => {
+  it("groups the date, native audio and streaming links in the same podcast card", () => {
     const html = renderToStaticMarkup(<ApplinLePlayer video={mockVideo} podcast={mockPodcast} />);
 
-    expect(html).toContain("Prefere ouvir no streaming?");
-    expect(html).toContain("Spotify");
-    expect(html).toContain("Amazon Music");
-    expect(html).toContain("https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR");
-    expect(html).toContain("music.amazon.com.br/podcasts");
-    expect(html).toContain("min-h-[40px]");
-    expect(html).toContain('id="podcast"');
-    expect(html).toContain('dateTime="2026-11-13T03:01:50Z"');
-    expect(html).toContain("13/11/2026");
-    expect(html).toContain("<audio");
-    expect(html).not.toContain("Ouvir no player global");
+    container!.innerHTML = html;
+    const card = container!.querySelector("#podcast > div:first-child");
+    expect(card?.querySelector("time")?.dateTime).toBe(mockPodcast.publishedAt);
+    expect(card?.querySelector("time")?.textContent).toBe("13 de nov. de 2026");
+    expect(card?.querySelector("details")?.open).toBe(true);
+    expect(card?.querySelector("summary")?.textContent).toBe("Ouvir nesta página");
+    expect(card?.querySelector("details audio")?.getAttribute("src")).toBe(mockPodcast.audioUrl);
+    expect(Array.from(card!.querySelectorAll("a"), (link) => link.getAttribute("href")))
+      .toEqual([mockPodcast.spotifyUrl, mockPodcast.amazonMusicUrl]);
+    expect(card?.querySelector("button")).toBeNull();
+    expect(html).toContain(mockVideo.thumbnailUrl);
   });
 
   it("replaces facade with youtube-nocookie iframe upon click (Zero CLS)", async () => {
@@ -152,13 +152,15 @@ describe("ApplinLePlayer (Lite Facade & Audio/Video Flywheel)", () => {
       );
 
       const button = container!.querySelector<HTMLButtonElement>("#podcast button")!;
+      expect(container!.querySelector<HTMLDetailsElement>("#podcast details")?.open).toBe(false);
+      expect(button.textContent).toBe("Ouvir episódio");
       await act(async () => button.click());
       expect(play).toHaveBeenCalledTimes(1);
       expect(container!.querySelector("audio:not([controls])")?.getAttribute("src")).toBe(episode.audioUrl);
-      expect(button.textContent).toBe("Pausar");
+      expect(button.textContent).toBe("Pausar episódio");
       await act(async () => button.click());
       expect(pause).toHaveBeenCalledTimes(1);
-      expect(button.textContent).toBe("Ouvir no player global");
+      expect(button.textContent).toBe("Ouvir episódio");
     } finally {
       await act(async () => root.unmount());
       window.localStorage.clear();

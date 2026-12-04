@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { cache } from "react";
 import StickySectionHero from "@/components/editorial/StickySectionHero";
 import PodcastHubClient, { type PodcastHubEpisodeItem } from "@/components/editorial/PodcastHubClient";
@@ -98,37 +99,45 @@ export default async function PodcastsHubPage({ searchParams }: PodcastsHubPageP
 
   return (
     <main className="min-h-screen pb-16 md:pb-24 bg-slate-50/50">
-      {/* ─── Cabeçalho Editorial (Padrão /ferramentas) ─── */}
-      <StickySectionHero title="Podcast Applin Lê">
-        <div className="absolute -right-20 -top-20 w-96 h-96 bg-red-600/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute right-1/4 -bottom-24 w-80 h-80 bg-blue-500/15 rounded-full blur-2xl pointer-events-none" />
-
-        <div className="relative z-10 mx-auto max-w-7xl">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
-            Podcast Applin Lê
-          </h1>
-          <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
-            Ensaios práticos em áudio narrados por <strong>Dora Ramos</strong> (5 a 9 minutos) para você ouvir no caminho do trabalho ou enquanto prepara o currículo. Sem jargões difíceis: orientações diretas sobre envio pelo WhatsApp, carreira acima dos 50 anos, trabalho autônomo e ofícios operacionais.
-          </p>
-          <ul aria-label="Plataformas do podcast" className="mt-4 flex flex-wrap gap-2">
-            {PODCAST_LINKS.map(({ label, href }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  className="inline-flex min-h-11 items-center rounded-lg border border-white/40 px-4 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+      <StickySectionHero
+        title="Podcast Applin Lê"
+        className="border-b border-white/10 bg-[#0A2540] py-8 text-white sm:py-12"
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <h1 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+              Podcast Applin Lê
+            </h1>
+            <p className="mt-3 text-base leading-relaxed text-slate-200 sm:text-lg">
+              Guias em áudio sobre currículo, emprego e carreira, narrados por <strong>Dora Ramos</strong>.
+            </p>
+            <ul aria-label="Plataformas do podcast" className="mt-4 flex flex-wrap gap-2">
+              {PODCAST_LINKS.map(({ label, href }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    className="inline-flex min-h-11 items-center rounded-lg border border-white/40 px-4 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Image
+            src={DEFAULT_PODCAST_COVER}
+            alt=""
+            width={160}
+            height={160}
+            className="hidden size-40 shrink-0 rounded-xl border border-white/25 object-cover lg:block"
+          />
         </div>
       </StickySectionHero>
 
       {/* ─── Corpo: Lista 1 Coluna + Sidebar AdSense (Desktop) + Guias ─── */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-8">
+        <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_160px] 2xl:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="min-w-0">
             <PodcastHubClient
               episodes={episodes.slice(startIndex, endIndex)}
               allEpisodes={episodes}
@@ -136,12 +145,10 @@ export default async function PodcastsHubPage({ searchParams }: PodcastsHubPageP
               totalPages={totalPages}
             />
           </div>
-          <aside className="hidden lg:block lg:col-span-4 sticky top-24">
-            <AdSenseSidebar className="!my-0" />
-          </aside>
+          <AdSenseSidebar hideEmptyFrame />
         </div>
 
-        <AdSenseDisplay className="!my-6 lg:hidden" />
+        <AdSenseDisplay className="!my-6 xl:hidden" />
 
         <ToolsGuidesFeed articles={publishedArticles} />
       </div>

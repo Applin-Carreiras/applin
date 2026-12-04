@@ -51,7 +51,7 @@ export default function PodcastHubClient({
       {/* ─── Campo de Busca de Episódios ─── */}
       <div className="relative">
         <Search
-          className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 pointer-events-none"
+          className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-slate-600"
           aria-hidden="true"
         />
         <input
@@ -60,7 +60,7 @@ export default function PodcastHubClient({
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Buscar episódio por profissão ou tema..."
           aria-label="Buscar episódio do podcast"
-          className="w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
+          className="min-h-12 w-full rounded-xl border border-slate-300 bg-white py-3 pr-4 pl-11 text-base text-slate-900 placeholder:text-slate-600 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]"
         />
       </div>
 
@@ -68,28 +68,27 @@ export default function PodcastHubClient({
       {visibleEpisodes.length > 0 && (
         <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-2xs">
           {visibleEpisodes.map((ep) => {
-            const isCurrent = ep.slug === globalPodcast?.activeEpisode?.slug;
-            const isCurrentPlaying = isCurrent && globalPodcast?.isPlaying;
+            const isCurrentPlaying = globalPodcast?.isPlaying && ep.slug === globalPodcast.activeEpisode?.slug;
             const guideHref = `/blog/${ep.slug}`;
             const podcastHref = `${guideHref}#podcast`;
-            const formattedDate = formatEditorialDate(ep.publishedAt);
+            const formattedDate = formatEditorialDate(ep.publishedAt, "long");
 
             return (
               <article
                 key={ep.slug}
                 id={ep.slug}
-                className={`group flex flex-col sm:flex-row items-start gap-5 p-5 sm:p-6 transition-colors ${
-                  isCurrent ? "bg-red-50/35" : "hover:bg-slate-50/70"
+                className={`group flex flex-col items-start gap-4 p-4 transition-colors first:rounded-t-2xl last:rounded-b-2xl sm:flex-row sm:gap-6 sm:p-6 ${
+                  isCurrentPlaying ? "bg-red-50 ring-1 ring-inset ring-[#BA2221]/35" : "hover:bg-slate-50/70"
                 }`}
               >
                 <Link
                   href={podcastHref}
                   aria-label={ep.title}
-                  className="relative block aspect-video w-full sm:w-64 shrink-0 overflow-hidden rounded-xl bg-[#0A2540] focus-visible:ring-4 focus-visible:ring-[#BA2221]"
+                  className="relative block aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-[#0A2540] focus-visible:ring-4 focus-visible:ring-[#BA2221] sm:w-2/5 sm:max-w-64"
                 >
                   <Image
                     src={ep.coverImage}
-                    alt={ep.title}
+                    alt=""
                     fill
                     sizes="(min-width: 640px) 256px, 100vw"
                     loading="lazy"
@@ -104,20 +103,18 @@ export default function PodcastHubClient({
                 {/* Conteúdo Editorial Amplo */}
                 <div className="flex flex-1 flex-col justify-between min-w-0">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#BA2221]">
-                      <span>{ep.episodeNumber}</span>
-                      <span aria-hidden="true" className="text-slate-300">
-                        •
-                      </span>
-                      <span className="text-slate-600">{ep.categoryLabel}</span>
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-slate-700">
+                      <span className="font-bold text-[#9d1a19]">{ep.episodeNumber}</span>
+                      <span className="font-semibold">{ep.categoryLabel}</span>
                       {formattedDate && (
-                        <time dateTime={ep.publishedAt} className="text-sm font-semibold text-slate-700">
-                          {formattedDate}
-                        </time>
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <time dateTime={ep.publishedAt}>{formattedDate}</time>
+                        </>
                       )}
                     </div>
 
-                    <h2 className="mt-1.5 font-serif text-lg sm:text-xl font-bold leading-snug text-[#0A2540]">
+                    <h2 className="mt-2 font-serif text-xl font-bold leading-snug text-[#0A2540] sm:text-2xl">
                       <Link
                         href={podcastHref}
                         className="hover:text-[#BA2221] hover:underline transition-colors"
@@ -126,7 +123,7 @@ export default function PodcastHubClient({
                       </Link>
                     </h2>
 
-                    <p className="mt-2 text-sm text-slate-600 line-clamp-2 leading-relaxed">
+                    <p className="mt-2 line-clamp-3 text-base leading-relaxed text-slate-700">
                       {ep.description}
                     </p>
                   </div>
