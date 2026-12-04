@@ -6,6 +6,8 @@ import {
   getWebStoryUrl,
   type WebStoryRecord,
 } from "./webStories.ts";
+import { resolveWikidataEntity } from "../seo/wikidataTaxonomy";
+import { getBlogAuthorUrl } from "../seo/blog";
 
 function escapeHtml(raw: string): string {
   return raw
@@ -120,6 +122,28 @@ const AMP_CUSTOM_CSS = `
   }
 `;
 
+function buildStoryAboutEntities(
+  category: string,
+  tags?: readonly string[],
+): Array<{ "@type": "Thing"; name: string; sameAs: string }> {
+  const candidates = [category, ...(tags ?? [])].filter((item) => Boolean(item?.trim()));
+  const seenSameAs = new Set<string>();
+  const entities: Array<{ "@type": "Thing"; name: string; sameAs: string }> = [];
+
+  for (const candidate of candidates) {
+    const wikiEntity = resolveWikidataEntity(candidate);
+    if (!wikiEntity || seenSameAs.has(wikiEntity.url)) continue;
+    seenSameAs.add(wikiEntity.url);
+    entities.push({
+      "@type": "Thing",
+      name: wikiEntity.name,
+      sameAs: wikiEntity.url,
+    });
+  }
+
+  return entities;
+}
+
 /**
  * Renderiza um documento AMP HTML estrito (<html amp>) pronto para validação
  * via `amphtml-validator` e elegível ao Google Search / Google Discover.
@@ -130,23 +154,41 @@ export function renderAmpStoryHtml(story: WebStoryRecord): string {
     story.publisherLogoUrl || WEB_STORY_PUBLISHER_LOGO_URL;
   const schemaType =
     story.sourceType === "news" ? "NewsArticle" : "Article";
+  const authorName = story.authorName || "Applin Editorial";
+  const isOrgAuthor = authorName === "Applin Editorial";
+  const authorUrl = `${WEB_STORY_SITE_URL}${getBlogAuthorUrl(authorName)}`;
+  const images = Array.from(
+    new Set(
+      [
+        story.posterPortraitUrl,
+        story.posterSquareUrl,
+        story.posterLandscapeUrl,
+      ].filter((url): url is string => Boolean(url)),
+    ),
+  );
+  const aboutEntities = buildStoryAboutEntities(story.category, story.tags);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": schemaType,
+    inLanguage: "pt-BR",
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": canonicalUrl,
     },
     headline: story.title,
     description: story.description,
-    image: [story.posterPortraitUrl],
+    articleSection: story.category || "Carreira",
+    image: images,
     datePublished: story.publishedAt,
     dateModified: story.updatedAt || story.publishedAt,
+    ...(story.outlinkUrl ? { isBasedOn: story.outlinkUrl } : {}),
+    ...(aboutEntities.length > 0 ? { about: aboutEntities } : {}),
     author: {
-      "@type":
-        story.authorName === "Applin Editorial" ? "Organization" : "Person",
-      name: story.authorName || "Applin Editorial",
+      "@type": isOrgAuthor ? "Organization" : "Person",
+      name: authorName,
+      url: authorUrl,
+      ...(isOrgAuthor ? { sameAs: "https://www.wikidata.org/wiki/Q142264642" } : {}),
     },
     publisher: {
       "@type": "Organization",

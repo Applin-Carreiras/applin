@@ -51,7 +51,7 @@ Os hubs temáticos (`/ferramentas`, `/podcasts`, `/noticias`, `/indicadores`) e 
   * Barra superior fixa (`sticky top-0`) em 3 colunas simétricas: menu drawer (mobile + desktop) + busca à esquerda, logo centralizada e CTA `Ferramentas Grátis` à direita.
   * Sub-barra editorial centralizada (9 pilares: `Início`, `Últimas Notícias`, `Carreira`, `Mercado & Dados`, `Ofícios & Currículo`, `Maturidade 50+`, `Negócios & MEI`, `Direitos & Dinheiro`, `Podcasts`) com destaque dinâmico via `EditorialSectionSync` em artigos `/blog/<slug>`, e faixa animada `IndicatorsTickerBar` que rolam naturalmente com a página para liberar espaço de leitura.
 * **Home (`InstitutionalLandingClient.tsx`):**
-  * `HomeEditorialHero` (3 colunas: Manchete + `Tempo real` + `Mais Lidos`) &rarr; `HomeIndicatorsPanel` (gráfico SVG SSR + tabelas) &rarr; `HomeEmAltaPodcastBand` (`Em alta` + `Podcast Applin Lê`) &rarr; `HomeToolsStrip` &rarr; `EditorialSpotlightBand` (faixa full-bleed `#F7F8FA`) &rarr; Clusters & Últimos Guias.
+  * `HomeEditorialHero` (3 colunas: Manchete + `Tempo real` + `Mais Lidos`) &rarr; `HomeIndicatorsPanel` (gráfico SVG SSR + tabelas) &rarr; `HomeEmAltaPodcastBand` (`Em alta` + `Podcast Applin Lê`) &rarr; `HomeToolsStrip` &rarr; `EditorialSpotlightBand` (faixa full-bleed `#F7F8FA`) &rarr; Clusters & Últimos Guias &rarr; `HomeVideosSection` &rarr; `WebStoriesStripSection` (até 5 itens; também exibido em `/[section]` com até 4 itens e com link contextual em `BlogArticleLayout.tsx`).
 * **Indicadores Econômicos e do Trabalho (`/indicadores` e `/indicadores/[slug]`):**
   * `src/lib/editorial/indicators.ts` lê prioritariamente `https://cdn.applin.com.br/editorial/indicators.json` (cache 24h + On-Demand ISR, atualizado 2x/dia por `applin-editorial/.github/workflows/sync-editorial-feeds.yml` via `npm run indicators:sync`), com fallback para BCB SGS e snapshot estático. Gráficos renderizados em SVG puro SSR via `IndicatorSparklineChart.tsx` (zero JS no cliente).
 * **Contrato Compartilhado S3/CDN (`applin` ↔ `applin-editorial`):**
@@ -67,13 +67,14 @@ O acervo editorial opera sob **Incremental Static Regeneration (ISR)** dinâmico
    * Em runtime de produção, busca os artigos ao vivo via AWS SDK (`src/lib/db/dynamo.ts`).
    * Em caso de falha de rede ou modo offline, recorre ao snapshot tipado de fallback (`src/lib/editorial/registry.generated.ts`).
 2. **Revalidação On-Demand de Cache (`/api/revalidate`):**
-   * As páginas utilizam tags semânticas de cache (`blog-feed`, `blog-post-${slug}`).
+   * As páginas utilizam tags semânticas de cache (`blog-feed`, `blog-post-${slug}`, `web-stories-feed`).
    * Ao publicar ou editar um artigo via CLI (`npm run blog:save` ou `npm run blog:publish`), a purga é disparada imediatamente:
      ```typescript
      revalidatePath(`/blog/${slug}`);
      revalidatePath("/blog");
      revalidateTag(`blog-post-${slug}`, "default");
      ```
+   * Ao publicar ou atualizar um Web Story (`/web-stories/<slug>` ou tag `web-stories-feed`), `/api/revalidate` purga `/`, `/[section]`, `/web-stories` e `/sitemap.xml`.
 
 ---
 

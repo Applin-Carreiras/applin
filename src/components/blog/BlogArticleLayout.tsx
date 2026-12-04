@@ -7,7 +7,8 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Layers } from "lucide-react";
+import type { WebStoryRecord } from "@/lib/editorial/webStories";
 import type { BlogPost, BlogPostSlug, BlogLocale, BlogSource } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 import { formatBlogDateTime } from "@/lib/seo/date";
@@ -129,6 +130,7 @@ interface BlogArticleLayoutProps {
   tocItems?: TocItem[];
   mostReadSlugs?: readonly string[];
   livePosts?: readonly BlogPost[];
+  webStory?: WebStoryRecord;
 }
 
 function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly string[] }): boolean {
@@ -162,7 +164,7 @@ function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly s
   return sensitiveKeywords.some((keyword) => textToSearch.includes(keyword));
 }
 
-export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs, livePosts }: BlogArticleLayoutProps) {
+export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs, livePosts, webStory }: BlogArticleLayoutProps) {
   const isNews = post.type === "news";
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);
@@ -260,6 +262,20 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           <div>
             <BlogShareBar title={post.title} locale={post.locale} postSlug={post.slug} />
           </div>
+          {webStory && (
+            <a
+              href={`/web-stories/${webStory.slug}`}
+              className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/70 px-4 py-2.5 text-sm transition-colors hover:border-[#0A2540] dark:hover:border-sky-400"
+            >
+              <span className="inline-flex items-center gap-2 font-medium text-slate-800 dark:text-zinc-200">
+                <Layers className="h-4 w-4 text-[#BA2221] dark:text-red-400 shrink-0" aria-hidden="true" />
+                <span>
+                  <strong className="font-bold">Resumo visual:</strong> ler este conteúdo em formato Web Story
+                </span>
+              </span>
+              <ArrowRight className="h-4 w-4 text-slate-500 transition-transform group-hover:translate-x-0.5 shrink-0" aria-hidden="true" />
+            </a>
+          )}
         </div>
       </header>
 
