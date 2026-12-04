@@ -429,6 +429,7 @@ export function buildBlogPostingStructuredData(
   post: BlogPost,
   blocks?: readonly EditorialBlock[],
   comments?: readonly ArticleStructuredComment[],
+  livePodcast?: ApplinLePodcastEpisode,
 ) {
   const pageUrl = getAbsoluteBlogPostUrl(post);
   const breadcrumb = getBlogBreadcrumb(post);
@@ -635,8 +636,8 @@ export function buildBlogPostingStructuredData(
     });
   }
 
-  const podcastData = getApplinLePodcast(post.slug);
-  if (podcastData) {
+  const podcastData = livePodcast ?? getApplinLePodcast(post.slug);
+  if (podcastData?.audioUrl) {
     const audioId = `${pageUrl}#audio`;
     articleNode.audio = { "@id": audioId };
     graph.push({
@@ -646,8 +647,8 @@ export function buildBlogPostingStructuredData(
       description: podcastData.description,
       uploadDate: podcastData.publishedAt,
       duration: podcastData.durationIso,
-      contentUrl: podcastData.spotifyUrl,
-      encodingFormat: "audio/mpeg",
+      contentUrl: podcastData.audioUrl,
+      encodingFormat: "audio/mp4",
       inLanguage: post.locale,
       isPartOf: { "@id": webPageId },
       author: {
