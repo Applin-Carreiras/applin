@@ -43,6 +43,7 @@ export interface WebStoryRecord {
   status: "draft" | "published" | "archived";
   locale: "pt-BR";
   category: string;
+  tags?: readonly string[];
   authorName: string;
   sourceSlug?: string;
   sourceType?: "article" | "news";

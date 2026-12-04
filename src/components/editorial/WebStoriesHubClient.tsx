@@ -28,11 +28,11 @@ export default function WebStoriesHubClient({
 
   if (stories.length === 0) {
     return (
-      <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-2xs">
-        <h2 className="font-serif text-2xl font-bold text-slate-900">
+      <section className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 text-center shadow-2xs">
+        <h2 className="font-serif text-2xl font-bold text-zinc-900 dark:text-zinc-50">
           Novos Web Stories em preparação
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-slate-600">
+        <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
           Nossa redação está preparando os próximos resumos visuais sobre
           regras trabalhistas e benefícios. Enquanto isso, explore as notícias e
           guias completos.
@@ -46,7 +46,7 @@ export default function WebStoriesHubClient({
           </Link>
           <Link
             href="/ferramentas"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-900 transition hover:bg-slate-100"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-zinc-300 dark:border-zinc-700 px-5 py-2.5 text-sm font-bold text-zinc-900 dark:text-zinc-100 transition hover:bg-zinc-100 dark:hover:bg-zinc-800"
           >
             Ferramentas gratuitas
           </Link>
@@ -60,7 +60,7 @@ export default function WebStoriesHubClient({
       {/* ─── Campo de Busca (Padrão /noticias, /ferramentas e /podcasts) ─── */}
       <div className="relative">
         <Search
-          className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 pointer-events-none"
+          className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-zinc-400 pointer-events-none"
           aria-hidden="true"
         />
         <input
@@ -69,7 +69,7 @@ export default function WebStoriesHubClient({
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Buscar story por tema ou palavra-chave (ex: PIS/PASEP, salário mínimo, CAGED)..."
           aria-label="Buscar Web Story"
-          className="w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
+          className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 pl-11 pr-4 py-3 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 shadow-2xs focus:border-[#0A2540] dark:focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
         />
       </div>
 
@@ -82,21 +82,33 @@ export default function WebStoriesHubClient({
           <a
             key={story.slug}
             href={`/web-stories/${story.slug}`}
-            className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-slate-200 bg-[#0A2540] shadow-2xs transition-transform hover:-translate-y-0.5"
+            className="group flex flex-col"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={story.posterPortraitUrl}
-              alt={story.title}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#061526]/95 via-[#0A2540]/45 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-4">
-              <span className="inline-block rounded bg-[#BA2221] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
+            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={story.posterPortraitUrl}
+                alt={story.title}
+                width={300}
+                height={400}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-103"
+              />
+              <div
+                className="pointer-events-none absolute inset-x-2.5 top-2.5 flex gap-1"
+                aria-hidden="true"
+              >
+                <span className="h-0.5 flex-1 rounded-full bg-white/90 shadow-2xs" />
+                <span className="h-0.5 flex-1 rounded-full bg-white/45" />
+                <span className="h-0.5 flex-1 rounded-full bg-white/45" />
+              </div>
+            </div>
+            <div className="mt-3 space-y-1">
+              <span className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 {story.category || "Carreira"}
               </span>
-              <h2 className="mt-2 font-serif text-base font-bold leading-snug text-white line-clamp-3">
+              <h2 className="font-sans text-sm sm:text-base font-bold leading-snug text-[#0A2540] dark:text-zinc-100 line-clamp-3 group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors">
                 {story.title}
               </h2>
             </div>
@@ -105,7 +117,7 @@ export default function WebStoriesHubClient({
       </section>
 
       {filteredStories.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-12 text-center text-sm text-slate-500 shadow-2xs">
+        <div className="rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-12 text-center text-sm text-zinc-500 dark:text-zinc-400 shadow-2xs">
           Nenhum Web Story encontrado para &quot;{searchTerm}&quot;.
         </div>
       )}
