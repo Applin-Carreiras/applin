@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Play, Headphones } from "lucide-react";
+import { ChevronDown, ExternalLink, Pause, Play } from "lucide-react";
 import type { ApplinLeVideo } from "@/lib/editorial/applinLeVideos";
 import type { ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
 import { toGlobalPodcastEpisode, useGlobalPodcast } from "@/components/editorial/GlobalPodcastProvider";
@@ -45,26 +45,128 @@ export default function ApplinLePlayer({ video, podcast, fallbackCoverUrl }: App
   const effectiveTitle = video?.title ?? podcast?.title ?? "Episódio Applin Lê";
   const effectiveDuration = video?.durationLabel ?? podcast?.durationLabel ?? "6 min";
   const effectivePersona = video?.audioPersona ?? podcast?.audioPersona ?? "Dora Ramos";
-  const podcastDate = formatEditorialDate(podcast?.publishedAt);
+  const podcastDate = formatEditorialDate(podcast?.publishedAt, "long");
 
   const spotifyUrl = podcast?.spotifyUrl ?? "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR";
   const amazonMusicUrl =
     podcast?.amazonMusicUrl ??
     "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego";
+  const platforms = [
+    { name: "Spotify", href: spotifyUrl, Icon: SpotifyIcon },
+    { name: "Amazon Music", href: amazonMusicUrl, Icon: AmazonMusicIcon },
+  ];
+  const streamingLinks = (
+    <nav aria-label="Plataformas de streaming" className="flex flex-wrap gap-x-4 gap-y-1">
+      {platforms.map(({ name, href, Icon }) => (
+        <a
+          key={name}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${name} (abre em nova aba)`}
+          className="inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-white underline decoration-white/60 underline-offset-4 hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <Icon className="size-4" />
+          {name}
+          <ExternalLink className="size-3" aria-hidden="true" />
+        </a>
+      ))}
+    </nav>
+  );
 
   return (
     <section
       id="podcast"
-      aria-label={`Versão em áudio e vídeo narrada: ${effectiveTitle}`}
-      className="w-full my-6 scroll-mt-24"
+      aria-label={`Applin Lê: ${podcast?.title ?? effectiveTitle}`}
+      className="not-prose my-6 w-full scroll-mt-24 space-y-4"
     >
-      {/* Chamada Externa de Alto Contraste (WCAG AAA) — Legibilidade Máxima */}
-      <div className="flex items-center gap-2.5 mb-3 text-zinc-900 dark:text-zinc-100 text-base sm:text-lg font-medium">
-        <Headphones className="size-5 text-[#BA2221] shrink-0" aria-hidden="true" />
-        <span>
-          Prefere ouvir enquanto lê? Aperte o play para ouvir a versão narrada ({effectiveDuration}).
-        </span>
-      </div>
+      {podcast && (
+        <div className="rounded-2xl bg-[#0A2540] p-4 text-white shadow-sm sm:p-6">
+          <div className="flex items-start gap-4">
+            <div className="flex min-w-0 items-start gap-3">
+              {fallbackCoverUrl && (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={fallbackCoverUrl}
+                  alt=""
+                  className="size-12 shrink-0 rounded-lg border border-white/15 object-cover sm:size-16"
+                  loading="lazy"
+                />
+              )}
+              <div className="min-w-0">
+                <span className="block text-sm font-semibold text-slate-200">
+                  Applin Lê · Podcast com {podcast.audioPersona}
+                </span>
+                <span className="mt-1 block font-serif text-xl font-bold leading-tight text-white sm:text-2xl">
+                  {podcast.title}
+                </span>
+                <div className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-slate-200">
+                  {podcastDate && (
+                    <>
+                      <time dateTime={podcast.publishedAt}>{podcastDate}</time>
+                      <span aria-hidden="true">·</span>
+                    </>
+                  )}
+                  <span>{podcast.durationLabel}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          {podcast.audioUrl && (
+            <div className="mt-4 space-y-2">
+              {globalPodcast && (
+                <button
+                  type="button"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#9d1a19] px-4 text-base font-semibold text-white hover:bg-[#841615] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  onClick={() => {
+                    if (isPodcastPlaying) {
+                      globalPodcast.togglePlay();
+                      return;
+                    }
+                    const episodeNumber = activeEpisode?.slug === podcast.slug ? activeEpisode.episodeNumber : undefined;
+                    globalPodcast.playEpisode({
+                      ...toGlobalPodcastEpisode(podcast, episodeNumber),
+                      coverImage: fallbackCoverUrl,
+                    });
+                  }}
+                >
+                  {isPodcastPlaying ? (
+                    <Pause className="size-4 fill-current" aria-hidden="true" />
+                  ) : (
+                    <Play className="size-4 fill-current" aria-hidden="true" />
+                  )}
+                  {isPodcastPlaying ? "Pausar episódio" : "Ouvir episódio"}
+                </button>
+              )}
+              <details
+                open={!globalPodcast}
+                className="group"
+                onToggle={(event) => {
+                  const audio = nativeAudioRef.current;
+                  if (!event.currentTarget.open && audio && !audio.paused) audio.pause();
+                }}
+              >
+                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-sm text-sm font-semibold text-slate-200 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&::-webkit-details-marker]:hidden">
+                  Ouvir nesta página
+                  <ChevronDown className="size-4 group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <audio
+                  ref={nativeAudioRef}
+                  controls
+                  preload="none"
+                  src={podcast.audioUrl}
+                  className="mt-2 block h-11 w-full"
+                  aria-label={`Player de áudio: ${podcast.title}`}
+                  onPlay={() => {
+                    if (globalPodcast?.isPlaying) globalPodcast.togglePlay();
+                  }}
+                />
+              </details>
+            </div>
+          )}
+          <div className="mt-3 border-t border-white/25 pt-2">{streamingLinks}</div>
+        </div>
+      )}
 
       {video && (
         <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0A2540] text-white shadow-md border border-zinc-200 dark:border-zinc-800 group">
@@ -124,102 +226,9 @@ export default function ApplinLePlayer({ video, podcast, fallbackCoverUrl }: App
         </div>
       )}
 
-      {podcast && (
-        <div className={`rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[#0A2540] text-white p-4 sm:p-5 shadow-md${video ? " mt-3" : ""}`}>
-          <div className="flex items-center justify-between gap-3 mb-3">
-            <div className="flex items-center gap-3 min-w-0">
-              {fallbackCoverUrl && (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={fallbackCoverUrl}
-                  alt=""
-                  className="size-12 rounded-lg object-cover border border-white/15 shrink-0"
-                  loading="lazy"
-                />
-              )}
-              <div className="min-w-0">
-                <span className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
-                  Applin Lê · Podcast com {podcast.audioPersona}
-                </span>
-                <p className="text-sm sm:text-base font-bold text-white">{podcast.title}</p>
-                {podcastDate && (
-                  <time dateTime={podcast.publishedAt} className="text-sm text-slate-200">
-                    {podcastDate}
-                  </time>
-                )}
-              </div>
-            </div>
-            <span className="shrink-0 rounded-md bg-black/50 px-2.5 py-1 text-xs font-semibold text-white">
-              {podcast.durationLabel}
-            </span>
-          </div>
-          {podcast.audioUrl && (
-            <div className="space-y-3">
-              {globalPodcast && (
-                <button
-                  type="button"
-                  className="inline-flex min-h-11 items-center rounded-lg border border-white/40 px-4 text-sm font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  onClick={() => {
-                    if (isPodcastPlaying) {
-                      globalPodcast.togglePlay();
-                      return;
-                    }
-                    const episodeNumber = activeEpisode?.slug === podcast.slug ? activeEpisode.episodeNumber : undefined;
-                    globalPodcast.playEpisode({
-                      ...toGlobalPodcastEpisode(podcast, episodeNumber),
-                      coverImage: fallbackCoverUrl,
-                    });
-                  }}
-                >
-                  {isPodcastPlaying ? "Pausar" : "Ouvir no player global"}
-                </button>
-              )}
-              <audio
-                ref={nativeAudioRef}
-                controls
-                preload="none"
-                src={podcast.audioUrl}
-                className="w-full h-10"
-                aria-label={`Player de áudio: ${podcast.title}`}
-                onPlay={() => {
-                  if (globalPodcast?.isPlaying) globalPodcast.togglePlay();
-                }}
-              />
-            </div>
-          )}
-        </div>
+      {!podcast && (
+        <div className="rounded-xl bg-[#0A2540] px-4 py-2">{streamingLinks}</div>
       )}
-
-      {/* Opções de Streaming de Áudio (Flywheel Multicanal) */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-3 sm:px-4 sm:py-3 text-sm">
-        <span className="text-zinc-700 dark:text-zinc-300 font-medium">
-          Prefere ouvir no streaming?
-        </span>
-        <div className="flex items-center gap-2">
-          <a
-            href={spotifyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#1DB954]/10 hover:bg-[#1DB954]/20 border border-[#1DB954]/30 px-3 py-2 text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1DB954] cursor-pointer"
-            aria-label="Ouvir episódio no Spotify (abre em nova aba)"
-          >
-            <SpotifyIcon className="size-4 text-[#1DB954]" />
-            <span>Spotify</span>
-            <span className="text-xs opacity-70" aria-hidden="true">↗</span>
-          </a>
-          <a
-            href={amazonMusicUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#00A8E1]/10 hover:bg-[#00A8E1]/20 border border-[#00A8E1]/30 px-3 py-2 text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E1] cursor-pointer"
-            aria-label="Ouvir episódio na Amazon Music (abre em nova aba)"
-          >
-            <AmazonMusicIcon className="size-4 text-[#00A8E1]" />
-            <span>Amazon Music</span>
-            <span className="text-xs opacity-70" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
     </section>
   );
 }

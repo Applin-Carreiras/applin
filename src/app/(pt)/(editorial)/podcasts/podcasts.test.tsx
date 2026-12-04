@@ -39,7 +39,7 @@ describe("Podcasts Hub Page (/podcasts)", () => {
       expect(card?.querySelector("h2 a")?.textContent).toBe(episode.title);
       expect(card?.querySelectorAll(`a[href="/blog/${episode.slug}#podcast"]`)).toHaveLength(2);
       expect(card?.querySelector("time")?.dateTime).toBe(episode.publishedAt);
-      expect(card?.querySelector("time")?.textContent).toMatch(/^\d{2}\/\d{2}\/\d{4}$/);
+      expect(card?.querySelector("time")?.textContent).toMatch(/^\d{2} de [a-zç]{3,4}\.? de \d{4}$/u);
     }
 
     const platforms = Array.from(hub.querySelectorAll('ul[aria-label="Plataformas do podcast"] a'));
