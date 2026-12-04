@@ -5,6 +5,7 @@ interface BlogPaginationNavProps {
   totalPages: number;
   basePath: string;
   ariaLabel?: string;
+  pageParam?: string;
 }
 
 export default function BlogPaginationNav({
@@ -12,11 +13,13 @@ export default function BlogPaginationNav({
   totalPages,
   basePath,
   ariaLabel = "Navegação de páginas do arquivo",
+  pageParam,
 }: BlogPaginationNavProps) {
   if (totalPages <= 1) return null;
 
   function getPageHref(page: number): string {
-    return page === 1 ? basePath : `${basePath}/page/${page}`;
+    if (page === 1) return basePath;
+    return pageParam ? `${basePath}?${pageParam}=${page}` : `${basePath}/page/${page}`;
   }
 
   // Gera lista de páginas para exibição

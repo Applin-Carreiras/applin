@@ -20,6 +20,7 @@ import { FALLBACK_INDICATORS } from "@/lib/editorial/indicators";
 import { EDITORIAL_SECTIONS, getEditorialSectionPath } from "@/lib/editorial/taxonomy";
 import { listWebStoriesFromDynamo } from "@/lib/db/dynamoWebStories";
 import { fetchCdnWebStoriesIndex } from "@/lib/editorial/cdnStore";
+import { getLiveApplinLePodcasts } from "@/lib/editorial/applinLePodcasts";
 
 const siteUrl = "https://applin.com.br";
 
@@ -196,6 +197,7 @@ export function resolveLatestArticleDate(
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const seenUrls = new Set<string>();
+  const podcastCatalog = getLiveApplinLePodcasts();
 
   // 1. Busca artigos e notícias publicados remotamente na VPS/API
   const remoteEntries: MetadataRoute.Sitemap = [];
@@ -292,6 +294,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // 6. Páginas institucionais e páginas estáticas raiz
+  const [latestPodcast] = await podcastCatalog;
+  const podcastLastModified = latestPodcast && Number.isFinite(Date.parse(latestPodcast.publishedAt))
+    ? latestPodcast.publishedAt
+    : undefined;
   const staticPages: MetadataRoute.Sitemap = [];
   for (const path of staticRoutes) {
     const url = `${siteUrl}${path}`;
@@ -299,7 +305,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     seenUrls.add(url);
 
     const lastModified =
-      STATIC_PAGE_LAST_MODIFIED[path] || latestGlobalArticleDate;
+      (path === "/podcasts" ? podcastLastModified : undefined) ??
+      STATIC_PAGE_LAST_MODIFIED[path] ??
+      latestGlobalArticleDate;
 
     staticPages.push({
       url,

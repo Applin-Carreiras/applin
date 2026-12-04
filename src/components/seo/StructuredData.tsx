@@ -429,6 +429,7 @@ export function buildBlogPostingStructuredData(
   post: BlogPost,
   blocks?: readonly EditorialBlock[],
   comments?: readonly ArticleStructuredComment[],
+  livePodcast?: ApplinLePodcastEpisode,
 ) {
   const pageUrl = getAbsoluteBlogPostUrl(post);
   const breadcrumb = getBlogBreadcrumb(post);
@@ -635,8 +636,8 @@ export function buildBlogPostingStructuredData(
     });
   }
 
-  const podcastData = getApplinLePodcast(post.slug);
-  if (podcastData) {
+  const podcastData = livePodcast ?? getApplinLePodcast(post.slug);
+  if (podcastData?.audioUrl) {
     const audioId = `${pageUrl}#audio`;
     articleNode.audio = { "@id": audioId };
     graph.push({
@@ -646,8 +647,8 @@ export function buildBlogPostingStructuredData(
       description: podcastData.description,
       uploadDate: podcastData.publishedAt,
       duration: podcastData.durationIso,
-      contentUrl: podcastData.spotifyUrl,
-      encodingFormat: "audio/mpeg",
+      contentUrl: podcastData.audioUrl,
+      encodingFormat: "audio/mp4",
       inLanguage: post.locale,
       isPartOf: { "@id": webPageId },
       author: {
@@ -800,9 +801,13 @@ export function buildToolsHubSchema() {
  * Constrói o grafo Schema.org canônico para o Hub de Podcasts (/podcasts).
  * Declara CollectionPage + PodcastSeries + PodcastEpisode vinculados à Organização e ao WebSite.
  */
-export function buildPodcastsHubSchema(episodes: readonly ApplinLePodcastEpisode[]) {
+export function buildPodcastsHubSchema(
+  episodes: readonly ApplinLePodcastEpisode[],
+  pageUrl = `${SITE_URL}/podcasts`,
+  firstEpisodeNumber = episodes.length,
+) {
   const hubUrl = `${SITE_URL}/podcasts`;
-  const collectionId = `${hubUrl}#collection`;
+  const collectionId = `${pageUrl}#collection`;
   const seriesId = `${hubUrl}#series`;
   const breadcrumbId = `${hubUrl}#breadcrumb`;
 
@@ -815,7 +820,7 @@ export function buildPodcastsHubSchema(episodes: readonly ApplinLePodcastEpisode
         "@type": "CollectionPage",
         "@id": collectionId,
         name: "Podcast Applin Lê — Guias Narrados de Currículo e Emprego",
-        url: hubUrl,
+        url: pageUrl,
         description:
           "Ouça todos os episódios do podcast Applin Lê narrados por Dora Ramos: orientações práticas de currículo, trabalho autônomo, carreira 45+ e entrevistas.",
         inLanguage: "pt-BR",
@@ -873,13 +878,13 @@ export function buildPodcastsHubSchema(episodes: readonly ApplinLePodcastEpisode
         ],
         episode: episodes.map((ep, index) => ({
           "@type": "PodcastEpisode",
-          "@id": `${hubUrl}#${ep.slug}`,
-          episodeNumber: episodes.length - index,
+          "@id": `${SITE_URL}/blog/${ep.slug}#podcast`,
+          episodeNumber: firstEpisodeNumber - index,
           name: ep.title,
           description: ep.description,
           datePublished: ep.publishedAt,
           timeRequired: ep.durationIso,
-          url: `${SITE_URL}/blog/${ep.slug}`,
+          url: `${SITE_URL}/blog/${ep.slug}#podcast`,
           associatedMedia: {
             "@type": "MediaObject",
             contentUrl: ep.audioUrl ?? ep.spotifyUrl,

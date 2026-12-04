@@ -175,7 +175,8 @@ export async function BlogArticleRoute({
         data={buildBlogPostingStructuredData(
           resolved.post,
           resolved.blocks,
-          approvedComments
+          approvedComments,
+          applinLePodcast,
         )}
       />
       <BlogArticleLayout
