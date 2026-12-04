@@ -97,4 +97,55 @@ describe("Web Stories — Validação Estrutural e AMP HTML", () => {
     expect(result.errors).toEqual([]);
     expect(result.status).toBe("PASS");
   }, 20_000);
+
+  it("emite JSON-LD completo com E-E-A-T, múltiplas imagens, isBasedOn e Wikidata about", () => {
+    const story = buildValidStory();
+    story.category = "Salário mínimo";
+    story.tags = ["CLT", "INSS"];
+    story.posterSquareUrl =
+      "https://cdn.applin.com.br/web-stories/salario-minimo-2026-regras/poster-1x1.webp";
+    story.posterLandscapeUrl =
+      "https://cdn.applin.com.br/web-stories/salario-minimo-2026-regras/poster-4x3.webp";
+
+    const html = renderAmpStoryHtml(story);
+    const match = html.match(
+      /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
+    );
+    expect(match).not.toBeNull();
+    const jsonLd = JSON.parse(match![1]);
+
+    expect(jsonLd.inLanguage).toBe("pt-BR");
+    expect(jsonLd.articleSection).toBe("Salário mínimo");
+    expect(jsonLd.isBasedOn).toBe(
+      "https://applin.com.br/noticias/salario-minimo-2026",
+    );
+    expect(jsonLd.image).toEqual([
+      story.posterPortraitUrl,
+      story.posterSquareUrl,
+      story.posterLandscapeUrl,
+    ]);
+    expect(jsonLd.author).toEqual({
+      "@type": "Organization",
+      name: "Applin Editorial",
+      url: "https://applin.com.br/autor/applin-editorial",
+      sameAs: "https://www.wikidata.org/wiki/Q142264642",
+    });
+    expect(jsonLd.about).toEqual([
+      {
+        "@type": "Thing",
+        name: "Salário mínimo",
+        sameAs: "https://www.wikidata.org/wiki/Q186228",
+      },
+      {
+        "@type": "Thing",
+        name: "Consolidação das Leis do Trabalho",
+        sameAs: "https://www.wikidata.org/wiki/Q4886861",
+      },
+      {
+        "@type": "Thing",
+        name: "Instituto Nacional do Seguro Social",
+        sameAs: "https://www.wikidata.org/wiki/Q10303067",
+      },
+    ]);
+  });
 });

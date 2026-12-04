@@ -70,6 +70,8 @@ export async function POST(request: NextRequest) {
         revalidatePath("/sitemap.xml");
         revalidatePath("/feed.xml");
       } else if (path.startsWith("/web-stories/")) {
+        revalidatePath("/");
+        revalidatePath("/[section]", "page");
         revalidatePath("/web-stories");
         revalidatePath("/sitemap.xml");
       } else if (path === "/videos") {
@@ -95,6 +97,8 @@ export async function POST(request: NextRequest) {
     }
 
     if (tags.includes("web-stories-feed")) {
+      revalidatePath("/");
+      revalidatePath("/[section]", "page");
       revalidatePath("/web-stories");
       revalidatePath("/sitemap.xml");
     }
