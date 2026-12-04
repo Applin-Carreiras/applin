@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Play, Headphones } from "lucide-react";
 import type { ApplinLeVideo } from "@/lib/editorial/applinLeVideos";
 import type { ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
+import { toGlobalPodcastEpisode, useGlobalPodcast } from "@/components/editorial/GlobalPodcastProvider";
+import { formatEditorialDate } from "@/lib/editorial/formatDate";
 
 export interface ApplinLePlayerProps {
   video?: ApplinLeVideo;
@@ -25,6 +27,16 @@ const AmazonMusicIcon = ({ className }: { className?: string }) => (
 
 export default function ApplinLePlayer({ video, podcast, fallbackCoverUrl }: ApplinLePlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const globalPodcast = useGlobalPodcast();
+  const nativeAudioRef = useRef<HTMLAudioElement>(null);
+  const isGlobalPlaying = globalPodcast?.isPlaying ?? false;
+  const activeEpisode = globalPodcast?.activeEpisode;
+  const isPodcastPlaying = isGlobalPlaying && activeEpisode?.slug === podcast?.slug;
+
+  useEffect(() => {
+    const nativeAudio = nativeAudioRef.current;
+    if (isGlobalPlaying && nativeAudio && !nativeAudio.paused) nativeAudio.pause();
+  }, [isGlobalPlaying]);
 
   if (!video && !podcast) {
     return null;
@@ -33,6 +45,7 @@ export default function ApplinLePlayer({ video, podcast, fallbackCoverUrl }: App
   const effectiveTitle = video?.title ?? podcast?.title ?? "Episódio Applin Lê";
   const effectiveDuration = video?.durationLabel ?? podcast?.durationLabel ?? "6 min";
   const effectivePersona = video?.audioPersona ?? podcast?.audioPersona ?? "Dora Ramos";
+  const podcastDate = formatEditorialDate(podcast?.publishedAt);
 
   const spotifyUrl = podcast?.spotifyUrl ?? "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR";
   const amazonMusicUrl =
@@ -41,8 +54,9 @@ export default function ApplinLePlayer({ video, podcast, fallbackCoverUrl }: App
 
   return (
     <section
+      id="podcast"
       aria-label={`Versão em áudio e vídeo narrada: ${effectiveTitle}`}
-      className="w-full my-6"
+      className="w-full my-6 scroll-mt-24"
     >
       {/* Chamada Externa de Alto Contraste (WCAG AAA) — Legibilidade Máxima */}
       <div className="flex items-center gap-2.5 mb-3 text-zinc-900 dark:text-zinc-100 text-base sm:text-lg font-medium">
@@ -52,7 +66,7 @@ export default function ApplinLePlayer({ video, podcast, fallbackCoverUrl }: App
         </span>
       </div>
 
-      {video ? (
+      {video && (
         <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0A2540] text-white shadow-md border border-zinc-200 dark:border-zinc-800 group">
           {isPlaying ? (
             <iframe
@@ -108,38 +122,70 @@ export default function ApplinLePlayer({ video, podcast, fallbackCoverUrl }: App
             </div>
           )}
         </div>
-      ) : (
-        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[#0A2540] text-white p-4 sm:p-5 shadow-md">
+      )}
+
+      {podcast && (
+        <div className={`rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-[#0A2540] text-white p-4 sm:p-5 shadow-md${video ? " mt-3" : ""}`}>
           <div className="flex items-center justify-between gap-3 mb-3">
             <div className="flex items-center gap-3 min-w-0">
               {fallbackCoverUrl && (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={fallbackCoverUrl}
-                  alt={effectiveTitle}
+                  alt=""
                   className="size-12 rounded-lg object-cover border border-white/15 shrink-0"
                   loading="lazy"
                 />
               )}
               <div className="min-w-0">
                 <span className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
-                  Applin Lê · Podcast com {effectivePersona}
+                  Applin Lê · Podcast com {podcast.audioPersona}
                 </span>
-                <p className="text-sm sm:text-base font-bold text-white truncate">{effectiveTitle}</p>
+                <p className="text-sm sm:text-base font-bold text-white">{podcast.title}</p>
+                {podcastDate && (
+                  <time dateTime={podcast.publishedAt} className="text-sm text-slate-200">
+                    {podcastDate}
+                  </time>
+                )}
               </div>
             </div>
             <span className="shrink-0 rounded-md bg-black/50 px-2.5 py-1 text-xs font-semibold text-white">
-              {effectiveDuration}
+              {podcast.durationLabel}
             </span>
           </div>
-          {podcast?.audioUrl && (
-            <audio
-              controls
-              preload="none"
-              src={podcast.audioUrl}
-              className="w-full h-10"
-              aria-label={`Player de áudio: ${effectiveTitle}`}
-            />
+          {podcast.audioUrl && (
+            <div className="space-y-3">
+              {globalPodcast && (
+                <button
+                  type="button"
+                  className="inline-flex min-h-11 items-center rounded-lg border border-white/40 px-4 text-sm font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  onClick={() => {
+                    if (isPodcastPlaying) {
+                      globalPodcast.togglePlay();
+                      return;
+                    }
+                    const episodeNumber = activeEpisode?.slug === podcast.slug ? activeEpisode.episodeNumber : undefined;
+                    globalPodcast.playEpisode({
+                      ...toGlobalPodcastEpisode(podcast, episodeNumber),
+                      coverImage: fallbackCoverUrl,
+                    });
+                  }}
+                >
+                  {isPodcastPlaying ? "Pausar" : "Ouvir no player global"}
+                </button>
+              )}
+              <audio
+                ref={nativeAudioRef}
+                controls
+                preload="none"
+                src={podcast.audioUrl}
+                className="w-full h-10"
+                aria-label={`Player de áudio: ${podcast.title}`}
+                onPlay={() => {
+                  if (globalPodcast?.isPlaying) globalPodcast.togglePlay();
+                }}
+              />
+            </div>
           )}
         </div>
       )}
