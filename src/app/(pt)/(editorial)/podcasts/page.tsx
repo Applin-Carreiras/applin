@@ -5,10 +5,10 @@ import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
 import { AdSenseDisplay, AdSenseSidebar } from "@/components/blog/AdSenseUnit";
 import StructuredData, { buildPodcastsHubSchema } from "@/components/seo/StructuredData";
 import {
-  getAllApplinLePodcasts,
+  getLiveApplinLePodcasts,
   parseIsoDurationSeconds,
 } from "@/lib/editorial/applinLePodcasts";
-import { blogPostsFromRegistry } from "@/lib/editorial/registry";
+import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 
 export const revalidate = 86400;
 
@@ -40,11 +40,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PodcastsHubPage() {
-  const publishedArticles = blogPostsFromRegistry.filter((p) => p.status === "published");
+export default async function PodcastsHubPage() {
+  const publishedArticles = (await fetchLiveEditorialPosts()).filter((p) => p.status === "published");
   const articleMap = new Map(publishedArticles.map((a) => [a.slug, a]));
 
-  const rawEpisodes = getAllApplinLePodcasts();
+  const rawEpisodes = await getLiveApplinLePodcasts();
   const episodes: PodcastHubEpisodeItem[] = rawEpisodes.map((ep, index) => {
     const linkedArticle = articleMap.get(ep.slug);
     const epNum = String(rawEpisodes.length - index).padStart(2, "0");

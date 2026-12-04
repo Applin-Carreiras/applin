@@ -4,7 +4,7 @@ import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 import BlogBlockRenderer from "@/components/blog/BlogBlockRenderer";
 import ApplinLePlayer from "@/components/blog/ApplinLePlayer";
 import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
-import { getApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
+import { getLiveApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
 import { AdSenseInArticle } from "@/components/blog/AdSenseUnit";
 import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
@@ -139,7 +139,7 @@ export async function BlogArticleRoute({
   }
 
   const applinLeVideo = getApplinLeVideo(slug);
-  const applinLePodcast = getApplinLePodcast(slug);
+  const applinLePodcast = await getLiveApplinLePodcast(slug);
   const linkedWebStory = findWebStoryForPost(webStories, slug);
 
   const Content = () => (
@@ -147,8 +147,12 @@ export async function BlogArticleRoute({
       blocks={resolved.blocks}
       posts={livePosts}
       videoSlot={
-        applinLeVideo ? (
-          <ApplinLePlayer video={applinLeVideo} podcast={applinLePodcast} />
+        applinLeVideo || applinLePodcast ? (
+          <ApplinLePlayer
+            video={applinLeVideo}
+            podcast={applinLePodcast}
+            fallbackCoverUrl={resolved.post.media?.coverHorizontal}
+          />
         ) : undefined
       }
       leadCaptureSlot={
