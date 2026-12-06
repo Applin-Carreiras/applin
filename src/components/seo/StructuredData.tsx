@@ -199,11 +199,16 @@ export function buildHowToNode(
       });
     }
 
-    // Prioridade A: bloco checklist
+    // Prioridade A: bloco checklist (apenas instruções acionáveis; ignora checklists de perguntas de conferência)
     if (steps.length === 0) {
       const checklistBlock = blocks.find(
-        (b): b is Extract<EditorialBlock, { type: "checklist" }> =>
-          b.type === "checklist" && Array.isArray(b.items) && b.items.length >= 2
+        (b): b is Extract<EditorialBlock, { type: "checklist" }> => {
+          if (b.type !== "checklist" || !Array.isArray(b.items) || b.items.length < 2) {
+            return false;
+          }
+          const questionCount = b.items.filter((item: string) => item.trim().endsWith("?")).length;
+          return questionCount < Math.ceil(b.items.length / 2);
+        }
       );
       if (checklistBlock) {
         checklistBlock.items.forEach((item: string, idx: number) => {

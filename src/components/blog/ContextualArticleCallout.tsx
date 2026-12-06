@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getBlogPostUrl, type BlogPost } from "@/lib/seo/blog";
 import type { EditorialTool } from "@/lib/editorial/tools";
+import TrackedToolCtaLink from "@/components/editorial/TrackedToolCtaLink";
 
 type ContextualArticleCalloutProps =
   | {
@@ -11,6 +12,7 @@ type ContextualArticleCalloutProps =
   | {
       variant: "tool";
       tool: EditorialTool;
+      cluster?: string;
     };
 
 /**
@@ -44,7 +46,7 @@ export default function ContextualArticleCallout(props: ContextualArticleCallout
     );
   }
 
-  const { tool } = props;
+  const { tool, cluster } = props;
   return (
     <aside
       aria-label="Ferramenta gratuita relacionada"
@@ -53,8 +55,11 @@ export default function ContextualArticleCallout(props: ContextualArticleCallout
       <p className="text-xs font-bold uppercase tracking-wider text-[#BA2221] dark:text-red-400 mb-1">
         Ferramenta gratuita do Applin
       </p>
-      <Link
+      <TrackedToolCtaLink
         href={`/ferramentas/${tool.slug}`}
+        toolName={tool.slug}
+        ctaText={tool.name}
+        cluster={cluster}
         className="group block focus:outline-none"
       >
         <p className="font-serif text-lg sm:text-xl font-bold text-slate-950 dark:text-zinc-50 group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug">
@@ -67,7 +72,7 @@ export default function ContextualArticleCallout(props: ContextualArticleCallout
           <span>Acessar ferramenta agora</span>
           <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </span>
-      </Link>
+      </TrackedToolCtaLink>
     </aside>
   );
 }

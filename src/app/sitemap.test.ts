@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import sitemap, { resolveArticleLastModified, STATIC_PAGE_LAST_MODIFIED } from "./sitemap";
+import { getAllSitemapEntries as sitemap, resolveArticleLastModified, getBlogSitemapEntries, SITEMAP_INDEX_PATHS, renderSitemapIndexXml, STATIC_PAGE_LAST_MODIFIED } from "@/lib/seo/sitemaps";
 import * as articleService from "@/lib/editorial/articleService";
 import * as podcastCatalog from "@/lib/editorial/applinLePodcasts";
 
@@ -259,8 +259,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     const remoteNews = entries.find(
       (e) => e.url === "https://applin.com.br/noticias/mercado-e-dados/noticia-remota-de-teste"
     );
-    expect(remoteNews).toBeDefined();
-    expect("priority" in (remoteNews ?? {})).toBe(false);
+    expect(remoteNews).toBeUndefined();
   });
 
   it("filters out any articles marked as noindex from the sitemap", async () => {
@@ -330,14 +329,14 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     }
   });
 
-  it("includes inlineImages alongside cover images in sitemap entries for remote articles and news", async () => {
+  it("includes inlineImages alongside cover images in sitemap entries for remote evergreen articles", async () => {
     vi.spyOn(articleService, "fetchRemoteArticlesList").mockResolvedValueOnce([
       {
-        id: "chart-news",
-        sourceUri: "https://applin.com.br/noticias/vaga-de-emprego-novembro",
+        id: "chart-article",
+        sourceUri: "https://applin.com.br/blog/vaga-de-emprego-novembro",
         title: "Vaga de Emprego Novembro",
         status: "published",
-        type: "news",
+        type: "article",
         publishedSection: "mercado-e-dados",
         cluster: "carreira",
         category: "Carreira & Nichos",
@@ -352,16 +351,26 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
       },
     ]);
 
-    const entries = await sitemap();
-    const newsEntry = entries.find(
-      (e) => e.url === "https://applin.com.br/noticias/mercado-e-dados/vaga-de-emprego-novembro",
+    const entries = await getBlogSitemapEntries();
+    const articleEntry = entries.find(
+      (e) => e.url === "https://applin.com.br/blog/vaga-de-emprego-novembro",
     );
-    expect(newsEntry).toBeDefined();
-    expect(newsEntry?.images).toContain(
+    expect(articleEntry).toBeDefined();
+    expect(articleEntry?.images).toContain(
       "https://cdn.applin.com.br/blog/articles/vaga-de-emprego-novembro/cover-horizontal.webp",
     );
-    expect(newsEntry?.images).toContain(
+    expect(articleEntry?.images).toContain(
       "https://cdn.applin.com.br/dados/charts/trends_vaga_emprego_ranking_uf.png",
     );
+  });
+
+  it("generates Sitemap Index XML referencing all 5 separated sub-sitemaps", () => {
+    const xml = renderSitemapIndexXml(SITEMAP_INDEX_PATHS);
+    expect(xml).toContain("<sitemapindex");
+    expect(xml).toContain("https://applin.com.br/sitemap-blog.xml");
+    expect(xml).toContain("https://applin.com.br/sitemap-indicadores.xml");
+    expect(xml).toContain("https://applin.com.br/sitemap-ferramentas.xml");
+    expect(xml).toContain("https://applin.com.br/sitemap-institucional.xml");
+    expect(xml).toContain("https://applin.com.br/sitemap-web-stories.xml");
   });
 });

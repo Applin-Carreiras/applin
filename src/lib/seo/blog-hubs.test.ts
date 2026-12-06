@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import sitemap from "@/app/sitemap";
+import { getAllSitemapEntries as sitemap } from "@/lib/seo/sitemaps";
 import { BLOG_HUBS, CLUSTER_TO_HUB } from "@/lib/editorial/hubs";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import { getSeoRedirects } from "@/lib/seo/redirects";
