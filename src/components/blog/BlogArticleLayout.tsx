@@ -385,7 +385,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           {/* 3. Ferramenta Gratuita Contextual (estilo Planner InfoMoney) */}
           {contextualTool && (
             <div className="space-y-2">
-              <ContextualArticleCallout variant="tool" tool={contextualTool} />
+              <ContextualArticleCallout variant="tool" tool={contextualTool} cluster={post.section ?? post.cluster} />
               <div className="flex justify-end">
                 <Link
                   href="/ferramentas"

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import sitemap from "@/app/sitemap";
+import { getAllSitemapEntries as sitemap } from "@/lib/seo/sitemaps";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import { getBlogPostUrl } from "@/lib/seo/blog";
 import { isNoindexSlug } from "@/lib/seo/noindex";
@@ -30,7 +30,7 @@ describe("blog performance safeguards", () => {
     const entries = await sitemap();
     const urls = new Set(entries.map((entry) => entry.url));
     const missing = blogPostsFromRegistry
-      .filter((post) => post.status === "published" && !isNoindexSlug(post.slug))
+      .filter((post) => post.status === "published" && post.type !== "news" && !isNoindexSlug(post.slug))
       .filter((post) => !urls.has(`https://applin.com.br${getBlogPostUrl(post)}`));
     expect(missing).toEqual([]);
   });

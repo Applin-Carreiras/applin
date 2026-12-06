@@ -1,7 +1,31 @@
 type AnalyticsPayload = Record<string, unknown>;
 
+export interface ToolCtaClickPayload {
+  pageUrl: string;
+  ctaText: string;
+  toolName: string;
+  cluster: string;
+}
+
 export function trackEvent(event: string, payload: AnalyticsPayload = {}): void {
   if (typeof window === "undefined") return;
   const ga = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
   ga?.("event", event, payload);
+}
+
+/**
+ * Rastreia cliques em CTAs de ferramentas dentro de guias e páginas editoriais (GA4).
+ */
+export function trackToolCtaClick({
+  pageUrl,
+  ctaText,
+  toolName,
+  cluster,
+}: ToolCtaClickPayload): void {
+  trackEvent("cta_ferramenta_click", {
+    page_url: pageUrl,
+    cta_text: ctaText,
+    tool_name: toolName,
+    cluster,
+  });
 }

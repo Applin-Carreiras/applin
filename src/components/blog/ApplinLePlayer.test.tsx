@@ -98,4 +98,21 @@ describe("ApplinLePlayer (Lite Facade & Audio/Video Flywheel)", () => {
       root.unmount();
     });
   });
+
+  it("renders native audio player when podcast exists without YouTube video", () => {
+    const html = renderToStaticMarkup(
+      <ApplinLePlayer
+        podcast={{
+          ...mockPodcast,
+          audioUrl: "https://cdn.applin.com.br/podcast/episodes/teste.m4a",
+        }}
+        fallbackCoverUrl="https://cdn.applin.com.br/blog/articles/teste/cover-horizontal.webp"
+      />,
+    );
+
+    expect(html).toContain("<audio");
+    expect(html).toContain("https://cdn.applin.com.br/podcast/episodes/teste.m4a");
+    expect(html).toContain("Applin Lê · Podcast com Dora Ramos");
+    expect(html).not.toContain("<iframe");
+  });
 });

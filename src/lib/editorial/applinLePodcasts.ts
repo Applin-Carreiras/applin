@@ -169,3 +169,63 @@ export function getAllApplinLePodcasts(): ApplinLePodcastEpisode[] {
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
   );
 }
+
+const PODCAST_CATALOG_URL = "https://cdn.applin.com.br/podcast/episodes.json";
+
+/**
+ * Busca episódios dinâmicos em `podcast/episodes.json` na CDN com ISR (`podcast-feed`)
+ * e faz merge seguro com o catálogo estático legado.
+ */
+export async function getLiveApplinLePodcasts(): Promise<ApplinLePodcastEpisode[]> {
+  const bySlug = new Map<string, ApplinLePodcastEpisode>(
+    Object.entries(APPLIN_LE_PODCASTS),
+  );
+
+  try {
+    const res = await fetch(PODCAST_CATALOG_URL, {
+      method: "GET",
+      signal: AbortSignal.timeout(2000),
+      next: {
+        revalidate: 300,
+        tags: ["podcast-feed"],
+      },
+    });
+    if (res.ok) {
+      const json = (await res.json()) as { episodes?: unknown[] };
+      const list = Array.isArray(json?.episodes) ? json.episodes : [];
+      for (const item of list) {
+        if (!item || typeof item !== "object") continue;
+        const ep = item as Partial<ApplinLePodcastEpisode>;
+        if (!ep.slug || !ep.title || !ep.audioUrl) continue;
+        bySlug.set(ep.slug, {
+          slug: ep.slug,
+          title: ep.title,
+          description: ep.description || "",
+          spotifyUrl: ep.spotifyUrl || "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
+          amazonMusicUrl:
+            ep.amazonMusicUrl ||
+            "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
+          rssContentUrl: ep.rssContentUrl || "https://cdn.applin.com.br/podcast/feed.xml",
+          audioUrl: ep.audioUrl,
+          durationLabel: ep.durationLabel || "6 min",
+          durationIso: ep.durationIso || "PT6M0S",
+          publishedAt: ep.publishedAt || new Date().toISOString(),
+          audioPersona: ep.audioPersona || "Dora Ramos",
+        });
+      }
+    }
+  } catch {
+    // Mantém fallback estático sem quebrar SSR/build offline
+  }
+
+  return Array.from(bySlug.values()).sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+  );
+}
+
+export async function getLiveApplinLePodcast(
+  slug: string,
+): Promise<ApplinLePodcastEpisode | undefined> {
+  const all = await getLiveApplinLePodcasts();
+  return all.find((ep) => ep.slug === slug);
+}

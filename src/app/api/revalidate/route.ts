@@ -77,6 +77,9 @@ export async function POST(request: NextRequest) {
       } else if (path === "/videos") {
         revalidatePath("/videos");
         revalidatePath("/sitemap.xml");
+      } else if (path === "/podcasts") {
+        revalidatePath("/podcasts");
+        revalidatePath("/sitemap.xml");
       }
     }
 

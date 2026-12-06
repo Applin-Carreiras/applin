@@ -9,8 +9,9 @@ describe("Podcasts Hub Page (/podcasts)", () => {
     expect(podcastsMetadata.alternates?.canonical).toBe("https://applin.com.br/podcasts");
   });
 
-  it("renders the podcasts hub page with all episodes and guides feed", () => {
-    const html = renderToStaticMarkup(<PodcastsHubPage />);
+  it("renders the podcasts hub page with all episodes and guides feed", async () => {
+    const element = await PodcastsHubPage();
+    const html = renderToStaticMarkup(element);
     const episodes = getAllApplinLePodcasts();
 
     expect(html).toContain("Podcast Applin Lê");
