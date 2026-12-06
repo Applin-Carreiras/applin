@@ -5,6 +5,7 @@ import {
   buildInstitutionalHomeStructuredData,
 } from "./StructuredData";
 import type { BlogPost } from "@/lib/seo/blog";
+import { getApplinLePodcast, type ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 
@@ -713,8 +714,8 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
 
       expect(audioNode).toBeDefined();
       expect(audioNode?.name).toBe("Como Enviar Currículo pelo WhatsApp: 4 Linhas para Ser Respondido");
-      expect(audioNode?.contentUrl).toBe("https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR");
-      expect(audioNode?.encodingFormat).toBe("audio/mpeg");
+      expect(audioNode?.contentUrl).toBe(getApplinLePodcast(postWithAudio.slug)?.audioUrl);
+      expect(audioNode?.encodingFormat).toBe("audio/mp4");
       expect(audioNode?.duration).toBe("PT9M9S");
       expect(audioNode?.uploadDate).toBe("2026-11-13T03:01:50Z");
       expect(audioNode?.inLanguage).toBe("pt-BR");
@@ -728,6 +729,37 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       expect(audioNode?.isPartOf).toEqual({
         "@id": "https://applin.com.br/blog/como-enviar-curriculo-pelo-whatsapp#webpage",
       });
+    });
+
+    it("injeta AudioObject para um episódio disponível apenas no catálogo da CDN", () => {
+      const post = { ...basePost, slug: "curriculo-para-auxiliar-de-limpeza" };
+      const podcast: ApplinLePodcastEpisode = {
+        slug: post.slug,
+        title: "Currículo para auxiliar de limpeza",
+        description: "Versão narrada do guia de currículo para auxiliar de limpeza.",
+        spotifyUrl: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
+        amazonMusicUrl: "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990",
+        rssContentUrl: "https://cdn.applin.com.br/podcast/feed.xml",
+        audioUrl: "https://cdn.applin.com.br/podcast/episodes/curriculo-para-auxiliar-de-limpeza.m4a",
+        durationLabel: "6 min",
+        durationIso: "PT6M37S",
+        publishedAt: "2026-12-04T16:01:37Z",
+        audioPersona: "Dora Ramos",
+      };
+
+      expect(getApplinLePodcast(post.slug)).toBeUndefined();
+
+      const graph = buildBlogPostingStructuredData(post, undefined, undefined, podcast)["@graph"];
+      const articleNode = graph.find((node) => node["@type"] === "BlogPosting");
+      const audioNode = graph.find((node) => node["@type"] === "AudioObject");
+
+      expect(audioNode).toMatchObject({
+        contentUrl: podcast.audioUrl,
+        encodingFormat: "audio/mp4",
+        uploadDate: podcast.publishedAt,
+        duration: podcast.durationIso,
+      });
+      expect(articleNode?.audio).toEqual({ "@id": audioNode?.["@id"] });
     });
 
     it("não injeta AudioObject quando o artigo não possui podcast cadastrado", () => {

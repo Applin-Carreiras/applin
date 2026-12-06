@@ -1,10 +1,24 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { getAllSitemapEntries as sitemap, resolveArticleLastModified, getBlogSitemapEntries, SITEMAP_INDEX_PATHS, renderSitemapIndexXml } from "@/lib/seo/sitemaps";
+import { getAllSitemapEntries as sitemap, resolveArticleLastModified, getBlogSitemapEntries, SITEMAP_INDEX_PATHS, renderSitemapIndexXml, STATIC_PAGE_LAST_MODIFIED } from "@/lib/seo/sitemaps";
 import * as articleService from "@/lib/editorial/articleService";
+import * as podcastCatalog from "@/lib/editorial/applinLePodcasts";
 
 describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    vi.spyOn(podcastCatalog, "getLiveApplinLePodcasts").mockResolvedValue([]);
+  });
+
+  it("uses the latest podcast publication for /podcasts and falls back to the static date", async () => {
+    const episodes = podcastCatalog.getAllApplinLePodcasts();
+    const publishedAt = "2026-12-04T16:01:37Z";
+    vi.mocked(podcastCatalog.getLiveApplinLePodcasts).mockResolvedValueOnce([
+      { ...episodes[0], publishedAt },
+      ...episodes,
+    ]);
+    const podcastUrl = "https://applin.com.br/podcasts";
+    expect((await sitemap()).find((entry) => entry.url === podcastUrl)?.lastModified).toBe(publishedAt);
+    expect((await sitemap()).find((entry) => entry.url === podcastUrl)?.lastModified).toBe(STATIC_PAGE_LAST_MODIFIED["/podcasts"]);
   });
 
   it("generates valid sitemap entries for static, blog, author and hub pages", async () => {

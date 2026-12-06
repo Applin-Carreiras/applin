@@ -174,16 +174,18 @@ export function AdSenseMultiplex({ className = "" }: { className?: string }) {
 export function AdSenseSidebar({
   slot = "3689832443",
   className = "",
+  hideEmptyFrame = false,
 }: {
   slot?: string;
   className?: string;
+  hideEmptyFrame?: boolean;
 }) {
   const containerRef = useRef<HTMLElement>(null);
   const [sidebarUnfilled, setSidebarUnfilled] = useState(false);
 
   useEffect(() => {
     const root = containerRef.current;
-    if (!root || typeof MutationObserver === "undefined") return;
+    if (hideEmptyFrame || !root || typeof MutationObserver === "undefined") return;
     const ins = root.querySelector("ins.adsbygoogle");
     if (!ins) return;
 
@@ -197,7 +199,7 @@ export function AdSenseSidebar({
     const observer = new MutationObserver(sync);
     observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
     return () => observer.disconnect();
-  }, []);
+  }, [hideEmptyFrame]);
 
   if (sidebarUnfilled) {
     return null;
@@ -206,12 +208,20 @@ export function AdSenseSidebar({
   return (
     <aside
       ref={containerRef}
-      className={`hidden xl:block shrink-0 z-10 ${className}`}
+      className={`hidden xl:block shrink-0 z-10 ${hideEmptyFrame ? "sticky top-24" : ""} ${className}`}
       aria-label="Publicidade Lateral"
     >
       <div className="sticky top-24 z-10 w-[160px] 2xl:w-[300px]">
-        <div className="w-full overflow-hidden text-center rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 p-2 border border-zinc-100 dark:border-zinc-800/80 shadow-xs">
-          <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
+        <div
+          className={`w-full overflow-hidden rounded-xl border p-2 text-center ${
+            hideEmptyFrame
+              ? "group/ad border-transparent has-[ins[data-ad-status=filled]]:border-zinc-100 has-[ins[data-ad-status=filled]]:bg-zinc-50/50 dark:has-[ins[data-ad-status=filled]]:border-zinc-800/80 dark:has-[ins[data-ad-status=filled]]:bg-zinc-900/30"
+              : "border-zinc-100 bg-zinc-50/50 shadow-xs dark:border-zinc-800/80 dark:bg-zinc-900/30"
+          }`}
+        >
+          <span className={`mb-2 block text-[10px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 ${
+            hideEmptyFrame ? "invisible group-has-[ins[data-ad-status=filled]]/ad:visible" : ""
+          }`}>
             Publicidade
           </span>
           <div className="min-h-[600px] w-full flex items-center justify-center">
@@ -219,7 +229,7 @@ export function AdSenseSidebar({
               slot={slot}
               format="auto"
               responsive
-              collapseWhenUnfilled
+              collapseWhenUnfilled={!hideEmptyFrame}
               className="!my-0 !p-0 !border-0 !bg-transparent w-full"
               label=""
             />

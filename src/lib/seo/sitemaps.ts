@@ -20,6 +20,7 @@ import { FALLBACK_INDICATORS } from "@/lib/editorial/indicators";
 import { EDITORIAL_SECTIONS, getEditorialSectionPath } from "@/lib/editorial/taxonomy";
 import { listWebStoriesFromDynamo } from "@/lib/db/dynamoWebStories";
 import { fetchCdnWebStoriesIndex } from "@/lib/editorial/cdnStore";
+import { getLiveApplinLePodcasts } from "@/lib/editorial/applinLePodcasts";
 
 export const SITE_URL = "https://applin.com.br";
 
@@ -294,13 +295,21 @@ export async function getInstitutionalSitemapEntries(): Promise<MetadataRoute.Si
     resolveLatestArticleDate(localPosts) || "2026-10-21T00:00:00.000Z";
 
   const staticPages: MetadataRoute.Sitemap = [];
+  const [latestPodcast] = await getLiveApplinLePodcasts();
+  const podcastLastModified =
+    latestPodcast && Number.isFinite(Date.parse(latestPodcast.publishedAt))
+      ? latestPodcast.publishedAt
+      : undefined;
+
   for (const path of INSTITUTIONAL_STATIC_ROUTES) {
     const url = `${SITE_URL}${path}`;
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
 
     const lastModified =
-      STATIC_PAGE_LAST_MODIFIED[path] || latestGlobalArticleDate;
+      (path === "/podcasts" ? podcastLastModified : undefined) ??
+      STATIC_PAGE_LAST_MODIFIED[path] ??
+      latestGlobalArticleDate;
 
     staticPages.push({
       url,

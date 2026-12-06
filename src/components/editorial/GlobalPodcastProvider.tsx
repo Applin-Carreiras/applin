@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useEffectEvent,
   useRef,
   useState,
   type ReactNode,
@@ -15,7 +16,7 @@ import { usePathname } from "next/navigation";
 import { Play, Pause, Volume2, VolumeX, X, BookOpen, Headphones } from "lucide-react";
 import {
   getAllApplinLePodcasts,
-  getApplinLePodcast,
+  getLiveApplinLePodcasts,
   parseIsoDurationSeconds,
   type ApplinLePodcastEpisode,
 } from "@/lib/editorial/applinLePodcasts";
@@ -58,7 +59,7 @@ interface GlobalPodcastContextValue {
 const STORAGE_KEY = "applin_global_podcast_v1";
 const DISMISSED_SESSION_KEY = "applin_podcast_dismissed";
 
-function toGlobalEpisode(ep: ApplinLePodcastEpisode, episodeNumber?: string): GlobalPodcastEpisode {
+export function toGlobalPodcastEpisode(ep: ApplinLePodcastEpisode, episodeNumber?: string): GlobalPodcastEpisode {
   return {
     slug: ep.slug,
     title: ep.title,
@@ -105,6 +106,9 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
   const [hasInteracted, setHasInteracted] = useState(false);
 
   const pathname = usePathname();
+  const [allEpisodes, setAllEpisodes] = useState(getAllApplinLePodcasts);
+  const catalogRequestRef = useRef<Promise<ApplinLePodcastEpisode[]> | null>(null);
+  const contextualPathRef = useRef<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const pendingAutoPlayRef = useRef<boolean>(false);
   const lastSavedRef = useRef<number>(0);
@@ -139,59 +143,68 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
     []
   );
 
-  // Auto-load contextual podcast for current route (or latest episode on Home/hubs), paused, unless dismissed.
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      try {
-        if (window.sessionStorage.getItem(DISMISSED_SESSION_KEY) === "1") {
-          return;
-        }
-        if (isPlaying) {
-          return;
-        }
+    let mounted = true;
+    catalogRequestRef.current ??= getLiveApplinLePodcasts();
+    void catalogRequestRef.current.then((episodes) => {
+      if (mounted) setAllEpisodes(episodes);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
-        const allEpisodes = getAllApplinLePodcasts();
-        const blogSlug = pathname?.startsWith("/blog/")
-          ? pathname.slice("/blog/".length).split("/")[0]
-          : undefined;
-        const matched = blogSlug ? getApplinLePodcast(blogSlug) : undefined;
+  const loadContextualEpisode = useEffectEvent(() => {
+    const isSameRoute = contextualPathRef.current === pathname;
+    contextualPathRef.current = pathname;
+    if (isPlaying || pendingAutoPlayRef.current || (isSameRoute && hasInteracted)) return;
 
-        if (matched) {
-          const idx = allEpisodes.findIndex((e) => e.slug === matched.slug);
-          const epNum = idx >= 0 ? `#${String(allEpisodes.length - idx).padStart(2, "0")}` : undefined;
-          setActiveEpisode(toGlobalEpisode(matched, epNum));
-          setCurrentTime(0);
-          setIsVisible(true);
-          return;
-        }
+    try {
+      if (window.sessionStorage.getItem(DISMISSED_SESSION_KEY) === "1") return;
+    } catch {
+      // Session storage can be unavailable.
+    }
 
-        const raw = window.localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw) as StoredPodcastState;
-          if (parsed?.episode?.slug && parsed.isVisible) {
-            setActiveEpisode(parsed.episode);
-            setCurrentTime(Number.isFinite(parsed.currentTime) ? parsed.currentTime : 0);
-            setIsVisible(true);
-            return;
-          }
-        }
+    let stored: StoredPodcastState | null = null;
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? (JSON.parse(raw) as StoredPodcastState) : null;
+      if (parsed?.episode?.slug && parsed.isVisible) stored = parsed;
+    } catch {
+      // Fall back to the catalog if local storage is unavailable or malformed.
+    }
 
-        const latest = allEpisodes[0];
-        if (latest) {
-          const epNum = `#${String(allEpisodes.length).padStart(2, "0")}`;
-          setActiveEpisode(toGlobalEpisode(latest, epNum));
-          setCurrentTime(0);
-          setIsVisible(true);
-        }
-      } catch {
-        // Ignore malformed storage
-      }
-    }, 0);
+    const blogSlug = pathname?.startsWith("/blog/")
+      ? pathname.slice("/blog/".length).split("/")[0]
+      : undefined;
+    const contextualIndex = allEpisodes.findIndex((episode) => episode.slug === blogSlug);
+    let index = contextualIndex;
+    if (index < 0) {
+      index = stored ? allEpisodes.findIndex((episode) => episode.slug === stored.episode.slug) : 0;
+    }
+
+    const catalogEpisode = allEpisodes[index];
+    const episode = catalogEpisode
+      ? toGlobalPodcastEpisode(catalogEpisode, `#${String(allEpisodes.length - index).padStart(2, "0")}`)
+      : stored?.episode;
+    if (!episode) return;
+
+    const resumeTime = episode.slug === stored?.episode.slug && Number.isFinite(stored.currentTime)
+      ? stored.currentTime
+      : 0;
+    setActiveEpisode(episode);
+    setCurrentTime(resumeTime);
+    setIsVisible(true);
+  });
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => loadContextualEpisode(), 0);
     return () => window.clearTimeout(timer);
-  }, [pathname, isPlaying]);
+  }, [pathname, allEpisodes]);
 
   const playEpisode = useCallback(
     (episode: GlobalPodcastEpisode) => {
+      if (!episode.audioUrl) return;
       try {
         window.sessionStorage.removeItem(DISMISSED_SESSION_KEY);
       } catch {
@@ -204,8 +217,9 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
         if (isPlaying) {
           audio.pause();
           setIsPlaying(false);
+          persistState(episode, audio.currentTime, true);
         } else {
-          if (episode.audioUrl && audio.getAttribute("src") !== episode.audioUrl) {
+          if (audio.getAttribute("src") !== episode.audioUrl) {
             audio.src = episode.audioUrl;
           }
           audio
@@ -225,7 +239,7 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
       setHasInteracted(true);
       persistState(episode, resumeTime, true);
 
-      if (audio && episode.audioUrl) {
+      if (audio) {
         if (audio.getAttribute("src") !== episode.audioUrl) {
           audio.src = episode.audioUrl;
         }
@@ -240,7 +254,10 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
             pendingAutoPlayRef.current = false;
             setIsPlaying(true);
           })
-          .catch(() => setIsPlaying(false));
+          .catch(() => {
+            pendingAutoPlayRef.current = false;
+            setIsPlaying(false);
+          });
       }
     },
     [activeEpisode?.slug, currentTime, hasInteracted, isMuted, isPlaying, persistState, volume]
@@ -268,7 +285,10 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
           pendingAutoPlayRef.current = false;
           setIsPlaying(true);
         })
-        .catch(() => setIsPlaying(false));
+        .catch(() => {
+          pendingAutoPlayRef.current = false;
+          setIsPlaying(false);
+        });
       return;
     }
 
@@ -327,6 +347,7 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
     if (audioRef.current) {
       audioRef.current.pause();
     }
+    pendingAutoPlayRef.current = false;
     try {
       window.sessionStorage.setItem(DISMISSED_SESSION_KEY, "1");
     } catch {

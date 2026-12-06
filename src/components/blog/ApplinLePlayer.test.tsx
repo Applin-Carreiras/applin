@@ -1,10 +1,15 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createRoot } from "react-dom/client";
-import { act } from "react";
+import { act, StrictMode } from "react";
 import ApplinLePlayer from "./ApplinLePlayer";
 import type { ApplinLeVideo } from "@/lib/editorial/applinLeVideos";
-import type { ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
+import { GlobalPodcastProvider } from "@/components/editorial/GlobalPodcastProvider";
+import { getApplinLePodcast, type ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/blog/episodio-dinamico",
+}));
 
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -25,6 +30,7 @@ const mockPodcast: ApplinLePodcastEpisode = {
   spotifyUrl: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
   amazonMusicUrl: "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
   rssContentUrl: "https://anchor.fm/s/11a5c8968/podcast/rss",
+  audioUrl: "https://cdn.applin.com.br/podcast/episodes/teste.m4a",
   durationLabel: "9 min",
   durationIso: "PT9M9S",
   publishedAt: "2026-11-13T03:01:50Z",
@@ -58,15 +64,20 @@ describe("ApplinLePlayer (Lite Facade & Audio/Video Flywheel)", () => {
     expect(html).not.toContain("<iframe");
   });
 
-  it("renders audio streaming options for Spotify and Amazon Music with >= 40px touch targets", () => {
+  it("groups the date, native audio and streaming links in the same podcast card", () => {
     const html = renderToStaticMarkup(<ApplinLePlayer video={mockVideo} podcast={mockPodcast} />);
 
-    expect(html).toContain("Prefere ouvir no streaming?");
-    expect(html).toContain("Spotify");
-    expect(html).toContain("Amazon Music");
-    expect(html).toContain("https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR");
-    expect(html).toContain("music.amazon.com.br/podcasts");
-    expect(html).toContain("min-h-[40px]");
+    container!.innerHTML = html;
+    const card = container!.querySelector("#podcast > div:first-child");
+    expect(card?.querySelector("time")?.dateTime).toBe(mockPodcast.publishedAt);
+    expect(card?.querySelector("time")?.textContent).toBe("13 de nov. de 2026");
+    expect(card?.querySelector("details")?.open).toBe(true);
+    expect(card?.querySelector("summary")?.textContent).toBe("Ouvir nesta página");
+    expect(card?.querySelector("details audio")?.getAttribute("src")).toBe(mockPodcast.audioUrl);
+    expect(Array.from(card!.querySelectorAll("a"), (link) => link.getAttribute("href")))
+      .toEqual([mockPodcast.spotifyUrl, mockPodcast.amazonMusicUrl]);
+    expect(card?.querySelector("button")).toBeNull();
+    expect(html).toContain(mockVideo.thumbnailUrl);
   });
 
   it("replaces facade with youtube-nocookie iframe upon click (Zero CLS)", async () => {
@@ -102,10 +113,7 @@ describe("ApplinLePlayer (Lite Facade & Audio/Video Flywheel)", () => {
   it("renders native audio player when podcast exists without YouTube video", () => {
     const html = renderToStaticMarkup(
       <ApplinLePlayer
-        podcast={{
-          ...mockPodcast,
-          audioUrl: "https://cdn.applin.com.br/podcast/episodes/teste.m4a",
-        }}
+        podcast={mockPodcast}
         fallbackCoverUrl="https://cdn.applin.com.br/blog/articles/teste/cover-horizontal.webp"
       />,
     );
@@ -114,5 +122,51 @@ describe("ApplinLePlayer (Lite Facade & Audio/Video Flywheel)", () => {
     expect(html).toContain("https://cdn.applin.com.br/podcast/episodes/teste.m4a");
     expect(html).toContain("Applin Lê · Podcast com Dora Ramos");
     expect(html).not.toContain("<iframe");
+  });
+
+  it("loads the dynamic article episode once and synchronizes play and pause with the global player", async () => {
+    const episode = { ...mockPodcast, slug: "episodio-dinamico", title: "Episódio dinâmico" };
+    expect(getApplinLePodcast(episode.slug)).toBeUndefined();
+    const fetchCatalog = vi.fn().mockResolvedValue(Response.json({ episodes: [episode] }));
+    vi.stubGlobal("fetch", fetchCatalog);
+    const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+    vi.useFakeTimers();
+    const root = createRoot(container!);
+    try {
+      await act(async () => {
+        root.render(
+          <StrictMode>
+            <GlobalPodcastProvider>
+              <ApplinLePlayer podcast={episode} />
+            </GlobalPodcastProvider>
+          </StrictMode>,
+        );
+      });
+      await act(async () => vi.runOnlyPendingTimersAsync());
+      const globalPlayer = container!.querySelector('aside[aria-label="Reprodutor de podcast fixo"]');
+      expect(globalPlayer?.textContent).toContain(episode.title);
+      expect(fetchCatalog).toHaveBeenCalledExactlyOnceWith(
+        "https://cdn.applin.com.br/podcast/episodes.json",
+        expect.objectContaining({ method: "GET" }),
+      );
+
+      const button = container!.querySelector<HTMLButtonElement>("#podcast button")!;
+      expect(container!.querySelector<HTMLDetailsElement>("#podcast details")?.open).toBe(false);
+      expect(button.textContent).toBe("Ouvir episódio");
+      await act(async () => button.click());
+      expect(play).toHaveBeenCalledTimes(1);
+      expect(container!.querySelector("audio:not([controls])")?.getAttribute("src")).toBe(episode.audioUrl);
+      expect(button.textContent).toBe("Pausar episódio");
+      await act(async () => button.click());
+      expect(pause).toHaveBeenCalledTimes(1);
+      expect(button.textContent).toBe("Ouvir episódio");
+    } finally {
+      await act(async () => root.unmount());
+      window.localStorage.clear();
+      window.sessionStorage.clear();
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    }
   });
 });
