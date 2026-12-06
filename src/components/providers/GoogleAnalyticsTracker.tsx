@@ -1,25 +1,40 @@
 'use client';
 
-import { useEffect, Suspense } from 'react';
+import { useEffect, useRef, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 
 function GAPageTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const isFirstRender = useRef(true);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+
     const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
     if (!gaId) return;
 
-    const globalWindow = window as unknown as { gtag?: (...args: unknown[]) => void };
-    const gtag = globalWindow.gtag;
+    const globalWindow = window as unknown as {
+      gtag?: (...args: unknown[]) => void;
+      dataLayer?: unknown[];
+    };
+    const url = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : '');
 
-    if (typeof gtag === 'function') {
-      const url = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : '');
-      gtag('config', gaId, {
+    if (typeof globalWindow.gtag === 'function') {
+      globalWindow.gtag('event', 'page_view', {
         page_path: url,
+        page_location: window.location.href,
       });
+    } else if (Array.isArray(globalWindow.dataLayer)) {
+      globalWindow.dataLayer.push([
+        'event',
+        'page_view',
+        { page_path: url, page_location: window.location.href },
+      ]);
     }
   }, [pathname, searchParams]);
 

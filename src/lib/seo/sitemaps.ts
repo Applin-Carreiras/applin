@@ -21,7 +21,7 @@ import { EDITORIAL_SECTIONS, getEditorialSectionPath } from "@/lib/editorial/tax
 import { listWebStoriesFromDynamo } from "@/lib/db/dynamoWebStories";
 import { fetchCdnWebStoriesIndex } from "@/lib/editorial/cdnStore";
 
-const siteUrl = "https://applin.com.br";
+export const SITE_URL = "https://applin.com.br";
 
 export const STATIC_PAGE_LAST_MODIFIED: Record<string, string> = {
   "/ferramentas": "2026-11-25T00:00:00.000Z",
@@ -38,13 +38,10 @@ export const STATIC_PAGE_LAST_MODIFIED: Record<string, string> = {
   "/privacidade": "2026-11-11T00:00:00.000Z",
 };
 
-export const staticRoutes = [
+export const INSTITUTIONAL_STATIC_ROUTES = [
   "",
   "/noticias",
   "/blog/recentes",
-  "/ferramentas",
-  "/indicadores",
-  ...FALLBACK_INDICATORS.map((item) => `/indicadores/${item.slug}`),
   ...EDITORIAL_SECTIONS.map(({ slug }) => getEditorialSectionPath(slug)),
   "/podcasts",
   "/videos",
@@ -58,6 +55,14 @@ export const staticRoutes = [
   "/privacidade",
 ] as const;
 
+export const SITEMAP_INDEX_PATHS = [
+  "/sitemap-blog.xml",
+  "/sitemap-indicadores.xml",
+  "/sitemap-ferramentas.xml",
+  "/sitemap-institucional.xml",
+  "/sitemap-web-stories.xml",
+] as const;
+
 function resolvePostSitemapImages(post: BlogPost): string[] {
   const images: string[] = [];
 
@@ -65,7 +70,7 @@ function resolvePostSitemapImages(post: BlogPost): string[] {
     images.push(
       post.media.coverHorizontal.startsWith("http")
         ? post.media.coverHorizontal
-        : `${siteUrl}${post.media.coverHorizontal}`,
+        : `${SITE_URL}${post.media.coverHorizontal}`,
     );
   } else {
     images.push(getBlogArticleOgImageUrl(post));
@@ -75,7 +80,7 @@ function resolvePostSitemapImages(post: BlogPost): string[] {
     images.push(
       post.media.coverSquare.startsWith("http")
         ? post.media.coverSquare
-        : `${siteUrl}${post.media.coverSquare}`,
+        : `${SITE_URL}${post.media.coverSquare}`,
     );
   }
 
@@ -83,7 +88,7 @@ function resolvePostSitemapImages(post: BlogPost): string[] {
     images.push(
       post.media.coverLandscape43.startsWith("http")
         ? post.media.coverLandscape43
-        : `${siteUrl}${post.media.coverLandscape43}`,
+        : `${SITE_URL}${post.media.coverLandscape43}`,
     );
   }
 
@@ -97,7 +102,7 @@ function resolveRemoteItemSitemapImages(item: RemoteArticleListItem): string[] {
     images.add(
       item.media.coverHorizontal.startsWith("http")
         ? item.media.coverHorizontal
-        : `${siteUrl}${item.media.coverHorizontal}`,
+        : `${SITE_URL}${item.media.coverHorizontal}`,
     );
   }
 
@@ -105,7 +110,7 @@ function resolveRemoteItemSitemapImages(item: RemoteArticleListItem): string[] {
     images.add(
       item.media.coverSquare.startsWith("http")
         ? item.media.coverSquare
-        : `${siteUrl}${item.media.coverSquare}`,
+        : `${SITE_URL}${item.media.coverSquare}`,
     );
   }
 
@@ -113,7 +118,7 @@ function resolveRemoteItemSitemapImages(item: RemoteArticleListItem): string[] {
     images.add(
       item.media.coverLandscape43.startsWith("http")
         ? item.media.coverLandscape43
-        : `${siteUrl}${item.media.coverLandscape43}`,
+        : `${SITE_URL}${item.media.coverLandscape43}`,
     );
   }
 
@@ -121,7 +126,7 @@ function resolveRemoteItemSitemapImages(item: RemoteArticleListItem): string[] {
     for (const inlineUrl of item.inlineImages) {
       if (!inlineUrl) continue;
       images.add(
-        inlineUrl.startsWith("http") ? inlineUrl : `${siteUrl}${inlineUrl}`,
+        inlineUrl.startsWith("http") ? inlineUrl : `${SITE_URL}${inlineUrl}`,
       );
     }
   }
@@ -131,15 +136,6 @@ function resolveRemoteItemSitemapImages(item: RemoteArticleListItem): string[] {
 
 /**
  * Determina o lastModified autêntico de um artigo para o sitemap.
- *
- * Prioridades:
- * 1. Campo explícito de revisão humana: `lastReviewedAt` ou `reviewedAt`.
- * 2. Se não houver revisão humana explícita:
- *    - Se updatedAt for um artefato de lote com segundos de diferença (< 60s)
- *      ou fizer parte do lote sintético inicial de 01/10/2026, mantém a data
- *      original de publicação (`publishedAt`) para evitar datas falsas em lote.
- *    - Se updatedAt for posterior com edição humana comprovada, utiliza `updatedAt`.
- * 3. Fallbacks diretos para `publishedAt` ou `updatedAt`.
  */
 export function resolveArticleLastModified(item: {
   lastReviewedAt?: string;
@@ -157,12 +153,10 @@ export function resolveArticleLastModified(item: {
     const updTime = new Date(updatedAt).getTime();
     const diffMs = updTime - pubTime;
 
-    // Diferença menor que 60 segundos indica automação no momento do seed/insert
     if (diffMs >= 0 && diffMs < 60_000) {
       return publishedAt;
     }
 
-    // Lote sintético de inicialização em 01/10/2026 (03:00 ou 07:00 UTC)
     const isInitialBatchTimestamp =
       updatedAt.startsWith("2026-10-01T07:00:") ||
       (updatedAt.startsWith("2026-10-01T03:00:") && diffMs < 120_000);
@@ -194,29 +188,30 @@ export function resolveLatestArticleDate(
   return latest;
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+/**
+ * Sitemap 1: Guias evergreen de /blog (exclui notícias datadas de /noticias).
+ */
+export async function getBlogSitemapEntries(): Promise<MetadataRoute.Sitemap> {
   const seenUrls = new Set<string>();
-
-  // 1. Busca artigos e notícias publicados remotamente na VPS/API
   const remoteEntries: MetadataRoute.Sitemap = [];
   const remoteSlugs = new Set<string>();
-  const remoteItemsList: RemoteArticleListItem[] = [];
+
   try {
     const remoteItems = await fetchRemoteArticlesList({
-      limit: 100,
+      limit: 200,
       status: "published",
     });
 
     for (const item of remoteItems) {
       if (!item.slug || isNoindexSlug(item.slug)) continue;
+      if (item.type === "news") continue;
       const path = getPublicPostPath(item, "pt-BR");
-      if (!path) continue;
-      const url = `${siteUrl}${path}`;
+      if (!path || path.startsWith("/noticias")) continue;
+      const url = `${SITE_URL}${path}`;
 
       if (seenUrls.has(url)) continue;
       seenUrls.add(url);
       remoteSlugs.add(item.slug);
-      remoteItemsList.push(item);
 
       const images = resolveRemoteItemSitemapImages(item);
       const lastMod = resolveArticleLastModified(item);
@@ -228,15 +223,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
   } catch (err) {
-    console.warn("[sitemap] Falha ao mesclar artigos remotos no sitemap:", err);
+    console.warn("[sitemap-blog] Falha ao mesclar artigos remotos:", err);
   }
 
-  // 2. Artigos estáticos locais do monorepo (complemento/fallback com deduplicação)
   const blogPages: MetadataRoute.Sitemap = [];
   const localPosts = getPublishedBlogPosts();
   for (const post of localPosts) {
     if (isNoindexSlug(post.slug) || remoteSlugs.has(post.slug)) continue;
-    const url = `${siteUrl}${getBlogPostUrl(post)}`;
+    if (post.type === "news") continue;
+    const path = getBlogPostUrl(post);
+    if (path.startsWith("/noticias")) continue;
+    const url = `${SITE_URL}${path}`;
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
 
@@ -250,12 +247,68 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // Data global mais recente para fallback de páginas agregadoras/coletivas
-  const latestGlobalArticleDate =
-    resolveLatestArticleDate([...remoteItemsList, ...localPosts]) ||
-    "2026-10-21T00:00:00.000Z";
+  return remoteEntries.concat(blogPages);
+}
 
-  // 3. Páginas de autores
+/**
+ * Sitemap 2: Páginas de indicadores (/indicadores e /indicadores/[slug]).
+ */
+export function getIndicatorsSitemapEntries(): MetadataRoute.Sitemap {
+  const lastModified = STATIC_PAGE_LAST_MODIFIED["/indicadores"];
+  return [
+    {
+      url: `${SITE_URL}/indicadores`,
+      lastModified,
+    },
+    ...FALLBACK_INDICATORS.map((item) => ({
+      url: `${SITE_URL}/indicadores/${item.slug}`,
+      lastModified,
+    })),
+  ];
+}
+
+/**
+ * Sitemap 3: Páginas de ferramentas (/ferramentas e /ferramentas/[slug]).
+ */
+export function getToolsSitemapEntries(): MetadataRoute.Sitemap {
+  const lastModified = STATIC_PAGE_LAST_MODIFIED["/ferramentas"];
+  return [
+    {
+      url: `${SITE_URL}/ferramentas`,
+      lastModified,
+    },
+    ...EDITORIAL_TOOLS.map((tool) => ({
+      url: `${SITE_URL}/ferramentas/${tool.slug}`,
+      lastModified,
+    })),
+  ];
+}
+
+/**
+ * Sitemap 4: Páginas institucionais, Home, 6 seções-mãe e autores.
+ */
+export async function getInstitutionalSitemapEntries(): Promise<MetadataRoute.Sitemap> {
+  const seenUrls = new Set<string>();
+  const localPosts = getPublishedBlogPosts();
+  const latestGlobalArticleDate =
+    resolveLatestArticleDate(localPosts) || "2026-10-21T00:00:00.000Z";
+
+  const staticPages: MetadataRoute.Sitemap = [];
+  for (const path of INSTITUTIONAL_STATIC_ROUTES) {
+    const url = `${SITE_URL}${path}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+
+    const lastModified =
+      STATIC_PAGE_LAST_MODIFIED[path] || latestGlobalArticleDate;
+
+    staticPages.push({
+      url,
+      ...(lastModified ? { lastModified } : {}),
+      ...(path === "" ? { images: [`${SITE_URL}/opengraph-image`] } : {}),
+    });
+  }
+
   const authorPages: MetadataRoute.Sitemap = [];
   const authorSlugsToInclude = [
     ...new Set([
@@ -265,7 +318,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   for (const slug of authorSlugsToInclude) {
-    const url = `${siteUrl}/autor/${slug}`;
+    const url = `${SITE_URL}/autor/${slug}`;
     if (seenUrls.has(url)) continue;
     seenUrls.add(url);
 
@@ -279,39 +332,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // 4. Páginas dinâmicas de ferramentas editoriais
-  const toolPages: MetadataRoute.Sitemap = [];
-  for (const tool of EDITORIAL_TOOLS) {
-    const url = `${siteUrl}/ferramentas/${tool.slug}`;
-    if (seenUrls.has(url)) continue;
-    seenUrls.add(url);
-    toolPages.push({
-      url,
-      lastModified: "2026-11-25T00:00:00.000Z",
-    });
-  }
+  return staticPages.concat(authorPages);
+}
 
-  // 6. Páginas institucionais e páginas estáticas raiz
-  const staticPages: MetadataRoute.Sitemap = [];
-  for (const path of staticRoutes) {
-    const url = `${siteUrl}${path}`;
-    if (seenUrls.has(url)) continue;
-    seenUrls.add(url);
-
-    const lastModified =
-      STATIC_PAGE_LAST_MODIFIED[path] || latestGlobalArticleDate;
-
-    staticPages.push({
-      url,
-      ...(lastModified ? { lastModified } : {}),
-      ...(path === ""
-        ? { images: [`${siteUrl}/opengraph-image`] }
-        : {}),
-    });
-  }
-
-  // 7. Web Stories publicados (com poster 3:4 em <image:image>)
+/**
+ * Sitemap 5: Google Web Stories publicados (/web-stories/[slug]).
+ */
+export async function getWebStoriesSitemapEntries(): Promise<MetadataRoute.Sitemap> {
+  const seenUrls = new Set<string>();
   const webStoryPages: MetadataRoute.Sitemap = [];
+
   try {
     const cdnWebStories = await fetchCdnWebStoriesIndex();
     const stories =
@@ -320,7 +350,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         : await listWebStoriesFromDynamo({ status: "published", limit: 100 });
     for (const story of stories) {
       if (!story.slug) continue;
-      const url = `${siteUrl}/web-stories/${story.slug}`;
+      const url = `${SITE_URL}/web-stories/${story.slug}`;
       if (seenUrls.has(url)) continue;
       seenUrls.add(url);
       webStoryPages.push({
@@ -332,14 +362,89 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
   } catch (err) {
-    console.warn("[sitemap] Falha ao listar Web Stories:", err);
+    console.warn("[sitemap-web-stories] Falha ao listar Web Stories:", err);
   }
 
-  return staticPages.concat(
-    remoteEntries,
-    blogPages,
-    authorPages,
-    toolPages,
-    webStoryPages,
-  );
+  return webStoryPages;
+}
+
+/**
+ * Visão consolidada de todas as entradas dos sub-sitemaps (para validações de integridade).
+ */
+export async function getAllSitemapEntries(): Promise<MetadataRoute.Sitemap> {
+  const [institutional, blog, webStories] = await Promise.all([
+    getInstitutionalSitemapEntries(),
+    getBlogSitemapEntries(),
+    getWebStoriesSitemapEntries(),
+  ]);
+
+  return [
+    ...institutional,
+    ...getIndicatorsSitemapEntries(),
+    ...getToolsSitemapEntries(),
+    ...blog,
+    ...webStories,
+  ];
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+export function renderUrlSetXml(entries: MetadataRoute.Sitemap): string {
+  const items = entries
+    .map((entry) => {
+      const lastModStr = entry.lastModified
+        ? entry.lastModified instanceof Date
+          ? entry.lastModified.toISOString()
+          : String(entry.lastModified)
+        : undefined;
+      const imageTags = (entry.images ?? [])
+        .map((img) => `    <image:image><image:loc>${escapeXml(img)}</image:loc></image:image>`)
+        .join("\n");
+
+      return [
+        "  <url>",
+        `    <loc>${escapeXml(entry.url)}</loc>`,
+        lastModStr ? `    <lastmod>${escapeXml(lastModStr)}</lastmod>` : null,
+        imageTags || null,
+        "  </url>",
+      ]
+        .filter(Boolean)
+        .join("\n");
+    })
+    .join("\n");
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    items,
+    "</urlset>",
+  ].join("\n");
+}
+
+export function renderSitemapIndexXml(paths: readonly string[]): string {
+  const lastmod = new Date().toISOString();
+  const sitemaps = paths
+    .map((p) =>
+      [
+        "  <sitemap>",
+        `    <loc>${escapeXml(`${SITE_URL}${p}`)}</loc>`,
+        `    <lastmod>${escapeXml(lastmod)}</lastmod>`,
+        "  </sitemap>",
+      ].join("\n"),
+    )
+    .join("\n");
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    sitemaps,
+    "</sitemapindex>",
+  ].join("\n");
 }

@@ -1,6 +1,6 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import sitemap from "@/app/sitemap";
+import { getAllSitemapEntries as sitemap } from "@/lib/seo/sitemaps";
 import { BLOG_LOCALE_CONFIG } from "@/lib/editorial/config";
 import { getRouteHtmlLang, getRouteUiLanguage } from "./route-locale";
 import { getSeoRedirects } from "./redirects";

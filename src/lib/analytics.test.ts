@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import fc from "fast-check";
-import { trackEvent } from "./analytics";
+import { trackEvent, trackToolCtaClick } from "./analytics";
 
 describe("Analytics Tracking (trackEvent)", () => {
   const originalWindow = global.window;
@@ -45,5 +45,24 @@ describe("Analytics Tracking (trackEvent)", () => {
       ),
       { numRuns: 50 }
     );
+  });
+
+  it("should dispatch cta_ferramenta_click with standardized GA4 parameters", () => {
+    const gtagMock = vi.fn();
+    global.window = { gtag: gtagMock } as unknown as Window & typeof globalThis;
+
+    trackToolCtaClick({
+      pageUrl: "/blog/curriculo-para-porteiro",
+      ctaText: "Gerador de Currículo ATS",
+      toolName: "gerador-curriculo-ats",
+      cluster: "oficios-e-curriculo",
+    });
+
+    expect(gtagMock).toHaveBeenCalledWith("event", "cta_ferramenta_click", {
+      page_url: "/blog/curriculo-para-porteiro",
+      cta_text: "Gerador de Currículo ATS",
+      tool_name: "gerador-curriculo-ats",
+      cluster: "oficios-e-curriculo",
+    });
   });
 });

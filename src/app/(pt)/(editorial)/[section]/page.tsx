@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import StickySectionHero from "@/components/editorial/StickySectionHero";
 import ClusterHubClient from "@/components/editorial/ClusterHubClient";
@@ -26,6 +27,17 @@ import {
 } from "@/lib/seo/blog";
 
 export const revalidate = 3600;
+
+const MONTH_1_PROFESSION_PILOTS = [
+  { slug: "curriculo-para-porteiro", label: "Porteiro", cbo: "CBO 5174-10" },
+  { slug: "curriculo-para-vigilante", label: "Vigilante", cbo: "CBO 5173-30" },
+  { slug: "curriculo-cuidador-de-idosos", label: "Cuidador de Idosos", cbo: "CBO 5162-10" },
+  { slug: "curriculo-para-diarista-e-faxineira", label: "Diarista e Faxineira", cbo: "CBO 5121-20/15" },
+  { slug: "curriculo-para-motorista", label: "Motorista", cbo: "CBO 7823-10 / 7825-10" },
+  { slug: "curriculo-para-auxiliar-de-limpeza", label: "Auxiliar de Limpeza", cbo: "CBO 5143-20" },
+  { slug: "curriculo-para-cozinheira", label: "Cozinheira", cbo: "CBO 5132-05/10" },
+  { slug: "curriculo-para-recepcionista", label: "Atendente e Recepcionista", cbo: "CBO 4221-05" },
+] as const;
 
 interface EditorialSectionPageProps {
   params: Promise<{ section: string }>;
@@ -139,7 +151,77 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
           </p>
         </div>
       </StickySectionHero>
-      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8 space-y-8">
+        {section.slug === "oficios-e-curriculo" && (
+          <section
+            aria-labelledby="guias-por-profissao-heading"
+            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs"
+          >
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#BA2221]">
+                  Cluster Principal · Ofícios Essenciais
+                </p>
+                <h2
+                  id="guias-por-profissao-heading"
+                  className="mt-1 font-serif text-2xl font-bold text-[#0A2540]"
+                >
+                  Guias por Profissão
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  Modelos prontos com CBO atualizado, média salarial e palavras-chave que passam nos filtros de seleção.
+                </p>
+              </div>
+              <Link
+                href="/negocios-e-mei"
+                className="text-sm font-semibold text-[#0A2540] hover:underline shrink-0"
+              >
+                Ver guias de autônomos e MEI →
+              </Link>
+            </div>
+            <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {MONTH_1_PROFESSION_PILOTS.map((pilot) => {
+                const published = publishedAll.find((a) => a.slug === pilot.slug);
+                if (!published) {
+                  return (
+                    <li
+                      key={pilot.slug}
+                      className="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-3 text-slate-500"
+                    >
+                      <span className="block text-xs font-semibold uppercase tracking-wide">
+                        {pilot.cbo}
+                      </span>
+                      <span className="mt-0.5 block font-serif text-base font-bold text-slate-700">
+                        Currículo para {pilot.label}
+                      </span>
+                      <span className="mt-1 inline-block text-xs text-slate-500">
+                        Em produção editorial
+                      </span>
+                    </li>
+                  );
+                }
+                return (
+                  <li key={pilot.slug}>
+                    <Link
+                      href={getBlogPostUrl(published)}
+                      className="block h-full rounded-xl border border-slate-200 bg-slate-50/40 px-4 py-3 transition hover:border-[#0A2540] hover:bg-white"
+                    >
+                      <span className="block text-xs font-semibold uppercase tracking-wide text-[#BA2221]">
+                        {pilot.cbo}
+                      </span>
+                      <span className="mt-0.5 block font-serif text-base font-bold text-[#0A2540]">
+                        Currículo para {pilot.label}
+                      </span>
+                      <span className="mt-1 inline-block text-xs font-medium text-slate-600">
+                        Ler guia completo →
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
         <ClusterHubClient
           articles={sectionArticles}
           searchPlaceholder={`Buscar em ${section.label.toLowerCase()}...`}
