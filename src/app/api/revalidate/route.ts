@@ -46,9 +46,8 @@ export async function POST(request: NextRequest) {
     const revalidated: { tag?: string; tags?: string[]; path?: string } = {};
 
     if (tags.length > 0) {
-      const publishingNews = tags.includes("news-feed");
       for (const t of tags) {
-        revalidateTag(t, publishingNews ? { expire: 0 } : "default");
+        revalidateTag(t, "default");
       }
       revalidated.tags = tags;
       if (tags.length === 1) {
@@ -63,23 +62,16 @@ export async function POST(request: NextRequest) {
         revalidatePath("/noticias");
         revalidatePath("/news-sitemap.xml");
         revalidatePath("/sitemap-news.xml");
-        revalidatePath("/sitemap.xml");
-        revalidatePath("/feed.xml");
       } else if (path.startsWith("/blog/")) {
         revalidatePath("/blog");
-        revalidatePath("/sitemap.xml");
-        revalidatePath("/feed.xml");
       } else if (path.startsWith("/web-stories/")) {
         revalidatePath("/");
         revalidatePath("/[section]", "page");
         revalidatePath("/web-stories");
-        revalidatePath("/sitemap.xml");
       } else if (path === "/videos") {
         revalidatePath("/videos");
-        revalidatePath("/sitemap.xml");
       } else if (path === "/podcasts") {
         revalidatePath("/podcasts");
-        revalidatePath("/sitemap.xml");
       }
     }
 
@@ -87,8 +79,6 @@ export async function POST(request: NextRequest) {
       revalidatePath("/noticias");
       revalidatePath("/news-sitemap.xml");
       revalidatePath("/sitemap-news.xml");
-      revalidatePath("/sitemap.xml");
-      revalidatePath("/feed.xml");
     }
 
     if (tags.includes("blog-feed")) {
