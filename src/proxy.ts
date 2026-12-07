@@ -47,7 +47,6 @@ export const PRUNED_ARTICLE_SLUGS: ReadonlySet<string> = new Set([
   "curriculo-recepcionista-hospitalar-clinica",
   "entrevistas-video-ia-processos-seletivos",
   "palavras-chave-mais-buscadas-para-curriculo-administrativo",
-  "curriculo-auxiliar-de-producao",
   "curriculo-vendedor-de-loja",
   "curriculo-para-vigilante-seguranca-patrimonial",
 ]);
