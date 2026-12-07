@@ -53,12 +53,7 @@ export const metadata: Metadata = {
   },
 };
 
-interface HomePageProps {
-  searchParams?: Promise<{ categoria?: string; pagina?: string; ordem?: string }>;
-}
-
-export default async function HomePage(props: HomePageProps) {
-  const searchParams = props.searchParams ? await props.searchParams : undefined;
+export default async function HomePage() {
 
   let livePosts: readonly BlogRegistryPost[];
   let mostReadSlugs: string[] = [];
@@ -96,7 +91,6 @@ export default async function HomePage(props: HomePageProps) {
         indicators={indicators}
         videos={videos}
         webStories={webStories}
-        searchParams={searchParams}
       />
     </>
   );

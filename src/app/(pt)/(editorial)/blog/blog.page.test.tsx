@@ -74,9 +74,7 @@ describe("Blog Hub Page Reformulation (Fase 1 & 2)", () => {
   });
 
   it("renders complete BlogHubPage with hero, structured data and continuous editorial clusters", async () => {
-    const pageComponent = await BlogHubPage({
-      searchParams: Promise.resolve({}),
-    });
+    const pageComponent = await BlogHubPage();
     const html = renderToStaticMarkup(pageComponent);
 
     expect(html).toContain("Mais Lidos da Semana");
