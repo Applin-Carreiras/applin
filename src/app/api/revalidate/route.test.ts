@@ -96,7 +96,7 @@ describe("POST /api/revalidate", () => {
     expect(response.status).toBe(200);
     const json = await response.json();
     expect(json.tag).toBe("news-feed");
-    expect(revalidateTag).toHaveBeenCalledWith("news-feed", { expire: 0 });
+    expect(revalidateTag).toHaveBeenCalledWith("news-feed", "default");
     expect(json.path).toBe("/noticias/carreira/nova-vaga");
   });
 });
