@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Layers } from "lucide-react";
+import { ArrowRight, ChevronDown, FileText, Layers } from "lucide-react";
 import type { WebStoryRecord } from "@/lib/editorial/webStories";
 import type { BlogPost, BlogPostSlug, BlogLocale, BlogSource } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
@@ -23,12 +23,10 @@ import ArticleHistoryTracker from "@/components/blog/ArticleHistoryTracker";
 import CopyKeyTakeawaysButton from "@/components/blog/CopyKeyTakeawaysButton";
 import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOfContents";
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
-import ContextualArticleCallout from "@/components/blog/ContextualArticleCallout";
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
 import { AdSenseDisplay, AdSenseMultiplex, AdSenseSidebar } from "@/components/blog/AdSenseUnit";
 import { renderInlineContent } from "@/components/blog/BlogBlockRenderer";
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
-import { getContextualLinks } from "@/lib/editorial/interlinking";
 import MostReadArticlesSection from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection, {
   resolveMostRecentArticles,
@@ -131,7 +129,7 @@ interface BlogArticleLayoutProps {
   tocItems?: TocItem[];
   mostReadSlugs?: readonly string[];
   livePosts?: readonly BlogPost[];
-  webStory?: WebStoryRecord;
+  webStory?: Pick<WebStoryRecord, "slug">;
 }
 
 function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly string[] }): boolean {
@@ -173,7 +171,6 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const tocItems = customTocItems ?? getBlogArticleToc(post.articleId);
   const isSensitive = isSensitiveTopic(post);
   const authorEntity = resolveAuthorEntity(post.authorName);
-  const contextualTool = getContextualLinks(post, []).tool;
   const publishedAt = isNews ? post.publishedAt : post.publishedAt || post.updatedAt;
   const editorialUpdatedAt = isNews ? post.editorialUpdatedAt : post.updatedAt;
   const hasMeaningfulUpdate = Boolean(
@@ -213,7 +210,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
       <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
-      {/* ARTICLE HEADER (Estilo InfoMoney: compacto no mobile e com hierarquia clara Título -> Lide -> Autor/Ações) */}
+      {/* ARTICLE HEADER (Estilo InfoMoney: compacto no mobile e com hierarquia clara Título -> Lide -> Autor) */}
       <header className="mt-4 sm:mt-6 space-y-3.5 sm:space-y-4 border-b border-zinc-200 dark:border-zinc-800 pb-5 sm:pb-6">
         <h1 className="font-heading text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl md:text-[40px] leading-[1.15] text-balance">
           {post.title}
@@ -231,17 +228,19 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             >
               {authorEntity.name}
             </Link>
-            <span aria-hidden="true">·</span>
             {publishedAt && (
-              <span>
-                {labels.publishedAt}{" "}
-                <time
-                  dateTime={publishedAt}
-                  {...(isNews ? { "data-news-publication-date": "true" } : {})}
-                >
-                  {formatBlogDateTime(publishedAt, post.locale)}
-                </time>
-              </span>
+              <>
+                <span aria-hidden="true">·</span>
+                <span>
+                  {labels.publishedAt}{" "}
+                  <time
+                    dateTime={publishedAt}
+                    {...(isNews ? { "data-news-publication-date": "true" } : {})}
+                  >
+                    {formatBlogDateTime(publishedAt, post.locale)}
+                  </time>
+                </span>
+              </>
             )}
             {hasMeaningfulUpdate && (
               <>
@@ -256,20 +255,18 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             )}
             <span aria-hidden="true">·</span>
             <span>{post.readingTime} de leitura</span>
-            <span aria-hidden="true">·</span>
           </div>
 
-          {/* Faixa Editorial de Ações Rápidas em Linha Única */}
-          <div>
-            <BlogShareBar title={post.title} locale={post.locale} postSlug={post.slug} />
-          </div>
+          {/* Faixa Editorial de Ações Rápidas em Linha Única (36px) */}
+          <BlogShareBar compact title={post.title} locale={post.locale} postSlug={post.slug} />
+
           {webStory && (
             <a
               href={`/web-stories/${webStory.slug}`}
-              className="group flex min-h-[48px] items-center justify-between gap-3 border-t border-article-divider py-2.5 text-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="group flex min-h-[44px] items-center justify-between gap-3 border-t border-[#E2E8F0] dark:border-article-divider py-2 text-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
             >
-              <span className="inline-flex items-center gap-2 font-medium text-slate-800 dark:text-zinc-200">
-                <Layers className="h-4 w-4 text-[#BA2221] dark:text-red-400 shrink-0" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 font-medium text-[#0C2340] dark:text-zinc-200">
+                <Layers className="h-4 w-4 text-[#C92A2A] dark:text-red-400 shrink-0" aria-hidden="true" />
                 <span>
                   <strong className="font-bold">Resumo visual:</strong> ler este conteúdo em formato Web Story
                 </span>
@@ -282,25 +279,32 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
       {/* SINGLE COLUMN ARTICLE CONTENT */}
       <div className={`mt-5 sm:mt-6 flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"}`}>
-        {/* Cover Image: Featured prominently below header and heroAnswer */}
+        {/* Cover Image: Featured prominently below header (mobile max-h 210px) */}
         <BlogArticleCover
           media={post.media}
           title={post.title}
           className="w-full"
         />
 
+        {/* Integrated Table of Contents: Collapsible accordion right below cover image (oculto em notícias) */}
+        {!isNews && tocItems && tocItems.length > 0 && (
+          <div className="w-full">
+            <BlogTableOfContents items={tocItems} collapsible />
+          </div>
+        )}
+
         {/* KeyTakeaways: Collapsible Highlights box (oculto em notícias para leitura enxuta) */}
         {!isNews && post.keyTakeaways && post.keyTakeaways.length > 0 && (
           <details
-            className="group w-full border-t border-article-divider"
+            className="group w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 dark:border-article-divider dark:bg-zinc-900"
             aria-labelledby="key-takeaways-title"
           >
-            <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 sm:py-3.5 text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2">
+            <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 sm:py-3.5 text-base sm:text-lg font-bold text-[#0C2340] dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C2340]">
               <h2
                 id="key-takeaways-title"
-                className="inline-flex items-center gap-2.5 font-bold text-base sm:text-lg text-zinc-900 dark:text-zinc-100"
+                className="inline-flex items-center gap-2.5 font-sans font-bold text-base text-[#0C2340] dark:text-zinc-100"
               >
-                <span aria-hidden="true">📌</span>
+                <FileText className="h-5 w-5 shrink-0 text-[#0C2340] dark:text-zinc-200" aria-hidden="true" />
                 <span className="group-open:hidden">Ver resumo</span>
                 <span className="hidden group-open:inline">Resumo</span>
               </h2>
@@ -309,7 +313,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                 aria-hidden="true"
               />
             </summary>
-            <div className="border-t border-article-divider pb-4 pt-3">
+            <div className="border-t border-[#E2E8F0] dark:border-article-divider pb-4 pt-3">
               <ul className="list-disc space-y-3 pl-5 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100">
                 {post.keyTakeaways.map((takeaway) => (
                   <li key={takeaway}>{renderInlineContent(takeaway, undefined, livePosts)}</li>
@@ -318,13 +322,6 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               <CopyKeyTakeawaysButton title={post.title} takeaways={post.keyTakeaways} articleUrl={getAbsoluteBlogPostUrl(post)} />
             </div>
           </details>
-        )}
-
-        {/* Integrated Table of Contents: Collapsible accordion before article prose (oculto em notícias) */}
-        {!isNews && tocItems && tocItems.length > 0 && (
-          <div className="w-full">
-            <BlogTableOfContents items={tocItems} collapsible />
-          </div>
         )}
 
         {/* Anúncio de Topo (Display): Visível no primeiro scroll (~15-25%), antes do início da leitura profunda */}
@@ -387,21 +384,28 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           {/* 2. Fontes Oficiais */}
           <BlogArticleSources sources={post.sources} locale={post.locale} />
 
-          {/* 3. Ferramenta Gratuita Contextual (estilo Planner InfoMoney) */}
-          {contextualTool && (
-            <div className="space-y-2">
-              <ContextualArticleCallout variant="tool" tool={contextualTool} cluster={post.section ?? post.cluster} />
-              <div className="flex justify-end">
-                <Link
-                  href="/ferramentas"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#0A2540] dark:text-zinc-300 hover:underline"
-                >
-                  <span>Ver todas as ferramentas gratuitas</span>
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          )}
+          {/* 3. CTA Único no Final: Gerador de Currículo Grátis */}
+          <aside
+            aria-label="Gerador de Currículo Grátis"
+            className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/50"
+          >
+            <p className="text-xs font-bold uppercase tracking-wider text-[#C92A2A] dark:text-red-400">
+              Ferramenta gratuita do Applin
+            </p>
+            <h2 className="mt-1 font-heading text-lg sm:text-xl font-bold text-[#0C2340] dark:text-zinc-50">
+              Monte seu currículo pronto para passar na triagem (ATS)
+            </h2>
+            <p className="mt-1.5 text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+              Preencha seus dados em poucos minutos e baixe em PDF ou Word gratuitamente, sem cadastro obrigatório.
+            </p>
+            <Link
+              href="/ferramentas/gerador-curriculo-ats"
+              className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0C2340] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0C2340]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C2340]"
+            >
+              <span>Criar currículo grátis agora</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </aside>
 
           {/* 4. Tópicos Relacionados + Card do Autor */}
           <BlogTopicTags tags={post.tags} />

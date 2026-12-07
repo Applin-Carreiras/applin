@@ -44,7 +44,7 @@ export default function BlogArticleCover({ media, title, className }: BlogArticl
 
   return (
     <figure className={className ? `w-full ${className}` : "w-full"}>
-      <div className="w-full overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+      <div className="w-full overflow-hidden rounded-2xl border border-[#E2E8F0] dark:border-zinc-800">
         <Image
           src={media.coverHorizontal}
           alt={media.coverAlt || title}
@@ -55,7 +55,7 @@ export default function BlogArticleCover({ media, title, className }: BlogArticl
           loading="eager"
           placeholder="blur"
           blurDataURL={getBlurPlaceholder(media.blurDataURL)}
-          className="w-full object-cover aspect-[1200/630] max-h-[260px] sm:max-h-none"
+          className="w-full object-cover aspect-[1200/630] max-h-[210px] sm:max-h-none"
         />
       </div>
       <figcaption className="mt-2.5 text-xs sm:text-sm font-normal text-zinc-600 dark:text-zinc-400 leading-relaxed">

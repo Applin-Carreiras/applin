@@ -113,6 +113,7 @@ export function BlogInlineLink(props: BlogInlineLinkProps) {
 }
 
 export function EditorialCopyButton({
+  text,
   getText,
   label,
   successLabel,
@@ -120,7 +121,8 @@ export function EditorialCopyButton({
   articleSlug,
   resource,
 }: {
-  getText: () => string;
+  text?: string;
+  getText?: () => string;
   label: string;
   successLabel: string;
   successMessage: string;
@@ -133,7 +135,8 @@ export function EditorialCopyButton({
   useEffect(() => () => clearTimeout(timer.current), []);
 
   async function handleCopy() {
-    const success = await copyToClipboard(getText());
+    const resolvedText = text ?? (getText ? getText() : "");
+    const success = await copyToClipboard(resolvedText);
     clearTimeout(timer.current);
     setStatus(success ? "copied" : "error");
 
@@ -150,7 +153,7 @@ export function EditorialCopyButton({
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-md border border-zinc-300 px-3 text-sm font-semibold text-zinc-900 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-zinc-600 dark:text-zinc-100 dark:hover:bg-zinc-800"
+        className="inline-flex min-h-[48px] cursor-pointer items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 text-xs sm:text-sm font-medium text-[#0C2340] hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
       >
         {status === "copied" ? (
           <Check className="size-4" aria-hidden="true" />

@@ -13,18 +13,19 @@ function slugify(value: string): string {
   );
 }
 
-export function extractTocFromBlocks(
-  blocks: Array<{ type: string; level?: number; text?: string }>,
-): TocItem[] {
+type TocBlock = { type: string; level?: number; text?: string; id?: string };
+
+export function isTocHeading(block: TocBlock): block is TocBlock & { type: "heading"; level: 2 | 3; text: string } {
+  return block.type === "heading" && (block.level === 2 || block.level === 3) && typeof block.text === "string";
+}
+
+export function extractTocFromBlocks(blocks: TocBlock[]): TocItem[] {
   if (!Array.isArray(blocks)) return [];
   const usedIds = new Set<string>();
   return blocks
-    .filter(
-      (b): b is { type: "heading"; level: 2 | 3; text: string } =>
-        b.type === "heading" && (b.level === 2 || b.level === 3) && typeof b.text === "string",
-    )
+    .filter(isTocHeading)
     .map((b) => {
-      const baseId = slugify(b.text);
+      const baseId = b.id?.trim() || slugify(b.text);
       let id = baseId;
       let suffix = 2;
       while (usedIds.has(id)) id = `${baseId}-${suffix++}`;

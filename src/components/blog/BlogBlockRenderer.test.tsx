@@ -160,8 +160,10 @@ describe("BlogBlockRenderer", () => {
     const body = document.createElement("div");
     body.innerHTML = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
 
-    expect(body.querySelector("ul")?.classList.contains("mb-2!")).toBe(true);
-    expect(body.querySelector("ul + p")?.classList.contains("mt-0!")).toBe(true);
+    expect(body.innerHTML).toContain("Fraca:");
+    expect(body.innerHTML).toContain("border-[#C92A2A]");
+    expect(body.innerHTML).toContain("Melhor:");
+    expect(body.innerHTML).toContain("border-[#0C2340]");
     expect(body.querySelectorAll('a[href*="gerador-mensagem-whatsapp"]')).toHaveLength(1);
   });
 

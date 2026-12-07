@@ -265,8 +265,20 @@ export function renderEditorialBlock(
     }
     case "paragraph": {
       const isStandaloneCode = /^`[^`\n]+`$/.test(block.content.trim());
+      if (presentation?.experiencePair === "after") {
+        const cleaned = block.content.trim().replace(/^(?:\*\*)?escreva(?:\*\*)?\s*:\s*/i, "");
+        return (
+          <div
+            key={idx}
+            className="not-prose mt-2 mb-6 border-l-[3px] border-[#0C2340] pl-4 py-1.5 text-base sm:text-lg leading-[1.7] text-zinc-900 dark:border-zinc-300 dark:text-zinc-100"
+          >
+            <strong className="font-bold text-[#0C2340] dark:text-zinc-100">Melhor: </strong>
+            <span>{inline(cleaned)}</span>
+          </div>
+        );
+      }
       return (
-        <p key={idx} className={`text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 ${presentation?.experiencePair === "after" ? "mt-0! mb-6!" : ""} ${isStandaloneCode ? "[&_code]:bg-transparent [&_code]:p-0" : ""}`}>
+        <p key={idx} className={`text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 ${isStandaloneCode ? "[&_code]:bg-transparent [&_code]:p-0" : ""}`}>
           {inline(block.content)}
         </p>
       );
@@ -325,29 +337,26 @@ export function renderEditorialBlock(
         return null;
       }
       return (
-        <div key={idx} className="my-8 overflow-x-auto rounded-lg border border-article-divider bg-article-utility">
-          <table className="w-full border-collapse text-left text-sm md:text-base leading-relaxed">
+        <div key={idx} className="not-prose my-8 overflow-x-auto">
+          <table className="w-full border-collapse border border-[#CBD5E1] bg-[#FFFFFF] text-left text-sm md:text-base leading-relaxed dark:border-zinc-700 dark:bg-zinc-950">
             {headers.length > 0 && (
-              <thead className="bg-[#0A2540] text-white">
-                <tr className="divide-x divide-zinc-700">
+              <thead className="bg-[#F8FAFC] text-[#0C2340] dark:bg-zinc-900 dark:text-zinc-100">
+                <tr className="border-b-2 border-[#0C2340] dark:border-zinc-600">
                   {headers.map((h, hIdx) => (
-                    <th key={hIdx} scope="col" className="py-3.5 px-4 font-bold text-white tracking-wide">
+                    <th key={hIdx} scope="col" className="border border-[#CBD5E1] py-3 px-3.5 font-bold tracking-wide dark:border-zinc-700">
                       {inline(h)}
                     </th>
                   ))}
                 </tr>
               </thead>
             )}
-            <tbody className="divide-y divide-article-divider text-zinc-900 dark:text-zinc-100">
+            <tbody className="text-zinc-900 dark:text-zinc-100">
               {rows.map((row, rIdx) => (
-                <tr
-                  key={rIdx}
-                  className="align-top divide-x divide-article-divider"
-                >
+                <tr key={rIdx} className="align-top">
                   {row.map((cell, cIdx) => (
                     <td
                       key={cIdx}
-                      className={`py-3.5 px-4 ${cIdx === 0 ? "font-semibold text-zinc-900 dark:text-zinc-100" : ""}`}
+                      className={`border border-[#E2E8F0] py-3 px-3.5 dark:border-zinc-800 ${cIdx === 0 ? "font-semibold text-zinc-900 dark:text-zinc-100" : ""}`}
                     >
                       {inline(cell)}
                     </td>
@@ -407,10 +416,22 @@ export function renderEditorialBlock(
           </ol>
         );
       }
+      if (presentation?.experiencePair === "before") {
+        const cleaned = block.items[0].trim().replace(/^(?:\*\*)?em vez de escrever(?:\*\*)?\s*:\s*/i, "");
+        return (
+          <div
+            key={idx}
+            className="not-prose mt-6 mb-2 border-l-[3px] border-[#C92A2A] pl-4 py-1.5 text-base sm:text-lg leading-[1.7] text-zinc-900 dark:border-red-400 dark:text-zinc-100"
+          >
+            <strong className="font-bold text-[#C92A2A] dark:text-red-400">Fraca: </strong>
+            <span>{inline(cleaned)}</span>
+          </div>
+        );
+      }
       return (
         <ul
           key={idx}
-          className={`my-6 list-disc list-outside space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-700 dark:marker:text-zinc-300 ${presentation?.experiencePair === "before" ? "mb-2!" : ""}`}
+          className="my-6 list-disc list-outside space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-700 dark:marker:text-zinc-300"
         >
           {block.items.map((item, lIdx) => (
             <li key={lIdx}>{inline(item)}</li>

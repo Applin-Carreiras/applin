@@ -81,15 +81,15 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
 
   if (collapsible) {
     return (
-      <nav className="border-t border-article-divider" aria-label="Índice do artigo">
+      <nav className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 dark:border-article-divider dark:bg-zinc-900" aria-label="Índice do artigo">
         <button
           type="button"
           onClick={() => setIsExpanded((prev) => !prev)}
-          className="flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-2 py-3 text-base font-bold text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-zinc-100"
+          className="flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-2 py-3 text-base font-bold text-[#0C2340] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C2340] dark:text-zinc-100"
           aria-expanded={isExpanded}
         >
           <span className="flex items-center gap-2.5">
-            <List className="h-5 w-5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+            <List className="h-5 w-5 text-[#0C2340] dark:text-zinc-200" aria-hidden="true" />
             <span className="tracking-wide">Neste artigo</span>
           </span>
           <ChevronDown
@@ -98,7 +98,7 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
           />
         </button>
         {isExpanded && (
-          <div className="max-h-[50vh] overflow-y-auto border-t border-article-divider">
+          <div className="max-h-[50vh] overflow-y-auto border-t border-[#E2E8F0] dark:border-article-divider">
             {tocList}
           </div>
         )}
