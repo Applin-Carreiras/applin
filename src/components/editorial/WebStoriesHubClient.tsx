@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import type { WebStoryRecord } from "@/lib/editorial/webStories";
+import { formatEditorialDate } from "@/lib/editorial/formatDate";
 
 interface WebStoriesHubClientProps {
   stories: readonly WebStoryRecord[];
@@ -78,42 +79,55 @@ export default function WebStoriesHubClient({
         className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6"
         aria-label="Web Stories publicados"
       >
-        {filteredStories.map((story) => (
-          <a
-            key={story.slug}
-            href={`/web-stories/${story.slug}`}
-            className="group flex flex-col"
-          >
-            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={story.posterPortraitUrl}
-                alt={story.title}
-                width={300}
-                height={400}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-103"
-              />
-              <div
-                className="pointer-events-none absolute inset-x-2.5 top-2.5 flex gap-1"
-                aria-hidden="true"
-              >
-                <span className="h-0.5 flex-1 rounded-full bg-white/90 shadow-2xs" />
-                <span className="h-0.5 flex-1 rounded-full bg-white/45" />
-                <span className="h-0.5 flex-1 rounded-full bg-white/45" />
+        {filteredStories.map((story) => {
+          const storyDateIso = story.publishedAt || story.updatedAt;
+          const formattedDate = formatEditorialDate(storyDateIso, "short");
+
+          return (
+            <a
+              key={story.slug}
+              href={`/web-stories/${story.slug}`}
+              className="group flex flex-col"
+            >
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={story.posterPortraitUrl}
+                  alt={story.title}
+                  width={300}
+                  height={400}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-103"
+                />
+                <div
+                  className="pointer-events-none absolute inset-x-2.5 top-2.5 flex gap-1"
+                  aria-hidden="true"
+                >
+                  <span className="h-0.5 flex-1 rounded-full bg-white/90 shadow-2xs" />
+                  <span className="h-0.5 flex-1 rounded-full bg-white/45" />
+                  <span className="h-0.5 flex-1 rounded-full bg-white/45" />
+                </div>
               </div>
-            </div>
-            <div className="mt-3 space-y-1">
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                {story.category || "Carreira"}
-              </span>
-              <h2 className="font-sans text-sm sm:text-base font-bold leading-snug text-[#0A2540] dark:text-zinc-100 line-clamp-3 group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors">
-                {story.title}
-              </h2>
-            </div>
-          </a>
-        ))}
+              <div className="mt-3 space-y-1">
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  <span>{story.category || "Carreira"}</span>
+                  {formattedDate && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <time dateTime={storyDateIso} className="font-semibold normal-case tracking-normal">
+                        {formattedDate}
+                      </time>
+                    </>
+                  )}
+                </div>
+                <h2 className="font-sans text-sm sm:text-base font-bold leading-snug text-[#0A2540] dark:text-zinc-100 line-clamp-3 group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors">
+                  {story.title}
+                </h2>
+              </div>
+            </a>
+          );
+        })}
       </section>
 
       {filteredStories.length === 0 && (

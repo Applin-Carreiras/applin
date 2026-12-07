@@ -341,13 +341,20 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
   });
 
   describe("FAQ Accordion & Heading Hierarchy (Clarity Dead Clicks & OpenSEO)", () => {
-    it("renders FAQ items as native open <details> and <summary> elements", () => {
+    it("renders FAQ items with only the first item open by default and subtle sans-serif headings", () => {
       const postWithFaq: BlogPost & { slug: BlogPostSlug } = {
         ...basePost,
+        keyTakeaways: [
+          "Destaque a **CNV ativa** e confira [nosso guia](/blog/curriculo-simples).",
+        ],
         faq: [
           {
             question: "Como adaptar o currículo para sistemas ATS?",
-            answer: "Use fonte padrão, evite colunas e inclua palavras-chave da vaga.",
+            answer: "O mais recomendado é **não colocar foto** e conferir [nosso guia](/blog/curriculo-simples).",
+          },
+          {
+            question: "Precisa enviar currículo em PDF?",
+            answer: "Sim, prefira PDF com texto selecionável.",
           },
         ],
       };
@@ -356,12 +363,22 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
         <BlogArticleLayout post={postWithFaq} Content={DummyContent} />
       );
 
+      expect(html).toContain("<strong");
+      expect(html).toContain("CNV ativa");
+      expect(html).not.toContain("**CNV ativa**");
+
       const faqSection = html.slice(html.indexOf('aria-labelledby="blog-faq-title"'));
-      expect(faqSection).toContain("<details");
-      expect(faqSection).toContain("open");
+      const detailsMatches = faqSection.match(/<details[^>]*>/g) ?? [];
+      expect(detailsMatches).toHaveLength(2);
+      expect(detailsMatches[0]).toMatch(/\sopen(?:\s|>|=)/);
+      expect(detailsMatches[1]).not.toMatch(/\sopen(?:\s|>|=)/);
       expect(faqSection).toContain("<summary");
-      expect(faqSection).toContain("<h3>Como adaptar o currículo para sistemas ATS?</h3>");
-      expect(faqSection).toContain("Use fonte padrão, evite colunas e inclua palavras-chave da vaga.");
+      expect(faqSection).toContain("font-sans");
+      expect(faqSection).toContain("font-medium");
+      expect(faqSection).toContain("Como adaptar o currículo para sistemas ATS?</h3>");
+      expect(faqSection).toContain("não colocar foto");
+      expect(faqSection).not.toContain("**não colocar foto**");
+      expect(faqSection).toContain('href="/blog/curriculo-simples"');
     });
 
     it("maintains valid heading hierarchy without H2 -> H4 skips when BlogComparisonTable is rendered", () => {

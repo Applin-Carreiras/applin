@@ -26,6 +26,7 @@ import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
 import ContextualArticleCallout from "@/components/blog/ContextualArticleCallout";
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
 import { AdSenseDisplay, AdSenseMultiplex, AdSenseSidebar } from "@/components/blog/AdSenseUnit";
+import { renderInlineContent } from "@/components/blog/BlogBlockRenderer";
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
 import { getContextualLinks } from "@/lib/editorial/interlinking";
 import MostReadArticlesSection from "@/components/editorial/MostReadArticlesSection";
@@ -219,7 +220,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         </h1>
 
         <p className="hero-answer w-full text-base sm:text-lg leading-[1.65] text-zinc-700 dark:text-zinc-300 font-normal">
-          {post.heroAnswer}
+          {renderInlineContent(post.heroAnswer, undefined, livePosts)}
         </p>
 
         <div className="flex flex-col gap-3 border-t border-zinc-200/80 dark:border-zinc-800/80 pt-3.5">
@@ -311,7 +312,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             <div className="border-t border-zinc-200 dark:border-zinc-800 px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
               <ul className="list-disc space-y-3 pl-5 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100">
                 {post.keyTakeaways.map((takeaway) => (
-                  <li key={takeaway}>{takeaway}</li>
+                  <li key={takeaway}>{renderInlineContent(takeaway, undefined, livePosts)}</li>
                 ))}
               </ul>
               <CopyKeyTakeawaysButton title={post.title} takeaways={post.keyTakeaways} articleUrl={getAbsoluteBlogPostUrl(post)} />
@@ -335,26 +336,30 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         </div>
 
         {post.faq && post.faq.length > 0 && (
-          <section className="space-y-5 border-t border-zinc-200 dark:border-zinc-800 pt-10 w-full" aria-labelledby="blog-faq-title">
-            <h2 id="blog-faq-title" className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100">
+          <section className="not-prose space-y-3.5 border-t border-zinc-200 dark:border-zinc-800 pt-8 w-full" aria-labelledby="blog-faq-title">
+            <h2 id="blog-faq-title" className="font-sans text-lg sm:text-xl font-semibold text-zinc-900 dark:text-zinc-100">
               {labels.faq}
             </h2>
-            <div className="mt-6 space-y-4">
-              {post.faq.map((item) => (
+            <div className="mt-3 space-y-2.5">
+              {post.faq.map((item, idx) => (
                 <details
                   key={item.question}
-                  open
+                  open={idx === 0}
                   className="group rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
                 >
-                  <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 p-4 sm:p-5 text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden rounded-xl focus-visible:outline-2 focus-visible:outline-emerald-600 focus-visible:outline-offset-2">
-                    <h3>{item.question}</h3>
+                  <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-zinc-900 dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden rounded-xl focus-visible:outline-2 focus-visible:outline-emerald-600 focus-visible:outline-offset-2">
+                    <h3 className="font-sans text-[15px] sm:text-base font-medium leading-snug text-zinc-900 dark:text-zinc-100">
+                      {renderInlineContent(item.question, undefined, livePosts)}
+                    </h3>
                     <ChevronDown
                       className="h-5 w-5 shrink-0 text-zinc-600 dark:text-zinc-400 transition-transform duration-200 group-open:rotate-180"
                       aria-hidden="true"
                     />
                   </summary>
-                  <div className="px-4 pb-4 sm:px-5 sm:pb-5">
-                    <p className="text-base sm:text-lg leading-[1.75] text-zinc-800 dark:text-zinc-200">{item.answer}</p>
+                  <div className="px-4 pb-3.5">
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+                      {renderInlineContent(item.answer, undefined, livePosts)}
+                    </p>
                   </div>
                 </details>
               ))}

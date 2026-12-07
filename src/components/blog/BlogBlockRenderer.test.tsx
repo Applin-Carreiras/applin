@@ -18,7 +18,7 @@ describe("BlogBlockRenderer", () => {
     const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
     expect(html).toContain('id="intro"');
     expect(html).toContain("Introdução ao Currículo</h2>");
-    expect(html).toContain('<strong class="text-foreground font-semibold">destaque em negrito</strong>');
+    expect(html).toContain('<strong class="text-foreground font-bold">destaque em negrito</strong>');
     expect(html).toContain("<em>ênfase</em>");
   });
 
@@ -41,7 +41,7 @@ describe("BlogBlockRenderer", () => {
     expect(html).toContain("Use PDF padrão");
     expect(html).toContain("Não use imagem pura");
     expect(html).toContain("Item 1 do checklist");
-    expect(html).toContain('<strong class="text-foreground font-semibold">palavra-chave</strong>');
+    expect(html).toContain('<strong class="text-foreground font-bold">palavra-chave</strong>');
   });
 
   it("handles empty or malformed comparison tables by returning null without crashing or rendering empty headers", () => {
@@ -120,6 +120,50 @@ describe("BlogBlockRenderer", () => {
     expect(html).toContain("guia profissional");
     expect(html).toContain('href="/#catalogo"');
     expect(html).toContain("nossos serviços");
+  });
+
+  it("renders bold with internal asterisk, bold links, and humanizes path-as-label links", () => {
+    const html = renderToStaticMarkup(
+      <div>
+        {renderInlineContent(
+          "Selecione **PDF (*.pdf)**, confira **[nosso guia](/blog/curriculo-simples)**, simule em [/ferramentas/calculadora-rescisao-clt](/ferramentas/calculadora-rescisao-clt), veja [/indicadores/salario-minimo](/indicadores/salario-minimo) e leia [/blog/curriculo-com-ia](/blog/curriculo-com-ia)."
+        )}
+      </div>
+    );
+
+    expect(html).toContain("<strong");
+    expect(html).toContain("PDF (*.pdf)");
+    expect(html).not.toContain("**PDF");
+    expect(html).toContain("nosso guia");
+    expect(html).toContain("Calculadora de Rescisão Trabalhista CLT");
+    expect(html).not.toContain(">/ferramentas/calculadora-rescisao-clt<");
+    expect(html).toContain("Salário Mínimo");
+    expect(html).not.toContain(">/indicadores/salario-minimo<");
+    expect(html).not.toContain(">/blog/curriculo-com-ia<");
+  });
+
+  it("renders inline bold formatting inside comparison_table first column and table headers", () => {
+    const blocks: EditorialBlock[] = [
+      {
+        type: "comparison_table",
+        rows: [
+          { label: "**Dúvida no holerite**", recommended: "Guardar foto legível", avoid: "Discutir no grupo" },
+        ],
+      },
+      {
+        type: "table",
+        headers: ["**Referência**", "Valor"],
+        rows: [["**Salário mínimo**", "R$ 1.744,00"]],
+      },
+    ];
+
+    const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
+    expect(html).not.toContain("**Dúvida no holerite**");
+    expect(html).toContain("Dúvida no holerite");
+    expect(html).not.toContain("**Referência**");
+    expect(html).toContain("Referência");
+    expect(html).not.toContain("**Salário mínimo**");
+    expect(html).toContain("Salário mínimo");
   });
 
   it("renders image block with lazy loading, alt text and caption", () => {

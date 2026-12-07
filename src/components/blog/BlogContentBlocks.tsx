@@ -27,7 +27,8 @@ export interface BlogChecklistProps {
 }
 
 export interface BlogComparisonRow {
-  label: string;
+  keyText?: string;
+  label: ReactNode;
   recommended: ReactNode;
   avoid: ReactNode;
 }
@@ -277,7 +278,7 @@ export function BlogComparisonTable({ rows }: BlogComparisonTableProps) {
           <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 text-zinc-900 dark:text-zinc-100">
             {rows.map((row, idx) => (
               <tr
-                key={row.label || idx}
+                key={row.keyText || (typeof row.label === "string" ? row.label : idx)}
                 className="align-top divide-x divide-zinc-200 dark:divide-zinc-800 even:bg-zinc-50/70 dark:even:bg-zinc-900/40 transition-colors hover:bg-zinc-100/50 dark:hover:bg-zinc-800/50"
               >
                 <td className="py-4 pl-5 pr-4 font-bold text-zinc-900 dark:text-zinc-100">
@@ -299,7 +300,7 @@ export function BlogComparisonTable({ rows }: BlogComparisonTableProps) {
       <div className="sm:hidden space-y-4">
         {rows.map((row, idx) => (
           <article
-            key={row.label || idx}
+            key={row.keyText || (typeof row.label === "string" ? row.label : idx)}
             className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs"
           >
             {/* Cabeçalho tipográfico limpo (sem a barra preta pesada) */}

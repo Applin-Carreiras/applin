@@ -1,32 +1,92 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getBlogPostUrlByArticleId, normalizeInternalContentLink, type BlogPost } from "@/lib/seo/blog";
+import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import { Fragment, type ReactNode } from "react";
 import { BlogChecklist, BlogComparisonTable, BlogExampleBox, BlogInlineLink } from "@/components/blog/BlogContentBlocks";
 import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBox";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
+import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
+import { FALLBACK_INDICATORS } from "@/lib/editorial/indicators";
+
+function isPathLikeLabel(label: string, target: string): boolean {
+  const cleanLabel = label.trim();
+  const cleanTarget = target.trim();
+  if (!cleanLabel) return true;
+  if (cleanLabel === cleanTarget) return true;
+  if (/^\/(?:blog|noticias|ferramentas|indicadores)(?:\/|$)/i.test(cleanLabel)) return true;
+  return /^https?:\/\/(?:www\.)?applin\.com\.br\//i.test(cleanLabel);
+}
+
+function humanizeSlug(slugOrPath: string): string {
+  const segment = slugOrPath.split(/[?#]/)[0].split("/").filter(Boolean).pop() ?? slugOrPath;
+  const words = segment.replace(/-/g, " ").trim();
+  if (!words) return slugOrPath;
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+function resolveLinkLabel(label: string, target: string, posts?: readonly BlogPost[]): string {
+  if (!isPathLikeLabel(label, target)) return label;
+
+  const internal = target.replace(/^https?:\/\/(?:www\.)?applin\.com\.br(?=\/)/i, "");
+  const cleanPath = internal.split(/[?#]/)[0].replace(/\/+$/, "");
+  const catalog = posts && posts.length > 0 ? posts : blogPostsFromRegistry;
+
+  if (target.startsWith("article:")) {
+    const articleId = target.slice("article:".length);
+    const found =
+      catalog.find((p) => p.articleId === articleId) ??
+      blogPostsFromRegistry.find((p) => p.articleId === articleId);
+    if (found?.title) return found.title;
+  }
+
+  if (cleanPath.startsWith("/ferramentas/")) {
+    const slug = cleanPath.slice("/ferramentas/".length);
+    const tool = EDITORIAL_TOOLS.find((t) => t.slug === slug);
+    return tool?.name ?? humanizeSlug(slug);
+  }
+
+  if (cleanPath.startsWith("/indicadores/")) {
+    const slug = cleanPath.slice("/indicadores/".length);
+    const indicator = FALLBACK_INDICATORS.find((ind) => ind.slug === slug);
+    return indicator?.label ?? humanizeSlug(slug);
+  }
+
+  if (cleanPath.startsWith("/blog/") || cleanPath.startsWith("/noticias/")) {
+    const slug = cleanPath.split("/").filter(Boolean).pop() ?? "";
+    const found =
+      catalog.find((p) => p.slug === slug) ??
+      blogPostsFromRegistry.find((p) => p.slug === slug);
+    return found?.title ?? humanizeSlug(slug);
+  }
+
+  return cleanPath.startsWith("/") ? humanizeSlug(cleanPath) : label;
+}
 
 export function renderInlineContent(
   text: string,
-  options?: { highlightPlaceholders?: boolean },
+  options?: { highlightPlaceholders?: boolean; _insideBold?: boolean },
   posts?: readonly BlogPost[],
 ): ReactNode {
   if (!text) return "";
+  const boldToken = options?._insideBold ? "" : "\\*\\*(?:(?!\\*\\*).)+\\*\\*|";
+  const italicToken = "\\*[^\\s*](?:[^*\\n]*?[^\\s*])?\\*";
+  const baseTokens = `${boldToken}${italicToken}|\`[^\`]+\`|\\[[^\\]]+\\]\\([^)]+\\)`;
   const pattern = options?.highlightPlaceholders
-    ? /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|\[[A-Za-z0-9À-ÿ][^\]\n]{0,50}\])/g
-    : /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+    ? new RegExp(`(${baseTokens}|\\[[A-Za-z0-9À-ÿ][^\\]\\n]{0,50}\\])`, "g")
+    : new RegExp(`(${baseTokens})`, "g");
   const parts = text.split(pattern);
 
   return parts.map((part, index) => {
-    if (part.startsWith("**") && part.endsWith("**")) {
+    if (!options?._insideBold && part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
-        <strong key={index} className="text-foreground font-semibold">
-          {part.slice(2, -2)}
+        <strong key={index} className="text-foreground font-bold">
+          {renderInlineContent(part.slice(2, -2), { ...options, _insideBold: true }, posts)}
         </strong>
       );
     }
-    if (part.startsWith("*") && part.endsWith("*")) {
+    if (part.startsWith("*") && part.endsWith("*") && !part.startsWith("**") && part.length > 2) {
       return <em key={index}>{part.slice(1, -1)}</em>;
     }
     if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
@@ -41,7 +101,8 @@ export function renderInlineContent(
     }
     const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (linkMatch) {
-      const [, label, target] = linkMatch;
+      const [, rawLabel, target] = linkMatch;
+      const label = resolveLinkLabel(rawLabel, target, posts);
       const internal = target.replace(/^https:\/\/(?:www\.)?applin\.com\.br(?=\/)/i, "");
       if (posts) {
         const href = target.startsWith("article:")
@@ -270,7 +331,8 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
             const recommended = String(col2 ?? "").trim();
             const avoid = String(col3 ?? "").trim();
             return {
-              label,
+              keyText: label,
+              label: label ? inline(label) : "",
               recommended: inline(recommended),
               avoid: inline(avoid),
             };
@@ -281,16 +343,17 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
             const recommended = String(r.recommended ?? "").trim();
             const avoid = String(r.avoid ?? "").trim();
             return {
-              label,
+              keyText: label,
+              label: label ? inline(label) : "",
               recommended: inline(recommended),
               avoid: inline(avoid),
             };
           }
           return null;
         })
-        .filter((row): row is { label: string; recommended: ReactNode; avoid: ReactNode } => {
+        .filter((row): row is { keyText: string; label: ReactNode; recommended: ReactNode; avoid: ReactNode } => {
           if (!row) return false;
-          const hasLabel = Boolean(row.label);
+          const hasLabel = Boolean(row.keyText);
           const hasRec = Boolean(row.recommended);
           const hasAvoid = Boolean(row.avoid);
           return (hasLabel && (hasRec || hasAvoid)) || (hasRec && hasAvoid);
@@ -316,7 +379,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
                 <tr className="divide-x divide-zinc-700">
                   {headers.map((h, hIdx) => (
                     <th key={hIdx} scope="col" className="py-3.5 px-4 font-bold text-white tracking-wide">
-                      {h}
+                      {inline(h)}
                     </th>
                   ))}
                 </tr>

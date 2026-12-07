@@ -64,16 +64,16 @@ describe("ApplinLePlayer (Lite Facade & Audio/Video Flywheel)", () => {
     expect(html).not.toContain("<iframe");
   });
 
-  it("groups the date, native audio and streaming links in the same podcast card", () => {
+  it("groups the date, native audio fallback and streaming links in the same podcast card without details wrapper", () => {
     const html = renderToStaticMarkup(<ApplinLePlayer video={mockVideo} podcast={mockPodcast} />);
 
     container!.innerHTML = html;
     const card = container!.querySelector("#podcast > div:first-child");
     expect(card?.querySelector("time")?.dateTime).toBe(mockPodcast.publishedAt);
     expect(card?.querySelector("time")?.textContent).toBe("13 de nov. de 2026");
-    expect(card?.querySelector("details")?.open).toBe(true);
-    expect(card?.querySelector("summary")?.textContent).toBe("Ouvir nesta página");
-    expect(card?.querySelector("details audio")?.getAttribute("src")).toBe(mockPodcast.audioUrl);
+    expect(card?.querySelector("details")).toBeNull();
+    expect(html).not.toContain("Ouvir nesta página");
+    expect(card?.querySelector("audio")?.getAttribute("src")).toBe(mockPodcast.audioUrl);
     expect(Array.from(card!.querySelectorAll("a"), (link) => link.getAttribute("href")))
       .toEqual([mockPodcast.spotifyUrl, mockPodcast.amazonMusicUrl]);
     expect(card?.querySelector("button")).toBeNull();
@@ -152,7 +152,8 @@ describe("ApplinLePlayer (Lite Facade & Audio/Video Flywheel)", () => {
       );
 
       const button = container!.querySelector<HTMLButtonElement>("#podcast button")!;
-      expect(container!.querySelector<HTMLDetailsElement>("#podcast details")?.open).toBe(false);
+      expect(container!.querySelector<HTMLDetailsElement>("#podcast details")).toBeNull();
+      expect(container!.querySelector("#podcast audio[controls]")).toBeNull();
       expect(button.textContent).toBe("Ouvir episódio");
       await act(async () => button.click());
       expect(play).toHaveBeenCalledTimes(1);

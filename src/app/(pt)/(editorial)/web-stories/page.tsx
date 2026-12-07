@@ -4,8 +4,7 @@ import WebStoriesHubClient from "@/components/editorial/WebStoriesHubClient";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
 import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
 import StructuredData from "@/components/seo/StructuredData";
-import { listWebStoriesFromDynamo } from "@/lib/db/dynamoWebStories";
-import { fetchCdnWebStoriesIndex } from "@/lib/editorial/cdnStore";
+import { fetchPublishedWebStories } from "@/lib/editorial/webStoriesService";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import {
   blogPostsFromRegistry,
@@ -38,33 +37,7 @@ export const metadata: Metadata = {
 };
 
 export default async function WebStoriesHubPage() {
-  let stories: WebStoryRecord[] = [];
-  try {
-    const cdnIndex = await fetchCdnWebStoriesIndex();
-    if (cdnIndex && cdnIndex.items.length > 0) {
-      stories = cdnIndex.items.slice(0, 48).map((item) => ({
-        slug: item.slug,
-        title: item.title,
-        description: item.description,
-        status: "published",
-        locale: "pt-BR",
-        category: item.category || "Carreira",
-        authorName: item.authorName || "Applin Editorial",
-        sourceSlug: item.sourceSlug,
-        sourceType: item.sourceType,
-        posterPortraitUrl: item.posterPortraitUrl,
-        outlinkUrl: item.outlinkUrl,
-        outlinkLabel: "Ler matéria completa",
-        slides: [],
-        publishedAt: item.publishedAt || item.updatedAt,
-        updatedAt: item.updatedAt,
-      }));
-    } else {
-      stories = await listWebStoriesFromDynamo({ status: "published", limit: 48 });
-    }
-  } catch (err) {
-    console.warn("[WebStoriesHubPage] Falha ao listar Web Stories:", err);
-  }
+  const stories: WebStoryRecord[] = await fetchPublishedWebStories(48);
 
   let livePosts: readonly BlogRegistryPost[];
   try {

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ExternalLink, Pause, Play } from "lucide-react";
+import { useState } from "react";
+import { ExternalLink, Pause, Play } from "lucide-react";
 import type { ApplinLeVideo } from "@/lib/editorial/applinLeVideos";
 import type { ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
 import { toGlobalPodcastEpisode, useGlobalPodcast } from "@/components/editorial/GlobalPodcastProvider";
@@ -28,15 +28,9 @@ const AmazonMusicIcon = ({ className }: { className?: string }) => (
 export default function ApplinLePlayer({ video, podcast, fallbackCoverUrl }: ApplinLePlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const globalPodcast = useGlobalPodcast();
-  const nativeAudioRef = useRef<HTMLAudioElement>(null);
   const isGlobalPlaying = globalPodcast?.isPlaying ?? false;
   const activeEpisode = globalPodcast?.activeEpisode;
   const isPodcastPlaying = isGlobalPlaying && activeEpisode?.slug === podcast?.slug;
-
-  useEffect(() => {
-    const nativeAudio = nativeAudioRef.current;
-    if (isGlobalPlaying && nativeAudio && !nativeAudio.paused) nativeAudio.pause();
-  }, [isGlobalPlaying]);
 
   if (!video && !podcast) {
     return null;
@@ -113,11 +107,11 @@ export default function ApplinLePlayer({ video, podcast, fallbackCoverUrl }: App
             </div>
           </div>
           {podcast.audioUrl && (
-            <div className="mt-4 space-y-2">
-              {globalPodcast && (
+            <div className="mt-4">
+              {globalPodcast ? (
                 <button
                   type="button"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#9d1a19] px-4 text-base font-semibold text-white hover:bg-[#841615] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-[#9d1a19] px-4 text-base font-semibold text-white hover:bg-[#841615] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   onClick={() => {
                     if (isPodcastPlaying) {
                       globalPodcast.togglePlay();
@@ -137,31 +131,15 @@ export default function ApplinLePlayer({ video, podcast, fallbackCoverUrl }: App
                   )}
                   {isPodcastPlaying ? "Pausar episódio" : "Ouvir episódio"}
                 </button>
-              )}
-              <details
-                open={!globalPodcast}
-                className="group"
-                onToggle={(event) => {
-                  const audio = nativeAudioRef.current;
-                  if (!event.currentTarget.open && audio && !audio.paused) audio.pause();
-                }}
-              >
-                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-sm text-sm font-semibold text-slate-200 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&::-webkit-details-marker]:hidden">
-                  Ouvir nesta página
-                  <ChevronDown className="size-4 group-open:rotate-180" aria-hidden="true" />
-                </summary>
+              ) : (
                 <audio
-                  ref={nativeAudioRef}
                   controls
                   preload="none"
                   src={podcast.audioUrl}
-                  className="mt-2 block h-11 w-full"
+                  className="block h-11 w-full"
                   aria-label={`Player de áudio: ${podcast.title}`}
-                  onPlay={() => {
-                    if (globalPodcast?.isPlaying) globalPodcast.togglePlay();
-                  }}
                 />
-              </details>
+              )}
             </div>
           )}
           <div className="mt-3 border-t border-white/25 pt-2">{streamingLinks}</div>

@@ -3,7 +3,6 @@ import { notFound, permanentRedirect } from "next/navigation";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 import BlogBlockRenderer from "@/components/blog/BlogBlockRenderer";
 import ApplinLePlayer from "@/components/blog/ApplinLePlayer";
-import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
 import { getLiveApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
 import { AdSenseInArticle } from "@/components/blog/AdSenseUnit";
 import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
@@ -138,7 +137,6 @@ export async function BlogArticleRoute({
     }
   }
 
-  const applinLeVideo = getApplinLeVideo(slug);
   const applinLePodcast = await getLiveApplinLePodcast(slug);
   const linkedWebStory = findWebStoryForPost(webStories, slug);
 
@@ -147,9 +145,8 @@ export async function BlogArticleRoute({
       blocks={resolved.blocks}
       posts={livePosts}
       videoSlot={
-        applinLeVideo || applinLePodcast ? (
+        applinLePodcast ? (
           <ApplinLePlayer
-            video={applinLeVideo}
             podcast={applinLePodcast}
             fallbackCoverUrl={resolved.post.media?.coverHorizontal}
           />
