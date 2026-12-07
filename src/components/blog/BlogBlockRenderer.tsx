@@ -441,13 +441,27 @@ export function renderEditorialBlock(
     case "callout": {
       const { title, body } = resolveCalloutContent(block);
       const titleId = `article-callout-title-${idx}`;
+      const isWarning = block.variant === "warning";
       return (
         <aside
           key={idx}
-          className="my-8 text-base leading-[1.75] text-zinc-900 sm:text-lg dark:text-zinc-100"
+          className={`not-prose my-8 border-l-[3px] pl-4 py-1 text-base leading-[1.75] text-zinc-900 sm:text-lg dark:text-zinc-100 ${
+            isWarning
+              ? "border-[#C92A2A] dark:border-red-400"
+              : "border-[#0C2340] dark:border-zinc-300"
+          }`}
           aria-labelledby={titleId}
         >
-          <div id={titleId} className="mb-2 font-bold">{inline(title)}</div>
+          <div
+            id={titleId}
+            className={`mb-1.5 font-bold ${
+              isWarning
+                ? "text-[#C92A2A] dark:text-red-400"
+                : "text-[#0C2340] dark:text-zinc-100"
+            }`}
+          >
+            {inline(title)}
+          </div>
           {body && <div>{inline(body)}</div>}
         </aside>
       );
