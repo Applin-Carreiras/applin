@@ -306,7 +306,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
         <h3
           key={idx}
           id={block.id}
-          className="text-base font-semibold text-foreground"
+          className="mt-6 font-heading text-xl sm:text-[22px] font-bold leading-snug text-zinc-950 dark:text-zinc-50"
         >
           {block.text}
         </h3>
@@ -442,7 +442,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
         return (
           <ol
             key={idx}
-            className="my-6 list-decimal space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100"
+            className="my-6 list-decimal list-outside space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-700 dark:marker:text-zinc-300"
           >
             {block.items.map((item, lIdx) => (
               <li key={lIdx}>{inline(item)}</li>
@@ -453,7 +453,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
       return (
         <ul
           key={idx}
-          className="my-6 list-disc space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100"
+          className="my-6 list-disc list-outside space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-700 dark:marker:text-zinc-300"
         >
           {block.items.map((item, lIdx) => (
             <li key={lIdx}>{inline(item)}</li>
@@ -533,6 +533,15 @@ function findNthH2InsertionIndex(blocks: EditorialBlock[], targetH2Count: number
   return -1;
 }
 
+function normalizeHeadingForCompare(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
 export default function BlogBlockRenderer({
   blocks,
   posts,
@@ -551,7 +560,31 @@ export default function BlogBlockRenderer({
   return (
     <div className="space-y-10 text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 w-full">
       {blocks.map((block, idx) => {
-        const blockElement = renderEditorialBlock(block, idx, posts);
+        const nextBlock = blocks[idx + 1];
+        const prevBlock = blocks[idx - 1];
+        const isDuplicateBoxHeading =
+          block.type === "heading" &&
+          block.level === 3 &&
+          nextBlock &&
+          (nextBlock.type === "example_box" || nextBlock.type === "whatsapp_message") &&
+          Boolean(nextBlock.title) &&
+          normalizeHeadingForCompare(block.text) === normalizeHeadingForCompare(nextBlock.title!);
+
+        const isTableSourceNote =
+          block.type === "paragraph" &&
+          prevBlock &&
+          (prevBlock.type === "table" || prevBlock.type === "comparison_table") &&
+          /^\*?fonte\b/i.test(block.content.trim());
+
+        const blockElement = isDuplicateBoxHeading
+          ? null
+          : isTableSourceNote
+            ? (
+                <p key={idx} className="!mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  {renderInlineContent(block.content, undefined, posts)}
+                </p>
+              )
+            : renderEditorialBlock(block, idx, posts);
         const isVideo = idx === videoIndex && videoSlot;
         const isLead = idx === leadIndex && leadCaptureSlot;
         const isAd = idx === adIndex && adSlot;

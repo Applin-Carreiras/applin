@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useRef, useEffect, type ReactNode } from "react";
-import { Copy, ChevronDown, ChevronUp } from "lucide-react";
+import { Copy, ChevronDown, ChevronUp, Check } from "lucide-react";
 import { getBlogPostUrlByArticleId, normalizeInternalContentLink } from "@/lib/seo/blog";
 
 type BlogInlineLinkProps = {
@@ -240,11 +240,21 @@ export function BlogExampleBox({
 
 export function BlogChecklist({ items }: BlogChecklistProps) {
   return (
-    <ul className="my-6 list-disc space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100">
-      {items.map((item, index) => (
-        <li key={index}>{item}</li>
-      ))}
-    </ul>
+    <div className="not-prose my-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-4 sm:p-5">
+      <ul className="space-y-3 text-base sm:text-lg leading-relaxed text-zinc-900 dark:text-zinc-100">
+        {items.map((item, index) => (
+          <li key={index} className="flex items-start gap-3">
+            <span
+              aria-hidden="true"
+              className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300"
+            >
+              <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+            </span>
+            <span className="min-w-0 flex-1">{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

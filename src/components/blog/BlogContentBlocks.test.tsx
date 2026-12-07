@@ -218,13 +218,14 @@ describe("BlogContentBlocks", () => {
       expect(pathHtml).toContain("Ir para Blog");
     });
 
-    it("renders BlogChecklist with list items", () => {
+    it("renders BlogChecklist with list items and check icons", () => {
       const html = renderToStaticMarkup(
         <BlogChecklist items={["Item 1", "Item 2"]} />
       );
       expect(html).toContain("Item 1");
       expect(html).toContain("Item 2");
       expect(html).toContain("<ul");
+      expect(html).toContain("bg-emerald-100");
     });
 
     it("renders BlogComparisonTable with recommended and avoid columns", () => {
