@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, type TouchEvent } from "react";
 import Link from "next/link";
 import {
   X,
@@ -48,6 +48,27 @@ export default function ShortsLightboxModal({
     };
   }, [activeIndex, shorts.length, onClose, onChangeIndex]);
 
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    const t = e.touches[0];
+    if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || activeIndex === null) return;
+    const t = e.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0 && activeIndex < shorts.length - 1) onChangeIndex(activeIndex + 1);
+      else if (dx > 0 && activeIndex > 0) onChangeIndex(activeIndex - 1);
+    }
+  };
+
   if (activeIndex === null) return null;
   const activeShort = shorts[activeIndex];
   if (!activeShort) return null;
@@ -61,25 +82,27 @@ export default function ShortsLightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label={activeShort.title}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black px-4 py-6"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black p-0 sm:px-4 sm:py-6"
     >
-      {/* Cabeçalho com Título + Botão Fechar */}
-      <div className="mb-4 flex w-full max-w-4xl items-start justify-between gap-4">
-        <h2 className="font-serif text-base sm:text-xl font-bold leading-snug text-white line-clamp-2">
+      {/* Cabeçalho com Título + Botão Fechar (Overlay no mobile, topo no desktop) */}
+      <div className="pointer-events-none absolute top-0 inset-x-0 z-20 flex w-full items-start justify-between gap-3 bg-gradient-to-b from-black/80 via-black/40 to-transparent px-4 pt-3 pb-8 sm:pointer-events-auto sm:static sm:mb-4 sm:max-w-4xl sm:bg-none sm:p-0">
+        <h2 className="font-sans sm:font-serif text-sm sm:text-xl font-bold leading-snug text-white line-clamp-2 drop-shadow-sm">
           {activeShort.title}
         </h2>
         <button
           type="button"
           onClick={onClose}
           aria-label="Fechar player de Shorts"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
+          className="pointer-events-auto flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-xs transition hover:bg-white/25 sm:h-10 sm:w-10 sm:bg-white/15"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 
-      {/* Palco central estilo Stories do G1 */}
-      <div className="relative flex w-full max-w-5xl items-center justify-center gap-6">
+      {/* Palco central estilo Stories/Reels */}
+      <div className="relative flex h-[100dvh] w-full items-center justify-center sm:h-auto sm:max-w-5xl sm:gap-6">
         {/* Prévia Anterior (Desktop) */}
         {prevShort ? (
           <button
@@ -99,19 +122,19 @@ export default function ShortsLightboxModal({
           <div className="hidden lg:block w-36 shrink-0" />
         )}
 
-        {/* Seta Anterior */}
+        {/* Seta Anterior (Overlay no mobile, lateral no desktop) */}
         <button
           type="button"
           disabled={!prevShort}
           onClick={() => prevShort && onChangeIndex(activeIndex - 1)}
           aria-label="Short anterior"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 disabled:opacity-25 disabled:pointer-events-none"
+          className="absolute left-2 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-xs transition hover:bg-white/25 disabled:opacity-25 disabled:pointer-events-none sm:static sm:translate-y-0 sm:h-10 sm:w-10 sm:bg-white/15"
         >
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        {/* Player Vertical 9:16 */}
-        <div className="relative aspect-[9/16] h-[72vh] max-h-[680px] w-auto overflow-hidden rounded-2xl bg-black shadow-2xl border border-white/15">
+        {/* Player Vertical 9:16 (Tela cheia no mobile) */}
+        <div className="relative h-[100dvh] w-full max-w-[460px] overflow-hidden bg-black sm:aspect-[9/16] sm:h-[78vh] sm:max-h-[720px] sm:w-auto sm:rounded-2xl sm:border sm:border-white/15 sm:shadow-2xl">
           {activeShort.embeddable === false ? (
             <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-white">
               <p className="text-sm text-slate-300">
@@ -139,13 +162,13 @@ export default function ShortsLightboxModal({
           )}
         </div>
 
-        {/* Seta Próximo */}
+        {/* Seta Próximo (Overlay no mobile, lateral no desktop) */}
         <button
           type="button"
           disabled={!nextShort}
           onClick={() => nextShort && onChangeIndex(activeIndex + 1)}
           aria-label="Próximo Short"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 disabled:opacity-25 disabled:pointer-events-none"
+          className="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-xs transition hover:bg-white/25 disabled:opacity-25 disabled:pointer-events-none sm:static sm:translate-y-0 sm:h-10 sm:w-10 sm:bg-white/15"
         >
           <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -171,12 +194,12 @@ export default function ShortsLightboxModal({
       </div>
 
       {/* Rodapé discreto com CTA para guia completo / YouTube */}
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+      <div className="absolute bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-2.5 sm:static sm:mt-4 sm:gap-3">
         {activeShort.articleSlug && (
           <Link
             href={`/blog/${activeShort.articleSlug}`}
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#BA2221] px-4 py-2 text-xs sm:text-sm font-bold text-white transition hover:bg-[#991b1b]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#BA2221] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-md transition hover:bg-[#991b1b]"
           >
             <BookOpen className="h-4 w-4" aria-hidden="true" />
             Ler guia completo
@@ -186,7 +209,7 @@ export default function ShortsLightboxModal({
           href={activeShort.youtubeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-2 text-xs sm:text-sm font-semibold text-white transition hover:bg-white/10"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/30 bg-black/60 px-4 py-2 text-xs sm:text-sm font-semibold text-white backdrop-blur-xs transition hover:bg-white/15 sm:bg-transparent"
         >
           Abrir no YouTube
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

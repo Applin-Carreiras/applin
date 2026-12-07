@@ -2,6 +2,7 @@ import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createRoot } from "react-dom/client";
 import { act } from "react";
+import * as posthog from "@/lib/analytics/posthog";
 import {
   BlogExampleBox,
   BlogInlineLink,
@@ -41,10 +42,10 @@ describe("BlogContentBlocks", () => {
 
       expect(html).toContain("Modelo de Mensagem para WhatsApp");
       expect(html).toContain("Olá, tudo bem? Gostaria de enviar meu currículo para a vaga aberta.");
-      expect(html).toContain("Copiar Modelo");
+      expect(html).toContain("Copiar modelo");
       expect(html).toContain("min-h-[48px]");
-      expect(html).toContain("border-l-4");
-      expect(html).toContain('aria-label="Copiar exemplo para a área de transferência"');
+      expect(html).toContain("border border-article-divider bg-article-utility");
+      expect(html).not.toContain("border-l-4");
       expect(html).toContain('aria-live="polite"');
     });
 
@@ -65,6 +66,7 @@ describe("BlogContentBlocks", () => {
   describe("BlogExampleBox — Interactive Click & Clipboard", () => {
     it("copies copyText to navigator.clipboard and displays temporary feedback for 2s", async () => {
       vi.useFakeTimers();
+      const track = vi.spyOn(posthog, "trackEditorialCopy").mockImplementation(() => {});
 
       const writeTextMock = vi.fn().mockResolvedValue(undefined);
       Object.assign(navigator, {
@@ -78,6 +80,8 @@ describe("BlogContentBlocks", () => {
         root.render(
           <BlogExampleBox
             title="Modelo de Apresentação"
+            articleSlug="curriculo-teste"
+            resource="resume"
             copyText="Texto limpo e formatado para a área de transferência"
           >
             <p>Texto visual renderizado no browser</p>
@@ -87,7 +91,7 @@ describe("BlogContentBlocks", () => {
 
       const copyButton = container!.querySelector("button") as HTMLButtonElement;
       expect(copyButton).not.toBeNull();
-      expect(copyButton.textContent).toContain("Copiar Modelo");
+      expect(copyButton.textContent).toContain("Copiar modelo");
 
       // Clica no botão de cópia
       await act(async () => {
@@ -99,29 +103,25 @@ describe("BlogContentBlocks", () => {
         "Texto limpo e formatado para a área de transferência"
       );
 
-      // Feedback imediato "✓ Copiado!" e aria-label atualizada
-      expect(copyButton.textContent).toContain("✓ Copiado!");
-      expect(copyButton.getAttribute("aria-label")).toBe(
-        "Exemplo copiado para a área de transferência"
-      );
+      expect(track).toHaveBeenCalledExactlyOnceWith("editorial_copy_success", "curriculo-teste", "resume");
+
+      // Feedback imediato "Copiado!" e aria-label atualizada
+      expect(copyButton.textContent).toContain("Copiado!");
       expect(container!.textContent).toContain("Exemplo copiado para a área de transferência");
 
       // Avança 1.9s (ainda deve estar no estado copiado)
       act(() => {
         vi.advanceTimersByTime(1900);
       });
-      expect(copyButton.textContent).toContain("✓ Copiado!");
+      expect(copyButton.textContent).toContain("Copiado!");
 
       // Avança mais 200ms (totalizando > 2s): volta ao estado padrão
       act(() => {
         vi.advanceTimersByTime(200);
       });
-      expect(copyButton.textContent).toContain("Copiar Modelo");
-      expect(copyButton.getAttribute("aria-label")).toBe(
-        "Copiar exemplo para a área de transferência"
-      );
+      expect(copyButton.textContent).toContain("Copiar modelo");
 
-      root.unmount();
+      act(() => root.unmount());
     });
 
     it("falls back to extracting DOM paragraphs when copyText is omitted", async () => {
@@ -151,9 +151,9 @@ describe("BlogContentBlocks", () => {
       expect(writeTextMock).toHaveBeenCalledWith(
         "Primeiro parágrafo do exemplo.\n\nSegundo parágrafo com mais detalhes."
       );
-      expect(copyButton.textContent).toContain("✓ Copiado!");
+      expect(copyButton.textContent).toContain("Copiado!");
 
-      root.unmount();
+      act(() => root.unmount());
     });
 
     it("uses execCommand fallback when navigator.clipboard is unavailable", async () => {
@@ -180,9 +180,9 @@ describe("BlogContentBlocks", () => {
       });
 
       expect(execCommandMock).toHaveBeenCalledWith("copy");
-      expect(copyButton.textContent).toContain("✓ Copiado!");
+      expect(copyButton.textContent).toContain("Copiado!");
 
-      root.unmount();
+      act(() => root.unmount());
       Object.assign(navigator, { clipboard: originalClipboard });
     });
   });
@@ -218,13 +218,16 @@ describe("BlogContentBlocks", () => {
       expect(pathHtml).toContain("Ir para Blog");
     });
 
-    it("renders BlogChecklist with list items", () => {
+    it("renders BlogChecklist as a plain list in the reading flow", () => {
       const html = renderToStaticMarkup(
         <BlogChecklist items={["Item 1", "Item 2"]} />
       );
       expect(html).toContain("Item 1");
       expect(html).toContain("Item 2");
       expect(html).toContain("<ul");
+      expect(html).toContain("list-disc");
+      expect(html).not.toContain("bg-");
+      expect(html).not.toContain("shadow-");
     });
 
     it("renders BlogComparisonTable with recommended and avoid columns", () => {
@@ -242,6 +245,8 @@ describe("BlogContentBlocks", () => {
       expect(html).toContain("Formato do Arquivo");
       expect(html).toContain("PDF padrão");
       expect(html).toContain("DOCX sem formatação");
+      expect(html.match(/border-article-divider/g)).toHaveLength(1);
+      expect(html).not.toMatch(/shadow-|border-l-/);
     });
   });
 });

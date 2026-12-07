@@ -17,6 +17,40 @@ const basePost: BlogPost & { slug: BlogPostSlug } = {
 const DummyContent = () => <p>Conteúdo do artigo de teste.</p>;
 
 describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
+  it.each(["guide", "news"] as const)("renders compact top header with share bar (36px), web story, cover (210px) and toc for %s", (type) => {
+    const post = {
+      ...basePost,
+      type,
+      keyTakeaways: ["Ponto prático"],
+      media: { coverHorizontal: "https://cdn.applin.com.br/blog/articles/test/cover-horizontal.webp", coverAlt: "Foto da matéria" },
+    };
+    const page = document.createElement("div");
+    page.innerHTML = renderToStaticMarkup(<BlogArticleLayout
+      post={post}
+      Content={DummyContent}
+      webStory={{ slug: "guia-visual" }}
+      tocItems={[{ id: "secao-1", text: "Primeira seção", level: 2 }]}
+    />);
+
+    const article = page.querySelector(".blog-layout")!;
+    const header = article.querySelector("header")!;
+    const share = header.querySelector('[aria-label="Opções de compartilhamento do artigo"]')!;
+    const webStory = header.querySelector('a[href="/web-stories/guia-visual"]')!;
+    const cover = article.querySelector('img[alt="Foto da matéria"]')!;
+    const toc = article.querySelector('[aria-label="Índice do artigo"]');
+    const intro = article.querySelector(".prose p")!;
+
+    expect(header.querySelector(".hero-answer")?.textContent).toBe(post.heroAnswer);
+    expect(share.innerHTML).toContain("min-h-[36px]");
+    expect(webStory.textContent).toContain("Resumo visual:");
+    expect(cover.getAttribute("loading")).toBe("eager");
+    expect(cover.className).toContain("max-h-[210px]");
+    expect(Boolean(toc)).toBe(type === "guide");
+    expect(cover.compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    if (toc) {
+      expect(cover.compareDocumentPosition(toc) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+  });
   it("renders the publication date and time, without a redundant update date", () => {
     const post = {
       ...basePost,
@@ -150,42 +184,40 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
       type: "news" as const,
       slug: "noticia-mercado-trabalho-2026" as BlogPostSlug,
     };
-    const ContentWithLead = () => (
+    const NewsContent = () => (
       <div>
         <p>Introdução do artigo</p>
-        <div id="lead-capture-miolo">LeadCaptureCard no Miolo</div>
+        <p>Detalhes da notícia</p>
       </div>
     );
     const html = renderToStaticMarkup(
-      <BlogArticleLayout post={newsPost} Content={ContentWithLead} />
+      <BlogArticleLayout post={newsPost} Content={NewsContent} />
     );
 
-    expect(html).toContain("LeadCaptureCard no Miolo");
-    expect(html.indexOf("LeadCaptureCard no Miolo")).toBeLessThan(
+    expect(html).toContain("Detalhes da notícia");
+    expect(html.indexOf("Detalhes da notícia")).toBeLessThan(
       html.indexOf('id="most-recent-heading"')
     );
     expect(html).toContain("Últimas notícias");
     expect(html).not.toContain("Nota de transparência editorial");
   });
 
-  it("does not render redundant LeadCaptureCard at the bottom of BlogArticleLayout", () => {
+  it("does not render the email capture form in the article layout", () => {
     const html = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
 
-    // O LeadCaptureCard não é mais injetado no rodapé abaixo dos comentários/relacionados
-    expect(html).not.toContain("Receba o Modelo de Currículo Profissional Padrão Harvard");
+    expect(html).not.toContain('type="email"');
   });
 
-  it("renders contextual free tool callout and link to /ferramentas before RelatedBlogPosts", () => {
+  it("renders a single final CTA to Gerador de Currículo Grátis before RelatedBlogPosts", () => {
     const html = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
 
-    expect(html).toContain('aria-label="Ferramenta gratuita relacionada"');
-    expect(html).toContain("Ferramenta gratuita do Applin");
-    expect(html).toContain('href="/ferramentas"');
-    expect(html).toContain("Ver todas as ferramentas gratuitas");
+    expect(html).toContain('aria-label="Gerador de Currículo Grátis"');
+    expect(html).toContain('href="/ferramentas/gerador-curriculo-ats"');
+    expect(html).toContain("Criar currículo grátis agora");
   });
 
   it("renders Últimas notícias ranking with /noticias link on news posts", () => {
@@ -341,13 +373,20 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
   });
 
   describe("FAQ Accordion & Heading Hierarchy (Clarity Dead Clicks & OpenSEO)", () => {
-    it("renders FAQ items as native open <details> and <summary> elements", () => {
+    it("renders FAQ items with only the first item open by default and subtle sans-serif headings", () => {
       const postWithFaq: BlogPost & { slug: BlogPostSlug } = {
         ...basePost,
+        keyTakeaways: [
+          "Destaque a **CNV ativa** e confira [nosso guia](/blog/curriculo-simples).",
+        ],
         faq: [
           {
             question: "Como adaptar o currículo para sistemas ATS?",
-            answer: "Use fonte padrão, evite colunas e inclua palavras-chave da vaga.",
+            answer: "O mais recomendado é **não colocar foto** e conferir [nosso guia](/blog/curriculo-simples).",
+          },
+          {
+            question: "Precisa enviar currículo em PDF?",
+            answer: "Sim, prefira PDF com texto selecionável.",
           },
         ],
       };
@@ -356,12 +395,22 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
         <BlogArticleLayout post={postWithFaq} Content={DummyContent} />
       );
 
+      expect(html).toContain("<strong");
+      expect(html).toContain("CNV ativa");
+      expect(html).not.toContain("**CNV ativa**");
+
       const faqSection = html.slice(html.indexOf('aria-labelledby="blog-faq-title"'));
-      expect(faqSection).toContain("<details");
-      expect(faqSection).toContain("open");
+      const detailsMatches = faqSection.match(/<details[^>]*>/g) ?? [];
+      expect(detailsMatches).toHaveLength(2);
+      expect(detailsMatches[0]).toMatch(/\sopen(?:\s|>|=)/);
+      expect(detailsMatches[1]).not.toMatch(/\sopen(?:\s|>|=)/);
       expect(faqSection).toContain("<summary");
-      expect(faqSection).toContain("<h3>Como adaptar o currículo para sistemas ATS?</h3>");
-      expect(faqSection).toContain("Use fonte padrão, evite colunas e inclua palavras-chave da vaga.");
+      expect(faqSection).toContain("font-sans");
+      expect(faqSection).toContain("font-medium");
+      expect(faqSection).toContain("Como adaptar o currículo para sistemas ATS?</h3>");
+      expect(faqSection).toContain("não colocar foto");
+      expect(faqSection).not.toContain("**não colocar foto**");
+      expect(faqSection).toContain('href="/blog/curriculo-simples"');
     });
 
     it("maintains valid heading hierarchy without H2 -> H4 skips when BlogComparisonTable is rendered", () => {

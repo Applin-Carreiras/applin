@@ -135,7 +135,7 @@ export default function MostReadArticlesSection({
         </p>
       </div>
 
-      <ol className="divide-y divide-zinc-100 dark:divide-zinc-800/40">
+      <ol className="divide-y divide-article-divider">
         {posts.map((post, idx) => {
           const coverImage = post.media?.coverHorizontal || post.media?.coverSquare;
           const altText =
@@ -183,7 +183,7 @@ export default function MostReadArticlesSection({
                     href={getBlogPostUrl(post)}
                     tabIndex={-1}
                     aria-hidden="true"
-                    className="group/thumb relative shrink-0 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 w-24 sm:w-32 md:w-36 aspect-[16/10] bg-zinc-100 dark:bg-zinc-800 shadow-2xs"
+                    className="group/thumb relative aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-lg bg-article-utility sm:w-32 md:w-36"
                   >
                     <Image
                       src={coverImage}

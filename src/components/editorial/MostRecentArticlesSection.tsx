@@ -141,7 +141,7 @@ export default function MostRecentArticlesSection({
               href={getBlogPostUrl(post)}
               tabIndex={-1}
               aria-hidden="true"
-              className="group/thumb relative shrink-0 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 w-24 sm:w-32 md:w-36 aspect-[16/10] bg-zinc-100 dark:bg-zinc-800 shadow-2xs"
+              className="group/thumb relative shrink-0 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 w-24 sm:w-32 md:w-36 aspect-[16/10] bg-zinc-100 dark:bg-zinc-800 shadow-2xs in-[.blog-layout]:rounded-lg in-[.blog-layout]:border-0 in-[.blog-layout]:shadow-none"
             >
               <Image
                 src={coverImage}
@@ -161,7 +161,7 @@ export default function MostRecentArticlesSection({
     );
   });
 
-  const listClassName = "divide-y divide-zinc-100 dark:divide-zinc-800/40";
+  const listClassName = "divide-y divide-zinc-100 dark:divide-zinc-800/40 in-[.blog-layout]:divide-article-divider dark:in-[.blog-layout]:divide-article-divider";
 
   return (
     <section

@@ -433,7 +433,7 @@ export default function LeadCaptureCard({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-full bg-foreground text-background px-8 py-3.5 text-base font-bold shadow-xs transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                className="w-full sm:w-auto inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-8 py-3.5 text-base font-bold shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
               >
                 {isLoading
                   ? "Enviando..."
@@ -557,7 +557,7 @@ export default function LeadCaptureCard({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-full bg-foreground text-background px-8 py-3.5 text-base font-bold shadow-xs transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                className="w-full sm:w-auto inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-8 py-3.5 text-base font-bold shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
               >
                 {isLoading ? "Salvando..." : "Salvar Preferências"}
               </button>

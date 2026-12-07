@@ -6,6 +6,8 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-article-divider: var(--article-divider);
+  --color-article-utility: var(--article-utility-surface);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-elevated: var(--elevated);
@@ -238,6 +240,8 @@
 
 .blog-layout {
   --background: #ffffff;
+  --article-divider: #e2e8f0;
+  --article-utility-surface: #f8fafc;
   --surface: #ffffff;
   --muted: #f9fafb;
   --muted-foreground: #1f2937;
@@ -247,6 +251,8 @@
 .dark .blog-layout,
 [data-theme="obsidian"] .blog-layout {
   --background: #071427;
+  --article-divider: #31435b;
+  --article-utility-surface: #0f233c;
   --surface: #0f233c;
   --muted: #11263f;
   --muted-foreground: #cbd5e1;
@@ -487,23 +493,6 @@
   .blog-layout .prose table td {
     padding: 0.5rem 0.625rem;
     min-width: 7rem;
-  }
-
-  /* Scroll indicator shadow for tables */
-  .blog-layout .prose :has(> table) {
-    position: relative;
-  }
-
-  .blog-layout .prose :has(> table)::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 2rem;
-    pointer-events: none;
-    background: linear-gradient(to left, var(--background), transparent);
-    opacity: 0.8;
   }
 }
 

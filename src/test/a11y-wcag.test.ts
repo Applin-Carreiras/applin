@@ -2,6 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { contrastRatio, meetsWCAG_AA } from "@/lib/editorial/contrast";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBox";
 
 describe("WCAG 2.2 AA Accessibility & Structural Integrity", () => {
   it("enforces skip-link in AppRootLayout pointing to #main-content", () => {
@@ -56,11 +59,11 @@ describe("WCAG 2.2 AA Accessibility & Structural Integrity", () => {
   });
 
   it("enforces WCAG 2.2 AAA guidelines on WhatsAppMessageCopyBox (Issue #145)", () => {
-    const componentSource = fs.readFileSync(path.resolve(__dirname, "../components/editorial/WhatsAppMessageCopyBox.tsx"), "utf8");
-    expect(componentSource).toContain("min-h-[48px]");
-    expect(componentSource).toContain('aria-live="polite"');
-    expect(componentSource).toContain("text-lg");
-    expect(componentSource).not.toContain("https://wa.me");
-    expect(componentSource).not.toContain("api.whatsapp.com");
+    const html = renderToStaticMarkup(createElement(WhatsAppMessageCopyBox, { messageText: "Olá! Segue meu currículo." }));
+    expect(html).toContain("min-h-[48px]");
+    expect(html).toContain('aria-live="polite"');
+    expect(html).toContain("text-lg");
+    expect(html).not.toContain("https://wa.me");
+    expect(html).not.toContain("api.whatsapp.com");
   });
 });

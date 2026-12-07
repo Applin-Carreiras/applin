@@ -1,32 +1,94 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getBlogPostUrlByArticleId, normalizeInternalContentLink, type BlogPost } from "@/lib/seo/blog";
+import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import { Fragment, type ReactNode } from "react";
-import { BlogChecklist, BlogComparisonTable, BlogExampleBox, BlogInlineLink } from "@/components/blog/BlogContentBlocks";
+import { BlogChecklist, BlogComparisonTable, BlogExampleBox, BlogInlineLink, type BlogExampleBoxProps } from "@/components/blog/BlogContentBlocks";
+import EditorialCopyTracker from "@/components/blog/EditorialCopyTracker";
 import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBox";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
+import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
+import { FALLBACK_INDICATORS } from "@/lib/editorial/indicators";
+import { COPY_GENERATORS, getGeneratorResource, type GeneratorResource } from "@/lib/editorial/copy-resources";
+
+function isPathLikeLabel(label: string, target: string): boolean {
+  const cleanLabel = label.trim();
+  const cleanTarget = target.trim();
+  if (!cleanLabel) return true;
+  if (cleanLabel === cleanTarget) return true;
+  if (/^\/(?:blog|noticias|ferramentas|indicadores)(?:\/|$)/i.test(cleanLabel)) return true;
+  return /^https?:\/\/(?:www\.)?applin\.com\.br\//i.test(cleanLabel);
+}
+
+function humanizeSlug(slugOrPath: string): string {
+  const segment = slugOrPath.split(/[?#]/)[0].split("/").filter(Boolean).pop() ?? slugOrPath;
+  const words = segment.replace(/-/g, " ").trim();
+  if (!words) return slugOrPath;
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+function resolveLinkLabel(label: string, target: string, posts?: readonly BlogPost[]): string {
+  if (!isPathLikeLabel(label, target)) return label;
+
+  const internal = target.replace(/^https?:\/\/(?:www\.)?applin\.com\.br(?=\/)/i, "");
+  const cleanPath = internal.split(/[?#]/)[0].replace(/\/+$/, "");
+  const catalog = posts && posts.length > 0 ? posts : blogPostsFromRegistry;
+
+  if (target.startsWith("article:")) {
+    const articleId = target.slice("article:".length);
+    const found =
+      catalog.find((p) => p.articleId === articleId) ??
+      blogPostsFromRegistry.find((p) => p.articleId === articleId);
+    if (found?.title) return found.title;
+  }
+
+  if (cleanPath.startsWith("/ferramentas/")) {
+    const slug = cleanPath.slice("/ferramentas/".length);
+    const tool = EDITORIAL_TOOLS.find((t) => t.slug === slug);
+    return tool?.name ?? humanizeSlug(slug);
+  }
+
+  if (cleanPath.startsWith("/indicadores/")) {
+    const slug = cleanPath.slice("/indicadores/".length);
+    const indicator = FALLBACK_INDICATORS.find((ind) => ind.slug === slug);
+    return indicator?.label ?? humanizeSlug(slug);
+  }
+
+  if (cleanPath.startsWith("/blog/") || cleanPath.startsWith("/noticias/")) {
+    const slug = cleanPath.split("/").filter(Boolean).pop() ?? "";
+    const found =
+      catalog.find((p) => p.slug === slug) ??
+      blogPostsFromRegistry.find((p) => p.slug === slug);
+    return found?.title ?? humanizeSlug(slug);
+  }
+
+  return cleanPath.startsWith("/") ? humanizeSlug(cleanPath) : label;
+}
 
 export function renderInlineContent(
   text: string,
-  options?: { highlightPlaceholders?: boolean },
+  options?: { highlightPlaceholders?: boolean; _insideBold?: boolean },
   posts?: readonly BlogPost[],
 ): ReactNode {
   if (!text) return "";
+  const boldToken = options?._insideBold ? "" : "\\*\\*(?:(?!\\*\\*).)+\\*\\*|";
+  const italicToken = "\\*[^\\s*](?:[^*\\n]*?[^\\s*])?\\*";
+  const baseTokens = `${boldToken}${italicToken}|\`[^\`]+\`|\\[[^\\]]+\\]\\([^)]+\\)`;
   const pattern = options?.highlightPlaceholders
-    ? /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|\[[A-Za-z0-9À-ÿ][^\]\n]{0,50}\])/g
-    : /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+    ? new RegExp(`(${baseTokens}|\\[[A-Za-z0-9À-ÿ][^\\]\\n]{0,50}\\])`, "g")
+    : new RegExp(`(${baseTokens})`, "g");
   const parts = text.split(pattern);
 
   return parts.map((part, index) => {
-    if (part.startsWith("**") && part.endsWith("**")) {
+    if (!options?._insideBold && part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
-        <strong key={index} className="text-foreground font-semibold">
-          {part.slice(2, -2)}
+        <strong key={index} className="text-foreground font-bold">
+          {renderInlineContent(part.slice(2, -2), { ...options, _insideBold: true }, posts)}
         </strong>
       );
     }
-    if (part.startsWith("*") && part.endsWith("*")) {
+    if (part.startsWith("*") && part.endsWith("*") && !part.startsWith("**") && part.length > 2) {
       return <em key={index}>{part.slice(1, -1)}</em>;
     }
     if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
@@ -41,7 +103,8 @@ export function renderInlineContent(
     }
     const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (linkMatch) {
-      const [, label, target] = linkMatch;
+      const [, rawLabel, target] = linkMatch;
+      const label = resolveLinkLabel(rawLabel, target, posts);
       const internal = target.replace(/^https:\/\/(?:www\.)?applin\.com\.br(?=\/)/i, "");
       if (posts) {
         const href = target.startsWith("article:")
@@ -97,8 +160,8 @@ export function renderInlineContent(
 export interface BlogBlockRendererProps {
   blocks: EditorialBlock[];
   posts?: readonly BlogPost[];
+  article?: Pick<BlogPost, "slug" | "title" | "heroAnswer" | "keyTakeaways" | "faq">;
   videoSlot?: ReactNode;
-  leadCaptureSlot?: ReactNode;
   adSlot?: ReactNode;
   contextualArticleSlot?: ReactNode;
   contextualToolSlot?: ReactNode;
@@ -127,105 +190,54 @@ export function findVideoInsertionIndex(blocks: EditorialBlock[]): number {
 }
 
 /**
- * Determina o ponto ideal de injeção do LeadCaptureCard no miolo do artigo (~35% de profundidade).
- * Prioriza a divisão semântica logo após o segundo H2 (ou o terceiro H2 quando há vídeo no segundo H2),
- * garantindo que o card apareça no fluxo natural de leitura sem interromper tabelas ou exemplos.
+ * Prioriza o primeiro H2 a partir de 60% do artigo para inserir o anúncio.
  */
-export function findLeadCaptureInsertionIndex(
-  blocks: EditorialBlock[],
-  videoIndex?: number
-): number {
-  if (!blocks || blocks.length < 2) return blocks.length;
-
-  const target35Index = Math.floor(blocks.length * 0.35);
-  const minGapFromVideo = 2;
-  const safeMinIndex =
-    videoIndex !== undefined && videoIndex >= 0
-      ? Math.max(videoIndex + minGapFromVideo, target35Index)
-      : target35Index;
-
-  let h2Count = 0;
-  let secondH2Index = -1;
-  let thirdH2Index = -1;
-
-  for (let i = 0; i < blocks.length; i++) {
-    const block = blocks[i];
-    if (block && block.type === "heading" && block.level === 2) {
-      h2Count++;
-      if (h2Count === 2) {
-        secondH2Index = i;
-      }
-      if (h2Count === 3) {
-        thirdH2Index = i;
-      }
-
-      // Se há vídeo inserido no 2º H2, priorizamos o 3º H2 ou posterior para o lead capture
-      const requiredH2 = videoIndex !== undefined && videoIndex >= 0 ? 3 : 2;
-      if (h2Count >= requiredH2 && i >= safeMinIndex) {
-        return i;
-      }
-    }
-  }
-
-  // Fallback quando há vídeo: usa o 3º H2 se existir, ou safeMinIndex
-  if (videoIndex !== undefined && videoIndex >= 0) {
-    if (thirdH2Index !== -1) {
-      return thirdH2Index;
-    }
-    return Math.min(blocks.length, safeMinIndex);
-  }
-
-  // Fallback 1: se o segundo H2 existir (mesmo antes da marca de 35%),
-  // insere após o primeiro bloco seguinte ao segundo H2
-  if (secondH2Index !== -1) {
-    return Math.min(blocks.length, secondH2Index + 2);
-  }
-
-  // Fallback 2: insere no índice calculado de 35%
-  return Math.max(1, target35Index);
-}
-
-/**
- * Determina o ponto ideal de injeção do anúncio In-Article no miolo do artigo (~60% de profundidade).
- * Prioriza a divisão semântica antes de um H2 situado após a marca de 60% e com distância
- * mínima de pelo menos 3 blocos em relação ao card de captura de leads (para não poluir a leitura).
- */
-export function findAdInsertionIndex(
-  blocks: EditorialBlock[],
-  leadIndex?: number
-): number {
+export function findAdInsertionIndex(blocks: EditorialBlock[]): number {
   if (!blocks || blocks.length < 6) return -1;
 
-  const minGap = 3;
-  const safeMinIndex = leadIndex !== undefined && leadIndex >= 0 ? leadIndex + minGap : 2;
   const target60Index = Math.floor(blocks.length * 0.6);
-  const startSearchIndex = Math.max(safeMinIndex, target60Index);
 
-  // Procura o primeiro H2 a partir de startSearchIndex
-  for (let i = startSearchIndex; i < blocks.length; i++) {
+  for (let i = target60Index; i < blocks.length; i++) {
     const block = blocks[i];
     if (block && block.type === "heading" && block.level === 2) {
       return i;
     }
   }
 
-  // Fallback 1: se não houver H2 após a marca de 60%, procura qualquer H2 após safeMinIndex
-  for (let i = safeMinIndex; i < blocks.length; i++) {
+  for (let i = 2; i < target60Index; i++) {
     const block = blocks[i];
     if (block && block.type === "heading" && block.level === 2) {
       return i;
     }
   }
 
-  // Fallback 2: se não houver nenhum H2 adequado, usa o índice alvo de 60%
-  if (target60Index >= safeMinIndex && target60Index < blocks.length) {
-    return target60Index;
-  }
-
-  return -1;
+  return target60Index;
 }
 
-export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?: readonly BlogPost[]): ReactNode {
+type BlockPresentation = Pick<BlogExampleBoxProps, "model" | "headingId" | "articleSlug" | "resource"> & {
+  experiencePair?: "before" | "after";
+};
+
+function resolveCalloutContent(block: Extract<EditorialBlock, { type: "callout" }>) {
+  const fallback = block.variant === "warning" ? "Fique atento" : "Dica prática";
+  const prefix = block.text.match(
+    /^\s*(?:\*\*([^*\r\n]+?)(?::\*\*|\*\*[^\S\r\n]*:)|(fique atento|dica prática|ponto de atenção|atenção|alerta|cuidado|importante)[^\S\r\n]*:)\s*/i,
+  );
+  const title = (prefix?.[1] ?? prefix?.[2])?.trim();
+
+  if (prefix && title && /^(?:alerta|atencao|cuidado|dica|fique atento|importante|ponto de atencao)\b/.test(normalizeHeadingForCompare(title))) {
+    return { title, body: block.text.slice(prefix[0].length) };
+  }
+
+  return { title: fallback, body: block.text };
+}
+
+export function renderEditorialBlock(
+  block: EditorialBlock,
+  idx: number,
+  posts?: readonly BlogPost[],
+  presentation?: BlockPresentation,
+): ReactNode {
   const inline = (text: string, options?: { highlightPlaceholders?: boolean }) =>
     renderInlineContent(text, options, posts);
   switch (block.type) {
@@ -245,18 +257,32 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
         <h3
           key={idx}
           id={block.id}
-          className="text-base font-semibold text-foreground"
+          className="mt-6 font-heading text-xl sm:text-[22px] font-bold leading-snug text-zinc-950 dark:text-zinc-50"
         >
           {block.text}
         </h3>
       );
     }
-    case "paragraph":
+    case "paragraph": {
+      const isStandaloneCode = /^`[^`\n]+`$/.test(block.content.trim());
+      if (presentation?.experiencePair === "after") {
+        const cleaned = block.content.trim().replace(/^(?:\*\*)?escreva(?:\*\*)?\s*:\s*/i, "");
+        return (
+          <div
+            key={idx}
+            className="not-prose mt-2 mb-6 border-l-[3px] border-[#0C2340] pl-4 py-1.5 text-base sm:text-lg leading-[1.7] text-zinc-900 dark:border-zinc-300 dark:text-zinc-100"
+          >
+            <strong className="font-bold text-[#0C2340] dark:text-zinc-100">Melhor: </strong>
+            <span>{inline(cleaned)}</span>
+          </div>
+        );
+      }
       return (
-        <p key={idx} className="text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100">
+        <p key={idx} className={`text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 ${isStandaloneCode ? "[&_code]:bg-transparent [&_code]:p-0" : ""}`}>
           {inline(block.content)}
         </p>
       );
+    }
     case "comparison_table": {
       const rawRows = (block as unknown as { rows?: unknown[] }).rows;
       if (!rawRows || !Array.isArray(rawRows) || rawRows.length === 0) {
@@ -270,7 +296,8 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
             const recommended = String(col2 ?? "").trim();
             const avoid = String(col3 ?? "").trim();
             return {
-              label,
+              keyText: label,
+              label: label ? inline(label) : "",
               recommended: inline(recommended),
               avoid: inline(avoid),
             };
@@ -281,16 +308,17 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
             const recommended = String(r.recommended ?? "").trim();
             const avoid = String(r.avoid ?? "").trim();
             return {
-              label,
+              keyText: label,
+              label: label ? inline(label) : "",
               recommended: inline(recommended),
               avoid: inline(avoid),
             };
           }
           return null;
         })
-        .filter((row): row is { label: string; recommended: ReactNode; avoid: ReactNode } => {
+        .filter((row): row is { keyText: string; label: ReactNode; recommended: ReactNode; avoid: ReactNode } => {
           if (!row) return false;
-          const hasLabel = Boolean(row.label);
+          const hasLabel = Boolean(row.keyText);
           const hasRec = Boolean(row.recommended);
           const hasAvoid = Boolean(row.avoid);
           return (hasLabel && (hasRec || hasAvoid)) || (hasRec && hasAvoid);
@@ -309,29 +337,26 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
         return null;
       }
       return (
-        <div key={idx} className="my-8 overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-2xs">
-          <table className="w-full border-collapse text-left text-sm md:text-base leading-relaxed">
+        <div key={idx} className="not-prose my-8 overflow-x-auto">
+          <table className="w-full border-collapse border border-[#CBD5E1] bg-[#FFFFFF] text-left text-sm md:text-base leading-relaxed dark:border-zinc-700 dark:bg-zinc-950">
             {headers.length > 0 && (
-              <thead className="bg-[#0A2540] text-white">
-                <tr className="divide-x divide-zinc-700">
+              <thead className="bg-[#F8FAFC] text-[#0C2340] dark:bg-zinc-900 dark:text-zinc-100">
+                <tr className="border-b-2 border-[#0C2340] dark:border-zinc-600">
                   {headers.map((h, hIdx) => (
-                    <th key={hIdx} scope="col" className="py-3.5 px-4 font-bold text-white tracking-wide">
-                      {h}
+                    <th key={hIdx} scope="col" className="border border-[#CBD5E1] py-3 px-3.5 font-bold tracking-wide dark:border-zinc-700">
+                      {inline(h)}
                     </th>
                   ))}
                 </tr>
               </thead>
             )}
-            <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 text-zinc-900 dark:text-zinc-100">
+            <tbody className="text-zinc-900 dark:text-zinc-100">
               {rows.map((row, rIdx) => (
-                <tr
-                  key={rIdx}
-                  className="align-top divide-x divide-zinc-200 dark:divide-zinc-800 even:bg-zinc-50/70 dark:even:bg-zinc-900/40 transition-colors hover:bg-zinc-100/50 dark:hover:bg-zinc-800/50"
-                >
+                <tr key={rIdx} className="align-top">
                   {row.map((cell, cIdx) => (
                     <td
                       key={cIdx}
-                      className={`py-3.5 px-4 ${cIdx === 0 ? "font-semibold text-zinc-900 dark:text-zinc-100" : ""}`}
+                      className={`border border-[#E2E8F0] py-3 px-3.5 dark:border-zinc-800 ${cIdx === 0 ? "font-semibold text-zinc-900 dark:text-zinc-100" : ""}`}
                     >
                       {inline(cell)}
                     </td>
@@ -348,6 +373,10 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
         <BlogExampleBox
           key={idx}
           title={block.title}
+          model={presentation?.model}
+          headingId={presentation?.headingId}
+          articleSlug={presentation?.articleSlug}
+          resource={presentation?.resource}
           copyText={(block.paragraphs || [])
             .filter((p): p is string => typeof p === "string")
             .map((p) =>
@@ -379,7 +408,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
         return (
           <ol
             key={idx}
-            className="my-6 list-decimal space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100"
+            className="my-6 list-decimal list-outside space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-700 dark:marker:text-zinc-300"
           >
             {block.items.map((item, lIdx) => (
               <li key={lIdx}>{inline(item)}</li>
@@ -387,34 +416,56 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
           </ol>
         );
       }
+      if (presentation?.experiencePair === "before") {
+        const cleaned = block.items[0].trim().replace(/^(?:\*\*)?em vez de escrever(?:\*\*)?\s*:\s*/i, "");
+        return (
+          <div
+            key={idx}
+            className="not-prose mt-6 mb-2 border-l-[3px] border-[#C92A2A] pl-4 py-1.5 text-base sm:text-lg leading-[1.7] text-zinc-900 dark:border-red-400 dark:text-zinc-100"
+          >
+            <strong className="font-bold text-[#C92A2A] dark:text-red-400">Fraca: </strong>
+            <span>{inline(cleaned)}</span>
+          </div>
+        );
+      }
       return (
         <ul
           key={idx}
-          className="my-6 list-disc space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100"
+          className="my-6 list-disc list-outside space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-700 dark:marker:text-zinc-300"
         >
           {block.items.map((item, lIdx) => (
             <li key={lIdx}>{inline(item)}</li>
           ))}
         </ul>
       );
-    case "callout":
+    case "callout": {
+      const { title, body } = resolveCalloutContent(block);
+      const titleId = `article-callout-title-${idx}`;
+      const isWarning = block.variant === "warning";
       return (
         <aside
           key={idx}
-          className={`my-6 rounded-r-xl border-l-4 border-y border-r p-5 text-base sm:text-lg leading-[1.75] shadow-2xs ${
-            block.variant === "warning"
-              ? "border-amber-300 bg-amber-50/80 border-l-amber-600 text-zinc-900 dark:border-amber-800/50 dark:bg-amber-950/25 dark:text-zinc-100 dark:border-l-amber-500"
-              : "border-emerald-300 bg-emerald-50/80 border-l-emerald-600 text-zinc-900 dark:border-emerald-800/50 dark:bg-emerald-950/25 dark:text-zinc-100 dark:border-l-emerald-500"
+          className={`not-prose my-8 border-l-[3px] pl-4 py-1 text-base leading-[1.75] text-zinc-900 sm:text-lg dark:text-zinc-100 ${
+            isWarning
+              ? "border-[#C92A2A] dark:border-red-400"
+              : "border-[#0C2340] dark:border-zinc-300"
           }`}
-          aria-label={block.variant === "warning" ? "Ponto de atenção" : "Dica prática"}
+          aria-labelledby={titleId}
         >
-          <div className="flex items-baseline gap-2 font-bold mb-1.5 text-zinc-900 dark:text-zinc-100">
-            <span aria-hidden="true">{block.variant === "warning" ? "⚠️" : "💡"}</span>
-            <span>{block.variant === "warning" ? "Fique Atento:" : "Dica Prática:"}</span>
+          <div
+            id={titleId}
+            className={`mb-1.5 font-bold ${
+              isWarning
+                ? "text-[#C92A2A] dark:text-red-400"
+                : "text-[#0C2340] dark:text-zinc-100"
+            }`}
+          >
+            {inline(title)}
           </div>
-          <div>{inline(block.text)}</div>
+          {body && <div>{inline(body)}</div>}
         </aside>
       );
+    }
     case "image": {
       const imageSrc = block.src || block.url;
       if (!imageSrc) return null;
@@ -429,7 +480,7 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
             loading="lazy"
             placeholder="blur"
             blurDataURL={getBlurPlaceholder(block.blurDataURL)}
-            className="mx-auto h-auto w-auto max-w-full rounded-xl border border-border/40 bg-white object-contain shadow-sm"
+            className="mx-auto h-auto w-auto max-w-full rounded-lg object-contain"
           />
           {block.caption && (
             <figcaption className="text-center text-sm sm:text-base text-zinc-700 dark:text-zinc-300">
@@ -447,6 +498,8 @@ export function renderEditorialBlock(block: EditorialBlock, idx: number, posts?:
           roleContext={block.roleContext}
           messageText={block.messageText}
           instructions={block.instructions}
+          articleSlug={presentation?.articleSlug}
+          headingId={presentation?.headingId}
         />
       );
     case "commercial_cta":
@@ -470,42 +523,142 @@ function findNthH2InsertionIndex(blocks: EditorialBlock[], targetH2Count: number
   return -1;
 }
 
+function normalizeHeadingForCompare(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function inspectCopyBlocks(blocks: EditorialBlock[], article?: BlogBlockRendererProps["article"]) {
+  const modelsBySection = new Map<number, number[]>();
+  const presentations = new Map<number, BlockPresentation>();
+  const generatorLocations = new Map<GeneratorResource, number>();
+  let section = -1;
+  let sectionTitle = "";
+
+  blocks.forEach((block, index) => {
+    if (block.type === "heading" && block.level === 2) {
+      section = index;
+      sectionTitle = block.text;
+    }
+    if (block.type === "example_box") {
+      const numbered = /^modelo\s+\d+\b/i.test(block.title.trim());
+      const isResume = numbered
+        ? /\bcurr[ií]culo\b/i.test(`${sectionTitle} ${article?.title ?? ""} ${block.title}`)
+          && !/\b(?:mensagem|mensagens|whatsapp)\b/i.test(`${sectionTitle} ${block.title}`)
+        : /\bmodelo\s+de\s+curr[ií]culo\b/i.test(block.title);
+      presentations.set(index, { articleSlug: article?.slug, resource: isResume ? "resume" : "example" });
+      if (isResume) generatorLocations.set("resume", index);
+      if (numbered && section >= 0) {
+        const models = modelsBySection.get(section) ?? [];
+        models.push(index);
+        modelsBySection.set(section, models);
+      }
+    }
+    if (block.type === "whatsapp_message") {
+      presentations.set(index, { articleSlug: article?.slug });
+      if (!generatorLocations.has("whatsapp")) generatorLocations.set("whatsapp", index);
+    }
+  });
+
+  for (const models of modelsBySection.values()) {
+    if (models.length < 2) continue;
+    models.forEach((index, position) => {
+      const presentation = presentations.get(index);
+      if (presentation) {
+        presentation.model = { initiallyOpen: position === 0, compactAfter: position < models.length - 1 };
+      }
+    });
+  }
+
+  if (generatorLocations.size) {
+    const text = JSON.stringify([blocks, article?.heroAnswer, article?.keyTakeaways, article?.faq]);
+    for (const match of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+      const resource = getGeneratorResource(match[1]);
+      if (resource) generatorLocations.delete(resource);
+    }
+  }
+
+  return { presentations, generatorLocations };
+}
+
+function isExperiencePair(before?: EditorialBlock, after?: EditorialBlock): boolean {
+  return before?.type === "list"
+    && !before.ordered
+    && before.items.length === 1
+    && /^(?:\*\*)?em vez de escrever(?:\*\*)?\s*:/i.test(before.items[0].trim())
+    && after?.type === "paragraph"
+    && /^(?:\*\*)?escreva(?:\*\*)?\s*:/i.test(after.content.trim());
+}
+
 export default function BlogBlockRenderer({
   blocks,
   posts,
+  article,
   videoSlot,
-  leadCaptureSlot,
   adSlot,
   contextualArticleSlot,
   contextualToolSlot,
 }: BlogBlockRendererProps) {
   const videoIndex = videoSlot ? findVideoInsertionIndex(blocks) : -1;
-  const leadIndex = leadCaptureSlot ? findLeadCaptureInsertionIndex(blocks, videoIndex) : -1;
-  const adIndex = adSlot ? findAdInsertionIndex(blocks, leadIndex) : -1;
+  const adIndex = adSlot ? findAdInsertionIndex(blocks) : -1;
   const contextualArticleIndex = contextualArticleSlot ? findNthH2InsertionIndex(blocks, 2) : -1;
   const contextualToolIndex = contextualToolSlot ? findNthH2InsertionIndex(blocks, 4) : -1;
+  const { presentations, generatorLocations } = inspectCopyBlocks(blocks, article);
+  const generatorByIndex = new Map(Array.from(generatorLocations, ([resource, index]) => [index, COPY_GENERATORS[resource]]));
 
   return (
     <div className="space-y-10 text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 w-full">
+      {article && presentations.size > 0 && <EditorialCopyTracker key={article.slug} slug={article.slug} />}
       {blocks.map((block, idx) => {
-        const blockElement = renderEditorialBlock(block, idx, posts);
+        const nextBlock = blocks[idx + 1];
+        const prevBlock = blocks[idx - 1];
+        const matchingBox = nextBlock?.type === "paragraph" && presentations.get(idx + 2)?.model
+          ? blocks[idx + 2]
+          : nextBlock;
+        const isDuplicateBoxHeading =
+          block.type === "heading" &&
+          block.level === 3 &&
+          (matchingBox?.type === "example_box" || matchingBox?.type === "whatsapp_message") &&
+          Boolean(matchingBox.title) &&
+          normalizeHeadingForCompare(block.text) === normalizeHeadingForCompare(matchingBox.title!);
+        if (isDuplicateBoxHeading && block.id) {
+          const matchingPresentation = presentations.get(nextBlock === matchingBox ? idx + 1 : idx + 2);
+          if (matchingPresentation) matchingPresentation.headingId = block.id;
+        }
+        const presentation = presentations.get(idx);
+        const experiencePair = isExperiencePair(block, nextBlock) ? "before" : isExperiencePair(prevBlock, block) ? "after" : undefined;
+
+        const isTableSourceNote =
+          block.type === "paragraph" &&
+          prevBlock &&
+          (prevBlock.type === "table" || prevBlock.type === "comparison_table") &&
+          /^\*?fonte\b/i.test(block.content.trim());
+
+        const blockElement = isDuplicateBoxHeading
+          ? null
+          : isTableSourceNote
+            ? (
+                <p key={idx} className="!mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  {renderInlineContent(block.content, undefined, posts)}
+                </p>
+              )
+            : renderEditorialBlock(block, idx, posts, experiencePair ? { experiencePair } : presentation);
+        const generator = generatorByIndex.get(idx);
         const isVideo = idx === videoIndex && videoSlot;
-        const isLead = idx === leadIndex && leadCaptureSlot;
         const isAd = idx === adIndex && adSlot;
         const isContextualArticle = idx === contextualArticleIndex && contextualArticleSlot;
         const isContextualTool = idx === contextualToolIndex && contextualToolSlot;
 
-        if (isVideo || isLead || isAd || isContextualArticle || isContextualTool) {
+        if (isVideo || isAd || isContextualArticle || isContextualTool || generator) {
           return (
             <Fragment key={`block-group-${idx}`}>
               {isVideo && (
                 <div key="injected-applin-le-video" className="my-10 not-prose">
                   {videoSlot}
-                </div>
-              )}
-              {isLead && (
-                <div key="injected-lead-capture" className="my-10 not-prose">
-                  {leadCaptureSlot}
                 </div>
               )}
               {isAd && (
@@ -524,6 +677,11 @@ export default function BlogBlockRenderer({
                 </div>
               )}
               {blockElement}
+              {generator && (
+                <p className="mt-0! mb-6!">
+                  <BlogInlineLink href={generator.href}>{generator.label}</BlogInlineLink>
+                </p>
+              )}
             </Fragment>
           );
         }
@@ -534,18 +692,6 @@ export default function BlogBlockRenderer({
       {videoIndex >= blocks.length && videoSlot && (
         <div key="injected-applin-le-video-end" className="my-10 not-prose">
           {videoSlot}
-        </div>
-      )}
-
-      {leadIndex >= blocks.length && leadCaptureSlot && (
-        <div key="injected-lead-capture-end" className="my-10 not-prose">
-          {leadCaptureSlot}
-        </div>
-      )}
-
-      {adIndex >= blocks.length && adSlot && (
-        <div key="injected-ad-end" className="my-10 not-prose">
-          {adSlot}
         </div>
       )}
     </div>

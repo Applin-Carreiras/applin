@@ -129,6 +129,8 @@ describe("articleService - Local Fast-Path & Remote Fallback", () => {
         contentBlocks: [
           { type: "heading", level: 2, text: "Seção Remota 1" },
           { type: "paragraph", content: "Parágrafo do banco de dados de produção." },
+          { type: "heading", level: 3, text: "Seção Remota 1" },
+          { type: "heading", level: 2, text: "Seção com âncora editorial", id: "ancora-existente" },
         ],
       },
     };
@@ -143,9 +145,13 @@ describe("articleService - Local Fast-Path & Remote Fallback", () => {
     expect(resolved).not.toBeNull();
     expect(resolved?.source).toBe("remote");
     expect(resolved?.post.title).toBe("Artigo de Teste Remoto no Banco");
-    expect(resolved?.blocks.length).toBe(2);
+    expect(resolved?.blocks.filter((block) => block.type === "heading").map((block) => block.id)).toEqual([
+      "secao-remota-1", "secao-remota-1-2", "ancora-existente",
+    ]);
     expect(resolved?.tocItems).toEqual([
       { id: "secao-remota-1", text: "Seção Remota 1", level: 2 },
+      { id: "secao-remota-1-2", text: "Seção Remota 1", level: 3 },
+      { id: "ancora-existente", text: "Seção com âncora editorial", level: 2 },
     ]);
   });
 

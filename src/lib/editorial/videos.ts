@@ -1,7 +1,4 @@
-import {
-  APPLIN_LE_VIDEOS,
-  type ApplinLeVideo,
-} from "./applinLeVideos.ts";
+import type { ApplinLeVideo } from "./applinLeVideos.ts";
 
 export interface EditorialVideoItem extends ApplinLeVideo {
   id: string;
@@ -50,27 +47,12 @@ export function formatShortDurationLabel(durationIso: string): string {
 }
 
 export function getFallbackEditorialVideos(): EditorialVideoItem[] {
-  return Object.entries(APPLIN_LE_VIDEOS)
-    .map(([articleSlug, video]) => ({
-      ...video,
-      durationLabel: formatShortDurationLabel(video.durationIso),
-      id: video.youtubeId,
-      youtubeUrl: `https://www.youtube.com/watch?v=${video.youtubeId}`,
-      embedUrl: `https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`,
-      description: `${video.title} — versão em vídeo narrado por ${video.audioPersona} no canal Applin Carreiras.`,
-      articleSlug,
-      isShort: false,
-      embeddable: true,
-    }))
-    .sort(
-      (a, b) =>
-        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
-    );
+  return [];
 }
 
 /**
- * Busca os vídeos sincronizados do YouTube na CDN do Applin (`dados/videos.json`)
- * com revalidação ISR e fallback automático para `APPLIN_LE_VIDEOS`.
+ * Busca os Shorts sincronizados do YouTube na CDN do Applin (`editorial/videos.json`)
+ * com revalidação ISR. Vídeos longos legados foram descontinuados.
  */
 export async function fetchLiveEditorialVideos(): Promise<
   EditorialVideoItem[]
@@ -81,17 +63,17 @@ export async function fetchLiveEditorialVideos(): Promise<
     });
 
     if (!res.ok) {
-      return getFallbackEditorialVideos();
+      return [];
     }
 
     const payload = (await res.json()) as Partial<VideosCdnPayload>;
     if (!Array.isArray(payload.videos) || payload.videos.length === 0) {
-      return getFallbackEditorialVideos();
+      return [];
     }
 
     const byId = new Map<string, EditorialVideoItem>();
     for (const item of payload.videos) {
-      if (item?.youtubeId) {
+      if (item?.youtubeId && item.isShort) {
         byId.set(item.youtubeId, {
           ...item,
           durationLabel:
@@ -101,17 +83,12 @@ export async function fetchLiveEditorialVideos(): Promise<
         });
       }
     }
-    for (const fallbackItem of getFallbackEditorialVideos()) {
-      if (!byId.has(fallbackItem.youtubeId)) {
-        byId.set(fallbackItem.youtubeId, fallbackItem);
-      }
-    }
 
     return [...byId.values()].sort(
       (a, b) =>
         new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
     );
   } catch {
-    return getFallbackEditorialVideos();
+    return [];
   }
 }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
 import type { EditorialVideoItem } from "@/lib/editorial/videos";
+import { formatEditorialDate } from "@/lib/editorial/formatDate";
 import VideoPlaylistLightboxModal from "./VideoPlaylistLightboxModal";
 
 interface HomeVideosSectionProps {
@@ -42,39 +43,51 @@ export default function HomeVideosSection({ videos }: HomeVideosSectionProps) {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {featured.map((video) => (
-          <button
-            key={video.youtubeId}
-            type="button"
-            onClick={() => setActiveVideoId(video.youtubeId)}
-            className="group flex flex-col text-left focus:outline-none cursor-pointer"
-          >
-            <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#0A2540]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={video.thumbnailUrl}
-                alt={video.title}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-3 flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#BA2221] shadow-md transition-transform group-hover:scale-110">
-                  <Play
-                    className="h-4 w-4 fill-current ml-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
-                <span className="text-xs font-bold text-white drop-shadow">
-                  {video.durationLabel}
-                </span>
+        {featured.map((video) => {
+          const formattedDate = formatEditorialDate(video.publishedAt, "short");
+
+          return (
+            <button
+              key={video.youtubeId}
+              type="button"
+              onClick={() => setActiveVideoId(video.youtubeId)}
+              className="group flex flex-col text-left focus:outline-none cursor-pointer"
+            >
+              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#0A2540]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={video.thumbnailUrl}
+                  alt={video.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                <div className="absolute bottom-3 left-3 flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#BA2221] shadow-md transition-transform group-hover:scale-110">
+                    <Play
+                      className="h-4 w-4 fill-current ml-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span className="text-xs font-bold text-white drop-shadow">
+                    {video.durationLabel}
+                  </span>
+                </div>
               </div>
-            </div>
-            <h3 className="mt-2.5 font-sans text-base font-bold leading-snug text-[#0A2540] dark:text-zinc-100 line-clamp-3 group-hover:text-[#BA2221] transition-colors">
-              {video.title}
-            </h3>
-          </button>
-        ))}
+              {formattedDate && (
+                <time
+                  dateTime={video.publishedAt}
+                  className="mt-2.5 block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400"
+                >
+                  {formattedDate}
+                </time>
+              )}
+              <h3 className={`${formattedDate ? "mt-1" : "mt-2.5"} font-sans text-base font-bold leading-snug text-[#0A2540] dark:text-zinc-100 line-clamp-3 group-hover:text-[#BA2221] transition-colors`}>
+                {video.title}
+              </h3>
+            </button>
+          );
+        })}
       </div>
 
       <VideoPlaylistLightboxModal

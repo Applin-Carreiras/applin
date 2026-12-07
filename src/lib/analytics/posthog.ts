@@ -4,6 +4,7 @@
  */
 
 import { trackEvent } from '@/lib/analytics';
+import type { CopyResource } from '@/lib/editorial/copy-resources';
 
 declare global {
   interface Window {
@@ -48,6 +49,21 @@ export function capturePostHogEvent(
     } catch {
       // Ignora silenciosamente em caso de bloqueio por adblockers
     }
+  }
+}
+
+export function trackEditorialCopy(
+  eventName: 'editorial_copy_section_view' | 'editorial_copy_success' | 'editorial_generator_click',
+  slug: string,
+  resource: CopyResource,
+): void {
+  if (typeof window === 'undefined' || process.env.NODE_ENV === 'development' || isInternalHost(window.location.hostname)) return;
+
+  const capture = () => capturePostHogEvent(eventName, { article_slug: slug, resource_type: resource });
+  if (window.posthog?.capture) {
+    capture();
+  } else if (process.env.NEXT_PUBLIC_POSTHOG_KEY) {
+    window.addEventListener('applin:posthog-ready', capture, { once: true });
   }
 }
 

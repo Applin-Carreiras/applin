@@ -10,6 +10,16 @@ interface CopyKeyTakeawaysButtonProps {
   articleUrl: string;
 }
 
+function stripInlineMarkdown(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/\*([^*\n]+)\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export default function CopyKeyTakeawaysButton({
   title,
   takeaways,
@@ -20,7 +30,7 @@ export default function CopyKeyTakeawaysButton({
   const handleCopy = useCallback(async () => {
     if (!takeaways || takeaways.length === 0) return;
 
-    const bullets = takeaways.map((t) => `• ${t}`).join("\n");
+    const bullets = takeaways.map((t) => `• ${stripInlineMarkdown(t)}`).join("\n");
     const sourceUrl = `\n\nLeia no Applin Carreiras: ${articleUrl}`;
     const textToCopy = `📋 Resumo Rápido — ${title}\n\n${bullets}${sourceUrl}`;
 

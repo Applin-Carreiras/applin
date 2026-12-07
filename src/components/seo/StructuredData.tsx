@@ -4,7 +4,6 @@ import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import type { EditorialTool } from "@/lib/editorial/tools";
 import { getToolFaqItems } from "@/components/editorial/tools/ToolFaqAccordion";
 import { resolveAuthorEntity } from "@/lib/editorial/authors";
-import { getApplinLeVideo } from "@/lib/editorial/applinLeVideos";
 import { getApplinLePodcast, type ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
 import { resolveWikidataEntity } from "@/lib/seo/wikidataTaxonomy";
 import { buildArticleCoverImageObject, buildArticleCoverImageObjects, buildArticleImagesField } from "@/lib/editorial/imageBlocks";
@@ -371,10 +370,10 @@ export function buildInstitutionalHomeStructuredData(
         isPartOf: { "@id": `${SITE_URL}/#webpage` },
         mainEntity: validFaqs.map((faq) => ({
           "@type": "Question",
-          name: faq.question,
+          name: cleanTextForSchema(faq.question),
           acceptedAnswer: {
             "@type": "Answer",
-            text: faq.answer,
+            text: cleanTextForSchema(faq.answer),
           },
         })),
       });
@@ -607,10 +606,10 @@ export function buildBlogPostingStructuredData(
       inLanguage: post.locale,
       mainEntity: post.faq.map((item) => ({
         "@type": "Question",
-        name: item.question,
+        name: cleanTextForSchema(item.question),
         acceptedAnswer: {
           "@type": "Answer",
-          text: item.answer,
+          text: cleanTextForSchema(item.answer),
         },
       })),
     });
@@ -619,26 +618,6 @@ export function buildBlogPostingStructuredData(
   const howToNode = buildHowToNode(post, pageUrl, webPageId, blocks);
   if (howToNode) {
     graph.push(howToNode);
-  }
-
-  const videoData = getApplinLeVideo(post.slug);
-  if (videoData) {
-    const videoId = `${pageUrl}#video`;
-    articleNode.video = { "@id": videoId };
-    graph.push({
-      "@type": "VideoObject",
-      "@id": videoId,
-      name: videoData.title,
-      description: post.description,
-      uploadDate: videoData.publishedAt,
-      duration: videoData.durationIso,
-      thumbnailUrl: videoData.thumbnailUrl,
-      embedUrl: `https://www.youtube-nocookie.com/embed/${videoData.youtubeId}`,
-      contentUrl: `https://www.youtube.com/watch?v=${videoData.youtubeId}`,
-      inLanguage: post.locale,
-      isPartOf: { "@id": webPageId },
-      publisher: { "@id": `${SITE_URL}/#organization` },
-    });
   }
 
   const podcastData = livePodcast ?? getApplinLePodcast(post.slug);
