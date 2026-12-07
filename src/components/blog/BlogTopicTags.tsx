@@ -3,8 +3,7 @@ export default function BlogTopicTags({ tags }: { tags: readonly string[] }) {
 
   return (
     <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8" aria-labelledby="blog-topics-title">
-      <h2 id="blog-topics-title" className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-        <span aria-hidden="true">🏷️</span>
+      <h2 id="blog-topics-title" className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
         <span>Tópicos relacionados</span>
       </h2>
       <div className="mt-4 flex flex-wrap gap-2.5">

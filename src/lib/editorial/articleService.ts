@@ -19,7 +19,7 @@ import {
 import type { BlogPost, BlogPostSlug } from "@/lib/seo/blog";
 import { getBlogPostBySlug } from "@/lib/seo/blog";
 import { resolvePostSections } from "@/lib/editorial/taxonomy";
-import { extractTocFromBlocks } from "@/lib/editorial/blogToc";
+import { extractTocFromBlocks, isTocHeading } from "@/lib/editorial/blogToc";
 import { extractInlineImagesFromBlocks } from "@/lib/editorial/imageBlocks";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import {
@@ -719,10 +719,15 @@ export const resolveArticleBySlug = cache(
   if (remoteData) {
     const { post, blocks } = mapRemotePayloadToBlogPost(remoteData, locale, slug, localPost);
     if (post.type === "news" && !post.publishedSection) return null;
+    const tocItems = extractTocFromBlocks(blocks);
+    let headingIndex = 0;
+    const blocksWithHeadingIds = blocks.map((block) =>
+      isTocHeading(block) ? { ...block, id: tocItems[headingIndex++].id } : block
+    );
     return {
       post,
-      blocks,
-      tocItems: extractTocFromBlocks(blocks),
+      blocks: blocksWithHeadingIds,
+      tocItems,
       source: "remote",
     };
   }

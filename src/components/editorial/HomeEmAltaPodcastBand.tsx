@@ -6,6 +6,7 @@ import type { ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
 import { getBlogPostUrl } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 import { getPostKicker } from "@/lib/editorial/taxonomy";
+import { formatEditorialDate } from "@/lib/editorial/formatDate";
 
 interface HomeEmAltaPodcastBandProps {
   articles: readonly BlogRegistryPost[];
@@ -44,6 +45,8 @@ export default function HomeEmAltaPodcastBand({
               const href = getBlogPostUrl(article);
               const cover = article.media?.coverHorizontal || article.media?.coverSquare;
               const alt = article.media?.coverAlt || article.title;
+              const dateIso = article.updatedAt || article.publishedAt;
+              const formattedDate = formatEditorialDate(dateIso, "short");
 
               return (
                 <article key={article.slug} className="group flex flex-col">
@@ -65,9 +68,17 @@ export default function HomeEmAltaPodcastBand({
                         />
                       </div>
                     )}
-                    <span className="mt-2.5 block text-[11px] font-bold uppercase tracking-wider text-[#BA2221] dark:text-red-400">
-                      {getPostKicker(article) || "Carreira"}
-                    </span>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#BA2221] dark:text-red-400">
+                      <span>{getPostKicker(article) || "Carreira"}</span>
+                      {formattedDate && (
+                        <>
+                          <span aria-hidden="true" className="text-zinc-400">·</span>
+                          <time dateTime={dateIso} className="font-semibold normal-case tracking-normal text-zinc-500 dark:text-zinc-400">
+                            {formattedDate}
+                          </time>
+                        </>
+                      )}
+                    </div>
                     <h3 className="mt-1 font-serif text-base font-bold text-[#0A2540] dark:text-white group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug line-clamp-3">
                       {article.title}
                     </h3>
@@ -93,25 +104,35 @@ export default function HomeEmAltaPodcastBand({
           </div>
 
           <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
-            {topEpisodes.map((ep) => (
-              <Link
-                key={ep.slug}
-                href="/podcasts"
-                className="group flex items-start gap-2.5 py-2.5 first:pt-1.5"
-              >
-                <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0A2540] text-white group-hover:bg-[#BA2221] transition-colors">
-                  <Play className="h-3 w-3 fill-current ml-0.5" aria-hidden="true" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <span className="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
-                    {ep.audioPersona} · {ep.durationLabel}
+            {topEpisodes.map((ep) => {
+              const epDate = formatEditorialDate(ep.publishedAt, "short");
+
+              return (
+                <Link
+                  key={ep.slug}
+                  href="/podcasts"
+                  className="group flex items-start gap-2.5 py-2.5 first:pt-1.5"
+                >
+                  <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0A2540] text-white group-hover:bg-[#BA2221] transition-colors">
+                    <Play className="h-3 w-3 fill-current ml-0.5" aria-hidden="true" />
                   </span>
-                  <p className="text-xs font-bold text-[#0A2540] dark:text-zinc-100 group-hover:text-[#BA2221] transition-colors leading-snug line-clamp-2">
-                    {ep.title}
-                  </p>
-                </div>
-              </Link>
-            ))}
+                  <div className="min-w-0 flex-1">
+                    <span className="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
+                      {ep.audioPersona} · {ep.durationLabel}
+                      {epDate && (
+                        <>
+                          {" · "}
+                          <time dateTime={ep.publishedAt}>{epDate}</time>
+                        </>
+                      )}
+                    </span>
+                    <p className="text-xs font-bold text-[#0A2540] dark:text-zinc-100 group-hover:text-[#BA2221] transition-colors leading-snug line-clamp-2">
+                      {ep.title}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
 
           <Link

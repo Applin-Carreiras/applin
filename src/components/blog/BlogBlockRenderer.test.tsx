@@ -3,12 +3,43 @@ import { renderToStaticMarkup } from "react-dom/server";
 import BlogBlockRenderer, {
   renderInlineContent,
   findVideoInsertionIndex,
-  findLeadCaptureInsertionIndex,
   findAdInsertionIndex,
 } from "./BlogBlockRenderer";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 
 describe("BlogBlockRenderer", () => {
+  it.each([
+    ["warning", "**Alerta contra golpes:** Nunca pague taxas.", "Alerta contra golpes", "Nunca pague taxas."],
+    ["warning", "**Alerta de segurança (LGPD)**: Proteja seus dados.", "Alerta de segurança (LGPD)", "Proteja seus dados."],
+    ["warning", "Fique atento: Confira o remetente.", "Fique atento", "Confira o remetente."],
+    ["info", "**Dica prática**: Atualize seus contatos.", "Dica prática", "Atualize seus contatos."],
+    ["warning", "Atenção ao anúncio antes de enviar o currículo.", "Fique atento", "Atenção ao anúncio antes de enviar o currículo."],
+    ["info", "**CNH:** Confira a validade do documento.", "Dica prática", "CNH: Confira a validade do documento."],
+    ["warning", "**Atenção:**", "Atenção", ""],
+  ] as const)("renders one title for %s callout %s", (variant, text, title, expectedBody) => {
+    const container = document.createElement("div");
+    container.innerHTML = renderToStaticMarkup(<BlogBlockRenderer blocks={[{ type: "callout", variant, text }]} />);
+
+    const aside = container.querySelector("aside")!;
+    const label = container.querySelector(`#${aside.getAttribute("aria-labelledby")}`);
+    expect(aside.firstElementChild).toBe(label);
+    expect(label?.textContent).toBe(title);
+    expect(aside.textContent).toBe(title + expectedBody);
+  });
+
+  it("preserves inline formatting and links after an editorial title", () => {
+    const container = document.createElement("div");
+    container.innerHTML = renderToStaticMarkup(<BlogBlockRenderer blocks={[{
+      type: "callout",
+      variant: "warning",
+      text: "**Alerta contra golpes:** Confira o [guia oficial](https://www.gov.br/) e **nunca pague** taxas.",
+    }]} />);
+
+    const aside = container.querySelector("aside");
+    expect(aside?.querySelector("a")?.getAttribute("href")).toBe("https://www.gov.br/");
+    expect(aside?.querySelector("strong")?.textContent).toBe("nunca pague");
+  });
+
   it("renders heading and paragraph blocks with inline bold formatting", () => {
     const blocks: EditorialBlock[] = [
       { type: "heading", level: 2, text: "Introdução ao Currículo", id: "intro" },
@@ -18,7 +49,7 @@ describe("BlogBlockRenderer", () => {
     const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
     expect(html).toContain('id="intro"');
     expect(html).toContain("Introdução ao Currículo</h2>");
-    expect(html).toContain('<strong class="text-foreground font-semibold">destaque em negrito</strong>');
+    expect(html).toContain('<strong class="text-foreground font-bold">destaque em negrito</strong>');
     expect(html).toContain("<em>ênfase</em>");
   });
 
@@ -41,7 +72,7 @@ describe("BlogBlockRenderer", () => {
     expect(html).toContain("Use PDF padrão");
     expect(html).toContain("Não use imagem pura");
     expect(html).toContain("Item 1 do checklist");
-    expect(html).toContain('<strong class="text-foreground font-semibold">palavra-chave</strong>');
+    expect(html).toContain('<strong class="text-foreground font-bold">palavra-chave</strong>');
   });
 
   it("handles empty or malformed comparison tables by returning null without crashing or rendering empty headers", () => {
@@ -92,6 +123,48 @@ describe("BlogBlockRenderer", () => {
     const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
     expect(html).toContain("Exemplo Prático de Resumo");
     expect(html).toContain("Profissional com 5 anos de experiência em logística.");
+    expect(html).not.toContain("<details");
+    expect(html).not.toContain("/ferramentas/gerador-curriculo-ats");
+  });
+
+  it("opens the first numbered model per section and renders every full model in the initial HTML", () => {
+    const blocks: EditorialBlock[] = [
+      { type: "heading", level: 2, text: "Modelos de currículo" },
+      { type: "example_box", title: "Modelo 1 — Patrimonial", paragraphs: ["Conteúdo patrimonial"] },
+      { type: "heading", level: 3, text: "Modelo 2 — Sem experiência", id: "modelo-2" },
+      { type: "paragraph", content: "Introdução para recém-formados" },
+      { type: "example_box", title: "Modelo 2 — Sem experiência", paragraphs: ["Conteúdo de formação"] },
+      { type: "heading", level: 2, text: "Outros exemplos" },
+      { type: "example_box", title: "Modelo 3 — Avulso", paragraphs: ["Conteúdo avulso"] },
+    ];
+    const body = document.createElement("div");
+    body.innerHTML = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
+    const [first, second, ...others] = body.querySelectorAll("details");
+
+    expect(others).toHaveLength(0);
+    expect(first.open).toBe(true);
+    expect(second.open).toBe(false);
+    expect(second.id).toBe("modelo-2");
+    expect(second.textContent).toContain("Conteúdo de formação");
+    expect(body.textContent).toContain("Introdução para recém-formados");
+    expect(body.querySelectorAll('a[href="/ferramentas/gerador-curriculo-ats"]')).toHaveLength(1);
+  });
+
+  it("compacts matching experience pairs and preserves existing generator links", () => {
+    const blocks: EditorialBlock[] = [
+      { type: "list", items: ["**Em vez de escrever:** *Fazia rondas.*"] },
+      { type: "paragraph", content: "**Escreva:** *Realizava rondas preventivas.*" },
+      { type: "whatsapp_message", messageText: "Olá! Segue meu currículo." },
+      { type: "paragraph", content: "[Personalize](https://applin.com.br/ferramentas/gerador-mensagem-whatsapp?origem=guia)" },
+    ];
+    const body = document.createElement("div");
+    body.innerHTML = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
+
+    expect(body.innerHTML).toContain("Fraca:");
+    expect(body.innerHTML).toContain("border-[#C92A2A]");
+    expect(body.innerHTML).toContain("Melhor:");
+    expect(body.innerHTML).toContain("border-[#0C2340]");
+    expect(body.querySelectorAll('a[href*="gerador-mensagem-whatsapp"]')).toHaveLength(1);
   });
 
   it("highlights bracketed placeholders in example box with high contrast badge", () => {
@@ -122,6 +195,50 @@ describe("BlogBlockRenderer", () => {
     expect(html).toContain("nossos serviços");
   });
 
+  it("renders bold with internal asterisk, bold links, and humanizes path-as-label links", () => {
+    const html = renderToStaticMarkup(
+      <div>
+        {renderInlineContent(
+          "Selecione **PDF (*.pdf)**, confira **[nosso guia](/blog/curriculo-simples)**, simule em [/ferramentas/calculadora-rescisao-clt](/ferramentas/calculadora-rescisao-clt), veja [/indicadores/salario-minimo](/indicadores/salario-minimo) e leia [/blog/curriculo-com-ia](/blog/curriculo-com-ia)."
+        )}
+      </div>
+    );
+
+    expect(html).toContain("<strong");
+    expect(html).toContain("PDF (*.pdf)");
+    expect(html).not.toContain("**PDF");
+    expect(html).toContain("nosso guia");
+    expect(html).toContain("Calculadora de Rescisão Trabalhista CLT");
+    expect(html).not.toContain(">/ferramentas/calculadora-rescisao-clt<");
+    expect(html).toContain("Salário Mínimo");
+    expect(html).not.toContain(">/indicadores/salario-minimo<");
+    expect(html).not.toContain(">/blog/curriculo-com-ia<");
+  });
+
+  it("renders inline bold formatting inside comparison_table first column and table headers", () => {
+    const blocks: EditorialBlock[] = [
+      {
+        type: "comparison_table",
+        rows: [
+          { label: "**Dúvida no holerite**", recommended: "Guardar foto legível", avoid: "Discutir no grupo" },
+        ],
+      },
+      {
+        type: "table",
+        headers: ["**Referência**", "Valor"],
+        rows: [["**Salário mínimo**", "R$ 1.744,00"]],
+      },
+    ];
+
+    const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
+    expect(html).not.toContain("**Dúvida no holerite**");
+    expect(html).toContain("Dúvida no holerite");
+    expect(html).not.toContain("**Referência**");
+    expect(html).toContain("Referência");
+    expect(html).not.toContain("**Salário mínimo**");
+    expect(html).toContain("Salário mínimo");
+  });
+
   it("renders image block with lazy loading, alt text and caption", () => {
     const blocks: EditorialBlock[] = [
       {
@@ -143,51 +260,7 @@ describe("BlogBlockRenderer", () => {
     expect(html).toContain("Figura 1: Fluxo de triagem algorítmica de currículos.");
   });
 
-  it("calculates lead capture insertion index around 35% of scroll / after second H2", () => {
-    const blocks: EditorialBlock[] = [
-      { type: "heading", level: 2, text: "H2 #1", id: "h2-1" },
-      { type: "paragraph", content: "Parágrafo 1" },
-      { type: "paragraph", content: "Parágrafo 2" },
-      { type: "heading", level: 2, text: "H2 #2", id: "h2-2" },
-      { type: "paragraph", content: "Parágrafo 3" },
-      { type: "paragraph", content: "Parágrafo 4" },
-      { type: "heading", level: 2, text: "H2 #3", id: "h2-3" },
-      { type: "paragraph", content: "Parágrafo 5" },
-      { type: "paragraph", content: "Parágrafo 6" },
-      { type: "heading", level: 2, text: "H2 #4", id: "h2-4" },
-    ];
-
-    const idx = findLeadCaptureInsertionIndex(blocks);
-    // 35% de 10 blocos é 3. O segundo H2 está no índice 3. Como 3 >= 3, retorna 3 (antes do H2 #2)
-    expect(idx).toBe(3);
-  });
-
-  it("injects leadCaptureSlot into the reading flow at the calculated 35% index", () => {
-    const blocks: EditorialBlock[] = [
-      { type: "heading", level: 2, text: "Seção Inicial", id: "sec-1" },
-      { type: "paragraph", content: "Introdução ao artigo." },
-      { type: "paragraph", content: "Mais detalhes operacionais." },
-      { type: "heading", level: 2, text: "Segunda Seção", id: "sec-2" },
-      { type: "paragraph", content: "Texto intermediário." },
-      { type: "heading", level: 2, text: "Terceira Seção", id: "sec-3" },
-      { type: "paragraph", content: "Conclusão e encerramento." },
-    ];
-
-    const slot = <div id="lead-slot-test">Card de Captura no Miolo</div>;
-    const html = renderToStaticMarkup(
-      <BlogBlockRenderer blocks={blocks} leadCaptureSlot={slot} />
-    );
-
-    expect(html).toContain('id="lead-slot-test"');
-    expect(html).toContain("Card de Captura no Miolo");
-    expect(html).toContain("not-prose");
-    // O card deve aparecer antes da terceira seção
-    expect(html.indexOf("Card de Captura no Miolo")).toBeLessThan(
-      html.indexOf("Terceira Seção")
-    );
-  });
-
-  it("calculates ad insertion index around 60% of blocks maintaining safe gap from lead index", () => {
+  it("inserts the ad before the first heading at or beyond 60% of the article", () => {
     const blocks: EditorialBlock[] = [
       { type: "heading", level: 2, text: "H2 #1", id: "h2-1" },
       { type: "paragraph", content: "Parágrafo 1" },
@@ -203,15 +276,10 @@ describe("BlogBlockRenderer", () => {
       { type: "paragraph", content: "Parágrafo 8" },
     ];
 
-    const leadIdx = findLeadCaptureInsertionIndex(blocks);
-    const adIdx = findAdInsertionIndex(blocks, leadIdx);
-
-    // 12 blocos: 60% é 7.2. Safe min index com leadIdx=3 + 3 = 6. O próximo H2 após índice 7 é o H2 #4 no índice 9.
-    expect(adIdx).toBeGreaterThanOrEqual(leadIdx + 3);
-    expect(adIdx).toBe(9);
+    expect(findAdInsertionIndex(blocks)).toBe(9);
   });
 
-  it("injects adSlot in the reading flow separated from leadCaptureSlot", () => {
+  it("renders the article ad between the expected sections", () => {
     const blocks: EditorialBlock[] = [
       { type: "heading", level: 2, text: "Introdução", id: "h2-1" },
       { type: "paragraph", content: "P1" },
@@ -227,25 +295,13 @@ describe("BlogBlockRenderer", () => {
       { type: "paragraph", content: "P8" },
     ];
 
-    const leadSlot = <div id="lead-test">Card Lead</div>;
-    const adSlot = <div id="ad-test">Anúncio In-Article</div>;
-
     const html = renderToStaticMarkup(
-      <BlogBlockRenderer
-        blocks={blocks}
-        leadCaptureSlot={leadSlot}
-        adSlot={adSlot}
-      />
+      <BlogBlockRenderer blocks={blocks} adSlot={<div id="ad-test">Anúncio In-Article</div>} />
     );
 
-    expect(html).toContain('id="lead-test"');
-    expect(html).toContain('id="ad-test"');
-
-    const leadPos = html.indexOf('id="lead-test"');
-    const adPos = html.indexOf('id="ad-test"');
-
-    // O anúncio in-article deve vir significativamente depois do card de lead
-    expect(leadPos).toBeLessThan(adPos);
+    const adPosition = html.indexOf('id="ad-test"');
+    expect(adPosition).toBeGreaterThan(html.indexOf('id="h2-3"'));
+    expect(adPosition).toBeLessThan(html.indexOf('id="h2-4"'));
   });
 
   it("calculates video insertion index right after the first H2 section (before the second H2)", () => {
@@ -262,7 +318,7 @@ describe("BlogBlockRenderer", () => {
     expect(videoIdx).toBe(4); // exatamente antes do segundo H2 (índice 4)
   });
 
-  it("injects videoSlot right after the first section (Resposta direta) and spaces leadCaptureSlot after it", () => {
+  it("keeps the player and ad in the reading flow", () => {
     const blocks: EditorialBlock[] = [
       { type: "heading", level: 2, text: "Resposta direta: como fazer", id: "h2-1" },
       { type: "paragraph", content: "Resposta rápida 1" },
@@ -277,30 +333,33 @@ describe("BlogBlockRenderer", () => {
       { type: "paragraph", content: "P7" },
     ];
 
-    const videoSlot = <div id="video-test">Applin Lê Player Facade</div>;
-    const leadSlot = <div id="lead-test">Card Lead</div>;
-
     const html = renderToStaticMarkup(
       <BlogBlockRenderer
         blocks={blocks}
-        videoSlot={videoSlot}
-        leadCaptureSlot={leadSlot}
+        videoSlot={<div id="video-test">Applin Lê</div>}
+        adSlot={<div id="ad-test">Anúncio In-Article</div>}
       />
     );
 
-    expect(html).toContain('id="video-test"');
-    expect(html).toContain('id="lead-test"');
-
-    const respPos = html.indexOf("Resposta direta: como fazer");
-    const videoPos = html.indexOf('id="video-test"');
-    const sec2Pos = html.indexOf("Segunda Seção de Aprofundamento");
-    const leadPos = html.indexOf('id="lead-test"');
-
-    // 1. Resposta direta vem primeiro
-    expect(respPos).toBeLessThan(videoPos);
-    // 2. Vídeo entra exatamente antes da Segunda Seção
-    expect(videoPos).toBeLessThan(sec2Pos);
-    // 3. LeadCaptureCard entra bem depois do vídeo
-    expect(sec2Pos).toBeLessThan(leadPos);
+    const videoPosition = html.indexOf('id="video-test"');
+    expect(videoPosition).toBeGreaterThan(html.indexOf('id="h2-1"'));
+    expect(videoPosition).toBeLessThan(html.indexOf('id="h2-2"'));
+    expect(html.indexOf('id="ad-test"')).toBeGreaterThan(videoPosition);
   });
+  it("renders a short article with the player at the end and without an ad or an email form", () => {
+    const blocks: EditorialBlock[] = [{ type: "paragraph", content: "Artigo curto." }];
+    const html = renderToStaticMarkup(
+      <BlogBlockRenderer
+        blocks={blocks}
+        videoSlot={<div id="video-test">Applin Lê</div>}
+        adSlot={<div id="ad-test">Anúncio In-Article</div>}
+      />
+    );
+
+    expect(html).toContain("Artigo curto.");
+    expect(html.indexOf('id="video-test"')).toBeGreaterThan(html.indexOf("Artigo curto."));
+    expect(html).not.toContain('id="ad-test"');
+    expect(html).not.toContain("<form");
+  });
+
 });

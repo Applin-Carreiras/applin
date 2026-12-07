@@ -3,8 +3,6 @@
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import type { EditorialVideoItem } from "@/lib/editorial/videos";
-import VideoPlaylistSection from "./VideoPlaylistSection";
-import VideoPlaylistLightboxModal from "./VideoPlaylistLightboxModal";
 import ShortsCarouselSection from "./ShortsCarouselSection";
 import ShortsLightboxModal from "./ShortsLightboxModal";
 
@@ -14,35 +12,20 @@ interface VideosHubClientProps {
 
 export default function VideosHubClient({ videos }: VideosHubClientProps) {
   const [searchTerm, setSearchTerm] = useState("");
-  const [activeLongVideoId, setActiveLongVideoId] = useState<string | null>(
-    null,
-  );
   const [activeShortIndex, setActiveShortIndex] = useState<number | null>(null);
 
   const filteredVideos = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
-    if (!term) return videos;
-    return videos.filter(
+    const onlyShorts = videos.filter((v) => v.isShort);
+    if (!term) return onlyShorts;
+    return onlyShorts.filter(
       (video) =>
         video.title.toLowerCase().includes(term) ||
         video.description.toLowerCase().includes(term),
     );
   }, [videos, searchTerm]);
 
-  const longVideos = useMemo(
-    () => filteredVideos.filter((v) => !v.isShort),
-    [filteredVideos],
-  );
-  const shorts = useMemo(
-    () => filteredVideos.filter((v) => v.isShort),
-    [filteredVideos],
-  );
-
-  const handleOpenLongVideo = (video: EditorialVideoItem) => {
-    setActiveLongVideoId(video.youtubeId);
-  };
-
-  if (videos.length === 0) {
+  if (videos.filter((v) => v.isShort).length === 0) {
     return (
       <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-2xs">
         <h2 className="font-serif text-2xl font-bold text-slate-900">
@@ -76,27 +59,13 @@ export default function VideosHubClient({ videos }: VideosHubClientProps) {
 
       {/* ─── Carrossel de Shorts (9:16) ─── */}
       <ShortsCarouselSection
-        shorts={shorts}
+        shorts={filteredVideos}
         onOpenShort={(index) => setActiveShortIndex(index)}
-      />
-
-      {/* ─── Grade de Vídeos Longos (16:9) ─── */}
-      <VideoPlaylistSection
-        videos={longVideos}
-        onOpenVideo={handleOpenLongVideo}
-      />
-
-      {/* ─── Modal Fullscreen de Vídeo Longo + Outros Vídeos ao Lado ─── */}
-      <VideoPlaylistLightboxModal
-        videos={longVideos}
-        activeVideoId={activeLongVideoId}
-        onClose={() => setActiveLongVideoId(null)}
-        onSelectVideo={(id) => setActiveLongVideoId(id)}
       />
 
       {/* ─── Modal Fullscreen Estilo Stories para Shorts ─── */}
       <ShortsLightboxModal
-        shorts={shorts}
+        shorts={filteredVideos}
         activeIndex={activeShortIndex}
         onClose={() => setActiveShortIndex(null)}
         onChangeIndex={(idx) => setActiveShortIndex(idx)}

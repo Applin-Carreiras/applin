@@ -64,9 +64,9 @@ export default function PodcastHubClient({
         />
       </div>
 
-      {/* ─── Lista Editorial em 1 Coluna (Estilo G1 Podcasts) ─── */}
+      {/* ─── Lista Editorial Minimalista em 1 Coluna (Estilo G1 Podcasts) ─── */}
       {visibleEpisodes.length > 0 && (
-        <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-2xs">
+        <div className="divide-y divide-zinc-200">
           {visibleEpisodes.map((ep) => {
             const isCurrentPlaying = globalPodcast?.isPlaying && ep.slug === globalPodcast.activeEpisode?.slug;
             const guideHref = `/blog/${ep.slug}`;
@@ -77,8 +77,8 @@ export default function PodcastHubClient({
               <article
                 key={ep.slug}
                 id={ep.slug}
-                className={`group flex flex-col items-start gap-4 p-4 transition-colors first:rounded-t-2xl last:rounded-b-2xl sm:flex-row sm:gap-6 sm:p-6 ${
-                  isCurrentPlaying ? "bg-red-50 ring-1 ring-inset ring-[#BA2221]/35" : "hover:bg-slate-50/70"
+                className={`group flex flex-col items-start gap-4 py-6 first:pt-2 transition-colors sm:flex-row sm:gap-6 ${
+                  isCurrentPlaying ? "bg-red-50/60 -mx-3 px-3 rounded-xl" : ""
                 }`}
               >
                 <Link
@@ -128,21 +128,21 @@ export default function PodcastHubClient({
                     </p>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-4">
+                  <div className="mt-3 flex flex-wrap items-center gap-4">
                     {ep.audioUrl && (
                       <button
                         type="button"
                         onClick={() => globalPodcast?.playEpisode(ep)}
-                        className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] ${
+                        className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] ${
                           isCurrentPlaying
                             ? "bg-[#BA2221] text-white hover:bg-[#9d1a19]"
-                            : "bg-[#0A2540] text-white hover:bg-[#0f3459]"
+                            : "bg-zinc-100 text-[#0A2540] hover:bg-zinc-200"
                         }`}
                       >
                         {isCurrentPlaying ? (
-                          <Pause className="size-4 fill-current" aria-hidden="true" />
+                          <Pause className="size-3.5 fill-current" aria-hidden="true" />
                         ) : (
-                          <Play className="size-4 fill-current" aria-hidden="true" />
+                          <Play className="size-3.5 fill-current" aria-hidden="true" />
                         )}
                         {isCurrentPlaying ? "Pausar episódio" : "Ouvir episódio"}
                       </button>
@@ -150,7 +150,7 @@ export default function PodcastHubClient({
 
                     <Link
                       href={guideHref}
-                      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-[#BA2221] hover:underline transition-colors"
+                      className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-zinc-600 hover:text-[#BA2221] hover:underline transition-colors"
                     >
                       <span>Ler guia completo</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />

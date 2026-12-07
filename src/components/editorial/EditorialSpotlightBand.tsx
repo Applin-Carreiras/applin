@@ -4,6 +4,7 @@ import type { BlogRegistryPost } from "@/lib/editorial/registry";
 import { getBlogPostUrl } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 import { getPostKicker } from "@/lib/editorial/taxonomy";
+import { formatEditorialDate } from "@/lib/editorial/formatDate";
 
 interface EditorialSpotlightBandProps {
   title?: string;
@@ -26,6 +27,8 @@ export default function EditorialSpotlightBand({
     const href = getBlogPostUrl(article);
     const cover = article.media?.coverHorizontal || article.media?.coverSquare;
     const alt = article.media?.coverAlt || article.title;
+    const dateIso = article.updatedAt || article.publishedAt;
+    const formattedDate = formatEditorialDate(dateIso, "short");
 
     return (
       <article
@@ -50,9 +53,17 @@ export default function EditorialSpotlightBand({
               />
             </div>
           )}
-          <span className="mt-3 block text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-            {getPostKicker(article) || "Mercado & Dados"}
-          </span>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+            <span>{getPostKicker(article) || "Mercado & Dados"}</span>
+            {formattedDate && (
+              <>
+                <span aria-hidden="true">·</span>
+                <time dateTime={dateIso} className="font-semibold normal-case tracking-normal">
+                  {formattedDate}
+                </time>
+              </>
+            )}
+          </div>
           <h3
             className={`mt-1 font-serif font-bold text-[#0A2540] dark:text-white group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug ${
               isLead ? "text-xl sm:text-2xl" : "text-base sm:text-[17px]"

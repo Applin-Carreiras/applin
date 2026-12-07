@@ -143,7 +143,7 @@ export function ToolFaqAccordion({ toolSlug }: { toolSlug: string }) {
 
       <div className="divide-y divide-slate-100">
         {faqData.items.map((item, index) => (
-          <details key={index} className="group py-4 first:pt-0 last:pb-0" open={index === 0}>
+          <details key={index} className="group py-3 first:pt-0 last:pb-0" open={index === 0}>
             <summary className="flex cursor-pointer items-center justify-between text-base sm:text-lg font-semibold text-slate-900 hover:text-blue-900 transition-colors list-none [&::-webkit-details-marker]:hidden">
               <span className="pr-4 leading-snug">{item.question}</span>
               <ChevronDown className="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform duration-200 flex-shrink-0" />

@@ -39,6 +39,7 @@ export default function BlogShareBar({
   title,
   locale,
   postSlug,
+  compact = false,
   className = "",
 }: BlogShareBarProps) {
   const [copied, setCopied] = useState(false);
@@ -131,49 +132,49 @@ export default function BlogShareBar({
       className={`w-full ${className}`}
     >
       <div className={`grid gap-2 sm:gap-3 ${postSlug ? "grid-cols-4" : "grid-cols-3"}`}>
-        {/* Botão Facebook — Padrão G1 com ícone oficial azul */}
+        {/* Botão Facebook */}
         <button
           type="button"
           onClick={handleShareFacebook}
-          className="inline-flex min-h-[48px] sm:min-h-[50px] w-full items-center justify-center rounded-xl sm:rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-100/90 hover:bg-zinc-200/80 dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-blue-600 dark:text-blue-400 transition-colors shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer active:scale-[0.99]"
+          className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl"} w-full items-center justify-center border border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-blue-600 dark:text-blue-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer active:scale-[0.99]`}
           aria-label="Compartilhar no Facebook"
           title="Compartilhar no Facebook"
         >
-          <FacebookIcon className="h-5 w-5 sm:h-6 sm:w-6 text-[#1877F2]" />
+          <FacebookIcon className={`${compact ? "h-4 w-4" : "h-5 w-5 sm:h-6 sm:w-6"} text-[#1877F2]`} />
         </button>
 
-        {/* Botão WhatsApp — Padrão G1 com ícone real do WhatsApp verde */}
+        {/* Botão WhatsApp */}
         <button
           type="button"
           onClick={handleShareWhatsApp}
-          className="inline-flex min-h-[48px] sm:min-h-[50px] w-full items-center justify-center rounded-xl sm:rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-100/90 hover:bg-zinc-200/80 dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-emerald-600 dark:text-emerald-400 transition-colors shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 cursor-pointer active:scale-[0.99]"
+          className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl"} w-full items-center justify-center border border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-emerald-600 dark:text-emerald-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 cursor-pointer active:scale-[0.99]`}
           aria-label="Compartilhar no WhatsApp"
           title="Compartilhar no WhatsApp"
         >
-          <WhatsAppIcon className="h-5 w-5 sm:h-6 sm:w-6 text-[#25D366]" />
+          <WhatsAppIcon className={`${compact ? "h-4 w-4" : "h-5 w-5 sm:h-6 sm:w-6"} text-[#25D366]`} />
         </button>
 
         {/* Botão Geral / Mais Opções — Aciona Web Share nativa ou copia link */}
         <button
           type="button"
           onClick={handleShareGeneral}
-          className={`inline-flex min-h-[48px] sm:min-h-[50px] w-full items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl border transition-colors shadow-2xs focus:outline-none focus-visible:ring-2 cursor-pointer active:scale-[0.99] ${
+          className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl"} w-full items-center justify-center gap-1.5 border transition-colors focus:outline-none focus-visible:ring-2 cursor-pointer active:scale-[0.99] ${
             copied
               ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 focus-visible:ring-emerald-600"
-              : "border-zinc-200/90 dark:border-zinc-800 bg-zinc-100/90 hover:bg-zinc-200/80 dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100"
+              : "border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100"
           }`}
           aria-label={copied ? labels.copied : "Mais opções de compartilhamento"}
           title={copied ? labels.copied : "Compartilhar link"}
         >
           {copied ? (
             <>
-              <Check className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-700 dark:text-emerald-400" />
+              <Check className={`${compact ? "h-4 w-4" : "h-5 w-5 sm:h-6 sm:w-6"} text-emerald-700 dark:text-emerald-400`} />
               <span className="text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 hidden sm:inline">
                 {labels.copied}
               </span>
             </>
           ) : (
-            <Share2 className="h-5 w-5 sm:h-6 sm:w-6 text-zinc-700 dark:text-zinc-200" strokeWidth={2.2} />
+            <Share2 className={`${compact ? "h-4 w-4" : "h-5 w-5 sm:h-6 sm:w-6"} text-zinc-700 dark:text-zinc-200`} strokeWidth={2.2} />
           )}
         </button>
 
@@ -195,22 +196,22 @@ export default function BlogShareBar({
                 ? "Guia salvo nos favoritos"
                 : "Salvar guia para ler depois"
             }
-            className={`inline-flex min-h-[48px] sm:min-h-[50px] w-full items-center justify-center gap-1.5 rounded-xl sm:rounded-2xl border transition-colors shadow-2xs focus:outline-none focus-visible:ring-2 cursor-pointer active:scale-[0.99] ${
+            className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl"} w-full items-center justify-center gap-1.5 border transition-colors focus:outline-none focus-visible:ring-2 cursor-pointer active:scale-[0.99] ${
               isSaved
                 ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 focus-visible:ring-emerald-600"
-                : "border-zinc-200/90 dark:border-zinc-800 bg-zinc-100/90 hover:bg-zinc-200/80 dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100"
+                : "border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100"
             }`}
           >
             {isSaved ? (
               <>
-                <BookmarkCheck className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-700 dark:text-emerald-400" />
+                <BookmarkCheck className={`${compact ? "h-4 w-4" : "h-5 w-5 sm:h-6 sm:w-6"} text-emerald-700 dark:text-emerald-400`} />
                 <span className="text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 hidden sm:inline">
                   Salvo
                 </span>
               </>
             ) : (
               <>
-                <Bookmark className="h-5 w-5 sm:h-6 sm:w-6 text-zinc-700 dark:text-zinc-200" strokeWidth={2.2} />
+                <Bookmark className={`${compact ? "h-4 w-4" : "h-5 w-5 sm:h-6 sm:w-6"} text-zinc-700 dark:text-zinc-200`} strokeWidth={2.2} />
                 <span className="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-200 hidden sm:inline">
                   Salvar
                 </span>

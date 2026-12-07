@@ -8,6 +8,7 @@ import {
 } from "./webStories.ts";
 import { resolveWikidataEntity } from "../seo/wikidataTaxonomy";
 import { getBlogAuthorUrl } from "../seo/blog";
+import { formatEditorialDate } from "./formatDate";
 
 function escapeHtml(raw: string): string {
   return raw
@@ -167,6 +168,11 @@ export function renderAmpStoryHtml(story: WebStoryRecord): string {
     ),
   );
   const aboutEntities = buildStoryAboutEntities(story.category, story.tags);
+  const storyDateIso = story.publishedAt || story.updatedAt;
+  const formattedStoryDate = formatEditorialDate(storyDateIso, "long");
+  const slideMetaText = formattedStoryDate
+    ? `Por ${authorName} · ${formattedStoryDate}`
+    : `Por ${authorName}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -250,7 +256,7 @@ export function renderAmpStoryHtml(story: WebStoryRecord): string {
               ? `<p class="applin-text" animate-in="fade-in" animate-in-duration="0.35s">${escapeHtml(slide.text)}</p>`
               : ""
           }
-          ${index === 0 ? `<p class="applin-meta">Por ${escapeHtml(story.authorName || "Applin Editorial")}</p>` : ""}
+          ${index === 0 ? `<p class="applin-meta">${escapeHtml(slideMetaText)}</p>` : ""}
         </amp-story-grid-layer>
         ${
           isLast

@@ -4,7 +4,6 @@ import type { BlogCommercialTarget, BlogLocale, BlogPost, BlogPostSlug } from "@
 import { BLOG_LOCALE_HUB_LABELS, getBlogPostUrl, getRecommendedBlogPosts, getRelatedBlogPosts } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 import LoadMoreArticleList from "@/components/editorial/LoadMoreArticleList";
-import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 type RelatedBlogPostsProps =
   | {
@@ -54,7 +53,7 @@ export default function RelatedBlogPosts(props: RelatedBlogPostsProps) {
             href={getBlogPostUrl(post)}
             tabIndex={-1}
             aria-hidden="true"
-            className="group/thumb relative shrink-0 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 w-24 sm:w-36 md:w-40 aspect-[16/10] bg-zinc-100 dark:bg-zinc-800 shadow-2xs"
+            className="group/thumb relative aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-lg bg-article-utility sm:w-36 md:w-40"
           >
             <Image
               src={coverImage}
@@ -71,22 +70,10 @@ export default function RelatedBlogPosts(props: RelatedBlogPostsProps) {
         )}
 
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
-            <span>{getPostKicker(post)}</span>
-            {post.readingTime && (
-              <>
-                <span aria-hidden="true" className="text-zinc-400">·</span>
-                <span className="text-zinc-500 dark:text-zinc-400 normal-case tracking-normal">
-                  {post.readingTime} de leitura
-                </span>
-              </>
-            )}
-          </div>
-
           <h3 className="text-base sm:text-lg font-bold leading-snug text-zinc-900 dark:text-zinc-100">
             <Link
               href={getBlogPostUrl(post)}
-              className="hover:underline hover:text-emerald-800 dark:hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100 transition-colors"
+              className="hover:underline hover:text-[#0C2340] dark:hover:text-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100 transition-colors"
             >
               {post.title}
             </Link>
@@ -97,7 +84,7 @@ export default function RelatedBlogPosts(props: RelatedBlogPostsProps) {
   });
 
   return (
-    <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8" aria-labelledby="related-blog-posts-title">
+    <section className="border-t border-article-divider pt-8" aria-labelledby="related-blog-posts-title">
       <div className="mb-4 space-y-1">
         <h2 id="related-blog-posts-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
           {resolvedHeading}
@@ -112,7 +99,7 @@ export default function RelatedBlogPosts(props: RelatedBlogPostsProps) {
         initialVisible={initialVisible}
         pageSize={pageSize}
         listTag="div"
-        listClassName="divide-y divide-zinc-200 dark:divide-zinc-800"
+        listClassName="divide-y divide-[#E2E8F0] dark:divide-article-divider"
       />
     </section>
   );
