@@ -239,41 +239,41 @@ export function BlogComparisonTable({ rows }: BlogComparisonTableProps) {
   if (!rows || rows.length === 0) return null;
 
   return (
-    <div className="my-8 overflow-hidden rounded-lg border border-article-divider bg-article-utility">
+    <div className="not-prose my-8">
       <div className="hidden sm:block overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm md:text-base leading-relaxed">
-          <thead className="bg-zinc-900 text-white dark:bg-zinc-800">
-            <tr className="divide-x divide-zinc-700 dark:divide-zinc-700">
-              <th scope="col" className="w-[28%] py-3.5 pl-5 pr-4 font-bold text-white tracking-wide">
+        <table className="w-full border-collapse border border-[#CBD5E1] bg-[#FFFFFF] text-left text-sm md:text-base leading-relaxed dark:border-zinc-700 dark:bg-zinc-950">
+          <thead className="bg-[#F8FAFC] text-[#0C2340] dark:bg-zinc-900 dark:text-zinc-100">
+            <tr className="border-b-2 border-[#0C2340] dark:border-zinc-600">
+              <th scope="col" className="w-[28%] border border-[#CBD5E1] py-3 px-3.5 font-bold tracking-wide dark:border-zinc-700">
                 Critério
               </th>
-              <th scope="col" className="w-[36%] py-3.5 px-4 font-bold text-white tracking-wide">
+              <th scope="col" className="w-[36%] border border-[#CBD5E1] py-3 px-3.5 font-bold tracking-wide dark:border-zinc-700">
                 <span className="inline-flex items-center gap-1.5">
-                  <span aria-hidden="true" className="text-emerald-400 font-bold">✓</span>
+                  <span aria-hidden="true" className="text-emerald-700 dark:text-emerald-400 font-bold">✓</span>
                   <span>Recomendado</span>
                 </span>
               </th>
-              <th scope="col" className="w-[36%] py-3.5 pl-4 pr-5 font-bold text-white tracking-wide">
+              <th scope="col" className="w-[36%] border border-[#CBD5E1] py-3 px-3.5 font-bold tracking-wide dark:border-zinc-700">
                 <span className="inline-flex items-center gap-1.5">
-                  <span aria-hidden="true" className="text-rose-400 font-bold">✕</span>
+                  <span aria-hidden="true" className="text-[#C92A2A] dark:text-rose-400 font-bold">✕</span>
                   <span>Evitar</span>
                 </span>
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-article-divider text-zinc-900 dark:text-zinc-100">
+          <tbody className="text-zinc-900 dark:text-zinc-100">
             {rows.map((row, idx) => (
               <tr
                 key={row.keyText || (typeof row.label === "string" ? row.label : idx)}
-                className="align-top divide-x divide-article-divider"
+                className="align-top"
               >
-                <td className="py-4 pl-5 pr-4 font-bold text-zinc-900 dark:text-zinc-100">
+                <td className="border border-[#E2E8F0] py-3 px-3.5 font-bold text-zinc-900 dark:border-zinc-800 dark:text-zinc-100">
                   {row.label}
                 </td>
-                <td className="py-4 px-4 text-emerald-950 dark:text-emerald-200">
+                <td className="border border-[#E2E8F0] py-3 px-3.5 text-zinc-900 dark:border-zinc-800 dark:text-emerald-200">
                   {row.recommended}
                 </td>
-                <td className="py-4 pl-4 pr-5 text-rose-950 dark:text-rose-200">
+                <td className="border border-[#E2E8F0] py-3 px-3.5 text-zinc-900 dark:border-zinc-800 dark:text-rose-200">
                   {row.avoid}
                 </td>
               </tr>
@@ -282,7 +282,7 @@ export function BlogComparisonTable({ rows }: BlogComparisonTableProps) {
         </table>
       </div>
 
-      <div className="divide-y divide-article-divider sm:hidden">
+      <div className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] bg-[#FFFFFF] dark:divide-article-divider dark:border-article-divider dark:bg-zinc-950 sm:hidden">
         {rows.map((row, idx) => (
           <article
             key={row.keyText || (typeof row.label === "string" ? row.label : idx)}
