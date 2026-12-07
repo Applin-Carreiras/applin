@@ -55,6 +55,14 @@ export default function HomeEditorialHero({
 
   return (
     <section aria-label="Destaques editoriais de capa" className="mb-10 sm:mb-12">
+      <div className="mb-4 sm:mb-5 border-b border-zinc-200 dark:border-zinc-800 pb-2.5 flex flex-wrap items-baseline justify-between gap-2">
+        <h1 className="font-serif text-lg sm:text-xl font-bold tracking-tight text-[#0A2540] dark:text-white">
+          Currículo e emprego: guias práticos para conseguir trabalho
+        </h1>
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#BA2221]">
+          Applin Carreiras
+        </span>
+      </div>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* COLUNA 1 (6 cols): MANCHETE PRINCIPAL COM TÍTULO SOBREPOSTO + 3 CHAMADAS EM LISTA */}
         <article className="lg:col-span-6 flex flex-col justify-between">
@@ -84,9 +92,9 @@ export default function HomeEditorialHero({
               <span className="inline-block rounded bg-[#BA2221] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white mb-2">
                 {getPostKicker(leadArticle) || "Destaque"}
               </span>
-              <h1 className="font-serif text-xl sm:text-2xl md:text-[28px] font-extrabold tracking-tight text-white leading-tight line-clamp-3">
+              <h2 className="font-serif text-xl sm:text-2xl md:text-[28px] font-extrabold tracking-tight text-white leading-tight line-clamp-3">
                 {leadArticle.title}
-              </h1>
+              </h2>
               {leadDate && (
                 <p className="mt-2 text-xs text-white/80 font-medium">
                   {leadDate}
