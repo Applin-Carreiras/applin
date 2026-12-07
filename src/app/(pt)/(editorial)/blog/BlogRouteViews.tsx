@@ -5,7 +5,6 @@ import BlogBlockRenderer from "@/components/blog/BlogBlockRenderer";
 import ApplinLePlayer from "@/components/blog/ApplinLePlayer";
 import { getLiveApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
 import { AdSenseInArticle } from "@/components/blog/AdSenseUnit";
-import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
 import { resolveArticleBySlug, fetchMostReadSlugs, fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { fetchPublishedWebStories, findWebStoryForPost } from "@/lib/editorial/webStoriesService";
@@ -144,6 +143,7 @@ export async function BlogArticleRoute({
     <BlogBlockRenderer
       blocks={resolved.blocks}
       posts={livePosts}
+      article={resolved.post}
       videoSlot={
         applinLePodcast ? (
           <ApplinLePlayer
@@ -151,16 +151,6 @@ export async function BlogArticleRoute({
             fallbackCoverUrl={resolved.post.media?.coverHorizontal}
           />
         ) : undefined
-      }
-      leadCaptureSlot={
-        isNewsPost ? undefined : (
-          <LeadCaptureCard
-            variant="resume_kit"
-            sourceSlug={slug}
-            sourceCategory={resolved.post.category}
-            layout="compact"
-          />
-        )
       }
       adSlot={<AdSenseInArticle />}
     />

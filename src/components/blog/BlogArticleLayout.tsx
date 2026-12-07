@@ -208,7 +208,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
   return (
     <div className="relative mx-auto flex w-full max-w-[1440px] justify-center gap-6 xl:gap-8 px-2 sm:px-4 lg:px-6 my-4 md:my-8">
-      <article className="blog-layout w-full max-w-[720px] min-w-0 px-4 sm:px-6 md:px-8 pb-10 pt-4 md:pb-16 md:pt-8">
+      <article className="blog-layout w-full max-w-[720px] min-w-0 bg-background px-4 sm:px-6 md:px-8 pb-10 pt-4 md:pb-16 md:pt-8">
         <EditorialSectionSync section={resolvedSection} />
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
       <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
@@ -266,7 +266,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           {webStory && (
             <a
               href={`/web-stories/${webStory.slug}`}
-              className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/70 px-4 py-2.5 text-sm transition-colors hover:border-[#0A2540] dark:hover:border-sky-400"
+              className="group flex min-h-[48px] items-center justify-between gap-3 border-t border-article-divider py-2.5 text-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <span className="inline-flex items-center gap-2 font-medium text-slate-800 dark:text-zinc-200">
                 <Layers className="h-4 w-4 text-[#BA2221] dark:text-red-400 shrink-0" aria-hidden="true" />
@@ -292,10 +292,10 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         {/* KeyTakeaways: Collapsible Highlights box (oculto em notícias para leitura enxuta) */}
         {!isNews && post.keyTakeaways && post.keyTakeaways.length > 0 && (
           <details
-            className="group rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 shadow-xs w-full transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
+            className="group w-full border-t border-article-divider"
             aria-labelledby="key-takeaways-title"
           >
-            <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-3.5 text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden rounded-xl focus-visible:outline-2 focus-visible:outline-emerald-600 focus-visible:outline-offset-2">
+            <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 sm:py-3.5 text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2">
               <h2
                 id="key-takeaways-title"
                 className="inline-flex items-center gap-2.5 font-bold text-base sm:text-lg text-zinc-900 dark:text-zinc-100"
@@ -309,7 +309,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                 aria-hidden="true"
               />
             </summary>
-            <div className="border-t border-zinc-200 dark:border-zinc-800 px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+            <div className="border-t border-article-divider pb-4 pt-3">
               <ul className="list-disc space-y-3 pl-5 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100">
                 {post.keyTakeaways.map((takeaway) => (
                   <li key={takeaway}>{renderInlineContent(takeaway, undefined, livePosts)}</li>
@@ -336,18 +336,18 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         </div>
 
         {post.faq && post.faq.length > 0 && (
-          <section className="not-prose space-y-3.5 border-t border-zinc-200 dark:border-zinc-800 pt-8 w-full" aria-labelledby="blog-faq-title">
+          <section className="not-prose space-y-3.5 border-t border-article-divider pt-8 w-full" aria-labelledby="blog-faq-title">
             <h2 id="blog-faq-title" className="font-sans text-lg sm:text-xl font-semibold text-zinc-900 dark:text-zinc-100">
               {labels.faq}
             </h2>
-            <div className="mt-3 space-y-2.5">
+            <div className="mt-3 divide-y divide-article-divider">
               {post.faq.map((item, idx) => (
                 <details
                   key={item.question}
                   open={idx === 0}
-                  className="group rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
+                  className="group"
                 >
-                  <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-zinc-900 dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden rounded-xl focus-visible:outline-2 focus-visible:outline-emerald-600 focus-visible:outline-offset-2">
+                  <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-zinc-900 dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2">
                     <h3 className="font-sans text-[15px] sm:text-base font-medium leading-snug text-zinc-900 dark:text-zinc-100">
                       {renderInlineContent(item.question, undefined, livePosts)}
                     </h3>
@@ -356,7 +356,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                       aria-hidden="true"
                     />
                   </summary>
-                  <div className="px-4 pb-3.5">
+                  <div className="pb-4">
                     <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
                       {renderInlineContent(item.answer, undefined, livePosts)}
                     </p>

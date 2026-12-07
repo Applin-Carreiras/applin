@@ -150,31 +150,30 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
       type: "news" as const,
       slug: "noticia-mercado-trabalho-2026" as BlogPostSlug,
     };
-    const ContentWithLead = () => (
+    const NewsContent = () => (
       <div>
         <p>Introdução do artigo</p>
-        <div id="lead-capture-miolo">LeadCaptureCard no Miolo</div>
+        <p>Detalhes da notícia</p>
       </div>
     );
     const html = renderToStaticMarkup(
-      <BlogArticleLayout post={newsPost} Content={ContentWithLead} />
+      <BlogArticleLayout post={newsPost} Content={NewsContent} />
     );
 
-    expect(html).toContain("LeadCaptureCard no Miolo");
-    expect(html.indexOf("LeadCaptureCard no Miolo")).toBeLessThan(
+    expect(html).toContain("Detalhes da notícia");
+    expect(html.indexOf("Detalhes da notícia")).toBeLessThan(
       html.indexOf('id="most-recent-heading"')
     );
     expect(html).toContain("Últimas notícias");
     expect(html).not.toContain("Nota de transparência editorial");
   });
 
-  it("does not render redundant LeadCaptureCard at the bottom of BlogArticleLayout", () => {
+  it("does not render the email capture form in the article layout", () => {
     const html = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
 
-    // O LeadCaptureCard não é mais injetado no rodapé abaixo dos comentários/relacionados
-    expect(html).not.toContain("Receba o Modelo de Currículo Profissional Padrão Harvard");
+    expect(html).not.toContain('type="email"');
   });
 
   it("renders contextual free tool callout and link to /ferramentas before RelatedBlogPosts", () => {

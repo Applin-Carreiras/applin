@@ -25,19 +25,19 @@ export default function ContextualArticleCallout(props: ContextualArticleCallout
     return (
       <aside
         aria-label="Leia também"
-        className="my-8 rounded-r-xl border-l-4 border-[#0A2540] bg-slate-50/80 px-5 py-4 sm:px-6 sm:py-5 transition-colors hover:bg-slate-100/80"
+        className="my-8 border-t border-article-divider pt-4"
       >
-        <p className="text-xs font-bold uppercase tracking-wider text-[#0A2540] mb-1">
+        <p className="mb-1 text-xs font-bold uppercase tracking-wider text-[#0A2540] dark:text-zinc-200">
           Leia também
         </p>
         <Link
           href={getBlogPostUrl(post)}
-          className="group block focus:outline-none"
+          className="group block min-h-[48px] focus-visible:outline-2 focus-visible:outline-offset-2"
         >
-          <p className="font-serif text-lg sm:text-xl font-bold text-slate-950 group-hover:text-[#0A2540] transition-colors leading-snug">
+          <p className="font-serif text-lg sm:text-xl font-bold text-slate-950 group-hover:underline leading-snug dark:text-zinc-50">
             {post.title}
           </p>
-          <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A2540] group-hover:underline">
+          <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A2540] group-hover:underline dark:text-zinc-200">
             <span>Ler guia completo</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
           </span>

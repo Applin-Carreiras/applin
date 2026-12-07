@@ -46,7 +46,7 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
   if (headings.length === 0) return null;
 
   const tocList = (
-    <ul className="mt-2 space-y-1.5 text-sm sm:text-base">
+    <ul className="divide-y divide-article-divider text-sm sm:text-base">
       {headings.map((item) => (
         <li
           key={item.id}
@@ -54,6 +54,7 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
         >
           <a
             href={`#${item.id}`}
+            aria-current={activeId === item.id ? "location" : undefined}
             onClick={(e) => {
               e.preventDefault();
               const el = document.getElementById(item.id);
@@ -65,10 +66,10 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
                 if (collapsible) setIsExpanded(false);
               }
             }}
-            className={`flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-sm sm:text-base leading-snug transition-colors ${
+            className={`flex min-h-[48px] items-center py-2.5 text-sm leading-snug hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-base ${
               activeId === item.id
-                ? "font-bold text-zinc-950 dark:text-zinc-50 bg-emerald-50/80 dark:bg-emerald-950/40 border-l-4 border-emerald-600 pl-2.5 shadow-2xs"
-                : "text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100/70 dark:hover:bg-zinc-800/60"
+                ? "font-bold text-zinc-950 dark:text-zinc-50"
+                : "text-zinc-800 dark:text-zinc-200"
             }`}
           >
             {item.text}
@@ -80,11 +81,11 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
 
   if (collapsible) {
     return (
-      <nav className="rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-900/50 shadow-xs" aria-label="Índice do artigo">
+      <nav className="border-t border-article-divider" aria-label="Índice do artigo">
         <button
           type="button"
           onClick={() => setIsExpanded((prev) => !prev)}
-          className="flex min-h-[48px] w-full items-center justify-between gap-2 px-4 py-3 text-base font-bold text-zinc-900 dark:text-zinc-100 transition-colors hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 focus-visible:outline-2 focus-visible:outline-emerald-600 focus-visible:outline-offset-2 rounded-xl cursor-pointer"
+          className="flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-2 py-3 text-base font-bold text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-zinc-100"
           aria-expanded={isExpanded}
         >
           <span className="flex items-center gap-2.5">
@@ -97,7 +98,7 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
           />
         </button>
         {isExpanded && (
-          <div className="border-t border-zinc-200 dark:border-zinc-800 px-4 py-3.5 max-h-[50vh] overflow-y-auto">
+          <div className="max-h-[50vh] overflow-y-auto border-t border-article-divider">
             {tocList}
           </div>
         )}
@@ -106,7 +107,7 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
   }
 
   return (
-    <nav className="border-t border-zinc-200 dark:border-zinc-800 pt-5" aria-label="Índice do artigo">
+    <nav className="border-t border-article-divider pt-5" aria-label="Índice do artigo">
       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
         <List className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
         <span>Neste artigo</span>

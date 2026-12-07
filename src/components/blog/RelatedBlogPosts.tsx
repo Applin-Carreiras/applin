@@ -54,7 +54,7 @@ export default function RelatedBlogPosts(props: RelatedBlogPostsProps) {
             href={getBlogPostUrl(post)}
             tabIndex={-1}
             aria-hidden="true"
-            className="group/thumb relative shrink-0 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 w-24 sm:w-36 md:w-40 aspect-[16/10] bg-zinc-100 dark:bg-zinc-800 shadow-2xs"
+            className="group/thumb relative aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-lg bg-article-utility sm:w-36 md:w-40"
           >
             <Image
               src={coverImage}
@@ -97,7 +97,7 @@ export default function RelatedBlogPosts(props: RelatedBlogPostsProps) {
   });
 
   return (
-    <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8" aria-labelledby="related-blog-posts-title">
+    <section className="border-t border-article-divider pt-8" aria-labelledby="related-blog-posts-title">
       <div className="mb-4 space-y-1">
         <h2 id="related-blog-posts-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
           {resolvedHeading}
@@ -112,7 +112,7 @@ export default function RelatedBlogPosts(props: RelatedBlogPostsProps) {
         initialVisible={initialVisible}
         pageSize={pageSize}
         listTag="div"
-        listClassName="divide-y divide-zinc-200 dark:divide-zinc-800"
+        listClassName="divide-y divide-article-divider"
       />
     </section>
   );
