@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const ADSENSE_SCRIPT_SRC =
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1617947243547979";
-const ADSENSE_IDLE_FALLBACK_MS = 3500;
+const ADSENSE_IDLE_FALLBACK_MS = 8000;
 const INTERACTION_EVENTS = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
 
 let adSenseActivated = false;
