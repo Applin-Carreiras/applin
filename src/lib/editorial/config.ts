@@ -35,7 +35,13 @@ export type BlogCluster =
   | "operacional-tecnico"
   | "profissionais-50-plus"
   | "experiencia-informal-autonomo"
-  | "retorno-mercado";
+  | "retorno-mercado"
+  | "direitos-clt-rescisao"
+  | "salario-beneficios-tabelas"
+  | "fgts-credito-trabalhador"
+  | "mei-regras-obrigacoes"
+  | "financas-autonomos"
+  | "mercado-dados-indicadores";
 export type BlogCommercialTarget = "/" | null;
 export type BlogTargetMarket = "BR";
 export type BlogEditorialSource = "internal" | "legacy";
