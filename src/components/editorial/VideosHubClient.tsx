@@ -1,10 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { Search } from "lucide-react";
 import type { EditorialVideoItem } from "@/lib/editorial/videos";
 import ShortsCarouselSection from "./ShortsCarouselSection";
-import ShortsLightboxModal from "./ShortsLightboxModal";
+
+const ShortsLightboxModal = dynamic(() => import("./ShortsLightboxModal"), {
+  ssr: false,
+});
 
 interface VideosHubClientProps {
   videos: readonly EditorialVideoItem[];
@@ -64,12 +68,14 @@ export default function VideosHubClient({ videos }: VideosHubClientProps) {
       />
 
       {/* ─── Modal Fullscreen Estilo Stories para Shorts ─── */}
-      <ShortsLightboxModal
-        shorts={filteredVideos}
-        activeIndex={activeShortIndex}
-        onClose={() => setActiveShortIndex(null)}
-        onChangeIndex={(idx) => setActiveShortIndex(idx)}
-      />
+      {activeShortIndex !== null && (
+        <ShortsLightboxModal
+          shorts={filteredVideos}
+          activeIndex={activeShortIndex}
+          onClose={() => setActiveShortIndex(null)}
+          onChangeIndex={(idx) => setActiveShortIndex(idx)}
+        />
+      )}
 
       {filteredVideos.length === 0 && (
         <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-12 text-center text-sm text-slate-500 shadow-2xs">

@@ -1,13 +1,15 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import dynamic from "next/dynamic";
 import { Check, Share2, Bookmark, BookmarkCheck } from "lucide-react";
 import type { BlogLocale } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS } from "@/lib/seo/blog";
 import { useIsArticleSaved, toggleSaveArticleSlug } from "@/lib/editorial/savedArticles";
 import { useCurrentUser } from "@/lib/auth/authStore";
-import AuthModal from "@/components/auth/AuthModal";
 import { showApplinToast } from "@/lib/ui/toast";
+
+const AuthModal = dynamic(() => import("@/components/auth/AuthModal"), { ssr: false });
 
 // Ícone Oficial do Facebook (Vetor com 'f' clássico)
 function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -227,12 +229,14 @@ export default function BlogShareBar({
       </div>
 
       {/* Modal de Autenticação / Cadastro para Salvar */}
-      <AuthModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
-        title="Crie sua conta para salvar guias"
-        description="Cadastre-se gratuitamente para salvar tutoriais de currículo, modelos para sistemas ATS e tabelas salariais em qualquer aparelho."
-      />
+      {isAuthModalOpen && (
+        <AuthModal
+          isOpen={isAuthModalOpen}
+          onClose={() => setIsAuthModalOpen(false)}
+          title="Crie sua conta para salvar guias"
+          description="Cadastre-se gratuitamente para salvar tutoriais de currículo, modelos para sistemas ATS e tabelas salariais em qualquer aparelho."
+        />
+      )}
     </div>
   );
 }
