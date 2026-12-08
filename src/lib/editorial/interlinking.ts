@@ -95,7 +95,9 @@ function resolveContextualTool(currentPost: BlogPost): EditorialTool | null {
 
   let targetSlug = "gerador-objetivo-curriculo";
 
-  if (/(salario|liquido|inss|irrf|holerite|contracheque|desconto|13|pis|pasep)/.test(haystack)) {
+  if (/(seguro-desemprego|seguro desemprego)/.test(haystack)) {
+    targetSlug = "calculadora-seguro-desemprego";
+  } else if (/(salario|liquido|inss|irrf|holerite|contracheque|desconto|13|pis|pasep)/.test(haystack)) {
     targetSlug = "calculadora-salario-liquido-clt";
   } else if (/(rescisao|demissao|aviso-previo|fgts|clt|trabalhista)/.test(haystack)) {
     targetSlug = "calculadora-rescisao-clt";

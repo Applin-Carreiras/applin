@@ -9,6 +9,55 @@ interface IllustrationProps {
   className?: string;
 }
 
+export function SeguroDesempregoIllustration({ className = "w-full h-36" }: IllustrationProps) {
+  return (
+    <div className={`flex items-center justify-center bg-[#ECFDF5] rounded-t-xl overflow-hidden relative ${className}`}>
+      <div className="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-teal-100/70 pointer-events-none" />
+      <div className="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-emerald-100/60 pointer-events-none" />
+
+      <svg
+        viewBox="0 0 160 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-28 w-auto relative z-10 drop-shadow-sm select-none"
+        aria-hidden="true"
+      >
+        {/* Cartão de parcelas */}
+        <rect x="26" y="22" width="84" height="76" rx="8" fill="#FFFFFF" stroke="#5EEAD4" strokeWidth="2.5" />
+        <rect x="26" y="22" width="84" height="18" rx="8" fill="#0F766E" />
+        <rect x="26" y="32" width="84" height="8" fill="#0F766E" />
+        <text x="68" y="34" fill="#FFFFFF" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">
+          PARCELAS 3x • 4x • 5x
+        </text>
+
+        {/* 5 barras representando parcelas */}
+        <rect x="36" y="50" width="54" height="7" rx="3.5" fill="#CCFBF1" />
+        <rect x="36" y="50" width="44" height="7" rx="3.5" fill="#14B8A6" />
+        <rect x="36" y="63" width="54" height="7" rx="3.5" fill="#CCFBF1" />
+        <rect x="36" y="63" width="38" height="7" rx="3.5" fill="#0D9488" />
+        <rect x="36" y="76" width="54" height="7" rx="3.5" fill="#CCFBF1" />
+        <rect x="36" y="76" width="50" height="7" rx="3.5" fill="#0F766E" />
+
+        {/* Escudo de proteção em primeiro plano */}
+        <path
+          d="M116 38L138 46V64C138 78.5 128.5 90.5 116 95C103.5 90.5 94 78.5 94 64V46L116 38Z"
+          fill="#0A2540"
+          stroke="#14B8A6"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M107 66L113 72L126 58"
+          stroke="#34D399"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
 export function RescisaoIllustration({ className = "w-full h-36" }: IllustrationProps) {
   return (
     <div className={`flex items-center justify-center bg-[#EBF5FF] rounded-t-xl overflow-hidden relative ${className}`}>

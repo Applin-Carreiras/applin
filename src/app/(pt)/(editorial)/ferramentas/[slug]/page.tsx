@@ -7,6 +7,7 @@ import StructuredData, { buildToolSchema } from "@/components/seo/StructuredData
 import { AdSenseDisplay, AdSenseMultiplex } from "@/components/blog/AdSenseUnit";
 import { EDITORIAL_TOOLS, getEditorialToolBySlug } from "@/lib/editorial/tools";
 import RescisaoCalculator from "@/components/editorial/tools/RescisaoCalculator";
+import SeguroDesempregoCalculator from "@/components/editorial/tools/SeguroDesempregoCalculator";
 import SalarioLiquidoCalculator from "@/components/editorial/tools/SalarioLiquidoCalculator";
 import WhatsAppMessageGenerator from "@/components/editorial/tools/WhatsAppMessageGenerator";
 import ObjetivoCurriculoGenerator from "@/components/editorial/tools/ObjetivoCurriculoGenerator";
@@ -14,6 +15,7 @@ import CurriculoAtsGenerator from "@/components/editorial/tools/curriculo-ats/Cu
 import ToolFaqAccordion from "@/components/editorial/tools/ToolFaqAccordion";
 import {
   RescisaoIllustration,
+  SeguroDesempregoIllustration,
   SalarioLiquidoIllustration,
   WhatsAppIllustration,
   ObjetivoIllustration,
@@ -81,6 +83,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
   const otherTools = EDITORIAL_TOOLS.filter((t) => t.slug !== tool.slug);
 
   const renderIllustration = (toolSlug: string) => {
+    if (toolSlug.includes("seguro-desemprego")) return <SeguroDesempregoIllustration className="w-full h-32" />;
     if (toolSlug.includes("salario-liquido")) return <SalarioLiquidoIllustration className="w-full h-32" />;
     if (toolSlug.includes("rescisao")) return <RescisaoIllustration className="w-full h-32" />;
     if (toolSlug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-32" />;
@@ -90,6 +93,14 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
   };
 
   const getCategoryTheme = (toolSlug: string) => {
+    if (toolSlug.includes("seguro-desemprego")) {
+      return {
+        label: "BENEFÍCIO CLT",
+        pill: "bg-teal-100 text-teal-800 border-teal-200",
+        action: "Simular parcelas",
+        actionColor: "text-teal-700 group-hover:text-teal-800",
+      };
+    }
     if (toolSlug.includes("salario-liquido")) {
       return {
         label: "FINANÇAS",
@@ -175,6 +186,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
           className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-xs"
         >
           {tool.slug === "calculadora-rescisao-clt" && <RescisaoCalculator />}
+          {tool.slug === "calculadora-seguro-desemprego" && <SeguroDesempregoCalculator />}
           {tool.slug === "calculadora-salario-liquido-clt" && <SalarioLiquidoCalculator />}
           {tool.slug === "gerador-mensagem-whatsapp" && <WhatsAppMessageGenerator />}
           {tool.slug === "gerador-objetivo-curriculo" && <ObjetivoCurriculoGenerator />}

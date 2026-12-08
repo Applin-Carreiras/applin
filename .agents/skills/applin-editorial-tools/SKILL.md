@@ -17,6 +17,7 @@ Definidas em `src/lib/editorial/tools.ts` (`EDITORIAL_TOOLS`):
 |---|---|---|---|
 | `gerador-curriculo-ats` | Gerador de Currículo ATS Grátis (PDF e Word) *(Destaque)* | `curriculo-ats` | `curriculo-para-servicos-gerais` |
 | `calculadora-rescisao-clt` | Calculadora de Rescisão Trabalhista CLT | `direitos-trabalhistas` | `guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt` |
+| `calculadora-seguro-desemprego` | Calculadora de Seguro-Desemprego Grátis | `direitos-trabalhistas` | `seguro-desemprego-2027-regras-valores-como-pedir` |
 | `calculadora-salario-liquido-clt` | Calculadora de Salário Líquido CLT | `direitos-trabalhistas` | `guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt` |
 | `gerador-mensagem-whatsapp` | Gerador de Mensagem de WhatsApp para Vagas | `comunicacao-whatsapp` | `como-enviar-curriculo-pelo-whatsapp` |
 | `gerador-objetivo-curriculo` | Gerador de Objetivo Profissional | `curriculo-ats` | `curriculo-para-servicos-gerais` |
