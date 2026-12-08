@@ -38,6 +38,7 @@ describe("getContextualLinks", () => {
       ...published[0],
       slug: "como-enviar-curriculo-pelo-whatsapp",
       title: "Como enviar currículo para recrutador no WhatsApp",
+      cluster: "processos-seletivos" as const,
       tags: ["whatsapp"],
     };
     const result = getContextualLinks(waPost, published);
