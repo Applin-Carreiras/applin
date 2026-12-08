@@ -15,6 +15,7 @@ import CurriculoAtsGenerator from "@/components/editorial/tools/curriculo-ats/Cu
 import ToolFaqAccordion from "@/components/editorial/tools/ToolFaqAccordion";
 import {
   RescisaoIllustration,
+  SeguroDesempregoIllustration,
   SalarioLiquidoIllustration,
   WhatsAppIllustration,
   ObjetivoIllustration,
@@ -82,6 +83,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
   const otherTools = EDITORIAL_TOOLS.filter((t) => t.slug !== tool.slug);
 
   const renderIllustration = (toolSlug: string) => {
+    if (toolSlug.includes("seguro-desemprego")) return <SeguroDesempregoIllustration className="w-full h-32" />;
     if (toolSlug.includes("salario-liquido")) return <SalarioLiquidoIllustration className="w-full h-32" />;
     if (toolSlug.includes("rescisao")) return <RescisaoIllustration className="w-full h-32" />;
     if (toolSlug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-32" />;
@@ -91,6 +93,14 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
   };
 
   const getCategoryTheme = (toolSlug: string) => {
+    if (toolSlug.includes("seguro-desemprego")) {
+      return {
+        label: "BENEFÍCIO CLT",
+        pill: "bg-teal-100 text-teal-800 border-teal-200",
+        action: "Simular parcelas",
+        actionColor: "text-teal-700 group-hover:text-teal-800",
+      };
+    }
     if (toolSlug.includes("salario-liquido")) {
       return {
         label: "FINANÇAS",

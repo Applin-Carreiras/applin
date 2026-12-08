@@ -6,6 +6,7 @@ import { Search, ChevronRight } from "lucide-react";
 import type { EditorialTool } from "@/lib/editorial/tools";
 import {
   RescisaoIllustration,
+  SeguroDesempregoIllustration,
   SalarioLiquidoIllustration,
   WhatsAppIllustration,
   ObjetivoIllustration,
@@ -32,6 +33,7 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
   }, [searchTerm, initialTools]);
 
   const renderIllustration = (slug: string) => {
+    if (slug.includes("seguro-desemprego")) return <SeguroDesempregoIllustration className="w-full h-36" />;
     if (slug.includes("salario-liquido")) return <SalarioLiquidoIllustration className="w-full h-36" />;
     if (slug.includes("rescisao")) return <RescisaoIllustration className="w-full h-36" />;
     if (slug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-36" />;
@@ -41,6 +43,14 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
   };
 
   const getCategoryTheme = (slug: string, fallbackLabel: string) => {
+    if (slug.includes("seguro-desemprego")) {
+      return {
+        label: "BENEFÍCIO CLT",
+        pill: "bg-teal-100 text-teal-800 border-teal-200",
+        action: "Simular parcelas",
+        actionColor: "text-teal-700 group-hover:text-teal-800",
+      };
+    }
     if (slug.includes("salario-liquido")) {
       return {
         label: "FINANÇAS",
