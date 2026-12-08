@@ -96,6 +96,27 @@ export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
     isNew: true,
   },
   {
+    slug: "calculadora-seguro-desemprego",
+    name: "Calculadora de Seguro-Desemprego Grátis",
+    seoTitle: "Calculadora de Seguro-Desemprego 2027 Grátis: Valor e Parcelas | Applin",
+    shortDescription:
+      "Simule se você tem direito, quantas parcelas vai receber (3, 4 ou 5) e o valor estimado do Seguro-Desemprego.",
+    fullDescription:
+      "Calcule em segundos o valor das parcelas e a elegibilidade do Seguro-Desemprego conforme a Lei 7.998/1990 e a tabela oficial do MTE/CODEFAT.",
+    category: "direitos-trabalhistas",
+    categoryLabel: "Direitos & Cálculos",
+    targetArticleSlug: "seguro-desemprego-2027-regras-valores-como-pedir",
+    status: "active",
+    hostingMode: "native",
+    features: [
+      "Verifica elegibilidade na 1ª, 2ª ou 3ª solicitação",
+      "Calcula 3, 4 ou 5 parcelas com piso e teto oficiais",
+      "100% gratuito, sem cadastro e privativo no celular",
+    ],
+    iconName: "ShieldCheck",
+    isNew: true,
+  },
+  {
     slug: "calculadora-salario-liquido-clt",
     name: "Calculadora de Salário Líquido CLT",
     seoTitle: "Calculadora de Salário Líquido CLT 2026 Grátis | Applin",
@@ -263,6 +284,26 @@ export const TOOL_NEXT_STEPS: Readonly<Record<string, ToolNextStepsConfig>> = {
       description: "Quer comparar outros estilos por área de atuação? Veja exemplos prontos para copiar.",
       href: "/blog/objetivo-no-curriculo-modelos-prontos",
       badge: "Guia 2027",
+    },
+  },
+  "calculadora-seguro-desemprego": {
+    heading: "Próximos passos para garantir seu benefício e recolocação",
+    primary: {
+      label: "Ver prazos, documentos e passo a passo para pedir no aplicativo",
+      description: "Confira como dar entrada na Carteira de Trabalho Digital sem errar nenhum prazo.",
+      href: "/blog/seguro-desemprego-2027-regras-valores-como-pedir",
+      badge: "Guia 2027",
+    },
+    secondary: {
+      label: "Preparar currículo limpo em PDF e Word (sem cadastro)",
+      description: "Enquanto recebe o benefício, monte um currículo em 1 coluna pronto para Gupy e WhatsApp.",
+      href: "/ferramentas/gerador-curriculo-ats",
+      badge: "Ferramenta grátis",
+    },
+    footerLink: {
+      prefix: "Prefere trabalhar por conta própria usando a rescisão?",
+      label: "Veja como abrir MEI de graça no Gov.br (7 passos seguros) →",
+      href: "/blog/como-abrir-mei-gratuito-gov-br-passo-a-passo",
     },
   },
 };

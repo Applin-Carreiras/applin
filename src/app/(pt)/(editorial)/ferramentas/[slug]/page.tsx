@@ -7,6 +7,7 @@ import StructuredData, { buildToolSchema } from "@/components/seo/StructuredData
 import { AdSenseDisplay, AdSenseMultiplex } from "@/components/blog/AdSenseUnit";
 import { EDITORIAL_TOOLS, getEditorialToolBySlug } from "@/lib/editorial/tools";
 import RescisaoCalculator from "@/components/editorial/tools/RescisaoCalculator";
+import SeguroDesempregoCalculator from "@/components/editorial/tools/SeguroDesempregoCalculator";
 import SalarioLiquidoCalculator from "@/components/editorial/tools/SalarioLiquidoCalculator";
 import WhatsAppMessageGenerator from "@/components/editorial/tools/WhatsAppMessageGenerator";
 import ObjetivoCurriculoGenerator from "@/components/editorial/tools/ObjetivoCurriculoGenerator";
@@ -175,6 +176,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
           className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-xs"
         >
           {tool.slug === "calculadora-rescisao-clt" && <RescisaoCalculator />}
+          {tool.slug === "calculadora-seguro-desemprego" && <SeguroDesempregoCalculator />}
           {tool.slug === "calculadora-salario-liquido-clt" && <SalarioLiquidoCalculator />}
           {tool.slug === "gerador-mensagem-whatsapp" && <WhatsAppMessageGenerator />}
           {tool.slug === "gerador-objetivo-curriculo" && <ObjetivoCurriculoGenerator />}

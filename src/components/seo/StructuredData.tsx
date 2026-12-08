@@ -923,6 +923,10 @@ const TOOL_WIKIDATA_ABOUT: Record<string, Array<{ "@type": "Thing"; name: string
     { "@type": "Thing", name: "Curriculum vitae", sameAs: "https://www.wikidata.org/wiki/Q186649" },
     { "@type": "Thing", name: "Applicant Tracking System", sameAs: "https://www.wikidata.org/wiki/Q738983" },
   ],
+  "calculadora-seguro-desemprego": [
+    { "@type": "Thing", name: "Seguro-desemprego", sameAs: "https://www.wikidata.org/wiki/Q190024" },
+    { "@type": "Thing", name: "Consolidação das Leis do Trabalho", sameAs: "https://www.wikidata.org/wiki/Q4886861" },
+  ],
 };
 
 export function buildToolSchema(tool: EditorialTool) {
