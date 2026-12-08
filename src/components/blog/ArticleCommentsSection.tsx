@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, useEffect, useSyncExternalStore, type FormEvent } from "react";
+import dynamic from "next/dynamic";
 import { MessageSquare, Send, CheckCircle2, User, ShieldCheck, AlertCircle, LogIn } from "lucide-react";
 import { useCurrentUser } from "@/lib/auth/authStore";
 import { showApplinToast } from "@/lib/ui/toast";
 import type { ArticleComment } from "@/lib/editorial/comments";
-import AuthModal from "@/components/auth/AuthModal";
+
+const AuthModal = dynamic(() => import("@/components/auth/AuthModal"), { ssr: false });
 
 interface CommentItem {
   id: string;
@@ -356,12 +358,14 @@ export default function ArticleCommentsSection({
       </form>
 
       {/* Modal de Autenticação para Comentários */}
-      <AuthModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
-        title="Acesse sua conta para comentar"
-        description="Conecte sua conta gratuitamente para participar da conversa, tirar dúvidas com a equipe editorial e sincronizar artigos salvos."
-      />
+      {isAuthModalOpen && (
+        <AuthModal
+          isOpen={isAuthModalOpen}
+          onClose={() => setIsAuthModalOpen(false)}
+          title="Acesse sua conta para comentar"
+          description="Conecte sua conta gratuitamente para participar da conversa, tirar dúvidas com a equipe editorial e sincronizar artigos salvos."
+        />
+      )}
 
       {/* Lista Limpa de Dúvidas da Comunidade (Estilo Thread Aberta, Sem Cards Fechados) */}
       {comments.length > 0 && (

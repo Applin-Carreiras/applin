@@ -10,13 +10,13 @@ import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
 import type { RouteUiLanguage } from "@/lib/seo/route-locale";
 import dynamic from "next/dynamic";
 import { MOBILE_DRAWER_LINKS, HEADER_CLUSTER_LINKS, EDITORIAL_SUBNAV_LINKS } from "@/lib/editorial/navigation";
-import AuthModal from "@/components/auth/AuthModal";
 import HeaderSavedBadge from "@/components/layout/HeaderSavedBadge";
 import { useCurrentUser, logout } from "@/lib/auth/authStore";
 import { getEditorialSectionFromPath } from "@/lib/editorial/taxonomy";
 import { useActiveEditorialSection } from "@/components/layout/EditorialSectionContext";
 
 const SearchOverlay = dynamic(() => import("@/components/editorial/SearchOverlay"), { ssr: false });
+const AuthModal = dynamic(() => import("@/components/auth/AuthModal"), { ssr: false });
 
 /* ─── Social / Platform Icons ─── */
 const SpotifyIcon = ({ className }: { className?: string }) => (
@@ -441,7 +441,9 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
 
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
 
-      <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
+      {authModalOpen && (
+        <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
+      )}
     </>
   );
 }

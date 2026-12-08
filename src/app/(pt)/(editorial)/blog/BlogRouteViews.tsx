@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { notFound, permanentRedirect } from "next/navigation";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 import BlogBlockRenderer from "@/components/blog/BlogBlockRenderer";
-import ApplinLePlayer from "@/components/blog/ApplinLePlayer";
 import { getLiveApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
+
+const ApplinLePlayer = dynamic(() => import("@/components/blog/ApplinLePlayer"));
 import { AdSenseInArticle } from "@/components/blog/AdSenseUnit";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
 import { resolveArticleBySlug, fetchMostReadSlugs, fetchLiveEditorialPosts } from "@/lib/editorial/articleService";

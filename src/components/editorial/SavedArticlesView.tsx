@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   Bookmark,
@@ -26,8 +27,9 @@ import {
   removeReadingHistoryItem,
 } from "@/lib/editorial/readingHistory";
 import { useCurrentUser } from "@/lib/auth/authStore";
-import AuthModal from "@/components/auth/AuthModal";
 import { showApplinToast } from "@/lib/ui/toast";
+
+const AuthModal = dynamic(() => import("@/components/auth/AuthModal"), { ssr: false });
 
 interface SavedArticlesViewProps {
   allArticles: readonly BlogRegistryPost[];
@@ -146,12 +148,14 @@ export default function SavedArticlesView({ allArticles }: SavedArticlesViewProp
           </div>
         </div>
 
-        <AuthModal
-          isOpen={isAuthModalOpen}
-          onClose={() => setIsAuthModalOpen(false)}
-          title="Crie sua conta no Applin"
-          description="Cadastre-se gratuitamente para salvar modelos de currículo, guias salariais e sincronizar seus artigos."
-        />
+        {isAuthModalOpen && (
+          <AuthModal
+            isOpen={isAuthModalOpen}
+            onClose={() => setIsAuthModalOpen(false)}
+            title="Crie sua conta no Applin"
+            description="Cadastre-se gratuitamente para salvar modelos de currículo, guias salariais e sincronizar seus artigos."
+          />
+        )}
       </div>
     );
   }
