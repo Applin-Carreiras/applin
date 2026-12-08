@@ -18,6 +18,7 @@ import ConfirmModal from "./ConfirmModal";
 import GeneratedResult from "./GeneratedResult";
 import Step1Data from "./Step1Data";
 import ToolSharePrompt from "../ToolSharePrompt";
+import ToolNextStepsCard from "../ToolNextStepsCard";
 
 const STORAGE_KEY = "applin_curriculo_ats_draft_v1";
 
@@ -181,6 +182,10 @@ export default function CurriculoAtsGenerator() {
         <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-700">
           {downloadError}
         </p>
+      ) : null}
+
+      {hasExported ? (
+        <ToolNextStepsCard toolSlug="gerador-curriculo-ats" className="mt-0" />
       ) : null}
 
       <ToolSharePrompt
