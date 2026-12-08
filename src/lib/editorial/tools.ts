@@ -165,3 +165,108 @@ export function getEditorialToolBySlug(slug: string): EditorialTool | undefined 
 export function getEditorialToolsByCategory(category: ToolCategory): readonly EditorialTool[] {
   return EDITORIAL_TOOLS.filter((tool) => tool.category === category);
 }
+
+export interface ToolNextStepLink {
+  readonly label: string;
+  readonly description: string;
+  readonly href: string;
+  readonly badge: "Ferramenta grátis" | "Guia 2027";
+}
+
+export interface ToolNextStepsConfig {
+  readonly heading: string;
+  readonly primary: ToolNextStepLink;
+  readonly secondary: ToolNextStepLink;
+  readonly footerLink?: {
+    readonly prefix: string;
+    readonly label: string;
+    readonly href: string;
+  };
+}
+
+export const TOOL_NEXT_STEPS: Readonly<Record<string, ToolNextStepsConfig>> = {
+  "gerador-curriculo-ats": {
+    heading: "Próximos passos após baixar seu currículo",
+    primary: {
+      label: "Criar mensagem educada para WhatsApp",
+      description: "Vai enviar o currículo pelo celular? Gere uma abordagem pronta para recrutadores.",
+      href: "/ferramentas/gerador-mensagem-whatsapp",
+      badge: "Ferramenta grátis",
+    },
+    secondary: {
+      label: "Ver os 7 estados que mais contratam 45+ em 2027",
+      description: "Confira o levantamento do Novo CAGED com onde estão as melhores vagas para quem tem 45+.",
+      href: "/blog/estados-que-mais-contratam-45-mais",
+      badge: "Guia 2027",
+    },
+  },
+  "calculadora-rescisao-clt": {
+    heading: "O que fazer agora com o resultado da rescisão",
+    primary: {
+      label: "Conferir regras e valores do Seguro-Desemprego 2027",
+      description: "Foi demitido sem justa causa? Veja parcelas, prazos e como pedir pelo aplicativo.",
+      href: "/blog/seguro-desemprego-2027-regras-valores-como-pedir",
+      badge: "Guia 2027",
+    },
+    secondary: {
+      label: "Montar currículo grátis em 1 coluna (sem cadastro)",
+      description: "Precisa voltar rápido ao mercado? Baixe seu currículo limpo em PDF e Word.",
+      href: "/ferramentas/gerador-curriculo-ats",
+      badge: "Ferramenta grátis",
+    },
+    footerLink: {
+      prefix: "Pensando em trabalhar por conta própria com a rescisão?",
+      label: "Veja como abrir MEI de graça no Gov.br (7 passos seguros) →",
+      href: "/blog/como-abrir-mei-gratuito-gov-br-passo-a-passo",
+    },
+  },
+  "calculadora-salario-liquido-clt": {
+    heading: "Continue conferindo seus direitos na CLT",
+    primary: {
+      label: "Ver 5 direitos na Escala 6x1 e Jornada CLT 2027",
+      description: "Trabalha em comércio ou turnos? Entenda folgas, horas extras e adicional noturno.",
+      href: "/blog/escala-6x1-jornada-clt-2027-direitos",
+      badge: "Guia 2027",
+    },
+    secondary: {
+      label: "Simular rescisão trabalhista completa",
+      description: "Vai sair da empresa ou fazer acordo? Calcule aviso prévio, férias, 13º e multa do FGTS.",
+      href: "/ferramentas/calculadora-rescisao-clt",
+      badge: "Ferramenta grátis",
+    },
+  },
+  "gerador-mensagem-whatsapp": {
+    heading: "Prepare os anexos antes de enviar a mensagem",
+    primary: {
+      label: "Gerar currículo limpo em PDF ou Word agora",
+      description: "Falta o arquivo anexo? Monte seu currículo em 1 coluna sem cadastro.",
+      href: "/ferramentas/gerador-curriculo-ats",
+      badge: "Ferramenta grátis",
+    },
+    secondary: {
+      label: "Copiar modelo de Carta de Apresentação Simples",
+      description: "A vaga pediu envio por e-mail? Use 5 modelos prontos para adaptar no celular.",
+      href: "/blog/carta-de-apresentacao-simples",
+      badge: "Guia 2027",
+    },
+  },
+  "gerador-objetivo-curriculo": {
+    heading: "Coloque seu objetivo em ação no currículo",
+    primary: {
+      label: "Colocar objetivo no currículo pronto em PDF e Word",
+      description: "Monte o currículo completo em 1 coluna compatível com Gupy e sistemas de seleção.",
+      href: "/ferramentas/gerador-curriculo-ats",
+      badge: "Ferramenta grátis",
+    },
+    secondary: {
+      label: "Ver 15 modelos de Objetivo no Currículo 2027",
+      description: "Quer comparar outros estilos por área de atuação? Veja exemplos prontos para copiar.",
+      href: "/blog/objetivo-no-curriculo-modelos-prontos",
+      badge: "Guia 2027",
+    },
+  },
+};
+
+export function getToolNextSteps(slug: string): ToolNextStepsConfig | undefined {
+  return TOOL_NEXT_STEPS[slug];
+}

@@ -15,6 +15,7 @@ Definidas em `src/lib/editorial/tools.ts` (`EDITORIAL_TOOLS`):
 
 | Slug (`/ferramentas/<slug>`) | Nome | Categoria | Artigo Pilar (`targetArticleSlug`) |
 |---|---|---|---|
+| `gerador-curriculo-ats` | Gerador de Currículo ATS Grátis (PDF e Word) *(Destaque)* | `curriculo-ats` | `curriculo-para-servicos-gerais` |
 | `calculadora-rescisao-clt` | Calculadora de Rescisão Trabalhista CLT | `direitos-trabalhistas` | `guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt` |
 | `calculadora-salario-liquido-clt` | Calculadora de Salário Líquido CLT | `direitos-trabalhistas` | `guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt` |
 | `gerador-mensagem-whatsapp` | Gerador de Mensagem de WhatsApp para Vagas | `comunicacao-whatsapp` | `como-enviar-curriculo-pelo-whatsapp` |
@@ -44,6 +45,10 @@ A arquitetura do Applin combina **duas camadas complementares** de exposição s
   * `salario|liquido|inss|irrf|holerite|contracheque|desconto` → `calculadora-salario-liquido-clt`
   * `whatsapp|mensagem|recrutador|entrevista|contato|abordagem` → `gerador-mensagem-whatsapp`
   * Fallback padrão (currículo/objetivo) → `gerador-objetivo-curriculo`
+
+### 2.3 Camada 3 — Loop de Ferramentas Pós-Resultado (`ToolNextStepsCard`)
+* Configurado de forma centralizada em `TOOL_NEXT_STEPS` (`src/lib/editorial/tools.ts`) e renderizado por `src/components/editorial/tools/ToolNextStepsCard.tsx` logo abaixo do resultado gerado em cada uma das 5 ferramentas ativas.
+* Exibe **2 botões contextuais** (1 ferramenta complementar + 1 guia 2027) e, na `calculadora-rescisao-clt`, um link discreto complementar para abertura gratuita de MEI no Gov.br.
 
 ---
 

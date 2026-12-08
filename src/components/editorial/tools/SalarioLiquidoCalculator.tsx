@@ -3,6 +3,7 @@
 import React, { useState, useRef } from "react";
 import { Calculator, Copy, Check, Printer, RotateCcw, HelpCircle, ShieldCheck } from "lucide-react";
 import ToolSharePrompt from "./ToolSharePrompt";
+import ToolNextStepsCard from "./ToolNextStepsCard";
 
 export interface SalarioLiquidoResult {
   salarioBruto: number;
@@ -541,6 +542,8 @@ export default function SalarioLiquidoCalculator() {
               <span>Imprimir / Salvar PDF</span>
             </button>
           </div>
+
+          <ToolNextStepsCard toolSlug="calculadora-salario-liquido-clt" />
 
           <ToolSharePrompt
             toolSlug="calculadora-salario-liquido-clt"
