@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CDN_BASE_URL } from "../aws/s3";
+import { CLUSTER_TO_HUB } from "./hubs";
 import {
   EDITORIAL_CDN_DRAFTS_PREFIX,
   EDITORIAL_CDN_INBOX_PREFIX,
@@ -117,5 +118,13 @@ describe("Contrato Compartilhado CDN Editorial (contracts/editorial-cdn.contract
 
     assertRequiredKeys(wsEntry as unknown as Record<string, unknown>, contract.entities.WebStoryCdnIndexEntry.required);
     assertRequiredKeys(wsIndex as unknown as Record<string, unknown>, contract.entities.WebStoryCdnIndex.required);
+  });
+
+  it("mantém todos os clusters da taxonomia P9 mapeados em CLUSTER_TO_HUB", () => {
+    const contractClusters: string[] = contract.taxonomy.clusters;
+    expect(Object.keys(CLUSTER_TO_HUB).sort()).toEqual([...contractClusters].sort());
+    for (const cluster of contractClusters) {
+      expect(contract.taxonomy.sections).toContain(contract.taxonomy.clusterToSection[cluster]);
+    }
   });
 });

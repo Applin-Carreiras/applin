@@ -169,5 +169,77 @@
         "status_frescor": ["fresco_noticia_rapida"]
       }
     }
+  },
+  "taxonomy": {
+    "sections": [
+      "carreira",
+      "mercado-e-dados",
+      "oficios-e-curriculo",
+      "maturidade-50",
+      "negocios-e-mei",
+      "direitos-e-dinheiro"
+    ],
+    "clusters": [
+      "ats-fundamentos",
+      "formatacao-legibilidade",
+      "palavras-chave",
+      "plataformas-recrutamento",
+      "processos-seletivos",
+      "carreira",
+      "primeiro-emprego-estagio",
+      "transicao-de-carreira",
+      "profissoes-oficios",
+      "servicos-atendimento",
+      "operacional-tecnico",
+      "profissionais-50-plus",
+      "experiencia-informal-autonomo",
+      "retorno-mercado",
+      "direitos-clt-rescisao",
+      "salario-beneficios-tabelas",
+      "fgts-credito-trabalhador",
+      "mei-regras-obrigacoes",
+      "financas-autonomos",
+      "mercado-dados-indicadores"
+    ],
+    "clusterToSection": {
+      "ats-fundamentos": "oficios-e-curriculo",
+      "formatacao-legibilidade": "oficios-e-curriculo",
+      "palavras-chave": "oficios-e-curriculo",
+      "profissoes-oficios": "oficios-e-curriculo",
+      "servicos-atendimento": "oficios-e-curriculo",
+      "operacional-tecnico": "oficios-e-curriculo",
+      "carreira": "carreira",
+      "plataformas-recrutamento": "carreira",
+      "processos-seletivos": "carreira",
+      "primeiro-emprego-estagio": "carreira",
+      "transicao-de-carreira": "carreira",
+      "retorno-mercado": "carreira",
+      "profissionais-50-plus": "maturidade-50",
+      "mercado-dados-indicadores": "mercado-e-dados",
+      "direitos-clt-rescisao": "direitos-e-dinheiro",
+      "salario-beneficios-tabelas": "direitos-e-dinheiro",
+      "fgts-credito-trabalhador": "direitos-e-dinheiro",
+      "mei-regras-obrigacoes": "negocios-e-mei",
+      "financas-autonomos": "negocios-e-mei",
+      "experiencia-informal-autonomo": "negocios-e-mei"
+    },
+    "categories": [
+      "Carreira & Nichos",
+      "Currículo ATS",
+      "Experiência profissional",
+      "Formatação & Modelos",
+      "Formatação e legibilidade",
+      "Gupy & Plataformas",
+      "Otimização & IA",
+      "Palavras-chave",
+      "Profissões e ofícios",
+      "Profissionais 50+",
+      "Retorno ao mercado",
+      "Direitos & Dinheiro",
+      "Rescisão & CLT",
+      "Benefícios & Tabelas",
+      "Negócios & MEI",
+      "Mercado & Dados"
+    ]
   }
 }

@@ -26,8 +26,8 @@ export const BLOG_ARTICLES = [
         },
         "description": "Entenda como funciona o cálculo da rescisão trabalhista pela CLT. Veja as verbas devidas em cada demissão, o prazo de 10 dias e o que diz a lei sobre atrasos.",
         "excerpt": "Guia completo com tabelas, exemplos e prazos atualizados para calcular sua rescisão trabalhista em 2026.",
-        "category": "Currículo ATS",
-        "cluster": "carreira",
+        "category": "Rescisão & CLT",
+        "cluster": "direitos-clt-rescisao",
         "searchIntent": "informational",
         "primaryQuestion": "Como calcular a rescisão trabalhista em 2026 e quais são os direitos e prazos conforme a CLT?",
         "editorial": {
