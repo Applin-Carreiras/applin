@@ -21,13 +21,11 @@ function toAbsoluteUrl(pathOrUrl?: string): string | undefined {
 
 const applinSocialProfiles = [
   "https://www.wikidata.org/wiki/Q142264642",
-  "https://www.instagram.com/applin.com.br",
   "https://www.linkedin.com/company/applin-com-br",
   "https://www.youtube.com/@ApplinCarreiras",
   "https://music.youtube.com/@ApplinCarreiras",
   "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR",
   "https://music.amazon.com.br/podcasts/746e113e-0e1a-441f-bae4-812c1ec5c990/applin-lê-carreiras-currículo-e-emprego",
-  "https://www.facebook.com/applin.com.br",
   "https://github.com/Applin-Carreiras",
 ] as const;
 

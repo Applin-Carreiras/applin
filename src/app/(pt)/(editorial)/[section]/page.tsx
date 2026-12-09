@@ -138,7 +138,7 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 pb-16 md:pb-24">
+    <div>
       <StickySectionHero title={section.label}>
         <div className="absolute -right-20 -top-20 h-96 w-96 rounded-full bg-red-600/15 blur-3xl pointer-events-none" />
         <div className="absolute right-1/4 -bottom-24 h-80 w-80 rounded-full bg-blue-500/15 blur-2xl pointer-events-none" />
@@ -237,6 +237,6 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
         <ToolsGuidesFeed articles={guideArticles} />
       </div>
       <StructuredData data={structuredData} />
-    </main>
+    </div>
   );
 }

@@ -22,7 +22,7 @@ export default function SalvosPage() {
   const allArticles = blogPostsFromRegistry;
 
   return (
-    <main className="mx-auto my-6 max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 pt-4 md:my-10 md:pb-24">
+    <div>
       <BlogBreadcrumb
         title="Artigos Salvos"
         category="Meu Painel"
@@ -39,6 +39,6 @@ export default function SalvosPage() {
       </header>
 
       <SavedArticlesView allArticles={allArticles} />
-    </main>
+    </div>
   );
 }

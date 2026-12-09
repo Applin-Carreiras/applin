@@ -57,8 +57,9 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
     // Single-row mobile header (no second-line full-width search bar)
     expect(html).not.toContain("pb-3 pt-0.5 md:hidden");
 
-    // Centered subheader & drawer clusters, without footer-only institutional links
-    expect(html).toContain("md:justify-center");
+    // Centered subheader on xl+ (prevents 1024px overflow clipping) & drawer clusters
+    expect(html).toContain("xl:justify-center");
+    expect(html).not.toContain("<h4");
     expect(html).toContain("Ofícios &amp; Currículo");
     expect(html).toContain("Maturidade 50+");
     expect(html).not.toContain("Central de Ajuda");

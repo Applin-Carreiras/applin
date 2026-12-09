@@ -21,7 +21,7 @@ export default function OfficialPageShell({
   children,
 }: OfficialPageShellProps) {
   return (
-    <main className="w-full min-h-screen bg-white pb-20">
+    <div className="w-full min-h-screen bg-white pb-20">
       {/* Cabeçalho Editorial Limpo */}
       <header className="border-b border-slate-200 bg-slate-50/70 py-10 sm:py-14 px-4 sm:px-6">
         <div className="max-w-[720px] mx-auto">
@@ -72,6 +72,6 @@ export default function OfficialPageShell({
           </Link>
         </nav>
       </footer>
-    </main>
+    </div>
   );
 }

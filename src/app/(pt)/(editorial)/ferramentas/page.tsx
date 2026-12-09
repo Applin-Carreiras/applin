@@ -39,7 +39,7 @@ export default function ToolsHubPage() {
   const publishedArticles = blogPostsFromRegistry.filter((p) => p.status === "published");
 
   return (
-    <main className="min-h-screen pb-16 md:pb-24 bg-slate-50/50">
+    <div>
       {/* ─── Cabeçalho Elegante com Textura Sutil (Apenas Nome Ferramentas e Subtítulo Rico para SEO) ─── */}
       <StickySectionHero title="Ferramentas">
         {/* Glow decorativo de fundo */}
@@ -70,6 +70,6 @@ export default function ToolsHubPage() {
 
       {/* ─── Schema.org Structured Data ─── */}
       <StructuredData data={buildToolsHubSchema()} />
-    </main>
+    </div>
   );
 }

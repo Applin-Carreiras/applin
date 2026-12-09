@@ -142,7 +142,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
   };
 
   return (
-    <main className="w-full min-h-screen bg-slate-50/50 pb-20 md:pb-28">
+    <div>
       {/* ─── Hero Header Dark (Padrão InfoMoney / Identidade Applin Carreiras) ─── */}
       <StickySectionHero
         title={tool.name}
@@ -271,6 +271,6 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
 
       {/* ─── Injeção de StructuredData JSON-LD ─── */}
       <StructuredData data={buildToolSchema(tool)} />
-    </main>
+    </div>
   );
 }

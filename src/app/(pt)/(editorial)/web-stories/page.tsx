@@ -80,7 +80,7 @@ export default async function WebStoriesHubPage() {
   };
 
   return (
-    <main className="min-h-screen pb-16 md:pb-24 bg-slate-50/50">
+    <div>
       <StructuredData data={structuredData} />
       <StickySectionHero title="Web Stories">
         <div className="absolute -right-20 -top-20 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
@@ -105,6 +105,6 @@ export default async function WebStoriesHubPage() {
 
         <ToolsGuidesFeed articles={guideArticles} />
       </div>
-    </main>
+    </div>
   );
 }

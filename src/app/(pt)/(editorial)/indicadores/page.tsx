@@ -15,14 +15,14 @@ const SITE_URL = "https://applin.com.br";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Indicadores do Trabalho e Economia do Brasil | Applin Carreiras",
+  title: "Indicadores do Trabalho e Economia do Brasil | Applin",
   description:
     "Acompanhe os indicadores oficiais que afetam seu emprego e bolso: desemprego (IBGE), salário mínimo, vagas CLT (Novo Caged), IPCA e Selic com fontes primárias.",
   alternates: {
     canonical: `${SITE_URL}/indicadores`,
   },
   openGraph: {
-    title: "Indicadores do Trabalho e Economia do Brasil | Applin Carreiras",
+    title: "Indicadores do Trabalho e Economia do Brasil | Applin",
     description:
       "Acompanhe os indicadores oficiais que afetam seu emprego e bolso: desemprego (IBGE), salário mínimo, vagas CLT (Novo Caged), IPCA e Selic com fontes primárias.",
     url: `${SITE_URL}/indicadores`,
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Indicadores do Trabalho e Economia do Brasil | Applin Carreiras",
+    title: "Indicadores do Trabalho e Economia do Brasil | Applin",
     description:
       "Desemprego (IBGE), salário mínimo, Novo Caged, IPCA e Selic explicados para o trabalhador brasileiro.",
   },
@@ -91,7 +91,7 @@ export default async function IndicatorsHubPage() {
   const economyIndicators = indicators.filter((i) => i.category === "economia");
 
   return (
-    <main className="min-h-screen pb-16 md:pb-24 bg-white dark:bg-zinc-950">
+    <div>
       {/* ─── Hero Compacto Estilo InfoMoney Cotações ─── */}
       <StickySectionHero
         title="Indicadores do Trabalho e Economia"
@@ -368,6 +368,6 @@ export default async function IndicatorsHubPage() {
 
       {/* ─── Schema.org Structured Data ─── */}
       <StructuredData data={buildIndicatorsHubSchema(indicators)} />
-    </main>
+    </div>
   );
 }

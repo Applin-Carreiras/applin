@@ -74,7 +74,7 @@ export default function QuemSomos() {
   const specialistAuthors = EDITORIAL_AUTHORS.filter((a) => a.type === "Person");
 
   return (
-    <main className="min-h-screen pb-20 bg-white dark:bg-zinc-950">
+    <div>
       <StructuredData
         data={{
           "@context": "https://schema.org",
@@ -256,6 +256,6 @@ export default function QuemSomos() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

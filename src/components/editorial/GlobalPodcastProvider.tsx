@@ -86,7 +86,7 @@ export function PodcastFooterSpacer() {
   if (!globalPodcast?.activeEpisode || !globalPodcast?.isVisible) {
     return null;
   }
-  return <div aria-hidden="true" className="h-[72px] w-full bg-[#0A2540]" />;
+  return <div aria-hidden="true" className="h-[92px] sm:h-[80px] w-full bg-[#0A2540]" />;
 }
 
 function formatTime(secs: number): string {

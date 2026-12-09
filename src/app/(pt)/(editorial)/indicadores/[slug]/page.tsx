@@ -84,7 +84,7 @@ export default async function IndicatorDetailPage(props: {
   const otherIndicators = allIndicators.filter((item) => item.slug !== slug);
 
   return (
-    <main className="min-h-screen pb-16 md:pb-24 bg-white dark:bg-zinc-950">
+    <div>
       {/* ─── Topo Editorial Compacto ─── */}
       <StickySectionHero
         title={indicator.label}
@@ -245,6 +245,6 @@ export default async function IndicatorDetailPage(props: {
       </div>
 
       <StructuredData data={buildIndicatorsHubSchema([indicator])} />
-    </main>
+    </div>
   );
 }

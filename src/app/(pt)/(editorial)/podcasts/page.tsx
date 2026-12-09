@@ -97,7 +97,7 @@ export default async function PodcastsHubPage({ searchParams }: PodcastsHubPageP
   });
 
   return (
-    <main className="min-h-screen pb-16 md:pb-24 bg-white">
+    <div>
       <StickySectionHero
         title="Podcast Applin Lê"
         className="border-b border-white/10 bg-[#0A2540] py-8 text-white sm:py-12"
@@ -156,6 +156,6 @@ export default async function PodcastsHubPage({ searchParams }: PodcastsHubPageP
           rawEpisodes.length - startIndex,
         )}
       />
-    </main>
+    </div>
   );
 }

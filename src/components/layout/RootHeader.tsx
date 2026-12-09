@@ -221,7 +221,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
       >
         <nav
           aria-label="Navegação principal"
-          className="mx-auto flex max-w-7xl items-center md:justify-center gap-1 overflow-x-auto px-4 sm:px-6 lg:px-8 no-scrollbar"
+          className="mx-auto flex max-w-7xl items-center xl:justify-center gap-0.5 lg:gap-1 overflow-x-auto px-4 sm:px-6 lg:px-8 no-scrollbar"
         >
           {EDITORIAL_SUBNAV_LINKS.map((item) => {
             const isSubActive = item.href.startsWith("/?")
@@ -233,7 +233,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                 key={item.href}
                 href={item.href}
                 aria-current={isSubActive ? "page" : undefined}
-                className={`relative shrink-0 whitespace-nowrap px-2.5 lg:px-3 py-2.5 text-[13px] font-semibold transition-colors min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+                className={`relative shrink-0 whitespace-nowrap px-2 lg:px-2.5 py-2.5 text-[13px] font-semibold transition-colors min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
                   isSubActive
                     ? "text-white after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-0.5 after:bg-[#BA2221]"
                     : "text-white/80 hover:text-white"
@@ -329,9 +329,9 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
 
         {/* Drawer Direct Links */}
         <nav className="flex-1 space-y-1 px-4 py-4" aria-label="Navegação móvel">
-          <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-white/50 px-2">
+          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-white/50 px-2">
             Navegação
-          </h3>
+          </p>
           <ul className="space-y-1">
             {MOBILE_DRAWER_LINKS.map((link) => {
               const isActive = isEditorialNavItemActive(
@@ -367,9 +367,9 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
 
           {/* Drawer Clusters & Guias */}
           <div className="mt-5 border-t border-white/10 pt-4">
-            <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-white/50 px-2">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-white/50 px-2">
               Guias &amp; Clusters
-            </h3>
+            </p>
             <ul className="space-y-1">
               {HEADER_CLUSTER_LINKS.map((cluster) => (
                 <li key={cluster.href}>
@@ -391,9 +391,9 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           <div className="mt-6 rounded-xl border border-white/15 bg-white/5 p-4 space-y-3">
             <div className="flex items-center gap-2 text-white">
               <Headphones className="h-4 w-4 text-[#BA2221]" aria-hidden="true" />
-              <h4 className="text-xs font-bold uppercase tracking-wider text-white/90">
+              <p className="text-xs font-bold uppercase tracking-wider text-white/90">
                 Applin Lê (Áudio &amp; Vídeo)
-              </h4>
+              </p>
             </div>
             <p className="text-xs text-white/70 leading-relaxed">
               Ouça ensaios narrados por Dora Ramos ou assista às análises completas.
