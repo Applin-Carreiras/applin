@@ -42,7 +42,8 @@ describe("editorial route integrity", () => {
     expect(nextConfigContent).not.toContain('{ source: "/noticias", destination: "/", permanent: true }');
     expect(nextConfigContent).not.toContain('{ source: "/noticias/:slug*", destination: "/blog/:slug*", permanent: true }');
     expect(nextConfigContent).toContain('{ source: "/sitemap-news.xml", destination: "/news-sitemap.xml", permanent: true }');
-    expect(nextConfigContent).toContain('{ source: "/servicos", destination: "/", permanent: true }');
+    expect(nextConfigContent).toContain("...getSeoRedirects()");
+    expect(nextConfigContent).toContain('{ source: "/servicos/:path*", destination: "/", permanent: true }');
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/noticias/page.tsx"))).toBe(true);
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/noticias/[...slug]/page.tsx"))).toBe(true);
     const noticiasPage = read("(pt)/(editorial)/noticias/[...slug]/page.tsx");
