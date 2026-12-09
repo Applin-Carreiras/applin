@@ -85,4 +85,45 @@ describe("BlogTableOfContents (A11y & Mobile Above-The-Fold)", () => {
 
     root.unmount();
   });
+
+  it("renders desktop sticky sidebar variant with vertical guide, initial active heading and H3 indent", () => {
+    const html = renderToStaticMarkup(
+      <BlogTableOfContents items={sampleItems} variant="sidebar" />
+    );
+
+    expect(html).toContain('aria-label="Sumário do artigo"');
+    expect(html).toContain("Sumário");
+    expect(html).toContain("border-l border-zinc-200");
+    expect(html).toContain("border-[#BA2221]");
+    expect(html).toContain('aria-current="location"');
+    expect(html).toContain("pl-5");
+    expect(html).not.toContain("aria-expanded");
+  });
+
+  it("updates active heading on click in sidebar variant", async () => {
+    const target = document.createElement("h2");
+    target.id = "secao-2";
+    document.body.appendChild(target);
+    const scrollToSpy = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+
+    const root = createRoot(container!);
+    await act(async () => {
+      root.render(<BlogTableOfContents items={sampleItems} variant="sidebar" />);
+    });
+
+    const links = Array.from(container!.querySelectorAll("a"));
+    expect(links[0]?.getAttribute("aria-current")).toBe("location");
+    expect(links[1]?.getAttribute("aria-current")).toBeNull();
+
+    act(() => {
+      links[1]?.click();
+    });
+
+    expect(links[1]?.getAttribute("aria-current")).toBe("location");
+    expect(links[0]?.getAttribute("aria-current")).toBeNull();
+    expect(scrollToSpy).toHaveBeenCalled();
+
+    root.unmount();
+    target.remove();
+  });
 });

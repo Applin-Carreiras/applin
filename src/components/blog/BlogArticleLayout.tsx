@@ -174,6 +174,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const { section: resolvedSection } = resolvePostSections(post);
   const tocItems = customTocItems ?? getBlogArticleToc(post.articleId);
   const isSensitive = isSensitiveTopic(post);
+  const hasDesktopToc = !isNews && Boolean(tocItems && tocItems.length > 0);
   const authorEntity = resolveAuthorEntity(post.authorName);
   const publishedAt = isNews ? post.publishedAt : post.publishedAt || post.updatedAt;
   const editorialUpdatedAt = isNews ? post.editorialUpdatedAt : post.updatedAt;
@@ -205,9 +206,18 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
   return (
     <div className="relative mx-auto flex w-full max-w-[1440px] justify-center gap-6 xl:gap-8 px-2 sm:px-4 lg:px-6 my-4 md:my-8">
-      <article className="blog-layout w-full max-w-[720px] min-w-0 bg-background px-4 sm:px-6 md:px-8 pb-10 pt-4 md:pb-16 md:pt-8">
+      <article
+        className={`blog-layout w-full min-w-0 bg-background pb-10 pt-4 md:pb-16 md:pt-8 ${
+          hasDesktopToc
+            ? "max-w-[720px] lg:max-w-[964px] xl:max-w-[972px] 2xl:max-w-[992px] lg:grid lg:grid-cols-[220px_minmax(0,720px)] 2xl:grid-cols-[240px_minmax(0,720px)] lg:gap-x-6 xl:gap-x-8"
+            : "max-w-[720px] px-4 sm:px-6 md:px-8"
+        }`}
+      >
         <EditorialSectionSync section={resolvedSection} />
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
+
+        {/* TOPO DO ARTIGO (Above-the-fold limpo sem sumário competindo com H1, capa e resumo) */}
+        <div className={hasDesktopToc ? "lg:col-start-2 px-4 sm:px-6 md:px-8" : ""}>
       <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
       {/* ARTICLE HEADER (Estilo InfoMoney: compacto no mobile e com hierarquia clara Título -> Lide -> Autor) */}
@@ -287,9 +297,9 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           creditNote={coverCreditNote ? renderInlineContent(coverCreditNote, undefined, livePosts) : undefined}
         />
 
-        {/* Integrated Table of Contents: Collapsible accordion right below cover image (oculto em notícias) */}
+        {/* Integrated Table of Contents: Collapsible accordion right below cover image (mobile/tablet < lg; oculto em notícias) */}
         {!isNews && tocItems && tocItems.length > 0 && (
-          <div className="w-full">
+          <div className="w-full lg:hidden">
             <BlogTableOfContents items={tocItems} collapsible />
           </div>
         )}
@@ -327,7 +337,23 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
         {/* Anúncio de Topo (Display): Visível no primeiro scroll (~15-25%), antes do início da leitura profunda */}
         <AdSenseDisplay className="!my-6" />
+        </div>
+        </div>
 
+        {/* Desktop Sticky Table of Contents: inicia alinhado ao corpo do texto e acompanha o scroll fixo no topo */}
+        {hasDesktopToc && (
+          <aside
+            aria-label="Sumário lateral do artigo"
+            className="hidden lg:block lg:col-start-1 lg:row-start-2 mt-2 sm:mt-4 pt-1"
+          >
+            <div className="sticky top-28">
+              <BlogTableOfContents items={tocItems} variant="sidebar" />
+            </div>
+          </aside>
+        )}
+
+        {/* CORPO DO ARTIGO E SEÇÕES FINAIS */}
+        <div className={`mt-2 sm:mt-4 flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"} ${hasDesktopToc ? "lg:col-start-2 lg:row-start-2 px-4 sm:px-6 md:px-8" : ""}`}>
         {/* Article Main Prose Content: 18px base (text-lg), leading 1.75, measure unificada alinhada ao container */}
         <div className="prose prose-neutral dark:prose-invert max-w-none w-full text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 prose-headings:font-heading prose-headings:font-semibold prose-h2:font-heading prose-h2:mt-14 prose-h2:border-t prose-h2:border-zinc-200 dark:prose-h2:border-zinc-800 prose-h2:pt-10 prose-h3:font-heading prose-p:text-lg prose-p:leading-[1.75] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.75] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
           <BlogArticleContent Content={Content} />
