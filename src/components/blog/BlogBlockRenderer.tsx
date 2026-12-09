@@ -230,26 +230,50 @@ export interface BlogBlockRendererProps {
   contextualToolSlot?: ReactNode;
 }
 
+function isCopyableModelBlock(block: EditorialBlock | undefined): boolean {
+  return block?.type === "example_box" || block?.type === "whatsapp_message";
+}
+
 /**
  * Determina o ponto ideal de injeção do vídeo "Applin Lê":
  * Logo após a primeira seção temática ("Resposta direta"), imediatamente antes do segundo H2.
- * Se não houver um segundo H2, insere após o 3º bloco do artigo.
+ * Quando a segunda seção já traz modelos copiáveis (`example_box` ou `whatsapp_message`),
+ * adia o player para o H2 seguinte (ou final do artigo) para não empurrar os modelos para baixo.
+ * Se não houver um segundo H2, insere após o 3º bloco do artigo (ou após o primeiro modelo copiável).
  */
 export function findVideoInsertionIndex(blocks: EditorialBlock[]): number {
   if (!blocks || blocks.length < 2) return blocks.length;
 
-  let h2Count = 0;
+  const h2Indices: number[] = [];
   for (let i = 0; i < blocks.length; i++) {
     const block = blocks[i];
     if (block && block.type === "heading" && block.level === 2) {
-      h2Count++;
-      if (h2Count === 2) {
-        return i;
-      }
+      h2Indices.push(i);
     }
   }
 
-  return Math.min(blocks.length, 3);
+  if (h2Indices.length >= 2) {
+    const secondH2 = h2Indices[1]!;
+    const thirdH2 = h2Indices[2] ?? blocks.length;
+
+    const secondSectionHasCopyableModel = blocks
+      .slice(secondH2, thirdH2)
+      .some((block) => isCopyableModelBlock(block));
+
+    if (secondSectionHasCopyableModel) {
+      return thirdH2;
+    }
+
+    return secondH2;
+  }
+
+  const fallbackIndex = Math.min(blocks.length, 3);
+  const firstCopyableIndex = blocks.findIndex((block) => isCopyableModelBlock(block));
+  if (firstCopyableIndex >= fallbackIndex) {
+    return firstCopyableIndex + 1;
+  }
+
+  return fallbackIndex;
 }
 
 /**
