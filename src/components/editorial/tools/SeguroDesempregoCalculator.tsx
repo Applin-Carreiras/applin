@@ -5,6 +5,7 @@ import { Calculator, CheckCircle2, AlertTriangle, ShieldCheck } from "lucide-rea
 import {
   SEGURO_DESEMPREGO_TABLE,
   calcularSeguroDesemprego,
+  getRegraElegibilidade,
   type SeguroDesempregoResult,
   type SolicitacaoNumero,
   type TipoDispensaSeguro,
@@ -22,18 +23,47 @@ function formatBRL(value: number): string {
 export default function SeguroDesempregoCalculator() {
   const [salarioInput, setSalarioInput] = useState("2400");
   const [solicitacao, setSolicitacao] = useState<SolicitacaoNumero>(1);
-  const [mesesTrabalhados, setMesesTrabalhados] = useState("14");
+  const [mesesElegibilidade, setMesesElegibilidade] = useState("14");
+  const [mesesUltimos36, setMesesUltimos36] = useState("14");
   const [tipoDispensa, setTipoDispensa] = useState<TipoDispensaSeguro>("sem_justa_causa");
   const [resultado, setResultado] = useState<SeguroDesempregoResult | null>(null);
+
+  const regraElegibilidade = getRegraElegibilidade(solicitacao);
+
+  const handleSelectSolicitacao = (num: SolicitacaoNumero) => {
+    setSolicitacao(num);
+    const novaRegra = getRegraElegibilidade(num);
+    const atualJanela = parseInt(mesesElegibilidade, 10) || 0;
+    if (atualJanela > novaRegra.janelaMeses) {
+      setMesesElegibilidade(String(novaRegra.janelaMeses));
+    }
+  };
+
+  const handleMesesElegibilidadeChange = (value: string) => {
+    setMesesElegibilidade(value);
+    const janelaNum = parseInt(value, 10);
+    const total36Num = parseInt(mesesUltimos36, 10);
+    if (!Number.isNaN(janelaNum) && (Number.isNaN(total36Num) || total36Num < janelaNum)) {
+      setMesesUltimos36(String(Math.min(36, Math.max(0, janelaNum))));
+    }
+  };
 
   const handleCalcular = (e: React.FormEvent) => {
     e.preventDefault();
     const salarioNum = Number(salarioInput.replace(/\./g, "").replace(",", ".")) || 0;
-    const mesesNum = Math.min(36, Math.max(1, parseInt(mesesTrabalhados, 10) || 0));
+    const janelaNum = Math.min(
+      regraElegibilidade.janelaMeses,
+      Math.max(0, parseInt(mesesElegibilidade, 10) || 0),
+    );
+    const total36Num = Math.min(
+      36,
+      Math.max(janelaNum, parseInt(mesesUltimos36, 10) || 0),
+    );
     const calc = calcularSeguroDesemprego({
       salarioMedio: salarioNum,
       solicitacao,
-      mesesTrabalhados: mesesNum,
+      mesesElegibilidade: janelaNum,
+      mesesUltimos36: total36Num,
       tipoDispensa,
     });
     setResultado(calc);
@@ -78,7 +108,7 @@ export default function SeguroDesempregoCalculator() {
                 <button
                   key={num}
                   type="button"
-                  onClick={() => setSolicitacao(num)}
+                  onClick={() => handleSelectSolicitacao(num)}
                   aria-pressed={active}
                   className={`min-h-[48px] rounded-xl border px-3 py-2.5 text-sm sm:text-base font-semibold transition-colors cursor-pointer ${
                     active
@@ -93,30 +123,56 @@ export default function SeguroDesempregoCalculator() {
           </div>
         </div>
 
-        {/* 3. Meses trabalhados */}
+        {/* 3. Meses trabalhados na janela de elegibilidade */}
+        <div>
+          <label
+            htmlFor="seguro-meses-elegibilidade"
+            className="block text-sm sm:text-base font-bold text-[#0A2540] mb-2"
+          >
+            3. Quantos meses você trabalhou com carteira assinada {regraElegibilidade.descricaoJanela}?
+          </label>
+          <input
+            id="seguro-meses-elegibilidade"
+            type="number"
+            min={0}
+            max={regraElegibilidade.janelaMeses}
+            value={mesesElegibilidade}
+            onChange={(e) => handleMesesElegibilidadeChange(e.target.value)}
+            className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus:border-[#0A2540] focus:outline-2 focus:outline-[#0A2540]/20"
+            required
+          />
+          <p className="mt-1.5 text-xs text-slate-500">
+            Pela Lei nº 7.998/1990, esse período define se você tem direito ao benefício (mínimo de {regraElegibilidade.minimoMeses} meses).
+          </p>
+        </div>
+
+        {/* 4. Total de meses nos últimos 36 meses (define quantidade de parcelas) */}
         <div>
           <label
             htmlFor="seguro-meses-trabalhados"
             className="block text-sm sm:text-base font-bold text-[#0A2540] mb-2"
           >
-            3. Quantos meses você trabalhou com carteira assinada nos últimos 36 meses?
+            4. No total dos últimos 36 meses, quantos meses você trabalhou com carteira assinada?
           </label>
           <input
             id="seguro-meses-trabalhados"
             type="number"
-            min={1}
+            min={0}
             max={36}
-            value={mesesTrabalhados}
-            onChange={(e) => setMesesTrabalhados(e.target.value)}
+            value={mesesUltimos36}
+            onChange={(e) => setMesesUltimos36(e.target.value)}
             className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus:border-[#0A2540] focus:outline-2 focus:outline-[#0A2540]/20"
             required
           />
+          <p className="mt-1.5 text-xs text-slate-500">
+            Esse total acumulado nos últimos 3 anos define se você receberá 3, 4 ou 5 parcelas.
+          </p>
         </div>
 
-        {/* 4. Tipo de dispensa */}
+        {/* 5. Tipo de dispensa */}
         <div>
           <span className="block text-sm sm:text-base font-bold text-[#0A2540] mb-2">
-            4. Como foi a saída da empresa?
+            5. Como foi a saída da empresa?
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button
