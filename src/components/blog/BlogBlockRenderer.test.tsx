@@ -401,6 +401,32 @@ describe("BlogBlockRenderer", () => {
     expect(videoPosition).toBeLessThan(html.indexOf('id="h2-2"'));
     expect(html.indexOf('id="ad-test"')).toBeGreaterThan(videoPosition);
   });
+  it("defers the Applin Lê player past the second section when it contains copyable models", () => {
+    const blocks: EditorialBlock[] = [
+      { type: "heading", level: 2, text: "Resposta direta", id: "h2-1" },
+      { type: "paragraph", content: "Resumo objetivo." },
+      { type: "heading", level: 2, text: "Modelos prontos para copiar", id: "h2-2" },
+      { type: "whatsapp_message", title: "Modelo 1", messageText: "Olá! Segue meu currículo em PDF." },
+      { type: "example_box", title: "Modelo 2", paragraphs: ["Exemplo de currículo pronto."] },
+      { type: "heading", level: 2, text: "Checklist de envio", id: "h2-3" },
+      { type: "paragraph", content: "Confira antes de enviar." },
+    ];
+
+    const html = renderToStaticMarkup(
+      <BlogBlockRenderer
+        blocks={blocks}
+        videoSlot={<div id="video-test">Applin Lê</div>}
+      />
+    );
+
+    const videoPosition = html.indexOf('id="video-test"');
+    const secondModelPosition = html.indexOf("Exemplo de currículo pronto.");
+    const thirdHeadingPosition = html.indexOf('id="h2-3"');
+
+    expect(videoPosition).toBeGreaterThan(secondModelPosition);
+    expect(videoPosition).toBeLessThan(thirdHeadingPosition);
+  });
+
   it("renders a short article with the player at the end and without an ad or an email form", () => {
     const blocks: EditorialBlock[] = [{ type: "paragraph", content: "Artigo curto." }];
     const html = renderToStaticMarkup(
