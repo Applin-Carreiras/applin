@@ -6,29 +6,49 @@ interface BlogBreadcrumbProps {
   categoryHref: string;
   /**
    * Mantido por compatibilidade de API. A trilha de raiz agora é unificada
-   * (Início → categoria → título) para artigos e notícias, então este flag
-   * não altera mais a sequência renderizada.
+   * (Início → categoria) visualmente nos artigos, mantendo o título completo
+   * no BreadcrumbList JSON-LD em StructuredData.tsx.
    */
   isNews?: boolean;
+  /**
+   * Quando true, exibe também o título atual truncado na mesma linha.
+   * Por padrão é false para evitar repetir o H1 inteiro logo acima da manchete.
+   */
+  showCurrentTitle?: boolean;
 }
 
-export default function BlogBreadcrumb({ title, category, categoryHref }: BlogBreadcrumbProps) {
-  // Trilha unificada: Início → categoria → título.
-  // Deve espelhar item a item o BreadcrumbList JSON-LD em StructuredData.tsx
-  // (Início = raiz do site "/"; categoria = categoryHref; título = página atual).
+export default function BlogBreadcrumb({
+  title,
+  category,
+  categoryHref,
+  showCurrentTitle = false,
+}: BlogBreadcrumbProps) {
   return (
-    <nav className="mb-8 text-sm sm:text-base font-medium text-zinc-700 dark:text-zinc-300" aria-label="Breadcrumb">
-      <Link href="/" className="blog-link font-semibold text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white underline underline-offset-4 decoration-zinc-300 dark:decoration-zinc-700 hover:decoration-zinc-900">
+    <nav
+      className="mb-3 sm:mb-4 flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400"
+      aria-label="Breadcrumb"
+    >
+      <Link
+        href="/"
+        className="shrink-0 font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#0A2540] dark:hover:text-white hover:underline underline-offset-4"
+      >
         Início
       </Link>
-      <span className="mx-2 text-zinc-400 dark:text-zinc-500 font-normal" aria-hidden="true">/</span>
-      <Link href={categoryHref} className="blog-link font-semibold text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white underline underline-offset-4 decoration-zinc-300 dark:decoration-zinc-700 hover:decoration-zinc-900">
+      <span className="shrink-0 text-zinc-400 dark:text-zinc-500 font-normal" aria-hidden="true">/</span>
+      <Link
+        href={categoryHref}
+        className="shrink-0 font-semibold text-[#0A2540] dark:text-zinc-200 hover:text-[#BA2221] dark:hover:text-red-400 hover:underline underline-offset-4"
+      >
         {category}
       </Link>
-      <span className="mx-2 text-zinc-400 dark:text-zinc-500 font-normal" aria-hidden="true">/</span>
-      <span aria-current="page" className="text-zinc-950 dark:text-zinc-50 font-bold">
-        {title}
-      </span>
+      {showCurrentTitle && (
+        <>
+          <span className="shrink-0 text-zinc-400 dark:text-zinc-500 font-normal" aria-hidden="true">/</span>
+          <span aria-current="page" className="truncate text-zinc-900 dark:text-zinc-100 font-semibold">
+            {title}
+          </span>
+        </>
+      )}
     </nav>
   );
 }

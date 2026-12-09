@@ -10,6 +10,7 @@ type RelatedBlogPostsProps =
       currentPost: BlogPost & { slug: BlogPostSlug };
       currentSlug?: never;
       contextPath?: never;
+      livePosts?: readonly BlogPost[];
       heading?: string;
       initialVisible?: number;
       pageSize?: number;
@@ -18,6 +19,7 @@ type RelatedBlogPostsProps =
       currentPost?: never;
       currentSlug?: never;
       contextPath: BlogCommercialTarget;
+      livePosts?: readonly BlogPost[];
       locale?: BlogLocale;
       heading?: string;
       initialVisible?: number;
@@ -26,9 +28,10 @@ type RelatedBlogPostsProps =
 
 export default function RelatedBlogPosts(props: RelatedBlogPostsProps) {
   const resolvedLocale: BlogLocale = props.currentPost ? props.currentPost.locale : props.locale ?? "pt-BR";
+  const catalog = props.livePosts && props.livePosts.length > 0 ? props.livePosts : undefined;
   const posts = props.currentPost
-    ? getRelatedBlogPosts(props.currentPost, undefined, 15)
-    : getRecommendedBlogPosts(props.contextPath, resolvedLocale);
+    ? getRelatedBlogPosts(props.currentPost, catalog, 15)
+    : getRecommendedBlogPosts(props.contextPath, resolvedLocale, catalog);
   const labels = BLOG_LOCALE_HUB_LABELS[resolvedLocale];
   const heading = props.heading;
   const resolvedHeading = heading ?? labels.related;
