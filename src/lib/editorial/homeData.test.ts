@@ -173,8 +173,10 @@ describe("buildHomeEditorialData", () => {
 
 describe("blog section links", () => {
   it("maps clusters to real blog section anchors", () => {
-    expect(getBlogSectionHref("plataformas-recrutamento")).toBe("/?categoria=emprego");
-    expect(getBlogSectionHref("profissoes-oficios")).toBe("/?categoria=profissoes");
+    expect(getBlogSectionHref("direitos-clt-rescisao")).toBe("/?categoria=emprego");
+    expect(getBlogSectionHref("mei-regras-obrigacoes")).toBe("/?categoria=profissoes");
+    expect(getBlogSectionHref("profissoes-oficios")).toBe("/?categoria=curriculo");
+    expect(getBlogSectionHref("plataformas-recrutamento")).toBe("/?categoria=carreira");
     expect(getBlogSectionHref("ats-fundamentos")).toBe("/?categoria=curriculo");
     expect(getBlogSectionHref("formatacao-legibilidade")).toBe("/?categoria=curriculo");
   });

@@ -37,6 +37,30 @@ export const BLOG_HUBS: readonly BlogHub[] = [
       { id: "ats-fundamentos", title: "Currículo ATS", description: "Entenda como preparar um currículo claro para sistemas de recrutamento.", questions: [{ question: "O que é um currículo ATS?", answer: "É um currículo organizado com texto legível e informações relevantes para facilitar a leitura por sistemas de triagem e recrutadores." }] },
       { id: "formatacao-legibilidade", title: "Formatação e legibilidade", description: "Escolha formatos, estruturas e elementos que tornam seu currículo mais fácil de ler.", questions: [{ question: "Qual formato de currículo é mais indicado?", answer: "O formato ideal depende da vaga, mas deve priorizar leitura simples, seções claras e compatibilidade com o canal de candidatura." }] },
       { id: "palavras-chave", title: "Palavras-chave", description: "Aprenda a destacar competências e termos importantes para cada oportunidade.", questions: [{ question: "Como escolher palavras-chave para o currículo?", answer: "Use os termos que descrevem requisitos, ferramentas e competências presentes na vaga, sempre mantendo fidelidade à sua experiência." }] },
+      {
+        id: "profissoes-oficios",
+        title: "Profissões e ofícios gerais",
+        description: "Encontre orientações para apresentar experiências práticas em diferentes áreas do mercado de trabalho.",
+        questions: [
+          { question: "Como adaptar o currículo para uma profissão específica?", answer: "Destaque atividades realizadas, ferramentas dominadas e resultados que tenham relação direta com a profissão e a vaga desejada." },
+        ],
+      },
+      {
+        id: "servicos-atendimento",
+        title: "Serviços, comércio e atendimento",
+        description: "Guias práticos para caixas, recepcionistas, balconistas, vendedores e funções de atendimento ao cliente.",
+        questions: [
+          { question: "Como destacar experiência em atendimento ao cliente e vendas?", answer: "Mencione a rotina de atendimento, relacionamento com clientes, controle de caixa e cumprimento de metas comerciais com precisão." },
+        ],
+      },
+      {
+        id: "operacional-tecnico",
+        title: "Funções técnicas e operacionais",
+        description: "Orientações completas para motoristas, porteiros, eletricistas, mecânicos e equipes de manutenção.",
+        questions: [
+          { question: "O que destacar em currículos para cargos técnicos ou operacionais?", answer: "Destaque licenças obrigatórias (como CNH profissional ou certificações NR), equipamentos manuseados e rotinas de segurança cumpridas." },
+        ],
+      },
     ],
   },
   {
@@ -79,24 +103,12 @@ export const BLOG_HUBS: readonly BlogHub[] = [
           { question: "Qual o melhor momento para iniciar uma transição de carreira?", answer: "O momento ideal é quando você já mapeou o mercado-alvo, adquiriu competências essenciais para a nova área e construiu uma reserva financeira de apoio." },
         ],
       },
-    ],
-  },
-  {
-    id: "emprego",
-    path: "/?categoria=emprego",
-    label: "Direitos & Dinheiro",
-    title: "Direitos, CLT e Dinheiro: segurança no trabalho e na renda",
-    description: "Guias claros sobre direitos na CLT, rescisão, FGTS, INSS, processos seletivos na Gupy e proteção financeira para quem trabalha e sustenta a família.",
-    intro: "Entenda seus direitos trabalhistas, faça contas com clareza e evite armadilhas na contratação e na renda.",
-    shortcutArticleIds: ["gupy-resume-screening", "send-resume-by-whatsapp"],
-    clusters: [
       {
         id: "plataformas-recrutamento",
         title: "Plataformas de recrutamento e ATS",
         description: "Melhore sua candidatura em sites, sistemas de triagem e plataformas digitais de contratação.",
         questions: [
           { question: "Como aumentar as chances de o currículo ser encontrado?", answer: "Mantenha o currículo atualizado, use termos relacionados à vaga e preencha as informações solicitadas pela plataforma com consistência." },
-          { question: "Como funcionam os filtros de triagem da Gupy e outros ATS?", answer: "As plataformas utilizam algoritmos de correspondência com base em palavras-chave da vaga, requisitos obrigatórios e testes de perfil para ranquear candidatos." },
         ],
       },
       {
@@ -104,8 +116,50 @@ export const BLOG_HUBS: readonly BlogHub[] = [
         title: "Processos seletivos e entrevistas",
         description: "Estratégias para se destacar em etapas seletivas, dinâmicas de grupo e entrevistas com recrutadores.",
         questions: [
-          { question: "Como se preparar para entrevistas de emprego e dinâmicas online?", answer: "Estude o modelo de negócio da empresa, elabore exemplos reais utilizando o método STAR e prepare perguntas pertinentes para o entrevistador." },
-          { question: "O que são fatores críticos de sucesso em uma seleção?", answer: "São os critérios essenciais que diferenciam candidatos aprovados, como aderência técnica, comunicação assertiva e alinhamento com a cultura da equipe." },
+          { question: "Como se preparar para entrevistas de emprego e dinâmicas online?", answer: "Estude o modelo de negócio da empresa, elabore exemplos reais e prepare perguntas pertinentes para o entrevistador." },
+        ],
+      },
+      {
+        id: "retorno-mercado",
+        title: "Retorno ao mercado",
+        description: "Organize sua trajetória para voltar a buscar oportunidades com mais confiança.",
+        questions: [
+          { question: "Como explicar um período fora do mercado?", answer: "Apresente o período com transparência e destaque cursos, projetos, cuidados pessoais ou outras atividades relevantes realizadas nesse intervalo." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "emprego",
+    path: "/?categoria=emprego",
+    label: "Direitos & Dinheiro",
+    title: "Direitos, CLT e Dinheiro: segurança no trabalho e na renda",
+    description: "Guias claros sobre direitos na CLT, rescisão, FGTS, INSS, PIS/PASEP, seguro-desemprego e proteção financeira para quem trabalha e sustenta a família.",
+    intro: "Entenda seus direitos trabalhistas, faça contas com clareza e evite armadilhas na contratação e na renda.",
+    shortcutArticleIds: ["guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt"],
+    clusters: [
+      {
+        id: "direitos-clt-rescisao",
+        title: "Rescisão, Aviso Prévio e Jornada CLT",
+        description: "Regras práticas sobre demissão, aviso prévio, seguro-desemprego, férias e escala de trabalho.",
+        questions: [
+          { question: "Qual o prazo para a empresa pagar a rescisão trabalhista?", answer: "Pela CLT, a empresa tem até 10 dias corridos após o término do contrato para quitar as verbas rescisórias." },
+        ],
+      },
+      {
+        id: "salario-beneficios-tabelas",
+        title: "Salário, Tabelas e Benefícios",
+        description: "Tabelas atualizadas de INSS, IRRF, Salário Mínimo, 13º salário e calendário do PIS/PASEP.",
+        questions: [
+          { question: "Como conferir os descontos do INSS e IRRF no holerite?", answer: "O cálculo é progressivo por faixa salarial; você pode simular os valores exatos na calculadora gratuita de salário líquido do Applin." },
+        ],
+      },
+      {
+        id: "fgts-credito-trabalhador",
+        title: "FGTS, Saque-Aniversário e Crédito CLT",
+        description: "Regras de saque do FGTS, multa de 40% e cuidados com empréstimo consignado CLT.",
+        questions: [
+          { question: "Quem opta pelo saque-aniversário perde a multa de 40% na demissão?", answer: "Não. A multa rescisória de 40% continua garantida na demissão sem justa causa, mas o saldo principal fica retido." },
         ],
       },
     ],
@@ -114,35 +168,33 @@ export const BLOG_HUBS: readonly BlogHub[] = [
     id: "profissoes",
     path: "/?categoria=profissoes",
     label: "Negócios & MEI",
-    title: "Negócios, MEI e Ofícios: trabalho real e renda própria",
-    description: "Conteúdos práticos para autônomos, microempreendedores (MEI), prestadores de serviços e ofícios essenciais que geram renda com trabalho honesto.",
-    intro: "Orientações pé no chão para organizar serviços próprios, formalizar o MEI e valorizar ofícios essenciais.",
-    shortcutArticleIds: ["cashier-resume", "driver-resume", "electrician-resume"],
+    title: "Negócios, MEI e Renda Própria: formalização e finanças",
+    description: "Conteúdos práticos para autônomos e microempreendedores individuais (MEI): DAS, teto de faturamento, abertura gratuita no Gov.br e finanças do negócio.",
+    intro: "Orientações pé no chão para organizar serviços próprios, formalizar o MEI e proteger sua renda.",
+    shortcutArticleIds: ["self-employed-resume"],
     clusters: [
       {
-        id: "profissoes-oficios",
-        title: "Profissões e ofícios gerais",
-        description: "Encontre orientações para apresentar experiências práticas em diferentes áreas do mercado de trabalho.",
+        id: "mei-regras-obrigacoes",
+        title: "Abertura, DAS e Regras do MEI",
+        description: "Passo a passo gratuito no Gov.br, tabela do DAS-MEI, limite de faturamento e nota fiscal.",
         questions: [
-          { question: "Como adaptar o currículo para uma profissão específica?", answer: "Destaque atividades realizadas, ferramentas dominadas e resultados que tenham relação direta com a profissão e a vaga desejada." },
+          { question: "Quanto custa abrir um MEI no Gov.br?", answer: "A abertura do MEI pelo Portal do Empreendedor (Gov.br) é 100% gratuita; você paga apenas o boleto mensal do DAS após formalizado." },
         ],
       },
       {
-        id: "servicos-atendimento",
-        title: "Serviços, comércio e atendimento",
-        description: "Guias práticos para caixas, recepcionistas, balconistas, vendedores e funções de atendimento ao cliente.",
+        id: "financas-autonomos",
+        title: "Finanças e Comparativo CLT vs. MEI",
+        description: "Contas PJ gratuitas, maquininhas, aposentadoria do autônomo e comparativo financeiro entre CLT e MEI.",
         questions: [
-          { question: "Como destacar experiência em atendimento ao cliente e vendas?", answer: "Mencione a rotina de atendimento, relacionamento com clientes, controle de caixa e cumprimento de metas comerciais com precisão." },
-          { question: "Cursos rápidos de atendimento valorizam o currículo?", answer: "Sim, especialmente cursos de técnicas de vendas, relações interpessoais, sistemas de PDV e atendimento ao público." },
+          { question: "Vale a pena sair da CLT para ser MEI?", answer: "Depende do valor ofertado: é preciso incluir no cálculo férias + 1/3, 13º salário, FGTS e contribuição previdenciária." },
         ],
       },
       {
-        id: "operacional-tecnico",
-        title: "Funções técnicas e operacionais",
-        description: "Orientações completas para motoristas, porteiros, eletricistas, mecânicos e equipes de manutenção.",
+        id: "experiencia-informal-autonomo",
+        title: "Trabalho autônomo e renda própria",
+        description: "Organize serviços autônomos e transforme trabalho independente em renda previsível.",
         questions: [
-          { question: "O que destacar em currículos para cargos técnicos ou operacionais?", answer: "Destaque licenças obrigatórias (como CNH profissional ou certificações NR), equipamentos manuseados e rotinas de segurança cumpridas." },
-          { question: "Como comprovar experiência em ofícios manuais sem carteira assinada?", answer: "Descreva os tipos de serviços prestados, projetos concluídos, referências de clientes e fotos de trabalhos realizados quando aplicável." },
+          { question: "Autônomo pode contribuir para o INSS sem ter empresa?", answer: "Sim, como contribuinte individual ou formalizando-se como MEI quando a atividade for permitida." },
         ],
       },
     ],
@@ -152,13 +204,19 @@ export const BLOG_HUBS: readonly BlogHub[] = [
     path: "/?categoria=mercado-de-trabalho",
     label: "Mercado & Dados",
     title: "Mercado e Dados do Brasil: emprego, salários e longevidade",
-    description: "Análises com dados do IBGE, Novo Caged e CBO sobre setores que contratam, salários reais, trabalho autônomo e recolocação após os 45 e 50 anos.",
+    description: "Análises com dados reais do IBGE, Novo Caged e CBO sobre setores que mais contratam, evolução salarial e recolocação profissional após os 45 e 50 anos.",
     intro: "Acompanhe os números reais do emprego no Brasil e entenda onde estão as oportunidades mais seguras.",
-    shortcutArticleIds: ["return-to-work-resume", "self-employed-resume", "older-worker-resume"],
+    shortcutArticleIds: ["older-worker-resume"],
     clusters: [
+      {
+        id: "mercado-dados-indicadores",
+        title: "Novo CAGED, IBGE e Indicadores",
+        description: "Balanços oficiais do emprego formal, PNAD Contínua e tendências salariais no Brasil.",
+        questions: [
+          { question: "Quais setores mais contratam com carteira assinada?", answer: "Serviços, comércio e indústria lideram o saldo de admissões no Novo CAGED." },
+        ],
+      },
       { id: "profissionais-50-plus", title: "Profissionais 50+", description: "Valorize experiência e atualize sua apresentação profissional.", questions: [{ question: "Como destacar experiência sem deixar o currículo muito longo?", answer: "Priorize experiências recentes e relevantes, resumindo atividades antigas que ainda contribuam para a vaga pretendida." }] },
-      { id: "experiencia-informal-autonomo", title: "Experiência autônoma e informal", description: "Transforme trabalhos autônomos e informais em experiências profissionais claras.", questions: [{ question: "Experiência informal pode entrar no currículo?", answer: "Sim. Descreva a atividade, o período, as responsabilidades e as competências desenvolvidas de forma objetiva." }] },
-      { id: "retorno-mercado", title: "Retorno ao mercado", description: "Organize sua trajetória para voltar a buscar oportunidades com mais confiança.", questions: [{ question: "Como explicar um período fora do mercado?", answer: "Apresente o período com transparência e destaque cursos, projetos, cuidados pessoais ou outras atividades relevantes realizadas nesse intervalo." }] },
     ],
   },
 ] as const;
@@ -175,17 +233,23 @@ export const CLUSTER_TO_HUB: Record<BlogCluster, BlogHubId> = {
   "ats-fundamentos": "curriculo",
   "formatacao-legibilidade": "curriculo",
   "palavras-chave": "curriculo",
+  "profissoes-oficios": "curriculo",
+  "servicos-atendimento": "curriculo",
+  "operacional-tecnico": "curriculo",
   carreira: "carreira",
   "primeiro-emprego-estagio": "carreira",
   "transicao-de-carreira": "carreira",
-  "plataformas-recrutamento": "emprego",
-  "processos-seletivos": "emprego",
-  "profissoes-oficios": "profissoes",
-  "servicos-atendimento": "profissoes",
-  "operacional-tecnico": "profissoes",
+  "plataformas-recrutamento": "carreira",
+  "processos-seletivos": "carreira",
+  "retorno-mercado": "carreira",
+  "direitos-clt-rescisao": "emprego",
+  "salario-beneficios-tabelas": "emprego",
+  "fgts-credito-trabalhador": "emprego",
+  "mei-regras-obrigacoes": "profissoes",
+  "financas-autonomos": "profissoes",
+  "experiencia-informal-autonomo": "profissoes",
+  "mercado-dados-indicadores": "mercado-de-trabalho",
   "profissionais-50-plus": "mercado-de-trabalho",
-  "experiencia-informal-autonomo": "mercado-de-trabalho",
-  "retorno-mercado": "mercado-de-trabalho",
 };
 
 export function getBlogHubForCluster(cluster?: string): BlogHub {

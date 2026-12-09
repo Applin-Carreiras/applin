@@ -130,7 +130,10 @@ interface BlogArticleLayoutProps {
   mostReadSlugs?: readonly string[];
   livePosts?: readonly BlogPost[];
   webStory?: Pick<WebStoryRecord, "slug">;
+  coverCreditNote?: string;
 }
+
+const MEANINGFUL_UPDATE_THRESHOLD_MS = 60 * 60 * 1000;
 
 function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly string[] }): boolean {
   const textToSearch = [
@@ -163,7 +166,7 @@ function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly s
   return sensitiveKeywords.some((keyword) => textToSearch.includes(keyword));
 }
 
-export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs, livePosts, webStory }: BlogArticleLayoutProps) {
+export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs, livePosts, webStory, coverCreditNote }: BlogArticleLayoutProps) {
   const isNews = post.type === "news";
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);
@@ -176,7 +179,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const hasMeaningfulUpdate = Boolean(
     post.publishedAt &&
       editorialUpdatedAt &&
-      Date.parse(editorialUpdatedAt) > Date.parse(post.publishedAt),
+      Date.parse(editorialUpdatedAt) - Date.parse(post.publishedAt) >= MEANINGFUL_UPDATE_THRESHOLD_MS,
   );
   const discoverySection = isNews ? (
     (() => {
@@ -200,7 +203,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
       );
     })()
   ) : (
-    <RelatedBlogPosts currentPost={post} />
+    <RelatedBlogPosts currentPost={post} livePosts={livePosts} />
   );
 
   return (
@@ -211,16 +214,16 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
       <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
       {/* ARTICLE HEADER (Estilo InfoMoney: compacto no mobile e com hierarquia clara Título -> Lide -> Autor) */}
-      <header className="mt-4 sm:mt-6 space-y-3.5 sm:space-y-4 border-b border-zinc-200 dark:border-zinc-800 pb-5 sm:pb-6">
-        <h1 className="font-heading text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl md:text-[40px] leading-[1.15] text-balance">
+      <header className="mt-2.5 sm:mt-4 space-y-2.5 sm:space-y-3.5 border-b border-zinc-200 dark:border-zinc-800 pb-4 sm:pb-5">
+        <h1 className="font-heading text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl md:text-[40px] leading-[1.15] text-balance">
           {post.title}
         </h1>
 
-        <p className="hero-answer w-full text-base sm:text-lg leading-[1.65] text-zinc-700 dark:text-zinc-300 font-normal">
+        <p className="hero-answer w-full text-[15px] sm:text-lg leading-[1.55] sm:leading-[1.65] text-zinc-700 dark:text-zinc-300 font-normal">
           {renderInlineContent(post.heroAnswer, undefined, livePosts)}
         </p>
 
-        <div className="flex flex-col gap-3 border-t border-zinc-200/80 dark:border-zinc-800/80 pt-3.5">
+        <div className="flex flex-col gap-2.5 border-t border-zinc-200/80 dark:border-zinc-800/80 pt-3">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
             <Link
               href={getBlogAuthorUrl(authorEntity.name)}
@@ -284,6 +287,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           media={post.media}
           title={post.title}
           className="w-full"
+          creditNote={coverCreditNote ? renderInlineContent(coverCreditNote, undefined, livePosts) : undefined}
         />
 
         {/* Integrated Table of Contents: Collapsible accordion right below cover image (oculto em notícias) */}

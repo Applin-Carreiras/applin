@@ -7,6 +7,31 @@ interface FaqItem {
 }
 
 const TOOL_FAQS: Record<string, { title: string; items: FaqItem[] }> = {
+  'calculadora-seguro-desemprego': {
+    title: 'Dúvidas Frequentes sobre Seguro-Desemprego',
+    items: [
+      {
+        question: 'Quantos meses preciso ter trabalhado para receber o Seguro-Desemprego?',
+        answer:
+          'Pela Lei nº 7.998/1990, na 1ª solicitação é preciso ter pelo menos 12 meses de carteira assinada nos últimos 18 meses; na 2ª solicitação, 9 meses nos últimos 12 meses; e a partir da 3ª solicitação, 6 meses imediatamente anteriores à demissão.',
+      },
+      {
+        question: 'Quem pede demissão ou faz acordo (Art. 484-A) tem direito ao Seguro-Desemprego?',
+        answer:
+          'Não. O Seguro-Desemprego é liberado apenas na demissão sem justa causa pelo empregador (ou rescisão indireta). No pedido de demissão, justa causa ou demissão por acordo, o benefício não é pago.',
+      },
+      {
+        question: 'Qual é o prazo para pedir o Seguro-Desemprego pelo aplicativo?',
+        answer:
+          'O trabalhador formal tem de 7 a 120 dias corridos após a data da demissão para solicitar o benefício gratuitamente pelo aplicativo Carteira de Trabalho Digital ou pelo portal Gov.br.',
+      },
+      {
+        question: 'O valor da parcela pode ser menor que o salário mínimo?',
+        answer:
+          'Não. Por lei, nenhuma parcela do Seguro-Desemprego pode ficar abaixo do salário mínimo vigente, mesmo que 80% da média salarial dê um valor inferior.',
+      },
+    ],
+  },
   'calculadora-rescisao-clt': {
     title: 'Dúvidas Frequentes sobre Rescisão Trabalhista',
     items: [

@@ -81,6 +81,62 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain("Atualizado em <time dateTime=\"2026-11-30T00:02:41.000Z\">29 de novembro de 2026 às 21:02");
   });
 
+  it("hides update date when difference from publication is under 1 hour, uses larger mobile H1, compact breadcrumb and coverCreditNote", () => {
+    const post = {
+      ...basePost,
+      publishedAt: "2026-12-08T15:31:00.000Z",
+      updatedAt: "2026-12-08T15:32:00.000Z",
+      media: {
+        coverHorizontal: "https://cdn.applin.com.br/blog/articles/test/cover-horizontal.webp",
+        coverAlt: "Profissional aplicando vacina",
+      },
+    };
+
+    const page = document.createElement("div");
+    page.innerHTML = renderToStaticMarkup(
+      <BlogArticleLayout
+        post={post}
+        Content={DummyContent}
+        coverCreditNote="Foto de capa de Petra Mafalda, via [Wikimedia Commons](https://commons.wikimedia.org/), sob licença [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.pt)."
+      />,
+    );
+
+    const nav = page.querySelector('nav[aria-label="Breadcrumb"]')!;
+    const h1 = page.querySelector("h1")!;
+    const figcaption = page.querySelector("figcaption")!;
+
+    expect(page.innerHTML).not.toContain("Atualizado em");
+    expect(h1.className).toContain("text-[28px]");
+    expect(nav.textContent).not.toContain(post.title);
+    expect(figcaption.textContent).toContain("Petra Mafalda");
+    expect(figcaption.querySelector('a[href="https://creativecommons.org/licenses/by/2.0/deed.pt"]')).not.toBeNull();
+  });
+
+  it("resolves livePosts inside RelatedBlogPosts for newly published slugs absent from static registry", () => {
+    const newLiveGuide: BlogPost = {
+      ...basePost,
+      articleId: "live-uuid-enfermagem-2027" as BlogPost["articleId"],
+      slug: "curriculo-tecnico-de-enfermagem-live-test" as BlogPostSlug,
+      title: "Currículo Técnico de Enfermagem Live Test",
+      status: "published",
+    };
+    const postWithLiveRelated = {
+      ...basePost,
+      relatedArticleIds: ["live-uuid-enfermagem-2027"],
+    };
+
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout
+        post={postWithLiveRelated}
+        Content={DummyContent}
+        livePosts={[postWithLiveRelated, newLiveGuide]}
+      />,
+    );
+
+    expect(html).toContain("/blog/curriculo-tecnico-de-enfermagem-live-test");
+    expect(html).toContain("Currículo Técnico de Enfermagem Live Test");
+  });
+
   it("uses editorialUpdatedAt for news and ignores technical updatedAt changes", () => {
     const post = {
       ...basePost,

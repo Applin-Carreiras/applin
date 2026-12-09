@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { notFound, permanentRedirect } from "next/navigation";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
-import BlogBlockRenderer from "@/components/blog/BlogBlockRenderer";
-import ApplinLePlayer from "@/components/blog/ApplinLePlayer";
+import BlogBlockRenderer, { extractTrailingCoverCreditNote } from "@/components/blog/BlogBlockRenderer";
+import ContextualArticleCallout from "@/components/blog/ContextualArticleCallout";
+import { getContextualLinks } from "@/lib/editorial/interlinking";
+import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import { getLiveApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
+
+const ApplinLePlayer = dynamic(() => import("@/components/blog/ApplinLePlayer"));
 import { AdSenseInArticle } from "@/components/blog/AdSenseUnit";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
 import { resolveArticleBySlug, fetchMostReadSlugs, fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
@@ -138,10 +143,15 @@ export async function BlogArticleRoute({
 
   const applinLePodcast = await getLiveApplinLePodcast(slug);
   const linkedWebStory = findWebStoryForPost(webStories, slug);
+  const { blocks: renderableBlocks, coverCreditNote } = extractTrailingCoverCreditNote(resolved.blocks);
+  const contextualLinks = getContextualLinks(
+    resolved.post,
+    livePosts && livePosts.length > 0 ? livePosts : blogPostsFromRegistry,
+  );
 
   const Content = () => (
     <BlogBlockRenderer
-      blocks={resolved.blocks}
+      blocks={renderableBlocks}
       posts={livePosts}
       article={resolved.post}
       videoSlot={
@@ -153,6 +163,11 @@ export async function BlogArticleRoute({
         ) : undefined
       }
       adSlot={<AdSenseInArticle />}
+      contextualArticleSlot={
+        contextualLinks.article ? (
+          <ContextualArticleCallout variant="article" post={contextualLinks.article} />
+        ) : undefined
+      }
     />
   );
 
@@ -173,6 +188,7 @@ export async function BlogArticleRoute({
         mostReadSlugs={mostReadSlugs}
         livePosts={livePosts}
         webStory={linkedWebStory}
+        coverCreditNote={coverCreditNote}
       />
     </>
   );

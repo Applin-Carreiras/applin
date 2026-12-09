@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { BlogArticleMedia } from "@/lib/editorial/types";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 
@@ -6,6 +7,7 @@ interface BlogArticleCoverProps {
   media?: BlogArticleMedia;
   title: string;
   className?: string;
+  creditNote?: ReactNode;
 }
 
 function resolveCreditText(media?: BlogArticleMedia): string {
@@ -34,7 +36,7 @@ function resolveCreditText(media?: BlogArticleMedia): string {
   return "Arte: Applin Editorial";
 }
 
-export default function BlogArticleCover({ media, title, className }: BlogArticleCoverProps) {
+export default function BlogArticleCover({ media, title, className, creditNote }: BlogArticleCoverProps) {
   if (!media?.coverHorizontal) {
     return null;
   }
@@ -58,9 +60,11 @@ export default function BlogArticleCover({ media, title, className }: BlogArticl
           className="w-full object-cover aspect-[1200/630] max-h-[210px] sm:max-h-none"
         />
       </div>
-      <figcaption className="mt-2.5 text-xs sm:text-sm font-normal text-zinc-600 dark:text-zinc-400 leading-relaxed">
+      <figcaption className="mt-2 text-xs font-normal text-zinc-500 dark:text-zinc-400 leading-relaxed [&_a]:underline [&_a]:decoration-zinc-400 [&_a]:hover:text-zinc-900 dark:[&_a]:hover:text-zinc-100">
         <span>{description} — </span>
-        {media.sourcePageUrl ? (
+        {creditNote ? (
+          <span>{creditNote}</span>
+        ) : media.sourcePageUrl ? (
           <a
             href={media.sourcePageUrl}
             target="_blank"

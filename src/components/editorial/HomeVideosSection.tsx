@@ -1,11 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
 import type { EditorialVideoItem } from "@/lib/editorial/videos";
 import { formatEditorialDate } from "@/lib/editorial/formatDate";
-import VideoPlaylistLightboxModal from "./VideoPlaylistLightboxModal";
+
+const VideoPlaylistLightboxModal = dynamic(() => import("./VideoPlaylistLightboxModal"), {
+  ssr: false,
+});
 
 interface HomeVideosSectionProps {
   videos: readonly EditorialVideoItem[];
@@ -90,12 +94,14 @@ export default function HomeVideosSection({ videos }: HomeVideosSectionProps) {
         })}
       </div>
 
-      <VideoPlaylistLightboxModal
-        videos={longVideos}
-        activeVideoId={activeVideoId}
-        onClose={() => setActiveVideoId(null)}
-        onSelectVideo={(id) => setActiveVideoId(id)}
-      />
+      {activeVideoId !== null && (
+        <VideoPlaylistLightboxModal
+          videos={longVideos}
+          activeVideoId={activeVideoId}
+          onClose={() => setActiveVideoId(null)}
+          onSelectVideo={(id) => setActiveVideoId(id)}
+        />
+      )}
     </section>
   );
 }

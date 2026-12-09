@@ -4,6 +4,8 @@ import BlogBlockRenderer, {
   renderInlineContent,
   findVideoInsertionIndex,
   findAdInsertionIndex,
+  extractTrailingCoverCreditNote,
+  sanitizeTableSourceNote,
 } from "./BlogBlockRenderer";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 
@@ -150,36 +152,89 @@ describe("BlogBlockRenderer", () => {
     expect(body.querySelectorAll('a[href="/ferramentas/gerador-curriculo-ats"]')).toHaveLength(1);
   });
 
-  it("compacts matching experience pairs and preserves existing generator links", () => {
+  it("compacts matching experience pairs without leaking markdown asterisks and preserves existing generator links", () => {
     const blocks: EditorialBlock[] = [
-      { type: "list", items: ["**Em vez de escrever:** *Fazia rondas.*"] },
-      { type: "paragraph", content: "**Escreva:** *Realizava rondas preventivas.*" },
+      { type: "list", items: ["**Em vez de escrever:** “Experiência em todos os setores do hospital.”"] },
+      { type: "paragraph", content: "**Escreva:** “Atuei em clínica médica e acompanhei a passagem de plantão.”" },
       { type: "whatsapp_message", messageText: "Olá! Segue meu currículo." },
       { type: "paragraph", content: "[Personalize](https://applin.com.br/ferramentas/gerador-mensagem-whatsapp?origem=guia)" },
     ];
     const body = document.createElement("div");
     body.innerHTML = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
 
-    expect(body.innerHTML).toContain("Fraca:");
-    expect(body.innerHTML).toContain("border-[#C92A2A]");
-    expect(body.innerHTML).toContain("Melhor:");
-    expect(body.innerHTML).toContain("border-[#0C2340]");
+    expect(body.innerHTML).toContain("Fraca");
+    expect(body.innerHTML).toContain("border-[#BA2221]");
+    expect(body.innerHTML).toContain("Melhor");
+    expect(body.innerHTML).toContain("border-[#0A2540]");
+    expect(body.textContent).not.toContain("**");
     expect(body.querySelectorAll('a[href*="gerador-mensagem-whatsapp"]')).toHaveLength(1);
   });
 
-  it("highlights bracketed placeholders in example box with high contrast badge", () => {
+  it("highlights bracketed placeholders inline without amber pill boxes and bolds resume labels", () => {
     const blocks: EditorialBlock[] = [
       {
         type: "example_box",
         title: "Modelo de Perfil",
-        paragraphs: ["Atuo como [Cargo Desejado] com foco em [Área de Especialização]."],
+        paragraphs: [
+          "Objetivo — Técnico de enfermagem em [setor ou tipo de vaga].",
+          "Atuo como [Cargo Desejado] com foco em [Área de Especialização].",
+        ],
       },
     ];
 
     const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
-    expect(html).toContain("bg-amber-100");
+    expect(html).not.toContain("bg-amber-100");
+    expect(html).not.toContain("inline-block");
+    expect(html).toContain("border-dashed");
+    expect(html).toContain("Objetivo — </strong>");
     expect(html).toContain("[Cargo Desejado]");
     expect(html).toContain("[Área de Especialização]");
+  });
+
+  it("parses links inside italic spans and renders discreet table source notes without CDN json links", () => {
+    const blocks: EditorialBlock[] = [
+      {
+        type: "table",
+        headers: ["Ocupação", "Salário médio"],
+        rows: [["Técnico de enfermagem, CBO 3222-05", "R$ 2.539,31"]],
+      },
+      {
+        type: "paragraph",
+        content:
+          "*Fonte: Novo Caged / MTE e CBO 2002, referência abril de 2026, via [Base dos Dados](https://basedosdados.org/dataset/562b56a3-0b01-4735-a049-eeac5681f056). [Dados do recorte](https://cdn.applin.com.br/dados/caged_cbo_45_mais/latest.json).*",
+      },
+    ];
+
+    const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
+    expect(html).toContain("not-prose mt-2! mb-6 text-xs");
+    expect(html).toContain('href="https://basedosdados.org/dataset/562b56a3-0b01-4735-a049-eeac5681f056"');
+    expect(html).toContain(">Base dos Dados</a>");
+    expect(html).not.toContain("[Base dos Dados](");
+    expect(html).not.toContain("cdn.applin.com.br/dados/");
+    expect(html).not.toContain("latest.json");
+    expect(sanitizeTableSourceNote("Fonte: [Base](https://example.com). [JSON](https://cdn.applin.com.br/dados/x/latest.json).")).toBe(
+      "Fonte: [Base](https://example.com)."
+    );
+  });
+
+  it("extracts trailing cover photo credit paragraph into coverCreditNote", () => {
+    const blocks: EditorialBlock[] = [
+      { type: "paragraph", content: "Parágrafo final do artigo." },
+      {
+        type: "paragraph",
+        content:
+          "Foto de capa de Petra Mafalda, Prefeitura de Florianópolis, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vacina%C3%A7%C3%A3o.jpg), sob licença [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.pt).",
+      },
+    ];
+
+    const extracted = extractTrailingCoverCreditNote(blocks);
+    expect(extracted.blocks).toHaveLength(1);
+    expect(extracted.coverCreditNote).toContain("Petra Mafalda");
+    expect(extracted.coverCreditNote).toContain("CC BY 2.0");
+
+    const unchanged = extractTrailingCoverCreditNote([{ type: "paragraph", content: "Texto comum." }]);
+    expect(unchanged.blocks).toHaveLength(1);
+    expect(unchanged.coverCreditNote).toBeUndefined();
   });
 
   it("parses inline links properly", () => {

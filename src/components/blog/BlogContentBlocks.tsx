@@ -120,6 +120,7 @@ export function EditorialCopyButton({
   successMessage,
   articleSlug,
   resource,
+  compact = false,
 }: {
   text?: string;
   getText?: () => string;
@@ -128,6 +129,7 @@ export function EditorialCopyButton({
   successMessage: string;
   articleSlug?: string;
   resource?: CopyResource;
+  compact?: boolean;
 }) {
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -149,16 +151,20 @@ export function EditorialCopyButton({
   }
 
   return (
-    <div className="mt-2">
+    <div className={compact ? "shrink-0" : "mt-3"}>
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex min-h-[48px] cursor-pointer items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] px-3 text-xs sm:text-sm font-medium text-[#0C2340] hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+        className={
+          compact
+            ? "inline-flex min-h-[48px] cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3 text-xs sm:text-sm font-semibold text-[#0A2540] hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+            : "inline-flex min-h-[48px] cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 text-xs sm:text-sm font-semibold text-[#0A2540] hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+        }
       >
         {status === "copied" ? (
-          <Check className="size-4" aria-hidden="true" />
+          <Check className="size-3.5 sm:size-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
         ) : (
-          <Copy className="size-4" aria-hidden="true" />
+          <Copy className="size-3.5 sm:size-4" aria-hidden="true" />
         )}
         {status === "copied" ? successLabel : label}
       </button>
@@ -185,22 +191,32 @@ export function BlogExampleBox({
   resource,
 }: BlogExampleBoxProps) {
   const contentRef = useRef<HTMLDivElement>(null);
+  const getResolvedText = () =>
+    copyText || (contentRef.current ? extractTextFromElement(contentRef.current) : "");
+
   const content = (
     <>
-      <div ref={contentRef} className="space-y-2 text-base leading-relaxed text-zinc-800 dark:text-zinc-200">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-[#E2E8F0] pb-2.5 dark:border-zinc-800">
+        <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          Substitua os termos sublinhados pelos seus dados
+        </span>
+        <EditorialCopyButton
+          compact
+          getText={getResolvedText}
+          label={copyLabel}
+          successLabel="Copiado!"
+          successMessage="Exemplo copiado para a área de transferência."
+          articleSlug={articleSlug}
+          resource={resource}
+        />
+      </div>
+      <div ref={contentRef} className="space-y-2.5 text-[15px] sm:text-base leading-[1.65] text-zinc-800 dark:text-zinc-200">
         {children}
       </div>
-      <EditorialCopyButton
-        getText={() => copyText || (contentRef.current ? extractTextFromElement(contentRef.current) : "")}
-        label={copyLabel}
-        successLabel="Copiado!"
-        successMessage="Exemplo copiado para a área de transferência."
-        articleSlug={articleSlug}
-        resource={resource}
-      />
     </>
   );
-  const cardClass = "not-prose min-w-0 rounded-lg border border-article-divider bg-article-utility";
+  const cardClass =
+    "not-prose min-w-0 rounded-lg border border-article-divider border-l-[3px] border-l-[#0A2540] bg-[#FFFFFF] dark:border-l-zinc-300 dark:bg-zinc-950";
 
   if (model) {
     return (
@@ -210,18 +226,18 @@ export function BlogExampleBox({
         data-copy-resource={resource}
         className={`${cardClass} group ${model.compactAfter ? "mb-3!" : ""}`}
       >
-        <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-3 py-2 text-base font-semibold text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-zinc-50 [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-zinc-900/60 px-3.5 py-2.5 text-[15px] sm:text-base font-semibold text-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-zinc-50 [&::-webkit-details-marker]:hidden rounded-t-lg group-open:rounded-b-none">
           {title}
-          <ChevronDown className="size-4 shrink-0 group-open:rotate-180" aria-hidden="true" />
+          <ChevronDown className="size-4 shrink-0 text-zinc-500 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
         </summary>
-        <div className="border-t border-article-divider p-3">{content}</div>
+        <div className="border-t border-article-divider p-3.5 sm:p-4">{content}</div>
       </details>
     );
   }
 
   return (
-    <section className={`${cardClass} p-3`} data-copy-resource={resource}>
-      <h3 id={headingId} className="mb-2 text-base font-semibold text-zinc-950 dark:text-zinc-50">{title}</h3>
+    <section className={`${cardClass} p-3.5 sm:p-4`} data-copy-resource={resource}>
+      <h3 id={headingId} className="mb-2.5 text-[15px] sm:text-base font-semibold text-[#0A2540] dark:text-zinc-50">{title}</h3>
       {content}
     </section>
   );
@@ -282,35 +298,33 @@ export function BlogComparisonTable({ rows }: BlogComparisonTableProps) {
         </table>
       </div>
 
-      <div className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] bg-[#FFFFFF] dark:divide-article-divider dark:border-article-divider dark:bg-zinc-950 sm:hidden">
+      <div className="divide-y divide-[#E2E8F0] rounded-lg border border-article-divider bg-[#FFFFFF] dark:divide-article-divider dark:bg-zinc-950 sm:hidden">
         {rows.map((row, idx) => (
           <article
             key={row.keyText || (typeof row.label === "string" ? row.label : idx)}
-            className="p-4"
+            className="p-4 space-y-3"
           >
-            <div className="pb-3">
-              <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
-                {row.label}
-              </h3>
-            </div>
+            <h3 className="text-[15px] font-bold text-[#0A2540] dark:text-zinc-100 leading-snug">
+              {row.label}
+            </h3>
 
-            <div className="space-y-3 text-base leading-relaxed">
-              <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+            <div className="space-y-2.5 text-[15px] leading-relaxed">
+              <div className="border-l-[3px] border-[#0A2540] pl-3 py-0.5 dark:border-zinc-300">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0A2540] dark:text-zinc-200">
                   <span aria-hidden="true" className="font-bold">✓</span>
                   <span>Recomendado</span>
                 </div>
-                <div className="text-zinc-800 dark:text-zinc-200 font-normal">
+                <div className="mt-0.5 text-zinc-800 dark:text-zinc-200 font-normal">
                   {row.recommended}
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300">
+              <div className="border-l-[3px] border-[#BA2221] pl-3 py-0.5 dark:border-red-400">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#BA2221] dark:text-red-400">
                   <span aria-hidden="true" className="font-bold">✕</span>
                   <span>Evitar</span>
                 </div>
-                <div className="text-zinc-800 dark:text-zinc-200 font-normal">
+                <div className="mt-0.5 text-zinc-800 dark:text-zinc-200 font-normal">
                   {row.avoid}
                 </div>
               </div>

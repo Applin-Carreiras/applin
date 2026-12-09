@@ -109,6 +109,8 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/blog/profissao-que-mais-cresceu-com-ia-eletricistas", destination: "/blog/curriculo-para-eletricista", statusCode: 301 },
   { source: "/blog/curriculo-ats-o-que-e", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
   { source: "/blog/curriculo-motorista-de-caminhao", destination: "/blog/curriculo-para-motorista", statusCode: 301 },
+  // Padronização de URL do Mês 2 (Auxiliar de Produção #10)
+  { source: "/blog/curriculo-auxiliar-de-producao", destination: "/blog/curriculo-para-auxiliar-de-producao", statusCode: 301 },
 ];
 
 export function getSeoRedirects(): SeoRedirect[] {

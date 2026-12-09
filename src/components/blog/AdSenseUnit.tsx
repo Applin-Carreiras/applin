@@ -4,6 +4,64 @@ import { useEffect, useRef, useState } from "react";
 
 const ADSENSE_SCRIPT_SRC =
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1617947243547979";
+const ADSENSE_IDLE_FALLBACK_MS = 8000;
+const INTERACTION_EVENTS = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
+
+let adSenseActivated = false;
+let adSenseScheduled = false;
+const adSenseWaiters = new Set<() => void>();
+
+function activateAdSenseScript() {
+  if (typeof window === "undefined") return;
+  if (!document.querySelector(`script[src*="adsbygoogle.js"]`)) {
+    const script = document.createElement("script");
+    script.src = ADSENSE_SCRIPT_SRC;
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    document.head.appendChild(script);
+  }
+  adSenseActivated = true;
+  for (const cb of adSenseWaiters) {
+    cb();
+  }
+  adSenseWaiters.clear();
+}
+
+/**
+ * Adia a injeção de `adsbygoogle.js` até a primeira interação real do leitor
+ * ou um fallback ocioso pós-LCP, reduzindo TBT na janela de hidratação inicial.
+ */
+function onAdSenseReady(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  if (adSenseActivated || document.querySelector(`script[src*="adsbygoogle.js"]`)) {
+    adSenseActivated = true;
+    callback();
+    return () => {};
+  }
+
+  adSenseWaiters.add(callback);
+
+  if (!adSenseScheduled) {
+    adSenseScheduled = true;
+
+    const trigger = () => {
+      clearTimeout(timerId);
+      for (const evt of INTERACTION_EVENTS) {
+        window.removeEventListener(evt, trigger);
+      }
+      activateAdSenseScript();
+    };
+
+    const timerId = setTimeout(trigger, ADSENSE_IDLE_FALLBACK_MS);
+    for (const evt of INTERACTION_EVENTS) {
+      window.addEventListener(evt, trigger, { once: true, passive: true });
+    }
+  }
+
+  return () => {
+    adSenseWaiters.delete(callback);
+  };
+}
 
 export interface AdSenseUnitProps {
   slot: string;
@@ -49,17 +107,13 @@ export default function AdSenseUnit({
     const element = adRef.current;
     if (!element || typeof window === "undefined") return;
 
-    // Injeta o script do AdSense sem `data-nscript` do next/script (evita aviso no console)
-    if (!document.querySelector(`script[src*="adsbygoogle.js"]`)) {
-      const script = document.createElement("script");
-      script.src = ADSENSE_SCRIPT_SRC;
-      script.async = true;
-      script.crossOrigin = "anonymous";
-      document.head.appendChild(script);
-    }
+    let resizeObserver: ResizeObserver | undefined;
+    let intersectionObserver: IntersectionObserver | undefined;
+    let rafId: number | undefined;
+    let cancelled = false;
 
     const pushAd = () => {
-      if (pushedRef.current) return;
+      if (pushedRef.current || cancelled) return;
       try {
         const alreadyFilled =
           element.getAttribute("data-ad-status") ||
@@ -76,32 +130,59 @@ export default function AdSenseUnit({
 
     const minWidth = format === "fluid" ? 250 : 1;
 
-    // Só dispara se o elemento estiver renderizado com largura mínima exigida (evita TagError availableWidth=0 ou <250px no fluid)
-    if (element.clientWidth >= minWidth) {
-      pushAd();
-      return;
-    }
+    // Só dispara quando o slot estiver com largura mínima exigida (evita TagError availableWidth=0 ou <250px no fluid)
+    const schedulePushWhenSized = () => {
+      if (cancelled || pushedRef.current) return;
+      if (element.clientWidth >= minWidth) {
+        pushAd();
+        return;
+      }
 
-    if (typeof ResizeObserver !== "undefined") {
-      const observer = new ResizeObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.contentRect.width >= minWidth) {
-            pushAd();
-            observer.disconnect();
-            break;
+      if (typeof ResizeObserver !== "undefined") {
+        resizeObserver = new ResizeObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.contentRect.width >= minWidth) {
+              pushAd();
+              resizeObserver?.disconnect();
+              break;
+            }
           }
-        }
-      });
-      observer.observe(element);
-      return () => observer.disconnect();
-    } else {
-      const raf = requestAnimationFrame(() => {
-        if (element.clientWidth >= minWidth) {
-          pushAd();
-        }
-      });
-      return () => cancelAnimationFrame(raf);
-    }
+        });
+        resizeObserver.observe(element);
+      } else {
+        rafId = requestAnimationFrame(() => {
+          if (element.clientWidth >= minWidth) {
+            pushAd();
+          }
+        });
+      }
+    };
+
+    const cancelReady = onAdSenseReady(() => {
+      if (cancelled || pushedRef.current) return;
+      if (typeof IntersectionObserver !== "undefined") {
+        intersectionObserver = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              intersectionObserver?.disconnect();
+              schedulePushWhenSized();
+            }
+          },
+          { rootMargin: "300px 0px" }
+        );
+        intersectionObserver.observe(element);
+      } else {
+        schedulePushWhenSized();
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      cancelReady();
+      intersectionObserver?.disconnect();
+      resizeObserver?.disconnect();
+      if (rafId !== undefined) cancelAnimationFrame(rafId);
+    };
   }, [format]);
 
   if (collapseWhenUnfilled && isUnfilled) {

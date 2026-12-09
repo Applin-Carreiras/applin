@@ -3,6 +3,7 @@
 import React, { useState, useRef } from "react";
 import { MessageSquare, Copy, Check, Send, RotateCcw, HelpCircle, ShieldCheck } from "lucide-react";
 import ToolSharePrompt from "./ToolSharePrompt";
+import ToolNextStepsCard from "./ToolNextStepsCard";
 
 type SituacaoVaga = "anuncio" | "primeiro_emprego" | "indicacao" | "experiente" | "followup";
 
@@ -307,6 +308,8 @@ export default function WhatsAppMessageGenerator() {
               <span>Enviar Direto para o WhatsApp</span>
             </a>
           </div>
+
+          <ToolNextStepsCard toolSlug="gerador-mensagem-whatsapp" />
 
           <ToolSharePrompt
             toolSlug="gerador-mensagem-whatsapp"

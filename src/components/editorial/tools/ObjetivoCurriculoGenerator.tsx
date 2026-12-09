@@ -4,6 +4,7 @@ import React, { useState, useRef } from "react";
 import { Sparkles, Copy, Check, RotateCcw, HelpCircle, ShieldCheck } from "lucide-react";
 import { CurriculoA4Mockup } from "./CurriculoA4Mockup";
 import ToolSharePrompt from "./ToolSharePrompt";
+import ToolNextStepsCard from "./ToolNextStepsCard";
 
 type AreaAtuacao =
   | "servicos_gerais"
@@ -477,6 +478,8 @@ export default function ObjetivoCurriculoGenerator() {
               <span>{copiado ? "Objetivo Copiado com Sucesso!" : "Copiar Frase de Objetivo"}</span>
             </button>
           </div>
+
+          <ToolNextStepsCard toolSlug="gerador-objetivo-curriculo" />
 
           <ToolSharePrompt
             toolSlug="gerador-objetivo-curriculo"
