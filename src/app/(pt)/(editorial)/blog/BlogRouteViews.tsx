@@ -13,6 +13,7 @@ import { AdSenseInArticle } from "@/components/blog/AdSenseUnit";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
 import { resolveArticleBySlug, fetchMostReadSlugs, fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { fetchPublishedWebStories, findWebStoryForPost } from "@/lib/editorial/webStoriesService";
+import { fetchLiveEditorialVideos, findRelatedShortsForArticle } from "@/lib/editorial/videos";
 import { fetchApprovedArticleComments } from "@/lib/db/dynamo";
 import { isCommentsFeatureEnabled } from "@/lib/features";
 import type { BlogLocale, BlogPostSlug } from "@/lib/seo/blog";
@@ -112,12 +113,13 @@ export async function BlogArticleRoute({
   const commentsPromise = isCommentsFeatureEnabled()
     ? fetchApprovedArticleComments(slug)
     : Promise.resolve(undefined);
-  const [resolved, mostReadSlugs, approvedComments, livePosts, webStories] = await Promise.all([
+  const [resolved, mostReadSlugs, approvedComments, livePosts, webStories, editorialVideos] = await Promise.all([
     resolveArticleBySlug(locale, slug),
     fetchMostReadSlugs(),
     commentsPromise,
     fetchLiveEditorialPosts().catch(() => undefined),
     fetchPublishedWebStories(48),
+    fetchLiveEditorialVideos().catch(() => []),
   ]);
 
   if (!resolved || resolved.post.status !== "published") {
@@ -148,6 +150,9 @@ export async function BlogArticleRoute({
     resolved.post,
     livePosts && livePosts.length > 0 ? livePosts : blogPostsFromRegistry,
   );
+  const relatedShorts = isNewsPost
+    ? []
+    : findRelatedShortsForArticle(editorialVideos, { ...resolved.post, slug }, 4);
 
   const Content = () => (
     <BlogBlockRenderer
@@ -189,6 +194,7 @@ export async function BlogArticleRoute({
         livePosts={livePosts}
         webStory={linkedWebStory}
         coverCreditNote={coverCreditNote}
+        relatedShorts={relatedShorts}
       />
     </>
   );

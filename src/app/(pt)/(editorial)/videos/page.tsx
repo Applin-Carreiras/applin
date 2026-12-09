@@ -17,17 +17,17 @@ export const revalidate = 1800;
 const VIDEOS_HUB_URL = `${BLOG_SITE_URL}/videos`;
 
 export const metadata: Metadata = {
-  title: "Vídeos sobre Currículo, Carreira e Emprego | Applin",
+  title: "Vídeos Curtos sobre Currículo, Carreira e Emprego | Applin",
   description:
-    "Assista aos vídeos e ensaios narrados do canal Applin Carreiras no YouTube sobre currículo, entrevistas, CLT, benefícios e mercado de trabalho.",
+    "Assista aos vídeos curtos e dicas práticas do canal Applin Carreiras sobre currículo, WhatsApp, entrevistas, carreira 50+ e trabalho autônomo.",
   alternates: {
     canonical: VIDEOS_HUB_URL,
   },
   robots: buildIndexableRobots(true),
   openGraph: {
-    title: "Vídeos sobre Currículo, Carreira e Emprego | Applin",
+    title: "Vídeos Curtos sobre Currículo, Carreira e Emprego | Applin",
     description:
-      "Vídeos práticos e ensaios narrados do canal Applin Carreiras sobre currículo, entrevistas e direitos do trabalhador.",
+      "Vídeos curtos e orientações práticas do canal Applin Carreiras sobre currículo, entrevistas e mercado de trabalho.",
     url: VIDEOS_HUB_URL,
     type: "website",
     siteName: "Applin",
@@ -60,29 +60,11 @@ export default async function VideosHubPage() {
         "@type": "CollectionPage",
         "@id": `${VIDEOS_HUB_URL}#collection`,
         url: VIDEOS_HUB_URL,
-        name: "Vídeos sobre Currículo, Carreira e Emprego | Applin",
+        name: "Vídeos Curtos sobre Currículo, Carreira e Emprego | Applin",
         description:
-          "Acervo atualizado automaticamente com os vídeos do canal Applin Carreiras no YouTube.",
+          "Acervo organizado por temas com vídeos curtos do canal Applin Carreiras sobre currículo, WhatsApp, carreira 50+ e trabalho autônomo.",
         isPartOf: { "@id": `${BLOG_SITE_URL}/#website` },
         publisher: { "@id": `${BLOG_SITE_URL}/#organization` },
-        mainEntity: {
-          "@type": "ItemList",
-          numberOfItems: videos.length,
-          itemListElement: videos.slice(0, 20).map((video, idx) => ({
-            "@type": "ListItem",
-            position: idx + 1,
-            item: {
-              "@type": "VideoObject",
-              name: video.title,
-              description: video.description,
-              thumbnailUrl: [video.thumbnailUrl],
-              uploadDate: video.publishedAt,
-              duration: video.durationIso,
-              embedUrl: `https://www.youtube-nocookie.com/embed/${video.youtubeId}`,
-              contentUrl: video.youtubeUrl,
-            },
-          })),
-        },
       },
       {
         "@type": "BreadcrumbList",
@@ -117,9 +99,9 @@ export default async function VideosHubPage() {
             Vídeos
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
-            Ensaios narrados e orientações práticas do canal{" "}
-            <strong>Applin Carreiras</strong> no YouTube, atualizados
-            automaticamente para você assistir direto no portal.
+            Dicas rápidas e orientações práticas do canal{" "}
+            <strong>Applin Carreiras</strong> organizadas por tema para você
+            assistir direto no portal.
           </p>
         </div>
       </StickySectionHero>
