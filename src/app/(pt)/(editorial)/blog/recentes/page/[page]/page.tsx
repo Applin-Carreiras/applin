@@ -52,7 +52,7 @@ export async function generateMetadata({
     title: "Publicações recentes",
     description:
       "Arquivo cronológico de publicações e artigos do Blog Applin sobre currículo e carreira.",
-    canonicalPath: "/blog/recentes",
+    canonicalPath: pageNum > 1 ? `/blog/recentes/page/${pageNum}` : "/blog/recentes",
     page: pageNum,
     totalPages,
   });

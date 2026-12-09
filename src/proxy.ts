@@ -42,6 +42,7 @@ export const PRUNED_ARTICLE_SLUGS: ReadonlySet<string> = new Set([
 
   // 4. Poda Estratégica Fase 1 (Redução 46 -> 34 Artigos - HTTP 410 Gone)
   "perguntas-comportamentais-entrevista-metodo-star",
+  "perguntas-comportamentais-mais-dificeis-na-entrevista-e-como-responder-com-metod",
   "curriculo-auxiliar-manutencao-predial",
   "curriculo-para-zelador-predial",
   "curriculo-recepcionista-hospitalar-clinica",

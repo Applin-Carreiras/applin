@@ -65,7 +65,6 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   // Correção de slugs truncados e em inglês (Issue #281)
   { source: "/blog/coach-de-ia-da-corporate-america-diz-a-ia-nao-tem-visao-lideres-tem-voce-esta-pr", destination: "/blog/habilidades-humanas-que-ia-nao-substitui", statusCode: 301 },
   { source: "/blog/ilusao-de-competencia-como-a-ia-pode-esconder-que-suas-habilidades-estao-erodind", destination: "/blog/curriculo-com-ia", statusCode: 301 },
-  { source: "/blog/perguntas-comportamentais-mais-dificeis-na-entrevista-e-como-responder-com-metod", destination: "/blog/perguntas-comportamentais-entrevista-metodo-star", statusCode: 301 },
   { source: "/blog/voce-superou-a-sua-carreira-ou-so-precisa-de-uma-pequena-mudanca-5-passos-para-d", destination: "/blog/curriculo-para-transicao-de-carreira", statusCode: 301 },
   { source: "/blog/responsible-ai-means-knowing-the-limits-of-agent-autonomy", destination: "/blog/ia-responsavel-limites-da-autonomia-dos-agentes", statusCode: 301 },
   { source: "/noticias/ghost-jobs-fake-applicants-hiring-trust-gap", destination: "/blog/vagas-fantasmas-candidatos-falsos-crise-confianca-recrutamento", statusCode: 301 },
