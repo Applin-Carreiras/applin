@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import RootHeader, { isEditorialNavItemActive } from "./RootHeader";
+import RootHeader, {
+  computeNextEditorialNavState,
+  isEditorialNavItemActive,
+  type EditorialNavScrollState,
+} from "./RootHeader";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/salvos",
@@ -83,5 +87,49 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
         "direitos-e-dinheiro",
       ),
     ).toBe(true);
+  });
+
+  it("hides subnav on scroll down and smoothly reveals it on scroll up without premature reset", () => {
+    let state: EditorialNavScrollState = {
+      isFloating: false,
+      isVisible: true,
+      accumulatedScrollUp: 0,
+      accumulatedScrollDown: 0,
+    };
+
+    // Small initial downward scroll stays in-flow (top)
+    state = computeNextEditorialNavState(state, 50, 0);
+    expect(state.isFloating).toBe(false);
+    expect(state.isVisible).toBe(true);
+
+    // Crossing float threshold hides the floating subnav
+    state = computeNextEditorialNavState(state, 160, 50);
+    expect(state.isFloating).toBe(true);
+    expect(state.isVisible).toBe(false);
+
+    // Tiny upward jitter (< 10px) does not flash the subnav
+    state = computeNextEditorialNavState(state, 155, 160);
+    expect(state.isFloating).toBe(true);
+    expect(state.isVisible).toBe(false);
+
+    // Intentional upward scroll (>= 10px total) reveals the floating subnav
+    state = computeNextEditorialNavState(state, 148, 155);
+    expect(state.isFloating).toBe(true);
+    expect(state.isVisible).toBe(true);
+
+    // Tiny downward jitter (< 8px) keeps subnav visible (prevents getting stuck/flickering)
+    state = computeNextEditorialNavState(state, 152, 148);
+    expect(state.isFloating).toBe(true);
+    expect(state.isVisible).toBe(true);
+
+    // Scrolling up near the top (e.g. y=40) stays smoothly floating until y <= 2
+    state = computeNextEditorialNavState(state, 40, 152);
+    expect(state.isFloating).toBe(true);
+    expect(state.isVisible).toBe(true);
+
+    // Reaching top (y <= 2) hands off seamlessly back to in-flow top state
+    state = computeNextEditorialNavState(state, 0, 40);
+    expect(state.isFloating).toBe(false);
+    expect(state.isVisible).toBe(true);
   });
 });

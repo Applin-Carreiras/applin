@@ -57,14 +57,86 @@ export function isEditorialNavItemActive(
   return normalizedPath.startsWith(href) || activeEditorialSection === href.slice(1);
 }
 
+export interface EditorialNavScrollState {
+  isFloating: boolean;
+  isVisible: boolean;
+  accumulatedScrollUp: number;
+  accumulatedScrollDown: number;
+}
+
+const SUBNAV_FLOAT_ENTER_Y = 96;
+const SUBNAV_TOP_RESET_Y = 2;
+const SUBNAV_REVEAL_UP_DELTA = 10;
+const SUBNAV_HIDE_DOWN_DELTA = 8;
+
+export function computeNextEditorialNavState(
+  prev: EditorialNavScrollState,
+  currentScrollY: number,
+  lastScrollY: number,
+): EditorialNavScrollState {
+  const scrollDelta = currentScrollY - lastScrollY;
+
+  if (currentScrollY <= SUBNAV_TOP_RESET_Y) {
+    return {
+      isFloating: false,
+      isVisible: true,
+      accumulatedScrollUp: 0,
+      accumulatedScrollDown: 0,
+    };
+  }
+
+  if (!prev.isFloating) {
+    if (currentScrollY >= SUBNAV_FLOAT_ENTER_Y && scrollDelta > 0) {
+      return {
+        isFloating: true,
+        isVisible: false,
+        accumulatedScrollUp: 0,
+        accumulatedScrollDown: 0,
+      };
+    }
+    return prev;
+  }
+
+  if (scrollDelta > 0) {
+    const nextDown = prev.accumulatedScrollDown + scrollDelta;
+    const shouldHide = prev.isVisible ? nextDown >= SUBNAV_HIDE_DOWN_DELTA : true;
+    return {
+      isFloating: true,
+      isVisible: !shouldHide,
+      accumulatedScrollUp: 0,
+      accumulatedScrollDown: shouldHide ? 0 : nextDown,
+    };
+  }
+
+  if (scrollDelta < 0) {
+    const nextUp = prev.accumulatedScrollUp + Math.abs(scrollDelta);
+    const shouldShow = prev.isVisible ? true : nextUp >= SUBNAV_REVEAL_UP_DELTA;
+    return {
+      isFloating: true,
+      isVisible: shouldShow,
+      accumulatedScrollUp: shouldShow ? 0 : nextUp,
+      accumulatedScrollDown: 0,
+    };
+  }
+
+  return prev;
+}
+
 export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [isSubnavFloating, setIsSubnavFloating] = useState(false);
   const [isSubnavVisible, setIsSubnavVisible] = useState(true);
+  const [subnavHeight, setSubnavHeight] = useState(45);
+  const subnavRef = useRef<HTMLDivElement | null>(null);
   const lastScrollY = useRef(0);
-  const accumulatedScrollUp = useRef(0);
+  const navScrollStateRef = useRef<EditorialNavScrollState>({
+    isFloating: false,
+    isVisible: true,
+    accumulatedScrollUp: 0,
+    accumulatedScrollDown: 0,
+  });
   const user = useCurrentUser();
   const { t } = useSafeTranslation();
   const pathname = usePathname();
@@ -98,32 +170,47 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
   }, [drawerOpen]);
 
   useEffect(() => {
-    const onScroll = () => {
-      const currentScrollY = Math.max(window.scrollY, 0);
-      const scrollDelta = currentScrollY - lastScrollY.current;
-
-      if (currentScrollY <= 80) {
-        setIsSubnavFloating(false);
-        setIsSubnavVisible(true);
-        accumulatedScrollUp.current = 0;
-      } else if (scrollDelta > 0) {
-        accumulatedScrollUp.current = 0;
-        setIsSubnavFloating(true);
-        setIsSubnavVisible(false);
-      } else if (scrollDelta < 0) {
-        accumulatedScrollUp.current += Math.abs(scrollDelta);
-        setIsSubnavFloating(true);
-        if (accumulatedScrollUp.current >= 16) {
-          setIsSubnavVisible(true);
-        }
+    const subnavEl = subnavRef.current;
+    const syncSubnavHeight = () => {
+      if (!subnavEl) return;
+      const height = Math.round(subnavEl.getBoundingClientRect().height);
+      if (height > 0) {
+        setSubnavHeight(height);
+        document.documentElement.style.setProperty("--editorial-subnav-height", `${height}px`);
       }
+    };
 
+    syncSubnavHeight();
+    let resizeObserver: ResizeObserver | null = null;
+    if (subnavEl && typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(syncSubnavHeight);
+      resizeObserver.observe(subnavEl);
+    }
+
+    const onScroll = () => {
+      const maxScrollY = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        0,
+      );
+      const currentScrollY = Math.min(Math.max(window.scrollY, 0), maxScrollY);
+      const next = computeNextEditorialNavState(
+        navScrollStateRef.current,
+        currentScrollY,
+        lastScrollY.current,
+      );
+
+      navScrollStateRef.current = next;
+      setIsSubnavFloating(next.isFloating);
+      setIsSubnavVisible(next.isVisible);
       lastScrollY.current = currentScrollY;
     };
 
-    lastScrollY.current = window.scrollY;
+    lastScrollY.current = Math.max(window.scrollY, 0);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      resizeObserver?.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -209,41 +296,47 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
         </div>
       </header>
 
-      {/* ─── Sub-barra Editorial Centralizada (Rola com a página para dar espaço à leitura) ─── */}
+      {/* ─── Sub-barra Editorial Centralizada (Esconde ao descer, retorna ao subir sem CLS) ─── */}
       <div
-        className={`border-t border-white/10 bg-[#061526] transition-transform duration-200 ease-out ${
-          isSubnavFloating
-            ? `fixed inset-x-0 top-16 z-40 shadow-md ${isSubnavVisible ? "translate-y-0" : "-translate-y-full pointer-events-none"}`
-            : "relative translate-y-0"
-        }`}
-        aria-hidden={isSubnavFloating && !isSubnavVisible}
-        inert={isSubnavFloating && !isSubnavVisible ? true : undefined}
+        className="relative"
+        style={isSubnavFloating ? { height: `${subnavHeight}px` } : undefined}
       >
-        <nav
-          aria-label="Navegação principal"
-          className="mx-auto flex max-w-7xl items-center xl:justify-center gap-0.5 lg:gap-1 overflow-x-auto px-4 sm:px-6 lg:px-8 no-scrollbar"
+        <div
+          ref={subnavRef}
+          className={`border-t border-white/10 bg-[#061526] transition-transform duration-200 ease-out will-change-transform ${
+            isSubnavFloating
+              ? `fixed inset-x-0 top-16 z-[45] shadow-md ${isSubnavVisible ? "translate-y-0" : "-translate-y-full pointer-events-none"}`
+              : "relative translate-y-0"
+          }`}
+          aria-hidden={isSubnavFloating && !isSubnavVisible}
+          inert={isSubnavFloating && !isSubnavVisible ? true : undefined}
         >
-          {EDITORIAL_SUBNAV_LINKS.map((item) => {
-            const isSubActive = item.href.startsWith("/?")
-              ? false
-              : isEditorialNavItemActive(item.href, normalizedPath, activeEditorialSection);
+          <nav
+            aria-label="Navegação principal"
+            className="mx-auto flex max-w-7xl items-center xl:justify-center gap-0.5 lg:gap-1 overflow-x-auto px-4 sm:px-6 lg:px-8 no-scrollbar"
+          >
+            {EDITORIAL_SUBNAV_LINKS.map((item) => {
+              const isSubActive = item.href.startsWith("/?")
+                ? false
+                : isEditorialNavItemActive(item.href, normalizedPath, activeEditorialSection);
 
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isSubActive ? "page" : undefined}
-                className={`relative shrink-0 whitespace-nowrap px-2 lg:px-2.5 py-2.5 text-[13px] font-semibold transition-colors min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
-                  isSubActive
-                    ? "text-white after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-0.5 after:bg-[#BA2221]"
-                    : "text-white/80 hover:text-white"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isSubActive ? "page" : undefined}
+                  className={`relative shrink-0 whitespace-nowrap px-2 lg:px-2.5 py-2.5 text-[13px] font-semibold transition-colors min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+                    isSubActive
+                      ? "text-white after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-0.5 after:bg-[#BA2221]"
+                      : "text-white/80 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
       </div>
 
       {/* ─── Drawer Overlay (Mobile + Desktop) ─── */}

@@ -29,6 +29,7 @@ export default function StickySectionHero({
   const heroRef = useRef<HTMLElement | null>(null);
   const [isSticky, setIsSticky] = useState(false);
   const [headerHeight, setHeaderHeight] = useState(0);
+  const [isEditorialNavFloating, setIsEditorialNavFloating] = useState(false);
 
   useEffect(() => {
     const headerEl = document.querySelector("header");
@@ -45,7 +46,14 @@ export default function StickySectionHero({
       setIsSticky(heroRect.bottom <= currentHeaderHeight + 4);
     };
 
+    const syncEditorialNavState = () => {
+      setIsEditorialNavFloating(
+        document.documentElement.dataset.editorialNavState === "floating",
+      );
+    };
+
     const rafId = window.requestAnimationFrame(syncMetrics);
+    syncEditorialNavState();
     window.addEventListener("scroll", syncMetrics, { passive: true });
     window.addEventListener("resize", syncMetrics, { passive: true });
 
@@ -55,11 +63,18 @@ export default function StickySectionHero({
       resizeObserver.observe(headerEl);
     }
 
+    const navStateObserver = new MutationObserver(syncEditorialNavState);
+    navStateObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-editorial-nav-state"],
+    });
+
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", syncMetrics);
       window.removeEventListener("resize", syncMetrics);
       resizeObserver?.disconnect();
+      navStateObserver.disconnect();
     };
   }, []);
 
@@ -73,8 +88,14 @@ export default function StickySectionHero({
         <div
           role="region"
           aria-label={`Seção atual: ${title}`}
+          aria-hidden={isEditorialNavFloating}
+          inert={isEditorialNavFloating ? true : undefined}
           style={{ top: `${headerHeight}px` }}
-          className="fixed inset-x-0 z-40 bg-[#0A2540]/95 backdrop-blur-md text-white border-b border-white/15 shadow-md"
+          className={`fixed inset-x-0 z-30 bg-[#0A2540]/95 backdrop-blur-md text-white border-b border-white/15 shadow-md transition-all duration-200 ease-out ${
+            isEditorialNavFloating
+              ? "-translate-y-full opacity-0 pointer-events-none"
+              : "translate-y-0 opacity-100"
+          }`}
         >
           <div
             className={`${containerClassName} px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4`}
