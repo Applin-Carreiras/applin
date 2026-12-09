@@ -13,12 +13,23 @@ interface BlogTableOfContentsProps {
   items?: TocItem[];
   /** When true, TOC is collapsible (used for mobile inline placement) */
   collapsible?: boolean;
+  /** Visual variant for non-collapsible TOC (default: "inline"; "sidebar" for sticky desktop rail) */
+  variant?: "inline" | "sidebar";
 }
 
-export default function BlogTableOfContents({ items, collapsible = false }: BlogTableOfContentsProps) {
+export default function BlogTableOfContents({
+  items,
+  collapsible = false,
+  variant = "inline",
+}: BlogTableOfContentsProps) {
+  const headings = useMemo(() => items ?? [], [items]);
   const [activeId, setActiveId] = useState<string>("");
   const [isExpanded, setIsExpanded] = useState(false);
-  const headings = useMemo(() => items ?? [], [items]);
+
+  const resolvedActiveId =
+    activeId && headings.some((h) => h.id === activeId)
+      ? activeId
+      : (headings[0]?.id ?? "");
 
   useEffect(() => {
     if (headings.length === 0) return;
@@ -32,7 +43,7 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
           }
         });
       },
-      { rootMargin: "-80px 0px -60% 0px", threshold: 0.1 }
+      { rootMargin: "-100px 0px -60% 0px", threshold: 0.1 }
     );
 
     headings.forEach((heading) => {
@@ -45,6 +56,52 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
 
   if (headings.length === 0) return null;
 
+  const handleHeadingClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) {
+      const yOffset = -112;
+      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+      setActiveId(id);
+      if (collapsible) setIsExpanded(false);
+    }
+  };
+
+  if (variant === "sidebar" && !collapsible) {
+    return (
+      <nav aria-label="Sumário do artigo" className="w-full">
+        <p className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+          Sumário
+        </p>
+        <ul className="max-h-[calc(100vh-8.5rem)] overflow-y-auto border-l border-zinc-200 dark:border-zinc-800 pr-2">
+          {headings.map((item) => {
+            const isActive = resolvedActiveId === item.id;
+            const isSubheading = item.level === 3;
+            return (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  aria-current={isActive ? "location" : undefined}
+                  onClick={(e) => handleHeadingClick(e, item.id)}
+                  className={`-ml-px flex min-h-[36px] items-center border-l-2 py-1.5 text-sm leading-snug transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] dark:focus-visible:outline-zinc-100 ${
+                    isSubheading ? "pl-5" : "pl-3"
+                  } ${
+                    isActive
+                      ? "border-[#BA2221] font-semibold text-[#0A2540] dark:border-red-400 dark:text-zinc-50"
+                      : "border-transparent font-normal text-zinc-600 hover:border-zinc-400 hover:text-[#0A2540] dark:text-zinc-400 dark:hover:border-zinc-500 dark:hover:text-zinc-100"
+                  }`}
+                >
+                  {item.text}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    );
+  }
+
   const tocList = (
     <ul className="divide-y divide-article-divider text-sm sm:text-base">
       {headings.map((item) => (
@@ -54,20 +111,10 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
         >
           <a
             href={`#${item.id}`}
-            aria-current={activeId === item.id ? "location" : undefined}
-            onClick={(e) => {
-              e.preventDefault();
-              const el = document.getElementById(item.id);
-              if (el) {
-                const yOffset = -90;
-                const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                window.scrollTo({ top: y, behavior: "smooth" });
-                setActiveId(item.id);
-                if (collapsible) setIsExpanded(false);
-              }
-            }}
+            aria-current={resolvedActiveId === item.id ? "location" : undefined}
+            onClick={(e) => handleHeadingClick(e, item.id)}
             className={`flex min-h-[48px] items-center py-2.5 text-sm leading-snug hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-base ${
-              activeId === item.id
+              resolvedActiveId === item.id
                 ? "font-bold text-zinc-950 dark:text-zinc-50"
                 : "text-zinc-800 dark:text-zinc-200"
             }`}
@@ -109,7 +156,7 @@ export default function BlogTableOfContents({ items, collapsible = false }: Blog
   return (
     <nav className="border-t border-article-divider pt-5" aria-label="Índice do artigo">
       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
-        <List className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+        <List className="h-4 w-4 text-[#0A2540] dark:text-zinc-200" aria-hidden="true" />
         <span>Neste artigo</span>
       </div>
       {tocList}

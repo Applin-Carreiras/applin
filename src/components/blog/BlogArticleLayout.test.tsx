@@ -312,7 +312,7 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).not.toContain('id="most-read-heading"');
   });
 
-  it("renders single-column layout without sidebar grid (Issue #138)", () => {
+  it("renders single-column 720px article with sticky desktop TOC sidebar and mobile inline accordion", () => {
     const postWithTakeaways: BlogPost & { slug: BlogPostSlug } = {
       ...basePost,
       heroAnswer: "Resposta rápida utilitária no topo.",
@@ -344,10 +344,19 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain("Ponto 1: Formato ATS limpo");
     expect(html).toContain("Ponto 2: Dados quantitativos");
 
-    // TOC integrado no topo sem sidebar desktop
+    // TOC lateral sticky no desktop (lg+) inicia apenas na linha do corpo (row-start-2), mantendo topo limpo
+    expect(html).toContain('aria-label="Sumário lateral do artigo"');
+    expect(html).toContain('aria-label="Sumário do artigo"');
+    expect(html).toContain("lg:grid-cols-[220px_minmax(0,720px)]");
+    expect(html).toContain("hidden lg:block lg:col-start-1 lg:row-start-2");
+    expect(html).toContain("sticky top-28");
+    expect(html).toContain('class="w-full lg:hidden"');
     expect(html).toContain('aria-label="Índice do artigo"');
     expect(html).not.toContain("lg:grid-cols-[minmax(0,1fr)_240px]");
-    expect(html).not.toContain("hidden lg:block");
+    // Garante que o sumário lateral aparece após o bloco de resumo/topo no DOM (não no início da página)
+    expect(html.indexOf('aria-label="Sumário lateral do artigo"')).toBeGreaterThan(
+      html.indexOf('id="key-takeaways-title"')
+    );
   });
 
   it("renders both top and bottom share bars with contextual titles for guides and news", () => {
