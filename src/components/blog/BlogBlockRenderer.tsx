@@ -68,13 +68,15 @@ function resolveLinkLabel(label: string, target: string, posts?: readonly BlogPo
 
 export function renderInlineContent(
   text: string,
-  options?: { highlightPlaceholders?: boolean; _insideBold?: boolean },
+  options?: { highlightPlaceholders?: boolean; _insideBold?: boolean; _insideItalic?: boolean },
   posts?: readonly BlogPost[],
 ): ReactNode {
   if (!text) return "";
-  const boldToken = options?._insideBold ? "" : "\\*\\*(?:(?!\\*\\*).)+\\*\\*|";
-  const italicToken = "\\*[^\\s*](?:[^*\\n]*?[^\\s*])?\\*";
-  const baseTokens = `${boldToken}${italicToken}|\`[^\`]+\`|\\[[^\\]]+\\]\\([^)]+\\)`;
+  const boldToken = options?._insideBold ? "" : "\\*\\*(?:(?!\\*\\*).)+\\*\\*";
+  const italicToken = options?._insideItalic ? "" : "\\*[^\\s*](?:[^*\\n]*?[^\\s*])?\\*";
+  const baseTokens = [boldToken, italicToken, "`[^`]+`", "\\[[^\\]]+\\]\\([^)]+\\)"]
+    .filter(Boolean)
+    .join("|");
   const pattern = options?.highlightPlaceholders
     ? new RegExp(`(${baseTokens}|\\[[A-Za-z0-9À-ÿ][^\\]\\n]{0,50}\\])`, "g")
     : new RegExp(`(${baseTokens})`, "g");
@@ -88,8 +90,12 @@ export function renderInlineContent(
         </strong>
       );
     }
-    if (part.startsWith("*") && part.endsWith("*") && !part.startsWith("**") && part.length > 2) {
-      return <em key={index}>{part.slice(1, -1)}</em>;
+    if (!options?._insideItalic && part.startsWith("*") && part.endsWith("*") && !part.startsWith("**") && part.length > 2) {
+      return (
+        <em key={index}>
+          {renderInlineContent(part.slice(1, -1), { ...options, _insideItalic: true }, posts)}
+        </em>
+      );
     }
     if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
       return (
@@ -147,7 +153,7 @@ export function renderInlineContent(
       return (
         <span
           key={index}
-          className="inline-block rounded-md bg-amber-100 dark:bg-amber-950/50 px-1.5 py-0.5 font-semibold text-amber-950 dark:text-amber-200 border border-amber-300/80 dark:border-amber-700/60 text-[0.92em]"
+          className="inline rounded-[2px] bg-[#0A2540]/[0.06] dark:bg-zinc-800/80 px-0.5 font-medium text-[#0A2540] dark:text-zinc-100 border-b border-dashed border-[#0A2540]/45 dark:border-zinc-400/60"
         >
           {part}
         </span>
@@ -155,6 +161,63 @@ export function renderInlineContent(
     }
     return part;
   });
+}
+
+export function sanitizeTableSourceNote(content: string): string {
+  const trimmed = content.trim();
+  const isWrappedItalic =
+    trimmed.startsWith("*") && trimmed.endsWith("*") && !trimmed.startsWith("**") && trimmed.length > 2;
+  const inner = isWrappedItalic ? trimmed.slice(1, -1).trim() : trimmed;
+  const cleaned = inner
+    .replace(/\s*\[[^\]]+\]\(https?:\/\/cdn\.applin\.com\.br\/dados\/[^)]+\.json\)\.?/gi, "")
+    .replace(/\s*https?:\/\/cdn\.applin\.com\.br\/dados\/\S+\.json\.?/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+
+  if (!cleaned) return trimmed;
+  return isWrappedItalic ? `*${cleaned}*` : cleaned;
+}
+
+export function extractTrailingCoverCreditNote(blocks: EditorialBlock[]): {
+  blocks: EditorialBlock[];
+  coverCreditNote?: string;
+} {
+  if (!blocks || blocks.length === 0) return { blocks };
+  const lastIndex = blocks.length - 1;
+  const lastBlock = blocks[lastIndex];
+  if (
+    lastBlock &&
+    lastBlock.type === "paragraph" &&
+    /^\*?foto\s+de\s+capa\b/i.test(lastBlock.content.trim())
+  ) {
+    return {
+      blocks: blocks.slice(0, lastIndex),
+      coverCreditNote: lastBlock.content.trim(),
+    };
+  }
+  return { blocks };
+}
+
+function stripExperienceBeforePrefix(text: string): string {
+  return text.trim().replace(/^(?:\*\*|__)?\s*em vez de escrever\s*:?\s*(?:\*\*|__)?\s*:?\s*/i, "");
+}
+
+function stripExperienceAfterPrefix(text: string): string {
+  return text.trim().replace(/^(?:\*\*|__)?\s*escreva\s*:?\s*(?:\*\*|__)?\s*:?\s*/i, "");
+}
+
+function renderExampleParagraph(para: string, posts?: readonly BlogPost[]): ReactNode {
+  const match = para.match(/^([A-ZÀ-Ý][A-Za-zÀ-ÿ0-9 /]{1,36})\s+—\s+([\s\S]+)$/);
+  if (match) {
+    const [, label, rest] = match;
+    return (
+      <>
+        <strong className="font-semibold text-[#0A2540] dark:text-zinc-100">{label} — </strong>
+        {renderInlineContent(rest, { highlightPlaceholders: true }, posts)}
+      </>
+    );
+  }
+  return renderInlineContent(para, { highlightPlaceholders: true }, posts);
 }
 
 export interface BlogBlockRendererProps {
@@ -266,13 +329,13 @@ export function renderEditorialBlock(
     case "paragraph": {
       const isStandaloneCode = /^`[^`\n]+`$/.test(block.content.trim());
       if (presentation?.experiencePair === "after") {
-        const cleaned = block.content.trim().replace(/^(?:\*\*)?escreva(?:\*\*)?\s*:\s*/i, "");
+        const cleaned = stripExperienceAfterPrefix(block.content);
         return (
           <div
             key={idx}
-            className="not-prose mt-2 mb-6 border-l-[3px] border-[#0C2340] pl-4 py-1.5 text-base sm:text-lg leading-[1.7] text-zinc-900 dark:border-zinc-300 dark:text-zinc-100"
+            className="not-prose mt-2 mb-6 border-l-[3px] border-[#0A2540] pl-4 py-1.5 text-base sm:text-lg leading-[1.7] text-zinc-900 dark:border-zinc-300 dark:text-zinc-100"
           >
-            <strong className="font-bold text-[#0C2340] dark:text-zinc-100">Melhor: </strong>
+            <strong className="font-bold text-[#0A2540] dark:text-zinc-100">Melhor: </strong>
             <span>{inline(cleaned)}</span>
           </div>
         );
@@ -391,7 +454,7 @@ export function renderEditorialBlock(
             .filter((p): p is string => typeof p === "string")
             .map((para, pIdx) => (
               <p key={pIdx}>
-                {inline(para, { highlightPlaceholders: true })}
+                {renderExampleParagraph(para, posts)}
               </p>
             ))}
         </BlogExampleBox>
@@ -417,13 +480,13 @@ export function renderEditorialBlock(
         );
       }
       if (presentation?.experiencePair === "before") {
-        const cleaned = block.items[0].trim().replace(/^(?:\*\*)?em vez de escrever(?:\*\*)?\s*:\s*/i, "");
+        const cleaned = stripExperienceBeforePrefix(block.items[0]);
         return (
           <div
             key={idx}
-            className="not-prose mt-6 mb-2 border-l-[3px] border-[#C92A2A] pl-4 py-1.5 text-base sm:text-lg leading-[1.7] text-zinc-900 dark:border-red-400 dark:text-zinc-100"
+            className="not-prose mt-6 mb-2 border-l-[3px] border-[#BA2221] pl-4 py-1.5 text-base sm:text-lg leading-[1.7] text-zinc-900 dark:border-red-400 dark:text-zinc-100"
           >
-            <strong className="font-bold text-[#C92A2A] dark:text-red-400">Fraca: </strong>
+            <strong className="font-bold text-[#BA2221] dark:text-red-400">Fraca: </strong>
             <span>{inline(cleaned)}</span>
           </div>
         );
@@ -589,9 +652,9 @@ function isExperiencePair(before?: EditorialBlock, after?: EditorialBlock): bool
   return before?.type === "list"
     && !before.ordered
     && before.items.length === 1
-    && /^(?:\*\*)?em vez de escrever(?:\*\*)?\s*:/i.test(before.items[0].trim())
+    && /^(?:\*\*|__)?\s*em vez de escrever\s*:?\s*(?:\*\*|__)?\s*:?/i.test(before.items[0].trim())
     && after?.type === "paragraph"
-    && /^(?:\*\*)?escreva(?:\*\*)?\s*:/i.test(after.content.trim());
+    && /^(?:\*\*|__)?\s*escreva\s*:?\s*(?:\*\*|__)?\s*:?/i.test(after.content.trim());
 }
 
 export default function BlogBlockRenderer({
@@ -630,7 +693,8 @@ export default function BlogBlockRenderer({
           if (matchingPresentation) matchingPresentation.headingId = block.id;
         }
         const presentation = presentations.get(idx);
-        const experiencePair = isExperiencePair(block, nextBlock) ? "before" : isExperiencePair(prevBlock, block) ? "after" : undefined;
+        const isPairBefore = isExperiencePair(block, nextBlock);
+        const isPairAfter = isExperiencePair(prevBlock, block);
 
         const isTableSourceNote =
           block.type === "paragraph" &&
@@ -638,15 +702,44 @@ export default function BlogBlockRenderer({
           (prevBlock.type === "table" || prevBlock.type === "comparison_table") &&
           /^\*?fonte\b/i.test(block.content.trim());
 
-        const blockElement = isDuplicateBoxHeading
+        const blockElement = isDuplicateBoxHeading || isPairAfter
           ? null
+          : isPairBefore && block.type === "list" && nextBlock?.type === "paragraph"
+            ? (
+                <div
+                  key={idx}
+                  className="not-prose my-4 rounded-lg border border-article-divider bg-[#FFFFFF] p-4 dark:bg-zinc-950 space-y-2.5 text-[15px] sm:text-base leading-relaxed"
+                >
+                  <div className="border-l-[3px] border-[#BA2221] pl-3 py-0.5 dark:border-red-400">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#BA2221] dark:text-red-400">
+                      <span aria-hidden="true" className="font-bold">✕</span>
+                      <span>Fraca</span>
+                    </div>
+                    <div className="mt-0.5 text-zinc-800 dark:text-zinc-200">
+                      {renderInlineContent(stripExperienceBeforePrefix(block.items[0]), undefined, posts)}
+                    </div>
+                  </div>
+                  <div className="border-l-[3px] border-[#0A2540] pl-3 py-0.5 dark:border-zinc-300">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0A2540] dark:text-zinc-200">
+                      <span aria-hidden="true" className="font-bold">✓</span>
+                      <span>Melhor</span>
+                    </div>
+                    <div className="mt-0.5 text-zinc-800 dark:text-zinc-200">
+                      {renderInlineContent(stripExperienceAfterPrefix(nextBlock.content), undefined, posts)}
+                    </div>
+                  </div>
+                </div>
+              )
           : isTableSourceNote
             ? (
-                <p key={idx} className="!mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {renderInlineContent(block.content, undefined, posts)}
+                <p
+                  key={idx}
+                  className="not-prose mt-2! mb-6 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400 [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-2"
+                >
+                  {renderInlineContent(sanitizeTableSourceNote(block.content), undefined, posts)}
                 </p>
               )
-            : renderEditorialBlock(block, idx, posts, experiencePair ? { experiencePair } : presentation);
+            : renderEditorialBlock(block, idx, posts, presentation);
         const generator = generatorByIndex.get(idx);
         const isVideo = idx === videoIndex && videoSlot;
         const isAd = idx === adIndex && adSlot;

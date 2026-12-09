@@ -42,9 +42,9 @@ describe("BlogContentBlocks", () => {
 
       expect(html).toContain("Modelo de Mensagem para WhatsApp");
       expect(html).toContain("Olá, tudo bem? Gostaria de enviar meu currículo para a vaga aberta.");
-      expect(html).toContain("Copiar modelo");
+      expect(html.match(/Copiar modelo/g)).toHaveLength(1);
       expect(html).toContain("min-h-[48px]");
-      expect(html).toContain("border border-article-divider bg-article-utility");
+      expect(html).toContain("border border-article-divider border-l-[3px] border-l-[#0A2540]");
       expect(html).not.toContain("border-l-4");
       expect(html).toContain('aria-live="polite"');
     });
@@ -245,8 +245,10 @@ describe("BlogContentBlocks", () => {
       expect(html).toContain("Formato do Arquivo");
       expect(html).toContain("PDF padrão");
       expect(html).toContain("DOCX sem formatação");
-      expect(html.match(/border-article-divider/g)).toHaveLength(1);
-      expect(html).not.toMatch(/shadow-|border-l-/);
+      expect(html).toContain("border-article-divider");
+      expect(html).toContain("border-[#0A2540]");
+      expect(html).toContain("border-[#BA2221]");
+      expect(html).not.toMatch(/shadow-/);
     });
   });
 });
