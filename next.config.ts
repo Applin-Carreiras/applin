@@ -45,7 +45,6 @@ const nextConfig: NextConfig = {
       { source: "/blog/profissoes/:path*", destination: "/?categoria=profissoes", permanent: true },
       { source: "/blog/mercado-de-trabalho/:path*", destination: "/?categoria=mercado-de-trabalho", permanent: true },
       { source: "/sitemap-news.xml", destination: "/news-sitemap.xml", permanent: true },
-      { source: "/servicos", destination: "/", permanent: true },
       { source: "/servicos/:path*", destination: "/", permanent: true },
     ];
   },
