@@ -417,4 +417,18 @@ describe("BlogBlockRenderer", () => {
     expect(html).not.toContain("<form");
   });
 
+  it("renders legacy callout blocks that provide content instead of text without throwing", () => {
+    const blocks: EditorialBlock[] = [
+      {
+        type: "callout",
+        content: "**Dica prática:** Teste seu currículo no Bloco de Notas antes de enviar.",
+      },
+    ];
+
+    const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
+
+    expect(html).toContain("Dica prática");
+    expect(html).toContain("Teste seu currículo no Bloco de Notas antes de enviar.");
+  });
+
 });

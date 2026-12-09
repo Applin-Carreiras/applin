@@ -7,7 +7,7 @@ import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import { getApplinLePodcast, type ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
 import { resolveWikidataEntity } from "@/lib/seo/wikidataTaxonomy";
 import { buildArticleCoverImageObject, buildArticleCoverImageObjects, buildArticleImagesField } from "@/lib/editorial/imageBlocks";
-import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
+import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb, hasMeaningfulEditorialUpdate } from "@/lib/seo/blog";
 import { getPostKicker } from "@/lib/editorial/taxonomy";
 
 const SITE_URL = "https://applin.com.br";
@@ -447,15 +447,14 @@ export function buildBlogPostingStructuredData(
   const authorUrl = `${SITE_URL}${getBlogAuthorUrl(authorEntity.name)}`;
   const authorId = `${authorUrl}#author`;
   const newsPublishedAt = isNews ? post.publishedAt : undefined;
-  const newsEditorialModifiedAt = isNews
-    ? post.editorialUpdatedAt ?? post.publishedAt ?? post.updatedAt
+  const newsHasVisibleEditorialUpdate = isNews
+    ? hasMeaningfulEditorialUpdate(post.publishedAt, post.editorialUpdatedAt)
+    : false;
+  const newsDateModified = isNews
+    ? newsHasVisibleEditorialUpdate
+      ? post.editorialUpdatedAt
+      : newsPublishedAt ?? post.updatedAt
     : undefined;
-  const newsDateModified =
-    newsPublishedAt &&
-    newsEditorialModifiedAt &&
-    Date.parse(newsEditorialModifiedAt) < Date.parse(newsPublishedAt)
-      ? newsPublishedAt
-      : newsEditorialModifiedAt;
 
   const articleNode: Record<string, unknown> = {
     "@type": isNews ? "NewsArticle" : "BlogPosting",

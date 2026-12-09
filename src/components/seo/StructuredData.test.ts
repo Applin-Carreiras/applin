@@ -4,7 +4,7 @@ import {
   buildHowToNode,
   buildInstitutionalHomeStructuredData,
 } from "./StructuredData";
-import type { BlogPost } from "@/lib/seo/blog";
+import { buildBlogArticleMetadata, type BlogPost } from "@/lib/seo/blog";
 import { getApplinLePodcast, type ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
@@ -369,6 +369,32 @@ describe("StructuredData - Schema.org JSON-LD Semantic Enrichment", () => {
       const breadcrumb = graph.find((n) => n["@type"] === "BreadcrumbList") as BreadcrumbListNode | undefined;
       expect(breadcrumb!.itemListElement[1].name).toBe("Carreira");
       expect(breadcrumb!.itemListElement[1].item).toBe("https://applin.com.br/carreira");
+    });
+
+    it("keeps NewsArticle dateModified equal to datePublished when editorialUpdatedAt is below the visible update threshold and aligns title with headline", () => {
+      const newsPost: BlogPost = {
+        ...basePost,
+        articleId: "pacote-fiscal-camara" as BlogPost["articleId"],
+        slug: "pacote-fiscal-camara" as BlogPost["slug"],
+        type: "news",
+        title: "Pacote fiscal na Câmara: o que muda para o trabalhador",
+        seoTitle: "Pacote fiscal na Câmara: impactos para o trabalhador",
+        publishedAt: "2026-12-08T10:00:00Z",
+        updatedAt: "2026-12-08T10:15:00Z",
+        editorialUpdatedAt: "2026-12-08T10:15:00Z",
+      };
+
+      const result = buildBlogPostingStructuredData(newsPost);
+      const graph = result["@graph"] as Array<Record<string, unknown>>;
+      const newsArticle = graph.find((n) => n["@type"] === "NewsArticle") as NewsArticleNode | undefined;
+
+      expect(newsArticle).toBeDefined();
+      expect(newsArticle!.headline).toBe(newsPost.title);
+      expect(newsArticle!.datePublished).toBe(newsPost.publishedAt);
+      expect(newsArticle!.dateModified).toBe(newsPost.publishedAt);
+
+      const metadata = buildBlogArticleMetadata(newsPost);
+      expect(metadata.title).toBe(newsPost.title);
     });
 
     it("generates rich FAQPage structured data for curriculo-com-ia answering high-intent queries", () => {
