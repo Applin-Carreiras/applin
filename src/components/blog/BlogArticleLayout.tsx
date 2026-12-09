@@ -9,6 +9,8 @@ import {
 import Link from "next/link";
 import { ArrowRight, ChevronDown, FileText, Layers } from "lucide-react";
 import type { WebStoryRecord } from "@/lib/editorial/webStories";
+import type { EditorialVideoItem } from "@/lib/editorial/videos";
+import ArticleRelatedShorts from "@/components/blog/ArticleRelatedShorts";
 import type { BlogPost, BlogPostSlug, BlogLocale, BlogSource } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
 import { formatBlogDateTime } from "@/lib/seo/date";
@@ -131,6 +133,7 @@ interface BlogArticleLayoutProps {
   livePosts?: readonly BlogPost[];
   webStory?: Pick<WebStoryRecord, "slug">;
   coverCreditNote?: string;
+  relatedShorts?: readonly EditorialVideoItem[];
 }
 
 const MEANINGFUL_UPDATE_THRESHOLD_MS = 60 * 60 * 1000;
@@ -166,7 +169,7 @@ function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly s
   return sensitiveKeywords.some((keyword) => textToSearch.includes(keyword));
 }
 
-export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs, livePosts, webStory, coverCreditNote }: BlogArticleLayoutProps) {
+export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs, livePosts, webStory, coverCreditNote, relatedShorts = [] }: BlogArticleLayoutProps) {
   const isNews = post.type === "news";
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);
@@ -415,6 +418,11 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           <BlogTopicTags tags={post.tags} />
 
           <BlogAuthorCard authorName={authorEntity.name} locale={post.locale} />
+
+          {/* 4.5. Dicas rápidas em vídeo (Shorts relacionados ao guia) */}
+          {!isNews && relatedShorts.length > 0 && (
+            <ArticleRelatedShorts shorts={relatedShorts} />
+          )}
 
           {/* 5. Descoberta editorial: ocupa o espaço da participação suspensa. */}
           {discoverySection}
