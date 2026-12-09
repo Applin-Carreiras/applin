@@ -307,16 +307,26 @@ type BlockPresentation = Pick<BlogExampleBoxProps, "model" | "headingId" | "arti
 
 function resolveCalloutContent(block: Extract<EditorialBlock, { type: "callout" }>) {
   const fallback = block.variant === "warning" ? "Fique atento" : "Dica prática";
-  const prefix = block.text.match(
+  const rawText =
+    typeof block.text === "string"
+      ? block.text
+      : typeof block.content === "string"
+        ? block.content
+        : "";
+  const explicitTitle = typeof block.title === "string" ? block.title.trim() : "";
+  if (explicitTitle) {
+    return { title: explicitTitle, body: rawText };
+  }
+  const prefix = rawText.match(
     /^\s*(?:\*\*([^*\r\n]+?)(?::\*\*|\*\*[^\S\r\n]*:)|(fique atento|dica prática|ponto de atenção|atenção|alerta|cuidado|importante)[^\S\r\n]*:)\s*/i,
   );
   const title = (prefix?.[1] ?? prefix?.[2])?.trim();
 
   if (prefix && title && /^(?:alerta|atencao|cuidado|dica|fique atento|importante|ponto de atencao)\b/.test(normalizeHeadingForCompare(title))) {
-    return { title, body: block.text.slice(prefix[0].length) };
+    return { title, body: rawText.slice(prefix[0].length) };
   }
 
-  return { title: fallback, body: block.text };
+  return { title: fallback, body: rawText };
 }
 
 export function renderEditorialBlock(

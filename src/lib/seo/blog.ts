@@ -332,10 +332,24 @@ export function getBlogStaticParams(
     .filter((post) => !types || types.includes(post.type ?? "article"))
     .map((post) => ({ slug: post.slug }));
 }
+export const MEANINGFUL_EDITORIAL_UPDATE_THRESHOLD_MS = 60 * 60 * 1000;
+
+export function hasMeaningfulEditorialUpdate(
+  publishedAt?: string,
+  editorialUpdatedAt?: string,
+): boolean {
+  if (!publishedAt || !editorialUpdatedAt) return false;
+  const publishedMs = Date.parse(publishedAt);
+  const updatedMs = Date.parse(editorialUpdatedAt);
+  if (Number.isNaN(publishedMs) || Number.isNaN(updatedMs)) return false;
+  return updatedMs - publishedMs >= MEANINGFUL_EDITORIAL_UPDATE_THRESHOLD_MS;
+}
+
 export function buildBlogArticleMetadata(post: BlogPost): Metadata {
   const isNoindex = isNoindexSlug(post.slug);
   const published = post.status === "published";
   const canIndex = published && !isNoindex;
+  const pageTitle = post.type === "news" ? post.title : post.seoTitle || post.title;
   const image = {
     url: published
       ? getBlogArticleOgImageUrl(post)
@@ -346,7 +360,7 @@ export function buildBlogArticleMetadata(post: BlogPost): Metadata {
   };
   return {
     metadataBase: new URL(SITE_URL),
-    title: post.seoTitle || post.title,
+    title: pageTitle,
     description: post.description,
     alternates: {
       canonical: getAbsoluteBlogPostUrl(post),

@@ -79,6 +79,19 @@ export default function CurriculoAtsGenerator() {
       .replace(/(^-|-$)/g, "") || "curriculo";
 
   const handleDownload = async (format: "pdf" | "docx" | "md") => {
+    if (!hasRequired) {
+      setDownloadError(
+        "Preencha seu nome completo e e-mail em \"Seus dados\" abaixo para liberar o download gratuito.",
+      );
+      setDataOpen(true);
+      setTimeout(() => {
+        const card = document.getElementById("cartao-criador");
+        card?.scrollIntoView({ behavior: "smooth", block: "start" });
+        const firstInput = card?.querySelector<HTMLInputElement>("input:not([type='file'])");
+        firstInput?.focus({ preventScroll: true });
+      }, 60);
+      return;
+    }
     setDownloading(format);
     setDownloadError(null);
     setDownloadedFmt(null);
@@ -138,10 +151,13 @@ export default function CurriculoAtsGenerator() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            disabled={!hasRequired || downloading !== null}
+            disabled={downloading !== null}
+            aria-disabled={!hasRequired || downloading !== null}
             title={disabledHint || "Baixar em Word (.docx)"}
             onClick={() => handleDownload("docx")}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100 disabled:opacity-45 disabled:cursor-not-allowed transition"
+            className={`inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100 disabled:opacity-45 disabled:cursor-not-allowed transition cursor-pointer ${
+              !hasRequired ? "opacity-75" : ""
+            }`}
           >
             {downloadedFmt === "docx" ? (
               <>
@@ -158,10 +174,13 @@ export default function CurriculoAtsGenerator() {
 
           <button
             type="button"
-            disabled={!hasRequired || downloading !== null}
+            disabled={downloading !== null}
+            aria-disabled={!hasRequired || downloading !== null}
             title={disabledHint || "Baixar em PDF (Recomendado para Gupy e ATS)"}
             onClick={() => handleDownload("pdf")}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0A2540] px-4 py-2 text-xs font-semibold text-white hover:bg-[#13385f] disabled:opacity-45 disabled:cursor-not-allowed transition shadow-xs"
+            className={`inline-flex items-center gap-1.5 rounded-lg bg-[#0A2540] px-4 py-2 text-xs font-semibold text-white hover:bg-[#13385f] disabled:opacity-45 disabled:cursor-not-allowed transition shadow-xs cursor-pointer ${
+              !hasRequired ? "opacity-80" : ""
+            }`}
           >
             {downloadedFmt === "pdf" ? (
               <>

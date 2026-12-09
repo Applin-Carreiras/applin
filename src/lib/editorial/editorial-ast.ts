@@ -53,8 +53,10 @@ export type EditorialBlock =
     }
   | {
       type: "callout";
-      variant: "info" | "warning";
-      text: string;
+      variant?: "info" | "warning";
+      text?: string;
+      content?: string;
+      title?: string;
     }
   | {
       type: "image";

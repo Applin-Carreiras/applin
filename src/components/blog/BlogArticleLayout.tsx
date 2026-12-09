@@ -12,7 +12,7 @@ import type { WebStoryRecord } from "@/lib/editorial/webStories";
 import type { EditorialVideoItem } from "@/lib/editorial/videos";
 import ArticleRelatedShorts from "@/components/blog/ArticleRelatedShorts";
 import type { BlogPost, BlogPostSlug, BlogLocale, BlogSource } from "@/lib/seo/blog";
-import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogAuthorUrl, getBlogBreadcrumb } from "@/lib/seo/blog";
+import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogAuthorUrl, getBlogBreadcrumb, hasMeaningfulEditorialUpdate } from "@/lib/seo/blog";
 import { formatBlogDateTime } from "@/lib/seo/date";
 import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import { resolvePostSections } from "@/lib/editorial/taxonomy";
@@ -136,8 +136,6 @@ interface BlogArticleLayoutProps {
   relatedShorts?: readonly EditorialVideoItem[];
 }
 
-const MEANINGFUL_UPDATE_THRESHOLD_MS = 60 * 60 * 1000;
-
 function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly string[] }): boolean {
   const textToSearch = [
     post.slug,
@@ -179,11 +177,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const authorEntity = resolveAuthorEntity(post.authorName);
   const publishedAt = isNews ? post.publishedAt : post.publishedAt || post.updatedAt;
   const editorialUpdatedAt = isNews ? post.editorialUpdatedAt : post.updatedAt;
-  const hasMeaningfulUpdate = Boolean(
-    post.publishedAt &&
-      editorialUpdatedAt &&
-      Date.parse(editorialUpdatedAt) - Date.parse(post.publishedAt) >= MEANINGFUL_UPDATE_THRESHOLD_MS,
-  );
+  const hasMeaningfulUpdate = hasMeaningfulEditorialUpdate(post.publishedAt, editorialUpdatedAt);
   const discoverySection = isNews ? (
     (() => {
       const recentNews = resolveMostRecentArticles(post.slug, post.locale, livePosts, 15, undefined, "news");

@@ -171,12 +171,12 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
           <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8">
             {columns.map((col) => (
               <div key={col.title} className="space-y-3.5">
-                <h3
+                <h2
                   className="text-xs font-bold uppercase tracking-wider"
                   style={{ color: COLORS.footerText }}
                 >
                   {col.title}
-                </h3>
+                </h2>
                 <ul className="space-y-2">
                   {col.links.map((link) => {
                     const linkProps = link.external

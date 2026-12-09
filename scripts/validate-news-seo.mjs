@@ -75,8 +75,20 @@ async function main() {
     }
 
     let response;
+    const fetchUrl = (() => {
+      try {
+        const parsedEntry = new URL(entry.url);
+        const parsedBase = new URL(BASE_URL);
+        if (parsedEntry.origin !== parsedBase.origin) {
+          return `${parsedBase.origin}${parsedEntry.pathname}${parsedEntry.search}`;
+        }
+      } catch {
+        // Fallback to entry.url if URL parsing fails.
+      }
+      return entry.url;
+    })();
     try {
-      response = await fetch(entry.url, { redirect: "error" });
+      response = await fetch(fetchUrl, { redirect: "error" });
     } catch (error) {
       addError(errors, entry.url, `URL não respondeu diretamente sem redirecionamento: ${error.message}`);
       continue;

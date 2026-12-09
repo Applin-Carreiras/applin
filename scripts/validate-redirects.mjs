@@ -12,4 +12,23 @@ const rules = [...source.matchAll(/source:\s*"([^"]+)"[^\n]+destination:\s*"([^"
   .map((match) => ({ source: match[1], destination: match[2] }));
 const chains = findRedirectChains(rules);
 if (chains.length) throw new Error(`Chains de redirect detectadas:\n${chains.join("\n")}`);
-console.log("Redirects sem chains.");
+
+const proxySource = readFileSync("src/proxy.ts", "utf8");
+const prunedBlock = proxySource.match(/PRUNED_ARTICLE_SLUGS[\s\S]*?new Set\(\[([\s\S]*?)\]\)/)?.[1] ?? "";
+const prunedSlugs = new Set([...prunedBlock.matchAll(/"([^"]+)"/g)].map((m) => m[1]));
+const goneTargets = rules
+  .filter((rule) => {
+    const clean = rule.destination.replace(/\/+$/, "");
+    const slug = clean.startsWith("/blog/")
+      ? clean.slice("/blog/".length)
+      : clean.startsWith("/noticias/")
+        ? clean.slice("/noticias/".length).split("/").at(-1) || ""
+        : "";
+    return slug && prunedSlugs.has(slug);
+  })
+  .map((rule) => `${rule.source} -> ${rule.destination} (410 Gone)`);
+if (goneTargets.length) {
+  throw new Error(`Redirects apontando para URLs 410 Gone detectados:\n${goneTargets.join("\n")}`);
+}
+
+console.log("Redirects sem chains e sem destinos 410.");
