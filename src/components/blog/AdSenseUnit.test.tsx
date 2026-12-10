@@ -65,6 +65,23 @@ describe("AdSenseUnit", () => {
       expect(html).toContain("invisible group-has-[ins[data-ad-status=filled]]/ad:visible");
     });
 
+    it("omits class=\"adsbygoogle\" until client-side push to prevent FIFO slot theft across DOM order", () => {
+      const html = renderToStaticMarkup(
+        <>
+          <AdSenseDisplay />
+          <AdSenseInArticle />
+          <AdSenseMultiplex />
+          <AdSenseSidebar />
+        </>
+      );
+
+      expect(html).not.toContain('class="adsbygoogle"');
+      expect(html).toContain('data-ad-slot="4005549296"');
+      expect(html).toContain('data-ad-slot="8867546047"');
+      expect(html).toContain('data-ad-slot="6049811016"');
+      expect(html).toContain('data-ad-slot="3689832443"');
+    });
+
     it("allows opting out of hideEmptyFrame explicitly", () => {
       const html = renderToStaticMarkup(
         <AdSenseUnit slot="4005549296" hideEmptyFrame={false} />

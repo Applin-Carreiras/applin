@@ -107,6 +107,7 @@ export default function AdSenseUnit({
   rootMargin = "300px 0px",
   threshold = 0,
 }: AdSenseUnitProps) {
+  const asideRef = useRef<HTMLElement>(null);
   const adRef = useRef<HTMLModElement>(null);
   const pushedRef = useRef(false);
   const [isUnfilled, setIsUnfilled] = useState(false);
@@ -144,9 +145,13 @@ export default function AdSenseUnit({
       if (pushedRef.current || cancelled) return;
       try {
         const alreadyFilled =
+          element.getAttribute("data-adsbygoogle-status") ||
           element.getAttribute("data-ad-status") ||
           element.querySelector("iframe");
         if (!alreadyFilled) {
+          // Arma a classe `adsbygoogle` atomicamente no momento do push para impedir
+          // que o FIFO do AdSense preencha um slot fora da viewport antes deste.
+          element.classList.add("adsbygoogle");
           ((window as unknown as { adsbygoogle: unknown[] }).adsbygoogle =
             (window as unknown as { adsbygoogle: unknown[] }).adsbygoogle || []).push({});
           pushedRef.current = true;
@@ -198,7 +203,8 @@ export default function AdSenseUnit({
           },
           { rootMargin, threshold }
         );
-        intersectionObserver.observe(element);
+        // Observa o container <aside> (que possui min-height real) em vez do <ins> com height: 0
+        intersectionObserver.observe(asideRef.current ?? element);
       } else {
         schedulePushWhenSized();
       }
@@ -219,6 +225,7 @@ export default function AdSenseUnit({
 
   return (
     <aside
+      ref={asideRef}
       className={`my-8 w-full min-h-[280px] overflow-hidden text-center rounded-xl px-0 py-2 sm:p-4 border ${
         hideEmptyFrame
           ? "group/ad border-transparent bg-transparent has-[ins[data-ad-status=filled]]:border-zinc-100 has-[ins[data-ad-status=filled]]:bg-zinc-50/50 dark:has-[ins[data-ad-status=filled]]:border-zinc-800/80 dark:has-[ins[data-ad-status=filled]]:bg-zinc-900/30"
@@ -237,7 +244,6 @@ export default function AdSenseUnit({
       ) : null}
       <ins
         ref={adRef}
-        className="adsbygoogle"
         style={{ display: "block", textAlign: "center" }}
         data-ad-client="ca-pub-1617947243547979"
         data-ad-slot={slot}
@@ -312,7 +318,7 @@ export function AdSenseSidebar({
     if (typeof window === "undefined" || !isAllowedHost) return;
     const root = containerRef.current;
     if (!root || typeof MutationObserver === "undefined") return;
-    const ins = root.querySelector("ins.adsbygoogle");
+    const ins = root.querySelector("ins[data-ad-slot]");
     if (!ins) return;
 
     const sync = () => {
