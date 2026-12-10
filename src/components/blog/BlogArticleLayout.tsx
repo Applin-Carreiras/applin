@@ -224,10 +224,10 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
         {!isNews && <ArticleReadingProgressBar />}
 
-        {/* FAIXA 1: TOPO HERO CENTRALIZADO (Estilo InfoMoney — sem competição visual com rail de anúncios ou sumário) */}
+        {/* FAIXA 1: TOPO HERO CENTRALIZADO (Estilo InfoMoney — alinhado pixel a pixel com a coluna central de 720px) */}
         <div
           data-article-hero="true"
-          className="mx-auto w-full max-w-[768px] px-4 sm:px-6 md:px-8"
+          className="mx-auto w-full max-w-[720px] px-4 sm:px-6 md:px-8"
         >
           <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
@@ -313,32 +313,29 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           </div>
         </div>
 
-        {/* FAIXA 2: ZONA DE LEITURA (Sumário Sticky à esquerda em Guias | Corpo Central | AdSenseSidebar Sticky à direita) */}
+        {/* FAIXA 2: ZONA DE LEITURA SIMÉTRICA (Coluna central 720px sempre alinhada ao Hero, com ou sem Sumário) */}
         <div
           data-article-body-zone="true"
-          className="mt-6 sm:mt-8 flex w-full justify-center gap-6 xl:gap-8"
+          className={`mt-6 sm:mt-8 w-full ${
+            hasDesktopToc
+              ? "mx-auto max-w-[720px] lg:max-w-[964px] xl:max-w-none lg:grid lg:grid-cols-[220px_minmax(0,720px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,720px)_minmax(0,1fr)] lg:gap-x-6 xl:gap-x-8 items-start"
+              : "mx-auto max-w-[720px] xl:max-w-none xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,720px)_minmax(0,1fr)] xl:gap-x-8 items-start"
+          }`}
         >
-          <div
-            className={`w-full min-w-0 ${
-              hasDesktopToc
-                ? "max-w-[720px] lg:max-w-[964px] xl:max-w-[972px] 2xl:max-w-[992px] lg:grid lg:grid-cols-[220px_minmax(0,720px)] 2xl:grid-cols-[240px_minmax(0,720px)] lg:gap-x-6 xl:gap-x-8"
-                : "max-w-[720px] px-4 sm:px-6 md:px-8"
-            }`}
-          >
-            {/* Desktop Sticky Table of Contents: inicia alinhado ao corpo do texto e acompanha o scroll fixo no topo */}
-            {hasDesktopToc && (
-              <aside
-                aria-label="Sumário lateral do artigo"
-                className="hidden lg:block lg:col-start-1 pt-1"
-              >
-                <div className="sticky top-28">
-                  <BlogTableOfContents items={tocItems} variant="sidebar" />
-                </div>
-              </aside>
-            )}
+          {/* Desktop Sticky Table of Contents: coluna 1 alinhada à direita em xl: */}
+          {hasDesktopToc && (
+            <aside
+              aria-label="Sumário lateral do artigo"
+              className="hidden lg:block lg:col-start-1 xl:w-[220px] 2xl:w-[240px] xl:justify-self-end pt-1"
+            >
+              <div className="sticky top-28">
+                <BlogTableOfContents items={tocItems} variant="sidebar" />
+              </div>
+            </aside>
+          )}
 
-            {/* CORPO DO ARTIGO E SEÇÕES FINAIS */}
-            <div className={`flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"} ${hasDesktopToc ? "lg:col-start-2 px-4 sm:px-6 md:px-8" : ""}`}>
+          {/* CORPO DO ARTIGO E SEÇÕES FINAIS (sempre na coluna central 720px) */}
+          <div className={`w-full min-w-0 flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"} px-4 sm:px-6 md:px-8 ${hasDesktopToc ? "lg:col-start-2" : "xl:col-start-2"}`}>
               {/* Integrated Table of Contents: Collapsible accordion right below cover image (mobile/tablet < lg; oculto em notícias) */}
               {!isNews && tocItems && tocItems.length > 0 && (
                 <div className="w-full lg:hidden">
@@ -509,10 +506,11 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           )}
 
         </div>
-            </div>
           </div>
 
-          <AdSenseSidebar />
+          <div className="hidden xl:block xl:col-start-3 xl:justify-self-start">
+            <AdSenseSidebar />
+          </div>
         </div>
       </article>
     </div>

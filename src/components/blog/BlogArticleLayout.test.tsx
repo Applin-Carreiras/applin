@@ -536,7 +536,8 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
 
         expect(hero).not.toBeNull();
         expect(hero.className).toContain("mx-auto");
-        expect(hero.className).toContain("max-w-[768px]");
+        expect(hero.className).toContain("max-w-[720px]");
+        expect(bodyZone.className).toContain("xl:grid-cols-[minmax(0,1fr)_minmax(0,720px)_minmax(0,1fr)]");
         expect(hero.querySelector("h1")?.textContent).toBe(post.title);
         expect(hero.querySelector('img[alt="Capa do artigo"]')).not.toBeNull();
         expect(hero.querySelector('[aria-label="Publicidade Lateral"]')).toBeNull();
