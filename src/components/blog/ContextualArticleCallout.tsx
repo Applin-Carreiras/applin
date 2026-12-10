@@ -15,6 +15,52 @@ type ContextualArticleCalloutProps =
       cluster?: string;
     };
 
+export interface InlineReadAlsoCalloutProps {
+  href: string;
+  title: string;
+  prefix?: string;
+  external?: boolean;
+}
+
+/**
+ * Bloco inline editorial limpo (estilo RD Station) para interlinkagem in-article.
+ * Sem caixa pesada: barra lateral esquerda carmim + rótulo + link de alto contraste (WCAG AAA).
+ */
+export function InlineReadAlsoCallout({
+  href,
+  title,
+  prefix = "Leia também:",
+  external = false,
+}: InlineReadAlsoCalloutProps) {
+  const linkClassName =
+    "font-semibold text-[#0A2540] underline decoration-[#0A2540]/35 underline-offset-4 transition-colors hover:text-[#BA2221] hover:decoration-[#BA2221] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] dark:text-zinc-100 dark:decoration-zinc-400/50 dark:hover:text-red-400";
+
+  return (
+    <aside
+      aria-label="Leia também"
+      className="not-prose my-6 border-l-[3px] border-[#BA2221] pl-4 py-1.5 dark:border-red-400"
+    >
+      <p className="text-base sm:text-lg leading-relaxed text-zinc-900 dark:text-zinc-100">
+        <span className="font-bold text-[#BA2221] dark:text-red-400">{prefix} </span>
+        {external ? (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkClassName}
+          >
+            {title}
+          </a>
+        ) : (
+          <Link href={href} className={linkClassName}>
+            {title}
+          </Link>
+        )}
+      </p>
+    </aside>
+  );
+}
+
 /**
  * Callout editorial enxuto para interlinkagem contextual in-article.
  * Server Component puro, sem JS no cliente e sem badges genéricos.
@@ -23,26 +69,11 @@ export default function ContextualArticleCallout(props: ContextualArticleCallout
   if (props.variant === "article") {
     const { post } = props;
     return (
-      <aside
-        aria-label="Leia também"
-        className="my-8 border-t border-article-divider pt-4"
-      >
-        <p className="mb-1 text-xs font-bold uppercase tracking-wider text-[#0A2540] dark:text-zinc-200">
-          Leia também
-        </p>
-        <Link
-          href={getBlogPostUrl(post)}
-          className="group block min-h-[48px] focus-visible:outline-2 focus-visible:outline-offset-2"
-        >
-          <p className="font-serif text-lg sm:text-xl font-bold text-slate-950 group-hover:underline leading-snug dark:text-zinc-50">
-            {post.title}
-          </p>
-          <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A2540] group-hover:underline dark:text-zinc-200">
-            <span>Ler guia completo</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </Link>
-      </aside>
+      <InlineReadAlsoCallout
+        href={getBlogPostUrl(post)}
+        title={post.title}
+        prefix="Leia também:"
+      />
     );
   }
 

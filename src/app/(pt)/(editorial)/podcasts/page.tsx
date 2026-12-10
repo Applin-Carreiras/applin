@@ -3,19 +3,21 @@ import { cache } from "react";
 import StickySectionHero from "@/components/editorial/StickySectionHero";
 import PodcastHubClient, { type PodcastHubEpisodeItem } from "@/components/editorial/PodcastHubClient";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
-import { AdSenseDisplay, AdSenseSidebar } from "@/components/blog/AdSenseUnit";
+import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
 import StructuredData, { buildPodcastsHubSchema } from "@/components/seo/StructuredData";
 import {
   getLiveApplinLePodcasts,
   parseIsoDurationSeconds,
 } from "@/lib/editorial/applinLePodcasts";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
+import { resolveHubItemSection } from "@/lib/editorial/hubClusters";
+import { resolvePostSections } from "@/lib/editorial/taxonomy";
 
 export const revalidate = 86400;
 
 const SITE_URL = "https://applin.com.br";
+const PODCASTS_CANONICAL_URL = `${SITE_URL}/podcasts`;
 const DEFAULT_PODCAST_COVER = "https://cdn.applin.com.br/podcast/applin-le-podcast-cover-3000x3000.png";
-const EPISODES_PER_PAGE = 20;
 const getPodcasts = cache(() => getLiveApplinLePodcasts());
 const PODCAST_LINKS = [
   { label: "Spotify", href: "https://open.spotify.com/show/3VCCg9Y52zlIPDSymVJqWR" },
@@ -27,10 +29,12 @@ const metadata: Metadata = {
   title: "Podcast Applin Lê | Applin Carreiras",
   description:
     "Ouça os episódios do podcast Applin Lê narrados por Dora Ramos: guias práticos em áudio sobre currículo, WhatsApp, trabalho autônomo e carreira 45+.",
+  alternates: { canonical: PODCASTS_CANONICAL_URL },
   openGraph: {
     title: "Podcast Applin Lê | Applin Carreiras",
     description:
       "Ouça os episódios do podcast Applin Lê narrados por Dora Ramos: guias práticos em áudio sobre currículo, WhatsApp, trabalho autônomo e carreira 45+.",
+    url: PODCASTS_CANONICAL_URL,
     type: "website",
     siteName: "Applin Carreiras",
     images: [{ url: DEFAULT_PODCAST_COVER, width: 3000, height: 3000, alt: "Podcast Applin Lê" }],
@@ -43,43 +47,29 @@ const metadata: Metadata = {
   },
 };
 
-interface PodcastsHubPageProps {
-  searchParams?: Promise<{ page?: string | string[] }>;
+export async function generateMetadata(): Promise<Metadata> {
+  return metadata;
 }
 
-function getPagination(page: string | string[] | undefined, episodeCount: number) {
-  const totalPages = Math.max(1, Math.ceil(episodeCount / EPISODES_PER_PAGE));
-  const requestedPage = typeof page === "string" && /^\d+$/.test(page) ? Number(page) : 1;
-  const currentPage = Math.max(1, Math.min(requestedPage, totalPages));
-  const startIndex = (currentPage - 1) * EPISODES_PER_PAGE;
-  const canonical = `${SITE_URL}/podcasts${currentPage > 1 ? `?page=${currentPage}` : ""}`;
-  return { currentPage, totalPages, startIndex, canonical };
-}
-
-export async function generateMetadata({ searchParams }: PodcastsHubPageProps = {}): Promise<Metadata> {
-  const [params, episodes] = await Promise.all([searchParams, getPodcasts()]);
-  const { canonical } = getPagination(params?.page, episodes.length);
-  return {
-    ...metadata,
-    alternates: { canonical },
-    openGraph: { ...metadata.openGraph, url: canonical },
-  };
-}
-
-export default async function PodcastsHubPage({ searchParams }: PodcastsHubPageProps = {}) {
-  const [params, rawEpisodes, articles] = await Promise.all([
-    searchParams,
+export default async function PodcastsHubPage() {
+  const [rawEpisodes, articles] = await Promise.all([
     getPodcasts(),
     fetchLiveEditorialPosts(),
   ]);
-  const { currentPage, totalPages, startIndex, canonical } = getPagination(params?.page, rawEpisodes.length);
-  const endIndex = startIndex + EPISODES_PER_PAGE;
   const publishedArticles = articles.filter((p) => p.status === "published");
   const articleMap = new Map(publishedArticles.map((a) => [a.slug, a]));
 
   const episodes: PodcastHubEpisodeItem[] = rawEpisodes.map((ep, index) => {
     const linkedArticle = articleMap.get(ep.slug);
     const epNum = String(rawEpisodes.length - index).padStart(2, "0");
+    const linkedSection = linkedArticle ? resolvePostSections(linkedArticle).section : undefined;
+    const section = resolveHubItemSection({
+      section: linkedSection,
+      slug: ep.slug,
+      category: linkedArticle?.category,
+      title: ep.title,
+      description: ep.description,
+    });
 
     return {
       slug: ep.slug,
@@ -93,6 +83,7 @@ export default async function PodcastsHubPage({ searchParams }: PodcastsHubPageP
       episodeNumber: `#${epNum}`,
       coverImage: linkedArticle?.media?.coverHorizontal ?? DEFAULT_PODCAST_COVER,
       categoryLabel: linkedArticle?.category ?? "Carreira & Currículo",
+      section,
     };
   });
 
@@ -114,36 +105,27 @@ export default async function PodcastsHubPage({ searchParams }: PodcastsHubPageP
         </div>
       </StickySectionHero>
 
-      {/* ─── Corpo: Lista 1 Coluna + Sidebar AdSense (Desktop) + Guias ─── */}
+      {/* ─── Corpo Full-Width por Clusters (Padrão /videos e /web-stories) ─── */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_160px] 2xl:grid-cols-[minmax(0,1fr)_300px]">
-          <div className="min-w-0 space-y-5">
-            <PodcastHubClient
-              episodes={episodes.slice(startIndex, endIndex)}
-              allEpisodes={episodes}
-              currentPage={currentPage}
-              totalPages={totalPages}
-            />
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-zinc-200 pt-5 text-sm text-zinc-600">
-              <span className="font-medium text-zinc-700">Disponível também em:</span>
-              <ul aria-label="Plataformas do podcast" className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                {PODCAST_LINKS.map(({ label, href }) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      className="font-semibold text-[#0A2540] hover:text-[#BA2221] hover:underline"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <AdSenseSidebar hideEmptyFrame />
+        <PodcastHubClient episodes={episodes} />
+
+        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-zinc-200 dark:border-zinc-800 pt-5 text-sm text-zinc-600 dark:text-zinc-400">
+          <span className="font-medium text-zinc-700 dark:text-zinc-300">Disponível também em:</span>
+          <ul aria-label="Plataformas do podcast" className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            {PODCAST_LINKS.map(({ label, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  className="font-semibold text-[#0A2540] dark:text-zinc-100 hover:text-[#BA2221] dark:hover:text-red-400 hover:underline"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <AdSenseDisplay className="!my-6 xl:hidden" />
+        <AdSenseDisplay className="!my-8" />
 
         <ToolsGuidesFeed articles={publishedArticles} />
       </div>
@@ -151,9 +133,9 @@ export default async function PodcastsHubPage({ searchParams }: PodcastsHubPageP
       {/* ─── Schema.org Structured Data ─── */}
       <StructuredData
         data={buildPodcastsHubSchema(
-          rawEpisodes.slice(startIndex, endIndex),
-          canonical,
-          rawEpisodes.length - startIndex,
+          rawEpisodes,
+          PODCASTS_CANONICAL_URL,
+          rawEpisodes.length,
         )}
       />
     </div>

@@ -4,6 +4,7 @@ import { getBlogPostUrlByArticleId, normalizeInternalContentLink, type BlogPost 
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import { Fragment, type ReactNode } from "react";
 import { BlogChecklist, BlogComparisonTable, BlogExampleBox, BlogInlineLink, type BlogExampleBoxProps } from "@/components/blog/BlogContentBlocks";
+import { InlineReadAlsoCallout } from "@/components/blog/ContextualArticleCallout";
 import EditorialCopyTracker from "@/components/blog/EditorialCopyTracker";
 import WhatsAppMessageCopyBox from "@/components/editorial/WhatsAppMessageCopyBox";
 import type { EditorialBlock } from "@/lib/editorial/editorial-ast";
@@ -361,7 +362,37 @@ export function renderEditorialBlock(
       );
     }
     case "paragraph": {
-      const isStandaloneCode = /^`[^`\n]+`$/.test(block.content.trim());
+      const trimmedParagraph = block.content.trim();
+      const readAlsoMatch = trimmedParagraph.match(
+        /^(?:\*\*|__)?\s*(?:>>|»|👉)?\s*(Leia também|Leia mais|Veja também|Veja mais)\s*:?\s*(?:\*\*|__)?\s*:?\s*(?:\*\*|__)?\[([^\]]+)\]\(([^)]+)\)(?:\*\*|__)?\s*\.?$/i,
+      );
+      if (readAlsoMatch) {
+        const [, rawPrefix, rawLabel, rawTarget] = readAlsoMatch;
+        const normalizedPrefix = `${rawPrefix.charAt(0).toUpperCase()}${rawPrefix.slice(1).toLowerCase()}:`;
+        const resolvedLabel = resolveLinkLabel(rawLabel, rawTarget, posts);
+        const internalTarget = rawTarget.replace(/^https:\/\/(?:www\.)?applin\.com\.br(?=\/)/i, "");
+        const catalog = posts && posts.length > 0 ? posts : blogPostsFromRegistry;
+        const resolvedHref = rawTarget.startsWith("article:")
+          ? getBlogPostUrlByArticleId(rawTarget.slice("article:".length), "pt-BR", catalog)
+          : internalTarget.startsWith("/")
+            ? normalizeInternalContentLink(internalTarget, "pt-BR", catalog)
+            : rawTarget;
+
+        if (resolvedHref) {
+          const isExternal = /^https?:\/\//i.test(resolvedHref);
+          return (
+            <InlineReadAlsoCallout
+              key={idx}
+              href={resolvedHref}
+              title={resolvedLabel}
+              prefix={normalizedPrefix}
+              external={isExternal}
+            />
+          );
+        }
+      }
+
+      const isStandaloneCode = /^`[^`\n]+`$/.test(trimmedParagraph);
       if (presentation?.experiencePair === "after") {
         const cleaned = stripExperienceAfterPrefix(block.content);
         return (
@@ -730,11 +761,23 @@ export default function BlogBlockRenderer({
         const isPairBefore = isExperiencePair(block, nextBlock);
         const isPairAfter = isExperiencePair(prevBlock, block);
 
+        const trimmedBlockText = block.type === "paragraph" ? block.content.trim() : "";
+        const isAfterTable =
+          Boolean(prevBlock) &&
+          (prevBlock.type === "table" || prevBlock.type === "comparison_table");
         const isTableSourceNote =
           block.type === "paragraph" &&
-          prevBlock &&
-          (prevBlock.type === "table" || prevBlock.type === "comparison_table") &&
-          /^\*?fonte\b/i.test(block.content.trim());
+          isAfterTable &&
+          (
+            /^\*?fonte\b/i.test(trimmedBlockText) ||
+            (
+              trimmedBlockText.length <= 280 &&
+              /\[[^\]]+\]\([^)]+\)/.test(trimmedBlockText) &&
+              /^\*?(?:as datas constam|os dados (?:constam|são|foram|vêm)|base legal\b|refer[eê]ncia(?:s)?\b|elabora[cç][aã]o\b|valores? (?:oficiais|constam|segundo|conforme))/i.test(
+                trimmedBlockText,
+              )
+            )
+          );
 
         const blockElement = isDuplicateBoxHeading || isPairAfter
           ? null
@@ -768,7 +811,7 @@ export default function BlogBlockRenderer({
             ? (
                 <p
                   key={idx}
-                  className="not-prose mt-2! mb-6 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400 [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-2"
+                  className="not-prose mt-2! mb-6 text-xs leading-snug text-zinc-500 dark:text-zinc-400 [&_a]:!text-zinc-600 dark:[&_a]:!text-zinc-300 [&_a]:!font-medium [&_a]:underline [&_a]:decoration-zinc-400/70 [&_a]:underline-offset-2 [&_a]:hover:!text-zinc-900 dark:[&_a]:hover:!text-zinc-100"
                 >
                   {renderInlineContent(sanitizeTableSourceNote(block.content), undefined, posts)}
                 </p>

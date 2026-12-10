@@ -60,7 +60,7 @@ export default function BlogArticleCover({ media, title, className, creditNote }
           className="w-full object-cover aspect-[1200/630] max-h-[210px] sm:max-h-none"
         />
       </div>
-      <figcaption className="mt-2 text-xs font-normal text-zinc-500 dark:text-zinc-400 leading-relaxed [&_a]:underline [&_a]:decoration-zinc-400 [&_a]:hover:text-zinc-900 dark:[&_a]:hover:text-zinc-100">
+      <figcaption className="mt-1.5 text-[11px] sm:text-xs font-normal text-zinc-500 dark:text-zinc-400 leading-snug [&_a]:!text-zinc-600 dark:[&_a]:!text-zinc-300 [&_a]:!font-normal [&_a]:underline [&_a]:decoration-zinc-400/70 [&_a]:underline-offset-2 [&_a]:hover:!text-zinc-900 dark:[&_a]:hover:!text-zinc-100">
         <span>{description} — </span>
         {creditNote ? (
           <span>{creditNote}</span>
@@ -69,7 +69,7 @@ export default function BlogArticleCover({ media, title, className, creditNote }
             href={media.sourcePageUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:underline hover:text-zinc-950 dark:hover:text-white transition-colors underline decoration-zinc-400"
+            className="transition-colors"
           >
             {creditText}
           </a>

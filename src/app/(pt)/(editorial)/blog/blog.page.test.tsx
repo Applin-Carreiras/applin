@@ -80,7 +80,7 @@ describe("Blog Hub Page Reformulation (Fase 1 & 2)", () => {
     expect(html).toContain("Mais Lidos da Semana");
     expect(html).toContain("schema.org");
     expect(html).toContain('id="clusters-editoriais"');
-    expect(html).toContain("Ofícios Práticos");
+    expect(html).toContain("Ofícios &amp; Currículo");
     expect(html).not.toContain("Dúvidas frequentes sobre currículo e vagas");
   });
 });

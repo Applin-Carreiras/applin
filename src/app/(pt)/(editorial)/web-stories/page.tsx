@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import StickySectionHero from "@/components/editorial/StickySectionHero";
-import WebStoriesHubClient from "@/components/editorial/WebStoriesHubClient";
+import WebStoriesHubClient, {
+  type WebStoryHubItem,
+} from "@/components/editorial/WebStoriesHubClient";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
 import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
 import StructuredData from "@/components/seo/StructuredData";
 import { fetchPublishedWebStories } from "@/lib/editorial/webStoriesService";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
+import { resolveHubItemSection } from "@/lib/editorial/hubClusters";
+import { resolvePostSections } from "@/lib/editorial/taxonomy";
 import {
   blogPostsFromRegistry,
   type BlogRegistryPost,
@@ -54,6 +58,24 @@ export default async function WebStoriesHubPage() {
       article.type !== "news",
   );
 
+  const postBySlug = new Map(livePosts.map((post) => [post.slug, post]));
+  const hubStories: WebStoryHubItem[] = stories.map((story) => {
+    const linkedPost =
+      (story.sourceSlug ? postBySlug.get(story.sourceSlug) : undefined) ??
+      postBySlug.get(story.slug);
+    const linkedSection = linkedPost ? resolvePostSections(linkedPost).section : undefined;
+    const section = resolveHubItemSection({
+      section: linkedSection,
+      slug: story.slug,
+      sourceSlug: story.sourceSlug,
+      category: story.category,
+      title: story.title,
+      description: story.description,
+      tags: story.tags,
+    });
+    return { ...story, section };
+  });
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -99,7 +121,7 @@ export default async function WebStoriesHubPage() {
       </StickySectionHero>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
-        <WebStoriesHubClient stories={stories} />
+        <WebStoriesHubClient stories={hubStories} />
 
         <AdSenseDisplay className="!my-6" />
 

@@ -51,17 +51,15 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(filteredHtml).toContain("Artigos em alta e mais lidos");
   });
 
-  it("renders continuous editorial clusters layout on home for categories with at least 3 articles", () => {
+  it("renders canonical editorial section clusters with hub links, mobile shortcuts, and direct podcast links on home", () => {
     expect(html).toContain('id="feed-artigos"');
     expect(html).toContain('id="clusters-editoriais"');
-    expect(html).toContain("Ofícios Práticos");
-    expect(html).toContain("Maturidade 45+");
-    expect(html).toContain("WhatsApp &amp; Abordagem");
-    expect(html).not.toContain("Ver todos de Ofícios Práticos");
-    expect(html).not.toContain("Ver todos de Maturidade 45+");
-    expect(html).not.toContain("Ver todos de WhatsApp &amp; Abordagem");
-    // Categorias com menos de 3 artigos (como Trabalho Informal com 2 artigos) não aparecem na visão geral
-    expect(html).not.toContain("Trabalho Informal &amp; Bicos");
+    expect(html).toContain('id="cluster-oficios-e-curriculo"');
+    expect(html).toContain('id="cluster-carreira"');
+    expect(html).toContain('href="/oficios-e-curriculo"');
+    expect(html).toContain("Ver tudo em Ofícios &amp; Currículo");
+    expect(html).toContain('aria-label="Acesso rápido por tema"');
+    expect(html).toMatch(/href="\/blog\/[^"]+#podcast"/);
   });
 
   it("renders filtered category feed with return button when category param is present", () => {
