@@ -1,11 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const ADSENSE_SCRIPT_SRC =
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1617947243547979";
 const ADSENSE_IDLE_FALLBACK_MS = 8000;
 const INTERACTION_EVENTS = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
+const ALLOWED_ADSENSE_HOSTS = new Set(["applin.com.br", "www.applin.com.br"]);
+
+export function isAllowedAdSenseHost(hostname: string): boolean {
+  return ALLOWED_ADSENSE_HOSTS.has(hostname.trim().toLowerCase());
+}
+
+function subscribeNoop() {
+  return () => {};
+}
+
+function useIsAllowedAdSenseHost(): boolean {
+  return useSyncExternalStore(
+    subscribeNoop,
+    () => isAllowedAdSenseHost(window.location.hostname),
+    () => true
+  );
+}
 
 let adSenseActivated = false;
 let adSenseScheduled = false;
@@ -13,6 +30,7 @@ const adSenseWaiters = new Set<() => void>();
 
 function activateAdSenseScript() {
   if (typeof window === "undefined") return;
+  if (!isAllowedAdSenseHost(window.location.hostname)) return;
   if (!document.querySelector(`script[src*="adsbygoogle.js"]`)) {
     const script = document.createElement("script");
     script.src = ADSENSE_SCRIPT_SRC;
@@ -33,6 +51,7 @@ function activateAdSenseScript() {
  */
 function onAdSenseReady(callback: () => void): () => void {
   if (typeof window === "undefined") return () => {};
+  if (!isAllowedAdSenseHost(window.location.hostname)) return () => {};
   if (adSenseActivated || document.querySelector(`script[src*="adsbygoogle.js"]`)) {
     adSenseActivated = true;
     callback();
@@ -71,6 +90,9 @@ export interface AdSenseUnitProps {
   label?: string;
   responsive?: boolean;
   collapseWhenUnfilled?: boolean;
+  hideEmptyFrame?: boolean;
+  rootMargin?: string;
+  threshold?: number;
 }
 
 export default function AdSenseUnit({
@@ -81,10 +103,14 @@ export default function AdSenseUnit({
   label = "Publicidade",
   responsive = false,
   collapseWhenUnfilled = false,
+  hideEmptyFrame = true,
+  rootMargin = "300px 0px",
+  threshold = 0,
 }: AdSenseUnitProps) {
   const adRef = useRef<HTMLModElement>(null);
   const pushedRef = useRef(false);
   const [isUnfilled, setIsUnfilled] = useState(false);
+  const isAllowedHost = useIsAllowedAdSenseHost();
 
   useEffect(() => {
     const element = adRef.current;
@@ -103,9 +129,11 @@ export default function AdSenseUnit({
   }, [collapseWhenUnfilled]);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!isAllowedHost) return;
     if (pushedRef.current) return;
     const element = adRef.current;
-    if (!element || typeof window === "undefined") return;
+    if (!element) return;
 
     let resizeObserver: ResizeObserver | undefined;
     let intersectionObserver: IntersectionObserver | undefined;
@@ -168,7 +196,7 @@ export default function AdSenseUnit({
               schedulePushWhenSized();
             }
           },
-          { rootMargin: "300px 0px" }
+          { rootMargin, threshold }
         );
         intersectionObserver.observe(element);
       } else {
@@ -183,19 +211,27 @@ export default function AdSenseUnit({
       resizeObserver?.disconnect();
       if (rafId !== undefined) cancelAnimationFrame(rafId);
     };
-  }, [format]);
+  }, [format, isAllowedHost, rootMargin, threshold]);
 
-  if (collapseWhenUnfilled && isUnfilled) {
+  if (!isAllowedHost || (collapseWhenUnfilled && isUnfilled)) {
     return null;
   }
 
   return (
     <aside
-      className={`my-8 w-full min-h-[280px] overflow-hidden text-center rounded-xl bg-zinc-50/50 dark:bg-zinc-900/30 px-0 py-2 sm:p-4 border border-zinc-100 dark:border-zinc-800/80 ${className}`}
+      className={`my-8 w-full min-h-[280px] overflow-hidden text-center rounded-xl px-0 py-2 sm:p-4 border ${
+        hideEmptyFrame
+          ? "group/ad border-transparent bg-transparent has-[ins[data-ad-status=filled]]:border-zinc-100 has-[ins[data-ad-status=filled]]:bg-zinc-50/50 dark:has-[ins[data-ad-status=filled]]:border-zinc-800/80 dark:has-[ins[data-ad-status=filled]]:bg-zinc-900/30"
+          : "border-zinc-100 bg-zinc-50/50 dark:border-zinc-800/80 dark:bg-zinc-900/30"
+      } ${className}`}
       {...(label ? { "aria-label": label } : {})}
     >
       {label ? (
-        <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
+        <span
+          className={`block text-[10px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2 ${
+            hideEmptyFrame ? "invisible group-has-[ins[data-ad-status=filled]]/ad:visible" : ""
+          }`}
+        >
           {label}
         </span>
       ) : null}
@@ -225,6 +261,7 @@ export function AdSenseDisplay({
       slot={slot}
       format="auto"
       responsive
+      hideEmptyFrame
       className={className}
     />
   );
@@ -236,6 +273,8 @@ export function AdSenseInArticle({ className = "" }: { className?: string }) {
       slot="8867546047"
       layout="in-article"
       format="fluid"
+      collapseWhenUnfilled
+      hideEmptyFrame
       className={className}
     />
   );
@@ -247,6 +286,10 @@ export function AdSenseMultiplex({ className = "" }: { className?: string }) {
       slot="6049811016"
       format="autorelaxed"
       label="Recomendações"
+      collapseWhenUnfilled
+      hideEmptyFrame
+      rootMargin="0px 0px"
+      threshold={0.1}
       className={className}
     />
   );
@@ -255,7 +298,7 @@ export function AdSenseMultiplex({ className = "" }: { className?: string }) {
 export function AdSenseSidebar({
   slot = "3689832443",
   className = "",
-  hideEmptyFrame = false,
+  hideEmptyFrame = true,
 }: {
   slot?: string;
   className?: string;
@@ -263,10 +306,12 @@ export function AdSenseSidebar({
 }) {
   const containerRef = useRef<HTMLElement>(null);
   const [sidebarUnfilled, setSidebarUnfilled] = useState(false);
+  const isAllowedHost = useIsAllowedAdSenseHost();
 
   useEffect(() => {
+    if (typeof window === "undefined" || !isAllowedHost) return;
     const root = containerRef.current;
-    if (hideEmptyFrame || !root || typeof MutationObserver === "undefined") return;
+    if (!root || typeof MutationObserver === "undefined") return;
     const ins = root.querySelector("ins.adsbygoogle");
     if (!ins) return;
 
@@ -280,9 +325,9 @@ export function AdSenseSidebar({
     const observer = new MutationObserver(sync);
     observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
     return () => observer.disconnect();
-  }, [hideEmptyFrame]);
+  }, [isAllowedHost]);
 
-  if (sidebarUnfilled) {
+  if (!isAllowedHost || sidebarUnfilled) {
     return null;
   }
 
@@ -292,17 +337,20 @@ export function AdSenseSidebar({
       className={`hidden xl:block shrink-0 z-10 ${hideEmptyFrame ? "sticky top-24" : ""} ${className}`}
       aria-label="Publicidade Lateral"
     >
-      <div className="sticky top-24 z-10 w-[160px] 2xl:w-[300px]">
+      {/* 178px / 318px externos = 160px / 300px úteis após border (2px) + p-2 (16px), liberando formatos IAB 160x600 e 300x600 */}
+      <div className="sticky top-24 z-10 w-[178px] 2xl:w-[318px]">
         <div
           className={`w-full overflow-hidden rounded-xl border p-2 text-center ${
             hideEmptyFrame
-              ? "group/ad border-transparent has-[ins[data-ad-status=filled]]:border-zinc-100 has-[ins[data-ad-status=filled]]:bg-zinc-50/50 dark:has-[ins[data-ad-status=filled]]:border-zinc-800/80 dark:has-[ins[data-ad-status=filled]]:bg-zinc-900/30"
+              ? "group/ad border-transparent bg-transparent has-[ins[data-ad-status=filled]]:border-zinc-100 has-[ins[data-ad-status=filled]]:bg-zinc-50/50 dark:has-[ins[data-ad-status=filled]]:border-zinc-800/80 dark:has-[ins[data-ad-status=filled]]:bg-zinc-900/30"
               : "border-zinc-100 bg-zinc-50/50 shadow-xs dark:border-zinc-800/80 dark:bg-zinc-900/30"
           }`}
         >
-          <span className={`mb-2 block text-[10px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 ${
-            hideEmptyFrame ? "invisible group-has-[ins[data-ad-status=filled]]/ad:visible" : ""
-          }`}>
+          <span
+            className={`mb-2 block text-[10px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 ${
+              hideEmptyFrame ? "invisible group-has-[ins[data-ad-status=filled]]/ad:visible" : ""
+            }`}
+          >
             Publicidade
           </span>
           <div className="min-h-[600px] w-full flex items-center justify-center">
@@ -310,7 +358,8 @@ export function AdSenseSidebar({
               slot={slot}
               format="auto"
               responsive
-              collapseWhenUnfilled={!hideEmptyFrame}
+              collapseWhenUnfilled
+              hideEmptyFrame={false}
               className="!my-0 !p-0 !border-0 !bg-transparent w-full"
               label=""
             />
