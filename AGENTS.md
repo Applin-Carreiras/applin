@@ -134,13 +134,12 @@ O sistema de comentários de artigos opera como Serverless Headless com benefíc
 
 - **Produção (`main`):**
   - Domínio canônico: `https://applin.com.br` (e `https://www.applin.com.br`).
-  - Deploy automático disparado por push/merge na branch `main`.
-- **Staging / Homologação (`developer`):**
-  - Domínios de teste: `https://dev.applin.com.br` e `https://web.applin.com.br`.
-  - Deploy automático disparado por push na branch `developer`.
+  - Deploy automático disparado exclusivamente por push/merge na branch `main`.
+- **Staging / Homologação (`developer`) & Preview Branches:**
+  - Deploy automático **desativado** (`previewDeploymentsDisabled: true` na Vercel e `git.deploymentEnabled.developer: false` em `vercel.json`) para economizar o limite gratuito (Hobby) da Vercel.
 - **Regra do Ignored Build Step na Vercel:**
-  - Para economizar minutos de build sem bloquear o ciclo de preview/staging, o projeto utiliza a regra:
-    `if [ "$VERCEL_GIT_COMMIT_REF" = "main" ] || [ "$VERCEL_GIT_COMMIT_REF" = "developer" ]; then exit 1; else exit 0; fi`
+  - Camada adicional de proteção configurada no projeto para garantir build apenas na `main`:
+    `if [ "$VERCEL_GIT_COMMIT_REF" = "main" ]; then exit 1; else exit 0; fi`
 - **Google OAuth Origins:**
   - Origens autorizadas no GCP: `https://applin.com.br`, `https://dev.applin.com.br`, `http://localhost:3000`.
 
