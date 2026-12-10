@@ -58,6 +58,7 @@ export const INSTITUTIONAL_STATIC_ROUTES = [
 
 export const SITEMAP_INDEX_PATHS = [
   "/sitemap-blog.xml",
+  "/sitemap-noticias.xml",
   "/sitemap-indicadores.xml",
   "/sitemap-ferramentas.xml",
   "/sitemap-institucional.xml",
@@ -192,16 +193,20 @@ export function resolveLatestArticleDate(
 /**
  * Sitemap 1: Guias evergreen de /blog (exclui notícias datadas de /noticias).
  */
-export async function getBlogSitemapEntries(): Promise<MetadataRoute.Sitemap> {
+export async function getBlogSitemapEntries(
+  prefetchedRemoteItems?: readonly RemoteArticleListItem[],
+): Promise<MetadataRoute.Sitemap> {
   const seenUrls = new Set<string>();
   const remoteEntries: MetadataRoute.Sitemap = [];
   const remoteSlugs = new Set<string>();
 
   try {
-    const remoteItems = await fetchRemoteArticlesList({
-      limit: 200,
-      status: "published",
-    });
+    const remoteItems =
+      prefetchedRemoteItems ??
+      (await fetchRemoteArticlesList({
+        limit: 200,
+        status: "published",
+      }));
 
     for (const item of remoteItems) {
       if (!item.slug || isNoindexSlug(item.slug)) continue;
@@ -251,6 +256,90 @@ export async function getBlogSitemapEntries(): Promise<MetadataRoute.Sitemap> {
   return remoteEntries.concat(blogPages);
 }
 
+const NEWS_SITEMAP_PAGE_SIZE = 100;
+const MAX_NEWS_SITEMAP_ENTRIES = 1000;
+
+/**
+ * Sitemap 1B: Acervo completo de notícias publicadas (/noticias/[section]/[slug])
+ * para descoberta contínua na Busca Web além da janela de 48h do /news-sitemap.xml.
+ */
+export async function getNewsSitemapEntries(
+  prefetchedRemoteItems?: readonly RemoteArticleListItem[],
+): Promise<MetadataRoute.Sitemap> {
+  const seenUrls = new Set<string>();
+  const remoteEntries: MetadataRoute.Sitemap = [];
+  const remoteSlugs = new Set<string>();
+
+  try {
+    let remoteItems: RemoteArticleListItem[];
+    if (prefetchedRemoteItems) {
+      remoteItems = prefetchedRemoteItems.filter((item) => item.type === "news");
+    } else {
+      remoteItems = [];
+      for (
+        let offset = 0;
+        offset < MAX_NEWS_SITEMAP_ENTRIES;
+        offset += NEWS_SITEMAP_PAGE_SIZE
+      ) {
+        const page = await fetchRemoteArticlesList({
+          limit: NEWS_SITEMAP_PAGE_SIZE,
+          offset,
+          status: "published",
+          type: "news",
+        });
+        remoteItems.push(...page);
+        if (page.length < NEWS_SITEMAP_PAGE_SIZE) break;
+      }
+    }
+
+    for (const item of remoteItems) {
+      if (!item.slug || isNoindexSlug(item.slug)) continue;
+      if (item.type !== "news") continue;
+      const path = getPublicPostPath(item, "pt-BR");
+      if (!path || !path.startsWith("/noticias")) continue;
+      const url = `${SITE_URL}${path}`;
+
+      if (seenUrls.has(url)) continue;
+      seenUrls.add(url);
+      remoteSlugs.add(item.slug);
+
+      const images = resolveRemoteItemSitemapImages(item);
+      const lastMod = resolveArticleLastModified(item);
+
+      remoteEntries.push({
+        url,
+        ...(lastMod ? { lastModified: lastMod } : {}),
+        ...(images.length > 0 ? { images } : {}),
+      });
+    }
+  } catch (err) {
+    console.warn("[sitemap-noticias] Falha ao listar notícias remotas:", err);
+  }
+
+  const newsPages: MetadataRoute.Sitemap = [];
+  const localPosts = getPublishedBlogPosts();
+  for (const post of localPosts) {
+    if (post.type !== "news") continue;
+    if (isNoindexSlug(post.slug) || remoteSlugs.has(post.slug)) continue;
+    const path = getBlogPostUrl(post);
+    if (!path.startsWith("/noticias")) continue;
+    const url = `${SITE_URL}${path}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+
+    const images = resolvePostSitemapImages(post);
+    const lastMod = resolveArticleLastModified(post);
+
+    newsPages.push({
+      url,
+      ...(lastMod ? { lastModified: lastMod } : {}),
+      ...(images.length > 0 ? { images } : {}),
+    });
+  }
+
+  return remoteEntries.concat(newsPages);
+}
+
 /**
  * Sitemap 2: Páginas de indicadores (/indicadores e /indicadores/[slug]).
  */
@@ -288,11 +377,35 @@ export function getToolsSitemapEntries(): MetadataRoute.Sitemap {
 /**
  * Sitemap 4: Páginas institucionais, Home, 6 seções-mãe e autores.
  */
-export async function getInstitutionalSitemapEntries(): Promise<MetadataRoute.Sitemap> {
+export async function getInstitutionalSitemapEntries(
+  prefetchedRemoteItems?: readonly RemoteArticleListItem[],
+): Promise<MetadataRoute.Sitemap> {
   const seenUrls = new Set<string>();
   const localPosts = getPublishedBlogPosts();
+  let remoteItems: readonly RemoteArticleListItem[] = [];
+  if (prefetchedRemoteItems) {
+    remoteItems = prefetchedRemoteItems;
+  } else {
+    try {
+      remoteItems = await fetchRemoteArticlesList({
+        limit: 100,
+        status: "published",
+      });
+    } catch (err) {
+      console.warn("[sitemap-institucional] Falha ao consultar índice remoto para lastmod:", err);
+    }
+  }
+
+  const combinedPosts: readonly (BlogPost | RemoteArticleListItem)[] = [
+    ...localPosts,
+    ...remoteItems,
+  ];
   const latestGlobalArticleDate =
-    resolveLatestArticleDate(localPosts) || "2026-10-21T00:00:00.000Z";
+    resolveLatestArticleDate(combinedPosts) || "2026-10-21T00:00:00.000Z";
+  const latestNewsDate =
+    resolveLatestArticleDate(
+      combinedPosts.filter((post) => post.type === "news"),
+    ) || latestGlobalArticleDate;
 
   const staticPages: MetadataRoute.Sitemap = [];
   const [latestPodcast] = await getLiveApplinLePodcasts();
@@ -308,6 +421,7 @@ export async function getInstitutionalSitemapEntries(): Promise<MetadataRoute.Si
 
     const lastModified =
       (path === "/podcasts" ? podcastLastModified : undefined) ??
+      (path === "/noticias" ? latestNewsDate : undefined) ??
       STATIC_PAGE_LAST_MODIFIED[path] ??
       latestGlobalArticleDate;
 
@@ -381,9 +495,21 @@ export async function getWebStoriesSitemapEntries(): Promise<MetadataRoute.Sitem
  * Visão consolidada de todas as entradas dos sub-sitemaps (para validações de integridade).
  */
 export async function getAllSitemapEntries(): Promise<MetadataRoute.Sitemap> {
-  const [institutional, blog, webStories] = await Promise.all([
-    getInstitutionalSitemapEntries(),
-    getBlogSitemapEntries(),
+  let remoteItems: RemoteArticleListItem[] | undefined;
+  try {
+    remoteItems = await fetchRemoteArticlesList({
+      limit: 200,
+      status: "published",
+    });
+  } catch (err) {
+    console.warn("[sitemap] Falha ao buscar índice remoto consolidado:", err);
+    remoteItems = [];
+  }
+
+  const [institutional, blog, news, webStories] = await Promise.all([
+    getInstitutionalSitemapEntries(remoteItems),
+    getBlogSitemapEntries(remoteItems),
+    getNewsSitemapEntries(remoteItems),
     getWebStoriesSitemapEntries(),
   ]);
 
@@ -392,6 +518,7 @@ export async function getAllSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     ...getIndicatorsSitemapEntries(),
     ...getToolsSitemapEntries(),
     ...blog,
+    ...news,
     ...webStories,
   ];
 }
