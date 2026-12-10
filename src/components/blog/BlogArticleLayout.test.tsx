@@ -348,14 +348,14 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain('aria-label="Sumário lateral do artigo"');
     expect(html).toContain('aria-label="Sumário do artigo"');
     expect(html).toContain("lg:grid-cols-[220px_minmax(0,720px)]");
-    expect(html).toContain("hidden lg:block lg:col-start-1 lg:row-start-2");
+    expect(html).toContain("hidden lg:block lg:col-start-1");
     expect(html).toContain("sticky top-28");
     expect(html).toContain('class="w-full lg:hidden"');
     expect(html).toContain('aria-label="Índice do artigo"');
     expect(html).not.toContain("lg:grid-cols-[minmax(0,1fr)_240px]");
-    // Garante que o sumário lateral aparece após o bloco de resumo/topo no DOM (não no início da página)
+    // Garante que o sumário lateral aparece após o topo hero (header + capa) na zona de leitura
     expect(html.indexOf('aria-label="Sumário lateral do artigo"')).toBeGreaterThan(
-      html.indexOf('id="key-takeaways-title"')
+      html.indexOf("</header>")
     );
   });
 
@@ -464,7 +464,8 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
       expect(html).toContain("CNV ativa");
       expect(html).not.toContain("**CNV ativa**");
 
-      const faqSection = html.slice(html.indexOf('aria-labelledby="blog-faq-title"'));
+      const faqStart = html.indexOf('aria-labelledby="blog-faq-title"');
+      const faqSection = html.slice(faqStart, html.indexOf("</section>", faqStart));
       const detailsMatches = faqSection.match(/<details[^>]*>/g) ?? [];
       expect(detailsMatches).toHaveLength(2);
       expect(detailsMatches[0]).toMatch(/\sopen(?:\s|>|=)/);
@@ -507,5 +508,41 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
         expect(headingLevels[i] - headingLevels[i - 1]).toBeLessThanOrEqual(1);
       }
     });
+
+    it.each(["guide", "news"] as const)(
+      "renders centered hero band above the body zone and sidebar ad for %s",
+      (type) => {
+        const post = {
+          ...basePost,
+          type,
+          media: {
+            coverHorizontal: "https://cdn.applin.com.br/blog/articles/test/cover-horizontal.webp",
+            coverAlt: "Capa do artigo",
+          },
+        };
+
+        const page = document.createElement("div");
+        page.innerHTML = renderToStaticMarkup(
+          <BlogArticleLayout
+            post={post}
+            Content={DummyContent}
+            tocItems={[{ id: "secao-1", text: "Primeira seção", level: 2 }]}
+          />,
+        );
+
+        const hero = page.querySelector('[data-article-hero="true"]')!;
+        const bodyZone = page.querySelector('[data-article-body-zone="true"]')!;
+        const adSidebar = bodyZone.querySelector('[aria-label="Publicidade Lateral"]')!;
+
+        expect(hero).not.toBeNull();
+        expect(hero.className).toContain("mx-auto");
+        expect(hero.className).toContain("max-w-[768px]");
+        expect(hero.querySelector("h1")?.textContent).toBe(post.title);
+        expect(hero.querySelector('img[alt="Capa do artigo"]')).not.toBeNull();
+        expect(hero.querySelector('[aria-label="Publicidade Lateral"]')).toBeNull();
+        expect(adSidebar).not.toBeNull();
+        expect(hero.compareDocumentPosition(bodyZone) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      },
+    );
   });
 });

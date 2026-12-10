@@ -457,4 +457,54 @@ describe("BlogBlockRenderer", () => {
     expect(html).toContain("Teste seu currículo no Bloco de Notas antes de enviar.");
   });
 
+  it("renders standalone >> Leia também paragraphs as clean inline callouts with crimson accent", () => {
+    const blocks: EditorialBlock[] = [
+      {
+        type: "paragraph",
+        content: "**>> Leia também:** [Tabela DAS-MEI 2027: Cálculo, Vencimento e Pagamento](/blog/curriculo-com-ia)",
+      },
+      {
+        type: "paragraph",
+        content: ">> Leia mais: [Guia de IA](article:ai-resume-writing)",
+      },
+      {
+        type: "paragraph",
+        content: "No final da leitura, leia também as instruções oficiais do edital.",
+      },
+    ];
+
+    const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
+
+    expect(html.match(/aria-label="Leia também"/g)).toHaveLength(2);
+    expect(html).toContain("border-l-[3px] border-[#BA2221]");
+    expect(html).toContain("Leia também:");
+    expect(html).toContain("Leia mais:");
+    expect(html).toContain('href="/blog/curriculo-com-ia"');
+    expect(html).toContain("Tabela DAS-MEI 2027: Cálculo, Vencimento e Pagamento");
+    expect(html).not.toContain("&gt;&gt;");
+    expect(html).toContain("No final da leitura, leia também as instruções oficiais do edital.");
+  });
+
+  it("renders attribution paragraphs immediately after tables as muted compact footnotes", () => {
+    const blocks: EditorialBlock[] = [
+      {
+        type: "table",
+        headers: ["Quando", "Limite geral"],
+        rows: [["Até 15 de dezembro de 2026", "44 horas por semana"]],
+      },
+      {
+        type: "paragraph",
+        content:
+          "As datas constam da [Emenda Constitucional nº 141 no Senado](https://www12.senado.leg.br/) e do [calendário de aplicação do Ministério do Trabalho e Emprego](https://www.gov.br/trabalho-e-emprego).",
+      },
+    ];
+
+    const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
+
+    expect(html).toContain("not-prose mt-2! mb-6 text-xs leading-snug text-zinc-500");
+    expect(html).toContain("[&amp;_a]:!text-zinc-600");
+    expect(html).toContain('href="https://www12.senado.leg.br/"');
+    expect(html).toContain("Emenda Constitucional nº 141 no Senado");
+  });
+
 });

@@ -85,42 +85,53 @@ export function BlogArticleSources({
   if (validSources.length === 0) return null;
 
   return (
-    <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8" aria-labelledby="blog-sources-title">
-      <h2 id="blog-sources-title" className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100">
-        {labels.sources}
-      </h2>
-      <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
-        {validSources.map((source, idx) => {
-          const displayTitle =
-            source.title ||
-            source.name ||
-            source.publisher ||
-            (source.url ? source.url.replace(/^https?:\/\/(www\.)?/, "") : "Fonte de referência");
-          const displayPublisher =
-            source.publisher ||
-            (source.name && source.name !== displayTitle ? source.name : undefined);
-          const href = source.url || "#";
+    <section className="border-t border-zinc-200 dark:border-zinc-800 pt-4" aria-labelledby="blog-sources-title">
+      <details className="group">
+        <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-2 text-zinc-900 dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C2340]">
+          <h2 id="blog-sources-title" className="font-sans text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+            {labels.sources}{" "}
+            <span className="font-normal text-sm text-zinc-500 dark:text-zinc-400">
+              ({validSources.length})
+            </span>
+          </h2>
+          <ChevronDown
+            className="h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400 transition-transform duration-200 group-open:rotate-180"
+            aria-hidden="true"
+          />
+        </summary>
+        <ul className="mt-2 pb-2 list-disc space-y-2 pl-5 text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+          {validSources.map((source, idx) => {
+            const displayTitle =
+              source.title ||
+              source.name ||
+              source.publisher ||
+              (source.url ? source.url.replace(/^https?:\/\/(www\.)?/, "") : "Fonte de referência");
+            const displayPublisher =
+              source.publisher ||
+              (source.name && source.name !== displayTitle ? source.name : undefined);
+            const href = source.url || "#";
 
-          return (
-            <li key={`${href}-${idx}`}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="blog-link font-semibold text-zinc-900 dark:text-zinc-100 underline decoration-zinc-400 hover:decoration-zinc-900"
-              >
-                {displayTitle}
-              </a>
-              {displayPublisher && <span className="text-zinc-700 dark:text-zinc-300"> — {displayPublisher}</span>}
-              {source.accessedAt && (
-                <span className="text-zinc-600 dark:text-zinc-400">
-                  {" "}(acesso em <time dateTime={source.accessedAt}>{source.accessedAt}</time>)
-                </span>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+            return (
+              <li key={`${href}-${idx}`}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-zinc-700 dark:text-zinc-200 underline decoration-zinc-400/70 underline-offset-2 hover:text-[#0A2540] hover:decoration-[#0A2540] dark:hover:text-white"
+                >
+                  {displayTitle}
+                </a>
+                {displayPublisher && <span className="text-zinc-600 dark:text-zinc-400"> — {displayPublisher}</span>}
+                {source.accessedAt && (
+                  <span className="text-zinc-500 dark:text-zinc-400">
+                    {" "}(acesso em <time dateTime={source.accessedAt}>{source.accessedAt}</time>)
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </details>
     </section>
   );
 }
@@ -205,159 +216,171 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   );
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[1440px] justify-center gap-6 xl:gap-8 px-2 sm:px-4 lg:px-6 my-4 md:my-8">
-      <article
-        className={`blog-layout w-full min-w-0 bg-background pb-10 pt-4 md:pb-16 md:pt-8 ${
-          hasDesktopToc
-            ? "max-w-[720px] lg:max-w-[964px] xl:max-w-[972px] 2xl:max-w-[992px] lg:grid lg:grid-cols-[220px_minmax(0,720px)] 2xl:grid-cols-[240px_minmax(0,720px)] lg:gap-x-6 xl:gap-x-8"
-            : "max-w-[720px] px-4 sm:px-6 md:px-8"
-        }`}
-      >
+    <div className="relative mx-auto w-full max-w-[1440px] px-2 sm:px-4 lg:px-6 my-4 md:my-8">
+      <article className="blog-layout w-full min-w-0 bg-background pb-10 pt-4 md:pb-16 md:pt-8">
         <EditorialSectionSync section={resolvedSection} />
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
 
-        {/* TOPO DO ARTIGO (Above-the-fold limpo sem sumário competindo com H1, capa e resumo) */}
-        <div className={hasDesktopToc ? "lg:col-start-2 px-4 sm:px-6 md:px-8" : ""}>
-      <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
+        {/* FAIXA 1: TOPO HERO CENTRALIZADO (Estilo InfoMoney — sem competição visual com rail de anúncios ou sumário) */}
+        <div
+          data-article-hero="true"
+          className="mx-auto w-full max-w-[768px] px-4 sm:px-6 md:px-8"
+        >
+          <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
-      {/* ARTICLE HEADER (Estilo InfoMoney: compacto no mobile e com hierarquia clara Título -> Lide -> Autor) */}
-      <header className="mt-2.5 sm:mt-4 space-y-2.5 sm:space-y-3.5 border-b border-zinc-200 dark:border-zinc-800 pb-4 sm:pb-5">
-        <h1 className="font-heading text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl md:text-[40px] leading-[1.15] text-balance">
-          {post.title}
-        </h1>
+          {/* ARTICLE HEADER (Hierarquia clara: Título -> Lide -> Byline + Ações na mesma linha) */}
+          <header className="mt-2.5 sm:mt-4 space-y-3 sm:space-y-4 border-b border-zinc-200 dark:border-zinc-800 pb-4 sm:pb-5">
+            <h1 className="font-heading text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl md:text-[42px] leading-[1.14] text-balance">
+              {post.title}
+            </h1>
 
-        <p className="hero-answer w-full text-[15px] sm:text-lg leading-[1.55] sm:leading-[1.65] text-zinc-700 dark:text-zinc-300 font-normal">
-          {renderInlineContent(post.heroAnswer, undefined, livePosts)}
-        </p>
+            <p className="hero-answer w-full text-[15px] sm:text-lg leading-[1.55] sm:leading-[1.65] text-zinc-700 dark:text-zinc-300 font-normal">
+              {renderInlineContent(post.heroAnswer, undefined, livePosts)}
+            </p>
 
-        <div className="flex flex-col gap-2.5 border-t border-zinc-200/80 dark:border-zinc-800/80 pt-3">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
-            <Link
-              href={getBlogAuthorUrl(authorEntity.name)}
-              className="font-bold text-zinc-900 dark:text-zinc-100 hover:text-[#BA2221] dark:hover:text-red-400 hover:underline"
-            >
-              {authorEntity.name}
-            </Link>
-            {publishedAt && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>
-                  {labels.publishedAt}{" "}
-                  <time
-                    dateTime={publishedAt}
-                    {...(isNews ? { "data-news-publication-date": "true" } : {})}
+            <div className="flex flex-col gap-3 border-t border-zinc-200/80 dark:border-zinc-800/80 pt-3">
+              <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between md:gap-4">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                  <Link
+                    href={getBlogAuthorUrl(authorEntity.name)}
+                    className="font-bold text-zinc-900 dark:text-zinc-100 hover:text-[#BA2221] dark:hover:text-red-400 hover:underline"
                   >
-                    {formatBlogDateTime(publishedAt, post.locale)}
-                  </time>
-                </span>
-              </>
-            )}
-            {hasMeaningfulUpdate && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>
-                  {labels.updatedAt}{" "}
-                  <time dateTime={editorialUpdatedAt} data-news-editorial-update-date={isNews ? "true" : undefined}>
-                    {formatBlogDateTime(editorialUpdatedAt!, post.locale)}
-                  </time>
-                </span>
-              </>
-            )}
-            <span aria-hidden="true">·</span>
-            <span>{post.readingTime} de leitura</span>
+                    {authorEntity.name}
+                  </Link>
+                  {publishedAt && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        {labels.publishedAt}{" "}
+                        <time
+                          dateTime={publishedAt}
+                          {...(isNews ? { "data-news-publication-date": "true" } : {})}
+                        >
+                          {formatBlogDateTime(publishedAt, post.locale)}
+                        </time>
+                      </span>
+                    </>
+                  )}
+                  {hasMeaningfulUpdate && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        {labels.updatedAt}{" "}
+                        <time dateTime={editorialUpdatedAt} data-news-editorial-update-date={isNews ? "true" : undefined}>
+                          {formatBlogDateTime(editorialUpdatedAt!, post.locale)}
+                        </time>
+                      </span>
+                    </>
+                  )}
+                  <span aria-hidden="true">·</span>
+                  <span>{post.readingTime} de leitura</span>
+                </div>
+
+                {/* Faixa Editorial de Ações Rápidas em Linha Única (36px) */}
+                <div className="shrink-0">
+                  <BlogShareBar compact title={post.title} locale={post.locale} postSlug={post.slug} />
+                </div>
+              </div>
+
+              {webStory && (
+                <a
+                  href={`/web-stories/${webStory.slug}`}
+                  className="group flex min-h-[44px] items-center justify-between gap-3 border-t border-[#E2E8F0] dark:border-article-divider py-2 text-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  <span className="inline-flex items-center gap-2 font-medium text-[#0C2340] dark:text-zinc-200">
+                    <Layers className="h-4 w-4 text-[#C92A2A] dark:text-red-400 shrink-0" aria-hidden="true" />
+                    <span>
+                      <strong className="font-bold">Resumo visual:</strong> ler este conteúdo em formato Web Story
+                    </span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-slate-500 transition-transform group-hover:translate-x-0.5 shrink-0" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </header>
+
+          {/* Cover Image: Featured prominently below header (mobile max-h 210px) */}
+          <div className="mt-5 sm:mt-6">
+            <BlogArticleCover
+              media={post.media}
+              title={post.title}
+              className="w-full"
+              creditNote={coverCreditNote ? renderInlineContent(coverCreditNote, undefined, livePosts) : undefined}
+            />
           </div>
-
-          {/* Faixa Editorial de Ações Rápidas em Linha Única (36px) */}
-          <BlogShareBar compact title={post.title} locale={post.locale} postSlug={post.slug} />
-
-          {webStory && (
-            <a
-              href={`/web-stories/${webStory.slug}`}
-              className="group flex min-h-[44px] items-center justify-between gap-3 border-t border-[#E2E8F0] dark:border-article-divider py-2 text-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              <span className="inline-flex items-center gap-2 font-medium text-[#0C2340] dark:text-zinc-200">
-                <Layers className="h-4 w-4 text-[#C92A2A] dark:text-red-400 shrink-0" aria-hidden="true" />
-                <span>
-                  <strong className="font-bold">Resumo visual:</strong> ler este conteúdo em formato Web Story
-                </span>
-              </span>
-              <ArrowRight className="h-4 w-4 text-slate-500 transition-transform group-hover:translate-x-0.5 shrink-0" aria-hidden="true" />
-            </a>
-          )}
         </div>
-      </header>
 
-      {/* SINGLE COLUMN ARTICLE CONTENT */}
-      <div className={`mt-5 sm:mt-6 flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"}`}>
-        {/* Cover Image: Featured prominently below header (mobile max-h 210px) */}
-        <BlogArticleCover
-          media={post.media}
-          title={post.title}
-          className="w-full"
-          creditNote={coverCreditNote ? renderInlineContent(coverCreditNote, undefined, livePosts) : undefined}
-        />
-
-        {/* Integrated Table of Contents: Collapsible accordion right below cover image (mobile/tablet < lg; oculto em notícias) */}
-        {!isNews && tocItems && tocItems.length > 0 && (
-          <div className="w-full lg:hidden">
-            <BlogTableOfContents items={tocItems} collapsible />
-          </div>
-        )}
-
-        {/* KeyTakeaways: Collapsible Highlights box (oculto em notícias para leitura enxuta) */}
-        {!isNews && post.keyTakeaways && post.keyTakeaways.length > 0 && (
-          <details
-            className="group w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 dark:border-article-divider dark:bg-zinc-900"
-            aria-labelledby="key-takeaways-title"
+        {/* FAIXA 2: ZONA DE LEITURA (Sumário Sticky à esquerda em Guias | Corpo Central | AdSenseSidebar Sticky à direita) */}
+        <div
+          data-article-body-zone="true"
+          className="mt-6 sm:mt-8 flex w-full justify-center gap-6 xl:gap-8"
+        >
+          <div
+            className={`w-full min-w-0 ${
+              hasDesktopToc
+                ? "max-w-[720px] lg:max-w-[964px] xl:max-w-[972px] 2xl:max-w-[992px] lg:grid lg:grid-cols-[220px_minmax(0,720px)] 2xl:grid-cols-[240px_minmax(0,720px)] lg:gap-x-6 xl:gap-x-8"
+                : "max-w-[720px] px-4 sm:px-6 md:px-8"
+            }`}
           >
-            <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 sm:py-3.5 text-base sm:text-lg font-bold text-[#0C2340] dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C2340]">
-              <h2
-                id="key-takeaways-title"
-                className="inline-flex items-center gap-2.5 font-sans font-bold text-base text-[#0C2340] dark:text-zinc-100"
+            {/* Desktop Sticky Table of Contents: inicia alinhado ao corpo do texto e acompanha o scroll fixo no topo */}
+            {hasDesktopToc && (
+              <aside
+                aria-label="Sumário lateral do artigo"
+                className="hidden lg:block lg:col-start-1 pt-1"
               >
-                <FileText className="h-5 w-5 shrink-0 text-[#0C2340] dark:text-zinc-200" aria-hidden="true" />
-                <span className="group-open:hidden">Ver resumo</span>
-                <span className="hidden group-open:inline">Resumo</span>
-              </h2>
-              <ChevronDown
-                className="h-5 w-5 shrink-0 text-zinc-600 dark:text-zinc-400 transition-transform duration-200 group-open:rotate-180"
-                aria-hidden="true"
-              />
-            </summary>
-            <div className="border-t border-[#E2E8F0] dark:border-article-divider pb-4 pt-3">
-              <ul className="list-disc space-y-3 pl-5 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100">
-                {post.keyTakeaways.map((takeaway) => (
-                  <li key={takeaway}>{renderInlineContent(takeaway, undefined, livePosts)}</li>
-                ))}
-              </ul>
-              <CopyKeyTakeawaysButton title={post.title} takeaways={post.keyTakeaways} articleUrl={getAbsoluteBlogPostUrl(post)} />
-            </div>
-          </details>
-        )}
+                <div className="sticky top-28">
+                  <BlogTableOfContents items={tocItems} variant="sidebar" />
+                </div>
+              </aside>
+            )}
 
-        {/* Anúncio de Topo (Display): Visível no primeiro scroll (~15-25%), antes do início da leitura profunda */}
-        <AdSenseDisplay className="!my-6" />
-        </div>
-        </div>
+            {/* CORPO DO ARTIGO E SEÇÕES FINAIS */}
+            <div className={`flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"} ${hasDesktopToc ? "lg:col-start-2 px-4 sm:px-6 md:px-8" : ""}`}>
+              {/* Integrated Table of Contents: Collapsible accordion right below cover image (mobile/tablet < lg; oculto em notícias) */}
+              {!isNews && tocItems && tocItems.length > 0 && (
+                <div className="w-full lg:hidden">
+                  <BlogTableOfContents items={tocItems} collapsible />
+                </div>
+              )}
 
-        {/* Desktop Sticky Table of Contents: inicia alinhado ao corpo do texto e acompanha o scroll fixo no topo */}
-        {hasDesktopToc && (
-          <aside
-            aria-label="Sumário lateral do artigo"
-            className="hidden lg:block lg:col-start-1 lg:row-start-2 mt-2 sm:mt-4 pt-1"
-          >
-            <div className="sticky top-28">
-              <BlogTableOfContents items={tocItems} variant="sidebar" />
-            </div>
-          </aside>
-        )}
+              {/* KeyTakeaways: Collapsible Highlights box (oculto em notícias para leitura enxuta) */}
+              {!isNews && post.keyTakeaways && post.keyTakeaways.length > 0 && (
+                <details
+                  className="group w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 dark:border-article-divider dark:bg-zinc-900"
+                  aria-labelledby="key-takeaways-title"
+                >
+                  <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 sm:py-3.5 text-base sm:text-lg font-bold text-[#0C2340] dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C2340]">
+                    <h2
+                      id="key-takeaways-title"
+                      className="inline-flex items-center gap-2.5 font-sans font-bold text-base text-[#0C2340] dark:text-zinc-100"
+                    >
+                      <FileText className="h-5 w-5 shrink-0 text-[#0C2340] dark:text-zinc-200" aria-hidden="true" />
+                      <span className="group-open:hidden">Ver resumo</span>
+                      <span className="hidden group-open:inline">Resumo</span>
+                    </h2>
+                    <ChevronDown
+                      className="h-5 w-5 shrink-0 text-zinc-600 dark:text-zinc-400 transition-transform duration-200 group-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <div className="border-t border-[#E2E8F0] dark:border-article-divider pb-4 pt-3">
+                    <ul className="list-disc space-y-3 pl-5 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100">
+                      {post.keyTakeaways.map((takeaway) => (
+                        <li key={takeaway}>{renderInlineContent(takeaway, undefined, livePosts)}</li>
+                      ))}
+                    </ul>
+                    <CopyKeyTakeawaysButton title={post.title} takeaways={post.keyTakeaways} articleUrl={getAbsoluteBlogPostUrl(post)} />
+                  </div>
+                </details>
+              )}
 
-        {/* CORPO DO ARTIGO E SEÇÕES FINAIS */}
-        <div className={`mt-2 sm:mt-4 flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"} ${hasDesktopToc ? "lg:col-start-2 lg:row-start-2 px-4 sm:px-6 md:px-8" : ""}`}>
-        {/* Article Main Prose Content: 18px base (text-lg), leading 1.75, measure unificada alinhada ao container */}
-        <div className="prose prose-neutral dark:prose-invert max-w-none w-full text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 prose-headings:font-heading prose-headings:font-semibold prose-h2:font-heading prose-h2:mt-14 prose-h2:border-t prose-h2:border-zinc-200 dark:prose-h2:border-zinc-800 prose-h2:pt-10 prose-h3:font-heading prose-p:text-lg prose-p:leading-[1.75] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.75] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
-          <BlogArticleContent Content={Content} />
-        </div>
+              {/* Anúncio de Topo (Display): Visível no primeiro scroll (~15-25%), antes do início da leitura profunda */}
+              <AdSenseDisplay className="!my-2" />
+
+              {/* Article Main Prose Content: 18px base (text-lg), leading 1.75, measure unificada alinhada ao container */}
+              <div className="prose prose-neutral dark:prose-invert max-w-none w-full text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 prose-headings:font-heading prose-headings:font-semibold prose-h2:font-heading prose-h2:mt-14 prose-h2:border-t prose-h2:border-zinc-200 dark:prose-h2:border-zinc-800 prose-h2:pt-10 prose-h3:font-heading prose-p:text-lg prose-p:leading-[1.75] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.75] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
+                <BlogArticleContent Content={Content} />
+              </div>
 
         {post.faq && post.faq.length > 0 && (
           <section className="not-prose space-y-3.5 border-t border-article-divider pt-8 w-full" aria-labelledby="blog-faq-title">
@@ -480,10 +503,12 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           )}
 
         </div>
-      </div>
-    </article>
+            </div>
+          </div>
 
-    <AdSenseSidebar />
-  </div>
+          <AdSenseSidebar />
+        </div>
+      </article>
+    </div>
   );
 }
