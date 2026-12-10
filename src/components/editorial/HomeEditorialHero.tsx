@@ -5,7 +5,7 @@ import type { BlogRegistryPost } from "@/lib/editorial/registry";
 import { getBlogPostUrl } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 import { formatEditorialDate } from "@/lib/editorial/formatDate";
-import { getPostKicker } from "@/lib/editorial/taxonomy";
+import { EDITORIAL_SECTIONS, getPostKicker } from "@/lib/editorial/taxonomy";
 
 interface HomeEditorialHeroProps {
   leadArticle: BlogRegistryPost;
@@ -122,6 +122,28 @@ export default function HomeEditorialHero({
               ))}
             </ul>
           )}
+
+          {/* Atalho temático rápido de 1 toque no mobile (público 45+) */}
+          <nav
+            aria-label="Acesso rápido por tema"
+            className="mt-4 flex items-center gap-2 overflow-x-auto pb-1 lg:hidden [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          >
+            {EDITORIAL_SECTIONS.map((section) => (
+              <Link
+                key={section.slug}
+                href={`/${section.slug}`}
+                className="inline-flex min-h-[40px] shrink-0 items-center rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-1.5 text-xs font-semibold text-[#0A2540] dark:text-zinc-100 transition hover:border-[#0A2540] hover:bg-slate-50 dark:hover:bg-zinc-800"
+              >
+                {section.label}
+              </Link>
+            ))}
+            <Link
+              href="/ferramentas"
+              className="inline-flex min-h-[40px] shrink-0 items-center rounded-full bg-[#BA2221] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#9d1a19]"
+            >
+              Ferramentas Grátis
+            </Link>
+          </nav>
         </article>
 
         {/* COLUNA 2 (3 cols): TEMPO REAL / ÚLTIMAS NOTÍCIAS */}

@@ -28,8 +28,12 @@ import {
   BLOG_CATEGORY_FILTERS,
 } from "@/lib/editorial/categories";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
-import { getAllApplinLePodcasts } from "@/lib/editorial/applinLePodcasts";
+import {
+  getAllApplinLePodcasts,
+  type ApplinLePodcastEpisode,
+} from "@/lib/editorial/applinLePodcasts";
 import { POSTS_PER_PAGE_RECENTES } from "@/lib/editorial/pagination";
+import { EDITORIAL_SECTIONS, resolvePostSections } from "@/lib/editorial/taxonomy";
 
 function parseArticleDate(article: BlogRegistryPost): number {
   return Date.parse(article.updatedAt || article.publishedAt || "") || 0;
@@ -45,6 +49,7 @@ interface InstitutionalLandingClientProps {
   mostReadSlugs?: readonly string[];
   indicators?: readonly WorkerIndicator[];
   videos?: readonly EditorialVideoItem[];
+  podcasts?: readonly ApplinLePodcastEpisode[];
   webStories?: readonly WebStoryRecord[];
   searchParams?: { categoria?: string; pagina?: string; ordem?: string };
 }
@@ -54,6 +59,7 @@ export default function InstitutionalLandingClient({
   mostReadSlugs,
   indicators = FALLBACK_INDICATORS,
   videos,
+  podcasts,
   webStories = [],
   searchParams,
 }: InstitutionalLandingClientProps = {}) {
@@ -70,15 +76,6 @@ export default function InstitutionalLandingClient({
 
   const activeCategoryId = normalizeCategoryQuery(rawCategory);
   const currentPage = Math.max(1, Number(searchParams?.pagina) || 1);
-
-  // Contagem dinâmica por categoria
-  const articleCounts: Record<string, number> = {
-    todos: publishedPtPosts.length,
-    "oficios-praticos": publishedPtPosts.filter((art) => matchArticleCategory(art, "oficios-praticos")).length,
-    "maturidade-45": publishedPtPosts.filter((art) => matchArticleCategory(art, "maturidade-45")).length,
-    "trabalho-informal": publishedPtPosts.filter((art) => matchArticleCategory(art, "trabalho-informal")).length,
-    "whatsapp-abordagem": publishedPtPosts.filter((art) => matchArticleCategory(art, "whatsapp-abordagem")).length,
-  };
 
   // Filtragem por Categoria
   const filteredArticles =
@@ -140,7 +137,27 @@ export default function InstitutionalLandingClient({
   const emAltaArticles = publishedAllEditorial
     .filter((p) => !spotlightIds.has(p.articleId) && !spotlightArticles.some((s) => s.articleId === p.articleId))
     .slice(0, 3);
-  const latestPodcasts = getAllApplinLePodcasts();
+  const latestPodcasts = podcasts && podcasts.length > 0 ? podcasts : getAllApplinLePodcasts();
+
+  // Deduplicação rigorosa entre faixas superiores e "Últimos Guias Publicados"
+  const featuredSlugs = new Set<string>([
+    ...(leadArticle ? [leadArticle.slug] : []),
+    ...bulletArticles.map((a) => a.slug),
+    ...topReadArticles.slice(0, 4).map((a) => a.slug),
+    ...emAltaArticles.map((a) => a.slug),
+    ...spotlightArticles.map((a) => a.slug),
+  ]);
+  const dedupedRecentGuides = publishedPtPosts.filter((p) => !featuredSlugs.has(p.slug));
+  const recentGuidesForFeed =
+    dedupedRecentGuides.length >= 4 ? dedupedRecentGuides : publishedPtPosts;
+
+  // Pilares editoriais canônicos com >= 3 publicações (substituindo categorias legadas na Home)
+  const homeSectionClusters = EDITORIAL_SECTIONS.map((section) => ({
+    section,
+    articles: publishedPtPosts.filter(
+      (art) => resolvePostSections(art).section === section.slug,
+    ),
+  })).filter(({ articles }) => articles.length >= 3);
 
   return (
     <div>
@@ -181,33 +198,32 @@ export default function InstitutionalLandingClient({
         <>
           <section id="feed-artigos" className="scroll-mt-24 space-y-2">
             <div id="clusters-editoriais" className="space-y-2">
-              {BLOG_CATEGORY_FILTERS.filter((c) => c.id !== "todos").map((cluster, idx) => {
-                const clusterArticles = publishedPtPosts.filter((art) =>
-                  matchArticleCategory(art, cluster.id)
-                );
-                // Oculta seções com menos de 3 artigos para evitar sobrecarga e seções órfãs
-                if (clusterArticles.length < 3) return null;
-
-                return (
-                  <EditorialClusterSection
-                    key={cluster.id}
-                    category={cluster}
-                    articles={clusterArticles}
-                    totalCount={articleCounts[cluster.id]}
-                    isFirst={idx === 0}
-                  />
-                );
-              })}
+              {homeSectionClusters.map(({ section, articles }, idx) => (
+                <EditorialClusterSection
+                  key={section.slug}
+                  category={{
+                    id: section.slug,
+                    label: section.label,
+                    description: section.description,
+                  }}
+                  articles={articles}
+                  viewAllHref={`/${section.slug}`}
+                  totalCount={articles.length}
+                  isFirst={idx === 0}
+                />
+              ))}
             </div>
           </section>
 
-          {/* ÚLTIMOS GUIAS PUBLICADOS (EXPANDINDO A DISTRIBUIÇÃO NA HOME) */}
+          {/* ÚLTIMOS GUIAS PUBLICADOS (DEDUPLICADO + CARREGAR MAIS PROGRESSIVO) */}
           <div className="my-10 sm:my-14">
             <MostRecentArticlesSection
-              limit={6}
+              limit={12}
+              initialVisible={4}
+              pageSize={4}
               heading="Últimos Guias Publicados"
               description="Acompanhe as publicações e análises mais recentes produzidas pela nossa redação."
-              articles={publishedPtPosts as unknown as BlogPost[]}
+              articles={recentGuidesForFeed as unknown as BlogPost[]}
               currentSlug={leadArticle?.slug}
             />
           </div>

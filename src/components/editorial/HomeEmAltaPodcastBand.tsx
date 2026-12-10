@@ -1,12 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Headphones, ArrowRight, Play } from "lucide-react";
+import { Headphones, ArrowRight } from "lucide-react";
 import type { BlogRegistryPost } from "@/lib/editorial/registry";
-import type { ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
+import {
+  parseIsoDurationSeconds,
+  type ApplinLePodcastEpisode,
+} from "@/lib/editorial/applinLePodcasts";
 import { getBlogPostUrl } from "@/lib/seo/blog";
 import { getBlurPlaceholder } from "@/lib/editorial/media";
 import { getPostKicker } from "@/lib/editorial/taxonomy";
 import { formatEditorialDate } from "@/lib/editorial/formatDate";
+import HomePodcastPlayButton from "@/components/editorial/HomePodcastPlayButton";
 
 interface HomeEmAltaPodcastBandProps {
   articles: readonly BlogRegistryPost[];
@@ -104,19 +108,30 @@ export default function HomeEmAltaPodcastBand({
           </div>
 
           <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
-            {topEpisodes.map((ep) => {
+            {topEpisodes.map((ep, idx) => {
               const epDate = formatEditorialDate(ep.publishedAt, "short");
+              const episodeNumber = `#${String(episodes.length - idx).padStart(2, "0")}`;
 
               return (
-                <Link
+                <div
                   key={ep.slug}
-                  href="/podcasts"
                   className="group flex items-start gap-2.5 py-2.5 first:pt-1.5"
                 >
-                  <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0A2540] text-white group-hover:bg-[#BA2221] transition-colors">
-                    <Play className="h-3 w-3 fill-current ml-0.5" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0 flex-1">
+                  <HomePodcastPlayButton
+                    episode={{
+                      slug: ep.slug,
+                      title: ep.title,
+                      audioUrl: ep.audioUrl,
+                      durationLabel: ep.durationLabel,
+                      totalSeconds: parseIsoDurationSeconds(ep.durationIso),
+                      audioPersona: ep.audioPersona,
+                      episodeNumber,
+                    }}
+                  />
+                  <Link
+                    href={`/blog/${ep.slug}#podcast`}
+                    className="min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540]"
+                  >
                     <span className="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
                       {ep.audioPersona} · {ep.durationLabel}
                       {epDate && (
@@ -129,8 +144,8 @@ export default function HomeEmAltaPodcastBand({
                     <p className="text-xs font-bold text-[#0A2540] dark:text-zinc-100 group-hover:text-[#BA2221] transition-colors leading-snug line-clamp-2">
                       {ep.title}
                     </p>
-                  </div>
-                </Link>
+                  </Link>
+                </div>
               );
             })}
           </div>

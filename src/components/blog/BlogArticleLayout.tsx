@@ -22,6 +22,8 @@ import BlogAuthorCard from "@/components/blog/BlogAuthorCard";
 import BlogBreadcrumb from "@/components/blog/BlogBreadcrumb";
 import BlogShareBar from "@/components/blog/BlogShareBar";
 import ArticleHistoryTracker from "@/components/blog/ArticleHistoryTracker";
+import ArticleContinueReadingCard from "@/components/blog/ArticleContinueReadingCard";
+import ArticleReadingProgressBar from "@/components/blog/ArticleReadingProgressBar";
 import CopyKeyTakeawaysButton from "@/components/blog/CopyKeyTakeawaysButton";
 import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOfContents";
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
@@ -220,6 +222,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
       <article className="blog-layout w-full min-w-0 bg-background pb-10 pt-4 md:pb-16 md:pt-8">
         <EditorialSectionSync section={resolvedSection} />
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
+        {!isNews && <ArticleReadingProgressBar />}
 
         {/* FAIXA 1: TOPO HERO CENTRALIZADO (Estilo InfoMoney — sem competição visual com rail de anúncios ou sumário) */}
         <div
@@ -381,6 +384,9 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               <div className="prose prose-neutral dark:prose-invert max-w-none w-full text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 prose-headings:font-heading prose-headings:font-semibold prose-h2:font-heading prose-h2:mt-14 prose-h2:border-t prose-h2:border-zinc-200 dark:prose-h2:border-zinc-800 prose-h2:pt-10 prose-h3:font-heading prose-p:text-lg prose-p:leading-[1.75] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.75] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
                 <BlogArticleContent Content={Content} />
               </div>
+
+              {/* Recirculação imediata ao final da leitura (antes da FAQ/rodapé) */}
+              <ArticleContinueReadingCard currentPost={post} livePosts={livePosts} />
 
         {post.faq && post.faq.length > 0 && (
           <section className="not-prose space-y-3.5 border-t border-article-divider pt-8 w-full" aria-labelledby="blog-faq-title">

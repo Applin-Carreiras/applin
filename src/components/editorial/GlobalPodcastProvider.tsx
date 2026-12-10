@@ -13,13 +13,14 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Play, Pause, Volume2, VolumeX, X, BookOpen, Headphones } from "lucide-react";
+import { Play, Pause, Volume2, VolumeX, X, BookOpen, Headphones, SkipForward } from "lucide-react";
 import {
   getAllApplinLePodcasts,
   getLiveApplinLePodcasts,
   parseIsoDurationSeconds,
   type ApplinLePodcastEpisode,
 } from "@/lib/editorial/applinLePodcasts";
+import { resolveHubItemSection } from "@/lib/editorial/hubClusters";
 import {
   trackPodcastPlay,
   trackPodcastListenDepth,
@@ -71,6 +72,43 @@ export function toGlobalPodcastEpisode(ep: ApplinLePodcastEpisode, episodeNumber
   };
 }
 
+/**
+ * Seleciona o próximo episódio para reprodução contínua priorizando o mesmo pilar editorial.
+ */
+export function resolveNextPodcastEpisode(
+  currentSlug: string,
+  catalog: readonly ApplinLePodcastEpisode[],
+): GlobalPodcastEpisode | null {
+  const playable = catalog
+    .map((ep, index) => ({
+      ep,
+      episodeNumber: `#${String(catalog.length - index).padStart(2, "0")}`,
+      section: resolveHubItemSection({
+        slug: ep.slug,
+        title: ep.title,
+        description: ep.description,
+      }),
+    }))
+    .filter((entry) => Boolean(entry.ep.audioUrl));
+
+  if (playable.length <= 1) return null;
+
+  const currentIdx = playable.findIndex((entry) => entry.ep.slug === currentSlug);
+  const currentSection = currentIdx >= 0 ? playable[currentIdx].section : undefined;
+  const orderedAfterCurrent =
+    currentIdx >= 0
+      ? [...playable.slice(currentIdx + 1), ...playable.slice(0, currentIdx)]
+      : playable;
+
+  const sameSectionNext = currentSection
+    ? orderedAfterCurrent.find((entry) => entry.section === currentSection)
+    : undefined;
+  const chosen = sameSectionNext ?? orderedAfterCurrent[0];
+  if (!chosen || chosen.ep.slug === currentSlug) return null;
+
+  return toGlobalPodcastEpisode(chosen.ep, chosen.episodeNumber);
+}
+
 const GlobalPodcastContext = createContext<GlobalPodcastContextValue | null>(null);
 
 export function useGlobalPodcast(): GlobalPodcastContextValue | null {
@@ -104,6 +142,10 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
   const [currentTime, setCurrentTime] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
+  const [upNext, setUpNext] = useState<{
+    episode: GlobalPodcastEpisode;
+    secondsLeft: number;
+  } | null>(null);
 
   const pathname = usePathname();
   const [allEpisodes, setAllEpisodes] = useState(getAllApplinLePodcasts);
@@ -210,6 +252,7 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
       } catch {
         // Ignore
       }
+      setUpNext(null);
       const isSame = activeEpisode?.slug === episode.slug;
       const audio = audioRef.current;
 
@@ -265,6 +308,7 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
 
   const togglePlay = useCallback(() => {
     if (!activeEpisode) return;
+    setUpNext(null);
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -341,6 +385,7 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const dismiss = useCallback(() => {
+    setUpNext(null);
     if (activeEpisode) {
       flushListenSummary(activeEpisode.slug, activeEpisode.totalSeconds || 360);
     }
@@ -357,6 +402,26 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
     setIsVisible(false);
     persistState(null, 0, false);
   }, [activeEpisode, flushListenSummary, persistState]);
+
+  const triggerUpNextPlay = useEffectEvent((episode: GlobalPodcastEpisode) => {
+    playEpisode(episode);
+  });
+
+  useEffect(() => {
+    if (!upNext) return;
+    if (upNext.secondsLeft <= 0) {
+      const nextEp = upNext.episode;
+      setUpNext(null);
+      triggerUpNextPlay(nextEp);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setUpNext((prev) =>
+        prev ? { ...prev, secondsLeft: Math.max(0, prev.secondsLeft - 1) } : null,
+      );
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [upNext]);
 
   const totalSeconds = activeEpisode?.totalSeconds || 360;
   const progressPercent = Math.min(100, Math.max(0, (currentTime / totalSeconds) * 100));
@@ -449,6 +514,10 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
             }
             flushListenSummary(activeEpisode.slug, totalSeconds);
             persistState(activeEpisode, 0, isVisible);
+            const nextEpisode = resolveNextPodcastEpisode(activeEpisode.slug, allEpisodes);
+            if (nextEpisode) {
+              setUpNext({ episode: nextEpisode, secondsLeft: 5 });
+            }
           }
           setIsPlaying(false);
         }}
@@ -460,6 +529,45 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
           aria-label="Reprodutor de podcast fixo"
           className="fixed bottom-0 inset-x-0 z-50 bg-[#0A2540] text-white shadow-[0_-6px_24px_rgba(0,0,0,0.25)]"
         >
+          {/* Aviso discreto de auto-play do próximo episódio (5s) */}
+          {upNext && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="border-b border-white/10 bg-[#061526] px-3 py-1.5 sm:px-6 lg:px-8"
+            >
+              <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="min-w-0 truncate text-slate-200">
+                  <strong className="font-bold text-red-300">
+                    Próximo em {upNext.secondsLeft}s:
+                  </strong>{" "}
+                  {upNext.episode.title}
+                </span>
+                <div className="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nextEp = upNext.episode;
+                      setUpNext(null);
+                      playEpisode(nextEp);
+                    }}
+                    className="inline-flex min-h-[32px] cursor-pointer items-center gap-1 rounded-md bg-[#BA2221] px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-[#9d1a19]"
+                  >
+                    <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Tocar agora</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setUpNext(null)}
+                    className="inline-flex min-h-[32px] cursor-pointer items-center rounded-md border border-white/20 px-2.5 py-1 text-xs font-semibold text-slate-200 transition hover:bg-white/10"
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Barra de progresso fina e interativa colada no topo da faixa (sem linha cinza) */}
           <div className="relative h-1.5 w-full bg-[#0A2540]">
             <div

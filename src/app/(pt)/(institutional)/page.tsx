@@ -12,6 +12,11 @@ import {
   getFallbackEditorialVideos,
   type EditorialVideoItem,
 } from "@/lib/editorial/videos";
+import {
+  getAllApplinLePodcasts,
+  getLiveApplinLePodcasts,
+  type ApplinLePodcastEpisode,
+} from "@/lib/editorial/applinLePodcasts";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 
 export const revalidate = 86400;
@@ -59,20 +64,23 @@ export default async function HomePage() {
   let mostReadSlugs: string[] = [];
   let indicators: readonly WorkerIndicator[] = FALLBACK_INDICATORS;
   let videos: readonly EditorialVideoItem[] = getFallbackEditorialVideos();
+  let podcasts: readonly ApplinLePodcastEpisode[] = getAllApplinLePodcasts();
   let webStories: readonly WebStoryRecord[] = [];
   try {
-    const [postsResult, mostReadResult, indicatorsResult, videosResult, webStoriesResult] =
+    const [postsResult, mostReadResult, indicatorsResult, videosResult, podcastsResult, webStoriesResult] =
       await Promise.all([
         fetchLiveEditorialPosts(),
         fetchMostReadSlugs(),
         fetchWorkerIndicators(),
         fetchLiveEditorialVideos(),
+        getLiveApplinLePodcasts(),
         fetchPublishedWebStories(5),
       ]);
     livePosts = postsResult as readonly BlogRegistryPost[];
     mostReadSlugs = mostReadResult;
     indicators = indicatorsResult;
     videos = videosResult;
+    podcasts = podcastsResult.length > 0 ? podcastsResult : getAllApplinLePodcasts();
     webStories = webStoriesResult;
   } catch {
     livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
@@ -90,6 +98,7 @@ export default async function HomePage() {
         mostReadSlugs={mostReadSlugs}
         indicators={indicators}
         videos={videos}
+        podcasts={podcasts}
         webStories={webStories}
       />
     </>
