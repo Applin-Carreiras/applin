@@ -59,9 +59,14 @@ export async function POST(request: NextRequest) {
       revalidatePath(path);
       revalidated.path = path;
       if (path.startsWith("/noticias/")) {
+        revalidatePath("/");
+        revalidatePath("/[section]", "page");
         revalidatePath("/noticias");
+        revalidatePath("/feed.xml");
         revalidatePath("/news-sitemap.xml");
         revalidatePath("/sitemap-news.xml");
+        revalidatePath("/sitemap-noticias.xml");
+        revalidatePath("/sitemap.xml");
       } else if (path.startsWith("/blog/")) {
         revalidatePath("/blog");
       } else if (path.startsWith("/web-stories/")) {
@@ -76,9 +81,14 @@ export async function POST(request: NextRequest) {
     }
 
     if (tags.includes("sitemap-news") || tags.includes("news-feed")) {
+      revalidatePath("/");
+      revalidatePath("/[section]", "page");
       revalidatePath("/noticias");
+      revalidatePath("/feed.xml");
       revalidatePath("/news-sitemap.xml");
       revalidatePath("/sitemap-news.xml");
+      revalidatePath("/sitemap-noticias.xml");
+      revalidatePath("/sitemap.xml");
     }
 
     if (tags.includes("blog-feed")) {

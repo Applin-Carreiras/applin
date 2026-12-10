@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { getAllSitemapEntries as sitemap, resolveArticleLastModified, getBlogSitemapEntries, SITEMAP_INDEX_PATHS, renderSitemapIndexXml, STATIC_PAGE_LAST_MODIFIED } from "@/lib/seo/sitemaps";
+import { getAllSitemapEntries as sitemap, resolveArticleLastModified, getBlogSitemapEntries, getNewsSitemapEntries, getInstitutionalSitemapEntries, SITEMAP_INDEX_PATHS, renderSitemapIndexXml, STATIC_PAGE_LAST_MODIFIED } from "@/lib/seo/sitemaps";
 import * as articleService from "@/lib/editorial/articleService";
 import * as podcastCatalog from "@/lib/editorial/applinLePodcasts";
 
@@ -259,7 +259,28 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     const remoteNews = entries.find(
       (e) => e.url === "https://applin.com.br/noticias/mercado-e-dados/noticia-remota-de-teste"
     );
-    expect(remoteNews).toBeUndefined();
+    expect(remoteNews).toBeDefined();
+    expect(remoteNews?.lastModified).toBe("2026-10-08T13:00:00.000Z");
+
+    const blogOnly = await getBlogSitemapEntries([
+      {
+        id: "remote-2",
+        sourceUri: "https://applin.com.br/articles/remote-2",
+        title: "Notícia Remota de Teste",
+        status: "published",
+        type: "news",
+        publishedSection: "mercado-e-dados",
+        cluster: "mercado",
+        category: "Notícias",
+        slug: "noticia-remota-de-teste",
+        publishedAt: "2026-10-08T13:00:00.000Z",
+      },
+    ]);
+    expect(
+      blogOnly.find(
+        (e) => e.url === "https://applin.com.br/noticias/mercado-e-dados/noticia-remota-de-teste"
+      )
+    ).toBeUndefined();
   });
 
   it("filters out any articles marked as noindex from the sitemap", async () => {
@@ -364,10 +385,57 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     );
   });
 
-  it("generates Sitemap Index XML referencing all 5 separated sub-sitemaps", () => {
+  it("includes published news beyond 48h in getNewsSitemapEntries and updates /noticias lastmod from live CDN", async () => {
+    const oldNewsDate = "2026-11-10T10:00:00.000Z";
+    const latestNewsDate = "2026-12-10T15:30:00.000Z";
+    vi.spyOn(articleService, "fetchRemoteArticlesList").mockResolvedValue([
+      {
+        id: "news-old",
+        sourceUri: "https://applin.com.br/noticias/mercado-e-dados/caged-outubro-2026",
+        title: "Novo CAGED de outubro",
+        status: "published",
+        type: "news",
+        publishedSection: "mercado-e-dados",
+        cluster: "mercado",
+        category: "Notícias",
+        slug: "caged-outubro-2026",
+        publishedAt: oldNewsDate,
+        media: {
+          coverHorizontal: "https://cdn.applin.com.br/blog/articles/caged-outubro-2026/cover-horizontal.webp",
+        },
+      },
+      {
+        id: "news-latest",
+        sourceUri: "https://applin.com.br/noticias/direitos-e-dinheiro/abono-salarial-2027",
+        title: "Abono salarial 2027",
+        status: "published",
+        type: "news",
+        publishedSection: "direitos-e-dinheiro",
+        cluster: "direitos",
+        category: "Notícias",
+        slug: "abono-salarial-2027",
+        publishedAt: latestNewsDate,
+      },
+    ]);
+
+    const newsEntries = await getNewsSitemapEntries();
+    expect(
+      newsEntries.find((e) => e.url === "https://applin.com.br/noticias/mercado-e-dados/caged-outubro-2026")
+    ).toBeDefined();
+    expect(
+      newsEntries.find((e) => e.url === "https://applin.com.br/noticias/direitos-e-dinheiro/abono-salarial-2027")
+    ).toBeDefined();
+
+    const institutional = await getInstitutionalSitemapEntries();
+    expect(institutional.find((e) => e.url === "https://applin.com.br/noticias")?.lastModified).toBe(latestNewsDate);
+    expect(institutional.find((e) => e.url === "https://applin.com.br")?.lastModified).toBe(latestNewsDate);
+  });
+
+  it("generates Sitemap Index XML referencing all 6 separated sub-sitemaps", () => {
     const xml = renderSitemapIndexXml(SITEMAP_INDEX_PATHS);
     expect(xml).toContain("<sitemapindex");
     expect(xml).toContain("https://applin.com.br/sitemap-blog.xml");
+    expect(xml).toContain("https://applin.com.br/sitemap-noticias.xml");
     expect(xml).toContain("https://applin.com.br/sitemap-indicadores.xml");
     expect(xml).toContain("https://applin.com.br/sitemap-ferramentas.xml");
     expect(xml).toContain("https://applin.com.br/sitemap-institucional.xml");
