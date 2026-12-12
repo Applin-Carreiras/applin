@@ -72,7 +72,14 @@ export async function POST(request: NextRequest) {
         revalidatePath("/videos");
       } else if (path === "/podcasts") {
         revalidatePath("/podcasts");
+      } else if (path === "/indicadores") {
+        revalidatePath("/indicadores/[slug]", "page");
       }
+    }
+
+    if (tags.includes("dados-gold") || tags.includes("indicators-feed")) {
+      revalidatePath("/indicadores");
+      revalidatePath("/indicadores/[slug]", "page");
     }
 
     if (tags.includes("sitemap-news") || tags.includes("news-feed")) {

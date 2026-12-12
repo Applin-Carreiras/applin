@@ -4,10 +4,13 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Calendar, RefreshCw, Calculator } from "lucide-react";
 import StickySectionHero from "@/components/editorial/StickySectionHero";
 import IndicatorSparklineChart from "@/components/editorial/IndicatorSparklineChart";
+import CagedUfRankingSection from "@/components/editorial/CagedUfRankingSection";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
-import StructuredData, { buildIndicatorsHubSchema } from "@/components/seo/StructuredData";
+import StructuredData from "@/components/seo/StructuredData";
+import { buildIndicatorDetailSchema } from "@/lib/seo/indicatorsSchema";
 import {
   FALLBACK_INDICATORS,
+  fetchCaged45MaisUf,
   fetchWorkerIndicators,
   getWorkerIndicatorBySlug,
   type WorkerIndicator,
@@ -31,8 +34,13 @@ export async function generateMetadata(props: {
     return { title: "Indicador não encontrado | Applin Carreiras" };
   }
 
-  const title = `${indicator.label}: ${indicator.value} hoje e série histórica | Applin Carreiras`;
-  const description = `${indicator.label} atualizado (${indicator.value}, ref. ${indicator.referenceDate}). Veja evolução histórica, impacto no trabalho e fonte oficial (${indicator.sourceName}).`;
+  const isCaged = indicator.slug === "caged";
+  const title = isCaged
+    ? `${indicator.label}: ${indicator.value} e Ranking 45+ por Estado | Applin`
+    : `${indicator.label}: ${indicator.value} hoje e série histórica | Applin Carreiras`;
+  const description = isCaged
+    ? `Novo Caged atualizado (${indicator.value}, ref. ${indicator.referenceDate}). Veja a série histórica nacional e o ranking de contratações formais 45+ nos 27 estados (UF) com dados do MTE e IBGE.`
+    : `${indicator.label} atualizado (${indicator.value}, ref. ${indicator.referenceDate}). Veja evolução histórica, impacto no trabalho e fonte oficial (${indicator.sourceName}).`;
   const canonical = `${SITE_URL}/indicadores/${indicator.slug}`;
 
   return {
@@ -71,9 +79,10 @@ export default async function IndicatorDetailPage(props: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await props.params;
-  const [allIndicators, publishedArticles] = await Promise.all([
+  const [allIndicators, publishedArticles, cagedByUf] = await Promise.all([
     fetchWorkerIndicators(),
     Promise.resolve(blogPostsFromRegistry.filter((p) => p.status === "published")),
+    slug === "caged" ? fetchCaged45MaisUf() : Promise.resolve(null),
   ]);
 
   const indicator = allIndicators.find((item) => item.slug === slug);
@@ -177,6 +186,8 @@ export default async function IndicatorDetailPage(props: {
                 </table>
               </div>
             </section>
+
+            {cagedByUf && <CagedUfRankingSection data={cagedByUf} />}
           </div>
 
           {/* Barra Lateral: Impacto + Transparência + Outros Indicadores */}
@@ -244,7 +255,7 @@ export default async function IndicatorDetailPage(props: {
         <ToolsGuidesFeed articles={publishedArticles} />
       </div>
 
-      <StructuredData data={buildIndicatorsHubSchema([indicator])} />
+      <StructuredData data={buildIndicatorDetailSchema(indicator, cagedByUf)} />
     </div>
   );
 }

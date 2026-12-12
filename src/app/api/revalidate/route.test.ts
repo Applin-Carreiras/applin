@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { POST } from "./route";
 
 vi.mock("next/cache", () => ({
@@ -98,5 +98,21 @@ describe("POST /api/revalidate", () => {
     expect(json.tag).toBe("news-feed");
     expect(revalidateTag).toHaveBeenCalledWith("news-feed", "default");
     expect(json.path).toBe("/noticias/carreira/nova-vaga");
+  });
+
+  it("revalidates /indicadores and /indicadores/[slug] when dados-gold or indicators-feed tags are received", async () => {
+    const response = await POST(
+      req(`secret=${TEST_SECRET}`, {
+        body: JSON.stringify({
+          tags: ["dados-gold", "indicators-feed"],
+          path: "/indicadores",
+        }),
+      }),
+    );
+    expect(response.status).toBe(200);
+    expect(revalidateTag).toHaveBeenCalledWith("dados-gold", "default");
+    expect(revalidateTag).toHaveBeenCalledWith("indicators-feed", "default");
+    expect(revalidatePath).toHaveBeenCalledWith("/indicadores");
+    expect(revalidatePath).toHaveBeenCalledWith("/indicadores/[slug]", "page");
   });
 });

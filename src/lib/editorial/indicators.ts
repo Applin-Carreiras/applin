@@ -249,6 +249,115 @@ const INDICATORS_REVALIDATE_SECONDS = 86400;
 const INDICATORS_CDN_URL =
   process.env.INDICATORS_CDN_URL?.trim() ||
   "https://cdn.applin.com.br/editorial/indicators.json";
+export const CAGED_UF_CDN_URL =
+  process.env.CAGED_UF_CDN_URL?.trim() ||
+  "https://cdn.applin.com.br/dados/caged_45_mais_uf/latest.json";
+
+export type BrazilRegion =
+  | "Norte"
+  | "Nordeste"
+  | "Sudeste"
+  | "Sul"
+  | "Centro-Oeste";
+
+export interface CagedUfRankingItem {
+  position: number;
+  ibgeCode: string;
+  stateName: string;
+  uf: string;
+  region: BrazilRegion;
+  admissions: number;
+  per10kHab: number;
+  previousDeltaPct: number | null;
+}
+
+export interface CagedUfSourceLink {
+  name: string;
+  url: string;
+}
+
+export interface CagedUfHistoryPoint {
+  period: string;
+  label: string;
+  value: number;
+}
+
+export interface CagedUfNationalSummary {
+  currentAdmissions: number;
+  previousAdmissions: number | null;
+  monthlyDeltaPct: number | null;
+  unit: string;
+}
+
+export interface CagedUfDataset {
+  studyId: string;
+  title: string;
+  referencePeriod: string;
+  referenceLabel: string;
+  collectedAt: string;
+  primarySource: string;
+  intermediary: string;
+  methodology: string;
+  citation: string;
+  sourceLinks: readonly CagedUfSourceLink[];
+  nationalSummary: CagedUfNationalSummary;
+  highlightAngle?: string;
+  ranking: readonly CagedUfRankingItem[];
+  recentHistory: readonly CagedUfHistoryPoint[];
+  dataUrl: string;
+}
+
+interface RawCagedUfPayload {
+  estudo_id?: unknown;
+  titulo_tecnico?: unknown;
+  controle_temporal?: {
+    periodo_referencia?: unknown;
+    coletado_em?: unknown;
+  };
+  rastreabilidade?: {
+    fonte_primaria?: unknown;
+    intermediario?: unknown;
+    metodologia_curta?: unknown;
+    citacao_pronta?: unknown;
+    fontes_links?: unknown;
+  };
+  resumo_nacional?: {
+    valor_atual?: unknown;
+    valor_periodo_anterior?: unknown;
+    variacao_mensal_pct?: unknown;
+    unidade?: unknown;
+  };
+  gatilhos_noticia_rapida?: unknown;
+  ranking_local?: unknown;
+  serie_historica_recente?: unknown;
+}
+
+const IBGE_DIGIT_TO_REGION: Record<string, BrazilRegion> = {
+  "1": "Norte",
+  "2": "Nordeste",
+  "3": "Sudeste",
+  "4": "Sul",
+  "5": "Centro-Oeste",
+};
+
+export function resolveRegionFromIbgeCode(ibgeCode: string): BrazilRegion {
+  const firstDigit = ibgeCode.trim().charAt(0);
+  return IBGE_DIGIT_TO_REGION[firstDigit] ?? "Sudeste";
+}
+
+export function formatYearMonthPtBr(rawPeriod: string): string {
+  const match = /^(\d{4})-(\d{2})$/.exec(rawPeriod.trim());
+  if (!match) return rawPeriod;
+  return `${match[2]}/${match[1]}`;
+}
+
+function asFiniteNumber(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function asNonEmptyString(value: unknown): string | null {
+  return typeof value === "string" && value.trim().length > 0 ? value.trim() : null;
+}
 
 async function fetchBcbSeries(spec: BcbSeriesSpec): Promise<WorkerIndicator> {
   const url = `https://api.bcb.gov.br/dados/serie/bcdata.sgs.${spec.seriesCode}/dados/ultimos/12?formato=json`;
@@ -298,7 +407,10 @@ async function fetchCdnIndicators(): Promise<readonly WorkerIndicator[] | null> 
   try {
     const response = await fetch(INDICATORS_CDN_URL, {
       signal: AbortSignal.timeout(1500),
-      next: { revalidate: INDICATORS_REVALIDATE_SECONDS },
+      next: {
+        revalidate: INDICATORS_REVALIDATE_SECONDS,
+        tags: ["indicators-feed"],
+      },
     });
     if (!response.ok) return null;
 
@@ -307,6 +419,144 @@ async function fetchCdnIndicators(): Promise<readonly WorkerIndicator[] | null> 
       return null;
     }
     return payload.indicators as readonly WorkerIndicator[];
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Loads the proprietary state-level (UF) formal hiring dataset for 45+ workers
+ * published by `applin-dados` (`04_gold_api/caged_45_mais_uf/latest.json`).
+ * Returns `null` on network/timeout/schema errors so `/indicadores/caged`
+ * degrades gracefully without stale hardcoded state numbers.
+ */
+export async function fetchCaged45MaisUf(): Promise<CagedUfDataset | null> {
+  try {
+    const response = await fetch(CAGED_UF_CDN_URL, {
+      signal: AbortSignal.timeout(2000),
+      next: {
+        revalidate: INDICATORS_REVALIDATE_SECONDS,
+        tags: ["dados-gold", "indicators-feed"],
+      },
+    });
+    if (!response.ok) return null;
+
+    const payload = (await response.json()) as RawCagedUfPayload;
+    if (!payload || !Array.isArray(payload.ranking_local) || payload.ranking_local.length === 0) {
+      return null;
+    }
+
+    const ranking: CagedUfRankingItem[] = [];
+    for (const rawItem of payload.ranking_local) {
+      if (!rawItem || typeof rawItem !== "object") continue;
+      const item = rawItem as Record<string, unknown>;
+      const position = asFiniteNumber(item.posicao);
+      const ibgeCode = asNonEmptyString(item.codigo_ibge);
+      const stateName = asNonEmptyString(item.nome);
+      const uf = asNonEmptyString(item.uf);
+      const admissions = asFiniteNumber(item.valor);
+      const per10kHab = asFiniteNumber(item.valor_per_capita);
+      if (
+        position === null ||
+        !ibgeCode ||
+        !stateName ||
+        !uf ||
+        admissions === null ||
+        per10kHab === null
+      ) {
+        continue;
+      }
+
+      ranking.push({
+        position,
+        ibgeCode,
+        stateName,
+        uf: uf.toUpperCase(),
+        region: resolveRegionFromIbgeCode(ibgeCode),
+        admissions,
+        per10kHab,
+        previousDeltaPct: asFiniteNumber(item.variacao_anterior_pct),
+      });
+    }
+
+    if (ranking.length === 0) return null;
+
+    ranking.sort((a, b) => a.position - b.position);
+
+    const referencePeriod =
+      asNonEmptyString(payload.controle_temporal?.periodo_referencia) ?? "";
+    const currentAdmissions =
+      asFiniteNumber(payload.resumo_nacional?.valor_atual) ??
+      ranking.reduce((sum, item) => sum + item.admissions, 0);
+
+    const sourceLinks: CagedUfSourceLink[] = [];
+    if (Array.isArray(payload.rastreabilidade?.fontes_links)) {
+      for (const rawLink of payload.rastreabilidade.fontes_links) {
+        if (!rawLink || typeof rawLink !== "object") continue;
+        const link = rawLink as Record<string, unknown>;
+        const name = asNonEmptyString(link.nome);
+        const url = asNonEmptyString(link.url);
+        if (name && url) {
+          sourceLinks.push({ name, url });
+        }
+      }
+    }
+
+    const recentHistory: CagedUfHistoryPoint[] = [];
+    if (Array.isArray(payload.serie_historica_recente)) {
+      for (const rawPoint of payload.serie_historica_recente) {
+        if (!rawPoint || typeof rawPoint !== "object") continue;
+        const point = rawPoint as Record<string, unknown>;
+        const period = asNonEmptyString(point.periodo_referencia);
+        const value = asFiniteNumber(point.valor);
+        if (period && value !== null) {
+          recentHistory.push({
+            period,
+            label: formatYearMonthPtBr(period),
+            value,
+          });
+        }
+      }
+    }
+
+    let highlightAngle: string | undefined;
+    if (Array.isArray(payload.gatilhos_noticia_rapida) && payload.gatilhos_noticia_rapida.length > 0) {
+      const firstTrigger = payload.gatilhos_noticia_rapida[0] as Record<string, unknown> | null;
+      highlightAngle = asNonEmptyString(firstTrigger?.angulo_factual) ?? undefined;
+    }
+
+    return {
+      studyId: asNonEmptyString(payload.estudo_id) ?? "caged_45_mais_uf",
+      title:
+        asNonEmptyString(payload.titulo_tecnico) ??
+        "Contratações Formais de Profissionais 45+ por Estado (Novo CAGED)",
+      referencePeriod,
+      referenceLabel: formatYearMonthPtBr(referencePeriod),
+      collectedAt: asNonEmptyString(payload.controle_temporal?.coletado_em) ?? "",
+      primarySource:
+        asNonEmptyString(payload.rastreabilidade?.fonte_primaria) ??
+        "Ministério do Trabalho e Emprego (Novo CAGED)",
+      intermediary:
+        asNonEmptyString(payload.rastreabilidade?.intermediario) ??
+        "Base dos Dados + IBGE População",
+      methodology:
+        asNonEmptyString(payload.rastreabilidade?.metodologia_curta) ??
+        "Admissões formais com idade >= 45 anos por UF, normalizadas por 10 mil habitantes (IBGE).",
+      citation:
+        asNonEmptyString(payload.rastreabilidade?.citacao_pronta) ??
+        `Fonte: Novo CAGED / MTE (referência ${referencePeriod || "recente"}), via Base dos Dados e IBGE.`,
+      sourceLinks,
+      nationalSummary: {
+        currentAdmissions,
+        previousAdmissions: asFiniteNumber(payload.resumo_nacional?.valor_periodo_anterior),
+        monthlyDeltaPct: asFiniteNumber(payload.resumo_nacional?.variacao_mensal_pct),
+        unit: asNonEmptyString(payload.resumo_nacional?.unidade) ?? "vagas",
+      },
+      highlightAngle,
+      ranking,
+      recentHistory,
+      dataUrl: CAGED_UF_CDN_URL,
+    };
   } catch {
     return null;
   }
