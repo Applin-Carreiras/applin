@@ -399,3 +399,43 @@ export function ConsultaCboIllustration({ className = "w-full h-36" }: Illustrat
     </div>
   );
 }
+
+export function ComparadorProfissoesIllustration({ className = "w-full h-36" }: IllustrationProps) {
+  return (
+    <div className={`flex items-center justify-center bg-[#FEF2F2] rounded-t-xl overflow-hidden relative ${className}`}>
+      <div className="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-red-100/70 pointer-events-none" />
+      <div className="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-slate-200/50 pointer-events-none" />
+
+      <svg
+        viewBox="0 0 160 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-28 w-auto relative z-10 drop-shadow-sm select-none"
+        aria-hidden="true"
+      >
+        <rect x="18" y="22" width="54" height="76" rx="7" fill="#FFFFFF" stroke="#0A2540" strokeWidth="2.5" />
+        <rect x="18" y="22" width="54" height="16" rx="7" fill="#0A2540" />
+        <text x="45" y="33" fill="#FFFFFF" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">
+          CARGO A
+        </text>
+        <rect x="26" y="48" width="38" height="8" rx="3" fill="#DBEAFE" />
+        <rect x="26" y="62" width="30" height="7" rx="3" fill="#93C5FD" />
+        <rect x="26" y="75" width="34" height="7" rx="3" fill="#10B981" />
+
+        <rect x="88" y="22" width="54" height="76" rx="7" fill="#FFFFFF" stroke="#BA2221" strokeWidth="2.5" />
+        <rect x="88" y="22" width="54" height="16" rx="7" fill="#BA2221" />
+        <text x="115" y="33" fill="#FFFFFF" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">
+          CARGO B
+        </text>
+        <rect x="96" y="48" width="38" height="8" rx="3" fill="#FEE2E2" />
+        <rect x="96" y="62" width="38" height="7" rx="3" fill="#FCA5A5" />
+        <rect x="96" y="75" width="26" height="7" rx="3" fill="#0A2540" />
+
+        <circle cx="80" cy="60" r="11" fill="#0A2540" stroke="#FFFFFF" strokeWidth="2.5" />
+        <text x="80" y="63" fill="#FFFFFF" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">
+          VS
+        </text>
+      </svg>
+    </div>
+  );
+}

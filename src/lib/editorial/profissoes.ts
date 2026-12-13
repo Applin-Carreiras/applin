@@ -503,3 +503,86 @@ export function buildProfissaoFaqItems(detalhe: ProfissaoDetalhe): ProfissaoFaqI
 
   return itens;
 }
+
+const cachedDetailByCbo = new Map<string, ProfissaoDetalhe>();
+
+/**
+ * Busca a ficha individual (`ocupacoes/<cbo>.json`) no cliente com cache em memória.
+ */
+export async function fetchProfissaoDetailClient(cbo: string): Promise<ProfissaoDetalhe | null> {
+  const digits = extractCboDigits(cbo);
+  if (digits.length !== 6) return null;
+
+  const cached = cachedDetailByCbo.get(digits);
+  if (cached) return cached;
+
+  try {
+    const res = await fetch(`${PROFISSOES_CDN_BASE}/ocupacoes/${digits}.json`);
+    if (!res.ok) return null;
+    const data = (await res.json()) as ProfissaoDetalhe;
+    cachedDetailByCbo.set(digits, data);
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+export type ComparisonWinner = "a" | "b" | "empate" | null;
+
+export interface ProfissoesComparisonSummary {
+  readonly diferencaSalarioMedianoReais: number | null;
+  readonly diferencaSalarioMedianoPct: number | null;
+  readonly maiorSalario: ComparisonWinner;
+  readonly maiorSaldo45Mais: ComparisonWinner;
+  readonly maiorParticipacao45Mais: ComparisonWinner;
+}
+
+/**
+ * Calcula métricas comparativas puras entre duas ocupações CBO (salário de admissão + CAGED 45+).
+ */
+export function compareProfissoes(
+  a: ProfissaoDetalhe,
+  b: ProfissaoDetalhe,
+): ProfissoesComparisonSummary {
+  const salA = a.mercado_caged_12m.geral?.salario_admissao_mediano ?? a.mercado_caged_12m.geral?.salario_admissao_medio ?? null;
+  const salB = b.mercado_caged_12m.geral?.salario_admissao_mediano ?? b.mercado_caged_12m.geral?.salario_admissao_medio ?? null;
+
+  let diferencaSalarioMedianoReais: number | null = null;
+  let diferencaSalarioMedianoPct: number | null = null;
+  let maiorSalario: ComparisonWinner = null;
+
+  if (salA !== null && salB !== null) {
+    diferencaSalarioMedianoReais = Number((salA - salB).toFixed(2));
+    if (Math.abs(salA - salB) < 0.01) {
+      maiorSalario = "empate";
+      diferencaSalarioMedianoPct = 0;
+    } else {
+      maiorSalario = salA > salB ? "a" : "b";
+      const menor = Math.min(salA, salB);
+      diferencaSalarioMedianoPct = menor > 0 ? Number((((Math.abs(salA - salB)) / menor) * 100).toFixed(1)) : null;
+    }
+  }
+
+  const saldo45A = a.mercado_caged_12m.recorte_45_mais?.saldo ?? null;
+  const saldo45B = b.mercado_caged_12m.recorte_45_mais?.saldo ?? null;
+  let maiorSaldo45Mais: ComparisonWinner = null;
+  if (saldo45A !== null && saldo45B !== null) {
+    maiorSaldo45Mais = saldo45A === saldo45B ? "empate" : saldo45A > saldo45B ? "a" : "b";
+  }
+
+  const part45A = a.mercado_caged_12m.recorte_45_mais?.participacao_admissoes_pct ?? null;
+  const part45B = b.mercado_caged_12m.recorte_45_mais?.participacao_admissoes_pct ?? null;
+  let maiorParticipacao45Mais: ComparisonWinner = null;
+  if (part45A !== null && part45B !== null) {
+    maiorParticipacao45Mais =
+      Math.abs(part45A - part45B) < 0.05 ? "empate" : part45A > part45B ? "a" : "b";
+  }
+
+  return {
+    diferencaSalarioMedianoReais,
+    diferencaSalarioMedianoPct,
+    maiorSalario,
+    maiorSaldo45Mais,
+    maiorParticipacao45Mais,
+  };
+}

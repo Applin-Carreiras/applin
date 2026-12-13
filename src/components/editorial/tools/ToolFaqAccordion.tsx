@@ -172,6 +172,31 @@ const TOOL_FAQS: Record<string, { title: string; items: FaqItem[] }> = {
       },
     ],
   },
+  'comparador-profissoes': {
+    title: 'Dúvidas Frequentes sobre o Comparador de Profissões',
+    items: [
+      {
+        question: 'Qual a diferença entre salário mediano e salário médio na comparação?',
+        answer:
+          'O salário mediano é o valor exato do meio: metade das contratações pagou acima dele e metade pagou abaixo. Ele costuma representar melhor a realidade do dia a dia do que a média, que pode ser puxada para cima por poucos salários muito altos.',
+      },
+      {
+        question: 'O que significa a faixa salarial P25 a P75?',
+        answer:
+          'A faixa P25 a P75 concentra os 50% centrais de todas as admissões formais registradas no Novo CAGED nos últimos 12 meses. Ela mostra o piso mais comum de entrada (P25) e o patamar alcançado nas melhores contratações da função (P75).',
+      },
+      {
+        question: 'Como interpretar o saldo de vagas e as contratações 45+?',
+        answer:
+          'O saldo é a diferença entre admissões e desligamentos CLT nos últimos 12 meses: saldo positivo indica expansão de vagas formais. Já o recorte 45+ mostra quantas contratações foram feitas para profissionais com 45 anos ou mais e qual a participação desse público na profissão.',
+      },
+      {
+        question: 'Por que duas profissões parecidas podem ter salários bem diferentes?',
+        answer:
+          'Fatores como exigência de habilitação ou certificações (como CNH D/E ou NRs), jornada, piso sindical da categoria e concentração em estados com maior custo de vida influenciam diretamente o salário de admissão registrado no Novo CAGED.',
+      },
+    ],
+  },
 };
 
 export function getToolFaqItems(toolSlug: string): FaqItem[] {

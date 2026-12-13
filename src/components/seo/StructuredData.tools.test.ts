@@ -83,4 +83,22 @@ describe("tools structured data schemas", () => {
     const faq = graph.find((node) => node["@type"] === "FAQPage");
     expect(faq).toBeDefined();
   });
+
+  it("generates valid WebApplication, BreadcrumbList and FAQPage for comparador-profissoes without price nodes", () => {
+    const tool = EDITORIAL_TOOLS.find((t) => t.slug === "comparador-profissoes");
+    expect(tool).toBeDefined();
+
+    const data = buildToolSchema(tool!);
+    const graph = data["@graph"] as Array<Record<string, unknown>>;
+
+    const webApp = graph.find((node) => node["@type"] === "WebApplication");
+    expect(webApp).toBeDefined();
+    expect(webApp?.["@id"]).toBe("https://applin.com.br/ferramentas/comparador-profissoes#app");
+    expect(webApp?.isAccessibleForFree).toBe(true);
+    expect(webApp?.offers).toBeUndefined();
+    expect(webApp?.price).toBeUndefined();
+
+    expect(graph.find((node) => node["@type"] === "BreadcrumbList")).toBeDefined();
+    expect(graph.find((node) => node["@type"] === "FAQPage")).toBeDefined();
+  });
 });

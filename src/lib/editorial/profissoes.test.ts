@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  compareProfissoes,
   extractCboDigits,
   formatCurrencyBrl,
   formatIntegerPtBr,
   getProfissaoHref,
   normalizeCboSearchText,
   searchCboOccupations,
+  type ProfissaoDetalhe,
   type ProfissaoIndexItem,
   type ProfissaoSinonimoItem,
 } from "./profissoes";
@@ -142,5 +144,124 @@ describe("profissoes CBO search engine", () => {
     expect(formatCurrencyBrl(null)).toBe("—");
     expect(formatIntegerPtBr(471700)).toBe("471.700");
     expect(formatIntegerPtBr(undefined)).toBe("—");
+  });
+
+  it("compares two occupations accurately for salary and 45+ balance", () => {
+    const base = {
+      versao_schema: "1.0.0",
+      ativa: true,
+      prioritaria_mvp: true,
+      hierarquia: {
+        grande_grupo: { codigo: "5", titulo: "Serviços" },
+        subgrupo_principal: { codigo: "51", titulo: "Serviços" },
+        subgrupo: { codigo: "514", titulo: "Conservação" },
+        familia: { codigo: "5143", titulo: "Manutenção" },
+      },
+      sinonimos: [],
+      ocupacoes_relacionadas: [],
+      estoque_rais: null,
+      qualificacao_qbq: {
+        disponivel: false,
+        nivel_qualificacao: null,
+        escolaridade_referencia: null,
+        descricao_sumaria: null,
+        conhecimentos: [],
+        habilidades: [],
+        atitudes: [],
+        atividades_cbo: [],
+      },
+      controle_temporal: {
+        periodo_referencia: "2026-04",
+        granularidade: "mensal_acumulado_12m",
+        coletado_em: "2026-12-12T23:52:21-03:00",
+        valido_para_noticia_ate: "2026-04-28",
+        status_frescor: "evergreen_digital_pr" as const,
+      },
+      rastreabilidade: {
+        fonte_primaria: "MTE",
+        metodologia_curta: "CBO",
+        citacao_pronta: "MTE",
+        fontes_links: [],
+      },
+    };
+
+    const a: ProfissaoDetalhe = {
+      ...base,
+      cbo: "514320",
+      cbo_formatado: "5143-20",
+      slug: "faxineiro-514320",
+      titulo: "Faxineiro",
+      mercado_caged_12m: {
+        disponivel: true,
+        janela_inicio: "2025-05",
+        janela_fim: "2026-04",
+        meses_cobertos: 12,
+        geral: {
+          admissoes: 1000,
+          desligamentos: 900,
+          saldo: 100,
+          salario_admissao_medio: 1700,
+          salario_admissao_mediano: 1600,
+          salario_admissao_p25: 1500,
+          salario_admissao_p75: 1800,
+          amostra_salarial: 990,
+        },
+        recorte_45_mais: {
+          admissoes: 400,
+          desligamentos: 350,
+          saldo: 50,
+          participacao_admissoes_pct: 40,
+          salario_admissao_medio: 1700,
+          salario_admissao_mediano: 1600,
+          salario_admissao_p25: 1500,
+          salario_admissao_p75: 1800,
+          amostra_salarial: 390,
+        },
+        por_uf: [],
+      },
+    };
+
+    const b: ProfissaoDetalhe = {
+      ...base,
+      cbo: "715210",
+      cbo_formatado: "7152-10",
+      slug: "pedreiro",
+      titulo: "Pedreiro",
+      mercado_caged_12m: {
+        disponivel: true,
+        janela_inicio: "2025-05",
+        janela_fim: "2026-04",
+        meses_cobertos: 12,
+        geral: {
+          admissoes: 800,
+          desligamentos: 750,
+          saldo: 50,
+          salario_admissao_medio: 2500,
+          salario_admissao_mediano: 2400,
+          salario_admissao_p25: 2100,
+          salario_admissao_p75: 2700,
+          amostra_salarial: 790,
+        },
+        recorte_45_mais: {
+          admissoes: 200,
+          desligamentos: 180,
+          saldo: 20,
+          participacao_admissoes_pct: 25,
+          salario_admissao_medio: 2500,
+          salario_admissao_mediano: 2400,
+          salario_admissao_p25: 2100,
+          salario_admissao_p75: 2700,
+          amostra_salarial: 195,
+        },
+        por_uf: [],
+      },
+    };
+
+    const cmp = compareProfissoes(a, b);
+    expect(cmp.maiorSalario).toBe("b");
+    expect(cmp.diferencaSalarioMedianoReais).toBe(-800);
+    expect(cmp.diferencaSalarioMedianoPct).toBe(50);
+    expect(cmp.maiorSaldo45Mais).toBe("a");
+    expect(cmp.maiorParticipacao45Mais).toBe("a");
   });
 });

@@ -199,6 +199,27 @@ export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
     iconName: "Search",
     isNew: true,
   },
+  {
+    slug: "comparador-profissoes",
+    name: "Comparador de Profissões e Salários (CBO + CAGED 45+)",
+    seoTitle: "Comparador de Profissões e Salários CLT (CBO + CAGED 45+) | Applin",
+    shortDescription:
+      "Compare duas ocupações CBO lado a lado: faixa salarial de admissão (P25–P75), contratações 45+, saldo de vagas e atividades oficiais.",
+    fullDescription:
+      "Coloque duas profissões da CBO 2002 lado a lado com dados oficiais do Novo CAGED (12 meses) para comparar salário mediano, geração de vagas 45+, melhores estados e atividades exigidas.",
+    category: "carreira-planejamento",
+    categoryLabel: "Carreira & Planejamento",
+    targetArticleSlug: "estados-que-mais-contratam-45-mais",
+    status: "active",
+    hostingMode: "native",
+    features: [
+      "Comparação lado a lado de faixa salarial (P25, mediana e P75)",
+      "Recorte de admissões e saldo de vagas para profissionais 45+",
+      "Top estados que mais contratam e atividades oficiais da CBO",
+    ],
+    iconName: "Scale",
+    isNew: true,
+  },
 ];
 
 export function getEditorialTools(): readonly EditorialTool[] {
@@ -382,6 +403,26 @@ export const TOOL_NEXT_STEPS: Readonly<Record<string, ToolNextStepsConfig>> = {
     recommendations: [
       getCareerRecommendationById("ead-mec-gratuitos"),
       getCareerRecommendationById("ead-senac-servicos"),
+    ],
+  },
+  "comparador-profissoes": {
+    heading: "Próximos passos após comparar as profissões",
+    primary: {
+      label: "Montar currículo grátis para o cargo escolhido",
+      description: "Definiu qual ocupação faz mais sentido? Gere seu currículo limpo em PDF e Word em 1 coluna.",
+      href: "/ferramentas/gerador-curriculo-ats",
+      badge: "Ferramenta grátis",
+    },
+    secondary: {
+      label: "Consultar código CBO e sinônimos oficiais",
+      description: "Pesquise entre mais de 2.700 cargos e 7.700 sinônimos oficiais do MTE.",
+      href: "/ferramentas/consulta-cbo",
+      badge: "Ferramenta grátis",
+    },
+    recommendationsHeading: "Qualificação técnica e EAD gratuita para transição de carreira",
+    recommendations: [
+      getCareerRecommendationById("ead-mec-gratuitos"),
+      getCareerRecommendationById("ead-senai-tecnicos"),
     ],
   },
 };

@@ -22,9 +22,10 @@ describe("Dynamic Tool Page (/ferramentas/[slug])", () => {
   it("generateStaticParams pre-renders all registered tools", async () => {
     const params = await generateStaticParams();
     expect(params.length).toBe(EDITORIAL_TOOLS.length);
-    expect(params.length).toBe(7);
+    expect(params.length).toBe(8);
     expect(params.map((p) => p.slug)).toEqual(EDITORIAL_TOOLS.map((t) => t.slug));
     expect(params.map((p) => p.slug)).toContain("consulta-cbo");
+    expect(params.map((p) => p.slug)).toContain("comparador-profissoes");
   });
 
   it("generates correct metadata and canonical for a valid tool", async () => {
@@ -57,5 +58,13 @@ describe("Dynamic Tool Page (/ferramentas/[slug])", () => {
     });
     expect(meta.title).toContain("Consulta CBO 2002");
     expect(meta.alternates?.canonical).toBe("https://applin.com.br/ferramentas/consulta-cbo");
+  });
+
+  it("generates canonical metadata for comparador-profissoes", async () => {
+    const meta = await generateToolMetadata({
+      params: Promise.resolve({ slug: "comparador-profissoes" }),
+    });
+    expect(meta.title).toContain("Comparador de Profissões");
+    expect(meta.alternates?.canonical).toBe("https://applin.com.br/ferramentas/comparador-profissoes");
   });
 });
