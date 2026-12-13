@@ -79,6 +79,7 @@ describe("GET /news-sitemap.xml", () => {
     const res = await GET();
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toContain("application/xml");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=60, s-maxage=3600");
 
     const xml = await res.text();
     expect(xml).toContain('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"');
@@ -119,5 +120,15 @@ describe("GET /news-sitemap.xml", () => {
 
     expect((xml.match(/<news:title>/g) || []).length).toBe(150);
     expect(articleService.fetchRemoteArticlesList).toHaveBeenCalledTimes(2);
+  });
+
+  it("returns 503 with Cache-Control no-store when remote fetch fails", async () => {
+    vi.mocked(articleService.fetchRemoteArticlesList).mockRejectedValueOnce(
+      new Error("CDN timeout"),
+    );
+
+    const res = await GET();
+    expect(res.status).toBe(503);
+    expect(res.headers.get("cache-control")).toBe("no-store");
   });
 });

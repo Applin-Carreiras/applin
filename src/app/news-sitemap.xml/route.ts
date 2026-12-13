@@ -87,6 +87,13 @@ export async function GET(): Promise<NextResponse> {
     }
   } catch (err) {
     console.warn("[news-sitemap.xml] Falha ao buscar notícias remotas:", err);
+    return new NextResponse("Service Unavailable", {
+      status: 503,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
+    });
   }
 
   for (const post of getPublishedBlogPosts("pt-BR")) {
@@ -144,8 +151,7 @@ ${urlNodes}
     status: 200,
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control":
-        "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": "public, max-age=60, s-maxage=3600",
     },
   });
 }

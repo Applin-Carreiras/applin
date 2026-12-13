@@ -23,7 +23,6 @@ import BlogBreadcrumb from "@/components/blog/BlogBreadcrumb";
 import BlogShareBar from "@/components/blog/BlogShareBar";
 import ArticleHistoryTracker from "@/components/blog/ArticleHistoryTracker";
 import ArticleContinueReadingCard from "@/components/blog/ArticleContinueReadingCard";
-import ArticleReadingProgressBar from "@/components/blog/ArticleReadingProgressBar";
 import CopyKeyTakeawaysButton from "@/components/blog/CopyKeyTakeawaysButton";
 import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOfContents";
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
@@ -222,7 +221,6 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
       <article className="blog-layout w-full min-w-0 bg-background pb-10 pt-4 md:pb-16 md:pt-8">
         <EditorialSectionSync section={resolvedSection} />
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
-        {!isNews && <ArticleReadingProgressBar />}
 
         {/* FAIXA 1: TOPO HERO CENTRALIZADO (Estilo InfoMoney — alinhado pixel a pixel com a coluna central de 720px) */}
         <div
@@ -313,13 +311,13 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           </div>
         </div>
 
-        {/* FAIXA 2: ZONA DE LEITURA SIMÉTRICA (Coluna central 720px sempre alinhada ao Hero, com ou sem Sumário) */}
+        {/* FAIXA 2: ZONA DE LEITURA SIMÉTRICA (Coluna central 720px sempre alinhada ao Hero, com ou sem Sumário; items-stretch preserva position: sticky) */}
         <div
           data-article-body-zone="true"
           className={`mt-6 sm:mt-8 w-full ${
             hasDesktopToc
-              ? "mx-auto max-w-[720px] lg:max-w-[964px] xl:max-w-none lg:grid lg:grid-cols-[220px_minmax(0,720px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,720px)_minmax(0,1fr)] lg:gap-x-6 xl:gap-x-8 items-start"
-              : "mx-auto max-w-[720px] xl:max-w-none xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,720px)_minmax(0,1fr)] xl:gap-x-8 items-start"
+              ? "mx-auto max-w-[720px] lg:max-w-[964px] xl:max-w-none lg:grid lg:grid-cols-[220px_minmax(0,720px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,720px)_minmax(0,1fr)] lg:gap-x-6 xl:gap-x-8"
+              : "mx-auto max-w-[720px] xl:max-w-none xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,720px)_minmax(0,1fr)] xl:gap-x-8"
           }`}
         >
           {/* Desktop Sticky Table of Contents: coluna 1 alinhada à direita em xl: */}
