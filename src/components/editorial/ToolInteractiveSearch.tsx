@@ -11,6 +11,8 @@ import {
   WhatsAppIllustration,
   ObjetivoIllustration,
   CurriculoAtsIllustration,
+  ConsultaCboIllustration,
+  ComparadorProfissoesIllustration,
 } from "./tools/ToolIllustrations";
 
 interface ToolInteractiveSearchProps {
@@ -38,6 +40,8 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
     if (slug.includes("rescisao")) return <RescisaoIllustration className="w-full h-36" />;
     if (slug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-36" />;
     if (slug.includes("curriculo-ats")) return <CurriculoAtsIllustration className="w-full h-36" />;
+    if (slug.includes("consulta-cbo")) return <ConsultaCboIllustration className="w-full h-36" />;
+    if (slug.includes("comparador-profissoes")) return <ComparadorProfissoesIllustration className="w-full h-36" />;
     if (slug.includes("objetivo")) return <ObjetivoIllustration className="w-full h-36" />;
     return <RescisaoIllustration className="w-full h-36" />;
   };
@@ -81,6 +85,22 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
         pill: "bg-blue-100 text-blue-900 border-blue-200",
         action: "Criar currículo",
         actionColor: "text-[#0A2540] group-hover:text-blue-900",
+      };
+    }
+    if (slug.includes("consulta-cbo")) {
+      return {
+        label: "CBO / OCUPAÇÕES",
+        pill: "bg-indigo-100 text-indigo-900 border-indigo-200",
+        action: "Consultar CBO",
+        actionColor: "text-indigo-800 group-hover:text-indigo-950",
+      };
+    }
+    if (slug.includes("comparador-profissoes")) {
+      return {
+        label: "COMPARADOR CBO",
+        pill: "bg-rose-100 text-rose-900 border-rose-200",
+        action: "Comparar cargos",
+        actionColor: "text-[#BA2221] group-hover:text-red-900",
       };
     }
     if (slug.includes("objetivo")) {

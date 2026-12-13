@@ -266,14 +266,32 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).not.toContain('type="email"');
   });
 
-  it("renders a single final CTA to Gerador de Currículo Grátis before RelatedBlogPosts", () => {
+  it("renders a single compact final CTA to Gerador de Currículo Grátis before RelatedBlogPosts", () => {
     const html = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
 
     expect(html).toContain('aria-label="Gerador de Currículo Grátis"');
     expect(html).toContain('href="/ferramentas/gerador-curriculo-ats"');
-    expect(html).toContain("Criar currículo grátis agora");
+    expect(html).toContain("Criar currículo grátis");
+  });
+
+  it("does not render external career/course recommendations block at the end of guides or news", () => {
+    const guideHtml = renderToStaticMarkup(
+      <BlogArticleLayout post={basePost} Content={DummyContent} />
+    );
+    expect(guideHtml).not.toContain('data-testid="career-recommendations-card"');
+
+    const newsPost = {
+      ...basePost,
+      type: "news" as const,
+      title: "Caged aponta recorde de contratações no primeiro trimestre",
+      slug: "recorde-contratacoes-primeiro-trimestre" as BlogPostSlug,
+    };
+    const newsHtml = renderToStaticMarkup(
+      <BlogArticleLayout post={newsPost} Content={DummyContent} />
+    );
+    expect(newsHtml).not.toContain('data-testid="career-recommendations-card"');
   });
 
   it("renders Últimas notícias ranking with /noticias link on news posts", () => {

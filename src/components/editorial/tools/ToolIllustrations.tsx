@@ -369,3 +369,73 @@ export function CurriculoAtsIllustration({ className = "w-full h-36" }: Illustra
     </div>
   );
 }
+
+export function ConsultaCboIllustration({ className = "w-full h-36" }: IllustrationProps) {
+  return (
+    <div className={`flex items-center justify-center bg-[#EEF2FF] rounded-t-xl overflow-hidden relative ${className}`}>
+      <div className="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-indigo-100/70 pointer-events-none" />
+      <div className="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-slate-200/50 pointer-events-none" />
+
+      <svg
+        viewBox="0 0 160 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-28 w-auto relative z-10 drop-shadow-sm select-none"
+        aria-hidden="true"
+      >
+        <rect x="24" y="20" width="90" height="78" rx="8" fill="#FFFFFF" stroke="#A5B4FC" strokeWidth="2.5" />
+        <rect x="24" y="20" width="90" height="20" rx="8" fill="#0A2540" />
+        <rect x="24" y="32" width="90" height="8" fill="#0A2540" />
+        <text x="69" y="33" fill="#FFFFFF" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">
+          CBO 5143-20
+        </text>
+        <rect x="34" y="50" width="52" height="7" rx="3" fill="#CBD5E1" />
+        <rect x="34" y="63" width="68" height="6" rx="3" fill="#E2E8F0" />
+        <rect x="34" y="75" width="44" height="12" rx="4" fill="#EEF2FF" stroke="#818CF8" strokeWidth="1.5" />
+        <circle cx="114" cy="74" r="18" fill="#FFFFFF" stroke="#0A2540" strokeWidth="3.5" />
+        <circle cx="114" cy="74" r="10" fill="#EEF2FF" />
+        <path d="M127 87L139 99" stroke="#BA2221" strokeWidth="5" strokeLinecap="round" />
+      </svg>
+    </div>
+  );
+}
+
+export function ComparadorProfissoesIllustration({ className = "w-full h-36" }: IllustrationProps) {
+  return (
+    <div className={`flex items-center justify-center bg-[#FEF2F2] rounded-t-xl overflow-hidden relative ${className}`}>
+      <div className="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-red-100/70 pointer-events-none" />
+      <div className="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-slate-200/50 pointer-events-none" />
+
+      <svg
+        viewBox="0 0 160 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-28 w-auto relative z-10 drop-shadow-sm select-none"
+        aria-hidden="true"
+      >
+        <rect x="18" y="22" width="54" height="76" rx="7" fill="#FFFFFF" stroke="#0A2540" strokeWidth="2.5" />
+        <rect x="18" y="22" width="54" height="16" rx="7" fill="#0A2540" />
+        <text x="45" y="33" fill="#FFFFFF" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">
+          CARGO A
+        </text>
+        <rect x="26" y="48" width="38" height="8" rx="3" fill="#DBEAFE" />
+        <rect x="26" y="62" width="30" height="7" rx="3" fill="#93C5FD" />
+        <rect x="26" y="75" width="34" height="7" rx="3" fill="#10B981" />
+
+        <rect x="88" y="22" width="54" height="76" rx="7" fill="#FFFFFF" stroke="#BA2221" strokeWidth="2.5" />
+        <rect x="88" y="22" width="54" height="16" rx="7" fill="#BA2221" />
+        <text x="115" y="33" fill="#FFFFFF" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">
+          CARGO B
+        </text>
+        <rect x="96" y="48" width="38" height="8" rx="3" fill="#FEE2E2" />
+        <rect x="96" y="62" width="38" height="7" rx="3" fill="#FCA5A5" />
+        <rect x="96" y="75" width="26" height="7" rx="3" fill="#0A2540" />
+
+        <circle cx="80" cy="60" r="11" fill="#0A2540" stroke="#FFFFFF" strokeWidth="2.5" />
+        <text x="80" y="63" fill="#FFFFFF" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">
+          VS
+        </text>
+      </svg>
+    </div>
+  );
+}

@@ -1,3 +1,8 @@
+import {
+  getCareerRecommendationById,
+  type CareerRecommendationItem,
+} from "./careerRecommendations";
+
 export type ToolCategory =
   | "comunicacao-whatsapp"
   | "curriculo-ats"
@@ -173,6 +178,48 @@ export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
     iconName: "FileText",
     isNew: true,
   },
+  {
+    slug: "consulta-cbo",
+    name: "Consulta de Código CBO 2002 Grátis",
+    seoTitle: "Consulta CBO 2002 Grátis por Cargo ou Código | Applin",
+    shortDescription:
+      "Encontre o código oficial da CBO 2002 pelo nome do cargo, sinônimo popular ou número, com média salarial de admissão do Novo CAGED.",
+    fullDescription:
+      "Pesquise entre mais de 2.700 ocupações ativas e 7.700 sinônimos oficiais da Classificação Brasileira de Ocupações (CBO 2002 / MTE), copie o código em 1 clique e confira o salário de admissão nos últimos 12 meses.",
+    category: "carreira-planejamento",
+    categoryLabel: "Carreira & Planejamento",
+    targetArticleSlug: "curriculo-para-servicos-gerais",
+    status: "active",
+    hostingMode: "native",
+    features: [
+      "Busca instantânea por cargo, sinônimo popular ou código CBO",
+      "Cópia do código oficial (XXXX-XX) em 1 clique no celular",
+      "Dados oficiais da CBO 2002 e Novo CAGED 12 meses (MTE)",
+    ],
+    iconName: "Search",
+    isNew: true,
+  },
+  {
+    slug: "comparador-profissoes",
+    name: "Comparador de Profissões e Salários (CBO + CAGED 45+)",
+    seoTitle: "Comparador de Profissões e Salários (CBO/CAGED) | Applin",
+    shortDescription:
+      "Compare duas ocupações CBO lado a lado: faixa salarial de admissão (P25–P75), contratações 45+, saldo de vagas e atividades oficiais.",
+    fullDescription:
+      "Coloque duas profissões da CBO 2002 lado a lado com dados oficiais do Novo CAGED (12 meses) para comparar salário mediano, geração de vagas 45+, melhores estados e atividades exigidas.",
+    category: "carreira-planejamento",
+    categoryLabel: "Carreira & Planejamento",
+    targetArticleSlug: "estados-que-mais-contratam-45-mais",
+    status: "active",
+    hostingMode: "native",
+    features: [
+      "Comparação lado a lado de faixa salarial (P25, mediana e P75)",
+      "Recorte de admissões e saldo de vagas para profissionais 45+",
+      "Top estados que mais contratam e atividades oficiais da CBO",
+    ],
+    iconName: "Scale",
+    isNew: true,
+  },
 ];
 
 export function getEditorialTools(): readonly EditorialTool[] {
@@ -198,6 +245,8 @@ export interface ToolNextStepsConfig {
   readonly heading: string;
   readonly primary: ToolNextStepLink;
   readonly secondary: ToolNextStepLink;
+  readonly recommendationsHeading?: string;
+  readonly recommendations?: readonly CareerRecommendationItem[];
   readonly footerLink?: {
     readonly prefix: string;
     readonly label: string;
@@ -220,6 +269,11 @@ export const TOOL_NEXT_STEPS: Readonly<Record<string, ToolNextStepsConfig>> = {
       href: "/blog/estados-que-mais-contratam-45-mais",
       badge: "Guia 2027",
     },
+    recommendationsHeading: "Trilhas gratuitas e oficiais para fortalecer seu currículo",
+    recommendations: [
+      getCareerRecommendationById("ead-mec-gratuitos"),
+      getCareerRecommendationById("nr-guia-eletricista"),
+    ],
   },
   "calculadora-rescisao-clt": {
     heading: "O que fazer agora com o resultado da rescisão",
@@ -235,6 +289,11 @@ export const TOOL_NEXT_STEPS: Readonly<Record<string, ToolNextStepsConfig>> = {
       href: "/ferramentas/gerador-curriculo-ats",
       badge: "Ferramenta grátis",
     },
+    recommendationsHeading: "Caminhos oficiais para formalização e qualificação",
+    recommendations: [
+      getCareerRecommendationById("mei-portal-gov"),
+      getCareerRecommendationById("ead-sebrae-gestao"),
+    ],
     footerLink: {
       prefix: "Pensando em trabalhar por conta própria com a rescisão?",
       label: "Veja como abrir MEI de graça no Gov.br (7 passos seguros) →",
@@ -255,6 +314,11 @@ export const TOOL_NEXT_STEPS: Readonly<Record<string, ToolNextStepsConfig>> = {
       href: "/ferramentas/calculadora-rescisao-clt",
       badge: "Ferramenta grátis",
     },
+    recommendationsHeading: "Capacitação e formalização para ampliar sua renda",
+    recommendations: [
+      getCareerRecommendationById("ead-senac-servicos"),
+      getCareerRecommendationById("mei-portal-gov"),
+    ],
   },
   "gerador-mensagem-whatsapp": {
     heading: "Prepare os anexos antes de enviar a mensagem",
@@ -270,6 +334,11 @@ export const TOOL_NEXT_STEPS: Readonly<Record<string, ToolNextStepsConfig>> = {
       href: "/blog/carta-de-apresentacao-simples",
       badge: "Guia 2027",
     },
+    recommendationsHeading: "Cursos e certificações valorizados por recrutadores",
+    recommendations: [
+      getCareerRecommendationById("ead-senac-servicos"),
+      getCareerRecommendationById("nr-normas-mte"),
+    ],
   },
   "gerador-objetivo-curriculo": {
     heading: "Coloque seu objetivo em ação no currículo",
@@ -285,6 +354,11 @@ export const TOOL_NEXT_STEPS: Readonly<Record<string, ToolNextStepsConfig>> = {
       href: "/blog/objetivo-no-curriculo-modelos-prontos",
       badge: "Guia 2027",
     },
+    recommendationsHeading: "Qualificação técnica e EAD para destacar no currículo",
+    recommendations: [
+      getCareerRecommendationById("ead-mec-gratuitos"),
+      getCareerRecommendationById("ead-senai-tecnicos"),
+    ],
   },
   "calculadora-seguro-desemprego": {
     heading: "Próximos passos para garantir seu benefício e recolocação",
@@ -300,11 +374,56 @@ export const TOOL_NEXT_STEPS: Readonly<Record<string, ToolNextStepsConfig>> = {
       href: "/ferramentas/gerador-curriculo-ats",
       badge: "Ferramenta grátis",
     },
+    recommendationsHeading: "Qualificação gratuita e formalização durante a transição",
+    recommendations: [
+      getCareerRecommendationById("mei-portal-gov"),
+      getCareerRecommendationById("ead-mec-gratuitos"),
+    ],
     footerLink: {
       prefix: "Prefere trabalhar por conta própria usando a rescisão?",
       label: "Veja como abrir MEI de graça no Gov.br (7 passos seguros) →",
       href: "/blog/como-abrir-mei-gratuito-gov-br-passo-a-passo",
     },
+  },
+  "consulta-cbo": {
+    heading: "Próximos passos com o seu código CBO",
+    primary: {
+      label: "Montar currículo grátis com este cargo (PDF e Word)",
+      description: "Use o título oficial da CBO no seu currículo em 1 coluna compatível com Gupy e sistemas ATS.",
+      href: "/ferramentas/gerador-curriculo-ats",
+      badge: "Ferramenta grátis",
+    },
+    secondary: {
+      label: "Ver contratações 45+ por estado no Novo CAGED",
+      description: "Confira o painel oficial do Novo CAGED com ranking de admissões formais nas 27 UFs.",
+      href: "/indicadores/caged",
+      badge: "Guia 2027",
+    },
+    recommendationsHeading: "Cursos gratuitos e qualificação oficial para valorizar sua ocupação",
+    recommendations: [
+      getCareerRecommendationById("ead-mec-gratuitos"),
+      getCareerRecommendationById("ead-senac-servicos"),
+    ],
+  },
+  "comparador-profissoes": {
+    heading: "Próximos passos após comparar as profissões",
+    primary: {
+      label: "Montar currículo grátis para o cargo escolhido",
+      description: "Definiu qual ocupação faz mais sentido? Gere seu currículo limpo em PDF e Word em 1 coluna.",
+      href: "/ferramentas/gerador-curriculo-ats",
+      badge: "Ferramenta grátis",
+    },
+    secondary: {
+      label: "Consultar código CBO e sinônimos oficiais",
+      description: "Pesquise entre mais de 2.700 cargos e 7.700 sinônimos oficiais do MTE.",
+      href: "/ferramentas/consulta-cbo",
+      badge: "Ferramenta grátis",
+    },
+    recommendationsHeading: "Qualificação técnica e EAD gratuita para transição de carreira",
+    recommendations: [
+      getCareerRecommendationById("ead-mec-gratuitos"),
+      getCareerRecommendationById("ead-senai-tecnicos"),
+    ],
   },
 };
 

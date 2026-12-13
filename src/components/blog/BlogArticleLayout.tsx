@@ -373,7 +373,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               )}
 
               {/* Anúncio de Topo (Display): Visível no primeiro scroll (~15-25%), antes do início da leitura profunda */}
-              <AdSenseDisplay className="!my-2" />
+              <AdSenseDisplay className="!my-3" />
 
               {/* Article Main Prose Content: 18px base (text-lg), leading 1.75, measure unificada alinhada ao container */}
               <div className="prose prose-neutral dark:prose-invert max-w-none w-full text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 prose-headings:font-heading prose-headings:font-semibold prose-h2:font-heading prose-h2:mt-14 prose-h2:border-t prose-h2:border-zinc-200 dark:prose-h2:border-zinc-800 prose-h2:pt-10 prose-h3:font-heading prose-p:text-lg prose-p:leading-[1.75] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.75] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
@@ -435,25 +435,24 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           {/* 2. Fontes Oficiais */}
           <BlogArticleSources sources={post.sources} locale={post.locale} />
 
-          {/* 3. CTA Único no Final: Gerador de Currículo Grátis */}
+          {/* 3. CTA Compacto no Final: Gerador de Currículo Grátis */}
           <aside
             aria-label="Gerador de Currículo Grátis"
-            className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/50"
+            className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-5 py-4 dark:border-zinc-800 dark:bg-zinc-900/50"
           >
-            <p className="text-xs font-bold uppercase tracking-wider text-[#C92A2A] dark:text-red-400">
-              Ferramenta gratuita do Applin
-            </p>
-            <h2 className="mt-1 font-heading text-lg sm:text-xl font-bold text-[#0C2340] dark:text-zinc-50">
-              Monte seu currículo pronto para passar na triagem (ATS)
-            </h2>
-            <p className="mt-1.5 text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-              Preencha seus dados em poucos minutos e baixe em PDF ou Word gratuitamente, sem cadastro obrigatório.
-            </p>
+            <div className="min-w-0">
+              <p className="font-heading text-base sm:text-lg font-bold text-[#0C2340] dark:text-zinc-50 leading-snug">
+                Monte seu currículo pronto para a triagem (ATS)
+              </p>
+              <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+                Baixe grátis em PDF ou Word, sem cadastro.
+              </p>
+            </div>
             <Link
               href="/ferramentas/gerador-curriculo-ats"
-              className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0C2340] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0C2340]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C2340]"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#0C2340] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0C2340]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C2340]"
             >
-              <span>Criar currículo grátis agora</span>
+              <span>Criar currículo grátis</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </aside>

@@ -1,6 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { act } from "react";
+import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import AdSenseUnit, {
+  ADSENSE_IDLE_FALLBACK_MS,
+  ADSENSE_ROOT_MARGINS,
   AdSenseDisplay,
   AdSenseInArticle,
   AdSenseMultiplex,
@@ -89,6 +93,103 @@ describe("AdSenseUnit", () => {
 
       expect(html).toContain("border-zinc-100 bg-zinc-50/50");
       expect(html).not.toContain("border-transparent bg-transparent");
+    });
+  });
+
+  describe("Mobile loading window & IntersectionObserver calibration", () => {
+    const originalLocation = window.location;
+    const originalIntersectionObserver = globalThis.IntersectionObserver;
+
+    afterEach(() => {
+      vi.useRealTimers();
+      vi.restoreAllMocks();
+      vi.resetModules();
+      document.head.querySelectorAll('script[src*="adsbygoogle.js"]').forEach((node) => node.remove());
+      Object.defineProperty(window, "location", {
+        configurable: true,
+        value: originalLocation,
+      });
+      globalThis.IntersectionObserver = originalIntersectionObserver;
+    });
+
+    it("exports calibrated idle fallback (3500ms) and per-slot rootMargins", () => {
+      expect(ADSENSE_IDLE_FALLBACK_MS).toBe(3500);
+      expect(ADSENSE_ROOT_MARGINS).toEqual({
+        display: "600px 0px",
+        inArticle: "450px 0px",
+        multiplex: "250px 0px",
+        sidebar: "400px 0px",
+      });
+    });
+
+    it("defers adsbygoogle.js out of the LCP window and activates after 3500ms with calibrated IntersectionObserver options", async () => {
+      (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+      vi.useFakeTimers();
+      Object.defineProperty(window, "location", {
+        configurable: true,
+        value: { ...originalLocation, hostname: "applin.com.br" },
+      });
+
+      const observedOptions: IntersectionObserverInit[] = [];
+      class MockIntersectionObserver {
+        constructor(_cb: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+          observedOptions.push(options ?? {});
+        }
+        observe = vi.fn();
+        disconnect = vi.fn();
+        unobserve = vi.fn();
+        takeRecords = vi.fn(() => []);
+        root = null;
+        rootMargin = "";
+        thresholds = [];
+      }
+      globalThis.IntersectionObserver = MockIntersectionObserver as unknown as typeof IntersectionObserver;
+
+      vi.resetModules();
+      const {
+        AdSenseDisplay: FreshDisplay,
+        AdSenseInArticle: FreshInArticle,
+        AdSenseMultiplex: FreshMultiplex,
+      } = await import("./AdSenseUnit");
+
+      const container = document.createElement("div");
+      document.body.appendChild(container);
+      const root = createRoot(container);
+
+      await act(async () => {
+        root.render(
+          <>
+            <FreshDisplay />
+            <FreshInArticle />
+            <FreshMultiplex />
+          </>
+        );
+      });
+
+      // Antes de 3500ms (janela crítica de LCP), o script não deve ser injetado
+      expect(document.head.querySelector('script[src*="adsbygoogle.js"]')).toBeNull();
+      expect(observedOptions).toHaveLength(0);
+
+      await act(async () => {
+        vi.advanceTimersByTime(3499);
+      });
+      expect(document.head.querySelector('script[src*="adsbygoogle.js"]')).toBeNull();
+
+      await act(async () => {
+        vi.advanceTimersByTime(1);
+      });
+
+      expect(document.head.querySelector('script[src*="adsbygoogle.js"]')).not.toBeNull();
+      expect(observedOptions).toEqual([
+        { rootMargin: "600px 0px", threshold: 0 },
+        { rootMargin: "450px 0px", threshold: 0 },
+        { rootMargin: "250px 0px", threshold: 0 },
+      ]);
+
+      await act(async () => {
+        root.unmount();
+      });
+      container.remove();
     });
   });
 });

@@ -77,7 +77,14 @@ export async function POST(request: NextRequest) {
         revalidatePath("/videos");
       } else if (path === "/podcasts") {
         revalidatePath("/podcasts");
+      } else if (path === "/indicadores") {
+        revalidatePath("/indicadores/[slug]", "page");
       }
+    }
+
+    if (tags.includes("dados-gold") || tags.includes("indicators-feed")) {
+      revalidatePath("/indicadores");
+      revalidatePath("/indicadores/[slug]", "page");
     }
 
     if (tags.includes("sitemap-news") || tags.includes("news-feed")) {
@@ -104,6 +111,15 @@ export async function POST(request: NextRequest) {
       revalidatePath("/[section]", "page");
       revalidatePath("/web-stories");
       revalidatePath("/sitemap.xml");
+    }
+
+    if (tags.includes("profissoes-data")) {
+      revalidatePath("/");
+      revalidatePath("/profissoes");
+      revalidatePath("/profissoes/[slug]", "page");
+      revalidatePath("/sitemap-profissoes.xml");
+      revalidatePath("/ferramentas/consulta-cbo");
+      revalidatePath("/ferramentas/comparador-profissoes");
     }
 
     return NextResponse.json({

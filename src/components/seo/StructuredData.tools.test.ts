@@ -61,4 +61,44 @@ describe("tools structured data schemas", () => {
     expect(items[2].name).toBe(tool.name);
     expect(items[2].item).toBe(`https://applin.com.br/ferramentas/${tool.slug}`);
   });
+
+  it("generates valid WebApplication, FAQPage and Wikidata about for consulta-cbo without price nodes", () => {
+    const tool = EDITORIAL_TOOLS.find((t) => t.slug === "consulta-cbo");
+    expect(tool).toBeDefined();
+
+    const data = buildToolSchema(tool!);
+    const graph = data["@graph"] as Array<Record<string, unknown>>;
+
+    const webApp = graph.find((node) => node["@type"] === "WebApplication");
+    expect(webApp).toBeDefined();
+    expect(webApp?.["@id"]).toBe("https://applin.com.br/ferramentas/consulta-cbo#app");
+    expect(webApp?.isAccessibleForFree).toBe(true);
+    expect(webApp?.offers).toBeUndefined();
+    expect(webApp?.price).toBeUndefined();
+
+    const about = webApp?.about as Array<Record<string, unknown>>;
+    expect(Array.isArray(about)).toBe(true);
+    expect(about.some((thing) => thing.sameAs === "https://www.wikidata.org/wiki/Q10330366")).toBe(true);
+
+    const faq = graph.find((node) => node["@type"] === "FAQPage");
+    expect(faq).toBeDefined();
+  });
+
+  it("generates valid WebApplication, BreadcrumbList and FAQPage for comparador-profissoes without price nodes", () => {
+    const tool = EDITORIAL_TOOLS.find((t) => t.slug === "comparador-profissoes");
+    expect(tool).toBeDefined();
+
+    const data = buildToolSchema(tool!);
+    const graph = data["@graph"] as Array<Record<string, unknown>>;
+
+    const webApp = graph.find((node) => node["@type"] === "WebApplication");
+    expect(webApp).toBeDefined();
+    expect(webApp?.["@id"]).toBe("https://applin.com.br/ferramentas/comparador-profissoes#app");
+    expect(webApp?.isAccessibleForFree).toBe(true);
+    expect(webApp?.offers).toBeUndefined();
+    expect(webApp?.price).toBeUndefined();
+
+    expect(graph.find((node) => node["@type"] === "BreadcrumbList")).toBeDefined();
+    expect(graph.find((node) => node["@type"] === "FAQPage")).toBeDefined();
+  });
 });

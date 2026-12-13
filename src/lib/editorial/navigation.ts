@@ -18,6 +18,7 @@ export const HEADER_CLUSTER_LINKS: readonly NavItem[] = EDITORIAL_SECTIONS.map((
 export const MAIN_NAV_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
   { label: "Notícias", href: "/noticias" },
+  { label: "Profissões", href: "/profissoes" },
   { label: "Vídeos", href: "/videos" },
   { label: "Web Stories", href: "/web-stories" },
   {
@@ -79,6 +80,7 @@ export const MAIN_NAV_LINKS: readonly NavItem[] = [
 export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
   { label: "Últimas Notícias", href: "/noticias" },
+  { label: "Profissões & Salários", href: "/profissoes" },
   { label: "Indicadores", href: "/indicadores" },
   ...EDITORIAL_SECTIONS.map((section) => ({ label: section.label, href: getEditorialSectionPath(section.slug) })),
   { label: "Guias & Artigos", href: "/#feed-artigos" },
@@ -92,6 +94,7 @@ export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
 export const EDITORIAL_SUBNAV_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
   { label: "Últimas Notícias", href: "/noticias" },
+  { label: "Profissões", href: "/profissoes" },
   ...EDITORIAL_SECTIONS.map((section) => ({ label: section.label, href: getEditorialSectionPath(section.slug) })),
   { label: "Podcasts", href: "/podcasts" },
   { label: "Vídeos", href: "/videos" },

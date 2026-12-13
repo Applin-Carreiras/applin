@@ -4,7 +4,13 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const ADSENSE_SCRIPT_SRC =
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1617947243547979";
-const ADSENSE_IDLE_FALLBACK_MS = 8000;
+export const ADSENSE_IDLE_FALLBACK_MS = 3500;
+export const ADSENSE_ROOT_MARGINS = {
+  display: "600px 0px",
+  inArticle: "450px 0px",
+  multiplex: "250px 0px",
+  sidebar: "400px 0px",
+} as const;
 const INTERACTION_EVENTS = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
 const ALLOWED_ADSENSE_HOSTS = new Set(["applin.com.br", "www.applin.com.br"]);
 
@@ -104,7 +110,7 @@ export default function AdSenseUnit({
   responsive = false,
   collapseWhenUnfilled = false,
   hideEmptyFrame = true,
-  rootMargin = "300px 0px",
+  rootMargin = ADSENSE_ROOT_MARGINS.display,
   threshold = 0,
 }: AdSenseUnitProps) {
   const asideRef = useRef<HTMLElement>(null);
@@ -268,6 +274,7 @@ export function AdSenseDisplay({
       format="auto"
       responsive
       hideEmptyFrame
+      rootMargin={ADSENSE_ROOT_MARGINS.display}
       className={className}
     />
   );
@@ -281,6 +288,7 @@ export function AdSenseInArticle({ className = "" }: { className?: string }) {
       format="fluid"
       collapseWhenUnfilled
       hideEmptyFrame
+      rootMargin={ADSENSE_ROOT_MARGINS.inArticle}
       className={className}
     />
   );
@@ -294,8 +302,8 @@ export function AdSenseMultiplex({ className = "" }: { className?: string }) {
       label="Recomendações"
       collapseWhenUnfilled
       hideEmptyFrame
-      rootMargin="0px 0px"
-      threshold={0.1}
+      rootMargin={ADSENSE_ROOT_MARGINS.multiplex}
+      threshold={0}
       className={className}
     />
   );
@@ -366,6 +374,7 @@ export function AdSenseSidebar({
               responsive
               collapseWhenUnfilled
               hideEmptyFrame={false}
+              rootMargin={ADSENSE_ROOT_MARGINS.sidebar}
               className="!my-0 !p-0 !border-0 !bg-transparent w-full"
               label=""
             />

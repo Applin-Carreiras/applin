@@ -41,7 +41,7 @@ interface StructuredDataProps {
  * Reutilizada em todas as páginas para que o mesmo `@id` (#organization)
  * descreva sempre a mesma entidade (name, url, logo, sameAs idênticos).
  */
-function buildApplinOrganization() {
+export function buildApplinOrganization() {
   return {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
@@ -79,7 +79,7 @@ function buildApplinOrganization() {
  * indexável `/busca?q=` (issue #8). Como esta fábrica é compartilhada, a
  * SearchAction é aplicada tanto ao grafo da home quanto ao grafo dos artigos.
  */
-function buildApplinWebSite() {
+export function buildApplinWebSite() {
   return {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
@@ -923,6 +923,16 @@ const TOOL_WIKIDATA_ABOUT: Record<string, Array<{ "@type": "Thing"; name: string
   "calculadora-seguro-desemprego": [
     { "@type": "Thing", name: "Seguro-desemprego", sameAs: "https://www.wikidata.org/wiki/Q190024" },
     { "@type": "Thing", name: "Consolidação das Leis do Trabalho", sameAs: "https://www.wikidata.org/wiki/Q4886861" },
+  ],
+  "consulta-cbo": [
+    { "@type": "Thing", name: "Ministério do Trabalho e Emprego", sameAs: "https://www.wikidata.org/wiki/Q10330366" },
+    { "@type": "Thing", name: "Carreira profissional", sameAs: "https://www.wikidata.org/wiki/Q28640" },
+    { "@type": "Thing", name: "Mercado de trabalho e emprego", sameAs: "https://www.wikidata.org/wiki/Q650462" },
+  ],
+  "comparador-profissoes": [
+    { "@type": "Thing", name: "Ministério do Trabalho e Emprego", sameAs: "https://www.wikidata.org/wiki/Q10330366" },
+    { "@type": "Thing", name: "Carreira profissional", sameAs: "https://www.wikidata.org/wiki/Q28640" },
+    { "@type": "Thing", name: "Mercado de trabalho e emprego", sameAs: "https://www.wikidata.org/wiki/Q650462" },
   ],
 };
 

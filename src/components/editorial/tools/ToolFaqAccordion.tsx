@@ -147,6 +147,56 @@ const TOOL_FAQS: Record<string, { title: string; items: FaqItem[] }> = {
       },
     ],
   },
+  'consulta-cbo': {
+    title: 'Dúvidas Frequentes sobre a Consulta de Código CBO 2002',
+    items: [
+      {
+        question: 'O que é o código CBO e onde ele aparece na Carteira de Trabalho?',
+        answer:
+          'A CBO (Classificação Brasileira de Ocupações) é a tabela oficial do Ministério do Trabalho e Emprego (MTE) que identifica cada profissão por um código de 6 dígitos (no formato XXXX-XX). Ele aparece no registro de cada contrato na Carteira de Trabalho Digital, no holerite e no eSocial.',
+      },
+      {
+        question: 'Por que o nome do meu cargo não aparece exatamente igual na tabela CBO?',
+        answer:
+          'A CBO agrupa nomes populares e variações regionais sob um título oficial principal. Por isso nossa ferramenta pesquisa também nos mais de 7.700 sinônimos oficiais do MTE — por exemplo, ao digitar "auxiliar de limpeza", o sistema localiza automaticamente o código 5143-20 (Faxineiro).',
+      },
+      {
+        question: 'Preciso colocar o número do código CBO no currículo?',
+        answer:
+          'Na maioria das vagas comuns, não é obrigatório colocar o número da CBO no currículo — mas usar o título oficial do cargo (ou o sinônimo mais próximo do anúncio da vaga) ajuda os sistemas de seleção (como Gupy e Kenoby) a encontrar sua experiência com mais facilidade.',
+      },
+      {
+        question: 'De onde vêm os valores de salário exibidos na consulta?',
+        answer:
+          'Os salários exibidos representam o salário médio e mediano de admissão com carteira assinada (CLT) nos últimos 12 meses fechados, calculados a partir dos microdados oficiais do Novo CAGED (MTE), via Base dos Dados. Os valores podem variar conforme a região, o porte da empresa e convenções coletivas.',
+      },
+    ],
+  },
+  'comparador-profissoes': {
+    title: 'Dúvidas Frequentes sobre o Comparador de Profissões',
+    items: [
+      {
+        question: 'Qual a diferença entre salário mediano e salário médio na comparação?',
+        answer:
+          'O salário mediano é o valor exato do meio: metade das contratações pagou acima dele e metade pagou abaixo. Ele costuma representar melhor a realidade do dia a dia do que a média, que pode ser puxada para cima por poucos salários muito altos.',
+      },
+      {
+        question: 'O que significa a faixa salarial P25 a P75?',
+        answer:
+          'A faixa P25 a P75 concentra os 50% centrais de todas as admissões formais registradas no Novo CAGED nos últimos 12 meses. Ela mostra o piso mais comum de entrada (P25) e o patamar alcançado nas melhores contratações da função (P75).',
+      },
+      {
+        question: 'Como interpretar o saldo de vagas e as contratações 45+?',
+        answer:
+          'O saldo é a diferença entre admissões e desligamentos CLT nos últimos 12 meses: saldo positivo indica expansão de vagas formais. Já o recorte 45+ mostra quantas contratações foram feitas para profissionais com 45 anos ou mais e qual a participação desse público na profissão.',
+      },
+      {
+        question: 'Por que duas profissões parecidas podem ter salários bem diferentes?',
+        answer:
+          'Fatores como exigência de habilitação ou certificações (como CNH D/E ou NRs), jornada, piso sindical da categoria e concentração em estados com maior custo de vida influenciam diretamente o salário de admissão registrado no Novo CAGED.',
+      },
+    ],
+  },
 };
 
 export function getToolFaqItems(toolSlug: string): FaqItem[] {
@@ -158,20 +208,20 @@ export function ToolFaqAccordion({ toolSlug }: { toolSlug: string }) {
   if (!faqData || faqData.items.length === 0) return null;
 
   return (
-    <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 md:p-10 shadow-xs">
-      <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-slate-100">
-        <HelpCircle className="w-5 h-5 text-blue-700" />
+    <section className="border-t border-slate-200 pt-8">
+      <div className="flex items-center gap-2.5 mb-5">
+        <HelpCircle className="w-5 h-5 text-[#0A2540]" aria-hidden="true" />
         <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
           {faqData.title}
         </h2>
       </div>
 
-      <div className="divide-y divide-slate-100">
+      <div className="divide-y divide-slate-200">
         {faqData.items.map((item, index) => (
-          <details key={index} className="group py-3 first:pt-0 last:pb-0" open={index === 0}>
-            <summary className="flex cursor-pointer items-center justify-between text-base sm:text-lg font-semibold text-slate-900 hover:text-blue-900 transition-colors list-none [&::-webkit-details-marker]:hidden">
+          <details key={index} className="group py-4 first:pt-0 last:pb-0" open={index === 0}>
+            <summary className="flex cursor-pointer items-center justify-between rounded-md text-base sm:text-lg font-semibold text-slate-900 hover:text-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] transition-colors list-none [&::-webkit-details-marker]:hidden">
               <span className="pr-4 leading-snug">{item.question}</span>
-              <ChevronDown className="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform duration-200 flex-shrink-0" />
+              <ChevronDown className="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform duration-200 flex-shrink-0" aria-hidden="true" />
             </summary>
             <div className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed pr-6">
               {item.answer}

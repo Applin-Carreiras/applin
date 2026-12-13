@@ -16,6 +16,7 @@ import {
 } from "@/lib/editorial/articleService";
 import { isNoindexSlug } from "@/lib/seo/noindex";
 import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
+import { fetchProfissoesManifest } from "@/lib/editorial/profissoes";
 import { FALLBACK_INDICATORS } from "@/lib/editorial/indicators";
 import { EDITORIAL_SECTIONS, getEditorialSectionPath } from "@/lib/editorial/taxonomy";
 import { listWebStoriesFromDynamo } from "@/lib/db/dynamoWebStories";
@@ -61,6 +62,7 @@ export const SITEMAP_INDEX_PATHS = [
   "/sitemap-noticias.xml",
   "/sitemap-indicadores.xml",
   "/sitemap-ferramentas.xml",
+  "/sitemap-profissoes.xml",
   "/sitemap-institucional.xml",
   "/sitemap-web-stories.xml",
 ] as const;
@@ -375,6 +377,32 @@ export function getToolsSitemapEntries(): MetadataRoute.Sitemap {
 }
 
 /**
+ * Sitemap 3b: Vertical de Profissões (/profissoes e /profissoes/[slug] — MVP 30 CBOs prioritários).
+ */
+export async function getProfissoesSitemapEntries(): Promise<MetadataRoute.Sitemap> {
+  const manifest = await fetchProfissoesManifest();
+  const lastModified = manifest?.gerado_em || STATIC_PAGE_LAST_MODIFIED["/indicadores"];
+
+  const entries: MetadataRoute.Sitemap = [
+    {
+      url: `${SITE_URL}/profissoes`,
+      lastModified,
+    },
+  ];
+
+  if (manifest?.ocupacoes_destaque?.length) {
+    for (const item of manifest.ocupacoes_destaque) {
+      entries.push({
+        url: `${SITE_URL}/profissoes/${item.slug}`,
+        lastModified,
+      });
+    }
+  }
+
+  return entries;
+}
+
+/**
  * Sitemap 4: Páginas institucionais, Home, 6 seções-mãe e autores.
  */
 export async function getInstitutionalSitemapEntries(
@@ -506,17 +534,19 @@ export async function getAllSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     remoteItems = [];
   }
 
-  const [institutional, blog, news, webStories] = await Promise.all([
+  const [institutional, blog, news, webStories, profissoes] = await Promise.all([
     getInstitutionalSitemapEntries(remoteItems),
     getBlogSitemapEntries(remoteItems),
     getNewsSitemapEntries(remoteItems),
     getWebStoriesSitemapEntries(),
+    getProfissoesSitemapEntries(),
   ]);
 
   return [
     ...institutional,
     ...getIndicatorsSitemapEntries(),
     ...getToolsSitemapEntries(),
+    ...profissoes,
     ...blog,
     ...news,
     ...webStories,

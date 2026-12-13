@@ -81,7 +81,10 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
     {
       title: "Aprenda & Explore",
       links: [
+        { label: "Profissões e Salários (CBO)", href: "/profissoes" },
         { label: "Ferramentas Gratuitas", href: "/ferramentas" },
+        { label: "Consulta CBO 2002", href: "/ferramentas/consulta-cbo" },
+        { label: "Comparador de Profissões", href: "/ferramentas/comparador-profissoes" },
         { label: "Guias Recentes", href: "/blog/recentes" },
         { label: "Quem Somos", href: "/quem-somos" },
       ],

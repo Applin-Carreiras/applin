@@ -4,6 +4,7 @@ import {
   GetCommand,
   QueryCommand,
   PutCommand,
+  UpdateCommand,
   DeleteCommand,
   ScanCommand,
   type QueryCommandInput,
@@ -545,6 +546,36 @@ export async function getLeadFromDynamo(
   );
 
   return (res.Item as DynamoLeadRecord) || null;
+}
+
+/**
+ * Marca um lead como descadastrado da newsletter semanal no DynamoDB (idempotente).
+ */
+export async function markLeadUnsubscribedInDynamo(
+  email: string,
+): Promise<{ email: string; unsubscribedAt: string }> {
+  const doc = getDynamoDocClient();
+  const cleanEmail = email.trim().toLowerCase();
+  const unsubscribedAt = new Date().toISOString();
+
+  await doc.send(
+    new UpdateCommand({
+      TableName: DYNAMO_TABLE_NAME,
+      Key: {
+        PK: `LEAD#${cleanEmail}`,
+        SK: "METADATA",
+      },
+      UpdateExpression:
+        "SET emailStatus = :status, unsubscribedAt = :ts, updatedAt = :ts, email = if_not_exists(email, :email)",
+      ExpressionAttributeValues: {
+        ":status": "unsubscribed",
+        ":ts": unsubscribedAt,
+        ":email": cleanEmail,
+      },
+    }),
+  );
+
+  return { email: cleanEmail, unsubscribedAt };
 }
 
 /**

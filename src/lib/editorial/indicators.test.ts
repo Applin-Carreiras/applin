@@ -1,5 +1,12 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
-import { FALLBACK_INDICATORS, fetchWorkerIndicators } from "./indicators";
+import {
+  CAGED_UF_CDN_URL,
+  FALLBACK_INDICATORS,
+  fetchCaged45MaisUf,
+  fetchWorkerIndicators,
+  formatYearMonthPtBr,
+  resolveRegionFromIbgeCode,
+} from "./indicators";
 
 describe("fetchWorkerIndicators", () => {
   afterEach(() => {
@@ -70,5 +77,130 @@ describe("fetchWorkerIndicators", () => {
 
     const result = await fetchWorkerIndicators();
     expect(result).toEqual(FALLBACK_INDICATORS);
+  });
+});
+
+const SAMPLE_CAGED_UF_PAYLOAD = {
+  versao_schema: "1.0.0",
+  estudo_id: "caged_45_mais_uf",
+  titulo_tecnico: "Contratações Formais de Profissionais 45+ por Estado (Novo CAGED)",
+  controle_temporal: {
+    periodo_referencia: "2026-04",
+    coletado_em: "2026-12-10T08:42:00+00:00",
+  },
+  rastreabilidade: {
+    fonte_primaria: "Ministério do Trabalho e Emprego (Novo CAGED)",
+    intermediario: "Base dos Dados + IBGE População",
+    metodologia_curta:
+      "Admissões formais com idade >= 45 anos por UF, normalizadas por 10 mil habitantes (IBGE).",
+    citacao_pronta: "Fonte: Novo CAGED / MTE (referência 2026-04), via Base dos Dados e IBGE.",
+    fontes_links: [
+      {
+        nome: "Base dos Dados — Novo CAGED",
+        url: "https://basedosdados.org/dataset/562b56a3-0b01-4735-a049-eeac5681f056",
+      },
+      {
+        nome: "IBGE — Estimativas de População",
+        url: "https://www.ibge.gov.br/estatisticas/sociais/populacao/9103-estimativas-de-populacao.html",
+      },
+    ],
+  },
+  resumo_nacional: {
+    valor_atual: 382747.0,
+    valor_periodo_anterior: 420879.0,
+    variacao_mensal_pct: -9.1,
+    unidade: "vagas",
+  },
+  gatilhos_noticia_rapida: [
+    {
+      angulo_factual:
+        "São Paulo (SP) liderou proporcionalmente as contratações 45+ em 2026-04 com 28.3 admissões por 10 mil habitantes.",
+    },
+  ],
+  ranking_local: [
+    {
+      posicao: 2,
+      codigo_ibge: "42",
+      nome: "Santa Catarina",
+      uf: "sc",
+      valor: 22767.0,
+      valor_per_capita: 27.39,
+      variacao_anterior_pct: null,
+    },
+    {
+      posicao: 1,
+      codigo_ibge: "35",
+      nome: "São Paulo",
+      uf: "SP",
+      valor: 130589.0,
+      valor_per_capita: 28.28,
+      variacao_anterior_pct: null,
+    },
+    {
+      posicao: 27,
+      codigo_ibge: "21",
+      nome: "Maranhão",
+      uf: "MA",
+      valor: 3009.0,
+      valor_per_capita: 4.28,
+      variacao_anterior_pct: null,
+    },
+  ],
+  serie_historica_recente: [
+    { periodo_referencia: "2026-03", valor: 420879.0 },
+    { periodo_referencia: "2026-04", valor: 382747.0 },
+  ],
+};
+
+describe("fetchCaged45MaisUf", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("parses Gold CDN JSON, sorts ranking by position, and resolves IBGE macro-regions", async () => {
+    const fetchMock = vi.fn().mockImplementation((url: string) => {
+      if (url === CAGED_UF_CDN_URL) {
+        return Promise.resolve(new Response(JSON.stringify(SAMPLE_CAGED_UF_PAYLOAD), { status: 200 }));
+      }
+      return Promise.reject(new Error(`Unexpected URL: ${url}`));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const dataset = await fetchCaged45MaisUf();
+    expect(dataset).not.toBeNull();
+    expect(dataset?.referencePeriod).toBe("2026-04");
+    expect(dataset?.referenceLabel).toBe("04/2026");
+    expect(dataset?.nationalSummary.currentAdmissions).toBe(382747);
+    expect(dataset?.nationalSummary.monthlyDeltaPct).toBe(-9.1);
+    expect(dataset?.ranking.map((item) => item.uf)).toEqual(["SP", "SC", "MA"]);
+    expect(dataset?.ranking[0].region).toBe("Sudeste");
+    expect(dataset?.ranking[1].region).toBe("Sul");
+    expect(dataset?.ranking[2].region).toBe("Nordeste");
+    expect(dataset?.sourceLinks).toHaveLength(2);
+    expect(dataset?.recentHistory.map((p) => p.label)).toEqual(["03/2026", "04/2026"]);
+  });
+
+  it("returns null on HTTP error, network failure, or empty ranking_local", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("Not found", { status: 404 })));
+    expect(await fetchCaged45MaisUf()).toBeNull();
+
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Timeout")));
+    expect(await fetchCaged45MaisUf()).toBeNull();
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response(JSON.stringify({ ranking_local: [] }), { status: 200 }))
+    );
+    expect(await fetchCaged45MaisUf()).toBeNull();
+  });
+
+  it("maps IBGE first digit to all 5 macro-regions and formats YYYY-MM labels", () => {
+    expect(resolveRegionFromIbgeCode("13")).toBe("Norte");
+    expect(resolveRegionFromIbgeCode("29")).toBe("Nordeste");
+    expect(resolveRegionFromIbgeCode("35")).toBe("Sudeste");
+    expect(resolveRegionFromIbgeCode("41")).toBe("Sul");
+    expect(resolveRegionFromIbgeCode("53")).toBe("Centro-Oeste");
+    expect(formatYearMonthPtBr("2026-04")).toBe("04/2026");
+    expect(formatYearMonthPtBr("2026-Q3")).toBe("2026-Q3");
   });
 });

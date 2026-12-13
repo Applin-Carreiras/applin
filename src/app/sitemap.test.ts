@@ -438,6 +438,7 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     expect(xml).toContain("https://applin.com.br/sitemap-noticias.xml");
     expect(xml).toContain("https://applin.com.br/sitemap-indicadores.xml");
     expect(xml).toContain("https://applin.com.br/sitemap-ferramentas.xml");
+    expect(xml).toContain("https://applin.com.br/sitemap-profissoes.xml");
     expect(xml).toContain("https://applin.com.br/sitemap-institucional.xml");
     expect(xml).toContain("https://applin.com.br/sitemap-web-stories.xml");
   });

@@ -315,7 +315,7 @@ describe("BlogBlockRenderer", () => {
     expect(html).toContain("Figura 1: Fluxo de triagem algorítmica de currículos.");
   });
 
-  it("inserts the ad before the first heading at or beyond 60% of the article", () => {
+  it("inserts the ad before the first heading at or beyond 35% of the article", () => {
     const blocks: EditorialBlock[] = [
       { type: "heading", level: 2, text: "H2 #1", id: "h2-1" },
       { type: "paragraph", content: "Parágrafo 1" },
@@ -331,7 +331,25 @@ describe("BlogBlockRenderer", () => {
       { type: "paragraph", content: "Parágrafo 8" },
     ];
 
-    expect(findAdInsertionIndex(blocks)).toBe(9);
+    expect(findAdInsertionIndex(blocks)).toBe(6);
+  });
+
+  it("enforces at least 3 blocks after the top ad and avoids colliding with the video slot", () => {
+    const blocks: EditorialBlock[] = [
+      { type: "heading", level: 2, text: "H2 #1", id: "h2-1" },
+      { type: "paragraph", content: "Parágrafo 1" },
+      { type: "paragraph", content: "Parágrafo 2" },
+      { type: "heading", level: 2, text: "H2 #2", id: "h2-2" },
+      { type: "paragraph", content: "Parágrafo 3" },
+      { type: "paragraph", content: "Parágrafo 4" },
+      { type: "heading", level: 2, text: "H2 #3", id: "h2-3" },
+      { type: "paragraph", content: "Parágrafo 5" },
+    ];
+
+    // 8 * 0.35 = 2.8 -> clamped to minIndex = 3 (H2 #2)
+    expect(findAdInsertionIndex(blocks)).toBe(3);
+    // When video occupies index 3 (H2 #2), ad shifts to the next H2 (index 6)
+    expect(findAdInsertionIndex(blocks, { avoidIndex: 3 })).toBe(6);
   });
 
   it("renders the article ad between the expected sections", () => {
@@ -355,8 +373,8 @@ describe("BlogBlockRenderer", () => {
     );
 
     const adPosition = html.indexOf('id="ad-test"');
-    expect(adPosition).toBeGreaterThan(html.indexOf('id="h2-3"'));
-    expect(adPosition).toBeLessThan(html.indexOf('id="h2-4"'));
+    expect(adPosition).toBeGreaterThan(html.indexOf('id="h2-2"'));
+    expect(adPosition).toBeLessThan(html.indexOf('id="h2-3"'));
   });
 
   it("calculates video insertion index right after the first H2 section (before the second H2)", () => {

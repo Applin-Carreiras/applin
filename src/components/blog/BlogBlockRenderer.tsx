@@ -227,6 +227,7 @@ export interface BlogBlockRendererProps {
   article?: Pick<BlogPost, "slug" | "title" | "heroAnswer" | "keyTakeaways" | "faq">;
   videoSlot?: ReactNode;
   adSlot?: ReactNode;
+  contextualProfissaoSlot?: ReactNode;
   contextualArticleSlot?: ReactNode;
   contextualToolSlot?: ReactNode;
 }
@@ -277,29 +278,45 @@ export function findVideoInsertionIndex(blocks: EditorialBlock[]): number {
   return fallbackIndex;
 }
 
+const AD_INSERTION_TARGET_RATIO = 0.35;
+const MIN_BLOCKS_BEFORE_IN_ARTICLE_AD = 3;
+
 /**
- * Prioriza o primeiro H2 a partir de 60% do artigo para inserir o anúncio.
+ * Prioriza o primeiro H2 a partir de 35% do artigo (com mínimo de 3 blocos de leitura
+ * após o anúncio de topo) para maximizar viewability Mobile dentro do scroll depth real,
+ * evitando colisão direta com o player de vídeo.
  */
-export function findAdInsertionIndex(blocks: EditorialBlock[]): number {
+export function findAdInsertionIndex(
+  blocks: EditorialBlock[],
+  options?: { avoidIndex?: number },
+): number {
   if (!blocks || blocks.length < 6) return -1;
 
-  const target60Index = Math.floor(blocks.length * 0.6);
+  const avoidIndex = options?.avoidIndex ?? -1;
+  const minIndex = Math.max(
+    MIN_BLOCKS_BEFORE_IN_ARTICLE_AD,
+    Math.floor(blocks.length * AD_INSERTION_TARGET_RATIO),
+  );
 
-  for (let i = target60Index; i < blocks.length; i++) {
+  for (let i = minIndex; i < blocks.length; i++) {
     const block = blocks[i];
-    if (block && block.type === "heading" && block.level === 2) {
+    if (block && block.type === "heading" && block.level === 2 && i !== avoidIndex) {
       return i;
     }
   }
 
-  for (let i = 2; i < target60Index; i++) {
+  for (let i = MIN_BLOCKS_BEFORE_IN_ARTICLE_AD; i < minIndex; i++) {
     const block = blocks[i];
-    if (block && block.type === "heading" && block.level === 2) {
+    if (block && block.type === "heading" && block.level === 2 && i !== avoidIndex) {
       return i;
     }
   }
 
-  return target60Index;
+  if (minIndex === avoidIndex) {
+    return Math.min(blocks.length - 1, minIndex + 2);
+  }
+
+  return minIndex;
 }
 
 type BlockPresentation = Pick<BlogExampleBoxProps, "model" | "headingId" | "articleSlug" | "resource"> & {
@@ -728,11 +745,13 @@ export default function BlogBlockRenderer({
   article,
   videoSlot,
   adSlot,
+  contextualProfissaoSlot,
   contextualArticleSlot,
   contextualToolSlot,
 }: BlogBlockRendererProps) {
   const videoIndex = videoSlot ? findVideoInsertionIndex(blocks) : -1;
-  const adIndex = adSlot ? findAdInsertionIndex(blocks) : -1;
+  const adIndex = adSlot ? findAdInsertionIndex(blocks, { avoidIndex: videoIndex }) : -1;
+  const contextualProfissaoIndex = contextualProfissaoSlot ? findNthH2InsertionIndex(blocks, 1) : -1;
   const contextualArticleIndex = contextualArticleSlot ? findNthH2InsertionIndex(blocks, 2) : -1;
   const contextualToolIndex = contextualToolSlot ? findNthH2InsertionIndex(blocks, 4) : -1;
   const { presentations, generatorLocations } = inspectCopyBlocks(blocks, article);
@@ -820,10 +839,11 @@ export default function BlogBlockRenderer({
         const generator = generatorByIndex.get(idx);
         const isVideo = idx === videoIndex && videoSlot;
         const isAd = idx === adIndex && adSlot;
+        const isContextualProfissao = idx === contextualProfissaoIndex && contextualProfissaoSlot;
         const isContextualArticle = idx === contextualArticleIndex && contextualArticleSlot;
         const isContextualTool = idx === contextualToolIndex && contextualToolSlot;
 
-        if (isVideo || isAd || isContextualArticle || isContextualTool || generator) {
+        if (isVideo || isAd || isContextualProfissao || isContextualArticle || isContextualTool || generator) {
           return (
             <Fragment key={`block-group-${idx}`}>
               {isVideo && (
@@ -834,6 +854,11 @@ export default function BlogBlockRenderer({
               {isAd && (
                 <div key="injected-in-article-ad" className="my-10 not-prose">
                   {adSlot}
+                </div>
+              )}
+              {isContextualProfissao && (
+                <div key="injected-contextual-profissao" className="not-prose">
+                  {contextualProfissaoSlot}
                 </div>
               )}
               {isContextualArticle && (
