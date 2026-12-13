@@ -178,6 +178,27 @@ export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
     iconName: "FileText",
     isNew: true,
   },
+  {
+    slug: "consulta-cbo",
+    name: "Consulta de Código CBO 2002 Grátis",
+    seoTitle: "Consulta CBO 2002 Grátis: Busque por Cargo, Sinônimo ou Código | Applin",
+    shortDescription:
+      "Encontre o código oficial da CBO 2002 pelo nome do cargo, sinônimo popular ou número, com média salarial de admissão do Novo CAGED.",
+    fullDescription:
+      "Pesquise entre mais de 2.700 ocupações ativas e 7.700 sinônimos oficiais da Classificação Brasileira de Ocupações (CBO 2002 / MTE), copie o código em 1 clique e confira o salário de admissão nos últimos 12 meses.",
+    category: "carreira-planejamento",
+    categoryLabel: "Carreira & Planejamento",
+    targetArticleSlug: "curriculo-para-servicos-gerais",
+    status: "active",
+    hostingMode: "native",
+    features: [
+      "Busca instantânea por cargo, sinônimo popular ou código CBO",
+      "Cópia do código oficial (XXXX-XX) em 1 clique no celular",
+      "Dados oficiais da CBO 2002 e Novo CAGED 12 meses (MTE)",
+    ],
+    iconName: "Search",
+    isNew: true,
+  },
 ];
 
 export function getEditorialTools(): readonly EditorialTool[] {
@@ -342,6 +363,26 @@ export const TOOL_NEXT_STEPS: Readonly<Record<string, ToolNextStepsConfig>> = {
       label: "Veja como abrir MEI de graça no Gov.br (7 passos seguros) →",
       href: "/blog/como-abrir-mei-gratuito-gov-br-passo-a-passo",
     },
+  },
+  "consulta-cbo": {
+    heading: "Próximos passos com o seu código CBO",
+    primary: {
+      label: "Montar currículo grátis com este cargo (PDF e Word)",
+      description: "Use o título oficial da CBO no seu currículo em 1 coluna compatível com Gupy e sistemas ATS.",
+      href: "/ferramentas/gerador-curriculo-ats",
+      badge: "Ferramenta grátis",
+    },
+    secondary: {
+      label: "Ver contratações 45+ por estado no Novo CAGED",
+      description: "Confira o painel oficial do Novo CAGED com ranking de admissões formais nas 27 UFs.",
+      href: "/indicadores/caged",
+      badge: "Guia 2027",
+    },
+    recommendationsHeading: "Cursos gratuitos e qualificação oficial para valorizar sua ocupação",
+    recommendations: [
+      getCareerRecommendationById("ead-mec-gratuitos"),
+      getCareerRecommendationById("ead-senac-servicos"),
+    ],
   },
 };
 

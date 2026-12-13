@@ -12,7 +12,9 @@ import SalarioLiquidoCalculator from "@/components/editorial/tools/SalarioLiquid
 import WhatsAppMessageGenerator from "@/components/editorial/tools/WhatsAppMessageGenerator";
 import ObjetivoCurriculoGenerator from "@/components/editorial/tools/ObjetivoCurriculoGenerator";
 import CurriculoAtsGenerator from "@/components/editorial/tools/curriculo-ats/CurriculoAtsGenerator";
+import ConsultaCboTool from "@/components/editorial/tools/ConsultaCboTool";
 import ToolFaqAccordion from "@/components/editorial/tools/ToolFaqAccordion";
+import { fetchProfissoesManifest } from "@/lib/editorial/profissoes";
 import {
   RescisaoIllustration,
   SeguroDesempregoIllustration,
@@ -20,6 +22,7 @@ import {
   WhatsAppIllustration,
   ObjetivoIllustration,
   CurriculoAtsIllustration,
+  ConsultaCboIllustration,
 } from "@/components/editorial/tools/ToolIllustrations";
 
 export const revalidate = 3600;
@@ -81,6 +84,8 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
   }
 
   const otherTools = EDITORIAL_TOOLS.filter((t) => t.slug !== tool.slug);
+  const profissoesManifest =
+    tool.slug === "consulta-cbo" ? await fetchProfissoesManifest() : null;
 
   const renderIllustration = (toolSlug: string) => {
     if (toolSlug.includes("seguro-desemprego")) return <SeguroDesempregoIllustration className="w-full h-32" />;
@@ -88,6 +93,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
     if (toolSlug.includes("rescisao")) return <RescisaoIllustration className="w-full h-32" />;
     if (toolSlug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-32" />;
     if (toolSlug.includes("curriculo-ats")) return <CurriculoAtsIllustration className="w-full h-32" />;
+    if (toolSlug.includes("consulta-cbo")) return <ConsultaCboIllustration className="w-full h-32" />;
     if (toolSlug.includes("objetivo")) return <ObjetivoIllustration className="w-full h-32" />;
     return <RescisaoIllustration className="w-full h-32" />;
   };
@@ -131,6 +137,14 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
         pill: "bg-blue-100 text-blue-900 border-blue-200",
         action: "Criar currículo",
         actionColor: "text-[#0A2540] group-hover:text-blue-900",
+      };
+    }
+    if (toolSlug.includes("consulta-cbo")) {
+      return {
+        label: "CBO / OCUPAÇÕES",
+        pill: "bg-indigo-100 text-indigo-900 border-indigo-200",
+        action: "Consultar CBO",
+        actionColor: "text-indigo-800 group-hover:text-indigo-950",
       };
     }
     return {
@@ -191,6 +205,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
           {tool.slug === "gerador-mensagem-whatsapp" && <WhatsAppMessageGenerator />}
           {tool.slug === "gerador-objetivo-curriculo" && <ObjetivoCurriculoGenerator />}
           {tool.slug === "gerador-curriculo-ats" && <CurriculoAtsGenerator />}
+          {tool.slug === "consulta-cbo" && <ConsultaCboTool initialManifest={profissoesManifest} />}
         </section>
 
         {/* Bloco de Anúncio 2: Pós-ferramenta (entre o resultado e o FAQ) */}

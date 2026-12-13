@@ -369,3 +369,33 @@ export function CurriculoAtsIllustration({ className = "w-full h-36" }: Illustra
     </div>
   );
 }
+
+export function ConsultaCboIllustration({ className = "w-full h-36" }: IllustrationProps) {
+  return (
+    <div className={`flex items-center justify-center bg-[#EEF2FF] rounded-t-xl overflow-hidden relative ${className}`}>
+      <div className="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-indigo-100/70 pointer-events-none" />
+      <div className="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-slate-200/50 pointer-events-none" />
+
+      <svg
+        viewBox="0 0 160 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-28 w-auto relative z-10 drop-shadow-sm select-none"
+        aria-hidden="true"
+      >
+        <rect x="24" y="20" width="90" height="78" rx="8" fill="#FFFFFF" stroke="#A5B4FC" strokeWidth="2.5" />
+        <rect x="24" y="20" width="90" height="20" rx="8" fill="#0A2540" />
+        <rect x="24" y="32" width="90" height="8" fill="#0A2540" />
+        <text x="69" y="33" fill="#FFFFFF" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">
+          CBO 5143-20
+        </text>
+        <rect x="34" y="50" width="52" height="7" rx="3" fill="#CBD5E1" />
+        <rect x="34" y="63" width="68" height="6" rx="3" fill="#E2E8F0" />
+        <rect x="34" y="75" width="44" height="12" rx="4" fill="#EEF2FF" stroke="#818CF8" strokeWidth="1.5" />
+        <circle cx="114" cy="74" r="18" fill="#FFFFFF" stroke="#0A2540" strokeWidth="3.5" />
+        <circle cx="114" cy="74" r="10" fill="#EEF2FF" />
+        <path d="M127 87L139 99" stroke="#BA2221" strokeWidth="5" strokeLinecap="round" />
+      </svg>
+    </div>
+  );
+}

@@ -22,8 +22,9 @@ describe("Dynamic Tool Page (/ferramentas/[slug])", () => {
   it("generateStaticParams pre-renders all registered tools", async () => {
     const params = await generateStaticParams();
     expect(params.length).toBe(EDITORIAL_TOOLS.length);
-    expect(params.length).toBe(6);
+    expect(params.length).toBe(7);
     expect(params.map((p) => p.slug)).toEqual(EDITORIAL_TOOLS.map((t) => t.slug));
+    expect(params.map((p) => p.slug)).toContain("consulta-cbo");
   });
 
   it("generates correct metadata and canonical for a valid tool", async () => {
@@ -48,5 +49,13 @@ describe("Dynamic Tool Page (/ferramentas/[slug])", () => {
       params: Promise.resolve({ slug: "calculadora-salario-liquido-clt" }),
     });
     expect(page).toBeDefined();
+  });
+
+  it("generates canonical metadata for consulta-cbo", async () => {
+    const meta = await generateToolMetadata({
+      params: Promise.resolve({ slug: "consulta-cbo" }),
+    });
+    expect(meta.title).toContain("Consulta CBO 2002");
+    expect(meta.alternates?.canonical).toBe("https://applin.com.br/ferramentas/consulta-cbo");
   });
 });

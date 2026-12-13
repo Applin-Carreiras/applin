@@ -97,6 +97,8 @@ function resolveContextualTool(currentPost: BlogPost): EditorialTool | null {
 
   if (/(seguro-desemprego|seguro desemprego)/.test(haystack)) {
     targetSlug = "calculadora-seguro-desemprego";
+  } else if (/(cbo|codigo-cbo|classificacao-brasileira|familia-ocupacional)/.test(haystack)) {
+    targetSlug = "consulta-cbo";
   } else if (/(salario|liquido|inss|irrf|holerite|contracheque|desconto|13|pis|pasep)/.test(haystack)) {
     targetSlug = "calculadora-salario-liquido-clt";
   } else if (/(rescisao|demissao|aviso-previo|fgts|clt|trabalhista)/.test(haystack)) {

@@ -147,6 +147,31 @@ const TOOL_FAQS: Record<string, { title: string; items: FaqItem[] }> = {
       },
     ],
   },
+  'consulta-cbo': {
+    title: 'Dúvidas Frequentes sobre a Consulta de Código CBO 2002',
+    items: [
+      {
+        question: 'O que é o código CBO e onde ele aparece na Carteira de Trabalho?',
+        answer:
+          'A CBO (Classificação Brasileira de Ocupações) é a tabela oficial do Ministério do Trabalho e Emprego (MTE) que identifica cada profissão por um código de 6 dígitos (no formato XXXX-XX). Ele aparece no registro de cada contrato na Carteira de Trabalho Digital, no holerite e no eSocial.',
+      },
+      {
+        question: 'Por que o nome do meu cargo não aparece exatamente igual na tabela CBO?',
+        answer:
+          'A CBO agrupa nomes populares e variações regionais sob um título oficial principal. Por isso nossa ferramenta pesquisa também nos mais de 7.700 sinônimos oficiais do MTE — por exemplo, ao digitar "auxiliar de limpeza", o sistema localiza automaticamente o código 5143-20 (Faxineiro).',
+      },
+      {
+        question: 'Preciso colocar o número do código CBO no currículo?',
+        answer:
+          'Na maioria das vagas comuns, não é obrigatório colocar o número da CBO no currículo — mas usar o título oficial do cargo (ou o sinônimo mais próximo do anúncio da vaga) ajuda os sistemas de seleção (como Gupy e Kenoby) a encontrar sua experiência com mais facilidade.',
+      },
+      {
+        question: 'De onde vêm os valores de salário exibidos na consulta?',
+        answer:
+          'Os salários exibidos representam o salário médio e mediano de admissão com carteira assinada (CLT) nos últimos 12 meses fechados, calculados a partir dos microdados oficiais do Novo CAGED (MTE), via Base dos Dados. Os valores podem variar conforme a região, o porte da empresa e convenções coletivas.',
+      },
+    ],
+  },
 };
 
 export function getToolFaqItems(toolSlug: string): FaqItem[] {
