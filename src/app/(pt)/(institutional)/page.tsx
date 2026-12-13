@@ -18,6 +18,10 @@ import {
   type ApplinLePodcastEpisode,
 } from "@/lib/editorial/applinLePodcasts";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
+import {
+  fetchProfissoesManifest,
+  type ProfissaoDestaque,
+} from "@/lib/editorial/profissoes";
 
 export const revalidate = 86400;
 
@@ -66,22 +70,36 @@ export default async function HomePage() {
   let videos: readonly EditorialVideoItem[] = getFallbackEditorialVideos();
   let podcasts: readonly ApplinLePodcastEpisode[] = getAllApplinLePodcasts();
   let webStories: readonly WebStoryRecord[] = [];
+  let profissoesDestaque: readonly ProfissaoDestaque[] = [];
+  let totalOcupacoesAtivas: number | undefined;
   try {
-    const [postsResult, mostReadResult, indicatorsResult, videosResult, podcastsResult, webStoriesResult] =
-      await Promise.all([
-        fetchLiveEditorialPosts(),
-        fetchMostReadSlugs(),
-        fetchWorkerIndicators(),
-        fetchLiveEditorialVideos(),
-        getLiveApplinLePodcasts(),
-        fetchPublishedWebStories(5),
-      ]);
+    const [
+      postsResult,
+      mostReadResult,
+      indicatorsResult,
+      videosResult,
+      podcastsResult,
+      webStoriesResult,
+      profissoesManifest,
+    ] = await Promise.all([
+      fetchLiveEditorialPosts(),
+      fetchMostReadSlugs(),
+      fetchWorkerIndicators(),
+      fetchLiveEditorialVideos(),
+      getLiveApplinLePodcasts(),
+      fetchPublishedWebStories(5),
+      fetchProfissoesManifest().catch(() => null),
+    ]);
     livePosts = postsResult as readonly BlogRegistryPost[];
     mostReadSlugs = mostReadResult;
     indicators = indicatorsResult;
     videos = videosResult;
     podcasts = podcastsResult.length > 0 ? podcastsResult : getAllApplinLePodcasts();
     webStories = webStoriesResult;
+    if (profissoesManifest?.ocupacoes_destaque?.length) {
+      profissoesDestaque = profissoesManifest.ocupacoes_destaque.slice(0, 8);
+      totalOcupacoesAtivas = profissoesManifest.totais.ocupacoes_ativas;
+    }
   } catch {
     livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
   }
@@ -100,6 +118,8 @@ export default async function HomePage() {
         videos={videos}
         podcasts={podcasts}
         webStories={webStories}
+        profissoesDestaque={profissoesDestaque}
+        totalOcupacoesAtivas={totalOcupacoesAtivas}
       />
     </>
   );

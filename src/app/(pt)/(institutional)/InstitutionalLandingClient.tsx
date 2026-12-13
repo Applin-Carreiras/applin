@@ -7,7 +7,9 @@ import HomeEditorialHero from "@/components/editorial/HomeEditorialHero";
 import HomeIndicatorsPanel from "@/components/editorial/HomeIndicatorsPanel";
 import HomeEmAltaPodcastBand from "@/components/editorial/HomeEmAltaPodcastBand";
 import HomeToolsStrip from "@/components/editorial/tools/HomeToolsStrip";
+import HomeProfissoesStrip from "@/components/editorial/profissoes/HomeProfissoesStrip";
 import EditorialSpotlightBand from "@/components/editorial/EditorialSpotlightBand";
+import type { ProfissaoDestaque } from "@/lib/editorial/profissoes";
 import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
 import { FALLBACK_INDICATORS, type WorkerIndicator } from "@/lib/editorial/indicators";
 import { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
@@ -51,6 +53,8 @@ interface InstitutionalLandingClientProps {
   videos?: readonly EditorialVideoItem[];
   podcasts?: readonly ApplinLePodcastEpisode[];
   webStories?: readonly WebStoryRecord[];
+  profissoesDestaque?: readonly ProfissaoDestaque[];
+  totalOcupacoesAtivas?: number;
   searchParams?: { categoria?: string; pagina?: string; ordem?: string };
 }
 
@@ -61,6 +65,8 @@ export default function InstitutionalLandingClient({
   videos,
   podcasts,
   webStories = [],
+  profissoesDestaque = [],
+  totalOcupacoesAtivas,
   searchParams,
 }: InstitutionalLandingClientProps = {}) {
   const editorialVideos = videos ?? getFallbackEditorialVideos();
@@ -181,6 +187,12 @@ export default function InstitutionalLandingClient({
 
         {/* 4. FAIXA DEDICADA DE FERRAMENTAS GRATUITAS */}
         <HomeToolsStrip />
+
+        {/* 5. GUIA DE PROFISSÕES E SALÁRIOS (CBO — 1 CLIQUE DA HOME) */}
+        <HomeProfissoesStrip
+          items={profissoesDestaque}
+          totalOcupacoesAtivas={totalOcupacoesAtivas}
+        />
       </div>
 
       {/* 5. FAIXA CORINGA FULL-BLEED COM FUNDO SUAVE (ESTILO GLOBAL DO INFOMONEY) */}

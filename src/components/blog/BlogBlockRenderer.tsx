@@ -227,6 +227,7 @@ export interface BlogBlockRendererProps {
   article?: Pick<BlogPost, "slug" | "title" | "heroAnswer" | "keyTakeaways" | "faq">;
   videoSlot?: ReactNode;
   adSlot?: ReactNode;
+  contextualProfissaoSlot?: ReactNode;
   contextualArticleSlot?: ReactNode;
   contextualToolSlot?: ReactNode;
 }
@@ -744,11 +745,13 @@ export default function BlogBlockRenderer({
   article,
   videoSlot,
   adSlot,
+  contextualProfissaoSlot,
   contextualArticleSlot,
   contextualToolSlot,
 }: BlogBlockRendererProps) {
   const videoIndex = videoSlot ? findVideoInsertionIndex(blocks) : -1;
   const adIndex = adSlot ? findAdInsertionIndex(blocks, { avoidIndex: videoIndex }) : -1;
+  const contextualProfissaoIndex = contextualProfissaoSlot ? findNthH2InsertionIndex(blocks, 1) : -1;
   const contextualArticleIndex = contextualArticleSlot ? findNthH2InsertionIndex(blocks, 2) : -1;
   const contextualToolIndex = contextualToolSlot ? findNthH2InsertionIndex(blocks, 4) : -1;
   const { presentations, generatorLocations } = inspectCopyBlocks(blocks, article);
@@ -836,10 +839,11 @@ export default function BlogBlockRenderer({
         const generator = generatorByIndex.get(idx);
         const isVideo = idx === videoIndex && videoSlot;
         const isAd = idx === adIndex && adSlot;
+        const isContextualProfissao = idx === contextualProfissaoIndex && contextualProfissaoSlot;
         const isContextualArticle = idx === contextualArticleIndex && contextualArticleSlot;
         const isContextualTool = idx === contextualToolIndex && contextualToolSlot;
 
-        if (isVideo || isAd || isContextualArticle || isContextualTool || generator) {
+        if (isVideo || isAd || isContextualProfissao || isContextualArticle || isContextualTool || generator) {
           return (
             <Fragment key={`block-group-${idx}`}>
               {isVideo && (
@@ -850,6 +854,11 @@ export default function BlogBlockRenderer({
               {isAd && (
                 <div key="injected-in-article-ad" className="my-10 not-prose">
                   {adSlot}
+                </div>
+              )}
+              {isContextualProfissao && (
+                <div key="injected-contextual-profissao" className="not-prose">
+                  {contextualProfissaoSlot}
                 </div>
               )}
               {isContextualArticle && (

@@ -2,23 +2,37 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
 import {
+  SeguroDesempregoIllustration,
   RescisaoIllustration,
   SalarioLiquidoIllustration,
   WhatsAppIllustration,
   ObjetivoIllustration,
   CurriculoAtsIllustration,
+  ConsultaCboIllustration,
+  ComparadorProfissoesIllustration,
 } from "./ToolIllustrations";
 
 function renderIllustration(toolSlug: string) {
+  if (toolSlug.includes("seguro-desemprego")) return <SeguroDesempregoIllustration className="w-full h-32" />;
   if (toolSlug.includes("salario-liquido")) return <SalarioLiquidoIllustration className="w-full h-32" />;
   if (toolSlug.includes("rescisao")) return <RescisaoIllustration className="w-full h-32" />;
   if (toolSlug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-32" />;
   if (toolSlug.includes("curriculo-ats")) return <CurriculoAtsIllustration className="w-full h-32" />;
+  if (toolSlug.includes("consulta-cbo")) return <ConsultaCboIllustration className="w-full h-32" />;
+  if (toolSlug.includes("comparador-profissoes")) return <ComparadorProfissoesIllustration className="w-full h-32" />;
   if (toolSlug.includes("objetivo")) return <ObjetivoIllustration className="w-full h-32" />;
   return <RescisaoIllustration className="w-full h-32" />;
 }
 
 function getCategoryTheme(toolSlug: string) {
+  if (toolSlug.includes("seguro-desemprego")) {
+    return {
+      label: "BENEFÍCIO CLT",
+      pill: "bg-sky-100 text-sky-900 border-sky-200",
+      action: "Simular parcelas",
+      actionColor: "text-blue-700 group-hover:text-blue-800",
+    };
+  }
   if (toolSlug.includes("salario-liquido")) {
     return {
       label: "FINANÇAS",
@@ -49,6 +63,22 @@ function getCategoryTheme(toolSlug: string) {
       pill: "bg-blue-100 text-blue-900 border-blue-200",
       action: "Criar currículo",
       actionColor: "text-[#0A2540] group-hover:text-blue-900",
+    };
+  }
+  if (toolSlug.includes("consulta-cbo")) {
+    return {
+      label: "PROFISSÕES & CBO",
+      pill: "bg-slate-100 text-slate-800 border-slate-200",
+      action: "Consultar CBO",
+      actionColor: "text-[#0A2540] group-hover:text-[#BA2221]",
+    };
+  }
+  if (toolSlug.includes("comparador-profissoes")) {
+    return {
+      label: "CARREIRA & DADOS",
+      pill: "bg-slate-100 text-slate-800 border-slate-200",
+      action: "Comparar cargos",
+      actionColor: "text-[#0A2540] group-hover:text-[#BA2221]",
     };
   }
   return {

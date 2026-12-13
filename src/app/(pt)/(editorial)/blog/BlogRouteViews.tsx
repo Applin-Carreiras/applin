@@ -14,6 +14,9 @@ import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo
 import { resolveArticleBySlug, fetchMostReadSlugs, fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { fetchPublishedWebStories, findWebStoryForPost } from "@/lib/editorial/webStoriesService";
 import { fetchLiveEditorialVideos, findRelatedShortsForArticle } from "@/lib/editorial/videos";
+import { fetchProfissoesManifest } from "@/lib/editorial/profissoes";
+import { resolveRelatedProfissaoForPost } from "@/lib/editorial/profissoesMatching";
+import ArticleRelatedProfissaoCallout from "@/components/editorial/profissoes/ArticleRelatedProfissaoCallout";
 import { fetchApprovedArticleComments } from "@/lib/db/dynamo";
 import { isCommentsFeatureEnabled } from "@/lib/features";
 import type { BlogLocale, BlogPostSlug } from "@/lib/seo/blog";
@@ -113,13 +116,22 @@ export async function BlogArticleRoute({
   const commentsPromise = isCommentsFeatureEnabled()
     ? fetchApprovedArticleComments(slug)
     : Promise.resolve(undefined);
-  const [resolved, mostReadSlugs, approvedComments, livePosts, webStories, editorialVideos] = await Promise.all([
+  const [
+    resolved,
+    mostReadSlugs,
+    approvedComments,
+    livePosts,
+    webStories,
+    editorialVideos,
+    profissoesManifest,
+  ] = await Promise.all([
     resolveArticleBySlug(locale, slug),
     fetchMostReadSlugs(),
     commentsPromise,
     fetchLiveEditorialPosts().catch(() => undefined),
     fetchPublishedWebStories(48),
     fetchLiveEditorialVideos().catch(() => []),
+    fetchProfissoesManifest().catch(() => null),
   ]);
 
   if (!resolved || resolved.post.status !== "published") {
@@ -153,6 +165,10 @@ export async function BlogArticleRoute({
   const relatedShorts = isNewsPost
     ? []
     : findRelatedShortsForArticle(editorialVideos, { ...resolved.post, slug }, 4);
+  const relatedProfissao = resolveRelatedProfissaoForPost(
+    { slug, title: resolved.post.title, tags: resolved.post.tags },
+    profissoesManifest?.ocupacoes_destaque ?? [],
+  );
 
   const Content = () => (
     <BlogBlockRenderer
@@ -168,6 +184,11 @@ export async function BlogArticleRoute({
         ) : undefined
       }
       adSlot={<AdSenseInArticle />}
+      contextualProfissaoSlot={
+        relatedProfissao ? (
+          <ArticleRelatedProfissaoCallout profissao={relatedProfissao} />
+        ) : undefined
+      }
       contextualArticleSlot={
         contextualLinks.article ? (
           <ContextualArticleCallout variant="article" post={contextualLinks.article} />

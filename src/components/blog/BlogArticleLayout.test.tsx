@@ -266,22 +266,21 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).not.toContain('type="email"');
   });
 
-  it("renders a single final CTA to Gerador de Currículo Grátis before RelatedBlogPosts", () => {
+  it("renders a single compact final CTA to Gerador de Currículo Grátis before RelatedBlogPosts", () => {
     const html = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
 
     expect(html).toContain('aria-label="Gerador de Currículo Grátis"');
     expect(html).toContain('href="/ferramentas/gerador-curriculo-ats"');
-    expect(html).toContain("Criar currículo grátis agora");
+    expect(html).toContain("Criar currículo grátis");
   });
 
-  it("renders contextual career/MEI recommendations at the end of guides but not news", () => {
+  it("does not render external career/course recommendations block at the end of guides or news", () => {
     const guideHtml = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
-    expect(guideHtml).toContain('data-testid="career-recommendations-card"');
-    expect(guideHtml).toContain("O Applin não realiza venda ou intermediação de cursos.");
+    expect(guideHtml).not.toContain('data-testid="career-recommendations-card"');
 
     const newsPost = {
       ...basePost,
