@@ -159,13 +159,19 @@ export function buildProfissaoEditorialSections(
   }
 
   // Seção 4 — Como destacar no currículo ATS
-  const keywordsCurriculo = [
-    titulo,
-    ...sinonimos.slice(0, 2).map((s) => formatPortugueseJobTitle(s)),
-  ].join(", ");
+  const tituloNorm = titulo.toLowerCase();
+  const sinonimosDistintos = sinonimos
+    .map((s) => formatPortugueseJobTitle(s))
+    .filter((s) => s.toLowerCase() !== tituloNorm)
+    .slice(0, 2);
+
+  const trechoSinonimos =
+    sinonimosDistintos.length > 0
+      ? ` (ou o sinônimo usado no anúncio da vaga, como ${sinonimosDistintos.join(" ou ")})`
+      : "";
 
   const sec4Paragraphs: string[] = [
-    `Para aumentar suas chances de passar na triagem automática de portais como Gupy, Kenoby e Sólides, coloque o título oficial "${titulo}" (ou o sinônimo usado no anúncio da vaga, como ${keywordsCurriculo}) logo no objetivo profissional e no cabeçalho das experiências anteriores.`,
+    `Para aumentar suas chances de passar na triagem automática de portais como Gupy, Kenoby e Sólides, coloque o título oficial "${titulo}"${trechoSinonimos} logo no objetivo profissional e no cabeçalho das experiências anteriores.`,
     `Prefira um currículo limpo de 1 coluna em PDF ou Word, sem gráficos ou caixas de texto complexas, listando resultados práticos ligados às atividades oficiais da CBO ${cbo_formatado} — como pontualidade, cumprimento de normas de segurança, organização de rotinas e domínio de ferramentas da função.`,
   ];
   if (override?.resumeTipExtra) sec4Paragraphs.push(override.resumeTipExtra);
@@ -177,6 +183,45 @@ export function buildProfissaoEditorialSections(
   });
 
   return sections;
+}
+
+/**
+ * Gera um `<title>` estratégico de alto CTR (≤ 60 caracteres) com palavra-chave
+ * e código CBO preservados à esquerda, evitando truncamento na SERP do Google.
+ */
+export function buildProfissaoSeoTitle(
+  tituloNatural: string,
+  cboFormatado: string,
+  maxLength = 60,
+): string {
+  const cleanTitle = tituloNatural.replace(/\s+/g, " ").trim();
+  const baseTitle = cleanTitle.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim() || cleanTitle;
+
+  const candidates = [
+    `${cleanTitle} (CBO ${cboFormatado}): Salário e Vagas | Applin`,
+    `${cleanTitle} (CBO ${cboFormatado}): Salário | Applin`,
+    `${baseTitle} (CBO ${cboFormatado}): Salário e Vagas | Applin`,
+    `${baseTitle} (CBO ${cboFormatado}): Salário | Applin`,
+    `${baseTitle} (CBO ${cboFormatado}): Salário`,
+    `${baseTitle} — CBO ${cboFormatado} | Applin`,
+  ];
+
+  for (const candidate of candidates) {
+    if (candidate.length <= maxLength) return candidate;
+  }
+
+  // Fallback limpo em limite de palavra mantendo CBO e sufixo "Salário"
+  const suffix = ` (CBO ${cboFormatado}): Salário`;
+  const budget = Math.max(12, maxLength - suffix.length);
+  const words = baseTitle.split(" ");
+  let shortened = "";
+  for (const word of words) {
+    const next = shortened ? `${shortened} ${word}` : word;
+    if (next.length > budget) break;
+    shortened = next;
+  }
+  const finalBase = (shortened || baseTitle.slice(0, budget)).replace(/[\s,;-]+$/, "");
+  return `${finalBase}${suffix}`.slice(0, maxLength).trim();
 }
 
 const FALLBACK_GUIDE_SLUGS = [

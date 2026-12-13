@@ -52,10 +52,11 @@ export default function ProfissaoUfTable({
   janelaInicio,
   janelaFim,
 }: ProfissaoUfTableProps) {
-  if (!porUf || porUf.length === 0) return null;
+  const validUfs = (porUf ?? []).filter((row) => /^[A-Z]{2}$/.test(row.uf));
+  if (validUfs.length === 0) return null;
 
-  const top10 = porUf.slice(0, 10);
-  const restantes = porUf.slice(10);
+  const top10 = validUfs.slice(0, 10);
+  const restantes = validUfs.slice(10);
 
   return (
     <section
@@ -97,7 +98,7 @@ export default function ProfissaoUfTable({
       {restantes.length > 0 && (
         <details className="group mt-4 pt-3 border-t border-slate-100">
           <summary className="inline-flex items-center gap-2 min-h-[44px] cursor-pointer text-sm font-bold text-[#0A2540] hover:text-[#BA2221] list-none [&::-webkit-details-marker]:hidden">
-            <span>Ver todos os {porUf.length} estados (+{restantes.length} UFs)</span>
+            <span>Ver todos os {validUfs.length} estados (+{restantes.length} UFs)</span>
             <ChevronDown className="w-4 h-4 group-open:rotate-180 transition-transform" aria-hidden="true" />
           </summary>
           <div className="mt-3 overflow-x-auto -mx-2 px-2">

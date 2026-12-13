@@ -113,10 +113,45 @@ describe("profissoes structured data schemas", () => {
     expect(salary?.currency).toBe("BRL");
     expect(salary?.median).toBe(1717.2);
 
-    // Guardrails estritos anti-canibalização e zero comercial
+    // Guardrails estritos anti-canibalização, Schema.org válido e zero comercial
     expect(graph.find((n) => n["@type"] === "Article" || n["@type"] === "BlogPosting")).toBeUndefined();
     expect(occ?.offers).toBeUndefined();
+    expect(occ?.about).toBeUndefined();
+
+    const webPage = graph.find((n) => n["@type"] === "WebPage");
+    expect(webPage).toBeDefined();
+    expect(Array.isArray(webPage?.about)).toBe(true);
     expect(graph.find((n) => n["@type"] === "BreadcrumbList")).toBeDefined();
     expect(graph.find((n) => n["@type"] === "FAQPage")).toBeDefined();
+  });
+
+  it("uses natural Portuguese capitalization in WebPage/BreadcrumbList and omits empty estimatedSalary", () => {
+    const detalheSemMediana: ProfissaoDetalhe = {
+      ...SAMPLE_DETALHE,
+      titulo: "Porteiro De Edifícios",
+      mercado_caged_12m: {
+        ...SAMPLE_DETALHE.mercado_caged_12m,
+        geral: {
+          ...SAMPLE_DETALHE.mercado_caged_12m.geral!,
+          salario_admissao_mediano: null,
+          salario_admissao_p25: null,
+          salario_admissao_p75: null,
+          salario_admissao_medio: 1950,
+        },
+      },
+    };
+
+    const data = buildProfissaoSchema(detalheSemMediana, []);
+    const graph = data["@graph"] as Array<Record<string, unknown>>;
+    const occ = graph.find((n) => n["@type"] === "Occupation");
+    const webPage = graph.find((n) => n["@type"] === "WebPage");
+    const breadcrumb = graph.find((n) => n["@type"] === "BreadcrumbList") as {
+      itemListElement: Array<{ position: number; name: string }>;
+    };
+
+    expect(webPage?.name).toContain("Porteiro de edifícios");
+    expect(webPage?.name).not.toContain("Porteiro De Edifícios");
+    expect(breadcrumb.itemListElement[2]?.name).toContain("Porteiro de edifícios");
+    expect(occ?.estimatedSalary).toBeUndefined();
   });
 });

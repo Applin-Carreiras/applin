@@ -30,13 +30,14 @@ import {
 import {
   buildAtividadeSeoDetail,
   buildProfissaoEditorialSections,
+  buildProfissaoSeoTitle,
   formatPortugueseJobTitle,
   resolveRelatedGuidesForProfissao,
 } from "@/lib/editorial/profissoesContent";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 
 export const revalidate = 3600;
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 const SITE_URL = "https://applin.com.br";
 
@@ -63,7 +64,7 @@ export async function generateMetadata({
   const { detalhe } = resolved;
   const tituloNatural = formatPortugueseJobTitle(detalhe.titulo);
   const canonical = `${SITE_URL}/profissoes/${detalhe.slug}`;
-  const title = `${tituloNatural} (CBO ${detalhe.cbo_formatado}): Salário, O que Faz e Vagas 45+ | Applin`;
+  const title = buildProfissaoSeoTitle(tituloNatural, detalhe.cbo_formatado);
   const salarioStr = formatCurrencyBrl(
     detalhe.mercado_caged_12m.geral?.salario_admissao_mediano ??
       detalhe.mercado_caged_12m.geral?.salario_admissao_medio,
@@ -71,7 +72,6 @@ export async function generateMetadata({
   const description = `Guia completo de ${tituloNatural} (CBO ${detalhe.cbo_formatado}): o que faz, salário mediano CLT (${salarioStr}), contratações 45+ por estado no Novo CAGED e como destacar no currículo ATS.`;
 
   return {
-    metadataBase: new URL(SITE_URL),
     title,
     description,
     alternates: { canonical },
@@ -576,7 +576,7 @@ export default async function ProfissaoDetailPage({
                   <Link
                     key={rel.cbo}
                     href={href}
-                    className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-full border border-slate-200 bg-white text-sm font-medium text-[#0A2540] hover:bg-[#0A2540] hover:text-white hover:border-[#0A2540] transition-colors"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full border border-slate-200 bg-white text-sm font-medium text-[#0A2540] hover:bg-[#0A2540] hover:text-white hover:border-[#0A2540] transition-colors"
                   >
                     <span>{relTitle}</span>
                     <ArrowRight className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />

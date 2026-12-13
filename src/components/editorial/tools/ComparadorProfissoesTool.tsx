@@ -17,13 +17,13 @@ import {
   fetchProfissoesSearchDatasets,
   formatCurrencyBrl,
   formatIntegerPtBr,
+  formatPortugueseJobTitle,
   getProfissaoHref,
   searchCboOccupations,
   type ProfissaoDetalhe,
   type ProfissoesManifest,
   type ProfissoesSearchDatasets,
 } from "@/lib/editorial/profissoes";
-import { formatPortugueseJobTitle } from "@/lib/editorial/profissoesContent";
 import ToolNextStepsCard from "./ToolNextStepsCard";
 
 interface ComparadorProfissoesToolProps {

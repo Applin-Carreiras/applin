@@ -78,7 +78,9 @@ export function buildProfissaoSchema(
   const hasSalary =
     detalhe.mercado_caged_12m.disponivel &&
     geral !== null &&
-    (geral.salario_admissao_mediano !== null || geral.salario_admissao_medio !== null);
+    (geral.salario_admissao_mediano !== null ||
+      geral.salario_admissao_p25 !== null ||
+      geral.salario_admissao_p75 !== null);
 
   const skillsList =
     detalhe.qualificacao_qbq.disponivel &&
@@ -99,15 +101,6 @@ export function buildProfissaoSchema(
       "@type": "Country",
       name: "Brasil",
     },
-    ...(wikidataEntities.length > 0
-      ? {
-          about: wikidataEntities.map((ent) => ({
-            "@type": "Thing",
-            name: ent.name,
-            sameAs: ent.url,
-          })),
-        }
-      : {}),
     ...(detalhe.sinonimos.length > 0 ? { alternateName: detalhe.sinonimos.slice(0, 10) } : {}),
     ...(skillsList.length > 0 ? { skills: skillsList.join("; ") } : {}),
     ...(detalhe.qualificacao_qbq.atividades_cbo.length > 0
@@ -134,13 +127,22 @@ export function buildProfissaoSchema(
     {
       "@type": "WebPage",
       "@id": `${pageUrl}#webpage`,
-      name: `${detalhe.titulo} (CBO ${detalhe.cbo_formatado}): Salário e Mercado de Trabalho`,
+      name: `${tituloNatural} (CBO ${detalhe.cbo_formatado}): Salário e Mercado de Trabalho`,
       url: pageUrl,
       inLanguage: "pt-BR",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       publisher: { "@id": `${SITE_URL}/#organization` },
       breadcrumb: { "@id": breadcrumbId },
       mainEntity: { "@id": occupationId },
+      ...(wikidataEntities.length > 0
+        ? {
+            about: wikidataEntities.map((ent) => ({
+              "@type": "Thing",
+              name: ent.name,
+              sameAs: ent.url,
+            })),
+          }
+        : {}),
       dateModified: detalhe.controle_temporal.coletado_em,
     },
     {
@@ -149,7 +151,7 @@ export function buildProfissaoSchema(
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Início", item: SITE_URL },
         { "@type": "ListItem", position: 2, name: "Profissões", item: `${SITE_URL}/profissoes` },
-        { "@type": "ListItem", position: 3, name: `${detalhe.titulo} (CBO ${detalhe.cbo_formatado})`, item: pageUrl },
+        { "@type": "ListItem", position: 3, name: `${tituloNatural} (CBO ${detalhe.cbo_formatado})`, item: pageUrl },
       ],
     },
     occupationNode,

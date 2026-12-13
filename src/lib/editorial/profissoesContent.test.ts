@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildAtividadeSeoDetail,
   buildProfissaoEditorialSections,
+  buildProfissaoSeoTitle,
   formatPortugueseJobTitle,
   resolveRelatedGuidesForProfissao,
   resolveWikidataEntitiesForProfissao,
@@ -158,6 +159,27 @@ describe("profissoesContent SEO/GEO helpers", () => {
     const guides = resolveRelatedGuidesForProfissao(SAMPLE_DETALHE, posts, 3);
     expect(guides).toHaveLength(3);
     expect(guides[0].slug).toBe("curriculo-operador-de-caixa");
+  });
+
+  it("keeps buildProfissaoSeoTitle within 60 chars even for long CBO titles", () => {
+    const cases: Array<[string, string]> = [
+      ["Faxineiro", "5143-20"],
+      ["Motorista de caminhão (rotas regionais e internacionais)", "7825-10"],
+      ["Trabalhador de serviços de limpeza e conservação de áreas públicas", "5142-25"],
+      ["Trabalhador da manutenção de edificações", "5143-25"],
+    ];
+
+    for (const [titulo, cbo] of cases) {
+      const seoTitle = buildProfissaoSeoTitle(titulo, cbo);
+      expect(seoTitle.length).toBeLessThanOrEqual(60);
+      expect(seoTitle).toContain(cbo);
+    }
+  });
+
+  it("does not repeat the official job title inside the synonym parenthesis in section 4", () => {
+    const sections = buildProfissaoEditorialSections(SAMPLE_DETALHE);
+    const sec4 = sections.find((s) => s.id === "curriculo-ats");
+    expect(sec4?.paragraphs[0]).not.toContain("como Operador de caixa");
   });
 
   it("builds expandable SEO explanation and resume example for each CBO activity", () => {

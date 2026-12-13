@@ -115,4 +115,22 @@ describe("POST /api/revalidate", () => {
     expect(revalidatePath).toHaveBeenCalledWith("/indicadores");
     expect(revalidatePath).toHaveBeenCalledWith("/indicadores/[slug]", "page");
   });
+
+  it("revalidates Home, /profissoes, /profissoes/[slug], sitemap and CBO tools on profissoes-data tag", async () => {
+    const response = await POST(
+      req(`secret=${TEST_SECRET}`, {
+        body: JSON.stringify({
+          tags: ["profissoes-data"],
+        }),
+      }),
+    );
+    expect(response.status).toBe(200);
+    expect(revalidateTag).toHaveBeenCalledWith("profissoes-data", "default");
+    expect(revalidatePath).toHaveBeenCalledWith("/");
+    expect(revalidatePath).toHaveBeenCalledWith("/profissoes");
+    expect(revalidatePath).toHaveBeenCalledWith("/profissoes/[slug]", "page");
+    expect(revalidatePath).toHaveBeenCalledWith("/sitemap-profissoes.xml");
+    expect(revalidatePath).toHaveBeenCalledWith("/ferramentas/consulta-cbo");
+    expect(revalidatePath).toHaveBeenCalledWith("/ferramentas/comparador-profissoes");
+  });
 });

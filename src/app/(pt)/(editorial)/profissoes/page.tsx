@@ -14,7 +14,6 @@ export const revalidate = 3600;
 const SITE_URL = "https://applin.com.br";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
   title: "Profissões e Salários CBO 2002 (Novo CAGED 45+) | Applin",
   description:
     "Consulte salários medianos de admissão CLT, contratações 45+ por estado, código CBO 2002 e atividades oficiais das profissões que mais contratam no Brasil.",

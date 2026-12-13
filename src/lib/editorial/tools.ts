@@ -181,7 +181,7 @@ export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
   {
     slug: "consulta-cbo",
     name: "Consulta de Código CBO 2002 Grátis",
-    seoTitle: "Consulta CBO 2002 Grátis: Busque por Cargo, Sinônimo ou Código | Applin",
+    seoTitle: "Consulta CBO 2002 Grátis por Cargo ou Código | Applin",
     shortDescription:
       "Encontre o código oficial da CBO 2002 pelo nome do cargo, sinônimo popular ou número, com média salarial de admissão do Novo CAGED.",
     fullDescription:
@@ -202,7 +202,7 @@ export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
   {
     slug: "comparador-profissoes",
     name: "Comparador de Profissões e Salários (CBO + CAGED 45+)",
-    seoTitle: "Comparador de Profissões e Salários CLT (CBO + CAGED 45+) | Applin",
+    seoTitle: "Comparador de Profissões e Salários (CBO/CAGED) | Applin",
     shortDescription:
       "Compare duas ocupações CBO lado a lado: faixa salarial de admissão (P25–P75), contratações 45+, saldo de vagas e atividades oficiais.",
     fullDescription:

@@ -409,16 +409,18 @@ export async function getWebStoriesSitemapEntries(): Promise<MetadataRoute.Sitem
  * Visão consolidada de todas as entradas dos sub-sitemaps (para validações de integridade).
  */
 export async function getAllSitemapEntries(): Promise<MetadataRoute.Sitemap> {
-  const [institutional, blog, webStories] = await Promise.all([
+  const [institutional, blog, webStories, profissoes] = await Promise.all([
     getInstitutionalSitemapEntries(),
     getBlogSitemapEntries(),
     getWebStoriesSitemapEntries(),
+    getProfissoesSitemapEntries(),
   ]);
 
   return [
     ...institutional,
     ...getIndicatorsSitemapEntries(),
     ...getToolsSitemapEntries(),
+    ...profissoes,
     ...blog,
     ...webStories,
   ];

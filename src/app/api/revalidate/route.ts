@@ -104,10 +104,12 @@ export async function POST(request: NextRequest) {
     }
 
     if (tags.includes("profissoes-data")) {
+      revalidatePath("/");
       revalidatePath("/profissoes");
       revalidatePath("/profissoes/[slug]", "page");
       revalidatePath("/sitemap-profissoes.xml");
       revalidatePath("/ferramentas/consulta-cbo");
+      revalidatePath("/ferramentas/comparador-profissoes");
     }
 
     return NextResponse.json({
