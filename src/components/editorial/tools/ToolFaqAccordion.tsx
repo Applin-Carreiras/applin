@@ -208,20 +208,20 @@ export function ToolFaqAccordion({ toolSlug }: { toolSlug: string }) {
   if (!faqData || faqData.items.length === 0) return null;
 
   return (
-    <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 md:p-10 shadow-xs">
-      <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-slate-100">
-        <HelpCircle className="w-5 h-5 text-blue-700" />
+    <section className="border-t border-slate-200 pt-8">
+      <div className="flex items-center gap-2.5 mb-5">
+        <HelpCircle className="w-5 h-5 text-[#0A2540]" aria-hidden="true" />
         <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
           {faqData.title}
         </h2>
       </div>
 
-      <div className="divide-y divide-slate-100">
+      <div className="divide-y divide-slate-200">
         {faqData.items.map((item, index) => (
-          <details key={index} className="group py-3 first:pt-0 last:pb-0" open={index === 0}>
-            <summary className="flex cursor-pointer items-center justify-between text-base sm:text-lg font-semibold text-slate-900 hover:text-blue-900 transition-colors list-none [&::-webkit-details-marker]:hidden">
+          <details key={index} className="group py-4 first:pt-0 last:pb-0" open={index === 0}>
+            <summary className="flex cursor-pointer items-center justify-between rounded-md text-base sm:text-lg font-semibold text-slate-900 hover:text-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] transition-colors list-none [&::-webkit-details-marker]:hidden">
               <span className="pr-4 leading-snug">{item.question}</span>
-              <ChevronDown className="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform duration-200 flex-shrink-0" />
+              <ChevronDown className="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform duration-200 flex-shrink-0" aria-hidden="true" />
             </summary>
             <div className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed pr-6">
               {item.answer}

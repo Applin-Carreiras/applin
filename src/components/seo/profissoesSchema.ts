@@ -7,6 +7,10 @@ import type {
   ProfissaoFaqItem,
   ProfissoesManifest,
 } from "@/lib/editorial/profissoes";
+import {
+  formatPortugueseJobTitle,
+  resolveWikidataEntitiesForProfissao,
+} from "@/lib/editorial/profissoesContent";
 
 const SITE_URL = "https://applin.com.br";
 
@@ -82,16 +86,28 @@ export function buildProfissaoSchema(
       ? [...detalhe.qualificacao_qbq.habilidades, ...detalhe.qualificacao_qbq.conhecimentos].slice(0, 12)
       : detalhe.qualificacao_qbq.atividades_cbo.slice(0, 10);
 
+  const tituloNatural = formatPortugueseJobTitle(detalhe.titulo);
+  const wikidataEntities = resolveWikidataEntitiesForProfissao(detalhe);
+
   const occupationNode: Record<string, unknown> = {
     "@type": "Occupation",
     "@id": occupationId,
-    name: detalhe.titulo,
+    name: tituloNatural,
     occupationalCategory: detalhe.cbo_formatado,
-    description: `Ficha oficial da ocupação ${detalhe.titulo} (CBO ${detalhe.cbo_formatado}), família ${detalhe.hierarquia.familia.codigo} (${detalhe.hierarquia.familia.titulo}), com salários de admissão CLT e contratações 45+ do Novo CAGED.`,
+    description: `Ficha oficial da ocupação ${tituloNatural} (CBO ${detalhe.cbo_formatado}), família ${detalhe.hierarquia.familia.codigo} (${formatPortugueseJobTitle(detalhe.hierarquia.familia.titulo)}), com salários de admissão CLT e contratações 45+ do Novo CAGED.`,
     occupationLocation: {
       "@type": "Country",
       name: "Brasil",
     },
+    ...(wikidataEntities.length > 0
+      ? {
+          about: wikidataEntities.map((ent) => ({
+            "@type": "Thing",
+            name: ent.name,
+            sameAs: ent.url,
+          })),
+        }
+      : {}),
     ...(detalhe.sinonimos.length > 0 ? { alternateName: detalhe.sinonimos.slice(0, 10) } : {}),
     ...(skillsList.length > 0 ? { skills: skillsList.join("; ") } : {}),
     ...(detalhe.qualificacao_qbq.atividades_cbo.length > 0

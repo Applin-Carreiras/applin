@@ -215,10 +215,14 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
           tool.slug === "gerador-curriculo-ats" ? "max-w-6xl" : "max-w-4xl"
         } mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12`}
       >
-        {/* Card Principal da Ferramenta */}
+        {/* Card Principal da Ferramenta (Consulta CBO e Comparador repousam limpos sobre branco) */}
         <section
           aria-label={tool.name}
-          className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-xs"
+          className={
+            tool.slug === "consulta-cbo" || tool.slug === "comparador-profissoes"
+              ? "bg-white"
+              : "bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-xs"
+          }
         >
           {tool.slug === "calculadora-rescisao-clt" && <RescisaoCalculator />}
           {tool.slug === "calculadora-seguro-desemprego" && <SeguroDesempregoCalculator />}

@@ -21,30 +21,26 @@ describe("ToolNextStepsCard (Loop de Ferramentas e Capacitação/MEI)", () => {
     }
   });
 
-  it("renderiza os 2 CTAs, recomendações de MEI/Sebrae e o link extra na Calculadora de Rescisão CLT", () => {
+  it("renderiza os 2 CTAs internos e o link extra na Calculadora de Rescisão CLT sem links externos de cursos", () => {
     const html = renderToStaticMarkup(
       <ToolNextStepsCard toolSlug="calculadora-rescisao-clt" />,
     );
 
     expect(html).toContain('data-testid="tool-next-steps-card"');
-    expect(html).toContain('data-testid="tool-career-recommendations"');
+    expect(html).not.toContain('data-testid="tool-career-recommendations"');
     expect(html).toContain('href="/blog/seguro-desemprego-2027-regras-valores-como-pedir"');
     expect(html).toContain('href="/ferramentas/gerador-curriculo-ats"');
     expect(html).toContain('href="/blog/como-abrir-mei-gratuito-gov-br-passo-a-passo"');
-    expect(html).toContain('href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor"');
-    expect(html).toContain('rel="noopener noreferrer"');
-    expect(html).toContain("O Applin não realiza venda ou intermediação de cursos.");
   });
 
-  it("renderiza os 2 CTAs corretos e recomendações de capacitação/NR no Gerador de Currículo ATS", () => {
+  it("renderiza os 2 CTAs internos corretos no Gerador de Currículo ATS", () => {
     const html = renderToStaticMarkup(
       <ToolNextStepsCard toolSlug="gerador-curriculo-ats" />,
     );
 
     expect(html).toContain('href="/ferramentas/gerador-mensagem-whatsapp"');
     expect(html).toContain('href="/blog/estados-que-mais-contratam-45-mais"');
-    expect(html).toContain('href="https://aprendamais.mec.gov.br/"');
-    expect(html).toContain('href="/blog/curriculo-para-eletricista"');
+    expect(html).not.toContain('href="https://aprendamais.mec.gov.br/"');
   });
 
   it("mantém conformidade editorial sem apelo comercial agressivo em todas as ferramentas", () => {
@@ -66,10 +62,11 @@ describe("ToolNextStepsCard (Loop de Ferramentas e Capacitação/MEI)", () => {
     );
 
     expect(html).toContain('data-testid="career-recommendations-card"');
-    expect(html).toContain("Certificação NR");
-    expect(html).toContain("Capacitação &amp; EAD");
+    expect(html).toContain("Normas Regulamentadoras vigentes");
+    expect(html).toContain("Portal Oficial • MTE");
+    expect(html).toContain("Institucional • SENAI");
     expect(html).toContain('target="_blank"');
-    expect(html).toContain('rel="noopener noreferrer"');
+    expect(html).toContain('rel="noopener noreferrer nofollow"');
   });
 
   it("retorna vazio para slug desconhecido", () => {

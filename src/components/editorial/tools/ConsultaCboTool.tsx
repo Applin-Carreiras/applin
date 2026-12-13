@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useEffect, useMemo, useState, useCallback, Fragment } from "react";
 import Link from "next/link";
 import {
   Search,
@@ -19,11 +19,13 @@ import {
   formatCurrencyBrl,
   formatIntegerPtBr,
   getProfissaoHref,
+  normalizeCboSearchText,
   searchCboOccupations,
   type CboSearchResult,
   type ProfissoesManifest,
   type ProfissoesSearchDatasets,
 } from "@/lib/editorial/profissoes";
+import { formatPortugueseJobTitle } from "@/lib/editorial/profissoesContent";
 import ToolNextStepsCard from "./ToolNextStepsCard";
 
 interface ConsultaCboToolProps {
@@ -42,6 +44,38 @@ const FALLBACK_QUICK_QUERIES = [
 ] as const;
 
 const PAGE_SIZE = 15;
+
+/**
+ * Destaca o termo buscado (insensível a acentos) com <mark> limpo sem fundo amarelo.
+ */
+function HighlightedMatch({ text, query }: { text: string; query: string }) {
+  const cleanQuery = normalizeCboSearchText(query);
+  if (!cleanQuery || cleanQuery.length < 2) return <>{text}</>;
+
+  const normChars: string[] = [];
+  const indexMap: number[] = [];
+  for (let i = 0; i < text.length; i++) {
+    const piece = text[i].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    for (let j = 0; j < piece.length; j++) {
+      normChars.push(piece[j]);
+      indexMap.push(i);
+    }
+  }
+  const normText = normChars.join("");
+  const matchIdx = normText.indexOf(cleanQuery);
+  if (matchIdx === -1) return <>{text}</>;
+
+  const startOrig = indexMap[matchIdx];
+  const endOrig = indexMap[matchIdx + cleanQuery.length - 1] + 1;
+
+  return (
+    <Fragment>
+      {text.slice(0, startOrig)}
+      <mark className="bg-transparent font-bold text-[#0A2540]">{text.slice(startOrig, endOrig)}</mark>
+      {text.slice(endOrig)}
+    </Fragment>
+  );
+}
 
 export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProps) {
   const [query, setQuery] = useState("");
@@ -67,17 +101,22 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
 
   useEffect(() => {
     void loadDatasets(false);
+    if (typeof window !== "undefined") {
+      const qParam = new URLSearchParams(window.location.search).get("q");
+      if (qParam && qParam.trim()) {
+        setQuery(qParam.trim());
+      }
+    }
   }, [loadDatasets]);
 
   const quickChips = useMemo(() => {
     if (initialManifest?.ocupacoes_destaque && initialManifest.ocupacoes_destaque.length > 0) {
       return initialManifest.ocupacoes_destaque.slice(0, 8).map((item) => ({
-        label: item.titulo.split("(")[0].trim(),
-        query: item.cbo_formatado,
-        cbo: item.cbo_formatado,
+        label: formatPortugueseJobTitle(item.titulo.split("(")[0].trim()),
+        query: formatPortugueseJobTitle(item.titulo.split("(")[0].trim()),
       }));
     }
-    return FALLBACK_QUICK_QUERIES.map((q) => ({ label: q, query: q, cbo: "" }));
+    return FALLBACK_QUICK_QUERIES.map((q) => ({ label: q, query: q }));
   }, [initialManifest]);
 
   const results: CboSearchResult[] = useMemo(() => {
@@ -98,14 +137,13 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
   const handleCopyCbo = async (cboFormatado: string) => {
     try {
       await navigator.clipboard.writeText(cboFormatado);
-      setCopiedCbo(cboFormatado);
-      setTimeout(() => {
-        setCopiedCbo((prev) => (prev === cboFormatado ? null : prev));
-      }, 2200);
     } catch {
-      // Fallback silencioso caso o navegador bloqueie clipboard sem HTTPS
-      setCopiedCbo(cboFormatado);
+      // Fallback silencioso
     }
+    setCopiedCbo(cboFormatado);
+    setTimeout(() => {
+      setCopiedCbo((prev) => (prev === cboFormatado ? null : prev));
+    }, 2000);
   };
 
   const totalAtivas =
@@ -154,7 +192,7 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
             placeholder="Ex.: auxiliar de limpeza, motorista ou 5143-20"
             autoComplete="off"
             spellCheck={false}
-            className="w-full min-h-[54px] rounded-xl border-2 border-slate-300 bg-white pl-12 pr-12 py-3 text-base sm:text-lg text-slate-950 placeholder:text-slate-400 focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-colors"
+            className="w-full min-h-[54px] rounded-xl border-2 border-slate-300 bg-white pl-12 pr-12 py-3 text-base sm:text-lg text-slate-950 placeholder:text-slate-400 focus-visible:border-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#0A2540] transition-colors"
           />
           {hasQuery && (
             <button
@@ -164,7 +202,7 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
                 setVisibleCount(PAGE_SIZE);
               }}
               aria-label="Limpar busca"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-[#0A2540] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -173,7 +211,7 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
 
         {/* Barra de metadados e toggle de códigos inativos */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
-          <p>
+          <p className="tabular-nums">
             Base oficial MTE:{" "}
             <strong className="text-slate-900">{formatIntegerPtBr(totalAtivas)}</strong> ocupações ativas e{" "}
             <strong className="text-slate-900">{formatIntegerPtBr(totalSinonimos)}</strong> sinônimos
@@ -185,7 +223,7 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
               type="checkbox"
               checked={!apenasAtivas}
               onChange={(e) => setApenasAtivas(!e.target.checked)}
-              className="w-4 h-4 rounded border-slate-300 text-[#0A2540] focus:ring-[#0A2540]"
+              className="w-4 h-4 rounded border-slate-300 text-[#0A2540] focus-visible:outline-2 focus-visible:outline-[#0A2540]"
             />
             <span className="text-slate-700 font-medium">Incluir códigos antigos/inativos</span>
           </label>
@@ -203,7 +241,7 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
               key={`${chip.label}-${chip.query}`}
               type="button"
               onClick={() => handleSelectChip(chip.label)}
-              className="min-h-[40px] px-3.5 py-2 rounded-full border border-slate-200 bg-slate-50 text-sm font-medium text-[#0A2540] hover:bg-[#0A2540] hover:text-white hover:border-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#BA2221] transition-colors cursor-pointer"
+              className="min-h-[38px] px-3.5 py-2 rounded-full border border-slate-200 bg-slate-50 text-sm font-medium text-[#0A2540] normal-case hover:bg-[#0A2540] hover:text-white hover:border-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] transition-colors cursor-pointer"
             >
               {chip.label}
             </button>
@@ -232,11 +270,11 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
         </div>
       )}
 
-      {/* ─── Estado de Carregamento (apenas quando usuário já digitou) ─── */}
+      {/* ─── Estado de Carregamento ─── */}
       {loading && hasQuery && !errorMsg && (
         <div
           aria-live="polite"
-          className="rounded-xl border border-slate-200 bg-slate-50 p-6 text-center text-sm text-slate-600"
+          className="rounded-xl bg-slate-50 p-6 text-center text-sm text-slate-600"
         >
           Carregando tabela oficial da CBO 2002...
         </div>
@@ -246,7 +284,7 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
       {!loading && !errorMsg && hasQuery && (
         <div aria-live="polite" className="space-y-4">
           <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
-            <p className="text-sm font-semibold text-slate-700">
+            <p className="text-sm font-semibold text-slate-700 tabular-nums">
               {results.length === 0
                 ? `Nenhuma ocupação encontrada para "${query.trim()}".`
                 : results.length === 1
@@ -256,7 +294,7 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
           </div>
 
           {results.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 text-center space-y-2">
+            <div className="rounded-xl bg-slate-50 p-6 text-center space-y-2">
               <p className="text-base font-semibold text-slate-900">
                 Não encontramos esse termo na tabela CBO 2002.
               </p>
@@ -271,16 +309,19 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
               {visibleResults.map(({ item, matchedSinonimo }) => {
                 const isCopied = copiedCbo === item.cbo_formatado;
                 const profissaoHref = getProfissaoHref(item.slug, item.prioritaria_mvp);
+                const tituloNatural = formatPortugueseJobTitle(item.titulo);
+                const familiaNatural = formatPortugueseJobTitle(item.familia_titulo);
+                const sinonimoNatural = matchedSinonimo ? formatPortugueseJobTitle(matchedSinonimo) : null;
 
                 return (
                   <li
                     key={item.cbo}
-                    className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 hover:border-[#0A2540]/40 transition-colors shadow-2xs"
+                    className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 hover:border-[#0A2540]/40 transition-colors"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                       <div className="space-y-1.5 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex items-center font-mono text-base sm:text-lg font-bold tracking-wide px-2.5 py-0.5 rounded-lg bg-[#0A2540] text-white">
+                          <span className="inline-flex items-center font-mono tabular-nums text-base sm:text-lg font-bold tracking-wide px-2.5 py-0.5 rounded-lg bg-[#0A2540] text-white">
                             CBO {item.cbo_formatado}
                           </span>
                           {!item.ativa && (
@@ -288,21 +329,21 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
                               Código antigo
                             </span>
                           )}
-                          {matchedSinonimo && (
-                            <span className="inline-flex items-center text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                              Sinônimo: {matchedSinonimo}
+                          {sinonimoNatural && (
+                            <span className="inline-flex items-center text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                              Sinônimo:&nbsp;<HighlightedMatch text={sinonimoNatural} query={query} />
                             </span>
                           )}
                         </div>
 
                         <h3 className="font-serif text-lg sm:text-xl font-bold text-slate-950 leading-snug">
-                          {item.titulo}
+                          <HighlightedMatch text={tituloNatural} query={query} />
                         </h3>
 
                         <p className="text-xs sm:text-sm text-slate-600 flex items-start gap-1.5">
                           <Building2 className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" aria-hidden="true" />
                           <span>
-                            Família <strong>{item.familia_codigo}</strong>: {item.familia_titulo}
+                            Família <strong className="tabular-nums">{item.familia_codigo}</strong>: {familiaNatural}
                           </span>
                         </p>
                       </div>
@@ -310,16 +351,16 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
                       <button
                         type="button"
                         onClick={() => void handleCopyCbo(item.cbo_formatado)}
-                        className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold border transition-colors shrink-0 cursor-pointer ${
+                        className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] transition-colors shrink-0 cursor-pointer ${
                           isCopied
-                            ? "bg-emerald-700 text-white border-emerald-700"
+                            ? "bg-[#F0FDF4] text-[#15803D] border-[#15803D]"
                             : "bg-slate-50 text-[#0A2540] border-slate-300 hover:bg-[#0A2540] hover:text-white hover:border-[#0A2540]"
                         }`}
                       >
                         {isCopied ? (
                           <>
                             <Check className="w-4 h-4" aria-hidden="true" />
-                            <span>Copiado!</span>
+                            <span>Copiado ✓</span>
                           </>
                         ) : (
                           <>
@@ -330,31 +371,31 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
                       </button>
                     </div>
 
-                    {/* KPIs de Mercado (Novo CAGED 12 meses) */}
+                    {/* KPIs de Mercado (sem bordas aninhadas, apenas fundo sutil #F8FAFC) */}
                     {item.tem_caged && (
                       <div className="mt-4 pt-3.5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        <div className="rounded-lg bg-slate-50 px-3 py-2 border border-slate-200/70">
+                        <div className="rounded-md bg-[#F8FAFC] px-3 py-2">
                           <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
                             Salário mediano (admissão)
                           </span>
-                          <span className="text-base font-bold text-[#0A2540]">
+                          <span className="text-base font-bold text-[#0A2540] tabular-nums">
                             {formatCurrencyBrl(item.salario_admissao_mediano ?? item.salario_admissao_medio)}
                           </span>
                         </div>
-                        <div className="rounded-lg bg-slate-50 px-3 py-2 border border-slate-200/70">
+                        <div className="rounded-md bg-[#F8FAFC] px-3 py-2">
                           <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
                             Admissões CLT (12m)
                           </span>
-                          <span className="text-base font-bold text-slate-900 inline-flex items-center gap-1">
+                          <span className="text-base font-bold text-slate-900 tabular-nums inline-flex items-center gap-1">
                             <Briefcase className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
                             {formatIntegerPtBr(item.admissoes_12m)}
                           </span>
                         </div>
-                        <div className="rounded-lg bg-slate-50 px-3 py-2 border border-slate-200/70">
+                        <div className="rounded-md bg-[#F8FAFC] px-3 py-2">
                           <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
                             Contratações 45+ (12m)
                           </span>
-                          <span className="text-base font-bold text-slate-900 inline-flex items-center gap-1">
+                          <span className="text-base font-bold text-slate-900 tabular-nums inline-flex items-center gap-1">
                             <TrendingUp className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
                             {formatIntegerPtBr(item.admissoes_45_mais_12m)}
                           </span>
@@ -384,14 +425,13 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
               <button
                 type="button"
                 onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-xl border-2 border-[#0A2540] text-sm font-bold text-[#0A2540] hover:bg-[#0A2540] hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-xl border-2 border-[#0A2540] text-sm font-bold text-[#0A2540] hover:bg-[#0A2540] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] transition-colors cursor-pointer"
               >
                 Mostrar mais ocupações ({results.length - visibleCount} restantes)
               </button>
             </div>
           )}
 
-          {/* Próximos passos após a consulta */}
           <ToolNextStepsCard toolSlug="consulta-cbo" />
         </div>
       )}
@@ -406,29 +446,31 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
             {initialManifest.ocupacoes_destaque.slice(0, 6).map((occ) => (
               <button
                 key={occ.cbo}
                 type="button"
                 onClick={() => handleSelectChip(occ.cbo_formatado)}
-                className="text-left rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-[#0A2540] hover:bg-white transition-colors cursor-pointer"
+                className="h-full flex flex-col justify-between text-left rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-[#0A2540] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] transition-colors cursor-pointer"
               >
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#0A2540] text-white">
-                    {occ.cbo_formatado}
-                  </span>
-                  {occ.salario_admissao_mediano !== null && (
-                    <span className="text-xs font-semibold text-slate-700">
-                      Mediana: {formatCurrencyBrl(occ.salario_admissao_mediano)}
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="font-mono tabular-nums text-xs font-bold px-2 py-0.5 rounded bg-[#0A2540] text-white">
+                      {occ.cbo_formatado}
                     </span>
-                  )}
+                    {occ.salario_admissao_mediano !== null && (
+                      <span className="text-xs font-semibold text-slate-700 tabular-nums">
+                        Mediana: {formatCurrencyBrl(occ.salario_admissao_mediano)}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                    {formatPortugueseJobTitle(occ.titulo)}
+                  </p>
                 </div>
-                <p className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
-                  {occ.titulo}
-                </p>
                 {occ.admissoes_45_mais_12m !== null && (
-                  <p className="mt-1 text-xs text-slate-600">
+                  <p className="mt-2 text-xs text-slate-600 tabular-nums">
                     {formatIntegerPtBr(occ.admissoes_45_mais_12m)} contratações 45+ nos últimos 12 meses
                   </p>
                 )}

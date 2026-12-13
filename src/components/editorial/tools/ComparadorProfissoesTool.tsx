@@ -9,6 +9,7 @@ import {
   MapPin,
   Search,
   TrendingUp,
+  X,
 } from "lucide-react";
 import {
   compareProfissoes,
@@ -22,6 +23,7 @@ import {
   type ProfissoesManifest,
   type ProfissoesSearchDatasets,
 } from "@/lib/editorial/profissoes";
+import { formatPortugueseJobTitle } from "@/lib/editorial/profissoesContent";
 import ToolNextStepsCard from "./ToolNextStepsCard";
 
 interface ComparadorProfissoesToolProps {
@@ -36,9 +38,9 @@ const PRESET_PAIRS: ReadonlyArray<{
   readonly cboB: string;
 }> = [
   { label: "Faxineiro × Pedreiro", cboA: "514320", cboB: "715210" },
-  { label: "Motorista de Caminhão × Alimentador de Produção", cboA: "782510", cboB: "784205" },
-  { label: "Vendedor de Comércio × Operador de Caixa", cboA: "521110", cboB: "421125" },
-  { label: "Porteiro × Auxiliar Administrativo", cboA: "517410", cboB: "411005" },
+  { label: "Motorista de caminhão × Alimentador de produção", cboA: "782510", cboB: "784205" },
+  { label: "Vendedor de comércio × Operador de caixa", cboA: "521110", cboB: "421125" },
+  { label: "Porteiro × Auxiliar administrativo", cboA: "517410", cboB: "411005" },
 ];
 
 interface OccupationPickerProps {
@@ -70,23 +72,25 @@ function OccupationPicker({
   }, [datasets, term]);
 
   return (
-    <div className="relative rounded-xl border-2 border-slate-200 bg-slate-50/60 p-4 space-y-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <label htmlFor={id} className="text-xs font-bold uppercase tracking-wider text-slate-600">
-          {label}
-        </label>
+    <div className="relative rounded-xl border border-slate-200 bg-slate-50/60 p-4 flex flex-col justify-between gap-2.5">
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <label htmlFor={id} className="text-xs font-bold uppercase tracking-wider text-slate-600">
+            {label}
+          </label>
+          {selected && (
+            <span className={`font-mono tabular-nums text-xs font-bold px-2 py-0.5 rounded ${accentClass}`}>
+              CBO {selected.cbo_formatado}
+            </span>
+          )}
+        </div>
+
         {selected && (
-          <span className={`font-mono text-xs font-bold px-2 py-0.5 rounded ${accentClass}`}>
-            CBO {selected.cbo_formatado}
-          </span>
+          <p className="font-serif text-base sm:text-lg font-bold text-slate-950 leading-snug">
+            {formatPortugueseJobTitle(selected.titulo)}
+          </p>
         )}
       </div>
-
-      {selected && (
-        <p className="font-serif text-base sm:text-lg font-bold text-slate-950 leading-snug">
-          {selected.titulo}
-        </p>
-      )}
 
       <div className="relative">
         <Search
@@ -105,8 +109,21 @@ function OccupationPicker({
           }}
           placeholder="Trocar cargo, sinônimo ou CBO..."
           autoComplete="off"
-          className="w-full min-h-[44px] rounded-lg border border-slate-300 bg-white pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20"
+          className="w-full min-h-[44px] rounded-lg border border-slate-300 bg-white pl-9 pr-9 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:border-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#0A2540]"
         />
+        {term.length > 0 && (
+          <button
+            type="button"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              setTerm("");
+            }}
+            aria-label={`Limpar campo ${label}`}
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       {open && suggestions.length > 0 && (
@@ -128,12 +145,16 @@ function OccupationPicker({
                 className="w-full text-left px-3.5 py-2.5 hover:bg-slate-50 transition-colors cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-slate-900">{item.titulo}</span>
-                  <span className="font-mono text-xs text-slate-500 shrink-0">{item.cbo_formatado}</span>
+                  <span className="text-sm font-bold text-slate-900">
+                    {formatPortugueseJobTitle(item.titulo)}
+                  </span>
+                  <span className="font-mono tabular-nums text-xs text-slate-500 shrink-0">
+                    {item.cbo_formatado}
+                  </span>
                 </div>
                 {matchedSinonimo && (
                   <span className="text-xs text-emerald-700 font-medium block">
-                    Sinônimo: {matchedSinonimo}
+                    Sinônimo: {formatPortugueseJobTitle(matchedSinonimo)}
                   </span>
                 )}
               </button>
@@ -201,6 +222,9 @@ export default function ComparadorProfissoesTool({
   const janelaFim =
     detailA?.mercado_caged_12m.janela_fim ?? initialManifest?.controle_temporal.janela_caged_fim;
 
+  const tituloA = detailA ? formatPortugueseJobTitle(detailA.titulo) : "";
+  const tituloB = detailB ? formatPortugueseJobTitle(detailB.titulo) : "";
+
   return (
     <div className="space-y-6">
       {/* ─── Comparações Rápidas ─── */}
@@ -214,7 +238,7 @@ export default function ComparadorProfissoesTool({
               key={pair.label}
               type="button"
               onClick={() => void handleSelectPreset(pair.cboA, pair.cboB)}
-              className="min-h-[40px] px-3.5 py-2 rounded-full border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium text-[#0A2540] hover:bg-[#0A2540] hover:text-white hover:border-[#0A2540] transition-colors cursor-pointer"
+              className="min-h-[38px] px-3.5 py-2 rounded-full border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium text-[#0A2540] normal-case hover:bg-[#0A2540] hover:text-white hover:border-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] transition-colors cursor-pointer"
             >
               {pair.label}
             </button>
@@ -239,7 +263,7 @@ export default function ComparadorProfissoesTool({
             onClick={handleSwap}
             aria-label="Inverter profissões"
             title="Inverter profissões"
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full border-2 border-slate-200 bg-white text-[#0A2540] hover:bg-[#0A2540] hover:text-white hover:border-[#0A2540] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full border-2 border-slate-200 bg-white text-[#0A2540] hover:bg-[#0A2540] hover:text-white hover:border-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] transition-colors cursor-pointer"
           >
             <ArrowLeftRight className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -248,7 +272,7 @@ export default function ComparadorProfissoesTool({
         <OccupationPicker
           id="comparador-cargo-b"
           label="Profissão B"
-          accentClass="bg-[#BA2221] text-white"
+          accentClass="bg-slate-700 text-white"
           selected={detailB}
           datasets={datasets}
           onSelectCbo={(cbo) => void handleSelectB(cbo)}
@@ -265,25 +289,25 @@ export default function ComparadorProfissoesTool({
       {detailA && detailB && summary && (
         <div className="space-y-6">
           {/* Veredito Factual */}
-          <div className="rounded-xl border border-slate-200 bg-[#0A2540] text-white p-5 space-y-1.5">
-            <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
+          <div className="rounded-xl bg-[#0A2540] text-white p-5 space-y-1.5">
+            <p className="text-xs font-bold uppercase tracking-wider text-amber-300 tabular-nums">
               Resumo factual · Novo CAGED 12m
               {janelaInicio && janelaFim ? ` (${janelaInicio} a ${janelaFim})` : ""}
             </p>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-100">
+            <p className="text-sm sm:text-base leading-relaxed text-slate-100 tabular-nums">
               {summary.maiorSalario === "a" && summary.diferencaSalarioMedianoPct !== null ? (
                 <>
-                  <strong>{detailA.titulo}</strong> paga salário mediano de admissão{" "}
+                  <strong>{tituloA}</strong> paga salário mediano de admissão{" "}
                   <strong>{summary.diferencaSalarioMedianoPct.toFixed(1).replace(".", ",")}% maior</strong>{" "}
                   ({formatCurrencyBrl(Math.abs(summary.diferencaSalarioMedianoReais ?? 0))}/mês a mais) que{" "}
-                  <strong>{detailB.titulo}</strong>.
+                  <strong>{tituloB}</strong>.
                 </>
               ) : summary.maiorSalario === "b" && summary.diferencaSalarioMedianoPct !== null ? (
                 <>
-                  <strong>{detailB.titulo}</strong> paga salário mediano de admissão{" "}
+                  <strong>{tituloB}</strong> paga salário mediano de admissão{" "}
                   <strong>{summary.diferencaSalarioMedianoPct.toFixed(1).replace(".", ",")}% maior</strong>{" "}
                   ({formatCurrencyBrl(Math.abs(summary.diferencaSalarioMedianoReais ?? 0))}/mês a mais) que{" "}
-                  <strong>{detailA.titulo}</strong>.
+                  <strong>{tituloA}</strong>.
                 </>
               ) : (
                 <>
@@ -292,140 +316,145 @@ export default function ComparadorProfissoesTool({
               )}{" "}
               {summary.maiorSaldo45Mais === "a" ? (
                 <>
-                  No recorte 45+, <strong>{detailA.titulo}</strong> gerou maior saldo de vagas formais.
+                  No recorte 45+, <strong>{tituloA}</strong> gerou maior saldo de vagas formais.
                 </>
               ) : summary.maiorSaldo45Mais === "b" ? (
                 <>
-                  No recorte 45+, <strong>{detailB.titulo}</strong> gerou maior saldo de vagas formais.
+                  No recorte 45+, <strong>{tituloB}</strong> gerou maior saldo de vagas formais.
                 </>
               ) : null}
             </p>
           </div>
 
-          {/* Cards Comparativos Lado a Lado */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Cards Comparativos Lado a Lado (cabeçalhos sincronizados + badge B neutro) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
             {[
               { det: detailA, tag: "A", badgeClass: "bg-[#0A2540] text-white", isSalaryWin: summary.maiorSalario === "a" },
-              { det: detailB, tag: "B", badgeClass: "bg-[#BA2221] text-white", isSalaryWin: summary.maiorSalario === "b" },
+              { det: detailB, tag: "B", badgeClass: "bg-slate-700 text-white", isSalaryWin: summary.maiorSalario === "b" },
             ].map(({ det, tag, badgeClass, isSalaryWin }) => {
               const g = det.mercado_caged_12m.geral;
               const r45 = det.mercado_caged_12m.recorte_45_mais;
               const href = getProfissaoHref(det.slug, det.prioritaria_mvp);
+              const tituloNatural = formatPortugueseJobTitle(det.titulo);
+              const familiaNatural = formatPortugueseJobTitle(det.hierarquia.familia.titulo);
 
               return (
                 <article
                   key={`${tag}-${det.cbo}`}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-2xs"
+                  className="h-full flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 space-y-4"
                 >
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className={`font-mono text-xs font-bold px-2.5 py-0.5 rounded ${badgeClass}`}>
-                        CBO {det.cbo_formatado}
-                      </span>
-                      {isSalaryWin && (
-                        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                          Maior salário mediano
+                  <div className="space-y-4">
+                    {/* Cabeçalho com altura mínima sincronizada para alinhar as métricas horizontalmente */}
+                    <div className="space-y-1 md:min-h-[104px]">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className={`font-mono tabular-nums text-xs font-bold px-2.5 py-0.5 rounded ${badgeClass}`}>
+                          CBO {det.cbo_formatado}
                         </span>
-                      )}
-                    </div>
-                    <h3 className="font-serif text-xl font-bold text-slate-950 leading-snug">
-                      {det.titulo}
-                    </h3>
-                    <p className="text-xs text-slate-600">
-                      Família {det.hierarquia.familia.codigo}: {det.hierarquia.familia.titulo}
-                    </p>
-                  </div>
-
-                  {/* Salários */}
-                  <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-1">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                      Salário mediano de admissão (CLT)
-                    </p>
-                    <p className="font-serif text-2xl font-bold text-[#0A2540]">
-                      {formatCurrencyBrl(g?.salario_admissao_mediano ?? g?.salario_admissao_medio)}
-                    </p>
-                    <p className="text-xs text-slate-600">
-                      Média: {formatCurrencyBrl(g?.salario_admissao_medio)} · Faixa P25–P75:{" "}
-                      {formatCurrencyBrl(g?.salario_admissao_p25)} a {formatCurrencyBrl(g?.salario_admissao_p75)}
-                    </p>
-                  </div>
-
-                  {/* Vagas e 45+ */}
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <div className="rounded-lg border border-slate-200/80 p-3">
-                      <span className="text-[11px] font-semibold uppercase text-slate-500 block">
-                        Admissões (12m)
-                      </span>
-                      <span className="text-base font-bold text-slate-900">
-                        {formatIntegerPtBr(g?.admissoes)}
-                      </span>
-                      <span
-                        className={`block text-xs font-semibold ${
-                          (g?.saldo ?? 0) >= 0 ? "text-emerald-700" : "text-red-700"
-                        }`}
-                      >
-                        Saldo: {(g?.saldo ?? 0) >= 0 ? `+${formatIntegerPtBr(g?.saldo)}` : formatIntegerPtBr(g?.saldo)}
-                      </span>
-                    </div>
-
-                    <div className="rounded-lg border border-slate-200/80 p-3">
-                      <span className="text-[11px] font-semibold uppercase text-slate-500 block">
-                        Contratações 45+
-                      </span>
-                      <span className="text-base font-bold text-slate-900 inline-flex items-center gap-1">
-                        <TrendingUp className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-                        {formatIntegerPtBr(r45?.admissoes)}
-                      </span>
-                      <span className="block text-xs text-slate-600">
-                        {r45 ? `${r45.participacao_admissoes_pct.toFixed(1).replace(".", ",")}% das vagas` : "—"}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Top 3 UFs */}
-                  {det.mercado_caged_12m.por_uf.length > 0 && (
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-[#BA2221]" aria-hidden="true" />
-                        <span>Estados que mais contratam</span>
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {det.mercado_caged_12m.por_uf.slice(0, 3).map((u) => (
-                          <span
-                            key={u.uf}
-                            className="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800"
-                          >
-                            <strong>{u.uf}</strong>: {formatCurrencyBrl(u.salario_admissao_mediano)}
+                        {isSalaryWin && (
+                          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                            Maior salário mediano
                           </span>
-                        ))}
+                        )}
+                      </div>
+                      <h3 className="font-serif text-xl font-bold text-slate-950 leading-snug">
+                        {tituloNatural}
+                      </h3>
+                      <p className="text-xs text-slate-600 line-clamp-2">
+                        Família <span className="tabular-nums">{det.hierarquia.familia.codigo}</span>: {familiaNatural}
+                      </p>
+                    </div>
+
+                    {/* Salários (microcopy "Faixa comum", sem borda pesada) */}
+                    <div className="rounded-lg bg-[#F8FAFC] p-3.5 space-y-1">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        Salário mediano de admissão (CLT)
+                      </p>
+                      <p className="font-serif text-2xl font-bold text-[#0A2540] tabular-nums">
+                        {formatCurrencyBrl(g?.salario_admissao_mediano ?? g?.salario_admissao_medio)}
+                      </p>
+                      <p className="text-xs text-slate-600 tabular-nums">
+                        Média: {formatCurrencyBrl(g?.salario_admissao_medio)} · Faixa comum:{" "}
+                        {formatCurrencyBrl(g?.salario_admissao_p25)} a {formatCurrencyBrl(g?.salario_admissao_p75)}
+                      </p>
+                    </div>
+
+                    {/* Vagas e 45+ */}
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div className="rounded-lg bg-[#F8FAFC] p-3">
+                        <span className="text-[11px] font-semibold uppercase text-slate-500 block">
+                          Admissões (12m)
+                        </span>
+                        <span className="text-base font-bold text-slate-900 tabular-nums">
+                          {formatIntegerPtBr(g?.admissoes)}
+                        </span>
+                        <span
+                          className={`block text-xs font-semibold tabular-nums ${
+                            (g?.saldo ?? 0) >= 0 ? "text-emerald-700" : "text-red-700"
+                          }`}
+                        >
+                          Saldo: {(g?.saldo ?? 0) >= 0 ? `+${formatIntegerPtBr(g?.saldo)}` : formatIntegerPtBr(g?.saldo)}
+                        </span>
+                      </div>
+
+                      <div className="rounded-lg bg-[#F8FAFC] p-3">
+                        <span className="text-[11px] font-semibold uppercase text-slate-500 block">
+                          Contratações 45+
+                        </span>
+                        <span className="text-base font-bold text-slate-900 tabular-nums inline-flex items-center gap-1">
+                          <TrendingUp className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                          {formatIntegerPtBr(r45?.admissoes)}
+                        </span>
+                        <span className="block text-xs text-slate-600 tabular-nums">
+                          {r45 ? `${r45.participacao_admissoes_pct.toFixed(1).replace(".", ",")}% das vagas` : "—"}
+                        </span>
                       </div>
                     </div>
-                  )}
 
-                  {/* Principais atividades */}
-                  {det.qualificacao_qbq.atividades_cbo.length > 0 && (
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                        Atividades típicas (CBO / MTE)
-                      </p>
-                      <ul className="space-y-1 text-xs sm:text-sm text-slate-700">
-                        {det.qualificacao_qbq.atividades_cbo.slice(0, 4).map((ativ) => (
-                          <li key={ativ} className="flex items-start gap-1.5">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#0A2540] shrink-0 mt-0.5" aria-hidden="true" />
-                            <span>{ativ}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
+                    {/* Top 3 UFs */}
+                    {det.mercado_caged_12m.por_uf.length > 0 && (
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1">
+                          <MapPin className="w-3.5 h-3.5 text-[#BA2221]" aria-hidden="true" />
+                          <span>Estados que mais contratam</span>
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {det.mercado_caged_12m.por_uf.slice(0, 3).map((u) => (
+                            <span
+                              key={u.uf}
+                              className="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 tabular-nums"
+                            >
+                              <strong>{u.uf}</strong>: {formatCurrencyBrl(u.salario_admissao_mediano)}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Principais atividades */}
+                    {det.qualificacao_qbq.atividades_cbo.length > 0 && (
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                          Atividades típicas (CBO / MTE)
+                        </p>
+                        <ul className="space-y-1 text-xs sm:text-sm text-slate-700">
+                          {det.qualificacao_qbq.atividades_cbo.slice(0, 4).map((ativ) => (
+                            <li key={ativ} className="flex items-start gap-1.5">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#0A2540] shrink-0 mt-0.5" aria-hidden="true" />
+                              <span>{ativ}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
 
                   {href && (
-                    <div className="pt-2 border-t border-slate-100">
+                    <div className="pt-3 border-t border-slate-100">
                       <Link
                         href={href}
                         className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0A2540] hover:text-[#BA2221] transition-colors"
                       >
-                        <span>Ver ficha completa de {det.titulo}</span>
+                        <span>Ver ficha completa de {tituloNatural}</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
                     </div>

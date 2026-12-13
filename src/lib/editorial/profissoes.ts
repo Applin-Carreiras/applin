@@ -453,27 +453,68 @@ export async function fetchProfissaoMvpBySlug(
 }
 
 /**
+ * Normaliza capitalização de títulos vindos da CBO/Base dos Dados para português natural,
+ * preservando siglas técnicas.
+ */
+const CBO_LOWERCASE_CONNECTORS = new Set([
+  "a", "ao", "aos", "as", "com", "da", "das", "de", "do", "dos",
+  "e", "em", "na", "nas", "no", "nos", "o", "os", "ou", "para", "por", "sem",
+]);
+const CBO_UPPERCASE_ACRONYMS = new Set([
+  "ATS", "CBO", "CLT", "CNH", "CNC", "EAD", "EPI", "EPIS",
+  "FGTS", "INSS", "MEI", "MTE", "NR", "NRS", "PCD", "RH", "SUS", "TI", "UF", "UTI",
+]);
+
+export function formatPortugueseJobTitle(raw: string): string {
+  const cleaned = String(raw || "").trim().replace(/\s+/g, " ");
+  if (!cleaned) return "";
+
+  return cleaned
+    .split(" ")
+    .map((word, idx) => {
+      const match = word.match(/^([^A-Za-zÀ-ÿ0-9]*)([A-Za-zÀ-ÿ0-9-]+)([^A-Za-zÀ-ÿ0-9]*)$/);
+      if (!match) return word;
+      const [, prefix, core, suffix] = match;
+      const upper = core.toUpperCase();
+      if (CBO_UPPERCASE_ACRONYMS.has(upper)) {
+        return `${prefix}${upper}${suffix}`;
+      }
+      const lower = core.toLowerCase();
+      if (idx === 0) {
+        return `${prefix}${lower.charAt(0).toUpperCase()}${lower.slice(1)}${suffix}`;
+      }
+      if (CBO_LOWERCASE_CONNECTORS.has(lower)) {
+        return `${prefix}${lower}${suffix}`;
+      }
+      return `${prefix}${lower}${suffix}`;
+    })
+    .join(" ");
+}
+
+/**
  * Gera 4 perguntas frequentes 100% factuais a partir dos dados oficiais do JSON da ocupação.
  */
 export function buildProfissaoFaqItems(detalhe: ProfissaoDetalhe): ProfissaoFaqItem[] {
-  const { titulo, cbo_formatado, hierarquia, sinonimos, mercado_caged_12m } = detalhe;
+  const titulo = formatPortugueseJobTitle(detalhe.titulo);
+  const { cbo_formatado, hierarquia, sinonimos, mercado_caged_12m } = detalhe;
+  const familiaTitulo = formatPortugueseJobTitle(hierarquia.familia.titulo);
   const itens: ProfissaoFaqItem[] = [];
 
   const sinonimosTexto =
     sinonimos.length > 0
-      ? ` Também é conhecida na tabela do MTE por sinônimos como ${sinonimos.slice(0, 4).join(", ")}.`
+      ? ` Também é conhecida na tabela do MTE por sinônimos como ${sinonimos.slice(0, 4).map((s) => formatPortugueseJobTitle(s)).join(", ")}.`
       : "";
 
   itens.push({
     question: `Qual é o código CBO de ${titulo}?`,
-    answer: `O código oficial de ${titulo} na Classificação Brasileira de Ocupações (CBO 2002 / MTE) é ${cbo_formatado}, pertencente à família ${hierarquia.familia.codigo} (${hierarquia.familia.titulo}).${sinonimosTexto}`,
+    answer: `O código oficial de ${titulo} na Classificação Brasileira de Ocupações (CBO 2002 / MTE) é ${cbo_formatado}, pertencente à família ${hierarquia.familia.codigo} (${familiaTitulo}).${sinonimosTexto}`,
   });
 
   if (mercado_caged_12m.disponivel && mercado_caged_12m.geral) {
     const g = mercado_caged_12m.geral;
     const faixaTexto =
       g.salario_admissao_p25 !== null && g.salario_admissao_p75 !== null
-        ? ` A faixa salarial central (entre 25% e 75% das contratações) vai de ${formatCurrencyBrl(g.salario_admissao_p25)} a ${formatCurrencyBrl(g.salario_admissao_p75)}.`
+        ? ` A faixa salarial comum (entre 25% e 75% das contratações) vai de ${formatCurrencyBrl(g.salario_admissao_p25)} a ${formatCurrencyBrl(g.salario_admissao_p75)}.`
         : "";
     itens.push({
       question: `Qual é o salário de admissão de ${titulo} no Brasil?`,
