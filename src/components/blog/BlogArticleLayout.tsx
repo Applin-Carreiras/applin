@@ -35,6 +35,8 @@ import MostReadArticlesSection from "@/components/editorial/MostReadArticlesSect
 import MostRecentArticlesSection, {
   resolveMostRecentArticles,
 } from "@/components/editorial/MostRecentArticlesSection";
+import { CareerRecommendationsBlock } from "@/components/editorial/tools/ToolNextStepsCard";
+import { resolveCareerRecommendationsForPost } from "@/lib/editorial/careerRecommendations";
 
 function textContent(node: ReactNode): string {
   return Children.toArray(node)
@@ -189,6 +191,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const isSensitive = isSensitiveTopic(post);
   const hasDesktopToc = !isNews && Boolean(tocItems && tocItems.length > 0);
   const authorEntity = resolveAuthorEntity(post.authorName);
+  const careerRecommendations = resolveCareerRecommendationsForPost(post);
   const publishedAt = isNews ? post.publishedAt : post.publishedAt || post.updatedAt;
   const editorialUpdatedAt = isNews ? post.editorialUpdatedAt : post.updatedAt;
   const hasMeaningfulUpdate = hasMeaningfulEditorialUpdate(post.publishedAt, editorialUpdatedAt);
@@ -459,6 +462,14 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </aside>
+
+          {/* 3.5. Trilhas contextuais gratuitas (Capacitação/EAD, Certificações NR e MEI) em guias */}
+          {!isNews && careerRecommendations.length > 0 && (
+            <CareerRecommendationsBlock
+              recommendations={careerRecommendations}
+              variant="standalone"
+            />
+          )}
 
           {/* 4. Tópicos Relacionados + Card do Autor */}
           <BlogTopicTags tags={post.tags} />

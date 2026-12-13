@@ -276,6 +276,25 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).toContain("Criar currículo grátis agora");
   });
 
+  it("renders contextual career/MEI recommendations at the end of guides but not news", () => {
+    const guideHtml = renderToStaticMarkup(
+      <BlogArticleLayout post={basePost} Content={DummyContent} />
+    );
+    expect(guideHtml).toContain('data-testid="career-recommendations-card"');
+    expect(guideHtml).toContain("O Applin não realiza venda ou intermediação de cursos.");
+
+    const newsPost = {
+      ...basePost,
+      type: "news" as const,
+      title: "Caged aponta recorde de contratações no primeiro trimestre",
+      slug: "recorde-contratacoes-primeiro-trimestre" as BlogPostSlug,
+    };
+    const newsHtml = renderToStaticMarkup(
+      <BlogArticleLayout post={newsPost} Content={DummyContent} />
+    );
+    expect(newsHtml).not.toContain('data-testid="career-recommendations-card"');
+  });
+
   it("renders Últimas notícias ranking with /noticias link on news posts", () => {
     const newsPost = {
       ...basePost,
