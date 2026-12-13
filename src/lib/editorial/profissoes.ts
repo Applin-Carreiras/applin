@@ -11,13 +11,12 @@
 export const PROFISSOES_CDN_BASE = "https://cdn.applin.com.br/dados/profissoes";
 
 /**
- * Ativar para `true` assim que a rota `/profissoes/[slug]` (applin#229) estiver publicada.
- * Mantido como `false` na entrega da #230 para evitar 404 e falha no `validate:links`.
+ * Vertical `/profissoes` e `/profissoes/[slug]` (MVP 30 CBOs prioritários — applin#229).
  */
-export const PROFISSOES_VERTICAL_ENABLED = false;
+export const PROFISSOES_VERTICAL_ENABLED = true;
 
-export function getProfissaoHref(slug: string): string | null {
-  if (!PROFISSOES_VERTICAL_ENABLED || !slug) return null;
+export function getProfissaoHref(slug: string, prioritariaMvp = false): string | null {
+  if (!PROFISSOES_VERTICAL_ENABLED || !prioritariaMvp || !slug) return null;
   return `/profissoes/${slug}`;
 }
 
@@ -317,4 +316,190 @@ export function formatCurrencyBrl(value: number | null | undefined): string {
 export function formatIntegerPtBr(value: number | null | undefined): string {
   if (value === null || value === undefined || Number.isNaN(value)) return "—";
   return Math.round(value).toLocaleString("pt-BR");
+}
+
+export interface ProfissaoHierarquiaNo {
+  readonly codigo: string;
+  readonly titulo: string;
+}
+
+export interface ProfissaoRelacionada {
+  readonly cbo: string;
+  readonly slug: string;
+  readonly titulo: string;
+}
+
+export interface ProfissaoCagedResumo {
+  readonly admissoes: number;
+  readonly desligamentos: number;
+  readonly saldo: number;
+  readonly salario_admissao_medio: number | null;
+  readonly salario_admissao_mediano: number | null;
+  readonly salario_admissao_p25: number | null;
+  readonly salario_admissao_p75: number | null;
+  readonly amostra_salarial: number;
+}
+
+export interface ProfissaoCagedRecorte45 extends ProfissaoCagedResumo {
+  readonly participacao_admissoes_pct: number;
+}
+
+export interface ProfissaoCagedUf {
+  readonly uf: string;
+  readonly codigo_ibge: string;
+  readonly nome_uf: string;
+  readonly admissoes: number;
+  readonly desligamentos: number | null;
+  readonly saldo: number;
+  readonly admissoes_45_mais: number | null;
+  readonly saldo_45_mais: number | null;
+  readonly salario_admissao_medio: number | null;
+  readonly salario_admissao_mediano: number | null;
+}
+
+export interface ProfissaoQualificacaoQbq {
+  readonly disponivel: boolean;
+  readonly nivel_qualificacao: string | null;
+  readonly escolaridade_referencia: string | null;
+  readonly descricao_sumaria: string | null;
+  readonly conhecimentos: readonly string[];
+  readonly habilidades: readonly string[];
+  readonly atitudes: readonly string[];
+  readonly atividades_cbo: readonly string[];
+}
+
+export interface ProfissaoDetalhe {
+  readonly versao_schema: string;
+  readonly cbo: string;
+  readonly cbo_formatado: string;
+  readonly slug: string;
+  readonly titulo: string;
+  readonly ativa: boolean;
+  readonly prioritaria_mvp: boolean;
+  readonly hierarquia: {
+    readonly grande_grupo: ProfissaoHierarquiaNo;
+    readonly subgrupo_principal: ProfissaoHierarquiaNo;
+    readonly subgrupo: ProfissaoHierarquiaNo;
+    readonly familia: ProfissaoHierarquiaNo;
+  };
+  readonly sinonimos: readonly string[];
+  readonly ocupacoes_relacionadas: readonly ProfissaoRelacionada[];
+  readonly mercado_caged_12m: {
+    readonly disponivel: boolean;
+    readonly janela_inicio: string | null;
+    readonly janela_fim: string | null;
+    readonly meses_cobertos: number;
+    readonly geral: ProfissaoCagedResumo | null;
+    readonly recorte_45_mais: ProfissaoCagedRecorte45 | null;
+    readonly por_uf: readonly ProfissaoCagedUf[];
+  };
+  readonly estoque_rais: Record<string, unknown> | null;
+  readonly qualificacao_qbq: ProfissaoQualificacaoQbq;
+  readonly controle_temporal: {
+    readonly periodo_referencia: string;
+    readonly granularidade: string;
+    readonly coletado_em: string;
+    readonly valido_para_noticia_ate: string;
+    readonly status_frescor: "fresco_noticia_rapida" | "evergreen_digital_pr" | "expirado_revalidar";
+  };
+  readonly rastreabilidade: {
+    readonly fonte_primaria: string;
+    readonly metodologia_curta: string;
+    readonly citacao_pronta: string;
+    readonly fontes_links: ReadonlyArray<{ readonly nome: string; readonly url: string }>;
+  };
+}
+
+export interface ProfissaoFaqItem {
+  readonly question: string;
+  readonly answer: string;
+}
+
+/**
+ * Busca a ficha individual completa (`ocupacoes/<cbo>.json`) na CDN com cache ISR.
+ */
+export async function fetchProfissaoByCbo(cbo: string): Promise<ProfissaoDetalhe | null> {
+  const digits = extractCboDigits(cbo);
+  if (digits.length !== 6) return null;
+
+  try {
+    const res = await fetch(`${PROFISSOES_CDN_BASE}/ocupacoes/${digits}.json`, {
+      next: { revalidate: 3600, tags: ["profissoes-data"] },
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as ProfissaoDetalhe;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Resolve uma ocupação estritamente dentro do conjunto MVP (`manifest.ocupacoes_destaque`).
+ * Retorna `null` para slugs fora do MVP (evitando indexação em massa de 2.700 páginas).
+ */
+export async function fetchProfissaoMvpBySlug(
+  slug: string,
+): Promise<{ manifest: ProfissoesManifest; detalhe: ProfissaoDetalhe } | null> {
+  const manifest = await fetchProfissoesManifest();
+  if (!manifest) return null;
+
+  const destaque = manifest.ocupacoes_destaque.find((item) => item.slug === slug);
+  if (!destaque) return null;
+
+  const detalhe = await fetchProfissaoByCbo(destaque.cbo);
+  if (!detalhe) return null;
+
+  return { manifest, detalhe };
+}
+
+/**
+ * Gera 4 perguntas frequentes 100% factuais a partir dos dados oficiais do JSON da ocupação.
+ */
+export function buildProfissaoFaqItems(detalhe: ProfissaoDetalhe): ProfissaoFaqItem[] {
+  const { titulo, cbo_formatado, hierarquia, sinonimos, mercado_caged_12m } = detalhe;
+  const itens: ProfissaoFaqItem[] = [];
+
+  const sinonimosTexto =
+    sinonimos.length > 0
+      ? ` Também é conhecida na tabela do MTE por sinônimos como ${sinonimos.slice(0, 4).join(", ")}.`
+      : "";
+
+  itens.push({
+    question: `Qual é o código CBO de ${titulo}?`,
+    answer: `O código oficial de ${titulo} na Classificação Brasileira de Ocupações (CBO 2002 / MTE) é ${cbo_formatado}, pertencente à família ${hierarquia.familia.codigo} (${hierarquia.familia.titulo}).${sinonimosTexto}`,
+  });
+
+  if (mercado_caged_12m.disponivel && mercado_caged_12m.geral) {
+    const g = mercado_caged_12m.geral;
+    const faixaTexto =
+      g.salario_admissao_p25 !== null && g.salario_admissao_p75 !== null
+        ? ` A faixa salarial central (entre 25% e 75% das contratações) vai de ${formatCurrencyBrl(g.salario_admissao_p25)} a ${formatCurrencyBrl(g.salario_admissao_p75)}.`
+        : "";
+    itens.push({
+      question: `Qual é o salário de admissão de ${titulo} no Brasil?`,
+      answer: `Nos últimos ${mercado_caged_12m.meses_cobertos} meses fechados do Novo CAGED (${mercado_caged_12m.janela_inicio} a ${mercado_caged_12m.janela_fim}), o salário mediano de admissão CLT para ${titulo} foi de ${formatCurrencyBrl(g.salario_admissao_mediano)} e a média de ${formatCurrencyBrl(g.salario_admissao_medio)}.${faixaTexto}`,
+    });
+  }
+
+  if (mercado_caged_12m.disponivel && mercado_caged_12m.recorte_45_mais) {
+    const r45 = mercado_caged_12m.recorte_45_mais;
+    const saldoStr = r45.saldo >= 0 ? `+${formatIntegerPtBr(r45.saldo)}` : formatIntegerPtBr(r45.saldo);
+    itens.push({
+      question: `Profissionais com 45 anos ou mais são contratados como ${titulo}?`,
+      answer: `Sim. No período de ${mercado_caged_12m.janela_inicio} a ${mercado_caged_12m.janela_fim}, o Novo CAGED registrou ${formatIntegerPtBr(r45.admissoes)} admissões de profissionais com 45 anos ou mais na ocupação ${titulo} (${r45.participacao_admissoes_pct.toFixed(1).replace(".", ",")}% de todas as contratações da função, com saldo de ${saldoStr} vagas e salário mediano de ${formatCurrencyBrl(r45.salario_admissao_mediano)}).`,
+    });
+  }
+
+  if (mercado_caged_12m.por_uf.length > 0) {
+    const top3 = mercado_caged_12m.por_uf
+      .slice(0, 3)
+      .map((u) => `${u.nome_uf} (${formatIntegerPtBr(u.admissoes)} admissões)`)
+      .join(", ");
+    itens.push({
+      question: `Quais estados mais contratam ${titulo}?`,
+      answer: `No recorte estadual dos últimos ${mercado_caged_12m.meses_cobertos} meses do Novo CAGED, os estados com maior volume de contratações formais para ${titulo} foram: ${top3}.`,
+    });
+  }
+
+  return itens;
 }

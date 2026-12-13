@@ -131,7 +131,9 @@ describe("profissoes CBO search engine", () => {
     expect(withInactive.map((r) => r.item.cbo)).toEqual(["514320", "514399"]);
   });
 
-  it("keeps profissoes vertical link disabled until #229 is published", () => {
+  it("returns /profissoes/[slug] only for MVP priority occupations", () => {
+    expect(getProfissaoHref("faxineiro-514320", true)).toBe("/profissoes/faxineiro-514320");
+    expect(getProfissaoHref("faxineiro-514320", false)).toBeNull();
     expect(getProfissaoHref("faxineiro-514320")).toBeNull();
   });
 

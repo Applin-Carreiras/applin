@@ -1,0 +1,161 @@
+import {
+  buildApplinOrganization,
+  buildApplinWebSite,
+} from "./StructuredData";
+import type {
+  ProfissaoDetalhe,
+  ProfissaoFaqItem,
+  ProfissoesManifest,
+} from "@/lib/editorial/profissoes";
+
+const SITE_URL = "https://applin.com.br";
+
+/**
+ * Schema.org CollectionPage + BreadcrumbList para o hub /profissoes.
+ */
+export function buildProfissoesHubSchema(manifest: ProfissoesManifest | null) {
+  const hubUrl = `${SITE_URL}/profissoes`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildApplinOrganization(),
+      buildApplinWebSite(),
+      {
+        "@type": "CollectionPage",
+        "@id": `${hubUrl}#collection`,
+        name: "Profissões e Salários CBO 2002 | Applin Carreiras",
+        url: hubUrl,
+        description:
+          "Guia oficial de profissões e códigos CBO 2002 com salários de admissão CLT (Novo CAGED 12m), recorte 45+ por estado e atividades oficiais do MTE.",
+        inLanguage: "pt-BR",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        breadcrumb: { "@id": `${hubUrl}#breadcrumb` },
+        ...(manifest?.gerado_em ? { dateModified: manifest.gerado_em } : {}),
+        about: [
+          {
+            "@type": "Thing",
+            name: "Ministério do Trabalho e Emprego",
+            sameAs: "https://www.wikidata.org/wiki/Q10330366",
+          },
+          {
+            "@type": "Thing",
+            name: "Mercado de trabalho e emprego",
+            sameAs: "https://www.wikidata.org/wiki/Q650462",
+          },
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${hubUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Profissões", item: hubUrl },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Schema.org Occupation + BreadcrumbList + FAQPage para /profissoes/[slug].
+ * Estritamente sem Article/BlogPosting e sem nós comerciais de preço.
+ */
+export function buildProfissaoSchema(
+  detalhe: ProfissaoDetalhe,
+  faqItems: readonly ProfissaoFaqItem[],
+) {
+  const pageUrl = `${SITE_URL}/profissoes/${detalhe.slug}`;
+  const occupationId = `${pageUrl}#occupation`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const faqId = `${pageUrl}#faq`;
+
+  const geral = detalhe.mercado_caged_12m.geral;
+  const hasSalary =
+    detalhe.mercado_caged_12m.disponivel &&
+    geral !== null &&
+    (geral.salario_admissao_mediano !== null || geral.salario_admissao_medio !== null);
+
+  const skillsList =
+    detalhe.qualificacao_qbq.disponivel &&
+    (detalhe.qualificacao_qbq.habilidades.length > 0 || detalhe.qualificacao_qbq.conhecimentos.length > 0)
+      ? [...detalhe.qualificacao_qbq.habilidades, ...detalhe.qualificacao_qbq.conhecimentos].slice(0, 12)
+      : detalhe.qualificacao_qbq.atividades_cbo.slice(0, 10);
+
+  const occupationNode: Record<string, unknown> = {
+    "@type": "Occupation",
+    "@id": occupationId,
+    name: detalhe.titulo,
+    occupationalCategory: detalhe.cbo_formatado,
+    description: `Ficha oficial da ocupação ${detalhe.titulo} (CBO ${detalhe.cbo_formatado}), família ${detalhe.hierarquia.familia.codigo} (${detalhe.hierarquia.familia.titulo}), com salários de admissão CLT e contratações 45+ do Novo CAGED.`,
+    occupationLocation: {
+      "@type": "Country",
+      name: "Brasil",
+    },
+    ...(detalhe.sinonimos.length > 0 ? { alternateName: detalhe.sinonimos.slice(0, 10) } : {}),
+    ...(skillsList.length > 0 ? { skills: skillsList.join("; ") } : {}),
+    ...(detalhe.qualificacao_qbq.atividades_cbo.length > 0
+      ? { responsibilities: detalhe.qualificacao_qbq.atividades_cbo.slice(0, 8).join("; ") }
+      : {}),
+    ...(hasSalary && geral
+      ? {
+          estimatedSalary: {
+            "@type": "MonetaryAmountDistribution",
+            name: "Salário mensal de admissão CLT (Novo CAGED 12 meses)",
+            currency: "BRL",
+            duration: "P1M",
+            ...(geral.salario_admissao_mediano !== null ? { median: geral.salario_admissao_mediano } : {}),
+            ...(geral.salario_admissao_p25 !== null ? { percentile25: geral.salario_admissao_p25 } : {}),
+            ...(geral.salario_admissao_p75 !== null ? { percentile75: geral.salario_admissao_p75 } : {}),
+          },
+        }
+      : {}),
+  };
+
+  const graph: Record<string, unknown>[] = [
+    buildApplinOrganization(),
+    buildApplinWebSite(),
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      name: `${detalhe.titulo} (CBO ${detalhe.cbo_formatado}): Salário e Mercado de Trabalho`,
+      url: pageUrl,
+      inLanguage: "pt-BR",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      breadcrumb: { "@id": breadcrumbId },
+      mainEntity: { "@id": occupationId },
+      dateModified: detalhe.controle_temporal.coletado_em,
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": breadcrumbId,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Profissões", item: `${SITE_URL}/profissoes` },
+        { "@type": "ListItem", position: 3, name: `${detalhe.titulo} (CBO ${detalhe.cbo_formatado})`, item: pageUrl },
+      ],
+    },
+    occupationNode,
+  ];
+
+  if (faqItems.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": faqId,
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    });
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
+  };
+}

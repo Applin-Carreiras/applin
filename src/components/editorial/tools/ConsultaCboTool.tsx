@@ -270,7 +270,7 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
             <ul className="space-y-3.5" role="list">
               {visibleResults.map(({ item, matchedSinonimo }) => {
                 const isCopied = copiedCbo === item.cbo_formatado;
-                const profissaoHref = getProfissaoHref(item.slug);
+                const profissaoHref = getProfissaoHref(item.slug, item.prioritaria_mvp);
 
                 return (
                   <li

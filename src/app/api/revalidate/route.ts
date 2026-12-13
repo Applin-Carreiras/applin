@@ -103,6 +103,13 @@ export async function POST(request: NextRequest) {
       revalidatePath("/sitemap.xml");
     }
 
+    if (tags.includes("profissoes-data")) {
+      revalidatePath("/profissoes");
+      revalidatePath("/profissoes/[slug]", "page");
+      revalidatePath("/sitemap-profissoes.xml");
+      revalidatePath("/ferramentas/consulta-cbo");
+    }
+
     return NextResponse.json({
       revalidated: true,
       now: Date.now(),
