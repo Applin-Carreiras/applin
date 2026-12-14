@@ -367,14 +367,17 @@ export default function ComparadorProfissoesTool({
                     {/* Salários (microcopy "Faixa comum", sem borda pesada) */}
                     <div className="rounded-lg bg-[#F8FAFC] p-3.5 space-y-1">
                       <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        Salário mediano de admissão (CLT)
+                        Salário mediano de admissão (CLT — geral)
                       </p>
                       <p className="font-serif text-2xl font-bold text-[#0A2540] tabular-nums">
                         {formatCurrencyBrl(g?.salario_admissao_mediano ?? g?.salario_admissao_medio)}
                       </p>
                       <p className="text-xs text-slate-600 tabular-nums">
-                        Média: {formatCurrencyBrl(g?.salario_admissao_medio)} · Faixa comum:{" "}
+                        Média geral: {formatCurrencyBrl(g?.salario_admissao_medio)} · Faixa P25–P75:{" "}
                         {formatCurrencyBrl(g?.salario_admissao_p25)} a {formatCurrencyBrl(g?.salario_admissao_p75)}
+                      </p>
+                      <p className="text-[11px] text-slate-500">
+                        A faixa P25–P75 indica aproximadamente os 50% centrais dos salários de admissão válidos (não é piso nem teto salarial).
                       </p>
                     </div>
 
@@ -382,7 +385,7 @@ export default function ComparadorProfissoesTool({
                     <div className="grid grid-cols-2 gap-2.5">
                       <div className="rounded-lg bg-[#F8FAFC] p-3">
                         <span className="text-[11px] font-semibold uppercase text-slate-500 block">
-                          Admissões (12m)
+                          Admissões gerais (12m)
                         </span>
                         <span className="text-base font-bold text-slate-900 tabular-nums">
                           {formatIntegerPtBr(g?.admissoes)}
