@@ -1,0 +1,57 @@
+name: Sync Editorial Feeds (Indicators, Videos, Most Read)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-editorial-feeds
+  cancel-in-progress: true
+
+jobs:
+  sync-feeds:
+    name: Sync Indicators, Videos & Most Read to S3/CDN
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_REGION: ${{ secrets.AWS_REGION || 'us-east-2' }}
+      AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET || 'gb-core-blog-images-public-prod-genildoburgos' }}
+      DYNAMODB_TABLE_NAME: ${{ secrets.DYNAMODB_TABLE_NAME || 'applin_editorial' }}
+      NEXT_PUBLIC_SITE_URL: "https://applin.com.br"
+      REVALIDATION_SECRET: ${{ secrets.REVALIDATION_SECRET }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Indicators -> editorial/indicators.json
+        continue-on-error: true
+        run: npm run indicators:sync
+
+      - name: Sync Videos -> editorial/videos.json
+        continue-on-error: true
+        run: npm run videos:sync
+
+      - name: Sync Most Read -> editorial/most-read.json
+        continue-on-error: true
+        env:
+          GSC_KEY_FILE_CONTENT: ${{ secrets.GSC_KEY_FILE_CONTENT }}
+        run: |
+          if [ -n "$GSC_KEY_FILE_CONTENT" ]; then
+            npm run most-read:sync -- --revalidate
+          else
+            echo "GSC_KEY_FILE_CONTENT não configurado; pulando most-read."
+          fi

@@ -19,6 +19,9 @@
     "test": "vitest run",
     "validate:env": "node ./scripts/validate-env.mjs",
     "validate:news-seo": "node ./scripts/validate-news-seo.mjs",
+    "indicators:sync": "node ./scripts/sync-indicators-cdn.mjs",
+    "videos:sync": "node ./scripts/sync-videos-cdn.mjs",
+    "most-read:sync": "node ./scripts/sync-most-read.mjs",
     "cache:warm": "node ./scripts/warm-cache.mjs",
     "prebuild": "node scripts/validate-redirect-targets.mjs",
     "validate:redirects": "node scripts/validate-redirects.mjs"
