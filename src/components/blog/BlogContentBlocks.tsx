@@ -22,6 +22,7 @@ export interface BlogExampleBoxProps {
   children: ReactNode;
   copyText?: string;
   copyLabel?: string;
+  footerHint?: string;
   model?: { initiallyOpen: boolean; compactAfter: boolean };
   headingId?: string;
   articleSlug?: string;
@@ -41,6 +42,7 @@ export interface BlogComparisonRow {
 
 export interface BlogComparisonTableProps {
   rows: readonly BlogComparisonRow[];
+  hasSourceNote?: boolean;
 }
 
 export async function copyToClipboard(text: string): Promise<boolean> {
@@ -151,27 +153,29 @@ export function EditorialCopyButton({
   }
 
   return (
-    <div className={compact ? "shrink-0" : "mt-3"}>
+    <div className={compact ? "flex shrink-0 flex-col items-end" : "mt-2 flex shrink-0 flex-col items-start"}>
       <button
         type="button"
         onClick={handleCopy}
-        className={
-          compact
-            ? "inline-flex min-h-[48px] cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3 text-xs sm:text-sm font-semibold text-[#0A2540] hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
-            : "inline-flex min-h-[48px] cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 text-xs sm:text-sm font-semibold text-[#0A2540] hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
-        }
+        aria-label={status === "copied" ? successLabel : label}
+        title={status === "copied" ? successLabel : label}
+        className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 ${
+          status === "copied"
+            ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
+            : "border-slate-200/80 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+        }`}
       >
         {status === "copied" ? (
-          <Check className="size-3.5 sm:size-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+          <Check className="size-3.5 shrink-0" aria-hidden="true" />
         ) : (
-          <Copy className="size-3.5 sm:size-4" aria-hidden="true" />
+          <Copy className="size-3.5 shrink-0" aria-hidden="true" />
         )}
-        {status === "copied" ? successLabel : label}
+        <span>{status === "copied" ? successLabel : label}</span>
       </button>
       <div
         role="status"
         aria-live="polite"
-        className={status === "error" ? "mt-1 text-sm text-zinc-700 dark:text-zinc-200" : "sr-only"}
+        className={status === "error" ? "mt-1 text-right text-xs text-rose-700 dark:text-rose-300" : "sr-only"}
       >
         {status === "copied" && successMessage}
         {status === "error" && "Não foi possível copiar. Selecione o texto para copiar manualmente."}
@@ -184,7 +188,8 @@ export function BlogExampleBox({
   title,
   children,
   copyText,
-  copyLabel = "Copiar modelo",
+  copyLabel = "Copiar",
+  footerHint,
   model,
   headingId,
   articleSlug,
@@ -194,29 +199,24 @@ export function BlogExampleBox({
   const getResolvedText = () =>
     copyText || (contentRef.current ? extractTextFromElement(contentRef.current) : "");
 
-  const content = (
-    <>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-[#E2E8F0] pb-2.5 dark:border-zinc-800">
-        <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-          Substitua os termos sublinhados pelos seus dados
-        </span>
-        <EditorialCopyButton
-          compact
-          getText={getResolvedText}
-          label={copyLabel}
-          successLabel="Copiado!"
-          successMessage="Exemplo copiado para a área de transferência."
-          articleSlug={articleSlug}
-          resource={resource}
-        />
-      </div>
-      <div ref={contentRef} className="space-y-2.5 text-[15px] sm:text-base leading-[1.65] text-zinc-800 dark:text-zinc-200">
-        {children}
-      </div>
-    </>
+  const copyButton = (
+    <EditorialCopyButton
+      compact
+      getText={getResolvedText}
+      label={copyLabel}
+      successLabel="Copiado"
+      successMessage="Exemplo copiado para a área de transferência."
+      articleSlug={articleSlug}
+      resource={resource}
+    />
+  );
+  const body = (
+    <div ref={contentRef} className="space-y-2.5 px-4 py-3.5 text-[15px] sm:text-base leading-relaxed text-slate-800 dark:text-zinc-200">
+      {children}
+    </div>
   );
   const cardClass =
-    "not-prose min-w-0 rounded-lg border border-article-divider border-l-[3px] border-l-[#0A2540] bg-[#FFFFFF] dark:border-l-zinc-300 dark:bg-zinc-950";
+    "not-prose my-1 min-w-0 overflow-hidden rounded-xl border border-slate-200/90 bg-white dark:border-article-divider dark:bg-zinc-900/70";
 
   if (model) {
     return (
@@ -224,21 +224,39 @@ export function BlogExampleBox({
         id={headingId}
         open={model.initiallyOpen}
         data-copy-resource={resource}
-        className={`${cardClass} group ${model.compactAfter ? "mb-3!" : ""}`}
+        className={`${cardClass} group ${model.compactAfter ? "mb-0!" : ""}`}
       >
-        <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 bg-[#F8FAFC] dark:bg-zinc-900/60 px-3.5 py-2.5 text-[15px] sm:text-base font-semibold text-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-zinc-50 [&::-webkit-details-marker]:hidden rounded-t-lg group-open:rounded-b-none">
-          {title}
-          <ChevronDown className="size-4 shrink-0 text-zinc-500 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 bg-slate-50/70 px-4 py-2.5 text-[15px] font-semibold leading-snug text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-zinc-900 dark:text-zinc-100 [&::-webkit-details-marker]:hidden">
+          <span>{title}</span>
+          <ChevronDown className="size-4 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180 dark:text-zinc-400" aria-hidden="true" />
         </summary>
-        <div className="border-t border-article-divider p-3.5 sm:p-4">{content}</div>
+        <div className="border-t border-slate-100 dark:border-zinc-800">
+          {body}
+          <div className="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/50 px-4 py-2 dark:border-zinc-800 dark:bg-zinc-900/50">
+            <span className="text-xs leading-snug text-slate-500 dark:text-zinc-400">
+              {footerHint ?? "Substitua os termos entre colchetes pelos seus dados."}
+            </span>
+            {copyButton}
+          </div>
+        </div>
       </details>
     );
   }
 
   return (
-    <section className={`${cardClass} p-3.5 sm:p-4`} data-copy-resource={resource}>
-      <h3 id={headingId} className="mb-2.5 text-[15px] sm:text-base font-semibold text-[#0A2540] dark:text-zinc-50">{title}</h3>
-      {content}
+    <section className={cardClass} data-copy-resource={resource}>
+      <div className="flex items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/70 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900">
+        <h3 id={headingId} className="m-0 text-[15px] font-semibold leading-snug text-slate-900 dark:text-zinc-100">
+          {title}
+        </h3>
+        {copyButton}
+      </div>
+      {body}
+      {footerHint && (
+        <div className="border-t border-slate-100 bg-slate-50/50 px-4 py-2 text-xs leading-snug text-slate-500 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400">
+          {footerHint}
+        </div>
+      )}
     </section>
   );
 }
@@ -251,11 +269,11 @@ export function BlogChecklist({ items }: BlogChecklistProps) {
   );
 }
 
-export function BlogComparisonTable({ rows }: BlogComparisonTableProps) {
+export function BlogComparisonTable({ rows, hasSourceNote = false }: BlogComparisonTableProps) {
   if (!rows || rows.length === 0) return null;
 
   return (
-    <div className="not-prose my-8">
+    <div className={`not-prose ${hasSourceNote ? "mt-2 mb-0" : "my-2"}`}>
       <div className="hidden sm:block overflow-x-auto">
         <table className="w-full border-collapse border border-[#CBD5E1] bg-[#FFFFFF] text-left text-sm md:text-base leading-relaxed dark:border-zinc-700 dark:bg-zinc-950">
           <thead className="bg-[#F8FAFC] text-[#0C2340] dark:bg-zinc-900 dark:text-zinc-100">

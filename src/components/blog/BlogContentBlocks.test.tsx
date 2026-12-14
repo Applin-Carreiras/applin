@@ -42,9 +42,9 @@ describe("BlogContentBlocks", () => {
 
       expect(html).toContain("Modelo de Mensagem para WhatsApp");
       expect(html).toContain("Olá, tudo bem? Gostaria de enviar meu currículo para a vaga aberta.");
-      expect(html.match(/Copiar modelo/g)).toHaveLength(1);
-      expect(html).toContain("min-h-[48px]");
-      expect(html).toContain("border border-article-divider border-l-[3px] border-l-[#0A2540]");
+      expect(html.match(/>Copiar</g)).toHaveLength(1);
+      expect(html).toContain("min-h-[36px]");
+      expect(html).toContain("rounded-xl border border-slate-200/90 bg-white");
       expect(html).not.toContain("border-l-4");
       expect(html).toContain('aria-live="polite"');
     });
@@ -91,7 +91,7 @@ describe("BlogContentBlocks", () => {
 
       const copyButton = container!.querySelector("button") as HTMLButtonElement;
       expect(copyButton).not.toBeNull();
-      expect(copyButton.textContent).toContain("Copiar modelo");
+      expect(copyButton.textContent).toContain("Copiar");
 
       // Clica no botão de cópia
       await act(async () => {
@@ -105,21 +105,21 @@ describe("BlogContentBlocks", () => {
 
       expect(track).toHaveBeenCalledExactlyOnceWith("editorial_copy_success", "curriculo-teste", "resume");
 
-      // Feedback imediato "Copiado!" e aria-label atualizada
-      expect(copyButton.textContent).toContain("Copiado!");
+      // Feedback imediato "Copiado" e aria-label atualizada
+      expect(copyButton.textContent).toContain("Copiado");
       expect(container!.textContent).toContain("Exemplo copiado para a área de transferência");
 
       // Avança 1.9s (ainda deve estar no estado copiado)
       act(() => {
         vi.advanceTimersByTime(1900);
       });
-      expect(copyButton.textContent).toContain("Copiado!");
+      expect(copyButton.textContent).toContain("Copiado");
 
       // Avança mais 200ms (totalizando > 2s): volta ao estado padrão
       act(() => {
         vi.advanceTimersByTime(200);
       });
-      expect(copyButton.textContent).toContain("Copiar modelo");
+      expect(copyButton.textContent).toContain("Copiar");
 
       act(() => root.unmount());
     });
@@ -151,7 +151,7 @@ describe("BlogContentBlocks", () => {
       expect(writeTextMock).toHaveBeenCalledWith(
         "Primeiro parágrafo do exemplo.\n\nSegundo parágrafo com mais detalhes."
       );
-      expect(copyButton.textContent).toContain("Copiado!");
+      expect(copyButton.textContent).toContain("Copiado");
 
       act(() => root.unmount());
     });
@@ -180,7 +180,7 @@ describe("BlogContentBlocks", () => {
       });
 
       expect(execCommandMock).toHaveBeenCalledWith("copy");
-      expect(copyButton.textContent).toContain("Copiado!");
+      expect(copyButton.textContent).toContain("Copiado");
 
       act(() => root.unmount());
       Object.assign(navigator, { clipboard: originalClipboard });

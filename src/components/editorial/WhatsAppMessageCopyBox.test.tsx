@@ -26,7 +26,7 @@ describe("WhatsAppMessageCopyBox (WCAG 2.2 AAA & Senior Usability)", () => {
     container = null;
   });
 
-  it("renders message preview with 18px text and accessible elements", () => {
+  it("renders unified compact message card with placeholders highlighted and optional instructions", () => {
     const html = renderToStaticMarkup(
       <WhatsAppMessageCopyBox
         title="Modelo para WhatsApp"
@@ -38,16 +38,24 @@ describe("WhatsAppMessageCopyBox (WCAG 2.2 AAA & Senior Usability)", () => {
 
     expect(html).toContain("Modelo para WhatsApp");
     expect(html).toContain("Vaga de Porteiro");
-    expect(html).toContain(sampleMessage);
+    expect(html).toContain("[Seu Nome]");
+    expect(html).toContain("[Função]");
     expect(html).toContain("Copie e envie ao contratante.");
-    expect(html).toContain("text-lg");
-    expect(html).toContain("min-h-[48px]");
-    expect(html).toContain("border border-article-divider bg-article-utility");
+    expect(html).toContain("min-h-[36px]");
+    expect(html).toContain("rounded-xl border border-slate-200/90 bg-white");
     expect(html).not.toMatch(/shadow-|border-l-/);
     expect(html).toContain('aria-live="polite"');
     // Non-commercial guard: must not contain wa.me or commercial chat
     expect(html).not.toContain("https://wa.me");
     expect(html).not.toContain("api.whatsapp.com");
+
+    const withoutInstructionsHtml = renderToStaticMarkup(
+      <WhatsAppMessageCopyBox
+        title="Mensagem para setor pessoal"
+        messageText={sampleMessage}
+      />
+    );
+    expect(withoutInstructionsHtml).not.toContain("recrutador");
   });
 
   it("handles copy action via navigator.clipboard and updates feedback state", async () => {
@@ -70,14 +78,14 @@ describe("WhatsAppMessageCopyBox (WCAG 2.2 AAA & Senior Usability)", () => {
 
     const button = container!.querySelector("button") as HTMLButtonElement;
     expect(button).not.toBeNull();
-    expect(button.textContent).toContain("Copiar mensagem");
+    expect(button.textContent).toContain("Copiar");
 
     await act(async () => {
       button.click();
     });
 
     expect(writeTextMock).toHaveBeenCalledWith(sampleMessage);
-    expect(button.textContent).toContain("Mensagem copiada!");
+    expect(button.textContent).toContain("Copiado");
 
     const statusRegion = container!.querySelector('[role="status"]');
     expect(statusRegion?.textContent).toContain("Mensagem copiada para o seu celular!");
@@ -110,7 +118,7 @@ describe("WhatsAppMessageCopyBox (WCAG 2.2 AAA & Senior Usability)", () => {
     });
 
     expect(execCommandMock).toHaveBeenCalledWith("copy");
-    expect(button.textContent).toContain("Mensagem copiada!");
+    expect(button.textContent).toContain("Copiado");
 
     // Restaura
     Object.defineProperty(navigator, "clipboard", {
@@ -135,7 +143,7 @@ describe("WhatsAppMessageCopyBox (WCAG 2.2 AAA & Senior Usability)", () => {
       container!.querySelector("button")!.click();
     });
 
-    expect(container!.querySelector("button")?.textContent).toBe("Copiar mensagem");
+    expect(container!.querySelector("button")?.textContent).toBe("Copiar");
     expect(container!.querySelector('[role="status"]')?.textContent).toContain("copiar manualmente");
     expect(document.querySelector('textarea[aria-hidden="true"]')).toBeNull();
     expect(track).not.toHaveBeenCalled();

@@ -413,10 +413,10 @@
   scrollbar-color: rgba(120, 120, 120, 0.25) transparent !important;
 }
 
-/* ─── Article Body Typography WCAG AAA: 18px base (text-lg), leading 1.75 ─── */
+/* ─── Article Body Typography WCAG AAA: 18px base (text-lg), leading 1.68 ─── */
 .blog-layout .prose {
   font-size: 1.125rem;
-  line-height: 1.75;
+  line-height: 1.68;
   width: 100%;
   max-width: 100%;
   color: #1f2937;
@@ -427,19 +427,19 @@
   color: #e2e8f0;
 }
 
-.blog-layout .prose p,
-.blog-layout .prose li {
+.blog-layout .prose p:not(.not-prose, .not-prose *),
+.blog-layout .prose li:not(.not-prose, .not-prose *) {
   font-size: 1.125rem;
-  line-height: 1.75;
+  line-height: 1.68;
   width: 100%;
   max-width: 100%;
   color: #1f2937;
 }
 
-.dark .blog-layout .prose p,
-.dark .blog-layout .prose li,
-[data-theme="obsidian"] .blog-layout .prose p,
-[data-theme="obsidian"] .blog-layout .prose li {
+.dark .blog-layout .prose p:not(.not-prose, .not-prose *),
+.dark .blog-layout .prose li:not(.not-prose, .not-prose *),
+[data-theme="obsidian"] .blog-layout .prose p:not(.not-prose, .not-prose *),
+[data-theme="obsidian"] .blog-layout .prose li:not(.not-prose, .not-prose *) {
   color: #e2e8f0;
 }
 
