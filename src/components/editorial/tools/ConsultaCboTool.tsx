@@ -376,7 +376,7 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
                       <div className="mt-4 pt-3.5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <div className="rounded-md bg-[#F8FAFC] px-3 py-2">
                           <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
-                            Salário mediano (admissão)
+                            Salário mediano (geral)
                           </span>
                           <span className="text-base font-bold text-[#0A2540] tabular-nums">
                             {formatCurrencyBrl(item.salario_admissao_mediano ?? item.salario_admissao_medio)}
@@ -459,9 +459,10 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
                     <span className="font-mono tabular-nums text-xs font-bold px-2 py-0.5 rounded bg-[#0A2540] text-white">
                       {occ.cbo_formatado}
                     </span>
-                    {occ.salario_admissao_mediano !== null && (
+                    {(occ.salario_admissao_mediano_45_mais ?? occ.salario_admissao_mediano) !== null && (
                       <span className="text-xs font-semibold text-slate-700 tabular-nums">
-                        Mediana: {formatCurrencyBrl(occ.salario_admissao_mediano)}
+                        {occ.salario_admissao_mediano_45_mais != null ? "Mediana 45+: " : "Mediana geral: "}
+                        {formatCurrencyBrl(occ.salario_admissao_mediano_45_mais ?? occ.salario_admissao_mediano)}
                       </span>
                     )}
                   </div>

@@ -89,10 +89,10 @@ export default function HomeProfissoesStrip({
               <dl className="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 grid grid-cols-2 gap-3 text-xs">
                 <div>
                   <dt className="text-[11px] text-slate-500 dark:text-zinc-400">
-                    Salário mediano
+                    {item.salario_admissao_mediano_45_mais != null ? "Mediana 45+" : "Salário mediano"}
                   </dt>
                   <dd className="mt-0.5 font-bold text-slate-900 dark:text-zinc-100 tabular-nums">
-                    {formatCurrencyBrl(item.salario_admissao_mediano)}
+                    {formatCurrencyBrl(item.salario_admissao_mediano_45_mais ?? item.salario_admissao_mediano)}
                   </dd>
                 </div>
                 <div>

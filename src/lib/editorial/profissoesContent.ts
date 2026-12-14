@@ -114,7 +114,7 @@ export function buildProfissaoEditorialSections(
     const medio = formatCurrencyBrl(g.salario_admissao_medio);
     const faixaTexto =
       g.salario_admissao_p25 !== null && g.salario_admissao_p75 !== null
-        ? `A faixa comum de contratação no país — que concentra a metade central de todas as admissões formais registradas — vai de ${formatCurrencyBrl(g.salario_admissao_p25)} a ${formatCurrencyBrl(g.salario_admissao_p75)} por mês.`
+        ? `A faixa P25–P75 — que representa aproximadamente os 50% centrais dos salários de admissão válidos (sem equivaler a piso ou teto salarial) — vai de ${formatCurrencyBrl(g.salario_admissao_p25)} a ${formatCurrencyBrl(g.salario_admissao_p75)} por mês.`
         : "Os valores variam conforme o porte da empresa, o piso salarial do sindicato local e a experiência comprovada.";
 
     sections.push({

@@ -199,9 +199,9 @@ export default async function ProfissaoDetailPage({
                   {formatCurrencyBrl(geral.salario_admissao_mediano ?? geral.salario_admissao_medio)}
                 </p>
                 <p className="mt-1 text-xs text-slate-600 tabular-nums">
-                  Média: {formatCurrencyBrl(geral.salario_admissao_medio)}
+                  Média geral: {formatCurrencyBrl(geral.salario_admissao_medio)}
                   {geral.salario_admissao_p25 !== null && geral.salario_admissao_p75 !== null
-                    ? ` · Faixa comum: ${formatCurrencyBrl(geral.salario_admissao_p25)} a ${formatCurrencyBrl(geral.salario_admissao_p75)}`
+                    ? ` · P25–P75 (50% centrais): ${formatCurrencyBrl(geral.salario_admissao_p25)} a ${formatCurrencyBrl(geral.salario_admissao_p75)}`
                     : ""}
                 </p>
               </div>

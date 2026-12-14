@@ -183,7 +183,7 @@ const TOOL_FAQS: Record<string, { title: string; items: FaqItem[] }> = {
       {
         question: 'O que significa a faixa salarial P25 a P75?',
         answer:
-          'A faixa P25 a P75 concentra os 50% centrais de todas as admissões formais registradas no Novo CAGED nos últimos 12 meses. Ela mostra o piso mais comum de entrada (P25) e o patamar alcançado nas melhores contratações da função (P75).',
+          'A faixa P25 a P75 representa aproximadamente os 50% centrais dos salários de admissão válidos registrados no Novo CAGED nos últimos 12 meses. Ela não equivale a piso salarial nem a teto salarial da categoria, mostrando apenas onde se concentra a metade intermediária das contratações formais.',
       },
       {
         question: 'Como interpretar o saldo de vagas e as contratações 45+?',

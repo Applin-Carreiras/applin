@@ -152,7 +152,7 @@ describe("IndicatorsHubPage (/indicadores) & Detail Pages (/indicadores/[slug])"
     const jsx = await IndicatorDetailPage({ params: Promise.resolve({ slug: "caged" }) });
     const html = renderToStaticMarkup(jsx);
 
-    expect(html).toContain("Vagas CLT (Caged)");
+    expect(html).toContain("Saldo de empregos CLT (Caged)");
     expect(html).not.toContain("Contratações Formais 45+ por Estado");
   });
 });

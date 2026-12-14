@@ -27,6 +27,7 @@ export interface ProfissaoDestaque {
   readonly titulo: string;
   readonly admissoes_45_mais_12m: number | null;
   readonly salario_admissao_mediano: number | null;
+  readonly salario_admissao_mediano_45_mais?: number | null;
 }
 
 export interface ProfissoesManifest {
@@ -150,7 +151,28 @@ export async function fetchProfissoesManifest(): Promise<ProfissoesManifest | nu
       next: { revalidate: 3600, tags: ["profissoes-data"] },
     });
     if (!res.ok) return null;
-    return (await res.json()) as ProfissoesManifest;
+    const manifest = (await res.json()) as ProfissoesManifest;
+    if (!Array.isArray(manifest.ocupacoes_destaque) || manifest.ocupacoes_destaque.length === 0) {
+      return manifest;
+    }
+
+    const enriched = await Promise.all(
+      manifest.ocupacoes_destaque.slice(0, 8).map(async (occ) => {
+        const det = await fetchProfissaoByCbo(occ.cbo);
+        const mediano45 = det?.mercado_caged_12m?.recorte_45_mais?.salario_admissao_mediano ?? null;
+        return mediano45 !== null
+          ? { ...occ, salario_admissao_mediano_45_mais: mediano45 }
+          : occ;
+      }),
+    );
+
+    return {
+      ...manifest,
+      ocupacoes_destaque: [
+        ...enriched,
+        ...manifest.ocupacoes_destaque.slice(8),
+      ],
+    };
   } catch {
     return null;
   }
@@ -514,7 +536,7 @@ export function buildProfissaoFaqItems(detalhe: ProfissaoDetalhe): ProfissaoFaqI
     const g = mercado_caged_12m.geral;
     const faixaTexto =
       g.salario_admissao_p25 !== null && g.salario_admissao_p75 !== null
-        ? ` A faixa salarial comum (entre 25% e 75% das contratações) vai de ${formatCurrencyBrl(g.salario_admissao_p25)} a ${formatCurrencyBrl(g.salario_admissao_p75)}.`
+        ? ` A faixa P25–P75 (aproximadamente os 50% centrais dos salários de admissão válidos) vai de ${formatCurrencyBrl(g.salario_admissao_p25)} a ${formatCurrencyBrl(g.salario_admissao_p75)}.`
         : "";
     itens.push({
       question: `Qual é o salário de admissão de ${titulo} no Brasil?`,
