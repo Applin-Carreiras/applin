@@ -106,6 +106,11 @@ export async function POST(request: NextRequest) {
       revalidatePath("/");
     }
 
+    if (tags.includes("podcast-feed")) {
+      revalidatePath("/");
+      revalidatePath("/podcasts");
+    }
+
     if (tags.includes("web-stories-feed")) {
       revalidatePath("/");
       revalidatePath("/[section]", "page");

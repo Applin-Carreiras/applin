@@ -186,7 +186,7 @@ export async function getLiveApplinLePodcasts(): Promise<ApplinLePodcastEpisode[
       method: "GET",
       signal: AbortSignal.timeout(2000),
       next: {
-        revalidate: 300,
+        revalidate: 3600,
         tags: ["podcast-feed"],
       },
     });

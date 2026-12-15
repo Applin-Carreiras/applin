@@ -157,7 +157,7 @@ function normalizeArticleType(
 }
 
 /**
- * Busca o catálogo mestre editorial publicado na CDN (com cache ISR curto).
+ * Busca o catálogo mestre editorial publicado na CDN (ISR de 1h + invalidação sob demanda via tags).
  */
 export async function fetchCdnEditorialIndex(options?: {
   skipCache?: boolean;
@@ -171,7 +171,7 @@ export async function fetchCdnEditorialIndex(options?: {
         ? { cache: "no-store" as RequestCache }
         : {
             next: {
-              revalidate: 300,
+              revalidate: 3600,
               tags: ["blog-feed", "news-feed", "sitemap-news"],
             },
           }),

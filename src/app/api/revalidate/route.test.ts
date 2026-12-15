@@ -133,4 +133,18 @@ describe("POST /api/revalidate", () => {
     expect(revalidatePath).toHaveBeenCalledWith("/ferramentas/consulta-cbo");
     expect(revalidatePath).toHaveBeenCalledWith("/ferramentas/comparador-profissoes");
   });
+
+  it("revalidates Home and /podcasts on podcast-feed tag", async () => {
+    const response = await POST(
+      req(`secret=${TEST_SECRET}`, {
+        body: JSON.stringify({
+          tags: ["podcast-feed"],
+        }),
+      }),
+    );
+    expect(response.status).toBe(200);
+    expect(revalidateTag).toHaveBeenCalledWith("podcast-feed", "default");
+    expect(revalidatePath).toHaveBeenCalledWith("/");
+    expect(revalidatePath).toHaveBeenCalledWith("/podcasts");
+  });
 });
