@@ -411,9 +411,11 @@ export function GlobalPodcastProvider({ children }: { children: ReactNode }) {
     if (!upNext) return;
     if (upNext.secondsLeft <= 0) {
       const nextEp = upNext.episode;
-      setUpNext(null);
-      triggerUpNextPlay(nextEp);
-      return;
+      const playTimer = window.setTimeout(() => {
+        setUpNext(null);
+        triggerUpNextPlay(nextEp);
+      }, 0);
+      return () => window.clearTimeout(playTimer);
     }
     const timer = window.setTimeout(() => {
       setUpNext((prev) =>

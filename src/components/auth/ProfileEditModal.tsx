@@ -23,12 +23,14 @@ export default function ProfileEditModal({ isOpen, onClose }: ProfileEditModalPr
 
   // Sincroniza campos quando o modal abre com os dados do usuário
   useEffect(() => {
-    if (isOpen && user) {
+    if (!isOpen || !user) return;
+    const timer = window.setTimeout(() => {
       setName(user.name || "");
       setState(user.state || "");
       setCity(user.city || "");
       setErrorMessage("");
-    }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [isOpen, user]);
 
   const handleKeyDown = useCallback(

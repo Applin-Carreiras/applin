@@ -98,12 +98,14 @@ export default function AuthModal({
 
   // Reset de estados ao fechar ou reabrir
   useEffect(() => {
-    if (isOpen) {
+    if (!isOpen) return;
+    const timer = window.setTimeout(() => {
       setModalStep("form");
       setActiveTab(initialTab);
       setErrorMessage("");
       setOtpCode("");
-    }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [isOpen, initialTab]);
 
   // Contagem regressiva do botão de reenvio do OTP

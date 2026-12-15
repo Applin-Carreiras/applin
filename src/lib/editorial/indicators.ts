@@ -303,9 +303,81 @@ export interface CagedUfDataset {
   sourceLinks: readonly CagedUfSourceLink[];
   nationalSummary: CagedUfNationalSummary;
   highlightAngle?: string;
+  chartUrl?: string;
+  chartAlt?: string;
   ranking: readonly CagedUfRankingItem[];
   recentHistory: readonly CagedUfHistoryPoint[];
   dataUrl: string;
+}
+
+export interface IndicatorInterpretation {
+  readonly says: readonly string[];
+  readonly doesNotSay: readonly string[];
+}
+
+export function getIndicatorInterpretation(slug: string): IndicatorInterpretation {
+  switch (slug) {
+    case "caged":
+      return {
+        says: [
+          "Mostra o saldo líquido mensal (admissões menos desligamentos) de vínculos formais com carteira assinada (CLT) no Brasil.",
+          "No recorte proprietário 45+ por UF, mede o volume de admissões formais de trabalhadores com 45 anos ou mais em cada estado e a taxa proporcional por 10 mil habitantes.",
+          "Ajuda a identificar expansão ou retração do emprego formal ao longo dos meses.",
+        ],
+        doesNotSay: [
+          "Não representa quantidade de vagas abertas anunciadas hoje em sites ou empresas.",
+          "Não inclui trabalhadores informais, autônomos sem CNPJ, MEIs sem vínculo CLT nem servidores estatutários.",
+          "A data do saldo nacional mensal pode ser mais recente do que a data dos microdados abertos usados no recorte 45+ por UF.",
+        ],
+      };
+    case "desemprego":
+      return {
+        says: [
+          "Mede o percentual de pessoas na força de trabalho (14 anos ou mais) que não estavam ocupadas e procuraram trabalho ativamente no trimestre móvel.",
+          "Cobre tanto o mercado formal (CLT) quanto o informal e o trabalho por conta própria.",
+        ],
+        doesNotSay: [
+          "Não contabiliza pessoas desalentadas (quem desistiu de procurar trabalho) dentro da taxa principal de desocupação.",
+          "Não mede qualidade do vínculo, nível salarial nem tempo médio para recolocação por profissão.",
+        ],
+      };
+    case "salario-minimo":
+      return {
+        says: [
+          "Define o piso nacional obrigatório para jornada integral com carteira assinada e serve de referência para benefícios do INSS, seguro-desemprego e contribuição do MEI.",
+        ],
+        doesNotSay: [
+          "Não substitui pisos regionais mais altos nem pisos salariais definidos por convenção coletiva de cada sindicato.",
+          "Não representa a média salarial efetivamente paga no mercado formal.",
+        ],
+      };
+    case "ipca-12m":
+      return {
+        says: [
+          "Mede a variação acumulada em 12 meses dos preços de bens e serviços consumidos por famílias com rendimento de 1 a 40 salários mínimos em áreas urbanas.",
+          "Serve como principal referência para avaliar perda ou ganho real em reajustes salariais.",
+        ],
+        doesNotSay: [
+          "Não reflete exatamente a inflação individual de cada família, que varia conforme peso de aluguel, transporte e alimentação no orçamento.",
+          "Não garante reajuste automático de salários privados sem negociação sindical.",
+        ],
+      };
+    case "selic":
+      return {
+        says: [
+          "Indica a taxa básica de juros definida pelo Copom/Banco Central, influenciando crédito para empresas, financiamentos e rendimento de aplicações em renda fixa.",
+        ],
+        doesNotSay: [
+          "Não é a taxa final cobrada ao consumidor em cartão de crédito, cheque especial ou empréstimo pessoal (que incluem spread bancário).",
+          "Não gera efeito imediato no volume de contratações do mesmo mês; o impacto na atividade econômica ocorre com defasagem.",
+        ],
+      };
+    default:
+      return {
+        says: ["Acompanha a evolução oficial publicada pela instituição primária para apoiar decisões de carreira e renda."],
+        doesNotSay: ["Não substitui a análise do setor específico, piso sindical local ou condições individuais de contratação."],
+      };
+  }
 }
 
 interface RawCagedUfPayload {
@@ -331,6 +403,7 @@ interface RawCagedUfPayload {
   gatilhos_noticia_rapida?: unknown;
   ranking_local?: unknown;
   serie_historica_recente?: unknown;
+  ativos_visuais?: unknown;
 }
 
 const IBGE_DIGIT_TO_REGION: Record<string, BrazilRegion> = {
@@ -419,7 +492,11 @@ async function fetchCdnIndicators(): Promise<readonly WorkerIndicator[] | null> 
     if (!Array.isArray(payload?.indicators) || payload.indicators.length === 0) {
       return null;
     }
-    return payload.indicators as readonly WorkerIndicator[];
+    return (payload.indicators as readonly WorkerIndicator[]).map((item) =>
+      item.slug === "caged" && /^vagas clt/i.test(item.label)
+        ? { ...item, label: "Saldo de empregos CLT (Caged)" }
+        : item,
+    );
   } catch {
     return null;
   }
@@ -526,6 +603,29 @@ export async function fetchCaged45MaisUf(): Promise<CagedUfDataset | null> {
       highlightAngle = asNonEmptyString(firstTrigger?.angulo_factual) ?? undefined;
     }
 
+    let chartUrl: string | undefined;
+    let chartAlt: string | undefined;
+    const rawVisuals = Array.isArray(payload.ativos_visuais)
+      ? payload.ativos_visuais
+      : payload.ativos_visuais && typeof payload.ativos_visuais === "object"
+        ? [payload.ativos_visuais]
+        : [];
+    for (const rawVisual of rawVisuals) {
+      if (!rawVisual || typeof rawVisual !== "object") continue;
+      const visual = rawVisual as Record<string, unknown>;
+      const relPath = asNonEmptyString(visual.caminho_relativo);
+      if (relPath && /\.(png|webp|jpg|jpeg)$/i.test(relPath)) {
+        chartUrl = relPath.startsWith("http")
+          ? relPath
+          : `https://cdn.applin.com.br/dados/${relPath.replace(/^\/+/, "")}`;
+        chartAlt = asNonEmptyString(visual.alt_text) ?? undefined;
+        break;
+      }
+    }
+
+    const rawUnit = asNonEmptyString(payload.resumo_nacional?.unidade);
+    const normalizedUnit = !rawUnit || rawUnit.toLowerCase() === "vagas" ? "admissões" : rawUnit;
+
     return {
       studyId: asNonEmptyString(payload.estudo_id) ?? "caged_45_mais_uf",
       title:
@@ -551,9 +651,11 @@ export async function fetchCaged45MaisUf(): Promise<CagedUfDataset | null> {
         currentAdmissions,
         previousAdmissions: asFiniteNumber(payload.resumo_nacional?.valor_periodo_anterior),
         monthlyDeltaPct: asFiniteNumber(payload.resumo_nacional?.variacao_mensal_pct),
-        unit: asNonEmptyString(payload.resumo_nacional?.unidade) ?? "vagas",
+        unit: normalizedUnit,
       },
       highlightAngle,
+      chartUrl,
+      chartAlt,
       ranking,
       recentHistory,
       dataUrl: CAGED_UF_CDN_URL,
