@@ -1,10 +1,7 @@
 name: Vercel Deploy
 
 on:
-  push:
-    branches:
-      - main
-      - developer
+  workflow_dispatch:
 
 concurrency:
   group: vercel-deploy-${{ github.ref }}
