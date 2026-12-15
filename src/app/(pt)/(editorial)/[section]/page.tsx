@@ -222,6 +222,43 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
             </ul>
           </section>
         )}
+        {(section.slug === "oficios-e-curriculo" || section.slug === "carreira") && (
+          <section
+            aria-labelledby="guias-essenciais-heading"
+            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs"
+          >
+            <h2
+              id="guias-essenciais-heading"
+              className="font-serif text-xl font-bold text-[#0A2540]"
+            >
+              Guias Essenciais de Currículo e Envio pelo Celular
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+              Respostas diretas e modelos prontos para as dúvidas mais buscadas por quem está se candidatando.
+            </p>
+            <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { href: "/blog/como-colocar-trabalho-autonomo-no-curriculo", label: "Como colocar trabalho autônomo e bicos no currículo" },
+                { href: "/blog/como-enviar-curriculo-pelo-whatsapp", label: "Como enviar currículo pelo WhatsApp em PDF" },
+                { href: "/blog/curriculo-para-servicos-gerais", label: "Modelo de currículo para serviços gerais" },
+                { href: "/blog/como-colocar-cnh-no-curriculo", label: "Como e onde colocar CNH no currículo" },
+                { href: "/blog/foto-no-curriculo-e-obrigatorio", label: "Currículo precisa ter foto? Quando evitar" },
+                { href: "/blog/curriculo-para-auxiliar-de-limpeza", label: "Currículo de auxiliar de limpeza pronto" },
+                { href: "/blog/curriculo-operador-de-caixa", label: "Currículo de operador de caixa: objetivo e funções" },
+                { href: "/blog/curriculo-para-eletricista", label: "Currículo de eletricista predial e industrial" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="block h-full rounded-xl border border-slate-200 bg-slate-50/40 px-4 py-3 text-sm font-semibold text-[#0A2540] transition hover:border-[#0A2540] hover:bg-white hover:text-[#BA2221]"
+                  >
+                    {item.label} →
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <ClusterHubClient
           articles={sectionArticles}
           searchPlaceholder={`Buscar em ${section.label.toLowerCase()}...`}

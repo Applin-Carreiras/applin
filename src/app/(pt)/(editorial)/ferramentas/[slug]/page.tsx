@@ -240,6 +240,78 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
           )}
         </section>
 
+        {tool.slug === "calculadora-rescisao-clt" && (
+          <section
+            aria-labelledby="tabela-rescisao-2026-heading"
+            className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-xs space-y-4"
+          >
+            <h2 id="tabela-rescisao-2026-heading" className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540]">
+              Comparativo de Verbas por Tipo de Demissão (CLT 2026/2027)
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Confira o que você recebe em cada modalidade considerando o salário mínimo de <strong>R$ 1.621,00</strong>, teto do INSS de <strong>R$ 8.475,55</strong> e faixas do Seguro-Desemprego entre <strong>R$ 1.621,00</strong> e <strong>R$ 2.518,65</strong>.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50 text-[#0A2540]">
+                    <th className="py-2.5 px-3 font-bold">Modalidade</th>
+                    <th className="py-2.5 px-3 font-bold">Aviso Prévio</th>
+                    <th className="py-2.5 px-3 font-bold">Multa FGTS</th>
+                    <th className="py-2.5 px-3 font-bold">Seguro-Desemprego</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td className="py-2.5 px-3 font-semibold">Sem justa causa</td>
+                    <td className="py-2.5 px-3">Sim (30 + 3 dias/ano)</td>
+                    <td className="py-2.5 px-3">40% sobre saldo</td>
+                    <td className="py-2.5 px-3">Sim (conforme carência)</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 px-3 font-semibold">Pedido de demissão</td>
+                    <td className="py-2.5 px-3">Cumpre ou desconta</td>
+                    <td className="py-2.5 px-3">Não recebe</td>
+                    <td className="py-2.5 px-3">Não tem direito</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 px-3 font-semibold">Acordo trabalhista (Art. 484-A)</td>
+                    <td className="py-2.5 px-3">50% se indenizado</td>
+                    <td className="py-2.5 px-3">20% sobre saldo</td>
+                    <td className="py-2.5 px-3">Não tem direito</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 px-3 font-semibold">Justa causa</td>
+                    <td className="py-2.5 px-3">Não recebe</td>
+                    <td className="py-2.5 px-3">Não recebe</td>
+                    <td className="py-2.5 px-3">Não tem direito</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+              <strong>Exemplo numérico rápido:</strong> Em uma demissão sem justa causa com salário de <strong>R$ 2.500,00</strong>, 15 dias trabalhados no mês, 1 ano de casa e aviso indenizado (33 dias): saldo de salário de R$ 1.250,00 + aviso de R$ 2.750,00 + 13º proporcional (1/12) e férias proporcionais com 1/3, além de saque do FGTS com multa de 40%.
+            </p>
+          </section>
+        )}
+
+        {tool.slug === "calculadora-salario-liquido-clt" && (
+          <section
+            aria-labelledby="tabela-salario-2026-heading"
+            className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-xs space-y-4"
+          >
+            <h2 id="tabela-salario-2026-heading" className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540]">
+              Regras Oficiais de INSS e IRPF Aplicadas (2026/2027)
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              O cálculo aplica as alíquotas progressivas do INSS do salário mínimo de <strong>R$ 1.621,00</strong> até o teto de <strong>R$ 8.475,55</strong>, e a nova regra da Lei nº 15.270/2025 com <strong>isenção total do IRPF até R$ 5.000,00</strong> e redutor gradual até <strong>R$ 7.350,00</strong>.
+            </p>
+            <p className="text-xs text-slate-600 leading-relaxed bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+              <strong>Memória de cálculo (exemplo de R$ 3.500,00 brutos, sem dependentes):</strong> primeiro aplica-se o desconto progressivo do INSS por faixa salarial (aproximadamente R$ 304,13); sobre a base restante, aplica-se a tabela do IRPF com o redutor da Lei nº 15.270/2025 (resultando em <strong>R$ 0,00 de IRPF</strong> abaixo de R$ 5.000,00). O salário líquido final fica em torno de <strong>R$ 3.195,87</strong>.
+            </p>
+          </section>
+        )}
+
         {/* Bloco de Anúncio 2: Pós-ferramenta (entre o resultado e o FAQ) */}
         <AdSenseDisplay className="!my-0" />
 
