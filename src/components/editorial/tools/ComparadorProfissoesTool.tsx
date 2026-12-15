@@ -300,7 +300,10 @@ export default function ComparadorProfissoesTool({
   }, []);
 
   useEffect(() => {
-    void loadDatasets(false);
+    const timer = window.setTimeout(() => {
+      void loadDatasets(false);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [loadDatasets]);
 
   const handleSelectA = useCallback(async (cbo: string) => {

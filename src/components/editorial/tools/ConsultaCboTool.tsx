@@ -100,13 +100,16 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
   }, []);
 
   useEffect(() => {
-    void loadDatasets(false);
-    if (typeof window !== "undefined") {
-      const qParam = new URLSearchParams(window.location.search).get("q");
-      if (qParam && qParam.trim()) {
-        setQuery(qParam.trim());
+    const timer = window.setTimeout(() => {
+      void loadDatasets(false);
+      if (typeof window !== "undefined") {
+        const qParam = new URLSearchParams(window.location.search).get("q");
+        if (qParam && qParam.trim()) {
+          setQuery(qParam.trim());
+        }
       }
-    }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [loadDatasets]);
 
   const quickChips = useMemo(() => {
