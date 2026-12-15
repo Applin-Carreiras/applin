@@ -9,7 +9,7 @@ import { useSafeTranslation } from "@/hooks/useSafeTranslation";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
 import type { RouteUiLanguage } from "@/lib/seo/route-locale";
 import dynamic from "next/dynamic";
-import { MOBILE_DRAWER_LINKS, HEADER_CLUSTER_LINKS, EDITORIAL_SUBNAV_LINKS } from "@/lib/editorial/navigation";
+import { MOBILE_DRAWER_LINKS, EDITORIAL_SUBNAV_LINKS } from "@/lib/editorial/navigation";
 import HeaderSavedBadge from "@/components/layout/HeaderSavedBadge";
 import { useCurrentUser, logout } from "@/lib/auth/authStore";
 import { getEditorialSectionFromPath } from "@/lib/editorial/taxonomy";
@@ -130,6 +130,9 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
   const [isSubnavVisible, setIsSubnavVisible] = useState(true);
   const [subnavHeight, setSubnavHeight] = useState(45);
   const subnavRef = useRef<HTMLDivElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const drawerCloseButtonRef = useRef<HTMLButtonElement | null>(null);
+  const wasDrawerOpenRef = useRef(false);
   const lastScrollY = useRef(0);
   const navScrollStateRef = useRef<EditorialNavScrollState>({
     isFloating: false,
@@ -164,6 +167,25 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
 
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
+    if (drawerOpen) {
+      wasDrawerOpenRef.current = true;
+      drawerCloseButtonRef.current?.focus({ preventScroll: true });
+      const handleEscape = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          setDrawerOpen(false);
+        }
+      };
+      document.addEventListener("keydown", handleEscape);
+      return () => {
+        document.body.style.overflow = "";
+        document.removeEventListener("keydown", handleEscape);
+      };
+    }
+
+    if (wasDrawerOpenRef.current) {
+      wasDrawerOpenRef.current = false;
+      menuButtonRef.current?.focus({ preventScroll: true });
+    }
     return () => {
       document.body.style.overflow = "";
     };
@@ -232,6 +254,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
           {/* Left: Hamburger Menu (Mobile + Desktop) + Desktop Search Pill */}
           <div className="flex items-center gap-2 sm:gap-3 md:justify-self-start">
             <button
+              ref={menuButtonRef}
               onClick={() => setDrawerOpen(!drawerOpen)}
               className="flex min-h-[48px] min-w-[48px] flex-col items-center justify-center rounded-lg p-1.5 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 cursor-pointer"
               aria-label={drawerOpen ? t("header.closeMenu") : t("header.openMenu")}
@@ -346,8 +369,12 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
         onClick={closeDrawer}
       />
 
-      {/* ─── Side Drawer (Conta, Salvos, Busca e Clusters) ─── */}
+      {/* ─── Side Drawer (Conta, Salvos, Busca e Navegação) ─── */}
       <aside
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!drawerOpen}
+        inert={!drawerOpen ? true : undefined}
         className={`fixed left-0 top-0 z-70 flex h-full w-[82%] max-w-xs flex-col overflow-y-auto transition-transform duration-300 ease-out ${drawerOpen ? "translate-x-0" : "-translate-x-full"}`}
         style={{ backgroundColor: COLORS.headerBg }}
         aria-label="Menu lateral"
@@ -356,6 +383,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
         <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
           <Logo variant="stacked" theme="dark" locale={routeLocale} className="h-9 w-auto" style={{ color: COLORS.headerText }} />
           <button
+            ref={drawerCloseButtonRef}
             onClick={closeDrawer}
             className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-lg p-2 transition-colors hover:bg-white/10"
             aria-label={t("header.closeMenu")}
@@ -457,28 +485,6 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
               );
             })}
           </ul>
-
-          {/* Drawer Clusters & Guias */}
-          <div className="mt-5 border-t border-white/10 pt-4">
-            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-white/50 px-2">
-              Guias &amp; Clusters
-            </p>
-            <ul className="space-y-1">
-              {HEADER_CLUSTER_LINKS.map((cluster) => (
-                <li key={cluster.href}>
-                  <Link
-                    href={cluster.href}
-                    onClick={closeDrawer}
-                    className="flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
-                    style={{ color: COLORS.headerText }}
-                  >
-                    <span>{cluster.label}</span>
-                    <ChevronRight className="h-4 w-4 text-white/40" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
 
           {/* Card Acolhedor: Applin Lê (Áudio & Vídeo) */}
           <div className="mt-6 rounded-xl border border-white/15 bg-white/5 p-4 space-y-3">

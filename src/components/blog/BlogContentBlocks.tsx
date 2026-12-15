@@ -118,6 +118,7 @@ export function EditorialCopyButton({
   text,
   getText,
   label,
+  accessibleLabel,
   successLabel,
   successMessage,
   articleSlug,
@@ -127,6 +128,7 @@ export function EditorialCopyButton({
   text?: string;
   getText?: () => string;
   label: string;
+  accessibleLabel?: string;
   successLabel: string;
   successMessage: string;
   articleSlug?: string;
@@ -157,12 +159,12 @@ export function EditorialCopyButton({
       <button
         type="button"
         onClick={handleCopy}
-        aria-label={status === "copied" ? successLabel : label}
-        title={status === "copied" ? successLabel : label}
-        className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 ${
+        aria-label={status === "copied" ? successLabel : (accessibleLabel ?? label)}
+        title={status === "copied" ? successLabel : (accessibleLabel ?? label)}
+        className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-2 text-xs sm:text-sm font-semibold transition-colors active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] ${
           status === "copied"
-            ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
-            : "border-slate-200/80 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            ? "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
+            : "border-slate-300 bg-white text-[#0A2540] hover:bg-slate-100 hover:border-[#0A2540] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
         }`}
       >
         {status === "copied" ? (
@@ -204,6 +206,7 @@ export function BlogExampleBox({
       compact
       getText={getResolvedText}
       label={copyLabel}
+      accessibleLabel={`${copyLabel}: ${title}`}
       successLabel="Copiado"
       successMessage="Exemplo copiado para a área de transferência."
       articleSlug={articleSlug}

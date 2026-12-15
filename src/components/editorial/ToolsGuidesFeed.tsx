@@ -20,7 +20,7 @@ export default function ToolsGuidesFeed({ articles }: ToolsGuidesFeedProps) {
   };
 
   return (
-    <section className="mt-14 border-t border-zinc-200 dark:border-zinc-800 pt-10" aria-labelledby="ultimos-guias-heading">
+    <section className="mt-14 border-t border-zinc-200 dark:border-zinc-800 pt-10 pb-12 sm:pb-16" aria-labelledby="ultimos-guias-heading">
       {/* ─── Título da Seção no Estilo InfoMoney (| Linha Vertical) ─── */}
       <div className="mb-6">
         <h2

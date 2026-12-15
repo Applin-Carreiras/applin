@@ -103,8 +103,9 @@ describe("BlogTableOfContents (A11y & Mobile Above-The-Fold)", () => {
   it("updates active heading on click in sidebar variant", async () => {
     const target = document.createElement("h2");
     target.id = "secao-2";
+    const scrollIntoViewSpy = vi.fn();
+    target.scrollIntoView = scrollIntoViewSpy;
     document.body.appendChild(target);
-    const scrollToSpy = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 
     const root = createRoot(container!);
     await act(async () => {
@@ -121,9 +122,43 @@ describe("BlogTableOfContents (A11y & Mobile Above-The-Fold)", () => {
 
     expect(links[1]?.getAttribute("aria-current")).toBe("location");
     expect(links[0]?.getAttribute("aria-current")).toBeNull();
-    expect(scrollToSpy).toHaveBeenCalled();
+    expect(scrollIntoViewSpy).toHaveBeenCalled();
+    expect(window.location.hash).toBe("#secao-2");
 
     root.unmount();
     target.remove();
+  });
+
+  it("auto-opens a collapsed <details> target when clicked from TOC", async () => {
+    const details = document.createElement("details");
+    details.id = "modelo-2";
+    const summary = document.createElement("summary");
+    summary.textContent = "Modelo 2";
+    details.appendChild(summary);
+    details.scrollIntoView = vi.fn();
+    document.body.appendChild(details);
+
+    const root = createRoot(container!);
+    await act(async () => {
+      root.render(
+        <BlogTableOfContents
+          items={[{ id: "modelo-2", text: "Modelo 2", level: 3 }]}
+          collapsible
+        />
+      );
+    });
+
+    const toggleBtn = container!.querySelector("button")!;
+    act(() => toggleBtn.click());
+
+    const link = container!.querySelector('a[href="#modelo-2"]') as HTMLAnchorElement;
+    expect(details.open).toBe(false);
+    act(() => link.click());
+
+    expect(details.open).toBe(true);
+    expect(window.location.hash).toBe("#modelo-2");
+
+    root.unmount();
+    details.remove();
   });
 });

@@ -62,32 +62,71 @@ export default function ProfissoesHubInteractive({
     });
   }, [destaques, searchTerm, salaryBand, sortMode]);
 
+  const trimmedSearch = searchTerm.trim();
+  const hasActiveFilters = trimmedSearch.length > 0 || salaryBand !== "todas";
+  const cboSearchHref = trimmedSearch
+    ? `/ferramentas/consulta-cbo?q=${encodeURIComponent(trimmedSearch)}`
+    : "/ferramentas/consulta-cbo";
+
   return (
     <div className="space-y-6">
       {/* ─── Barra de Busca Larga (mesmo padrão de /ferramentas e /noticias) ─── */}
-      <div className="relative">
-        <Search
-          className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 pointer-events-none"
-          aria-hidden="true"
-        />
-        <input
-          type="search"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Buscar cargo, sinônimo ou código CBO..."
-          aria-label="Buscar profissão ou código CBO"
-          className="w-full rounded-xl border border-slate-200 bg-white pl-11 pr-11 py-3 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 shadow-2xs focus-visible:border-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#0A2540] transition-all"
-        />
-        {searchTerm.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setSearchTerm("")}
-            aria-label="Limpar busca de profissões"
-            className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
-          >
-            <X className="w-4 h-4" aria-hidden="true" />
-          </button>
-        )}
+      <div className="space-y-2.5">
+        <div className="relative">
+          <Search
+            className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400 pointer-events-none"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder={`Filtrar entre as ${destaques.length} profissões em destaque (ex.: porteiro, pedreiro)...`}
+            aria-label={`Filtrar entre as ${destaques.length} profissões em destaque`}
+            className="w-full min-h-[48px] rounded-xl border border-slate-200 bg-white pl-11 pr-12 py-3 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 shadow-2xs focus-visible:border-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#0A2540] transition-all"
+          />
+          {searchTerm.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setSearchTerm("")}
+              aria-label="Limpar busca de profissões"
+              className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+          <p className="tabular-nums m-0">
+            Exibindo <strong>{filtered.length}</strong> de <strong>{destaques.length}</strong> profissões em destaque.
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchTerm("");
+                  setSalaryBand("todas");
+                }}
+                className="inline-flex min-h-[36px] items-center font-semibold text-slate-700 underline underline-offset-2 hover:text-[#BA2221] cursor-pointer"
+              >
+                Limpar filtros
+              </button>
+            )}
+            <Link
+              href={cboSearchHref}
+              className="inline-flex items-center gap-1 font-bold text-[#0A2540] hover:text-[#BA2221] transition-colors"
+            >
+              <span>
+                {trimmedSearch
+                  ? `Buscar "${trimmedSearch}" nas ${formatIntegerPtBr(totalAtivas)} ocupações CBO`
+                  : `Buscar em todas as ${formatIntegerPtBr(totalAtivas)} ocupações CBO (com sinônimos)`}
+              </span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
       </div>
 
       {/* ─── Filtros Rápidos de Faixa Salarial + Ordenação ─── */}
@@ -138,13 +177,31 @@ export default function ProfissoesHubInteractive({
             Quer consultar entre todas as{" "}
             <strong className="tabular-nums">{formatIntegerPtBr(totalAtivas)}</strong> ocupações oficiais da CBO 2002?
           </p>
-          <Link
-            href="/ferramentas/consulta-cbo"
-            className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl bg-[#0A2540] text-white text-sm font-bold hover:bg-[#061526] transition-colors"
-          >
-            <span>Abrir Consulta CBO Completa</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <Link
+              href={cboSearchHref}
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl bg-[#0A2540] text-white text-sm font-bold hover:bg-[#061526] transition-colors"
+            >
+              <span>
+                {trimmedSearch
+                  ? `Buscar "${trimmedSearch}" na Consulta CBO Completa`
+                  : "Abrir Consulta CBO Completa"}
+              </span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchTerm("");
+                  setSalaryBand("todas");
+                }}
+                className="inline-flex items-center min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm font-semibold hover:bg-slate-100 transition-colors cursor-pointer"
+              >
+                Limpar filtros
+              </button>
+            )}
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
@@ -193,7 +250,7 @@ export default function ProfissoesHubInteractive({
           Exibindo <strong>{filtered.length}</strong> de <strong>{destaques.length}</strong> fichas prioritárias com análise completa.
         </p>
         <Link
-          href="/ferramentas/consulta-cbo"
+          href={cboSearchHref}
           className="inline-flex items-center gap-1 font-bold text-[#0A2540] hover:text-[#BA2221] transition-colors"
         >
           <span>Pesquisar todas as {formatIntegerPtBr(totalAtivas)} ocupações CBO</span>

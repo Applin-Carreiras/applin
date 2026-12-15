@@ -37,7 +37,7 @@ export default function LoadMoreArticleList({
       <ListContainer className={listClassName}>{visibleItems}</ListContainer>
 
       {hasMore && (
-        <div className="mt-6 flex flex-col items-center gap-2">
+        <div className="mt-6 pb-6 sm:pb-8 flex flex-col items-center gap-2">
           <button
             type="button"
             onClick={() =>

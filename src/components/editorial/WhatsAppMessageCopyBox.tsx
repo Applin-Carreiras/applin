@@ -18,7 +18,7 @@ function renderMessageWithPlaceholders(text: string) {
     part.startsWith("[") && part.endsWith("]") && part.length > 2 ? (
       <span
         key={idx}
-        className="rounded bg-slate-100 px-1 py-0.5 font-semibold text-slate-900 dark:bg-zinc-800 dark:text-zinc-100"
+        className="rounded bg-slate-100 px-1 py-0.5 text-[0.94em] font-semibold text-slate-900 dark:bg-zinc-800 dark:text-zinc-100"
       >
         {part}
       </span>
@@ -56,6 +56,7 @@ export default function WhatsAppMessageCopyBox({
           compact
           getText={() => messageText}
           label="Copiar"
+          accessibleLabel={`Copiar mensagem: ${title}`}
           successLabel="Copiado"
           successMessage="Mensagem copiada para o seu celular!"
           articleSlug={articleSlug}

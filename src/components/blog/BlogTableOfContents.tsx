@@ -57,15 +57,37 @@ export default function BlogTableOfContents({
   if (headings.length === 0) return null;
 
   const handleHeadingClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
     const el = document.getElementById(id);
-    if (el) {
-      const yOffset = -112;
-      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-      setActiveId(id);
-      if (collapsible) setIsExpanded(false);
+    if (!el) return;
+    e.preventDefault();
+
+    const detailsEl = el.tagName === "DETAILS"
+      ? (el as HTMLDetailsElement)
+      : (el.closest("details") as HTMLDetailsElement | null);
+    if (detailsEl && !detailsEl.open) {
+      detailsEl.open = true;
     }
+
+    if (typeof window !== "undefined") {
+      if (window.location.hash !== `#${id}`) {
+        window.history.pushState(null, "", `#${id}`);
+      }
+    }
+
+    setActiveId(id);
+    if (collapsible) setIsExpanded(false);
+
+    if (typeof el.scrollIntoView === "function") {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    const focusTarget = detailsEl && el === detailsEl
+      ? (detailsEl.querySelector("summary") as HTMLElement | null) ?? el
+      : el;
+    if (!focusTarget.hasAttribute("tabindex") && focusTarget.tagName !== "SUMMARY") {
+      focusTarget.setAttribute("tabindex", "-1");
+    }
+    focusTarget.focus({ preventScroll: true });
   };
 
   if (variant === "sidebar" && !collapsible) {

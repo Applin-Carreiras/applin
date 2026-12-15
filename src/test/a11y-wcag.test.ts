@@ -60,9 +60,9 @@ describe("WCAG 2.2 AA Accessibility & Structural Integrity", () => {
 
   it("enforces WCAG 2.2 AA accessibility and non-commercial guards on WhatsAppMessageCopyBox (Issue #145)", () => {
     const html = renderToStaticMarkup(createElement(WhatsAppMessageCopyBox, { messageText: "Olá! Segue meu currículo." }));
-    expect(html).toContain("min-h-[36px]");
+    expect(html).toContain("min-h-[44px]");
     expect(html).toContain('aria-live="polite"');
-    expect(html).toContain('aria-label="Copiar"');
+    expect(html).toContain('aria-label="Copiar mensagem: Mensagem pronta para WhatsApp"');
     expect(html).toContain("sm:text-base");
     expect(html).not.toContain("https://wa.me");
     expect(html).not.toContain("api.whatsapp.com");

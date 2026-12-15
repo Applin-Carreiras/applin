@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { Calculator, CheckCircle2, AlertTriangle, ShieldCheck } from "lucide-react";
+import { useState, useRef } from "react";
+import { Calculator, CheckCircle2, AlertTriangle, ShieldCheck, RotateCcw } from "lucide-react";
+import { parseBrlCurrency } from "@/lib/editorial/currencyInput";
 import {
   SEGURO_DESEMPREGO_TABLE,
   calcularSeguroDesemprego,
@@ -21,14 +22,29 @@ function formatBRL(value: number): string {
 }
 
 export default function SeguroDesempregoCalculator() {
-  const [salarioInput, setSalarioInput] = useState("2400");
+  const [salarioInput, setSalarioInput] = useState("2.400,00");
   const [solicitacao, setSolicitacao] = useState<SolicitacaoNumero>(1);
   const [mesesElegibilidade, setMesesElegibilidade] = useState("14");
   const [mesesUltimos36, setMesesUltimos36] = useState("14");
   const [tipoDispensa, setTipoDispensa] = useState<TipoDispensaSeguro>("sem_justa_causa");
   const [resultado, setResultado] = useState<SeguroDesempregoResult | null>(null);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isUsingExample, setIsUsingExample] = useState(true);
+
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
+  const resultHeadingRef = useRef<HTMLHeadingElement>(null);
 
   const regraElegibilidade = getRegraElegibilidade(solicitacao);
+
+  const handleLimparExemplo = () => {
+    setSalarioInput("");
+    setMesesElegibilidade("");
+    setMesesUltimos36("");
+    setResultado(null);
+    setErrors({});
+    setIsUsingExample(false);
+    document.getElementById("seguro-salario-medio")?.focus();
+  };
 
   const handleSelectSolicitacao = (num: SolicitacaoNumero) => {
     setSolicitacao(num);
@@ -40,7 +56,14 @@ export default function SeguroDesempregoCalculator() {
   };
 
   const handleMesesElegibilidadeChange = (value: string) => {
+    setIsUsingExample(false);
     setMesesElegibilidade(value);
+    setErrors((prev) => {
+      if (!prev.mesesElegibilidade) return prev;
+      const next = { ...prev };
+      delete next.mesesElegibilidade;
+      return next;
+    });
     const janelaNum = parseInt(value, 10);
     const total36Num = parseInt(mesesUltimos36, 10);
     if (!Number.isNaN(janelaNum) && (Number.isNaN(total36Num) || total36Num < janelaNum)) {
@@ -50,28 +73,107 @@ export default function SeguroDesempregoCalculator() {
 
   const handleCalcular = (e: React.FormEvent) => {
     e.preventDefault();
-    const salarioNum = Number(salarioInput.replace(/\./g, "").replace(",", ".")) || 0;
-    const janelaNum = Math.min(
-      regraElegibilidade.janelaMeses,
-      Math.max(0, parseInt(mesesElegibilidade, 10) || 0),
-    );
-    const total36Num = Math.min(
-      36,
-      Math.max(janelaNum, parseInt(mesesUltimos36, 10) || 0),
-    );
+    const nextErrors: Record<string, string> = {};
+
+    const parsedSalario = parseBrlCurrency(salarioInput, { allowZero: false });
+    if (!parsedSalario.ok) {
+      nextErrors.salario =
+        parsedSalario.reason === "empty"
+          ? "Informe a média dos seus 3 últimos salários brutos (ex.: 2.400,50)."
+          : "Digite um valor em reais válido maior que zero (ex.: 2.400,50 ou 2400,50).";
+    }
+
+    const rawJanela = mesesElegibilidade.trim();
+    const janelaParsed = rawJanela === "" ? NaN : Number(rawJanela);
+    if (!Number.isInteger(janelaParsed) || janelaParsed < 0 || janelaParsed > regraElegibilidade.janelaMeses) {
+      nextErrors.mesesElegibilidade = `Informe um número inteiro entre 0 e ${regraElegibilidade.janelaMeses} meses.`;
+    }
+
+    const rawTotal36 = mesesUltimos36.trim();
+    const total36Parsed = rawTotal36 === "" ? NaN : Number(rawTotal36);
+    if (!Number.isInteger(total36Parsed) || total36Parsed < 0 || total36Parsed > 36) {
+      nextErrors.mesesUltimos36 = "Informe um número inteiro entre 0 e 36 meses.";
+    } else if (Number.isInteger(janelaParsed) && total36Parsed < janelaParsed) {
+      nextErrors.mesesUltimos36 = `O total nos últimos 36 meses não pode ser menor que os ${janelaParsed} meses informados acima.`;
+    }
+
+    if (Object.keys(nextErrors).length > 0 || !parsedSalario.ok) {
+      setErrors(nextErrors);
+      setResultado(null);
+      setTimeout(() => {
+        errorSummaryRef.current?.focus();
+        errorSummaryRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 20);
+      return;
+    }
+
+    setErrors({});
     const calc = calcularSeguroDesemprego({
-      salarioMedio: salarioNum,
+      salarioMedio: parsedSalario.value,
       solicitacao,
-      mesesElegibilidade: janelaNum,
-      mesesUltimos36: total36Num,
+      mesesElegibilidade: janelaParsed,
+      mesesUltimos36: total36Parsed,
       tipoDispensa,
     });
     setResultado(calc);
+    setTimeout(() => {
+      resultHeadingRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      resultHeadingRef.current?.focus({ preventScroll: true });
+    }, 60);
+  };
+
+  const errorEntries = Object.entries(errors);
+  const fieldIdByKey: Record<string, string> = {
+    salario: "seguro-salario-medio",
+    mesesElegibilidade: "seguro-meses-elegibilidade",
+    mesesUltimos36: "seguro-meses-trabalhados",
   };
 
   return (
     <div className="space-y-8">
-      <form onSubmit={handleCalcular} className="space-y-6">
+      {isUsingExample && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+          <p className="m-0">
+            Campos preenchidos com um <strong>exemplo fictício</strong> para você testar.
+          </p>
+          <button
+            type="button"
+            onClick={handleLimparExemplo}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#0A2540] hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-[#0A2540] cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" aria-hidden="true" />
+            <span>Limpar para usar meus dados</span>
+          </button>
+        </div>
+      )}
+
+      {errorEntries.length > 0 && (
+        <div
+          ref={errorSummaryRef}
+          tabIndex={-1}
+          role="alert"
+          aria-labelledby="seguro-error-summary-title"
+          className="rounded-xl border-2 border-[#BA2221] bg-red-50 p-4 sm:p-5 text-red-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BA2221]"
+        >
+          <h2 id="seguro-error-summary-title" className="text-base sm:text-lg font-bold text-[#BA2221]">
+            Corrija os dados abaixo antes de calcular
+          </h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+            {errorEntries.map(([key, message]) => (
+              <li key={key}>
+                <a
+                  href={`#${fieldIdByKey[key] ?? "seguro-salario-medio"}`}
+                  className="font-semibold underline underline-offset-2 hover:text-[#BA2221]"
+                >
+                  {message}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <form onSubmit={handleCalcular} noValidate className="space-y-6">
         {/* 1. Salário médio */}
         <div>
           <label
@@ -85,13 +187,32 @@ export default function SeguroDesempregoCalculator() {
             type="text"
             inputMode="decimal"
             value={salarioInput}
-            onChange={(e) => setSalarioInput(e.target.value)}
-            placeholder="Ex: 2400"
-            className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus:border-[#0A2540] focus:outline-2 focus:outline-[#0A2540]/20"
+            onChange={(e) => {
+              setIsUsingExample(false);
+              setSalarioInput(e.target.value);
+              if (errors.salario) {
+                setErrors((prev) => {
+                  const next = { ...prev };
+                  delete next.salario;
+                  return next;
+                });
+              }
+            }}
+            placeholder="Ex.: 2.400,50"
+            aria-invalid={Boolean(errors.salario)}
+            aria-describedby={errors.salario ? "seguro-salario-erro seguro-salario-ajuda" : "seguro-salario-ajuda"}
+            className={`w-full min-h-[48px] rounded-xl border bg-white px-4 py-3 text-base text-slate-900 focus:outline-2 focus:outline-[#0A2540]/20 ${
+              errors.salario ? "border-[#BA2221] border-2 focus:border-[#BA2221]" : "border-slate-300 focus:border-[#0A2540]"
+            }`}
             required
           />
-          <p className="mt-1.5 text-xs text-slate-500">
-            Some os 3 últimos salários brutos antes dos descontos e divida por 3.
+          {errors.salario && (
+            <p id="seguro-salario-erro" className="mt-1.5 text-sm font-semibold text-[#BA2221]">
+              {errors.salario}
+            </p>
+          )}
+          <p id="seguro-salario-ajuda" className="mt-1.5 text-xs text-slate-600">
+            Some os 3 últimos salários brutos antes dos descontos e divida por 3. Aceita formato 2.400,50 ou 2400,50.
           </p>
         </div>
 
@@ -138,10 +259,19 @@ export default function SeguroDesempregoCalculator() {
             max={regraElegibilidade.janelaMeses}
             value={mesesElegibilidade}
             onChange={(e) => handleMesesElegibilidadeChange(e.target.value)}
-            className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus:border-[#0A2540] focus:outline-2 focus:outline-[#0A2540]/20"
+            aria-invalid={Boolean(errors.mesesElegibilidade)}
+            aria-describedby={errors.mesesElegibilidade ? "seguro-eleg-erro seguro-eleg-ajuda" : "seguro-eleg-ajuda"}
+            className={`w-full min-h-[48px] rounded-xl border bg-white px-4 py-3 text-base text-slate-900 focus:outline-2 focus:outline-[#0A2540]/20 ${
+              errors.mesesElegibilidade ? "border-[#BA2221] border-2 focus:border-[#BA2221]" : "border-slate-300 focus:border-[#0A2540]"
+            }`}
             required
           />
-          <p className="mt-1.5 text-xs text-slate-500">
+          {errors.mesesElegibilidade && (
+            <p id="seguro-eleg-erro" className="mt-1.5 text-sm font-semibold text-[#BA2221]">
+              {errors.mesesElegibilidade}
+            </p>
+          )}
+          <p id="seguro-eleg-ajuda" className="mt-1.5 text-xs text-slate-600">
             Pela Lei nº 7.998/1990, esse período define se você tem direito ao benefício (mínimo de {regraElegibilidade.minimoMeses} meses).
           </p>
         </div>
@@ -160,11 +290,30 @@ export default function SeguroDesempregoCalculator() {
             min={0}
             max={36}
             value={mesesUltimos36}
-            onChange={(e) => setMesesUltimos36(e.target.value)}
-            className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus:border-[#0A2540] focus:outline-2 focus:outline-[#0A2540]/20"
+            onChange={(e) => {
+              setIsUsingExample(false);
+              setMesesUltimos36(e.target.value);
+              if (errors.mesesUltimos36) {
+                setErrors((prev) => {
+                  const next = { ...prev };
+                  delete next.mesesUltimos36;
+                  return next;
+                });
+              }
+            }}
+            aria-invalid={Boolean(errors.mesesUltimos36)}
+            aria-describedby={errors.mesesUltimos36 ? "seguro-36-erro seguro-36-ajuda" : "seguro-36-ajuda"}
+            className={`w-full min-h-[48px] rounded-xl border bg-white px-4 py-3 text-base text-slate-900 focus:outline-2 focus:outline-[#0A2540]/20 ${
+              errors.mesesUltimos36 ? "border-[#BA2221] border-2 focus:border-[#BA2221]" : "border-slate-300 focus:border-[#0A2540]"
+            }`}
             required
           />
-          <p className="mt-1.5 text-xs text-slate-500">
+          {errors.mesesUltimos36 && (
+            <p id="seguro-36-erro" className="mt-1.5 text-sm font-semibold text-[#BA2221]">
+              {errors.mesesUltimos36}
+            </p>
+          )}
+          <p id="seguro-36-ajuda" className="mt-1.5 text-xs text-slate-600">
             Esse total acumulado nos últimos 3 anos define se você receberá 3, 4 ou 5 parcelas.
           </p>
         </div>
@@ -220,7 +369,11 @@ export default function SeguroDesempregoCalculator() {
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 sm:p-6 space-y-4">
               <div className="flex items-center gap-2.5 text-emerald-900">
                 <CheckCircle2 className="w-6 h-6 text-emerald-700 shrink-0" aria-hidden="true" />
-                <h2 className="font-serif text-xl sm:text-2xl font-bold">
+                <h2
+                  ref={resultHeadingRef}
+                  tabIndex={-1}
+                  className="font-serif text-xl sm:text-2xl font-bold scroll-mt-28 focus:outline-none"
+                >
                   Você tem direito estimado ao Seguro-Desemprego
                 </h2>
               </div>
@@ -256,7 +409,11 @@ export default function SeguroDesempregoCalculator() {
             <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6 flex items-start gap-3">
               <AlertTriangle className="w-6 h-6 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <h2 className="font-serif text-lg sm:text-xl font-bold text-amber-950">
+                <h2
+                  ref={resultHeadingRef}
+                  tabIndex={-1}
+                  className="font-serif text-lg sm:text-xl font-bold text-amber-950 scroll-mt-28 focus:outline-none"
+                >
                   Pelos dados informados, você não atinge os requisitos hoje
                 </h2>
                 <p className="mt-1.5 text-sm sm:text-base text-amber-900 leading-relaxed">

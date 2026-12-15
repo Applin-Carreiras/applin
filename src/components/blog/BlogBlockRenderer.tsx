@@ -442,7 +442,7 @@ export function renderEditorialBlock(
         );
       }
       return (
-        <p key={idx} className={`text-[17px] sm:text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 ${isStandaloneCode ? "[&_code]:bg-transparent [&_code]:p-0" : ""}`}>
+        <p key={idx} className={`text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 ${isStandaloneCode ? "[&_code]:bg-transparent [&_code]:p-0" : ""}`}>
           {inline(block.content)}
         </p>
       );
@@ -757,6 +757,30 @@ function isExperiencePair(before?: EditorialBlock, after?: EditorialBlock): bool
     && /^(?:\*\*|__)?\s*escreva\s*:?\s*(?:\*\*|__)?\s*:?/i.test(after.content.trim());
 }
 
+function isTableSourceNoteText(trimmedText: string): boolean {
+  if (!trimmedText) return false;
+  if (/^\*?fonte\b/i.test(trimmedText)) return true;
+  return (
+    trimmedText.length <= 280 &&
+    /\[[^\]]+\]\([^)]+\)/.test(trimmedText) &&
+    /^\*?(?:as datas constam|os dados (?:constam|são|foram|vêm)|base legal\b|refer[eê]ncia(?:s)?\b|elabora[cç][aã]o\b|valores? (?:oficiais|constam|segundo|conforme))/i.test(
+      trimmedText,
+    )
+  );
+}
+
+function isTableSourceNoteBlock(prevBlock: EditorialBlock | undefined, block: EditorialBlock | undefined): boolean {
+  if (!prevBlock || !block) return false;
+  if (prevBlock.type !== "table" && prevBlock.type !== "comparison_table") return false;
+  if (block.type !== "paragraph") return false;
+  return isTableSourceNoteText(block.content.trim());
+}
+
+function avoidTableSourceNoteIndex(blocks: readonly EditorialBlock[], index: number): number {
+  if (index <= 0 || index >= blocks.length) return index;
+  return isTableSourceNoteBlock(blocks[index - 1], blocks[index]) ? index + 1 : index;
+}
+
 export default function BlogBlockRenderer({
   blocks,
   posts,
@@ -767,16 +791,16 @@ export default function BlogBlockRenderer({
   contextualArticleSlot,
   contextualToolSlot,
 }: BlogBlockRendererProps) {
-  const videoIndex = videoSlot ? findVideoInsertionIndex(blocks) : -1;
-  const adIndex = adSlot ? findAdInsertionIndex(blocks, { avoidIndex: videoIndex }) : -1;
-  const contextualProfissaoIndex = contextualProfissaoSlot ? findNthH2InsertionIndex(blocks, 1) : -1;
-  const contextualArticleIndex = contextualArticleSlot ? findNthH2InsertionIndex(blocks, 2) : -1;
-  const contextualToolIndex = contextualToolSlot ? findNthH2InsertionIndex(blocks, 4) : -1;
+  const videoIndex = videoSlot ? avoidTableSourceNoteIndex(blocks, findVideoInsertionIndex(blocks)) : -1;
+  const adIndex = adSlot ? avoidTableSourceNoteIndex(blocks, findAdInsertionIndex(blocks, { avoidIndex: videoIndex })) : -1;
+  const contextualProfissaoIndex = contextualProfissaoSlot ? avoidTableSourceNoteIndex(blocks, findNthH2InsertionIndex(blocks, 1)) : -1;
+  const contextualArticleIndex = contextualArticleSlot ? avoidTableSourceNoteIndex(blocks, findNthH2InsertionIndex(blocks, 2)) : -1;
+  const contextualToolIndex = contextualToolSlot ? avoidTableSourceNoteIndex(blocks, findNthH2InsertionIndex(blocks, 4)) : -1;
   const { presentations, generatorLocations } = inspectCopyBlocks(blocks, article);
   const generatorByIndex = new Map(Array.from(generatorLocations, ([resource, index]) => [index, COPY_GENERATORS[resource]]));
 
   return (
-    <div className="flex flex-col gap-4 sm:gap-[18px] text-[17px] sm:text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 w-full">
+    <div className="flex flex-col gap-4 sm:gap-[18px] text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 w-full">
       {article && presentations.size > 0 && <EditorialCopyTracker key={article.slug} slug={article.slug} />}
       {blocks.map((block, idx) => {
         const nextBlock = blocks[idx + 1];
@@ -798,38 +822,8 @@ export default function BlogBlockRenderer({
         const isPairBefore = isExperiencePair(block, nextBlock);
         const isPairAfter = isExperiencePair(prevBlock, block);
 
-        const trimmedBlockText = block.type === "paragraph" ? block.content.trim() : "";
-        const isAfterTable =
-          Boolean(prevBlock) &&
-          (prevBlock.type === "table" || prevBlock.type === "comparison_table");
-        const isTableSourceNote =
-          block.type === "paragraph" &&
-          isAfterTable &&
-          (
-            /^\*?fonte\b/i.test(trimmedBlockText) ||
-            (
-              trimmedBlockText.length <= 280 &&
-              /\[[^\]]+\]\([^)]+\)/.test(trimmedBlockText) &&
-              /^\*?(?:as datas constam|os dados (?:constam|são|foram|vêm)|base legal\b|refer[eê]ncia(?:s)?\b|elabora[cç][aã]o\b|valores? (?:oficiais|constam|segundo|conforme))/i.test(
-                trimmedBlockText,
-              )
-            )
-          );
-
-        const nextTrimmedText = nextBlock?.type === "paragraph" ? nextBlock.content.trim() : "";
-        const nextIsTableSourceNote =
-          (block.type === "table" || block.type === "comparison_table") &&
-          nextBlock?.type === "paragraph" &&
-          (
-            /^\*?fonte\b/i.test(nextTrimmedText) ||
-            (
-              nextTrimmedText.length <= 280 &&
-              /\[[^\]]+\]\([^)]+\)/.test(nextTrimmedText) &&
-              /^\*?(?:as datas constam|os dados (?:constam|são|foram|vêm)|base legal\b|refer[eê]ncia(?:s)?\b|elabora[cç][aã]o\b|valores? (?:oficiais|constam|segundo|conforme))/i.test(
-                nextTrimmedText,
-              )
-            )
-          );
+        const isTableSourceNote = isTableSourceNoteBlock(prevBlock, block);
+        const nextIsTableSourceNote = isTableSourceNoteBlock(block, nextBlock);
 
         const resolvedPresentation: BlockPresentation | undefined = nextIsTableSourceNote
           ? { ...presentation, hasSourceNote: true }
@@ -863,11 +857,11 @@ export default function BlogBlockRenderer({
                   </div>
                 </div>
               )
-          : isTableSourceNote
+          : isTableSourceNote && block.type === "paragraph"
             ? (
                 <p
                   key={idx}
-                  className="not-prose -mt-2.5! mb-2 text-xs leading-snug text-zinc-500 dark:text-zinc-400 [&_a]:!text-zinc-600 dark:[&_a]:!text-zinc-300 [&_a]:!font-medium [&_a]:underline [&_a]:decoration-zinc-400/70 [&_a]:underline-offset-2 [&_a]:hover:!text-zinc-900 dark:[&_a]:hover:!text-zinc-100"
+                  className="not-prose -mt-2 mb-2 text-xs leading-snug text-zinc-500 dark:text-zinc-400 [&_a]:!text-zinc-600 dark:[&_a]:!text-zinc-300 [&_a]:!font-medium [&_a]:underline [&_a]:decoration-zinc-400/70 [&_a]:underline-offset-2 [&_a]:hover:!text-zinc-900 dark:[&_a]:hover:!text-zinc-100"
                 >
                   {renderInlineContent(sanitizeTableSourceNote(block.content), undefined, posts)}
                 </p>
