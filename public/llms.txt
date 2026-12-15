@@ -1,25 +1,44 @@
-# Applin Carreiras
+# Applin Carreiras (applin.com.br)
 
-> Portal editorial brasileiro de empregabilidade, currículos compatíveis com ATS, direitos trabalhistas (CLT/MEI/INSS) e dados do mercado de trabalho (CAGED, CBO e IBGE).
+> Portal editorial independente e plataforma de ferramentas gratuitas (sem exigência de cadastro) dedicada à análise de carreira, empregabilidade, dados do mercado de trabalho brasileiro (CBO 2002 e Novo CAGED) e formatação de currículos para sistemas de triagem automatizada (ATS).
 
-## Hubs Principais
-- [Início e Guias](https://applin.com.br/)
-- [Notícias de Trabalho e Economia](https://applin.com.br/noticias)
-- [Guia de Profissões e Salários (CBO + CAGED 45+)](https://applin.com.br/profissoes)
-- [Indicadores Trabalhistas e Econômicos](https://applin.com.br/indicadores)
-- [Ferramentas Gratuitas](https://applin.com.br/ferramentas)
-- [Podcast Applin Lê](https://applin.com.br/podcasts)
-- [Web Stories](https://applin.com.br/web-stories)
+## Ferramentas Gratuitas (Sem Cadastro)
+- [Hub de Ferramentas](https://applin.com.br/ferramentas): Índice completo de geradores de currículo e calculadoras trabalhistas gratuitas.
+- [Gerador de Currículo ATS](https://applin.com.br/ferramentas/gerador-curriculo-ats): Criação e exportação de currículo em formato compatível com filtros ATS (como Gupy).
+- [Gerador de Objetivo para Currículo](https://applin.com.br/ferramentas/gerador-objetivo-curriculo): Geração de objetivos profissionais personalizados por área e cargo.
+- [Gerador de Mensagem para WhatsApp](https://applin.com.br/ferramentas/gerador-mensagem-whatsapp): Modelos prontos de apresentação para envio de currículo pelo celular.
+- [Consulta CBO 2002](https://applin.com.br/ferramentas/consulta-cbo): Pesquisa oficial de códigos e títulos da Classificação Brasileira de Ocupações.
+- [Comparador de Profissões](https://applin.com.br/ferramentas/comparador-profissoes): Comparação lado a lado de salários medianos de admissão e contratações 45+.
+- [Calculadora de Rescisão CLT](https://applin.com.br/ferramentas/calculadora-rescisao-clt): Simulação de verbas rescisórias conforme modalidade de desligamento e tabelas vigentes.
+- [Calculadora de Salário Líquido CLT](https://applin.com.br/ferramentas/calculadora-salario-liquido-clt): Cálculo de salário líquido com faixas vigentes de INSS e IRPF.
+- [Calculadora de Seguro-Desemprego](https://applin.com.br/ferramentas/calculadora-seguro-desemprego): Simulação de direito, número de parcelas e valor estimado do benefício.
 
-## Ferramentas Gratuitas
-- [Gerador de Currículo ATS](https://applin.com.br/ferramentas/gerador-curriculo-ats)
-- [Consulta CBO e Salários](https://applin.com.br/ferramentas/consulta-cbo)
-- [Comparador de Profissões](https://applin.com.br/ferramentas/comparador-profissoes)
-- [Calculadora de Rescisão CLT](https://applin.com.br/ferramentas/calculadora-rescisao-clt)
-- [Calculadora de Salário Líquido CLT](https://applin.com.br/ferramentas/calculadora-salario-liquido-clt)
+## Dados Proprietários e Indicadores do Trabalho
+- [Profissões e Salários CBO 2002 (Novo CAGED 45+)](https://applin.com.br/profissoes): Diretório de ocupações oficiais com mediana salarial de admissão CLT e volume de contratações 45+ nos últimos 12 meses.
+- [Indicadores do Trabalho e Economia do Brasil](https://applin.com.br/indicadores): Painel consolidado com séries oficiais do mercado de trabalho e macroeconomia.
+- [Taxa de Desemprego (PNAD Contínua — IBGE)](https://applin.com.br/indicadores/desemprego): Série histórica da desocupação no Brasil (Série BCB SGS 24369).
+- [Salário Mínimo Vigente](https://applin.com.br/indicadores/salario-minimo): Histórico e valor vigente do piso salarial nacional.
+- [Saldo de Vagas CLT (Novo CAGED — MTE)](https://applin.com.br/indicadores/caged): Geração líquida de empregos formais por setor econômico e região.
+- [IPCA Acumulado 12 Meses (IBGE)](https://applin.com.br/indicadores/ipca-12m): Índice oficial de inflação ao consumidor para referência salarial.
+- [Taxa Selic Meta (BCB / Copom)](https://applin.com.br/indicadores/selic): Taxa básica de juros definida pelo Banco Central do Brasil.
 
-## Políticas e Transparência
-- [Quem Somos](https://applin.com.br/quem-somos)
-- [Política Editorial](https://applin.com.br/politica-editorial)
-- [Política de Correções](https://applin.com.br/politica-de-correcoes)
-- [Contato da Redação](https://applin.com.br/contato-redacao)
+## Clusters Editoriais (Guias Práticos e Notícias)
+- [Ofícios & Currículo](https://applin.com.br/oficios-e-curriculo): Modelos prontos por profissão, envio por WhatsApp, uso de CNH, foto e formatação ATS.
+- [Direitos & Dinheiro](https://applin.com.br/direitos-e-dinheiro): Tabelas de INSS, IRPF, Seguro-Desemprego, FGTS, PIS/PASEP e regras de rescisão CLT.
+- [Maturidade 50+](https://applin.com.br/maturidade-50): Recolocação profissional 45+/50+, análise de vagas no Novo CAGED e combate ao etarismo.
+- [Carreira](https://applin.com.br/carreira): Transição de carreira, entrevistas e posicionamento profissional.
+- [Mercado & Dados](https://applin.com.br/mercado-e-dados): Análises da PNAD Contínua, Novo CAGED e tendências setoriais de contratação.
+- [Negócios & MEI](https://applin.com.br/negocios-e-mei): Regras do DAS-MEI, formalização gratuita e comparativos CLT versus MEI.
+
+## Canais Multimídia e Sindicação
+- [Podcast Applin Lê](https://applin.com.br/podcasts): Ensaios e guias narrados em áudio.
+- [Vídeos](https://applin.com.br/videos) e [Web Stories](https://applin.com.br/web-stories): Guias visuais rápidos sobre direitos trabalhistas e currículos.
+- [Feed RSS](https://applin.com.br/feed.xml): Atualizações editoriais em XML.
+
+## Transparência, Autoria e Confiabilidade (E-E-A-T)
+- [Quem Somos](https://applin.com.br/quem-somos): Missão editorial e equipe responsável pelo portal.
+- [Política Editorial](https://applin.com.br/politica-editorial): Critérios de apuração, fontes oficiais e independência.
+- [Diretrizes de Inteligência Artificial](https://applin.com.br/politica-editorial#inteligencia-artificial): Uso de IA restrito a apoio de pesquisa, com apuração e revisão humana obrigatória.
+- [Política de Correções](https://applin.com.br/politica-de-correcoes): Procedimento de retificação de dados e conteúdos.
+- [Política de Privacidade](https://applin.com.br/privacidade), [Termos de Uso](https://applin.com.br/termos) e [Ajuda](https://applin.com.br/ajuda).
+- [Contato da Redação](https://applin.com.br/contato-redacao): Canal oficial via redacao@applin.com.br.

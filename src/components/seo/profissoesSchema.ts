@@ -34,6 +34,7 @@ export function buildProfissoesHubSchema(manifest: ProfissoesManifest | null) {
         inLanguage: "pt-BR",
         isPartOf: { "@id": `${SITE_URL}/#website` },
         publisher: { "@id": `${SITE_URL}/#organization` },
+        mainEntity: { "@id": `${hubUrl}#dataset` },
         breadcrumb: { "@id": `${hubUrl}#breadcrumb` },
         ...(manifest?.gerado_em ? { dateModified: manifest.gerado_em } : {}),
         about: [
@@ -48,6 +49,33 @@ export function buildProfissoesHubSchema(manifest: ProfissoesManifest | null) {
             sameAs: "https://www.wikidata.org/wiki/Q650462",
           },
         ],
+      },
+      {
+        "@type": "Dataset",
+        "@id": `${hubUrl}#dataset`,
+        name: "Profissões e Salários CBO 2002 — Recorte Novo CAGED 45+ (Applin Carreiras)",
+        description:
+          "Base estruturada de ocupações oficiais da CBO 2002 com salários medianos de admissão CLT e volume de contratações de profissionais 45+ no Brasil.",
+        url: hubUrl,
+        inLanguage: "pt-BR",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+        ...(manifest?.controle_temporal.janela_caged_inicio &&
+        manifest?.controle_temporal.janela_caged_fim
+          ? {
+              temporalCoverage: `${manifest.controle_temporal.janela_caged_inicio}/${manifest.controle_temporal.janela_caged_fim}`,
+            }
+          : {}),
+        spatialCoverage: {
+          "@type": "Place",
+          name: "Brasil",
+          sameAs: "https://www.wikidata.org/wiki/Q155",
+        },
+        creator: { "@id": `${SITE_URL}/#organization` },
+        isBasedOn: {
+          "@type": "CreativeWork",
+          name: "Novo CAGED e CBO 2002 — Ministério do Trabalho e Emprego (MTE)",
+          url: "https://www.gov.br/trabalho-e-emprego/pt-br",
+        },
       },
       {
         "@type": "BreadcrumbList",

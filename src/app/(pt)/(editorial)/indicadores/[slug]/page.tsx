@@ -7,7 +7,10 @@ import IndicatorSparklineChart from "@/components/editorial/IndicatorSparklineCh
 import CagedUfRankingSection from "@/components/editorial/CagedUfRankingSection";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
 import StructuredData from "@/components/seo/StructuredData";
-import { buildIndicatorDetailSchema } from "@/lib/seo/indicatorsSchema";
+import {
+  buildIndicatorDetailSchema,
+  buildIndicatorFaqItems,
+} from "@/lib/seo/indicatorsSchema";
 import {
   FALLBACK_INDICATORS,
   fetchCaged45MaisUf,
@@ -91,6 +94,8 @@ export default async function IndicatorDetailPage(props: {
   }
 
   const otherIndicators = allIndicators.filter((item) => item.slug !== slug);
+  const faqItems = buildIndicatorFaqItems(indicator, cagedByUf);
+  const deltaSummary = indicator.delta ? `, com variação de ${indicator.delta}` : "";
 
   return (
     <div>
@@ -139,6 +144,19 @@ export default async function IndicatorDetailPage(props: {
       </StickySectionHero>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 space-y-10">
+        {/* ─── Síntese Declarativa Citável (GEO) ─── */}
+        <section
+          aria-label={`Resumo de ${indicator.label}`}
+          className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-900/70 px-5 py-4"
+        >
+          <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-200 leading-relaxed">
+            Segundo <strong className="text-[#0A2540] dark:text-white">{indicator.sourceName}</strong>, o indicador{" "}
+            <strong className="text-[#0A2540] dark:text-white">{indicator.label}</strong> registra{" "}
+            <strong className="text-[#0A2540] dark:text-white tabular-nums">{indicator.value}</strong> (referência{" "}
+            {indicator.referenceDate}{deltaSummary}). {indicator.impactForWorker}
+          </p>
+        </section>
+
         {/* ─── Grid Principal: Gráfico + Ficha Técnica ─── */}
         <div className="grid gap-6 lg:grid-cols-12 items-start">
           {/* Gráfico e Série Histórica */}
@@ -188,6 +206,34 @@ export default async function IndicatorDetailPage(props: {
             </section>
 
             {cagedByUf && <CagedUfRankingSection data={cagedByUf} />}
+
+            {/* ─── Perguntas Frequentes (GEO / FAQPage) ─── */}
+            <section
+              aria-labelledby="faq-indicador-heading"
+              className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6"
+            >
+              <h2
+                id="faq-indicador-heading"
+                className="font-serif text-lg font-bold text-[#0A2540] dark:text-white mb-4"
+              >
+                Perguntas Frequentes sobre {indicator.shortLabel}
+              </h2>
+              <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                {faqItems.map((item, idx) => (
+                  <details key={item.question} className="py-3 first:pt-0 last:pb-0 group" open={idx === 0}>
+                    <summary className="cursor-pointer font-semibold text-sm text-[#0A2540] dark:text-zinc-100 list-none flex items-center justify-between gap-3">
+                      <span>{item.question}</span>
+                      <span className="text-xs text-zinc-400 group-open:rotate-180 transition-transform" aria-hidden="true">
+                        ▾
+                      </span>
+                    </summary>
+                    <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                      {item.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </section>
           </div>
 
           {/* Barra Lateral: Impacto + Transparência + Outros Indicadores */}

@@ -5,9 +5,73 @@ import {
 
 const SITE_URL = "https://applin.com.br";
 
+const INDICATOR_WIKIDATA_ABOUT: Record<
+  string,
+  readonly { "@type": "Thing"; name: string; sameAs: string }[]
+> = {
+  desemprego: [
+    { "@type": "Thing", name: "Mercado de trabalho e emprego", sameAs: "https://www.wikidata.org/wiki/Q650462" },
+    { "@type": "Thing", name: "Brasil", sameAs: "https://www.wikidata.org/wiki/Q155" },
+  ],
+  "salario-minimo": [
+    { "@type": "Thing", name: "Salário mínimo", sameAs: "https://www.wikidata.org/wiki/Q186228" },
+    { "@type": "Thing", name: "Brasil", sameAs: "https://www.wikidata.org/wiki/Q155" },
+  ],
+  caged: [
+    { "@type": "Thing", name: "Consolidação das Leis do Trabalho", sameAs: "https://www.wikidata.org/wiki/Q4886861" },
+    { "@type": "Thing", name: "Ministério do Trabalho e Emprego", sameAs: "https://www.wikidata.org/wiki/Q10330366" },
+    { "@type": "Thing", name: "Brasil", sameAs: "https://www.wikidata.org/wiki/Q155" },
+  ],
+  "ipca-12m": [
+    { "@type": "Thing", name: "Brasil", sameAs: "https://www.wikidata.org/wiki/Q155" },
+  ],
+  selic: [
+    { "@type": "Thing", name: "Brasil", sameAs: "https://www.wikidata.org/wiki/Q155" },
+  ],
+};
+
+export interface IndicatorFaqItem {
+  question: string;
+  answer: string;
+}
+
+export function buildIndicatorFaqItems(
+  indicator: {
+    slug: string;
+    label: string;
+    value: string;
+    delta?: string;
+    referenceDate: string;
+    frequency: string;
+    sourceName: string;
+    impactForWorker: string;
+  },
+  cagedByUf?: { referencePeriod: string } | null
+): IndicatorFaqItem[] {
+  const deltaPart = indicator.delta ? ` (variação de ${indicator.delta})` : "";
+  const extraCaged = cagedByUf?.referencePeriod
+    ? ` A página também consolida o ranking estadual de admissões 45+ referente a ${cagedByUf.referencePeriod}.`
+    : "";
+
+  return [
+    {
+      question: `Qual é o valor atual de ${indicator.label}?`,
+      answer: `O valor mais recente registrado para ${indicator.label} é ${indicator.value}${deltaPart}, com referência em ${indicator.referenceDate}, segundo dados oficiais de ${indicator.sourceName}.${extraCaged}`,
+    },
+    {
+      question: `Como ${indicator.label} afeta o trabalhador brasileiro?`,
+      answer: indicator.impactForWorker,
+    },
+    {
+      question: `Qual é a fonte e a frequência de atualização de ${indicator.label}?`,
+      answer: `A série é publicada por ${indicator.sourceName} com periodicidade ${indicator.frequency.toLowerCase()} e espelhada no painel do Applin Carreiras para consulta gratuita.`,
+    },
+  ];
+}
+
 /**
  * Constrói o grafo Schema.org canônico para páginas individuais de indicador (/indicadores/[slug]).
- * Declara WebPage + Dataset + BreadcrumbList (3 níveis), enriquecendo /indicadores/caged com
+ * Declara WebPage + Dataset + FAQPage + BreadcrumbList (3 níveis), enriquecendo /indicadores/caged com
  * cobertura espacial/temporal, metodologia e DataDownload JSON quando o recorte por UF estiver presente.
  */
 export function buildIndicatorDetailSchema(
@@ -17,7 +81,9 @@ export function buildIndicatorDetailSchema(
     label: string;
     shortLabel: string;
     value: string;
+    delta?: string;
     referenceDate: string;
+    frequency: string;
     sourceName: string;
     sourceUrl: string;
     impactForWorker: string;
@@ -35,7 +101,12 @@ export function buildIndicatorDetailSchema(
   const pageUrl = `${hubUrl}/${indicator.slug}`;
   const pageId = `${pageUrl}#webpage`;
   const datasetId = `${pageUrl}#dataset`;
+  const faqId = `${pageUrl}#faq`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const aboutEntities = INDICATOR_WIKIDATA_ABOUT[indicator.slug] ?? [
+    { "@type": "Thing" as const, name: "Brasil", sameAs: "https://www.wikidata.org/wiki/Q155" },
+  ];
+  const faqItems = buildIndicatorFaqItems(indicator, cagedByUf);
 
   const basedOnMap = new Map<
     string,
@@ -76,6 +147,7 @@ export function buildIndicatorDetailSchema(
       name: "Brasil",
       sameAs: "https://www.wikidata.org/wiki/Q155",
     },
+    about: aboutEntities,
     isBasedOn: Array.from(basedOnMap.values()),
   };
 
@@ -122,9 +194,22 @@ export function buildIndicatorDetailSchema(
         isPartOf: { "@id": `${SITE_URL}/#website` },
         publisher: { "@id": `${SITE_URL}/#organization` },
         mainEntity: { "@id": datasetId },
+        about: aboutEntities,
         breadcrumb: { "@id": breadcrumbId },
       },
       datasetNode,
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        mainEntity: faqItems.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      },
       {
         "@type": "BreadcrumbList",
         "@id": breadcrumbId,

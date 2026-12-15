@@ -173,6 +173,29 @@ export default async function ProfissaoDetailPage({
       </StickySectionHero>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+        {/* ─── Resumo Executivo Citável (GEO) ─── */}
+        {caged.disponivel && geral && (
+          <section
+            aria-label={`Resumo da ocupação ${tituloNatural}`}
+            className="rounded-xl border border-slate-200 bg-[#F8FAFC] px-5 py-4"
+          >
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+              A ocupação de <strong className="text-[#0A2540]">{tituloNatural}</strong> (CBO{" "}
+              <strong className="text-[#0A2540]">{detalhe.cbo_formatado}</strong>) apresenta salário mediano de admissão CLT de{" "}
+              <strong className="text-[#0A2540] tabular-nums">
+                {formatCurrencyBrl(geral.salario_admissao_mediano ?? geral.salario_admissao_medio)}
+              </strong>
+              {r45
+                ? ` e registrou ${formatIntegerPtBr(r45.admissoes)} contratações de profissionais com 45 anos ou mais`
+                : ""}
+              {caged.janela_inicio && caged.janela_fim
+                ? ` no Novo CAGED (${caged.janela_inicio} a ${caged.janela_fim})`
+                : " no Novo CAGED"}
+              , segundo dados oficiais do Ministério do Trabalho e Emprego (MTE).
+            </p>
+          </section>
+        )}
+
         {/* ─── 4 KPIs Principais (Novo CAGED 12m) ─── */}
         {caged.disponivel && geral && (
           <section aria-labelledby="kpis-caged-heading">
@@ -247,6 +270,57 @@ export default async function ProfissaoDetailPage({
                     : "Recorte 45+ indisponível"}
                 </p>
               </div>
+            </div>
+
+            {/* ─── Tabela Técnica Semântica da Ocupação (GEO) ─── */}
+            <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+              <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                <caption className="sr-only">
+                  Ficha técnica da ocupação {tituloNatural} (CBO {detalhe.cbo_formatado})
+                </caption>
+                <tbody className="divide-y divide-slate-100">
+                  <tr>
+                    <th scope="row" className="px-4 py-2.5 font-semibold text-slate-600 w-1/2">
+                      Código oficial CBO 2002
+                    </th>
+                    <td className="px-4 py-2.5 font-bold text-[#0A2540] tabular-nums">
+                      {detalhe.cbo_formatado}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="px-4 py-2.5 font-semibold text-slate-600">
+                      Mediana salarial de admissão (CLT)
+                    </th>
+                    <td className="px-4 py-2.5 font-bold text-[#0A2540] tabular-nums">
+                      {formatCurrencyBrl(geral.salario_admissao_mediano ?? geral.salario_admissao_medio)}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="px-4 py-2.5 font-semibold text-slate-600">
+                      Admissões 45+ (últimos {caged.meses_cobertos} meses)
+                    </th>
+                    <td className="px-4 py-2.5 font-bold text-[#0A2540] tabular-nums">
+                      {r45 ? formatIntegerPtBr(r45.admissoes) : "Indisponível"}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="px-4 py-2.5 font-semibold text-slate-600">
+                      Saldo líquido de vagas CLT ({caged.meses_cobertos}m)
+                    </th>
+                    <td className="px-4 py-2.5 font-bold text-[#0A2540] tabular-nums">
+                      {saldoPositivo ? `+${formatIntegerPtBr(geral.saldo)}` : formatIntegerPtBr(geral.saldo)}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="px-4 py-2.5 font-semibold text-slate-600">
+                      Fonte e janela de apuração
+                    </th>
+                    <td className="px-4 py-2.5 text-slate-700">
+                      Novo CAGED / MTE{caged.janela_inicio && caged.janela_fim ? ` (${caged.janela_inicio} a ${caged.janela_fim})` : ""}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </section>
         )}

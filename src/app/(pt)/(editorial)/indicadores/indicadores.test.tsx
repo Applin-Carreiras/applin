@@ -47,6 +47,9 @@ describe("IndicatorsHubPage (/indicadores) & Detail Pages (/indicadores/[slug])"
     expect(html).toContain("Desemprego (PNAD)");
     expect(html).toContain("<svg");
     expect(html).toContain("<table");
+    expect(html).toContain("<details");
+    expect(html).toContain('"@type":"FAQPage"');
+    expect(html).toContain("https://www.wikidata.org/wiki/Q650462");
     expect(html).toContain("ibge.gov.br");
   });
 
