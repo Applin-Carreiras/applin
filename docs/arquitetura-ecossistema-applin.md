@@ -17,7 +17,7 @@ repositórios, separando produção, publicação e leitura:
 | :--- | :--- | :--- | :--- |
 | applin-dados | Coleta, normalização, curadoria e Gold | Python 3.12, APIs e BigQuery | s3://<bucket>/dados/* e triggers |
 | applin-editorial | Validação, mídia, publicação, feeds, Stories, podcast e CDN | Node.js, AWS SDK, sharp, Actions | DynamoDB, S3/CDN, revalidação e indexação |
-| applin | Portal, renderização, SEO, ferramentas, autenticação e BFF | Next.js 16, React 19, Vercel | HTML/AMP, APIs e páginas ISR |
+| applin | Portal, renderização, SEO, ferramentas, autenticação e BFF | Next.js 16, React 19, Cloudflare Workers (OpenNext) | HTML/AMP, APIs e páginas ISR |
 
 ~~~mermaid
 flowchart LR
@@ -25,7 +25,7 @@ flowchart LR
   E[applin-editorial\nInbox → publicação] -->|projeções| S3
   E --> DB[(DynamoDB)]
   S3 --> CF[Cloudflare Worker\ncdn.applin.com.br]
-  DB --> APP[applin\nNext.js / Vercel]
+  DB --> APP[applin\nNext.js / Cloudflare Workers]
   CF --> APP
   E -->|IndexNow / GSC| I[Buscadores]
 ~~~
@@ -148,16 +148,16 @@ sequenceDiagram
   participant E as applin-editorial
   participant D as DynamoDB
   participant C as S3/CDN
-  participant V as Vercel
+  participant CFW as Cloudflare Workers (applin-web)
   participant B as Buscadores
   A->>I: grava payload privado
   W->>I: lê inbox a cada 2h
   W->>E: valida e processa
   E->>D: estado e revisão
   E->>C: payload hash + índice
-  E->>V: POST /api/revalidate
+  E->>CFW: POST /api/revalidate
   E->>B: IndexNow e sitemaps/GSC
-  V->>C: lê projeção publicada
+  CFW->>C: lê projeção publicada
 ~~~
 
 O fluxo manual usa as CLIs editoriais; o autônomo usa os mesmos validadores e
@@ -253,7 +253,7 @@ O Cloudflare Worker bloqueia prefixos internos com 403; usa TTL curto para
 4xx/5xx; injeta CORS, Timing-Allow-Origin e nosniff; e restringe o acesso
 público às projeções previstas no contrato.
 
-Secrets de AWS, DynamoDB, revalidação, IndexNow e GSC ficam somente em CI/Vercel.
+Secrets de AWS, DynamoDB, revalidação, IndexNow e GSC ficam somente em CI/Cloudflare Workers Secrets.
 
 ## 9. Ambientes, descoberta e invariantes
 

@@ -79,8 +79,8 @@ Applin operates on a **Serverless Headless CMS** architecture:
   - `npm run blog:list`: Consultar e filtrar artigos do acervo no terminal.
   - `npm run blog:save`: Validação estrutural de blocos AST, categorias e gravação/publicação atômica no DynamoDB.
   - `npm run blog:upload-cover`: Processamento de capa com `sharp` para WebP 16:9 e 1:1, upload para o bucket S3 público (`gb-core-blog-images-public-prod-genildoburgos`) e distribuição via Cloudflare CDN (`https://cdn.applin.com.br`).
-  - `npm run blog:publish`: Promoção para `published` no DynamoDB, snapshot de auditoria em `REVISION#slug`, purga On-Demand ISR na Vercel e notificação instantânea ao IndexNow.
-  - `npm run seo:reindex`: Despacho em lote para IndexNow e purga On-Demand ISR na Vercel das páginas ativas e sitemap.
+  - `npm run blog:publish`: Promoção para `published` no DynamoDB, snapshot de auditoria em `REVISION#slug`, purga On-Demand ISR no Cloudflare Workers e notificação instantânea ao IndexNow.
+  - `npm run seo:reindex`: Despacho em lote para IndexNow e purga On-Demand ISR no Cloudflare Workers das páginas ativas e sitemap.
   - `npm run indicators:sync`: (no repo `applin-editorial`) sincroniza séries do Banco Central (PNAD/IBGE, Salário Mínimo, IPCA, Selic) para `editorial/indicators.json` no S3/Cloudflare CDN (automatizado 2x/dia via `applin-editorial/.github/workflows/sync-editorial-feeds.yml`).
   - `npm run docs:generate`: Geração e auditoria automatizada de Whitepapers em PDF vetorial para Document Stacking (Scribd DR 90+) e GEO.
 - `src/lib/editorial/registry.generated.ts` is a build-time and offline fallback snapshot for when DynamoDB or remote APIs are unreachable.
@@ -100,7 +100,7 @@ Applin operates on a **Serverless Headless CMS** architecture:
   - `applin-strategic-titles`: Engenharia de títulos estratégicos de alto CTR, limites estritos de caracteres (50-60 chars), palavra-chave à esquerda e neurocopywriting factual (zero clickbait).
   - `applin-editorial-images`: Curadoria visual, fotojornalismo (Agência Brasil, Wikimedia Commons), conformidade de direitos autorais, esteira CLI de upload no S3/CDN com créditos E-E-A-T.
   - `applin-humanized-content`: Protocolo de linguagem acolhedora, erradicação de jargões técnicos em inglês de RH/ATS e foco na persona madura (45+) e operacional.
-  - `applin-frontend-portal`: Arquitetura Next.js 16 (App Router), React 19, Server Components, On-Demand ISR, Vercel lifecycle e CI.
+  - `applin-frontend-portal`: Arquitetura Next.js 16 (App Router), React 19, Server Components, On-Demand ISR, Cloudflare Workers (OpenNext) lifecycle e CI.
   - `applin-design-system`: Padrão visual com Tailwind v4, acessibilidade WCAG 2.2 AAA para público sênior (50+), IHC e ritmo editorial.
   - `applin-backlinks-outreach`: Esteira de aquisição de backlinks de alta autoridade (DR 35-75+), prospecção institucional (.gov.br/.edu.br), broken link building, parcerias editoriais (TopRH/guest posting), distribuição técnica (TabNews, Jusbrasil, Scribd), integração com Gmail API (OAuth 2.0 Desktop) e CRM no Google Sheets.
   - `applin-medium-syndication`: Master skill e esteira de sindicação de artigos com tag canônica oficial (`rel="canonical"`) no Medium (DR 95), integrando importação nativa (`/p/import`), protocolo anti-desync do editor ProseMirror e auditoria pública de transferência de autoridade para o blog do Applin.
@@ -129,7 +129,7 @@ O Applin possui uma arquitetura de autenticação sem senhas (passwordless) dese
 O sistema de comentários de artigos opera como Serverless Headless com benefícios diretos de SEO:
 - **Persistência & Moderação:** Gravados no DynamoDB (`COMMENT#<id>`) com moderação automática contra links maliciosos, ofensas e spam (`src/lib/editorial/comments.ts`, `POST /api/articles/[slug]/comments`).
 - **Schema.org Comment UGC:** O arquivo `src/components/seo/StructuredData.tsx` emite nós `Comment` com autor `Person` e entidade `interactionStatistic` (`UserComments`) para enriquecer snippets de busca sem inflar o crawl budget.
-- **On-Demand ISR Purge:** Ao enviar um novo comentário aprovado, a rota dispara `revalidatePath('/blog/[slug]')`, atualizando a CDN da Vercel imediatamente.
+- **On-Demand ISR Purge:** Ao enviar um novo comentário aprovado, a rota dispara `revalidatePath('/blog/[slug]')`, atualizando o cache ISR no Cloudflare Workers imediatamente.
 
 ## Multi-Environment Deployment Pipeline (Cloudflare Workers — Principal / Vercel — Fallback)
 

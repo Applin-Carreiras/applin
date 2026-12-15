@@ -13,7 +13,7 @@ O tráfego de fundo de funil representa usuários em momento de **decisão e com
 ### 1.1 Correções Conceituais Rigorosas
 1. **Tabelas e Experiência do Usuário (Não Garantia de Rich Snippets):** A inserção de tabelas comparativas serve prioritariamente para **reduzir a carga cognitiva do leitor**, acelerar a resposta e entregar alta clareza de decisão. Embora o Google possa usar tabelas estruturadas para enriquecer snippets na SERP, **não há garantia algorítmica** de exibição direta.
 2. **Resolução da Intenção vs. "Pogo-Sticking":** O foco não deve ser presumir telemetria algorítmica direta de botões de navegação, mas assegurar a **conclusão satisfatória da tarefa do usuário (Task Completion)**. Entregar a resposta no início previne que o leitor saia frustrado para procurar concorrentes.
-3. **IndexNow vs. Google:** O protocolo **IndexNow** despacha notificações ativas exclusivamente para mecanismos participantes (**Bing, Yandex, Naver**). Para o **Google**, a indexação e o re-crawl dependem de **sitemap.xml atualizado, links internos consistentes, purga de cache ISR na Vercel** e inspeção no Search Console quando necessário.
+3. **IndexNow vs. Google:** O protocolo **IndexNow** despacha notificações ativas exclusivamente para mecanismos participantes (**Bing, Yandex, Naver**). Para o **Google**, a indexação e o re-crawl dependem de **sitemap.xml atualizado, links internos consistentes, purga de cache ISR no Cloudflare Workers** e inspeção no Search Console quando necessário.
 
 ---
 
@@ -90,4 +90,4 @@ Aplicar a anatomia padronizada nos blocos do artigo:
 - [ ] **Fontes Oficiais HTTPS:** Todas as fontes e normas regulatórias devem usar `https://` (CBO/MTE, CLT, Harvard FAS, LGPD).
 - [ ] **Zero AI Clichés:** O texto não pode conter frases proibidas pelo linter (`scripts/validate-blog-articles.mjs`).
 - [ ] **Snapshot de Auditoria:** Gravação no DynamoDB via `npm run blog:save` gerando histórico em `REVISION#slug`.
-- [ ] **Revalidação Imediata:** Disparar `npm run seo:reindex -- --revalidate` para purgar a página na Vercel e notificar o IndexNow.
+- [ ] **Revalidação Imediata:** Disparar `npm run seo:reindex -- --revalidate` para purgar a página no Cloudflare Workers e notificar o IndexNow.

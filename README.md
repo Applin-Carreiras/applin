@@ -23,7 +23,7 @@ Construído sob uma arquitetura **Serverless Headless CMS**, o portal consome co
 - **Autenticação & Identidade:** Passwordless com Google Identity Services (GSI) OAuth 2.0, OTP (6 dígitos) e Magic Link via Amazon SES
 - **Engajamento & SEO:** Comentários moderados com Schema.org `Comment` UGC e `interactionStatistic`, área de artigos salvos (`/salvos`) sincronizada no DynamoDB
 - **CDN de Mídia:** Cloudflare CDN com cache edge e imagens WebP no Amazon S3
-- **Deploy:** Vercel (Produção em `applin.com.br` e Staging em `dev.applin.com.br` com revalidação On-Demand ISR)
+- **Deploy:** Cloudflare Workers (`applin-web` via `@opennextjs/cloudflare`, produção em `applin.com.br` com ISR em KV + Durable Objects; Vercel mantida apenas como fallback manual)
 
 ---
 
@@ -121,7 +121,7 @@ npm run blog:list -- --status published --cluster mercado-de-trabalho
 # Otimizar e fazer upload de imagem de capa (S3 + Cloudflare CDN)
 npm run blog:upload-cover -- --slug <slug-do-artigo> --file ./capa.png --alt "Descrição SEO da imagem"
 
-# Publicar artigo (DynamoDB + Purga ISR na Vercel + IndexNow)
+# Publicar artigo (DynamoDB + Purga ISR no Cloudflare Workers + IndexNow)
 npm run blog:publish -- <slug-do-artigo> --reviewer "Genildo Burgos"
 ```
 
@@ -156,7 +156,7 @@ O portal é organizado em 5 centros de conhecimento indexáveis que concentram a
 
 ## 🔐 Configuração de Variáveis de Ambiente
 
-As seguintes variáveis devem estar configuradas no ambiente de produção (Vercel) e no arquivo `.env` local:
+As seguintes variáveis devem estar configuradas no ambiente de produção (Cloudflare Workers Secrets) e no arquivo `.env` local:
 
 | Variável | Obrigatório | Finalidade |
 |---|---|---|
