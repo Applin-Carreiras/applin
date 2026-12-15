@@ -34,7 +34,7 @@ import {
   formatPortugueseJobTitle,
   resolveRelatedGuidesForProfissao,
 } from "@/lib/editorial/profissoesContent";
-import { blogPostsFromRegistry } from "@/lib/editorial/registry";
+import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -107,7 +107,7 @@ export default async function ProfissaoDetailPage({
   const familiaNatural = formatPortugueseJobTitle(detalhe.hierarquia.familia.titulo);
   const faqItems = buildProfissaoFaqItems(detalhe);
   const editorialSections = buildProfissaoEditorialSections(detalhe);
-  const publishedArticles = blogPostsFromRegistry.filter((p) => p.status === "published");
+  const publishedArticles = await fetchLiveEditorialPosts({ status: "published", limit: 300 });
   const relatedGuides = resolveRelatedGuidesForProfissao(detalhe, publishedArticles, 3);
   const mvpSlugSet = new Set(manifest.ocupacoes_destaque.map((d) => d.slug));
   const caged = detalhe.mercado_caged_12m;

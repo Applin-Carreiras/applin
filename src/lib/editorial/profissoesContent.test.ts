@@ -161,6 +161,29 @@ describe("profissoesContent SEO/GEO helpers", () => {
     expect(guides[0].slug).toBe("curriculo-operador-de-caixa");
   });
 
+  it("prioritizes explicit bidirectional matrix guides for mapped occupations (LNK-01..14)", () => {
+    const frentistaDetalhe = { ...SAMPLE_DETALHE, slug: "frentista", titulo: "Frentista", sinonimos: [] };
+    const posts = [
+      {
+        slug: "como-passar-na-gupy-dicas-curriculo",
+        title: "Como passar na Gupy",
+        status: "published",
+        type: "guide",
+        tags: ["gupy"],
+      },
+      {
+        slug: "curriculo-para-frentista",
+        title: "Currículo para Frentista",
+        status: "published",
+        type: "guide",
+        tags: ["frentista"],
+      },
+    ] as unknown as BlogPost[];
+
+    const guides = resolveRelatedGuidesForProfissao(frentistaDetalhe, posts, 3);
+    expect(guides[0].slug).toBe("curriculo-para-frentista");
+  });
+
   it("keeps buildProfissaoSeoTitle within 60 chars even for long CBO titles", () => {
     const cases: Array<[string, string]> = [
       ["Faxineiro", "5143-20"],

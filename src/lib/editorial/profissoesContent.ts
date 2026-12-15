@@ -231,6 +231,25 @@ const FALLBACK_GUIDE_SLUGS = [
 ] as const;
 
 /**
+ * Mapeamento explícito (Matriz de Linkagem Bidirecional) de `/profissoes/[slug]`
+ * para o guia principal correspondente em `/blog/[slug]`.
+ */
+export const PROFISSAO_PRIMARY_GUIDE_SLUGS: Readonly<Record<string, readonly string[]>> = {
+  frentista: ["curriculo-para-frentista"],
+  "assistente-administrativo": ["curriculo-auxiliar-administrativo"],
+  "auxiliar-nos-servicos-de-alimentacao": ["curriculo-para-auxiliar-de-cozinha"],
+  "cozinheiro-geral": ["curriculo-para-auxiliar-de-cozinha"],
+  "atendente-de-lojas-e-mercados": ["curriculo-para-repositor-de-mercadorias"],
+  pedreiro: ["curriculo-para-auxiliar-de-manutencao-predial"],
+  "faxineiro-514320": ["curriculo-para-diarista-e-faxineira"],
+  "motorista-de-caminhao-rotas-regionais-e-internacionais": ["curriculo-para-motorista"],
+  "vendedor-de-comercio-varejista": ["curriculo-para-vendedor"],
+  "porteiro-de-edificios": ["curriculo-para-porteiro"],
+  "operador-de-caixa": ["curriculo-operador-de-caixa"],
+  "vigilante-patrimonial": ["curriculo-para-vigilante"],
+};
+
+/**
  * Resolve até 3 guias publicados do acervo `/blog` mais aderentes à ocupação CBO.
  */
 export function resolveRelatedGuidesForProfissao(
@@ -238,6 +257,19 @@ export function resolveRelatedGuidesForProfissao(
   publishedPosts: readonly BlogPost[],
   limit = 3,
 ): BlogPost[] {
+  const selected: BlogPost[] = [];
+  const seen = new Set<string>();
+
+  const primarySlugs = PROFISSAO_PRIMARY_GUIDE_SLUGS[detalhe.slug] || [];
+  for (const slug of primarySlugs) {
+    if (selected.length >= limit) break;
+    const found = publishedPosts.find((p) => p.slug === slug && p.status === "published" && p.type !== "news");
+    if (found && !seen.has(found.slug)) {
+      seen.add(found.slug);
+      selected.push(found);
+    }
+  }
+
   const tokens = normalizeCboSearchText(
     [detalhe.titulo, ...detalhe.sinonimos.slice(0, 5), detalhe.hierarquia.familia.titulo].join(" "),
   )
@@ -261,9 +293,6 @@ export function resolveRelatedGuidesForProfissao(
     })
     .filter((item) => item.score >= 3)
     .sort((a, b) => b.score - a.score);
-
-  const selected: BlogPost[] = [];
-  const seen = new Set<string>();
 
   for (const { post } of scored) {
     if (selected.length >= limit) break;
