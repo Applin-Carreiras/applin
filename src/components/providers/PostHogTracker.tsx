@@ -2,7 +2,7 @@
 
 import { useEffect, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { capturePostHogEvent, isInternalHost } from '@/lib/analytics/posthog';
+import { capturePostHogEvent, isInternalHost, rememberEditorialPath } from '@/lib/analytics/posthog';
 
 function PostHogRouteTracker() {
   const pathname = usePathname();
@@ -12,6 +12,8 @@ function PostHogRouteTracker() {
     if (typeof window === 'undefined') return;
     if (process.env.NODE_ENV === 'development') return;
     if (isInternalHost(window.location.hostname)) return;
+
+    rememberEditorialPath(pathname);
 
     const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
     if (!posthogKey) return;

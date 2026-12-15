@@ -1,5 +1,7 @@
 "use client";
 
+import { trackToolCompleted } from "@/lib/analytics/posthog";
+
 import { useState, useRef } from "react";
 import { Calculator, CheckCircle2, AlertTriangle, ShieldCheck, RotateCcw } from "lucide-react";
 import { parseBrlCurrency } from "@/lib/editorial/currencyInput";
@@ -116,6 +118,10 @@ export default function SeguroDesempregoCalculator() {
       tipoDispensa,
     });
     setResultado(calc);
+    trackToolCompleted("calculadora-seguro-desemprego", "calculate", {
+      elegivel: calc.elegivel,
+      parcelas: calc.parcelas,
+    });
     setTimeout(() => {
       resultHeadingRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       resultHeadingRef.current?.focus({ preventScroll: true });

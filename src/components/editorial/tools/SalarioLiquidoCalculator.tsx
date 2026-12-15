@@ -1,5 +1,7 @@
 "use client";
 
+import { trackToolCompleted } from "@/lib/analytics/posthog";
+
 import React, { useState, useRef } from "react";
 import { Calculator, Copy, Check, Printer, RotateCcw, HelpCircle, ShieldCheck } from "lucide-react";
 import ToolSharePrompt from "./ToolSharePrompt";
@@ -143,6 +145,7 @@ export default function SalarioLiquidoCalculator() {
     };
 
     setResultado(res);
+    trackToolCompleted("calculadora-salario-liquido-clt", "calculate");
 
     // Scroll suave até o resultado
     setTimeout(() => {

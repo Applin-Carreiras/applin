@@ -1,3 +1,5 @@
+import { capturePostHogEvent } from "@/lib/analytics/posthog";
+
 type AnalyticsPayload = Record<string, unknown>;
 
 export interface ToolCtaClickPayload {
@@ -22,10 +24,12 @@ export function trackToolCtaClick({
   toolName,
   cluster,
 }: ToolCtaClickPayload): void {
-  trackEvent("cta_ferramenta_click", {
+  const payload = {
     page_url: pageUrl,
     cta_text: ctaText,
     tool_name: toolName,
     cluster,
-  });
+  };
+  trackEvent("cta_ferramenta_click", payload);
+  capturePostHogEvent("cta_ferramenta_click", payload);
 }

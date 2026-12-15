@@ -1,5 +1,7 @@
 "use client";
 
+import { trackToolCompleted } from "@/lib/analytics/posthog";
+
 import React, { useState, useRef } from "react";
 import { Calculator, Copy, Check, Printer, RotateCcw, ShieldCheck } from "lucide-react";
 import { parseBrlCurrency } from "@/lib/editorial/currencyInput";
@@ -205,6 +207,7 @@ export default function RescisaoCalculator() {
       totalLiquido,
       multaFgts: multaFgtsValor,
     });
+    trackToolCompleted("calculadora-rescisao-clt", "calculate");
 
     // Rolar suavemente até o resultado após breve delay para renderização
     setTimeout(() => {
@@ -241,6 +244,7 @@ export default function RescisaoCalculator() {
     try {
       await navigator.clipboard.writeText(text);
       setCopiado(true);
+      trackToolCompleted("calculadora-rescisao-clt", "copy_summary");
       setTimeout(() => setCopiado(false), 2500);
     } catch {
       // Fallback
