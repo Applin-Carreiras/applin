@@ -1,6 +1,6 @@
 ---
 name: applin-frontend-portal
-description: Padrões arquiteturais, engenharia de software com Next.js 16 (App Router) + React 19, Server Components, fronteiras de cliente, ISR com tags semânticas, gestão de deployments na Vercel e quality gates de CI do portal Applin.
+description: Padrões arquiteturais, engenharia de software com Next.js 16 (App Router) + React 19, Server Components, fronteiras de cliente, ISR com tags semânticas, gestão de deployments na Cloudflare Workers (OpenNext) e quality gates de CI do portal Applin.
 ---
 
 # Applin Frontend Portal & Next.js 16 Architecture Standard
@@ -78,25 +78,27 @@ O acervo editorial opera sob **Incremental Static Regeneration (ISR)** dinâmico
 
 ---
 
-## 3. Topologia de Domínios & Ciclo de Deploy na Vercel
+## 3. Topologia de Domínios & Ciclo de Deploy (Cloudflare Workers / OpenNext)
 
 ### 3.1 Hierarquia de Ambientes
-* **Produção (Branch `main` ou deploy promovido):**
-  * Domínio canônico público: **`https://applin.com.br`** (redirecionamento 308 de `www.applin.com.br`)
-* **Staging / Homologação (Branch `developer`):**
-  * Domínio fixo de preview: **`https://dev.applin.com.br`**
-  * Conectado automaticamente à branch `developer` nas configurações do projeto Vercel.
-* **Deployments Imutáveis por Commit:**
-  * Cada submissão para o GitHub gera uma URL única de snapshot (ex: `https://applin-<hash>-genildoburgos-projects.vercel.app`).
+* **Produção (Branch `main` — Cloudflare Workers `applin-web`):**
+  * Domínio canônico público: **`https://applin.com.br`** (Custom Domain no Worker + Redirect Rule **301** na Cloudflare de `www.applin.com.br/*` → `https://applin.com.br/$1`).
+  * Deploy automático via **Cloudflare Workers Builds** (`Build command: npm run cf:build`, `Deploy command: npx opennextjs-cloudflare deploy`).
+  * Cache ISR: **Workers KV** (`NEXT_INC_CACHE_KV`) + **Durable Objects** (`DOQueueHandler`, `DOShardedTagCache`) em `open-next.config.ts` e `wrangler.jsonc`.
+* **Staging / Preview (`*.workers.dev`):**
+  * `src/proxy.ts` aplica automaticamente `X-Robots-Tag: noindex, nofollow` em hosts `*.workers.dev`, `*.vercel.app` e `dev.*`.
+* **Vercel (Fallback Manual):**
+  * Mantida apenas via `workflow_dispatch` em `.github/workflows/vercel-deploy.yml` (auto-deploy desativado em `vercel.json`).
 
-### 3.2 Como Disparar Deploy em Produção
-Para deploy instantâneo na nuvem Vercel promovido para `https://applin.com.br`:
+### 3.2 Como Disparar Deploy Manual / Preview Local
 ```bash
-npx --yes vercel deploy --prod
+npm run cf:build     # Compila Next.js + empacota Worker OpenNext (.open-next/worker.js)
+npm run cf:preview   # Build + preview local no Wrangler (localhost:8787)
+npm run cf:deploy    # Build + deploy direto para Cloudflare Workers
 ```
 
 ### 3.3 Testes de Cabeçalhos no Edge via `curl -I`
-Valide o comportamento das rotas no Edge da Vercel:
+Valide o comportamento das rotas na borda da Cloudflare:
 
 * **Artigo Ativo (HTTP 200 OK):**
   ```bash

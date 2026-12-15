@@ -58,8 +58,9 @@ Umbrella shortcut: `npm run verify` runs `typecheck + lint + validate:links + va
 
 O ecossistema Applin é dividido em **3 repositórios desacoplados** que se comunicam via **AWS S3 + Cloudflare CDN (`https://cdn.applin.com.br`)** e **On-Demand ISR (`POST /api/revalidate`)**:
 
-1. **`applin` (este repo — Front-end Web / Vercel):**
-   - Next.js 16 App Router, UI, ferramentas (`/ferramentas`), SEO runtime, auth/comentários/salvos.
+1. **`applin` (este repo — Front-end Web / Cloudflare Workers via OpenNext):**
+   - Next.js 16 App Router (`@opennextjs/cloudflare`), UI, ferramentas (`/ferramentas`), SEO runtime, auth/comentários/salvos.
+   - Cache ISR distribuído em **Cloudflare Workers KV** (`NEXT_INC_CACHE_KV`) + **Durable Objects** (`DOQueueHandler` e `DOShardedTagCache`) para `/api/revalidate`.
    - Lê conteúdo editorial e feeds exclusivamente de `https://cdn.applin.com.br/editorial/` (`editorial/index.json`, `editorial/published/*`, `editorial/indicators.json`, `editorial/videos.json`, `editorial/most-read.json`) e `web-stories/`.
    - **Contrato Compartilhado:** [contracts/editorial-cdn.contract.json](contracts/editorial-cdn.contract.json) (espelhado de `applin-editorial`) é validado em todo `npm test` via `src/lib/editorial/cdnContract.test.ts` para impedir *schema drift* em `cdnStore.ts`.
 2. **`applin-editorial` (Esteira Editorial & Borda CDN):**
@@ -130,16 +131,17 @@ O sistema de comentários de artigos opera como Serverless Headless com benefíc
 - **Schema.org Comment UGC:** O arquivo `src/components/seo/StructuredData.tsx` emite nós `Comment` com autor `Person` e entidade `interactionStatistic` (`UserComments`) para enriquecer snippets de busca sem inflar o crawl budget.
 - **On-Demand ISR Purge:** Ao enviar um novo comentário aprovado, a rota dispara `revalidatePath('/blog/[slug]')`, atualizando a CDN da Vercel imediatamente.
 
-## Multi-Environment Deployment Pipeline (Vercel)
+## Multi-Environment Deployment Pipeline (Cloudflare Workers — Principal / Vercel — Fallback)
 
-- **Produção (`main`):**
-  - Domínio canônico: `https://applin.com.br` (e `https://www.applin.com.br`).
-  - Deploy automático disparado exclusivamente por push/merge na branch `main`.
-- **Staging / Homologação (`developer`) & Preview Branches:**
-  - Deploy automático **desativado** (`previewDeploymentsDisabled: true` na Vercel e `git.deploymentEnabled.developer: false` em `vercel.json`) para economizar o limite gratuito (Hobby) da Vercel.
-- **Regra do Ignored Build Step na Vercel:**
-  - Camada adicional de proteção configurada no projeto para garantir build apenas na `main`:
-    `if [ "$VERCEL_GIT_COMMIT_REF" = "main" ]; then exit 1; else exit 0; fi`
+- **Produção (`main` — Cloudflare Workers via `@opennextjs/cloudflare`):**
+  - Worker: **`applin-web`** (plano **Workers Paid** — limite 10 MiB gzip / 30s CPU / 10M req/mês / bandwidth ilimitado).
+  - Domínio canônico: **`https://applin.com.br`** (Custom Domain no Worker) com Redirect Rule **301** na Cloudflare de `www.applin.com.br/*` → `https://applin.com.br/$1`.
+  - Deploy automático via **Cloudflare Workers Builds** conectado à branch `main` (`Build command: npm run cf:build`, `Deploy command: npx opennextjs-cloudflare deploy`).
+  - Cache ISR: **Workers KV** (`NEXT_INC_CACHE_KV`) + **Durable Objects SQLite** (`DOQueueHandler`, `DOShardedTagCache`), configurado em `open-next.config.ts` e `wrangler.jsonc`.
+  - Comandos locais: `npm run cf:build`, `npm run cf:preview` e `npm run cf:deploy`.
+  - **Restrição OpenNext Cloudflare:** Não utilizar `export const runtime = "edge"` em rotas/pages (todas rodam no runtime unificado do Worker com `nodejs_compat`).
+- **Vercel (Fallback Manual / Plano B Reverso):**
+  - Deploy automático desativado em `vercel.json` (`main: false`, `developer: false`) e `.github/workflows/vercel-deploy.yml` restrito a `workflow_dispatch` para não consumir cota Hobby.
 - **Google OAuth Origins:**
   - Origens autorizadas no GCP: `https://applin.com.br`, `https://dev.applin.com.br`, `http://localhost:3000`.
 
