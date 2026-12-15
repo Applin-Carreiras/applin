@@ -522,25 +522,21 @@ export function buildProfissaoFaqItems(detalhe: ProfissaoDetalhe): ProfissaoFaqI
   const familiaTitulo = formatPortugueseJobTitle(hierarquia.familia.titulo);
   const itens: ProfissaoFaqItem[] = [];
 
-  const sinonimosTexto =
-    sinonimos.length > 0
-      ? ` Também é conhecida na tabela do MTE por sinônimos como ${sinonimos.slice(0, 4).map((s) => formatPortugueseJobTitle(s)).join(", ")}.`
-      : "";
-
-  itens.push({
-    question: `Qual é o código CBO de ${titulo}?`,
-    answer: `O código oficial de ${titulo} na Classificação Brasileira de Ocupações (CBO 2002 / MTE) é ${cbo_formatado}, pertencente à família ${hierarquia.familia.codigo} (${familiaTitulo}).${sinonimosTexto}`,
-  });
-
   if (mercado_caged_12m.disponivel && mercado_caged_12m.geral) {
     const g = mercado_caged_12m.geral;
     const faixaTexto =
       g.salario_admissao_p25 !== null && g.salario_admissao_p75 !== null
-        ? ` A faixa P25–P75 (aproximadamente os 50% centrais dos salários de admissão válidos) vai de ${formatCurrencyBrl(g.salario_admissao_p25)} a ${formatCurrencyBrl(g.salario_admissao_p75)}.`
+        ? ` A faixa P25–P75 (50% centrais dos salários de admissão válidos) vai de ${formatCurrencyBrl(g.salario_admissao_p25)} a ${formatCurrencyBrl(g.salario_admissao_p75)}.`
         : "";
     itens.push({
-      question: `Qual é o salário de admissão de ${titulo} no Brasil?`,
-      answer: `Nos últimos ${mercado_caged_12m.meses_cobertos} meses fechados do Novo CAGED (${mercado_caged_12m.janela_inicio} a ${mercado_caged_12m.janela_fim}), o salário mediano de admissão CLT para ${titulo} foi de ${formatCurrencyBrl(g.salario_admissao_mediano)} e a média de ${formatCurrencyBrl(g.salario_admissao_medio)}.${faixaTexto}`,
+      question: `O salário de ${titulo} exibido é salário de entrada ou piso sindical?`,
+      answer: `É salário de entrada (admissão CLT), não piso sindical. Nos últimos ${mercado_caged_12m.meses_cobertos} meses fechados do Novo CAGED (${mercado_caged_12m.janela_inicio} a ${mercado_caged_12m.janela_fim}), a mediana salarial de admissão para ${titulo} foi de ${formatCurrencyBrl(g.salario_admissao_mediano)} e a média de ${formatCurrencyBrl(g.salario_admissao_medio)}.${faixaTexto} O valor não soma horas extras, adicionais ou benefícios, e o piso varia conforme a convenção coletiva do sindicato local.`,
+    });
+
+    const saldoStr = g.saldo >= 0 ? `+${formatIntegerPtBr(g.saldo)}` : formatIntegerPtBr(g.saldo);
+    itens.push({
+      question: `Saldo positivo de ${titulo} no Novo CAGED significa vagas abertas?`,
+      answer: `Não. O saldo líquido (${saldoStr} postos formais no período) representa a diferença entre admissões (${formatIntegerPtBr(g.admissoes)}) e desligamentos (${formatIntegerPtBr(g.desligamentos)}) já registrados em carteira assinada. Ele indica se o setor expandiu ou retraiu o emprego formal, e não a quantidade de vagas anunciadas em aberto hoje.`,
     });
   }
 
@@ -549,20 +545,26 @@ export function buildProfissaoFaqItems(detalhe: ProfissaoDetalhe): ProfissaoFaqI
     const saldoStr = r45.saldo >= 0 ? `+${formatIntegerPtBr(r45.saldo)}` : formatIntegerPtBr(r45.saldo);
     itens.push({
       question: `Profissionais com 45 anos ou mais são contratados como ${titulo}?`,
-      answer: `Sim. No período de ${mercado_caged_12m.janela_inicio} a ${mercado_caged_12m.janela_fim}, o Novo CAGED registrou ${formatIntegerPtBr(r45.admissoes)} admissões de profissionais com 45 anos ou mais na ocupação ${titulo} (${r45.participacao_admissoes_pct.toFixed(1).replace(".", ",")}% de todas as contratações da função, com saldo de ${saldoStr} vagas e salário mediano de ${formatCurrencyBrl(r45.salario_admissao_mediano)}).`,
+      answer: `Sim. Entre ${mercado_caged_12m.janela_inicio} e ${mercado_caged_12m.janela_fim}, o Novo CAGED registrou ${formatIntegerPtBr(r45.admissoes)} admissões formais de profissionais com 45 anos ou mais na ocupação ${titulo} (${r45.participacao_admissoes_pct.toFixed(1).replace(".", ",")}% das admissões da função, com saldo líquido de ${saldoStr} postos e mediana salarial de admissão 45+ de ${formatCurrencyBrl(r45.salario_admissao_mediano)}).`,
     });
   }
 
-  if (mercado_caged_12m.por_uf.length > 0) {
-    const top3 = mercado_caged_12m.por_uf
-      .slice(0, 3)
-      .map((u) => `${u.nome_uf} (${formatIntegerPtBr(u.admissoes)} admissões)`)
-      .join(", ");
-    itens.push({
-      question: `Quais estados mais contratam ${titulo}?`,
-      answer: `No recorte estadual dos últimos ${mercado_caged_12m.meses_cobertos} meses do Novo CAGED, os estados com maior volume de contratações formais para ${titulo} foram: ${top3}.`,
-    });
-  }
+  const sinonimosTexto =
+    sinonimos.length > 0
+      ? ` Também aparece na tabela do MTE sob sinônimos como ${sinonimos.slice(0, 4).map((s) => formatPortugueseJobTitle(s)).join(", ")}.`
+      : "";
+  const topEstadosTexto =
+    mercado_caged_12m.por_uf.length > 0
+      ? ` Os estados com maior volume de admissões formais no período foram ${mercado_caged_12m.por_uf
+          .slice(0, 3)
+          .map((u) => `${u.nome_uf} (${formatIntegerPtBr(u.admissoes)} admissões)`)
+          .join(", ")}.`
+      : "";
+
+  itens.push({
+    question: `Qual é o código CBO de ${titulo} e quais estados mais contratam?`,
+    answer: `O código oficial de ${titulo} na CBO 2002 (MTE) é ${cbo_formatado}, pertencente à família ${hierarquia.familia.codigo} (${familiaTitulo}).${sinonimosTexto}${topEstadosTexto}`,
+  });
 
   return itens;
 }

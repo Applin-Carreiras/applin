@@ -5,6 +5,7 @@ import {
   normalizeCboSearchText,
   type ProfissaoDetalhe,
 } from "./profissoes";
+import { getProfissaoCuradoria, resolveAtividadesProfissao } from "./profissoesCuradoria";
 import type { BlogPost } from "@/lib/seo/blog";
 import { WIKIDATA_TOPIC_TAXONOMY, type WikidataEntityRef } from "@/lib/seo/wikidataTaxonomy";
 
@@ -71,8 +72,10 @@ export function buildProfissaoEditorialSections(
   detalhe: ProfissaoDetalhe,
 ): ProfissaoEditorialSection[] {
   const titulo = formatPortugueseJobTitle(detalhe.titulo);
-  const { cbo_formatado, hierarquia, sinonimos, mercado_caged_12m: caged, qualificacao_qbq: qbq } = detalhe;
+  const { cbo_formatado, hierarquia, sinonimos, mercado_caged_12m: caged } = detalhe;
   const override = PROFISSAO_EDITORIAL_OVERRIDES[detalhe.cbo];
+  const curadoria = getProfissaoCuradoria(detalhe.cbo);
+  const atividadesCuradas = resolveAtividadesProfissao(detalhe);
   const grupoContexto =
     GRANDE_GRUPO_CONTEXT[hierarquia.grande_grupo.codigo] ||
     "atividades profissionais formalizadas no mercado brasileiro";
@@ -86,8 +89,8 @@ export function buildProfissaoEditorialSections(
       : "Na Carteira de Trabalho Digital e no eSocial, o cargo é registrado diretamente sob esta denominação oficial do Ministério do Trabalho e Emprego.";
 
   const atividadesResumo =
-    qbq.atividades_cbo.length > 0
-      ? `Entre as atribuições descritas no Perfil Ocupacional da CBO para ${titulo}, destacam-se: ${qbq.atividades_cbo
+    atividadesCuradas.length > 0
+      ? `Entre as atribuições práticas da rotina de ${titulo}, destacam-se: ${atividadesCuradas
           .slice(0, 4)
           .map((a) => a.toLowerCase())
           .join("; ")}.`
@@ -144,7 +147,7 @@ export function buildProfissaoEditorialSections(
         : null;
 
     const p1 = r45
-      ? `Nos últimos ${caged.meses_cobertos} meses, a ocupação ${titulo} somou ${formatIntegerPtBr(g.admissoes)} admissões formais no país, com saldo líquido ${saldoStr}. Desse total, ${formatIntegerPtBr(r45.admissoes)} vagas (${r45.participacao_admissoes_pct.toFixed(1).replace(".", ",")}%) foram ocupadas por trabalhadores com 45 anos ou mais, com salário mediano inicial de ${formatCurrencyBrl(r45.salario_admissao_mediano ?? r45.salario_admissao_medio)}.`
+      ? `Nos últimos ${caged.meses_cobertos} meses, a ocupação ${titulo} somou ${formatIntegerPtBr(g.admissoes)} admissões formais no país, com saldo líquido ${saldoStr}. Desse total, ${formatIntegerPtBr(r45.admissoes)} admissões (${r45.participacao_admissoes_pct.toFixed(1).replace(".", ",")}%) foram de trabalhadores com 45 anos ou mais, com salário mediano de admissão 45+ de ${formatCurrencyBrl(r45.salario_admissao_mediano ?? r45.salario_admissao_medio)} — frente à mediana geral de ${formatCurrencyBrl(g.salario_admissao_mediano ?? g.salario_admissao_medio)}.`
       : `Nos últimos ${caged.meses_cobertos} meses, a ocupação ${titulo} somou ${formatIntegerPtBr(g.admissoes)} admissões formais no Brasil, com saldo líquido ${saldoStr}.`;
 
     const p2 = topEstados
@@ -172,7 +175,9 @@ export function buildProfissaoEditorialSections(
 
   const sec4Paragraphs: string[] = [
     `Para aumentar suas chances de passar na triagem automática de portais como Gupy, Kenoby e Sólides, coloque o título oficial "${titulo}"${trechoSinonimos} logo no objetivo profissional e no cabeçalho das experiências anteriores.`,
-    `Prefira um currículo limpo de 1 coluna em PDF ou Word, sem gráficos ou caixas de texto complexas, listando resultados práticos ligados às atividades oficiais da CBO ${cbo_formatado} — como pontualidade, cumprimento de normas de segurança, organização de rotinas e domínio de ferramentas da função.`,
+    curadoria?.focoCurriculo
+      ? `${curadoria.focoCurriculo} Prefira um currículo limpo de 1 coluna em PDF ou Word, sem gráficos ou caixas de texto complexas.`
+      : `Prefira um currículo limpo de 1 coluna em PDF ou Word, sem gráficos ou caixas de texto complexas, listando resultados práticos ligados às atividades oficiais da CBO ${cbo_formatado} — como pontualidade, cumprimento de normas de segurança, organização de rotinas e domínio de ferramentas da função.`,
   ];
   if (override?.resumeTipExtra) sec4Paragraphs.push(override.resumeTipExtra);
 
@@ -198,11 +203,11 @@ export function buildProfissaoSeoTitle(
   const baseTitle = cleanTitle.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim() || cleanTitle;
 
   const candidates = [
-    `${cleanTitle} (CBO ${cboFormatado}): Salário e Vagas | Applin`,
-    `${cleanTitle} (CBO ${cboFormatado}): Salário | Applin`,
-    `${baseTitle} (CBO ${cboFormatado}): Salário e Vagas | Applin`,
-    `${baseTitle} (CBO ${cboFormatado}): Salário | Applin`,
-    `${baseTitle} (CBO ${cboFormatado}): Salário`,
+    `${cleanTitle}: salário CLT e CBO ${cboFormatado} | Applin`,
+    `${cleanTitle} (CBO ${cboFormatado}): salário CLT | Applin`,
+    `${baseTitle}: salário CLT e CBO ${cboFormatado} | Applin`,
+    `${baseTitle} (CBO ${cboFormatado}): salário CLT | Applin`,
+    `${baseTitle} (CBO ${cboFormatado}): salário CLT`,
     `${baseTitle} — CBO ${cboFormatado} | Applin`,
   ];
 
@@ -210,8 +215,8 @@ export function buildProfissaoSeoTitle(
     if (candidate.length <= maxLength) return candidate;
   }
 
-  // Fallback limpo em limite de palavra mantendo CBO e sufixo "Salário"
-  const suffix = ` (CBO ${cboFormatado}): Salário`;
+  // Fallback limpo em limite de palavra mantendo CBO e sufixo "salário CLT"
+  const suffix = ` (CBO ${cboFormatado}): salário`;
   const budget = Math.max(12, maxLength - suffix.length);
   const words = baseTitle.split(" ");
   let shortened = "";
@@ -222,6 +227,32 @@ export function buildProfissaoSeoTitle(
   }
   const finalBase = (shortened || baseTitle.slice(0, budget)).replace(/[\s,;-]+$/, "");
   return `${finalBase}${suffix}`.slice(0, maxLength).trim();
+}
+
+/**
+ * Gera bloco declarativo autossuficiente para citação direta (GEO) combinando
+ * número + recorte etário 45+ + estado líder (UF) + período + fonte oficial + tabulação Applin.
+ */
+export function buildProfissaoGeoCitationBlock(detalhe: ProfissaoDetalhe): string | null {
+  const caged = detalhe.mercado_caged_12m;
+  if (!caged.disponivel || !caged.por_uf.length) return null;
+
+  const titulo = formatPortugueseJobTitle(detalhe.titulo).toLowerCase();
+  const periodo =
+    caged.janela_inicio && caged.janela_fim
+      ? `entre ${caged.janela_inicio} e ${caged.janela_fim}`
+      : `nos últimos ${caged.meses_cobertos} meses fechados`;
+
+  const ufCom45 = caged.por_uf
+    .filter((u) => typeof u.admissoes_45_mais === "number" && u.admissoes_45_mais > 0)
+    .sort((a, b) => (b.admissoes_45_mais ?? 0) - (a.admissoes_45_mais ?? 0))[0];
+
+  if (ufCom45 && ufCom45.admissoes_45_mais !== null) {
+    return `Em ${ufCom45.nome_uf} (${ufCom45.uf}), foram registradas ${formatIntegerPtBr(ufCom45.admissoes_45_mais)} admissões formais de ${titulo} com 45 anos ou mais ${periodo} (mediana salarial CLT estadual de ${formatCurrencyBrl(ufCom45.salario_admissao_mediano ?? ufCom45.salario_admissao_medio)}), segundo o Novo CAGED/MTE, em tabulação do Applin.`;
+  }
+
+  const topUf = caged.por_uf[0];
+  return `Em ${topUf.nome_uf} (${topUf.uf}), foram registradas ${formatIntegerPtBr(topUf.admissoes)} admissões formais de ${titulo} ${periodo} (mediana salarial CLT estadual de ${formatCurrencyBrl(topUf.salario_admissao_mediano ?? topUf.salario_admissao_medio)}), segundo o Novo CAGED/MTE, em tabulação do Applin.`;
 }
 
 const FALLBACK_GUIDE_SLUGS = [
@@ -237,16 +268,27 @@ const FALLBACK_GUIDE_SLUGS = [
 export const PROFISSAO_PRIMARY_GUIDE_SLUGS: Readonly<Record<string, readonly string[]>> = {
   frentista: ["curriculo-para-frentista"],
   "assistente-administrativo": ["curriculo-auxiliar-administrativo"],
+  "auxiliar-de-escritorio": ["curriculo-auxiliar-administrativo"],
+  "auxiliar-de-logistica": ["curriculo-auxiliar-logistica-estoque"],
+  "repositor-de-mercadorias": ["curriculo-para-repositor-de-mercadorias"],
   "auxiliar-nos-servicos-de-alimentacao": ["curriculo-para-auxiliar-de-cozinha"],
-  "cozinheiro-geral": ["curriculo-para-auxiliar-de-cozinha"],
-  "atendente-de-lojas-e-mercados": ["curriculo-para-repositor-de-mercadorias"],
-  pedreiro: ["curriculo-para-auxiliar-de-manutencao-predial"],
-  "faxineiro-514320": ["curriculo-para-diarista-e-faxineira"],
+  "cozinheiro-geral": ["curriculo-para-cozinheira", "curriculo-para-auxiliar-de-cozinha"],
+  "atendente-de-lojas-e-mercados": ["curriculo-para-balconista", "curriculo-para-vendedor"],
+  pedreiro: ["curriculo-para-pedreiro", "curriculo-para-auxiliar-de-manutencao-predial"],
+  "servente-de-obras": ["curriculo-para-servente-de-obras"],
+  "trabalhador-da-manutencao-de-edificacoes-514325": ["curriculo-para-auxiliar-de-manutencao-predial"],
+  "alimentador-de-linha-de-producao": ["curriculo-para-auxiliar-de-producao"],
+  "faxineiro-514320": ["curriculo-para-diarista-e-faxineira", "curriculo-para-auxiliar-de-limpeza"],
   "motorista-de-caminhao-rotas-regionais-e-internacionais": ["curriculo-para-motorista"],
+  "motorista-de-onibus-urbano": ["curriculo-para-motorista"],
   "vendedor-de-comercio-varejista": ["curriculo-para-vendedor"],
   "porteiro-de-edificios": ["curriculo-para-porteiro"],
   "operador-de-caixa": ["curriculo-operador-de-caixa"],
   "vigilante-patrimonial": ["curriculo-para-vigilante"],
+  vigia: ["curriculo-para-vigilante"],
+  "zelador-de-edificio": ["curriculo-para-zelador"],
+  "recepcionista-em-geral": ["curriculo-para-recepcionista"],
+  "tecnico-de-enfermagem": ["curriculo-tecnico-de-enfermagem"],
 };
 
 /**

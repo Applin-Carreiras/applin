@@ -11,6 +11,10 @@ import {
   formatPortugueseJobTitle,
   resolveWikidataEntitiesForProfissao,
 } from "@/lib/editorial/profissoesContent";
+import {
+  resolveAtividadesProfissao,
+  resolveMediaProfissao,
+} from "@/lib/editorial/profissoesCuradoria";
 
 const SITE_URL = "https://applin.com.br";
 
@@ -110,11 +114,14 @@ export function buildProfissaoSchema(
       geral.salario_admissao_p25 !== null ||
       geral.salario_admissao_p75 !== null);
 
+  const atividadesLimpas = resolveAtividadesProfissao(detalhe);
+  const mediaCurada = resolveMediaProfissao(detalhe);
+
   const skillsList =
     detalhe.qualificacao_qbq.disponivel &&
     (detalhe.qualificacao_qbq.habilidades.length > 0 || detalhe.qualificacao_qbq.conhecimentos.length > 0)
       ? [...detalhe.qualificacao_qbq.habilidades, ...detalhe.qualificacao_qbq.conhecimentos].slice(0, 12)
-      : detalhe.qualificacao_qbq.atividades_cbo.slice(0, 10);
+      : atividadesLimpas.slice(0, 10);
 
   const tituloNatural = formatPortugueseJobTitle(detalhe.titulo);
   const wikidataEntities = resolveWikidataEntitiesForProfissao(detalhe);
@@ -124,15 +131,15 @@ export function buildProfissaoSchema(
     "@id": occupationId,
     name: tituloNatural,
     occupationalCategory: detalhe.cbo_formatado,
-    description: `Ficha oficial da ocupação ${tituloNatural} (CBO ${detalhe.cbo_formatado}), família ${detalhe.hierarquia.familia.codigo} (${formatPortugueseJobTitle(detalhe.hierarquia.familia.titulo)}), com salários de admissão CLT e contratações 45+ do Novo CAGED.`,
+    description: `Ficha oficial da ocupação ${tituloNatural} (CBO ${detalhe.cbo_formatado}), família ${detalhe.hierarquia.familia.codigo} (${formatPortugueseJobTitle(detalhe.hierarquia.familia.titulo)}), com salários de admissão CLT e admissões 45+ do Novo CAGED.`,
     occupationLocation: {
       "@type": "Country",
       name: "Brasil",
     },
     ...(detalhe.sinonimos.length > 0 ? { alternateName: detalhe.sinonimos.slice(0, 10) } : {}),
     ...(skillsList.length > 0 ? { skills: skillsList.join("; ") } : {}),
-    ...(detalhe.qualificacao_qbq.atividades_cbo.length > 0
-      ? { responsibilities: detalhe.qualificacao_qbq.atividades_cbo.slice(0, 8).join("; ") }
+    ...(atividadesLimpas.length > 0
+      ? { responsibilities: atividadesLimpas.slice(0, 8).join("; ") }
       : {}),
     ...(hasSalary && geral
       ? {
@@ -155,13 +162,14 @@ export function buildProfissaoSchema(
     {
       "@type": "WebPage",
       "@id": `${pageUrl}#webpage`,
-      name: `${tituloNatural} (CBO ${detalhe.cbo_formatado}): Salário e Mercado de Trabalho`,
+      name: `${tituloNatural}: salário CLT e CBO ${detalhe.cbo_formatado}`,
       url: pageUrl,
       inLanguage: "pt-BR",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       publisher: { "@id": `${SITE_URL}/#organization` },
       breadcrumb: { "@id": breadcrumbId },
       mainEntity: { "@id": occupationId },
+      ...(mediaCurada?.coverHorizontal ? { primaryImageOfPage: mediaCurada.coverHorizontal } : {}),
       ...(wikidataEntities.length > 0
         ? {
             about: wikidataEntities.map((ent) => ({

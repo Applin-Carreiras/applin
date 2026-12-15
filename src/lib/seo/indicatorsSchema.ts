@@ -53,11 +53,25 @@ export function buildIndicatorFaqItems(
     ? ` A página também consolida o ranking estadual de admissões 45+ referente a ${cagedByUf.referencePeriod}.`
     : "";
 
-  return [
+  const baseItems: IndicatorFaqItem[] = [
     {
       question: `Qual é o valor atual de ${indicator.label}?`,
       answer: `O valor mais recente registrado para ${indicator.label} é ${indicator.value}${deltaPart}, com referência em ${indicator.referenceDate}, segundo dados oficiais de ${indicator.sourceName}.${extraCaged}`,
     },
+    ...(indicator.slug === "caged"
+      ? [
+          {
+            question: "Saldo positivo no Novo Caged significa vagas abertas?",
+            answer:
+              "Não. O saldo do Novo Caged é a diferença entre admissões e desligamentos com carteira assinada já registrados no mês. Ele mede criação ou perda líquida de postos formais no período, e não a quantidade de vagas anunciadas em aberto no momento.",
+          },
+          {
+            question: "Por que a data do ranking 45+ por estado pode diferir do saldo nacional?",
+            answer:
+              "O saldo nacional mensal é divulgado primeiro pelo MTE em nota agregada, enquanto o recorte proprietário de admissões 45+ por UF depende da consolidação dos microdados abertos por idade e estado (via Base dos Dados e IBGE). Cada bloco exibe sua própria data de referência para manter rigor estatístico.",
+          },
+        ]
+      : []),
     {
       question: `Como ${indicator.label} afeta o trabalhador brasileiro?`,
       answer: indicator.impactForWorker,
@@ -67,6 +81,8 @@ export function buildIndicatorFaqItems(
       answer: `A série é publicada por ${indicator.sourceName} com periodicidade ${indicator.frequency.toLowerCase()} e espelhada no painel do Applin Carreiras para consulta gratuita.`,
     },
   ];
+
+  return baseItems;
 }
 
 /**
@@ -160,12 +176,12 @@ export function buildIndicatorDetailSchema(
       {
         "@type": "PropertyValue",
         name: "Admissões formais de profissionais 45+ por UF",
-        unitText: "vagas",
+        unitText: "admissões",
       },
       {
         "@type": "PropertyValue",
         name: "Admissões formais 45+ por 10 mil habitantes",
-        unitText: "vagas por 10 mil habitantes",
+        unitText: "admissões por 10 mil habitantes",
       },
     ];
     datasetNode.distribution = [

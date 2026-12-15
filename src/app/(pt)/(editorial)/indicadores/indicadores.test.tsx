@@ -131,20 +131,25 @@ describe("IndicatorsHubPage (/indicadores) & Detail Pages (/indicadores/[slug])"
     vi.stubGlobal("fetch", fetchMock);
 
     const detailMeta = await generateDetailMetadata({ params: Promise.resolve({ slug: "caged" }) });
-    expect(String(detailMeta.title)).toContain("Ranking 45+ por Estado");
-    expect(String(detailMeta.description)).toContain("27 estados (UF)");
+    expect(String(detailMeta.title)).toContain("Novo Caged: saldo de empregos formais e recorte 45+");
+    expect(String(detailMeta.description)).toContain("recorte 45+ por estado (UF)");
     expect(detailMeta.alternates?.canonical).toBe("https://applin.com.br/indicadores/caged");
 
     const jsx = await IndicatorDetailPage({ params: Promise.resolve({ slug: "caged" }) });
     const html = renderToStaticMarkup(jsx);
 
     expect(html).toContain("Contratações Formais 45+ por Estado");
+    expect(html).toContain("O que esse número diz");
+    expect(html).toContain("Saldo positivo no Novo Caged significa vagas abertas?");
+    expect(html).toContain("admissões / 10 mil hab.");
+    expect(html).not.toContain("vagas / 10 mil hab.");
     expect(html).toContain("382.747");
     expect(html).toContain("São Paulo");
     expect(html).toContain("Santa Catarina");
     expect(html).toContain("basedosdados.org");
     expect(html).toContain("ibge.gov.br");
     expect(html).toContain('"@type":"DataDownload"');
+    expect(html).toContain('"unitText":"admissões"');
     expect(html).toContain('"temporalCoverage":"2026-04"');
     expect(html).toContain('"url":"https://applin.com.br/indicadores/caged"');
   });

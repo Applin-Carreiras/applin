@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ArrowUpRight, MapPin, Search } from "lucide-react";
+import CsvDownloadButton from "@/components/editorial/CsvDownloadButton";
 import type { BrazilRegion, CagedUfDataset } from "@/lib/editorial/indicators";
 
 type SortMetric = "per10kHab" | "admissions";
@@ -52,6 +53,21 @@ export default function CagedUfRankingSection({
 
   const leader = data.ranking[0];
   const deltaText = formatDeltaPct(data.nationalSummary.monthlyDeltaPct);
+
+  const csvRows = useMemo(
+    () =>
+      data.ranking.map((item) => [
+        item.position,
+        item.uf,
+        item.stateName,
+        item.region,
+        item.admissions,
+        item.per10kHab.toFixed(2).replace(".", ","),
+        data.referenceLabel || data.referencePeriod,
+        "Novo CAGED / MTE via Base dos Dados + IBGE (tabulação Applin)",
+      ]),
+    [data.ranking, data.referenceLabel, data.referencePeriod],
+  );
 
   const sortedAndFiltered = useMemo(() => {
     const normalizedQuery = normalizeSearchText(query);
@@ -104,12 +120,51 @@ export default function CagedUfRankingSection({
           </p>
         </div>
 
-        {data.referenceLabel && (
-          <span className="inline-flex items-center rounded-full bg-slate-100 dark:bg-zinc-800 px-3 py-1 text-xs font-bold text-[#0A2540] dark:text-zinc-200 tabular-nums shrink-0">
-            Ref.: {data.referenceLabel}
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          {data.referenceLabel && (
+            <span className="inline-flex items-center rounded-full bg-[#0A2540]/8 dark:bg-zinc-800 px-3 py-1 text-xs font-bold text-[#0A2540] dark:text-zinc-200 tabular-nums">
+              Ref. recorte 45+ por UF: {data.referenceLabel}
+            </span>
+          )}
+          <CsvDownloadButton
+            filename={`applin-caged-45-mais-uf-${data.referencePeriod || "latest"}.csv`}
+            headers={[
+              "Posicao_Proporcional",
+              "UF",
+              "Estado",
+              "Regiao",
+              "Admissoes_45_Mais",
+              "Admissoes_45_Mais_Por_10k_Hab",
+              "Periodo_Referencia",
+              "Fonte",
+            ]}
+            rows={csvRows}
+            label="Baixar ranking 45+ (CSV)"
+          />
+        </div>
       </div>
+
+      {/* Gráfico Proprietário PNG da CDN (quando disponível) */}
+      {data.chartUrl && (
+        <figure className="mt-5">
+          <div className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={data.chartUrl}
+              alt={
+                data.chartAlt ||
+                `Ranking dos estados com mais admissões formais 45+ por 10 mil habitantes (${data.referenceLabel || data.referencePeriod})`
+              }
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto object-contain"
+            />
+          </div>
+          <figcaption className="mt-2 text-xs text-zinc-500 dark:text-zinc-400 leading-snug">
+            {data.chartAlt || `Top 10 estados em admissões formais 45+ por 10 mil habitantes (${data.referenceLabel || data.referencePeriod})`} — Fonte: Novo CAGED/MTE via Base dos Dados e IBGE · Tabulação: Applin Carreiras.
+          </figcaption>
+        </figure>
+      )}
 
       {/* 3 KPIs Nacionais 45+ */}
       <div className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -156,7 +211,7 @@ export default function CagedUfRankingSection({
               {leader.stateName} ({leader.uf})
             </p>
             <p className="mt-0.5 text-[11px] text-zinc-600 dark:text-zinc-300 tabular-nums">
-              {formatDecimalPtBr(leader.per10kHab, 1)} vagas / 10 mil hab.
+              {formatDecimalPtBr(leader.per10kHab, 1)} admissões / 10 mil hab.
             </p>
           </div>
         )}
