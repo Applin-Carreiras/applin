@@ -72,7 +72,7 @@ export function buildIndicatorDetailSchema(
     license: "https://creativecommons.org/licenses/by/4.0/",
     creator: { "@id": `${SITE_URL}/#organization` },
     spatialCoverage: {
-      "@type": "Country",
+      "@type": "Place",
       name: "Brasil",
       sameAs: "https://www.wikidata.org/wiki/Q155",
     },
