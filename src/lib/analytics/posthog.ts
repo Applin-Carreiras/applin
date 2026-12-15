@@ -68,7 +68,7 @@ export function capturePostHogEvent(
 ): void {
   if (typeof window === 'undefined') return;
   if (process.env.NODE_ENV === 'development') return;
-  if (isInternalHost(window.location.hostname)) return;
+  if (isInternalHost(window.location?.hostname)) return;
 
   const posthog = window.posthog;
   if (posthog && typeof posthog.capture === 'function') {
@@ -170,7 +170,7 @@ export function trackEditorialCopy(
   slug: string,
   resource: CopyResource,
 ): void {
-  if (typeof window === 'undefined' || process.env.NODE_ENV === 'development' || isInternalHost(window.location.hostname)) return;
+  if (typeof window === 'undefined' || process.env.NODE_ENV === 'development' || isInternalHost(window.location?.hostname)) return;
 
   const capture = () => capturePostHogEvent(eventName, { article_slug: slug, resource_type: resource });
   if (window.posthog?.capture) {
