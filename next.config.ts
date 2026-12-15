@@ -14,11 +14,10 @@ const nextConfig: NextConfig = {
     pagesBufferLength: 3,
   },
   experimental: {
-    // Limita o uso de memória do cache interno do Turbopack (1.5 GB em bytes)
-    turbopackMemoryLimit: 1536 * 1024 * 1024,
     optimizePackageImports: ["lucide-react", "radix-ui"],
   },
   images: {
+    unoptimized: process.env.CLOUDFLARE_BUILD === "1",
     contentDispositionType: "inline",
     qualities: [75, 90],
     remotePatterns: [

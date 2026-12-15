@@ -24,20 +24,25 @@
     "most-read:sync": "node ./scripts/sync-most-read.mjs",
     "cache:warm": "node ./scripts/warm-cache.mjs",
     "prebuild": "node scripts/validate-redirect-targets.mjs",
-    "validate:redirects": "node scripts/validate-redirects.mjs"
+    "validate:redirects": "node scripts/validate-redirects.mjs",
+    "cf:build": "CLOUDFLARE_BUILD=1 opennextjs-cloudflare build",
+    "cf:preview": "CLOUDFLARE_BUILD=1 opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "CLOUDFLARE_BUILD=1 opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1159.0",
     "@aws-sdk/client-s3": "^3.1160.0",
     "@aws-sdk/client-ses": "^3.1159.0",
     "@aws-sdk/lib-dynamodb": "^3.1159.0",
+    "@opennextjs/cloudflare": "^1.21.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "docx": "^9.16.2",
     "feed": "^6.0.0",
     "jszip": "^3.10.2",
     "lucide-react": "^1.8.0",
-    "next": "16.2.3",
+    "next": "^16.5.1",
     "pdf-lib": "^1.17.1",
     "radix-ui": "^1.4.3",
     "react": "19.2.4",
@@ -55,11 +60,12 @@
     "@types/react-dom": "^19",
     "amphtml-validator": "^1.0.38",
     "eslint": "^9",
-    "eslint-config-next": "16.2.3",
+    "eslint-config-next": "^16.5.1",
     "fast-check": "^3.23.2",
     "jsdom": "^26.1.0",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^3.2.7"
+    "vitest": "^3.2.7",
+    "wrangler": "^4.173.1"
   }
 }

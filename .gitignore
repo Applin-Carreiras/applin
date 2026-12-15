@@ -23,6 +23,9 @@ coverage/
 
 # Local tooling and hosting
 .vercel/
+.open-next/
+.wrangler/
+.dev.vars
 .cache/
 temp/
 .eslintcache

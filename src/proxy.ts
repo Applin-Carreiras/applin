@@ -143,7 +143,10 @@ function createGoneResponse(): NextResponse {
 
 export function proxy(request: NextRequest) {
   const host = (request.headers.get("host") || "").toLowerCase();
-  const isNonProdHost = host.startsWith("dev.") || host.endsWith(".vercel.app");
+  const isNonProdHost =
+    host.startsWith("dev.") ||
+    host.endsWith(".vercel.app") ||
+    host.endsWith(".workers.dev");
 
   const pathname = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
 
