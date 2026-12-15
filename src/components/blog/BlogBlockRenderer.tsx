@@ -154,7 +154,7 @@ export function renderInlineContent(
       return (
         <span
           key={index}
-          className="inline rounded-[2px] bg-[#0A2540]/[0.06] dark:bg-zinc-800/80 px-0.5 font-medium text-[#0A2540] dark:text-zinc-100 border-b border-dashed border-[#0A2540]/45 dark:border-zinc-400/60"
+          className="inline rounded bg-slate-100 dark:bg-zinc-800 px-1 py-0.5 font-semibold text-slate-900 dark:text-zinc-100 text-[0.94em]"
         >
           {part}
         </span>
@@ -321,30 +321,49 @@ export function findAdInsertionIndex(
 
 type BlockPresentation = Pick<BlogExampleBoxProps, "model" | "headingId" | "articleSlug" | "resource"> & {
   experiencePair?: "before" | "after";
+  hasSourceNote?: boolean;
 };
 
 function resolveCalloutContent(block: Extract<EditorialBlock, { type: "callout" }>) {
-  const fallback = block.variant === "warning" ? "Fique atento" : "Dica prática";
-  const rawText =
+  let rawText =
     typeof block.text === "string"
       ? block.text
       : typeof block.content === "string"
         ? block.content
         : "";
+  let inferredWarning = block.variant === "warning";
+  let admonitionTitle: string | undefined;
+
+  const admonitionMatch = rawText.match(/^\s*\[!(WARNING|CAUTION|TIP|NOTE|IMPORTANT)\]\s*/i);
+  if (admonitionMatch) {
+    const tag = admonitionMatch[1].toUpperCase();
+    rawText = rawText.slice(admonitionMatch[0].length);
+    if (tag === "WARNING" || tag === "CAUTION") {
+      inferredWarning = true;
+      admonitionTitle = "Fique atento";
+    } else if (tag === "TIP") {
+      admonitionTitle = "Dica prática";
+    } else {
+      admonitionTitle = "Importante";
+    }
+  }
+
   const explicitTitle = typeof block.title === "string" ? block.title.trim() : "";
   if (explicitTitle) {
-    return { title: explicitTitle, body: rawText };
+    return { title: explicitTitle, body: rawText, isWarning: inferredWarning };
   }
+
+  const fallback = admonitionTitle ?? (inferredWarning ? "Fique atento" : "Dica prática");
   const prefix = rawText.match(
     /^\s*(?:\*\*([^*\r\n]+?)(?::\*\*|\*\*[^\S\r\n]*:)|(fique atento|dica prática|ponto de atenção|atenção|alerta|cuidado|importante)[^\S\r\n]*:)\s*/i,
   );
   const title = (prefix?.[1] ?? prefix?.[2])?.trim();
 
   if (prefix && title && /^(?:alerta|atencao|cuidado|dica|fique atento|importante|ponto de atencao)\b/.test(normalizeHeadingForCompare(title))) {
-    return { title, body: rawText.slice(prefix[0].length) };
+    return { title, body: rawText.slice(prefix[0].length), isWarning: inferredWarning };
   }
 
-  return { title: fallback, body: rawText };
+  return { title: fallback, body: rawText, isWarning: inferredWarning };
 }
 
 export function renderEditorialBlock(
@@ -362,7 +381,7 @@ export function renderEditorialBlock(
           <h2
             key={idx}
             id={block.id}
-            className="text-2xl font-bold tracking-tight text-foreground md:text-3xl"
+            className="mt-6! mb-0! text-2xl font-bold tracking-tight text-foreground md:text-[28px] leading-snug"
           >
             {block.text}
           </h2>
@@ -372,7 +391,7 @@ export function renderEditorialBlock(
         <h3
           key={idx}
           id={block.id}
-          className="mt-6 font-heading text-xl sm:text-[22px] font-bold leading-snug text-zinc-950 dark:text-zinc-50"
+          className="mt-4! mb-0! font-heading text-xl sm:text-[22px] font-bold leading-snug text-zinc-950 dark:text-zinc-50"
         >
           {block.text}
         </h3>
@@ -423,7 +442,7 @@ export function renderEditorialBlock(
         );
       }
       return (
-        <p key={idx} className={`text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 ${isStandaloneCode ? "[&_code]:bg-transparent [&_code]:p-0" : ""}`}>
+        <p key={idx} className={`text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 ${isStandaloneCode ? "[&_code]:bg-transparent [&_code]:p-0" : ""}`}>
           {inline(block.content)}
         </p>
       );
@@ -473,7 +492,7 @@ export function renderEditorialBlock(
         return null;
       }
 
-      return <BlogComparisonTable key={idx} rows={normalizedRows} />;
+      return <BlogComparisonTable key={idx} rows={normalizedRows} hasSourceNote={presentation?.hasSourceNote} />;
     }
     case "table": {
       const headers = (block as unknown as { headers?: string[] }).headers || [];
@@ -482,7 +501,7 @@ export function renderEditorialBlock(
         return null;
       }
       return (
-        <div key={idx} className="not-prose my-8 overflow-x-auto">
+        <div key={idx} className={`not-prose ${presentation?.hasSourceNote ? "mt-2 mb-0" : "my-2"} overflow-x-auto`}>
           <table className="w-full border-collapse border border-[#CBD5E1] bg-[#FFFFFF] text-left text-sm md:text-base leading-relaxed dark:border-zinc-700 dark:bg-zinc-950">
             {headers.length > 0 && (
               <thead className="bg-[#F8FAFC] text-[#0C2340] dark:bg-zinc-900 dark:text-zinc-100">
@@ -553,7 +572,7 @@ export function renderEditorialBlock(
         return (
           <ol
             key={idx}
-            className="my-6 list-decimal list-outside space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-700 dark:marker:text-zinc-300"
+            className="my-1 list-decimal list-outside space-y-2.5 pl-6 text-[17px] sm:text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-700 dark:marker:text-zinc-300"
           >
             {block.items.map((item, lIdx) => (
               <li key={lIdx}>{inline(item)}</li>
@@ -566,7 +585,7 @@ export function renderEditorialBlock(
         return (
           <div
             key={idx}
-            className="not-prose mt-6 mb-2 border-l-[3px] border-[#BA2221] pl-4 py-1.5 text-base sm:text-lg leading-[1.7] text-zinc-900 dark:border-red-400 dark:text-zinc-100"
+            className="not-prose mt-3 mb-1 border-l-[3px] border-[#BA2221] pl-4 py-1.5 text-base sm:text-lg leading-[1.68] text-zinc-900 dark:border-red-400 dark:text-zinc-100"
           >
             <strong className="font-bold text-[#BA2221] dark:text-red-400">Fraca: </strong>
             <span>{inline(cleaned)}</span>
@@ -576,7 +595,7 @@ export function renderEditorialBlock(
       return (
         <ul
           key={idx}
-          className="my-6 list-disc list-outside space-y-3.5 pl-6 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-700 dark:marker:text-zinc-300"
+          className="my-1 list-disc list-outside space-y-2.5 pl-6 text-[17px] sm:text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-700 dark:marker:text-zinc-300"
         >
           {block.items.map((item, lIdx) => (
             <li key={lIdx}>{inline(item)}</li>
@@ -584,13 +603,12 @@ export function renderEditorialBlock(
         </ul>
       );
     case "callout": {
-      const { title, body } = resolveCalloutContent(block);
+      const { title, body, isWarning } = resolveCalloutContent(block);
       const titleId = `article-callout-title-${idx}`;
-      const isWarning = block.variant === "warning";
       return (
         <aside
           key={idx}
-          className={`not-prose my-8 border-l-[3px] pl-4 py-1 text-base leading-[1.75] text-zinc-900 sm:text-lg dark:text-zinc-100 ${
+          className={`not-prose my-2 border-l-[3px] pl-4 py-1 text-base leading-[1.68] text-zinc-900 sm:text-lg dark:text-zinc-100 ${
             isWarning
               ? "border-[#C92A2A] dark:border-red-400"
               : "border-[#0C2340] dark:border-zinc-300"
@@ -739,6 +757,30 @@ function isExperiencePair(before?: EditorialBlock, after?: EditorialBlock): bool
     && /^(?:\*\*|__)?\s*escreva\s*:?\s*(?:\*\*|__)?\s*:?/i.test(after.content.trim());
 }
 
+function isTableSourceNoteText(trimmedText: string): boolean {
+  if (!trimmedText) return false;
+  if (/^\*?fonte\b/i.test(trimmedText)) return true;
+  return (
+    trimmedText.length <= 280 &&
+    /\[[^\]]+\]\([^)]+\)/.test(trimmedText) &&
+    /^\*?(?:as datas constam|os dados (?:constam|são|foram|vêm)|base legal\b|refer[eê]ncia(?:s)?\b|elabora[cç][aã]o\b|valores? (?:oficiais|constam|segundo|conforme))/i.test(
+      trimmedText,
+    )
+  );
+}
+
+function isTableSourceNoteBlock(prevBlock: EditorialBlock | undefined, block: EditorialBlock | undefined): boolean {
+  if (!prevBlock || !block) return false;
+  if (prevBlock.type !== "table" && prevBlock.type !== "comparison_table") return false;
+  if (block.type !== "paragraph") return false;
+  return isTableSourceNoteText(block.content.trim());
+}
+
+function avoidTableSourceNoteIndex(blocks: readonly EditorialBlock[], index: number): number {
+  if (index <= 0 || index >= blocks.length) return index;
+  return isTableSourceNoteBlock(blocks[index - 1], blocks[index]) ? index + 1 : index;
+}
+
 export default function BlogBlockRenderer({
   blocks,
   posts,
@@ -749,16 +791,16 @@ export default function BlogBlockRenderer({
   contextualArticleSlot,
   contextualToolSlot,
 }: BlogBlockRendererProps) {
-  const videoIndex = videoSlot ? findVideoInsertionIndex(blocks) : -1;
-  const adIndex = adSlot ? findAdInsertionIndex(blocks, { avoidIndex: videoIndex }) : -1;
-  const contextualProfissaoIndex = contextualProfissaoSlot ? findNthH2InsertionIndex(blocks, 1) : -1;
-  const contextualArticleIndex = contextualArticleSlot ? findNthH2InsertionIndex(blocks, 2) : -1;
-  const contextualToolIndex = contextualToolSlot ? findNthH2InsertionIndex(blocks, 4) : -1;
+  const videoIndex = videoSlot ? avoidTableSourceNoteIndex(blocks, findVideoInsertionIndex(blocks)) : -1;
+  const adIndex = adSlot ? avoidTableSourceNoteIndex(blocks, findAdInsertionIndex(blocks, { avoidIndex: videoIndex })) : -1;
+  const contextualProfissaoIndex = contextualProfissaoSlot ? avoidTableSourceNoteIndex(blocks, findNthH2InsertionIndex(blocks, 1)) : -1;
+  const contextualArticleIndex = contextualArticleSlot ? avoidTableSourceNoteIndex(blocks, findNthH2InsertionIndex(blocks, 2)) : -1;
+  const contextualToolIndex = contextualToolSlot ? avoidTableSourceNoteIndex(blocks, findNthH2InsertionIndex(blocks, 4)) : -1;
   const { presentations, generatorLocations } = inspectCopyBlocks(blocks, article);
   const generatorByIndex = new Map(Array.from(generatorLocations, ([resource, index]) => [index, COPY_GENERATORS[resource]]));
 
   return (
-    <div className="space-y-10 text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 w-full">
+    <div className="flex flex-col gap-4 sm:gap-[18px] text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 w-full">
       {article && presentations.size > 0 && <EditorialCopyTracker key={article.slug} slug={article.slug} />}
       {blocks.map((block, idx) => {
         const nextBlock = blocks[idx + 1];
@@ -780,23 +822,12 @@ export default function BlogBlockRenderer({
         const isPairBefore = isExperiencePair(block, nextBlock);
         const isPairAfter = isExperiencePair(prevBlock, block);
 
-        const trimmedBlockText = block.type === "paragraph" ? block.content.trim() : "";
-        const isAfterTable =
-          Boolean(prevBlock) &&
-          (prevBlock.type === "table" || prevBlock.type === "comparison_table");
-        const isTableSourceNote =
-          block.type === "paragraph" &&
-          isAfterTable &&
-          (
-            /^\*?fonte\b/i.test(trimmedBlockText) ||
-            (
-              trimmedBlockText.length <= 280 &&
-              /\[[^\]]+\]\([^)]+\)/.test(trimmedBlockText) &&
-              /^\*?(?:as datas constam|os dados (?:constam|são|foram|vêm)|base legal\b|refer[eê]ncia(?:s)?\b|elabora[cç][aã]o\b|valores? (?:oficiais|constam|segundo|conforme))/i.test(
-                trimmedBlockText,
-              )
-            )
-          );
+        const isTableSourceNote = isTableSourceNoteBlock(prevBlock, block);
+        const nextIsTableSourceNote = isTableSourceNoteBlock(block, nextBlock);
+
+        const resolvedPresentation: BlockPresentation | undefined = nextIsTableSourceNote
+          ? { ...presentation, hasSourceNote: true }
+          : presentation;
 
         const blockElement = isDuplicateBoxHeading || isPairAfter
           ? null
@@ -804,7 +835,7 @@ export default function BlogBlockRenderer({
             ? (
                 <div
                   key={idx}
-                  className="not-prose my-4 rounded-lg border border-article-divider bg-[#FFFFFF] p-4 dark:bg-zinc-950 space-y-2.5 text-[15px] sm:text-base leading-relaxed"
+                  className="not-prose my-2 rounded-lg border border-article-divider bg-[#FFFFFF] p-4 dark:bg-zinc-950 space-y-2.5 text-[15px] sm:text-base leading-relaxed"
                 >
                   <div className="border-l-[3px] border-[#BA2221] pl-3 py-0.5 dark:border-red-400">
                     <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#BA2221] dark:text-red-400">
@@ -826,16 +857,16 @@ export default function BlogBlockRenderer({
                   </div>
                 </div>
               )
-          : isTableSourceNote
+          : isTableSourceNote && block.type === "paragraph"
             ? (
                 <p
                   key={idx}
-                  className="not-prose mt-2! mb-6 text-xs leading-snug text-zinc-500 dark:text-zinc-400 [&_a]:!text-zinc-600 dark:[&_a]:!text-zinc-300 [&_a]:!font-medium [&_a]:underline [&_a]:decoration-zinc-400/70 [&_a]:underline-offset-2 [&_a]:hover:!text-zinc-900 dark:[&_a]:hover:!text-zinc-100"
+                  className="not-prose -mt-2 mb-2 text-xs leading-snug text-zinc-500 dark:text-zinc-400 [&_a]:!text-zinc-600 dark:[&_a]:!text-zinc-300 [&_a]:!font-medium [&_a]:underline [&_a]:decoration-zinc-400/70 [&_a]:underline-offset-2 [&_a]:hover:!text-zinc-900 dark:[&_a]:hover:!text-zinc-100"
                 >
                   {renderInlineContent(sanitizeTableSourceNote(block.content), undefined, posts)}
                 </p>
               )
-            : renderEditorialBlock(block, idx, posts, presentation);
+            : renderEditorialBlock(block, idx, posts, resolvedPresentation);
         const generator = generatorByIndex.get(idx);
         const isVideo = idx === videoIndex && videoSlot;
         const isAd = idx === adIndex && adSlot;

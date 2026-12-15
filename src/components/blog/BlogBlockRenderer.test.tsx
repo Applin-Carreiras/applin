@@ -18,6 +18,9 @@ describe("BlogBlockRenderer", () => {
     ["warning", "Atenção ao anúncio antes de enviar o currículo.", "Fique atento", "Atenção ao anúncio antes de enviar o currículo."],
     ["info", "**CNH:** Confira a validade do documento.", "Dica prática", "CNH: Confira a validade do documento."],
     ["warning", "**Atenção:**", "Atenção", ""],
+    ["info", "[!WARNING] Golpe da consulta paga de CBO. Nunca pague taxas.", "Fique atento", "Golpe da consulta paga de CBO. Nunca pague taxas."],
+    ["info", "[!TIP] Cuidado com foto da carteira em grupo de vaga.", "Dica prática", "Cuidado com foto da carteira em grupo de vaga."],
+    ["info", "[!NOTE] Consulte sempre os canais oficiais.", "Importante", "Consulte sempre os canais oficiais."],
   ] as const)("renders one title for %s callout %s", (variant, text, title, expectedBody) => {
     const container = document.createElement("div");
     container.innerHTML = renderToStaticMarkup(<BlogBlockRenderer blocks={[{ type: "callout", variant, text }]} />);
@@ -27,6 +30,18 @@ describe("BlogBlockRenderer", () => {
     expect(aside.firstElementChild).toBe(label);
     expect(label?.textContent).toBe(title);
     expect(aside.textContent).toBe(title + expectedBody);
+    expect(aside.textContent).not.toMatch(/\[!(WARNING|TIP|NOTE|CAUTION|IMPORTANT)\]/i);
+  });
+
+  it("forces warning border styling when [!WARNING] appears in an info callout", () => {
+    const html = renderToStaticMarkup(
+      <BlogBlockRenderer
+        blocks={[{ type: "callout", variant: "info", text: "[!WARNING] Nunca pague PIX por certificado de CBO." }]}
+      />
+    );
+    expect(html).toContain("border-[#C92A2A]");
+    expect(html).toContain("Fique atento");
+    expect(html).not.toContain("[!WARNING]");
   });
 
   it("preserves inline formatting and links after an editorial title", () => {
@@ -185,7 +200,7 @@ describe("BlogBlockRenderer", () => {
     const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
     expect(html).not.toContain("bg-amber-100");
     expect(html).not.toContain("inline-block");
-    expect(html).toContain("border-dashed");
+    expect(html).toContain("bg-slate-100");
     expect(html).toContain("Objetivo — </strong>");
     expect(html).toContain("[Cargo Desejado]");
     expect(html).toContain("[Área de Especialização]");
@@ -206,7 +221,7 @@ describe("BlogBlockRenderer", () => {
     ];
 
     const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
-    expect(html).toContain("not-prose mt-2! mb-6 text-xs");
+    expect(html).toContain("not-prose -mt-2 mb-2 text-xs");
     expect(html).toContain('href="https://basedosdados.org/dataset/562b56a3-0b01-4735-a049-eeac5681f056"');
     expect(html).toContain(">Base dos Dados</a>");
     expect(html).not.toContain("[Base dos Dados](");
@@ -519,7 +534,7 @@ describe("BlogBlockRenderer", () => {
 
     const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
 
-    expect(html).toContain("not-prose mt-2! mb-6 text-xs leading-snug text-zinc-500");
+    expect(html).toContain("not-prose -mt-2 mb-2 text-xs leading-snug text-zinc-500");
     expect(html).toContain("[&amp;_a]:!text-zinc-600");
     expect(html).toContain('href="https://www12.senado.leg.br/"');
     expect(html).toContain("Emenda Constitucional nº 141 no Senado");

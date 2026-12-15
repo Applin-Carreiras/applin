@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useEffect, useMemo, useState, useCallback, useRef } from "react";
 import Link from "next/link";
 import {
+  AlertCircle,
   ArrowLeftRight,
   ArrowRight,
   CheckCircle2,
   MapPin,
+  RefreshCw,
   Search,
   TrendingUp,
   X,
@@ -49,6 +51,9 @@ interface OccupationPickerProps {
   accentClass: string;
   selected: ProfissaoDetalhe | null;
   datasets: ProfissoesSearchDatasets | null;
+  loadingDatasets: boolean;
+  datasetError: string | null;
+  onRetryDatasets: () => void;
   onSelectCbo: (cbo: string) => void;
 }
 
@@ -58,10 +63,16 @@ function OccupationPicker({
   accentClass,
   selected,
   datasets,
+  loadingDatasets,
+  datasetError,
+  onRetryDatasets,
   onSelectCbo,
 }: OccupationPickerProps) {
   const [term, setTerm] = useState("");
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const suggestions = useMemo(() => {
     if (!datasets || term.trim().length < 2) return [];
@@ -71,8 +82,66 @@ function OccupationPicker({
     });
   }, [datasets, term]);
 
+  useEffect(() => {
+    if (!open) return;
+    const handleOutside = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [open]);
+
+  const hasEnoughChars = term.trim().length >= 2;
+  const isDropdownVisible = open && hasEnoughChars;
+  const listboxId = `${id}-listbox`;
+  const activeOptionId =
+    isDropdownVisible && activeIndex >= 0 && activeIndex < suggestions.length
+      ? `${id}-option-${suggestions[activeIndex].item.cbo}`
+      : undefined;
+
+  const commitSelection = (cbo: string) => {
+    onSelectCbo(cbo);
+    setTerm("");
+    setOpen(false);
+    setActiveIndex(-1);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Escape") {
+      if (open) {
+        e.preventDefault();
+        setOpen(false);
+        setActiveIndex(-1);
+      } else if (term) {
+        e.preventDefault();
+        setTerm("");
+      }
+      return;
+    }
+
+    if (!isDropdownVisible || suggestions.length === 0) return;
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % suggestions.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev <= 0 ? suggestions.length - 1 : prev - 1));
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const targetIndex = activeIndex >= 0 ? activeIndex : 0;
+      const chosen = suggestions[targetIndex];
+      if (chosen) commitSelection(chosen.item.cbo);
+    }
+  };
+
   return (
-    <div className="relative rounded-xl border border-slate-200 bg-slate-50/60 p-4 flex flex-col justify-between gap-2.5">
+    <div
+      ref={containerRef}
+      className="relative rounded-xl border border-slate-200 bg-slate-50/60 p-4 flex flex-col justify-between gap-2.5"
+    >
       <div className="space-y-1.5">
         <div className="flex items-center justify-between gap-2">
           <label htmlFor={id} className="text-xs font-bold uppercase tracking-wider text-slate-600">
@@ -98,69 +167,108 @@ function OccupationPicker({
           aria-hidden="true"
         />
         <input
+          ref={inputRef}
           id={id}
           type="search"
+          role="combobox"
+          aria-expanded={isDropdownVisible}
+          aria-controls={listboxId}
+          aria-autocomplete="list"
+          aria-activedescendant={activeOptionId}
           value={term}
           onFocus={() => setOpen(true)}
-          onBlur={() => setTimeout(() => setOpen(false), 180)}
+          onKeyDown={handleKeyDown}
           onChange={(e) => {
             setTerm(e.target.value);
+            setActiveIndex(-1);
             setOpen(true);
           }}
           placeholder="Trocar cargo, sinônimo ou CBO..."
           autoComplete="off"
-          className="w-full min-h-[44px] rounded-lg border border-slate-300 bg-white pl-9 pr-9 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:border-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#0A2540]"
+          className="w-full min-h-[44px] rounded-lg border border-slate-300 bg-white pl-9 pr-12 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:border-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#0A2540]"
         />
         {term.length > 0 && (
           <button
             type="button"
-            onMouseDown={(e) => {
-              e.preventDefault();
+            onClick={() => {
               setTerm("");
+              setOpen(false);
+              setActiveIndex(-1);
+              inputRef.current?.focus();
             }}
             aria-label={`Limpar campo ${label}`}
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
+            className="absolute right-0.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-[#0A2540] cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         )}
       </div>
 
-      {open && suggestions.length > 0 && (
-        <ul
-          role="listbox"
-          aria-label={`Sugestões para ${label}`}
-          className="absolute left-0 right-0 top-full mt-1 z-20 max-h-64 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg divide-y divide-slate-100"
-        >
-          {suggestions.map(({ item, matchedSinonimo }) => (
-            <li key={item.cbo}>
+      {isDropdownVisible && (
+        <div className="absolute left-0 right-0 top-full mt-1 z-20 rounded-xl border border-slate-200 bg-white shadow-lg overflow-hidden">
+          {loadingDatasets ? (
+            <p aria-live="polite" className="px-3.5 py-3 text-sm text-slate-600">
+              Carregando lista de profissões CBO...
+            </p>
+          ) : datasetError ? (
+            <div role="alert" className="p-3.5 space-y-2.5 bg-red-50">
+              <p className="text-xs sm:text-sm text-red-900 flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-[#BA2221] shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{datasetError}</span>
+              </p>
               <button
                 type="button"
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  onSelectCbo(item.cbo);
-                  setTerm("");
-                  setOpen(false);
-                }}
-                className="w-full text-left px-3.5 py-2.5 hover:bg-slate-50 transition-colors cursor-pointer"
+                onClick={onRetryDatasets}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#0A2540] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#061526] cursor-pointer"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-slate-900">
-                    {formatPortugueseJobTitle(item.titulo)}
-                  </span>
-                  <span className="font-mono tabular-nums text-xs text-slate-500 shrink-0">
-                    {item.cbo_formatado}
-                  </span>
-                </div>
-                {matchedSinonimo && (
-                  <span className="text-xs text-emerald-700 font-medium block">
-                    Sinônimo: {formatPortugueseJobTitle(matchedSinonimo)}
-                  </span>
-                )}
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Tentar novamente</span>
               </button>
-            </li>
-          ))}
-        </ul>
+            </div>
+          ) : suggestions.length === 0 ? (
+            <p aria-live="polite" className="px-3.5 py-3 text-sm text-slate-600">
+              Nenhuma profissão encontrada para &ldquo;{term.trim()}&rdquo;. Tente um termo mais simples (ex.: faxineiro, motorista).
+            </p>
+          ) : (
+            <ul
+              id={listboxId}
+              role="listbox"
+              aria-label={`Sugestões para ${label}`}
+              className="max-h-64 overflow-y-auto divide-y divide-slate-100"
+            >
+              {suggestions.map(({ item, matchedSinonimo }, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <li
+                    key={item.cbo}
+                    id={`${id}-option-${item.cbo}`}
+                    role="option"
+                    aria-selected={isActive}
+                    onMouseEnter={() => setActiveIndex(idx)}
+                    onClick={() => commitSelection(item.cbo)}
+                    className={`px-3.5 py-2.5 transition-colors cursor-pointer ${
+                      isActive ? "bg-slate-100" : "hover:bg-slate-50"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-bold text-slate-900">
+                        {formatPortugueseJobTitle(item.titulo)}
+                      </span>
+                      <span className="font-mono tabular-nums text-xs text-slate-500 shrink-0">
+                        {item.cbo_formatado}
+                      </span>
+                    </div>
+                    {matchedSinonimo && (
+                      <span className="text-xs text-emerald-700 font-medium block">
+                        Sinônimo: {formatPortugueseJobTitle(matchedSinonimo)}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
       )}
     </div>
   );
@@ -174,13 +282,26 @@ export default function ComparadorProfissoesTool({
   const [detailA, setDetailA] = useState<ProfissaoDetalhe | null>(initialDetailA);
   const [detailB, setDetailB] = useState<ProfissaoDetalhe | null>(initialDetailB);
   const [datasets, setDatasets] = useState<ProfissoesSearchDatasets | null>(null);
+  const [loadingDatasets, setLoadingDatasets] = useState(true);
+  const [datasetError, setDatasetError] = useState<string | null>(null);
   const [loadingPair, setLoadingPair] = useState(false);
 
-  useEffect(() => {
-    void fetchProfissoesSearchDatasets(false)
-      .then(setDatasets)
-      .catch(() => undefined);
+  const loadDatasets = useCallback(async (force = false) => {
+    setLoadingDatasets(true);
+    setDatasetError(null);
+    try {
+      const data = await fetchProfissoesSearchDatasets(force);
+      setDatasets(data);
+    } catch {
+      setDatasetError("Não foi possível carregar a tabela da CBO agora. Verifique sua conexão e tente novamente.");
+    } finally {
+      setLoadingDatasets(false);
+    }
   }, []);
+
+  useEffect(() => {
+    void loadDatasets(false);
+  }, [loadDatasets]);
 
   const handleSelectA = useCallback(async (cbo: string) => {
     setLoadingPair(true);
@@ -238,7 +359,7 @@ export default function ComparadorProfissoesTool({
               key={pair.label}
               type="button"
               onClick={() => void handleSelectPreset(pair.cboA, pair.cboB)}
-              className="min-h-[38px] px-3.5 py-2 rounded-full border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium text-[#0A2540] normal-case hover:bg-[#0A2540] hover:text-white hover:border-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] transition-colors cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2 rounded-full border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium text-[#0A2540] normal-case hover:bg-[#0A2540] hover:text-white hover:border-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] transition-colors cursor-pointer"
             >
               {pair.label}
             </button>
@@ -254,6 +375,9 @@ export default function ComparadorProfissoesTool({
           accentClass="bg-[#0A2540] text-white"
           selected={detailA}
           datasets={datasets}
+          loadingDatasets={loadingDatasets}
+          datasetError={datasetError}
+          onRetryDatasets={() => void loadDatasets(true)}
           onSelectCbo={(cbo) => void handleSelectA(cbo)}
         />
 
@@ -275,6 +399,9 @@ export default function ComparadorProfissoesTool({
           accentClass="bg-slate-700 text-white"
           selected={detailB}
           datasets={datasets}
+          loadingDatasets={loadingDatasets}
+          datasetError={datasetError}
+          onRetryDatasets={() => void loadDatasets(true)}
           onSelectCbo={(cbo) => void handleSelectB(cbo)}
         />
       </div>

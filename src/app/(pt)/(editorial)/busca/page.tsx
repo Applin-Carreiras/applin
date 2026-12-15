@@ -97,9 +97,46 @@ export default async function BuscaPage({
           Digite pelo menos dois caracteres para pesquisar.
         </p>
       ) : results.length === 0 ? (
-        <p className="mt-6 text-base text-[var(--editorial-muted-text)]">
-          Nenhum artigo encontrado para &quot;{query}&quot;.
-        </p>
+        <div className="mt-6 space-y-4">
+          <p className="text-base font-medium text-[var(--editorial-body-text)]">
+            Nenhum artigo encontrado para &quot;{query}&quot;.
+          </p>
+          <p className="text-sm text-[var(--editorial-muted-text)]">
+            Tente usar menos palavras ou escolha um dos atalhos abaixo:
+          </p>
+          <div className="flex flex-wrap gap-2.5">
+            <Link
+              href="/blog/como-enviar-curriculo-pelo-whatsapp"
+              className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--editorial-border)] bg-white px-4 py-2 text-sm font-semibold text-[#0A2540] hover:bg-[#0A2540] hover:text-white transition-colors"
+            >
+              Currículo pelo WhatsApp
+            </Link>
+            <Link
+              href="/ferramentas/gerador-curriculo-ats"
+              className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--editorial-border)] bg-white px-4 py-2 text-sm font-semibold text-[#0A2540] hover:bg-[#0A2540] hover:text-white transition-colors"
+            >
+              Gerador de Currículo Grátis
+            </Link>
+            <Link
+              href="/ferramentas/calculadora-seguro-desemprego"
+              className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--editorial-border)] bg-white px-4 py-2 text-sm font-semibold text-[#0A2540] hover:bg-[#0A2540] hover:text-white transition-colors"
+            >
+              Calculadora de Seguro-Desemprego
+            </Link>
+            <Link
+              href={`/ferramentas/consulta-cbo?q=${encodeURIComponent(query)}`}
+              className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--editorial-border)] bg-white px-4 py-2 text-sm font-semibold text-[#0A2540] hover:bg-[#0A2540] hover:text-white transition-colors"
+            >
+              Buscar &quot;{query}&quot; na Consulta CBO
+            </Link>
+            <Link
+              href="/busca"
+              className="inline-flex min-h-[44px] items-center rounded-full border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100 transition-colors"
+            >
+              Limpar busca
+            </Link>
+          </div>
+        </div>
       ) : (
         <div className="mt-6">
           <p className="mb-3 text-sm text-[var(--editorial-muted-text)]">

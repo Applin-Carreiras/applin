@@ -133,12 +133,20 @@ export default function BlogShareBar({
       aria-label="Opções de compartilhamento do artigo"
       className={`w-full ${className}`}
     >
-      <div className={`grid gap-2 sm:gap-3 ${postSlug ? "grid-cols-4" : "grid-cols-3"}`}>
+      <div
+        className={`grid gap-2 sm:gap-3 ${
+          postSlug
+            ? compact
+              ? "grid-cols-4 sm:grid-cols-[repeat(3,minmax(48px,1fr))_auto]"
+              : "grid-cols-4"
+            : "grid-cols-3"
+        }`}
+      >
         {/* Botão Facebook */}
         <button
           type="button"
           onClick={handleShareFacebook}
-          className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl"} w-full items-center justify-center border border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-blue-600 dark:text-blue-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer active:scale-[0.99]`}
+          className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg px-2.5" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl px-2"} w-full items-center justify-center border border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-blue-600 dark:text-blue-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer active:scale-[0.99]`}
           aria-label="Compartilhar no Facebook"
           title="Compartilhar no Facebook"
         >
@@ -149,7 +157,7 @@ export default function BlogShareBar({
         <button
           type="button"
           onClick={handleShareWhatsApp}
-          className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl"} w-full items-center justify-center border border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-emerald-600 dark:text-emerald-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 cursor-pointer active:scale-[0.99]`}
+          className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg px-2.5" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl px-2"} w-full items-center justify-center border border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-emerald-600 dark:text-emerald-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 cursor-pointer active:scale-[0.99]`}
           aria-label="Compartilhar no WhatsApp"
           title="Compartilhar no WhatsApp"
         >
@@ -160,7 +168,7 @@ export default function BlogShareBar({
         <button
           type="button"
           onClick={handleShareGeneral}
-          className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl"} w-full items-center justify-center gap-1.5 border transition-colors focus:outline-none focus-visible:ring-2 cursor-pointer active:scale-[0.99] ${
+          className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg px-2.5 sm:px-3" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl px-2 sm:px-3"} w-full items-center justify-center gap-1.5 whitespace-nowrap border transition-colors focus:outline-none focus-visible:ring-2 cursor-pointer active:scale-[0.99] ${
             copied
               ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 focus-visible:ring-emerald-600"
               : "border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100"
@@ -198,7 +206,7 @@ export default function BlogShareBar({
                 ? "Guia salvo nos favoritos"
                 : "Salvar guia para ler depois"
             }
-            className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl"} w-full items-center justify-center gap-1.5 border transition-colors focus:outline-none focus-visible:ring-2 cursor-pointer active:scale-[0.99] ${
+            className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg px-2.5 sm:px-3.5" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl px-2.5 sm:px-3.5"} w-full items-center justify-center gap-1.5 whitespace-nowrap border transition-colors focus:outline-none focus-visible:ring-2 cursor-pointer active:scale-[0.99] ${
               isSaved
                 ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 focus-visible:ring-emerald-600"
                 : "border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100"

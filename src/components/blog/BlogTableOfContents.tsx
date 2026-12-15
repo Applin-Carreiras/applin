@@ -57,15 +57,37 @@ export default function BlogTableOfContents({
   if (headings.length === 0) return null;
 
   const handleHeadingClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
     const el = document.getElementById(id);
-    if (el) {
-      const yOffset = -112;
-      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-      setActiveId(id);
-      if (collapsible) setIsExpanded(false);
+    if (!el) return;
+    e.preventDefault();
+
+    const detailsEl = el.tagName === "DETAILS"
+      ? (el as HTMLDetailsElement)
+      : (el.closest("details") as HTMLDetailsElement | null);
+    if (detailsEl && !detailsEl.open) {
+      detailsEl.open = true;
     }
+
+    if (typeof window !== "undefined") {
+      if (window.location.hash !== `#${id}`) {
+        window.history.pushState(null, "", `#${id}`);
+      }
+    }
+
+    setActiveId(id);
+    if (collapsible) setIsExpanded(false);
+
+    if (typeof el.scrollIntoView === "function") {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    const focusTarget = detailsEl && el === detailsEl
+      ? (detailsEl.querySelector("summary") as HTMLElement | null) ?? el
+      : el;
+    if (!focusTarget.hasAttribute("tabindex") && focusTarget.tagName !== "SUMMARY") {
+      focusTarget.setAttribute("tabindex", "-1");
+    }
+    focusTarget.focus({ preventScroll: true });
   };
 
   if (variant === "sidebar" && !collapsible) {
@@ -84,12 +106,14 @@ export default function BlogTableOfContents({
                   href={`#${item.id}`}
                   aria-current={isActive ? "location" : undefined}
                   onClick={(e) => handleHeadingClick(e, item.id)}
-                  className={`-ml-px flex min-h-[36px] items-center border-l-2 py-1.5 text-sm leading-snug transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] dark:focus-visible:outline-zinc-100 ${
-                    isSubheading ? "pl-5" : "pl-3"
+                  className={`-ml-px flex min-h-[36px] items-center border-l-2 py-1.5 leading-snug transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] dark:focus-visible:outline-zinc-100 ${
+                    isSubheading ? "pl-5 text-[13px]" : "pl-3 text-sm"
                   } ${
                     isActive
                       ? "border-[#BA2221] font-semibold text-[#0A2540] dark:border-red-400 dark:text-zinc-50"
-                      : "border-transparent font-normal text-zinc-600 hover:border-zinc-400 hover:text-[#0A2540] dark:text-zinc-400 dark:hover:border-zinc-500 dark:hover:text-zinc-100"
+                      : isSubheading
+                        ? "border-transparent font-normal text-zinc-500 hover:border-zinc-400 hover:text-[#0A2540] dark:text-zinc-400 dark:hover:border-zinc-500 dark:hover:text-zinc-100"
+                        : "border-transparent font-medium text-zinc-700 hover:border-zinc-400 hover:text-[#0A2540] dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-zinc-100"
                   }`}
                 >
                   {item.text}
@@ -103,26 +127,30 @@ export default function BlogTableOfContents({
   }
 
   const tocList = (
-    <ul className="divide-y divide-article-divider text-sm sm:text-base">
-      {headings.map((item) => (
-        <li
-          key={item.id}
-          style={{ paddingLeft: item.level === 3 ? "1rem" : "0" }}
-        >
-          <a
-            href={`#${item.id}`}
-            aria-current={resolvedActiveId === item.id ? "location" : undefined}
-            onClick={(e) => handleHeadingClick(e, item.id)}
-            className={`flex min-h-[48px] items-center py-2.5 text-sm leading-snug hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-base ${
-              resolvedActiveId === item.id
-                ? "font-bold text-zinc-950 dark:text-zinc-50"
-                : "text-zinc-800 dark:text-zinc-200"
-            }`}
+    <ul className="divide-y divide-article-divider">
+      {headings.map((item) => {
+        const isSubheading = item.level >= 3;
+        const isActive = !collapsible && resolvedActiveId === item.id;
+        return (
+          <li
+            key={item.id}
+            style={{ paddingLeft: isSubheading ? "1rem" : "0" }}
           >
-            {item.text}
-          </a>
-        </li>
-      ))}
+            <a
+              href={`#${item.id}`}
+              aria-current={isActive ? "location" : undefined}
+              onClick={(e) => handleHeadingClick(e, item.id)}
+              className={`flex min-h-[44px] items-center py-2 leading-snug hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                isSubheading
+                  ? "text-sm font-normal text-zinc-600 dark:text-zinc-400"
+                  : "text-sm sm:text-[15px] font-semibold text-zinc-900 dark:text-zinc-100"
+              } ${isActive ? "text-[#0A2540] underline dark:text-zinc-50" : ""}`}
+            >
+              {item.text}
+            </a>
+          </li>
+        );
+      })}
     </ul>
   );
 

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { Calculator, Copy, Check, Printer, RotateCcw, HelpCircle, ShieldCheck } from "lucide-react";
+import { Calculator, Copy, Check, Printer, RotateCcw, ShieldCheck } from "lucide-react";
+import { parseBrlCurrency } from "@/lib/editorial/currencyInput";
 import ToolSharePrompt from "./ToolSharePrompt";
 import ToolNextStepsCard from "./ToolNextStepsCard";
 
@@ -29,32 +30,77 @@ interface RescisaoResultado {
 }
 
 export default function RescisaoCalculator() {
-  const [salario, setSalario] = useState<string>("2000");
+  const [salario, setSalario] = useState<string>("2.000,00");
   const [dataAdmissao, setDataAdmissao] = useState<string>("2024-01-10");
   const [dataDemissao, setDataDemissao] = useState<string>("2026-11-20");
   const [motivo, setMotivo] = useState<MotivoRescisao>("sem_justa_causa");
   const [avisoTipo, setAvisoTipo] = useState<AvisoPrevioTipo>("indenizado");
   const [feriasVencidas, setFeriasVencidas] = useState<boolean>(false);
-  const [saldoFgts, setSaldoFgts] = useState<string>("3500");
+  const [saldoFgts, setSaldoFgts] = useState<string>("3.500,00");
 
   const [resultado, setResultado] = useState<RescisaoResultado | null>(null);
+  const [lastParsedSalario, setLastParsedSalario] = useState<number>(2000);
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [copiado, setCopiado] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
 
   const formatCurrency = (val: number) =>
     val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
+  const clearFieldError = (field: string) => {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
+
   const calcularRescisao = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
 
-    const sal = parseFloat(salario.replace(",", ".")) || 0;
-    const fgts = parseFloat(saldoFgts.replace(",", ".")) || 0;
+    const nextErrors: Record<string, string> = {};
+    const parsedSal = parseBrlCurrency(salario, { allowZero: false });
+    if (!parsedSal.ok) {
+      nextErrors.salario =
+        parsedSal.reason === "empty"
+          ? "Informe o último salário bruto (ex.: 2.400,50)."
+          : "Digite um salário bruto válido maior que zero (ex.: 2.400,50 ou 2400,50).";
+    }
+
+    const parsedFgts = saldoFgts.trim() === ""
+      ? ({ ok: true, value: 0 } as const)
+      : parseBrlCurrency(saldoFgts, { allowZero: true });
+    if (!parsedFgts.ok) {
+      nextErrors.saldoFgts = "Digite um saldo do FGTS válido (ex.: 3.500,00 ou 0).";
+    }
+
     const adm = new Date(dataAdmissao);
     const dem = new Date(dataDemissao);
+    if (!dataAdmissao || Number.isNaN(adm.getTime())) {
+      nextErrors.admissao = "Informe uma data de admissão válida.";
+    }
+    if (!dataDemissao || Number.isNaN(dem.getTime())) {
+      nextErrors.demissao = "Informe uma data de saída válida.";
+    } else if (!Number.isNaN(adm.getTime()) && dem < adm) {
+      nextErrors.demissao = "O último dia trabalhado não pode ser anterior à data de admissão.";
+    }
 
-    if (isNaN(sal) || sal <= 0 || isNaN(adm.getTime()) || isNaN(dem.getTime()) || dem < adm) {
+    if (Object.keys(nextErrors).length > 0 || !parsedSal.ok || !parsedFgts.ok) {
+      setErrors(nextErrors);
+      setResultado(null);
+      setTimeout(() => {
+        errorSummaryRef.current?.focus();
+        errorSummaryRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 20);
       return;
     }
+
+    setErrors({});
+    const sal = parsedSal.value;
+    const fgts = parsedFgts.value;
+    setLastParsedSalario(sal);
 
     // 1. Saldo de Salário
     const diaDemissao = dem.getDate();
@@ -167,17 +213,18 @@ export default function RescisaoCalculator() {
   };
 
   const handleLimpar = () => {
-    setSalario("2000");
-    setSaldoFgts("3500");
+    setSalario("");
+    setSaldoFgts("");
     setFeriasVencidas(false);
     setResultado(null);
+    setErrors({});
   };
 
   const handleCopiar = async () => {
     if (!resultado) return;
     const text = [
       `--- Simulação de Rescisão Trabalhista CLT (Applin Carreiras) ---`,
-      `Salário Base: ${formatCurrency(parseFloat(salario) || 0)}`,
+      `Salário Base: ${formatCurrency(lastParsedSalario)}`,
       `Saldo de Salário: ${formatCurrency(resultado.saldoSalario)}`,
       `13º Salário Proporcional: ${formatCurrency(resultado.decimoTerceiro)}`,
       `Férias + 1/3 Constitucional: ${formatCurrency(resultado.ferias + resultado.tercoFerias)}`,
@@ -206,24 +253,52 @@ export default function RescisaoCalculator() {
     }
   };
 
+  const errorEntries = Object.entries(errors);
+  const fieldIdByKey: Record<string, string> = {
+    salario: "salario",
+    saldoFgts: "saldoFgts",
+    admissao: "admissao",
+    demissao: "demissao",
+  };
+
   return (
     <div className="space-y-8">
+      {errorEntries.length > 0 && (
+        <div
+          ref={errorSummaryRef}
+          tabIndex={-1}
+          role="alert"
+          aria-labelledby="rescisao-error-summary-title"
+          className="rounded-xl border-2 border-[#BA2221] bg-red-50 p-4 sm:p-5 text-red-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BA2221]"
+        >
+          <h2 id="rescisao-error-summary-title" className="text-base sm:text-lg font-bold text-[#BA2221]">
+            Corrija os dados abaixo antes de calcular
+          </h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+            {errorEntries.map(([key, message]) => (
+              <li key={key}>
+                <a
+                  href={`#${fieldIdByKey[key] ?? "salario"}`}
+                  className="font-semibold underline underline-offset-2 hover:text-[#BA2221]"
+                >
+                  {message}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {/* ─── 1. Formulário em Grade de 2 Colunas (Padrão InfoMoney / IHC) ─── */}
-      <form onSubmit={calcularRescisao} className="space-y-6">
+      <form onSubmit={calcularRescisao} noValidate className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
           {/* Motivo da Rescisão */}
           <div className="md:col-span-2">
             <label
               htmlFor="motivo"
-              className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-slate-900 mb-2"
+              className="block text-sm sm:text-base font-semibold text-slate-900 mb-1.5"
             >
-              <span>Tipo de rescisão ou demissão</span>
-              <span
-                className="text-slate-400 hover:text-slate-600 cursor-help"
-                title="Define quais verbas você tem direito a receber (ex: multa do FGTS e seguro-desemprego)"
-              >
-                <HelpCircle className="w-4 h-4" />
-              </span>
+              Tipo de rescisão ou demissão
             </label>
             <select
               id="motivo"
@@ -237,63 +312,84 @@ export default function RescisaoCalculator() {
               <option value="acordo_comum">Acordo consensual (Reforma Trabalhista - Art. 484-A)</option>
               <option value="termino_experiencia">Término de contrato de experiência</option>
             </select>
+            <p className="mt-1 text-xs text-slate-600">
+              Define quais verbas você tem direito a receber, como multa do FGTS e aviso prévio.
+            </p>
           </div>
 
           {/* Salário Bruto */}
           <div>
             <label
               htmlFor="salario"
-              className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-slate-900 mb-2"
+              className="block text-sm sm:text-base font-semibold text-slate-900 mb-1.5"
             >
-              <span>Último salário bruto (R$)</span>
-              <span
-                className="text-slate-400 hover:text-slate-600 cursor-help"
-                title="Valor registrado na sua carteira de trabalho ou holerite antes de qualquer desconto"
-              >
-                <HelpCircle className="w-4 h-4" />
-              </span>
+              Último salário bruto (R$)
             </label>
             <input
               id="salario"
-              type="number"
-              step="0.01"
+              type="text"
+              inputMode="decimal"
               value={salario}
-              onChange={(e) => setSalario(e.target.value)}
-              placeholder="Ex: 2000.00"
-              className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
+              onChange={(e) => {
+                setSalario(e.target.value);
+                clearFieldError("salario");
+              }}
+              placeholder="Ex.: 2.400,50"
+              aria-invalid={Boolean(errors.salario)}
+              aria-describedby={errors.salario ? "rescisao-salario-erro rescisao-salario-ajuda" : "rescisao-salario-ajuda"}
+              className={`w-full h-12 rounded-xl border bg-white px-4 text-base text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all ${
+                errors.salario ? "border-[#BA2221] border-2 focus:border-[#BA2221]" : "border-slate-300 focus:border-[#0A2540]"
+              }`}
             />
+            {errors.salario && (
+              <p id="rescisao-salario-erro" className="mt-1 text-sm font-semibold text-[#BA2221]">
+                {errors.salario}
+              </p>
+            )}
+            <p id="rescisao-salario-ajuda" className="mt-1 text-xs text-slate-600">
+              Valor na carteira ou holerite antes dos descontos (aceita 2.400,50 ou 2400,50).
+            </p>
           </div>
 
           {/* Saldo FGTS */}
           <div>
             <label
               htmlFor="saldoFgts"
-              className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-slate-900 mb-2"
+              className="block text-sm sm:text-base font-semibold text-slate-900 mb-1.5"
             >
-              <span>Saldo total no FGTS (R$)</span>
-              <span
-                className="text-slate-400 hover:text-slate-600 cursor-help"
-                title="Saldo acumulado da conta FGTS para o cálculo da multa rescisória de 40% ou 20%"
-              >
-                <HelpCircle className="w-4 h-4" />
-              </span>
+              Saldo total no FGTS (R$)
             </label>
             <input
               id="saldoFgts"
-              type="number"
-              step="0.01"
+              type="text"
+              inputMode="decimal"
               value={saldoFgts}
-              onChange={(e) => setSaldoFgts(e.target.value)}
-              placeholder="Ex: 3500.00"
-              className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-2xs focus:border-[#0A2540] focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
+              onChange={(e) => {
+                setSaldoFgts(e.target.value);
+                clearFieldError("saldoFgts");
+              }}
+              placeholder="Ex.: 3.500,00"
+              aria-invalid={Boolean(errors.saldoFgts)}
+              aria-describedby={errors.saldoFgts ? "rescisao-fgts-erro rescisao-fgts-ajuda" : "rescisao-fgts-ajuda"}
+              className={`w-full h-12 rounded-xl border bg-white px-4 text-base text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all ${
+                errors.saldoFgts ? "border-[#BA2221] border-2 focus:border-[#BA2221]" : "border-slate-300 focus:border-[#0A2540]"
+              }`}
             />
+            {errors.saldoFgts && (
+              <p id="rescisao-fgts-erro" className="mt-1 text-sm font-semibold text-[#BA2221]">
+                {errors.saldoFgts}
+              </p>
+            )}
+            <p id="rescisao-fgts-ajuda" className="mt-1 text-xs text-slate-600">
+              Saldo acumulado da conta FGTS para calcular a multa de 40% ou 20% (opcional).
+            </p>
           </div>
 
           {/* Data Admissão */}
           <div>
             <label
               htmlFor="admissao"
-              className="block text-sm sm:text-base font-semibold text-slate-900 mb-2"
+              className="block text-sm sm:text-base font-semibold text-slate-900 mb-1.5"
             >
               Data de admissão
             </label>
@@ -301,16 +397,29 @@ export default function RescisaoCalculator() {
               id="admissao"
               type="date"
               value={dataAdmissao}
-              onChange={(e) => setDataAdmissao(e.target.value)}
-              className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
+              onChange={(e) => {
+                setDataAdmissao(e.target.value);
+                clearFieldError("admissao");
+                clearFieldError("demissao");
+              }}
+              aria-invalid={Boolean(errors.admissao)}
+              aria-describedby={errors.admissao ? "rescisao-admissao-erro" : undefined}
+              className={`w-full h-12 rounded-xl border bg-white px-4 text-base text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all ${
+                errors.admissao ? "border-[#BA2221] border-2 focus:border-[#BA2221]" : "border-slate-300 focus:border-[#0A2540]"
+              }`}
             />
+            {errors.admissao && (
+              <p id="rescisao-admissao-erro" className="mt-1 text-sm font-semibold text-[#BA2221]">
+                {errors.admissao}
+              </p>
+            )}
           </div>
 
           {/* Data Demissão */}
           <div>
             <label
               htmlFor="demissao"
-              className="block text-sm sm:text-base font-semibold text-slate-900 mb-2"
+              className="block text-sm sm:text-base font-semibold text-slate-900 mb-1.5"
             >
               Último dia trabalhado
             </label>
@@ -318,24 +427,30 @@ export default function RescisaoCalculator() {
               id="demissao"
               type="date"
               value={dataDemissao}
-              onChange={(e) => setDataDemissao(e.target.value)}
-              className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 shadow-2xs focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all"
+              onChange={(e) => {
+                setDataDemissao(e.target.value);
+                clearFieldError("demissao");
+              }}
+              aria-invalid={Boolean(errors.demissao)}
+              aria-describedby={errors.demissao ? "rescisao-demissao-erro" : undefined}
+              className={`w-full h-12 rounded-xl border bg-white px-4 text-base text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20 transition-all ${
+                errors.demissao ? "border-[#BA2221] border-2 focus:border-[#BA2221]" : "border-slate-300 focus:border-[#0A2540]"
+              }`}
             />
+            {errors.demissao && (
+              <p id="rescisao-demissao-erro" className="mt-1 text-sm font-semibold text-[#BA2221]">
+                {errors.demissao}
+              </p>
+            )}
           </div>
 
           {/* Tipo de Aviso Prévio */}
           <div className="md:col-span-2">
             <label
               htmlFor="avisoTipo"
-              className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-slate-900 mb-2"
+              className="block text-sm sm:text-base font-semibold text-slate-900 mb-1.5"
             >
-              <span>Aviso prévio</span>
-              <span
-                className="text-slate-400 hover:text-slate-600 cursor-help"
-                title="Indenizado: pago no acerto sem trabalhar. Trabalhado: cumprido os dias antes da saída"
-              >
-                <HelpCircle className="w-4 h-4" />
-              </span>
+              Aviso prévio
             </label>
             <select
               id="avisoTipo"
@@ -347,6 +462,9 @@ export default function RescisaoCalculator() {
               <option value="trabalhado">Trabalhado (Cumpriu os dias de aviso antes de sair)</option>
               <option value="dispensado">Dispensado do cumprimento pelo empregador</option>
             </select>
+            <p className="mt-1 text-xs text-slate-600">
+              Indenizado: pago no acerto sem trabalhar. Trabalhado: cumprido antes da saída.
+            </p>
           </div>
 
           {/* Férias Vencidas Checkbox */}
