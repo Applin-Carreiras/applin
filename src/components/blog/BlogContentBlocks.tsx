@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import { Copy, ChevronDown, Check } from "lucide-react";
-import { trackEditorialCopy } from "@/lib/analytics/posthog";
+import { trackEditorialCopy, trackEditorialInternalClick } from "@/lib/analytics/posthog";
 import type { CopyResource } from "@/lib/editorial/copy-resources";
 import { getBlogPostUrlByArticleId, normalizeInternalContentLink } from "@/lib/seo/blog";
 
@@ -106,9 +106,17 @@ export function BlogInlineLink(props: BlogInlineLinkProps) {
     throw new Error(`Link interno de artigo não resolvido: ${props.articleId ?? "sem destino"}`);
   }
   const href = normalizeInternalContentLink(rawHref);
+  const shouldTrack =
+    href.startsWith("/ferramentas") ||
+    href.startsWith("/profissoes") ||
+    href.startsWith("/indicadores");
 
   return (
-    <Link href={href} className="blog-link font-semibold">
+    <Link
+      href={href}
+      className="blog-link font-semibold"
+      onClick={shouldTrack ? () => trackEditorialInternalClick(href, "inline") : undefined}
+    >
       {props.children}
     </Link>
   );

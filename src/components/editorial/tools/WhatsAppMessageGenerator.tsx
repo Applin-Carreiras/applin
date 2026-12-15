@@ -1,5 +1,7 @@
 "use client";
 
+import { trackToolCompleted } from "@/lib/analytics/posthog";
+
 import React, { useState, useRef } from "react";
 import { MessageSquare, Copy, Check, Send, RotateCcw, HelpCircle, ShieldCheck } from "lucide-react";
 import ToolSharePrompt from "./ToolSharePrompt";
@@ -68,6 +70,7 @@ export default function WhatsAppMessageGenerator() {
     try {
       await navigator.clipboard.writeText(mensagemGerada);
       setCopiado(true);
+      trackToolCompleted("gerador-mensagem-whatsapp", "copy_message");
       setTimeout(() => setCopiado(false), 2500);
     } catch {
       // Fallback

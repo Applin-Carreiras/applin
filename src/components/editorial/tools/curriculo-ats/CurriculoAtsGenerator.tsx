@@ -1,5 +1,7 @@
 "use client";
 
+import { trackToolCompleted } from "@/lib/analytics/posthog";
+
 import { useEffect, useState } from "react";
 import {
   Check,
@@ -107,6 +109,7 @@ export default function CurriculoAtsGenerator() {
       URL.revokeObjectURL(url);
       setDownloadedFmt(format);
       setHasExported(true);
+      trackToolCompleted("gerador-curriculo-ats", `download_${format}`);
       setTimeout(() => setDownloadedFmt((cur) => (cur === format ? null : cur)), 3000);
     } catch (err) {
       setDownloadError(err instanceof Error ? err.message : "Erro ao gerar arquivo.");

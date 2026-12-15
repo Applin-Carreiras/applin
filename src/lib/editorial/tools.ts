@@ -85,7 +85,8 @@ export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
     slug: "calculadora-rescisao-clt",
     name: "Calculadora de Rescisão Trabalhista CLT",
     seoTitle: "Calculadora de Rescisão Trabalhista CLT Grátis 2026 | Applin",
-    shortDescription: "Calcule aviso prévio, férias proporcionais, 13º e multa do FGTS com precisão.",
+    shortDescription:
+      "Simule grátis e sem cadastro aviso prévio, saldo de salário, férias proporcionais, 13º e multa de 40% do FGTS conforme as regras da CLT.",
     fullDescription: "Simule os valores exatos da sua rescisão de contrato de trabalho conforme as regras da CLT vigente.",
     category: "direitos-trabalhistas",
     categoryLabel: "Direitos & Cálculos",
@@ -103,7 +104,7 @@ export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
   {
     slug: "calculadora-seguro-desemprego",
     name: "Calculadora de Seguro-Desemprego Grátis",
-    seoTitle: "Calculadora de Seguro-Desemprego 2027 Grátis: Valor e Parcelas | Applin",
+    seoTitle: "Calculadora de Seguro-Desemprego Grátis 2026/2027 | Applin",
     shortDescription:
       "Simule se você tem direito, quantas parcelas vai receber (3, 4 ou 5) e o valor estimado do Seguro-Desemprego.",
     fullDescription:
@@ -144,7 +145,8 @@ export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
     slug: "gerador-mensagem-whatsapp",
     name: "Gerador de Mensagem de WhatsApp para Vagas",
     seoTitle: "Gerador de Mensagem para WhatsApp de Emprego Grátis | Applin",
-    shortDescription: "Gere mensagens profissionais e educadas prontas para enviar currículo no WhatsApp.",
+    shortDescription:
+      "Gere grátis e sem cadastro mensagens profissionais prontas para copiar e enviar seu currículo em PDF pelo WhatsApp com boa impressão ao RH.",
     fullDescription: "Crie abordagens personalizadas e formais para enviar currículo e falar com recrutadores no WhatsApp.",
     category: "comunicacao-whatsapp",
     categoryLabel: "Comunicação & WhatsApp",

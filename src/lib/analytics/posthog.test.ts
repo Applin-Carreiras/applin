@@ -2,6 +2,9 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
   isInternalHost,
   capturePostHogEvent,
+  rememberEditorialPath,
+  trackEditorialInternalClick,
+  trackToolCompleted,
   trackPodcastPlay,
   trackPodcastListenDepth,
   trackPodcastListenSummary,
@@ -96,6 +99,62 @@ describe('PostHog Analytics (capturePostHogEvent)', () => {
     vi.stubEnv('NODE_ENV', 'production');
     capturePostHogEvent('test_event', { key: 'val' });
     expect(captureMock).toHaveBeenCalledWith('test_event', { key: 'val' });
+  });
+
+  it('queues cold-start events until applin:posthog-ready fires', () => {
+    const captureMock = vi.fn();
+    const listeners = new Map<string, () => void>();
+    global.window = {
+      location: { hostname: 'applin.com.br', pathname: '/blog/como-enviar-curriculo-pelo-whatsapp' },
+      addEventListener: (ev: string, cb: () => void) => {
+        listeners.set(ev, cb);
+      },
+    } as unknown as Window & typeof globalThis;
+
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('NEXT_PUBLIC_POSTHOG_KEY', 'phc_test_key');
+
+    capturePostHogEvent('$pageview', { page_path: '/blog/como-enviar-curriculo-pelo-whatsapp' });
+    expect(captureMock).not.toHaveBeenCalled();
+    expect(listeners.has('applin:posthog-ready')).toBe(true);
+
+    global.window.posthog = { capture: captureMock };
+    listeners.get('applin:posthog-ready')?.();
+    expect(captureMock).toHaveBeenCalledWith('$pageview', {
+      page_path: '/blog/como-enviar-curriculo-pelo-whatsapp',
+    });
+  });
+
+  it('tracks editorial internal clicks and tool completion with source article attribution', () => {
+    const captureMock = vi.fn();
+    const store = new Map<string, string>();
+    global.window = {
+      location: { hostname: 'applin.com.br', pathname: '/blog/tabela-inss-2027-faixas-aliquotas-calcular' },
+      posthog: { capture: captureMock },
+      sessionStorage: {
+        getItem: (k: string) => store.get(k) ?? null,
+        setItem: (k: string, v: string) => {
+          store.set(k, v);
+        },
+      },
+    } as unknown as Window & typeof globalThis;
+
+    vi.stubEnv('NODE_ENV', 'production');
+    rememberEditorialPath('/blog/tabela-inss-2027-faixas-aliquotas-calcular');
+    trackEditorialInternalClick('/ferramentas/calculadora-salario-liquido-clt', 'inline');
+    trackToolCompleted('calculadora-salario-liquido-clt', 'calculate');
+
+    expect(captureMock).toHaveBeenCalledWith('editorial_internal_link_click', {
+      source_path: '/blog/tabela-inss-2027-faixas-aliquotas-calcular',
+      destination_path: '/ferramentas/calculadora-salario-liquido-clt',
+      destination_type: 'ferramenta',
+      placement: 'inline',
+    });
+    expect(captureMock).toHaveBeenCalledWith('tool_action_completed', {
+      tool_slug: 'calculadora-salario-liquido-clt',
+      action_type: 'calculate',
+      source_article_path: '/blog/tabela-inss-2027-faixas-aliquotas-calcular',
+    });
   });
 });
 

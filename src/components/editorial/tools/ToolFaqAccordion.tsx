@@ -66,6 +66,11 @@ const TOOL_FAQS: Record<string, { title: string; items: FaqItem[] }> = {
           'O desconto do INSS não é uma porcentagem única sobre todo o salário. Ele é fatiado em faixas progressivas (7,5%, 9%, 12% e 14%). Quem ganha mais paga alíquotas maiores apenas sobre a parte do salário que ultrapassa a faixa anterior. Por isso, a alíquota efetiva final é menor que a alíquota máxima.',
       },
       {
+        question: 'Quem ganha até R$ 5.000,00 paga Imposto de Renda no salário?',
+        answer:
+          'Não. Pela Lei nº 15.270/2025, rendimentos mensais brutos de até R$ 5.000,00 têm isenção total de IRPF retido na fonte (R$ 0,00). Para salários entre R$ 5.000,01 e R$ 7.350,00, aplica-se um redutor gradual antes da tabela progressiva padrão.',
+      },
+      {
         question: 'O que é a dedução simplificada do Imposto de Renda (IRRF)?',
         answer:
           'A Receita Federal permite um desconto simplificado padrão de R$ 564,80 direto na base de cálculo para quem tem poucos dependentes ou poucas despesas dedutíveis. Nossa calculadora compara automaticamente a dedução legal (dependentes) com o desconto simplificado e aplica o que for mais vantajoso para você.',
@@ -85,6 +90,11 @@ const TOOL_FAQS: Record<string, { title: string; items: FaqItem[] }> = {
   'gerador-mensagem-whatsapp': {
     title: 'Dúvidas sobre Envio de Currículo por WhatsApp',
     items: [
+      {
+        question: 'O que escrever na legenda ao enviar o currículo em PDF no WhatsApp?',
+        answer:
+          'Use 3 linhas curtas e educadas: cumprimente pelo período do dia (Bom dia / Boa tarde), diga seu nome e o cargo exato da vaga e informe sua principal experiência ou disponibilidade de horário, avisando que o currículo em PDF segue anexo.',
+      },
       {
         question: 'Qual é o melhor horário para mandar mensagem para recrutador?',
         answer:
