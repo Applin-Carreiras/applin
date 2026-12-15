@@ -22,6 +22,7 @@ describe("Robots.txt Rules (robots.ts)", () => {
     expect(disallowList).toContain("/checkout/");
     expect(disallowList).toContain("/v1/");
     expect(disallowList).toContain("/drafts/");
+    expect(disallowList).toContain("/*/opengraph-image");
   });
 
   it("explicitly allows AI search and crawler bots for GEO readiness with safe disallow mirroring", () => {
@@ -33,7 +34,13 @@ describe("Robots.txt Rules (robots.ts)", () => {
 
     expect(aiRule).toBeDefined();
     expect(aiRule?.allow).toBe("/");
-    expect(aiRule?.disallow).toEqual(["/api/", "/checkout/", "/v1/", "/drafts/"]);
+    expect(aiRule?.disallow).toEqual([
+      "/api/",
+      "/checkout/",
+      "/v1/",
+      "/drafts/",
+      "/*/opengraph-image",
+    ]);
     expect(aiRule?.userAgent).toEqual(
       expect.arrayContaining([
         "Googlebot",

@@ -110,6 +110,24 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/blog/curriculo-motorista-de-caminhao", destination: "/blog/curriculo-para-motorista", statusCode: 301 },
   // Padronização de URL do Mês 2 (Auxiliar de Produção #10)
   { source: "/blog/curriculo-auxiliar-de-producao", destination: "/blog/curriculo-para-auxiliar-de-producao", statusCode: 301 },
+  // Saneamento de 404s do GSC (dez/2026): typos, autor, rotas legadas e /en/* /es/* equivalentes (sem cadeias nem alvos 410)
+  { source: "/blog/curriculo-ats-o-get-e", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
+  { source: "/blog/como-colocar-trabalho-informal-no-strabalho-informal-no-curriculo-sem-mentir", destination: "/blog/como-colocar-trabalho-autonomo-no-curriculo", statusCode: 301 },
+  { source: "/blog/como-colocar-trabalho-informal-no-curriculo-sem-mentir", destination: "/blog/como-colocar-trabalho-autonomo-no-curriculo", statusCode: 301 },
+  { source: "/blog/como-usar-o-linkedin-para-ser-encontrado-por-quem:rest*", destination: "/blog/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters", statusCode: 301 },
+  { source: "/autor/equipe-editorial-applin", destination: "/autor/applin-editorial", statusCode: 301 },
+  { source: "/autor/equipe-editorial-applin/page/:page", destination: "/autor/applin-editorial", statusCode: 301 },
+  { source: "/meucs", destination: "/ferramentas", statusCode: 301 },
+  { source: "/canvas", destination: "/ferramentas", statusCode: 301 },
+  { source: "/en/blog", destination: "/", statusCode: 301 },
+  { source: "/es/blog", destination: "/", statusCode: 301 },
+  { source: "/en/privacy", destination: "/privacidade", statusCode: 301 },
+  { source: "/en/terms", destination: "/termos", statusCode: 301 },
+  { source: "/es/terminos", destination: "/termos", statusCode: 301 },
+  { source: "/en/help", destination: "/ajuda", statusCode: 301 },
+  { source: "/en/free-resume-template", destination: "/ferramentas/gerador-curriculo-ats", statusCode: 301 },
+  { source: "/es/plantilla-curriculum-gratis", destination: "/ferramentas/gerador-curriculo-ats", statusCode: 301 },
+  { source: "/en/career-change-resume", destination: "/blog/curriculo-para-transicao-de-carreira", statusCode: 301 },
 ];
 
 export function getSeoRedirects(): SeoRedirect[] {

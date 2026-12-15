@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/checkout/", "/v1/", "/drafts/"],
+        disallow: ["/api/", "/checkout/", "/v1/", "/drafts/", "/*/opengraph-image"],
       },
       {
         userAgent: [
@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
           "Claude-User",
         ],
         allow: "/",
-        disallow: ["/api/", "/checkout/", "/v1/", "/drafts/"],
+        disallow: ["/api/", "/checkout/", "/v1/", "/drafts/", "/*/opengraph-image"],
       },
     ],
     sitemap: [

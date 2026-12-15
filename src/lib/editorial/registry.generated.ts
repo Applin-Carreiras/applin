@@ -1986,7 +1986,7 @@ export const BLOG_ARTICLES = [
     "translations": {
       "pt-BR": {
         "slug": "como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters",
-        "primaryTopicId": "como-usar-o-linkedin-para-ser-encontrado-por-quem contrata-e-selecionadores de vagas",
+        "primaryTopicId": "como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters",
         "status": "published",
         "title": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por Recrutadores",
         "seoTitle": "Perfil no LinkedIn: 3 Modelos para Ser Encontrado por Recrutadores",

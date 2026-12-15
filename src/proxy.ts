@@ -142,6 +142,9 @@ function createGoneResponse(): NextResponse {
 }
 
 export function proxy(request: NextRequest) {
+  const host = (request.headers.get("host") || "").toLowerCase();
+  const isNonProdHost = host.startsWith("dev.") || host.endsWith(".vercel.app");
+
   const pathname = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
 
   // 1. Rotas residuais em outros idiomas (/en/* e /es/*)
@@ -154,7 +157,7 @@ export function proxy(request: NextRequest) {
     return createGoneResponse();
   }
 
-  // 2. Extrai slug para verificar correspondência com os 28 artigos podados
+  // 2. Extrai slug para verificar correspondência com os artigos podados
   let slug = "";
   if (pathname.startsWith("/blog/")) {
     slug = pathname.slice("/blog/".length);
@@ -168,7 +171,11 @@ export function proxy(request: NextRequest) {
     return createGoneResponse();
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+  if (isNonProdHost) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  return response;
 }
 
 export { proxy as middleware };

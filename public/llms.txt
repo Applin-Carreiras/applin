@@ -1,0 +1,25 @@
+# Applin Carreiras
+
+> Portal editorial brasileiro de empregabilidade, currículos compatíveis com ATS, direitos trabalhistas (CLT/MEI/INSS) e dados do mercado de trabalho (CAGED, CBO e IBGE).
+
+## Hubs Principais
+- [Início e Guias](https://applin.com.br/)
+- [Notícias de Trabalho e Economia](https://applin.com.br/noticias)
+- [Guia de Profissões e Salários (CBO + CAGED 45+)](https://applin.com.br/profissoes)
+- [Indicadores Trabalhistas e Econômicos](https://applin.com.br/indicadores)
+- [Ferramentas Gratuitas](https://applin.com.br/ferramentas)
+- [Podcast Applin Lê](https://applin.com.br/podcasts)
+- [Web Stories](https://applin.com.br/web-stories)
+
+## Ferramentas Gratuitas
+- [Gerador de Currículo ATS](https://applin.com.br/ferramentas/gerador-curriculo-ats)
+- [Consulta CBO e Salários](https://applin.com.br/ferramentas/consulta-cbo)
+- [Comparador de Profissões](https://applin.com.br/ferramentas/comparador-profissoes)
+- [Calculadora de Rescisão CLT](https://applin.com.br/ferramentas/calculadora-rescisao-clt)
+- [Calculadora de Salário Líquido CLT](https://applin.com.br/ferramentas/calculadora-salario-liquido-clt)
+
+## Políticas e Transparência
+- [Quem Somos](https://applin.com.br/quem-somos)
+- [Política Editorial](https://applin.com.br/politica-editorial)
+- [Política de Correções](https://applin.com.br/politica-de-correcoes)
+- [Contato da Redação](https://applin.com.br/contato-redacao)
