@@ -114,7 +114,7 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/blog/curriculo-ats-o-get-e", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
   { source: "/blog/como-colocar-trabalho-informal-no-strabalho-informal-no-curriculo-sem-mentir", destination: "/blog/como-colocar-trabalho-autonomo-no-curriculo", statusCode: 301 },
   { source: "/blog/como-colocar-trabalho-informal-no-curriculo-sem-mentir", destination: "/blog/como-colocar-trabalho-autonomo-no-curriculo", statusCode: 301 },
-  { source: "/blog/como-usar-o-linkedin-para-ser-encontrado-por-quem:rest*", destination: "/blog/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters", statusCode: 301 },
+  { source: "/blog/como-usar-o-linkedin-para-ser-encontrado-por-quem%20contrata-e-selecionadores%20de%20vagas", destination: "/blog/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters", statusCode: 301 },
   { source: "/autor/equipe-editorial-applin", destination: "/autor/applin-editorial", statusCode: 301 },
   { source: "/autor/equipe-editorial-applin/page/:page", destination: "/autor/applin-editorial", statusCode: 301 },
   { source: "/meucs", destination: "/ferramentas", statusCode: 301 },
