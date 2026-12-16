@@ -57,7 +57,7 @@ export default function ArticleContinueReadingCard({
   return (
     <aside
       aria-label="Continue lendo"
-      className="not-prose border-y border-zinc-200 dark:border-zinc-800 py-5"
+      className="not-prose border-t border-zinc-200 dark:border-zinc-800 pt-5 pb-1"
     >
       <p className="text-[11px] font-bold uppercase tracking-wider text-[#BA2221] dark:text-red-400">
         Continue lendo em {sectionLabel}

@@ -32,42 +32,32 @@ export default function EditorialClusterSection({
     <section
       id={`cluster-${category.id}`}
       aria-labelledby={`cluster-heading-${category.id}`}
-      className={`scroll-mt-20 my-10 sm:my-12 ${isFirst ? "pt-2" : "border-t border-zinc-200 dark:border-zinc-800 pt-8 sm:pt-10"}`}
+      className={`scroll-mt-20 my-8 sm:my-10 ${isFirst ? "pt-2" : "border-t border-zinc-200 dark:border-zinc-800 pt-7 sm:pt-8"}`}
     >
-      {/* CABEÇALHO DO CLUSTER TEMÁTICO (ENXUTO ESTILO INFOMONEY) */}
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="inline-block h-3 w-1.5 rounded-xs bg-[#BA2221]" aria-hidden="true" />
-            <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-              Pilar Editorial
-            </span>
-          </div>
+      {/* CABEÇALHO LIMPO E PADRONIZADO ESTILO INFOMONEY */}
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="inline-block h-5 w-1 rounded-xs bg-[#BA2221] shrink-0" aria-hidden="true" />
           <h2
             id={`cluster-heading-${category.id}`}
-            className="font-serif text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50"
+            className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#0A2540] dark:text-zinc-50"
           >
             {category.label}
           </h2>
-          {category.description && (
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
-              {category.description}
-            </p>
-          )}
         </div>
 
         {viewAllHref && (
           <Link
             href={viewAllHref}
-            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0A2540] dark:text-zinc-100 hover:text-[#BA2221] dark:hover:text-red-400 transition-colors"
+            className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 text-xs sm:text-sm font-semibold text-zinc-600 dark:text-zinc-400 hover:text-[#BA2221] dark:hover:text-red-400 transition-colors"
           >
             <span>Ver tudo em {category.label}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         )}
       </div>
 
-      {/* GRID DE ARTIGOS DO CLUSTER (APENAS AS 4 PAUTAS PRINCIPAIS) */}
+      {/* GRID PADRONIZADO DE 4 COLUNAS */}
       <div
         id={`cluster-grid-${category.id}`}
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"

@@ -273,6 +273,7 @@ export function AdSenseDisplay({
       slot={slot}
       format="auto"
       responsive
+      collapseWhenUnfilled
       hideEmptyFrame
       rootMargin={ADSENSE_ROOT_MARGINS.display}
       className={className}
@@ -351,8 +352,8 @@ export function AdSenseSidebar({
       className={`hidden xl:block shrink-0 z-10 ${hideEmptyFrame ? "sticky top-24" : ""} ${className}`}
       aria-label="Publicidade Lateral"
     >
-      {/* 178px / 318px externos = 160px / 300px úteis após border (2px) + p-2 (16px), liberando formatos IAB 160x600 e 300x600 */}
-      <div className="sticky top-24 z-10 w-[178px] 2xl:w-[318px]">
+      {/* 250px / 318px externos = ~232px / 300px úteis após border + p-2, melhorando fill rate em xl/2xl */}
+      <div className="sticky top-24 z-10 w-[250px] 2xl:w-[318px]">
         <div
           className={`w-full overflow-hidden rounded-xl border p-2 text-center ${
             hideEmptyFrame

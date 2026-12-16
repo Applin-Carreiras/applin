@@ -9,7 +9,11 @@ import { useSafeTranslation } from "@/hooks/useSafeTranslation";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
 import type { RouteUiLanguage } from "@/lib/seo/route-locale";
 import dynamic from "next/dynamic";
-import { MOBILE_DRAWER_LINKS, EDITORIAL_SUBNAV_LINKS } from "@/lib/editorial/navigation";
+import {
+  MOBILE_DRAWER_LINKS,
+  EDITORIAL_SUBNAV_EDITORIAL_LINKS,
+  EDITORIAL_SUBNAV_UTILITY_LINKS,
+} from "@/lib/editorial/navigation";
 import HeaderSavedBadge from "@/components/layout/HeaderSavedBadge";
 import { useCurrentUser, logout } from "@/lib/auth/authStore";
 import { getEditorialSectionFromPath } from "@/lib/editorial/taxonomy";
@@ -324,7 +328,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
             aria-label="Navegação principal"
             className="mx-auto flex max-w-7xl items-center xl:justify-center gap-0.5 lg:gap-1 overflow-x-auto px-4 sm:px-6 lg:px-8 no-scrollbar"
           >
-            {EDITORIAL_SUBNAV_LINKS.map((item) => {
+            {EDITORIAL_SUBNAV_EDITORIAL_LINKS.map((item) => {
               const isSubActive = item.href.startsWith("/?")
                 ? false
                 : isEditorialNavItemActive(item.href, normalizedPath, activeEditorialSection);
@@ -338,6 +342,30 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                     isSubActive
                       ? "text-white after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-0.5 after:bg-[#BA2221]"
                       : "text-white/80 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <span
+              aria-hidden="true"
+              className="mx-1.5 h-4 w-px shrink-0 bg-white/25"
+            />
+            {EDITORIAL_SUBNAV_UTILITY_LINKS.map((item) => {
+              const isSubActive = item.href.startsWith("/?")
+                ? false
+                : isEditorialNavItemActive(item.href, normalizedPath, activeEditorialSection);
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isSubActive ? "page" : undefined}
+                  className={`relative shrink-0 whitespace-nowrap px-2 lg:px-2.5 py-2.5 text-[13px] font-semibold transition-colors min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+                    isSubActive
+                      ? "text-white after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-0.5 after:bg-[#BA2221]"
+                      : "text-white/75 hover:text-white"
                   }`}
                 >
                   {item.label}

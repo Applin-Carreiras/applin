@@ -50,7 +50,7 @@ export default function WebStoriesStripSection({
       </div>
 
       <div
-        className={`flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 sm:grid sm:grid-cols-2 md:grid-cols-4 ${desktopColsClass} sm:gap-6 sm:overflow-visible sm:pb-0`}
+        className={`flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 sm:grid sm:grid-cols-2 md:grid-cols-4 ${desktopColsClass} sm:gap-5 sm:overflow-visible sm:pb-0`}
       >
         {visible.map((story) => {
           const storyDateIso = story.publishedAt || story.updatedAt;
@@ -60,41 +60,32 @@ export default function WebStoriesStripSection({
             <a
               key={story.slug}
               href={`/web-stories/${story.slug}`}
-              className="group flex w-[62vw] max-w-[220px] shrink-0 snap-start flex-col sm:w-auto sm:max-w-none"
+              className="group relative block w-[62vw] max-w-[220px] shrink-0 snap-start overflow-hidden rounded-xl bg-zinc-900 aspect-[3/4] sm:w-auto sm:max-w-none"
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={story.posterPortraitUrl}
-                  alt={story.title}
-                  width={300}
-                  height={400}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-103"
-                />
-                <div
-                  className="pointer-events-none absolute inset-x-2.5 top-2.5 flex gap-1"
-                  aria-hidden="true"
-                >
-                  <span className="h-0.5 flex-1 rounded-full bg-white/90 shadow-2xs" />
-                  <span className="h-0.5 flex-1 rounded-full bg-white/45" />
-                  <span className="h-0.5 flex-1 rounded-full bg-white/45" />
-                </div>
-              </div>
-              <div className="mt-3 space-y-1">
-                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  <span>{story.category || "Carreira"}</span>
-                  {formattedDate && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <time dateTime={storyDateIso} className="font-semibold normal-case tracking-normal">
-                        {formattedDate}
-                      </time>
-                    </>
-                  )}
-                </div>
-                <h3 className="font-sans text-sm sm:text-base font-bold leading-snug text-[#0A2540] dark:text-zinc-100 line-clamp-3 group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={story.posterPortraitUrl}
+                alt={story.title}
+                width={300}
+                height={400}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+                aria-hidden="true"
+              />
+              <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4">
+                {formattedDate && (
+                  <time
+                    dateTime={storyDateIso}
+                    className="mb-1 block text-[11px] font-semibold text-white/80"
+                  >
+                    {formattedDate}
+                  </time>
+                )}
+                <h3 className="font-sans text-sm sm:text-[15px] font-bold leading-snug text-white line-clamp-3 drop-shadow-xs">
                   {story.title}
                 </h3>
               </div>

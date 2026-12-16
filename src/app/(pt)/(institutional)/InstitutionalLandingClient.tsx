@@ -125,7 +125,7 @@ export default function InstitutionalLandingClient({
     .filter((p) => p.slug !== leadArticle?.slug && !topReadArticles.some((t) => t.slug === p.slug))
     .slice(0, 3);
 
-  // 3 Itens para a faixa coringa full-bleed (Mercado & Trabalho no Brasil, incluindo notícias)
+  // 7 Itens para a faixa coringa full-bleed (1 destaque + 2 secundários + 4 manchetes de apoio com |)
   const spotlightIds = new Set([
     ...(leadArticle ? [leadArticle.articleId] : []),
     ...topReadArticles.slice(0, 4).map((a) => a.articleId),
@@ -133,7 +133,7 @@ export default function InstitutionalLandingClient({
   ]);
   const spotlightArticles = publishedAllEditorial
     .filter((p) => !spotlightIds.has(p.articleId))
-    .slice(0, 3);
+    .slice(0, 7);
 
   const tempoRealNews = publishedNewsPosts.filter((p) => p.slug !== leadArticle?.slug).slice(0, 4);
   const emAltaArticles = publishedAllEditorial
@@ -152,13 +152,20 @@ export default function InstitutionalLandingClient({
   const recentGuidesForFeed =
     dedupedRecentGuides.length >= 4 ? dedupedRecentGuides : publishedPtPosts;
 
-  // Pilares editoriais canônicos com >= 3 publicações (substituindo categorias legadas na Home)
-  const homeSectionClusters = EDITORIAL_SECTIONS.map((section) => ({
+  // Pilares editoriais prioritários na Home (UX-04: reduz extensão da página com variação de ritmo visual)
+  const HOME_PRIORITY_SECTIONS = new Set(["carreira", "oficios-e-curriculo", "direitos-e-dinheiro"]);
+  const allSectionClusters = EDITORIAL_SECTIONS.map((section) => ({
     section,
     articles: publishedPtPosts.filter(
       (art) => resolvePostSections(art).section === section.slug,
     ),
   })).filter(({ articles }) => articles.length >= 3);
+
+  const homeSectionClusters = allSectionClusters.filter(({ section }) =>
+    HOME_PRIORITY_SECTIONS.has(section.slug),
+  );
+  const firstClusters = homeSectionClusters.slice(0, 2);
+  const remainingClusters = homeSectionClusters.slice(2);
 
   return (
     <div>
@@ -183,32 +190,11 @@ export default function InstitutionalLandingClient({
         {/* 4. FAIXA DEDICADA DE FERRAMENTAS GRATUITAS */}
         <HomeToolsStrip />
 
-        {/* 5. GUIA DE PROFISSÕES E SALÁRIOS (CBO — 1 CLIQUE DA HOME) */}
-        <HomeProfissoesStrip
-          items={profissoesDestaque}
-          totalOcupacoesAtivas={totalOcupacoesAtivas}
-        />
-      </div>
-
-      {/* 5. FAIXA CORINGA FULL-BLEED COM FUNDO SUAVE (ESTILO GLOBAL DO INFOMONEY) */}
-      {activeCategoryId === "todos" && (
-        <EditorialSpotlightBand
-          title="Mercado & Trabalho no Brasil"
-          articles={spotlightArticles}
-        />
-      )}
-
-      <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-12">
-
-      {/* PUBLICIDADE DISPLAY INTERMEDIÁRIA NA HOME (AUTO ADS DESATIVADO — CLS ZERO) */}
-      <AdSenseDisplay className="!my-8" />
-
-      {/* RENDERIZAÇÃO: PÁGINA CORRIDA POR CLUSTERS OU TEMA ESPECÍFICO */}
-      {activeCategoryId === "todos" ? (
-        <>
+        {/* CLUSTERS INICIAIS PADRONIZADOS EM 4 COLUNAS (PADRÃO INFOMONEY) */}
+        {activeCategoryId === "todos" && firstClusters.length > 0 && (
           <section id="feed-artigos" className="scroll-mt-24 space-y-2">
             <div id="clusters-editoriais" className="space-y-2">
-              {homeSectionClusters.map(({ section, articles }, idx) => (
+              {firstClusters.map(({ section, articles }, idx) => (
                 <EditorialClusterSection
                   key={section.slug}
                   category={{
@@ -224,17 +210,61 @@ export default function InstitutionalLandingClient({
               ))}
             </div>
           </section>
+        )}
+      </div>
 
-          {/* ÚLTIMOS GUIAS PUBLICADOS (DEDUPLICADO + CARREGAR MAIS PROGRESSIVO) */}
-          <div className="my-10 sm:my-14">
+      {/* 5. FAIXA CORINGA FULL-BLEED COM FUNDO SUAVE (ESTILO IM BUSINESS DO INFOMONEY — QUEBRA DE RITMO) */}
+      {activeCategoryId === "todos" && (
+        <EditorialSpotlightBand
+          title="Mercado & Trabalho no Brasil"
+          articles={spotlightArticles}
+        />
+      )}
+
+      <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-12">
+
+      {/* PUBLICIDADE DISPLAY INTERMEDIÁRIA NA HOME (AUTO ADS DESATIVADO — CLS ZERO) */}
+      <AdSenseDisplay className="!my-8" />
+
+      {/* RENDERIZAÇÃO: CLUSTERS RESTANTES + FAIXA PROFISSÕES OU TEMA ESPECÍFICO */}
+      {activeCategoryId === "todos" ? (
+        <>
+          {remainingClusters.length > 0 && (
+            <div className="space-y-2">
+              {remainingClusters.map(({ section, articles }, idx) => (
+                <EditorialClusterSection
+                  key={section.slug}
+                  category={{
+                    id: section.slug,
+                    label: section.label,
+                    description: section.description,
+                  }}
+                  articles={articles}
+                  viewAllHref={`/${section.slug}`}
+                  totalCount={articles.length}
+                  isFirst={idx === 0}
+                />
+              ))}
+            </div>
+          )}
+
+          {/* 6. GUIA DE PROFISSÕES E SALÁRIOS (CBO — QUEBRA DE RITMO ENTRE CLUSTERS E ÚLTIMOS GUIAS) */}
+          <HomeProfissoesStrip
+            items={profissoesDestaque}
+            totalOcupacoesAtivas={totalOcupacoesAtivas}
+          />
+
+          {/* ÚLTIMOS GUIAS PUBLICADOS (COMPACTO E DISCRETO NA HOME — UX-05) */}
+          <div className="my-8 sm:my-10">
             <MostRecentArticlesSection
               limit={12}
               initialVisible={4}
               pageSize={4}
               heading="Últimos Guias Publicados"
-              description="Acompanhe as publicações e análises mais recentes produzidas pela nossa redação."
+              description="Publicações e análises mais recentes da nossa redação."
               articles={recentGuidesForFeed as unknown as BlogPost[]}
               currentSlug={leadArticle?.slug}
+              compact
             />
           </div>
 
