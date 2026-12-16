@@ -224,6 +224,8 @@ export interface DynamoLeadRecord {
   name?: string;
   source?: string;
   status?: string;
+  emailStatus?: string;
+  unsubscribedAt?: string;
   metadata?: Record<string, unknown>;
   createdAt: string;
   updatedAt?: string;
@@ -474,23 +476,67 @@ export async function saveLeadToDynamo(
 ): Promise<void> {
   const doc = getDynamoDocClient();
   const cleanEmail = lead.email.trim().toLowerCase();
+  const nowIso = new Date().toISOString();
   const createdAtIso = lead.createdAt
     ? new Date(lead.createdAt).toISOString()
-    : new Date().toISOString();
+    : nowIso;
+  const updatedAtIso = lead.updatedAt
+    ? new Date(lead.updatedAt).toISOString()
+    : nowIso;
 
-  const item: DynamoLeadRecord = {
-    ...lead,
-    PK: `LEAD#${cleanEmail}`,
-    SK: "METADATA",
-    GSI1_PK: "LEADS",
-    GSI1_SK: createdAtIso,
-    email: cleanEmail,
+  const setClauses: string[] = [
+    "id = if_not_exists(id, :id)",
+    "email = :email",
+    "GSI1_PK = if_not_exists(GSI1_PK, :gsi1Pk)",
+    "GSI1_SK = if_not_exists(GSI1_SK, :gsi1Sk)",
+    "createdAt = if_not_exists(createdAt, :createdAt)",
+    "updatedAt = :updatedAt",
+    "emailStatus = if_not_exists(emailStatus, :defaultEmailStatus)",
+  ];
+
+  const expressionAttributeNames: Record<string, string> = {};
+  const expressionAttributeValues: Record<string, unknown> = {
+    ":id": lead.id,
+    ":email": cleanEmail,
+    ":gsi1Pk": "LEADS",
+    ":gsi1Sk": createdAtIso,
+    ":createdAt": createdAtIso,
+    ":updatedAt": updatedAtIso,
+    ":defaultEmailStatus": lead.emailStatus || "active",
   };
 
+  if (lead.name !== undefined) {
+    expressionAttributeNames["#name"] = "name";
+    expressionAttributeValues[":name"] = lead.name;
+    setClauses.push("#name = :name");
+  }
+  if (lead.source !== undefined) {
+    expressionAttributeNames["#source"] = "source";
+    expressionAttributeValues[":source"] = lead.source;
+    setClauses.push("#source = :source");
+  }
+  if (lead.status !== undefined) {
+    expressionAttributeNames["#status"] = "status";
+    expressionAttributeValues[":status"] = lead.status;
+    setClauses.push("#status = :status");
+  }
+  if (lead.metadata !== undefined) {
+    expressionAttributeValues[":metadata"] = lead.metadata;
+    setClauses.push("metadata = :metadata");
+  }
+
   await doc.send(
-    new PutCommand({
+    new UpdateCommand({
       TableName: DYNAMO_TABLE_NAME,
-      Item: item,
+      Key: {
+        PK: `LEAD#${cleanEmail}`,
+        SK: "METADATA",
+      },
+      UpdateExpression: `SET ${setClauses.join(", ")}`,
+      ...(Object.keys(expressionAttributeNames).length > 0
+        ? { ExpressionAttributeNames: expressionAttributeNames }
+        : {}),
+      ExpressionAttributeValues: expressionAttributeValues,
     })
   );
 
