@@ -45,12 +45,19 @@ export default function TermosClient() {
           <p>{t("termos.s4Text")}</p>
         </section>
 
-        <section>
+        <section id="reembolso">
           <h2 className="mb-2 text-lg font-semibold text-foreground">
             {t("termos.s5Title")}
           </h2>
+          <p>{t("termos.s5Text")}</p>
+        </section>
+
+        <section>
+          <h2 className="mb-2 text-lg font-semibold text-foreground">
+            {t("termos.s6Title")}
+          </h2>
           <p>
-            {t("termos.s5Text")}{" "}
+            {t("termos.s6Text")}{" "}
             <a
               href="mailto:contato@applin.com.br"
               className="font-medium text-foreground underline transition-colors hover:text-brand"

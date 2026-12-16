@@ -5,6 +5,7 @@ import {
   LEAD_WELCOME_RESUME_KIT_SUBJECT,
 } from "./templates/leadWelcome";
 import { DEFAULT_WEBSITE_URL } from "./constants";
+import { getUnsubscribeSecret, signUnsubscribeToken } from "./unsubscribeToken";
 
 export interface DispatchLeadWelcomeInput {
   leadId: string;
@@ -20,6 +21,19 @@ export interface DispatchLeadWelcomeResult {
   skipped?: boolean;
 }
 
+export function buildLeadUnsubscribeUrl(
+  email: string,
+  secret: string = getUnsubscribeSecret()
+): string | undefined {
+  const cleanEmail = email.trim().toLowerCase();
+  if (!cleanEmail || !cleanEmail.includes("@") || !secret) {
+    return undefined;
+  }
+
+  const token = signUnsubscribeToken(cleanEmail, secret);
+  return `${DEFAULT_WEBSITE_URL}/api/leads/unsubscribe?email=${encodeURIComponent(cleanEmail)}&token=${encodeURIComponent(token)}`;
+}
+
 export async function dispatchLeadWelcomeEmail(
   input: DispatchLeadWelcomeInput
 ): Promise<DispatchLeadWelcomeResult> {
@@ -28,7 +42,7 @@ export async function dispatchLeadWelcomeEmail(
     return { success: false, error: "E-mail inválido" };
   }
 
-  const unsubscribeUrl = `${DEFAULT_WEBSITE_URL}/privacidade?unsubscribe=${encodeURIComponent(cleanEmail)}`;
+  const unsubscribeUrl = buildLeadUnsubscribeUrl(cleanEmail);
 
   const html = buildLeadWelcomeResumeKitHtml({
     name: input.name,
