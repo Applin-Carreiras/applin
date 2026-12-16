@@ -22,12 +22,20 @@ const FunnelChat = dynamic(() => import("./FunnelChat"), {
  * - Oculto automaticamente na página `/analise` (onde o chat já roda em tela cheia).
  * - Respeita safe-area e não colide com o botão "Voltar ao topo" nem com o player de podcast.
  */
-export default function FunnelFloatingWidget() {
+export interface FunnelFloatingWidgetProps {
+  /** Resolvido no Server Component para evitar hydration mismatch de env vars. */
+  funnelEnabled?: boolean;
+}
+
+export default function FunnelFloatingWidget({
+  funnelEnabled,
+}: FunnelFloatingWidgetProps = {}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [calloutDismissed, setCalloutDismissed] = useState(false);
 
-  if (!isFunnelEnabled()) return null;
+  const active = funnelEnabled ?? isFunnelEnabled();
+  if (!active) return null;
   if (pathname?.startsWith("/analise")) return null;
 
   return (

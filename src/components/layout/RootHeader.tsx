@@ -10,7 +10,7 @@ import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
 import type { RouteUiLanguage } from "@/lib/seo/route-locale";
 import dynamic from "next/dynamic";
 import {
-  MOBILE_DRAWER_LINKS,
+  getMobileDrawerLinks,
   EDITORIAL_SUBNAV_EDITORIAL_LINKS,
   EDITORIAL_SUBNAV_UTILITY_LINKS,
 } from "@/lib/editorial/navigation";
@@ -35,6 +35,8 @@ const COLORS = {
 export interface RootHeaderProps {
   /** Optional variant preserved for API compatibility across routes. */
   variant?: "landing" | "blog";
+  /** Resolvido no Server Component para evitar hydration mismatch de env vars. */
+  funnelEnabled?: boolean;
 }
 
 export function isEditorialNavItemActive(
@@ -112,7 +114,10 @@ export function computeNextEditorialNavState(
   return prev;
 }
 
-export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) {
+export default function RootHeader({
+  variant: _variant,
+  funnelEnabled = false,
+}: RootHeaderProps = {}) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -468,7 +473,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
             Navegação
           </p>
           <ul className="space-y-1">
-            {MOBILE_DRAWER_LINKS.map((link) => {
+            {getMobileDrawerLinks(funnelEnabled).map((link) => {
               const isActive = isEditorialNavItemActive(
                 link.href,
                 normalizedPath,

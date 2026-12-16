@@ -7,11 +7,16 @@ import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 export interface FloatingActionProps {
   /** Mode preserved for backward compatibility; always behaves as 'top' scroll. */
   mode?: "top" | "whatsapp";
+  /** Resolvido no Server Component para evitar hydration mismatch de env vars. */
+  funnelEnabled?: boolean;
 }
 
-export default function FloatingAction({ mode: _mode }: FloatingActionProps = {}) {
+export default function FloatingAction({
+  mode: _mode,
+  funnelEnabled,
+}: FloatingActionProps = {}) {
   const [visible, setVisible] = useState(false);
-  const funnelActive = isFunnelEnabled();
+  const funnelActive = funnelEnabled ?? isFunnelEnabled();
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 360);
