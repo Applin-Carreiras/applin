@@ -39,6 +39,18 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
     // No mega menu markup
     expect(html).not.toContain("mega-menu");
     expect(html).not.toContain("BlogMegaMenu");
+
+    // Submenu horizontal sem Podcasts/Web Stories (mantidos no drawer expandido)
+    const primaryNavMatch = html.match(/<nav[^>]*aria-label="Navegação principal"[^>]*>[\s\S]*?<\/nav>/);
+    expect(primaryNavMatch).not.toBeNull();
+    expect(primaryNavMatch![0]).toContain('href="/ferramentas"');
+    expect(primaryNavMatch![0]).not.toContain('href="/podcasts"');
+    expect(primaryNavMatch![0]).not.toContain('href="/web-stories"');
+
+    const drawerNavMatch = html.match(/<nav[^>]*aria-label="Navegação móvel"[^>]*>[\s\S]*?<\/nav>/);
+    expect(drawerNavMatch).not.toBeNull();
+    expect(drawerNavMatch![0]).toContain('href="/podcasts"');
+    expect(drawerNavMatch![0]).toContain('href="/web-stories"');
   });
 
   it("ensures touch targets and navigation landmarks meet accessibility standards", () => {

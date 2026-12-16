@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { notFound, permanentRedirect } from "next/navigation";
 import BlogArticleLayout from "@/components/blog/BlogArticleLayout";
 import BlogBlockRenderer, { extractTrailingCoverCreditNote } from "@/components/blog/BlogBlockRenderer";
@@ -7,13 +6,9 @@ import ContextualArticleCallout from "@/components/blog/ContextualArticleCallout
 import { getContextualLinks } from "@/lib/editorial/interlinking";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import { getLiveApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
-
-const ApplinLePlayer = dynamic(() => import("@/components/blog/ApplinLePlayer"));
 import { AdSenseInArticle } from "@/components/blog/AdSenseUnit";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
 import { resolveArticleBySlug, fetchMostReadSlugs, fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
-import { fetchPublishedWebStories, findWebStoryForPost } from "@/lib/editorial/webStoriesService";
-import { fetchLiveEditorialVideos, findRelatedShortsForArticle } from "@/lib/editorial/videos";
 import { fetchProfissoesManifest } from "@/lib/editorial/profissoes";
 import { resolveRelatedProfissaoForPost } from "@/lib/editorial/profissoesMatching";
 import ArticleRelatedProfissaoCallout from "@/components/editorial/profissoes/ArticleRelatedProfissaoCallout";
@@ -121,16 +116,12 @@ export async function BlogArticleRoute({
     mostReadSlugs,
     approvedComments,
     livePosts,
-    webStories,
-    editorialVideos,
     profissoesManifest,
   ] = await Promise.all([
     resolveArticleBySlug(locale, slug),
     fetchMostReadSlugs(),
     commentsPromise,
     fetchLiveEditorialPosts().catch(() => undefined),
-    fetchPublishedWebStories(48),
-    fetchLiveEditorialVideos().catch(() => []),
     fetchProfissoesManifest().catch(() => null),
   ]);
 
@@ -156,15 +147,11 @@ export async function BlogArticleRoute({
   }
 
   const applinLePodcast = await getLiveApplinLePodcast(slug);
-  const linkedWebStory = findWebStoryForPost(webStories, slug);
   const { blocks: renderableBlocks, coverCreditNote } = extractTrailingCoverCreditNote(resolved.blocks);
   const contextualLinks = getContextualLinks(
     resolved.post,
     livePosts && livePosts.length > 0 ? livePosts : blogPostsFromRegistry,
   );
-  const relatedShorts = isNewsPost
-    ? []
-    : findRelatedShortsForArticle(editorialVideos, { ...resolved.post, slug }, 4);
   const relatedProfissao = resolveRelatedProfissaoForPost(
     { slug, title: resolved.post.title, tags: resolved.post.tags },
     profissoesManifest?.ocupacoes_destaque ?? [],
@@ -175,15 +162,7 @@ export async function BlogArticleRoute({
       blocks={renderableBlocks}
       posts={livePosts}
       article={resolved.post}
-      videoSlot={
-        applinLePodcast ? (
-          <ApplinLePlayer
-            podcast={applinLePodcast}
-            fallbackCoverUrl={resolved.post.media?.coverHorizontal}
-          />
-        ) : undefined
-      }
-      adSlot={<AdSenseInArticle />}
+      renderAdSlot={(slotIdx) => <AdSenseInArticle key={`in-article-ad-${slotIdx}`} />}
       contextualProfissaoSlot={
         relatedProfissao ? (
           <ArticleRelatedProfissaoCallout profissao={relatedProfissao} />
@@ -213,9 +192,7 @@ export async function BlogArticleRoute({
         tocItems={resolved.tocItems}
         mostReadSlugs={mostReadSlugs}
         livePosts={livePosts}
-        webStory={linkedWebStory}
         coverCreditNote={coverCreditNote}
-        relatedShorts={relatedShorts}
       />
     </>
   );

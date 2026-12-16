@@ -7,10 +7,9 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, FileText, Layers } from "lucide-react";
+import { ArrowRight, ChevronDown, FileText } from "lucide-react";
 import type { WebStoryRecord } from "@/lib/editorial/webStories";
 import type { EditorialVideoItem } from "@/lib/editorial/videos";
-import ArticleRelatedShorts from "@/components/blog/ArticleRelatedShorts";
 import type { BlogPost, BlogPostSlug, BlogLocale, BlogSource } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogAuthorUrl, getBlogBreadcrumb, hasMeaningfulEditorialUpdate } from "@/lib/seo/blog";
 import { formatBlogDateTime } from "@/lib/seo/date";
@@ -179,7 +178,7 @@ function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly s
   return sensitiveKeywords.some((keyword) => textToSearch.includes(keyword));
 }
 
-export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs, livePosts, webStory, coverCreditNote, relatedShorts = [] }: BlogArticleLayoutProps) {
+export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs, livePosts, coverCreditNote }: BlogArticleLayoutProps) {
   const isNews = post.type === "news";
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);
@@ -282,21 +281,6 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                   <BlogShareBar compact title={post.title} locale={post.locale} postSlug={post.slug} />
                 </div>
               </div>
-
-              {webStory && (
-                <a
-                  href={`/web-stories/${webStory.slug}`}
-                  className="group flex min-h-[44px] items-center justify-between gap-3 border-t border-[#E2E8F0] dark:border-article-divider py-2 text-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
-                >
-                  <span className="inline-flex items-center gap-2 font-medium text-[#0C2340] dark:text-zinc-200">
-                    <Layers className="h-4 w-4 text-[#C92A2A] dark:text-red-400 shrink-0" aria-hidden="true" />
-                    <span>
-                      <strong className="font-bold">Resumo visual:</strong> ler este conteúdo em formato Web Story
-                    </span>
-                  </span>
-                  <ArrowRight className="h-4 w-4 text-slate-500 transition-transform group-hover:translate-x-0.5 shrink-0" aria-hidden="true" />
-                </a>
-              )}
             </div>
           </header>
 
@@ -461,11 +445,6 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           <BlogTopicTags tags={post.tags} />
 
           <BlogAuthorCard authorName={authorEntity.name} locale={post.locale} />
-
-          {/* 4.5. Dicas rápidas em vídeo (Shorts relacionados ao guia) */}
-          {!isNews && relatedShorts.length > 0 && (
-            <ArticleRelatedShorts shorts={relatedShorts} />
-          )}
 
           {/* 5. Descoberta editorial: ocupa o espaço da participação suspensa. */}
           {discoverySection}

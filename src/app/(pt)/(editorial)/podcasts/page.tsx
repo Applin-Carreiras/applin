@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import StickySectionHero from "@/components/editorial/StickySectionHero";
 import PodcastHubClient, { type PodcastHubEpisodeItem } from "@/components/editorial/PodcastHubClient";
+import {
+  GlobalPodcastProvider,
+  PodcastFooterSpacer,
+} from "@/components/editorial/GlobalPodcastProvider";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
 import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
 import StructuredData, { buildPodcastsHubSchema } from "@/components/seo/StructuredData";
@@ -88,6 +92,7 @@ export default async function PodcastsHubPage() {
   });
 
   return (
+    <GlobalPodcastProvider>
     <div>
       <StickySectionHero
         title="Podcast Applin Lê"
@@ -138,6 +143,8 @@ export default async function PodcastsHubPage() {
           rawEpisodes.length,
         )}
       />
+      <PodcastFooterSpacer />
     </div>
+    </GlobalPodcastProvider>
   );
 }

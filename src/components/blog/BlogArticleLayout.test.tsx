@@ -17,7 +17,7 @@ const basePost: BlogPost & { slug: BlogPostSlug } = {
 const DummyContent = () => <p>Conteúdo do artigo de teste.</p>;
 
 describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
-  it.each(["guide", "news"] as const)("renders compact top header with share bar (36px), web story, cover (210px) and toc for %s", (type) => {
+  it.each(["guide", "news"] as const)("renders compact top header with share bar (36px), without web story banner, with cover (210px) and toc for %s", (type) => {
     const post = {
       ...basePost,
       type,
@@ -35,14 +35,14 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     const article = page.querySelector(".blog-layout")!;
     const header = article.querySelector("header")!;
     const share = header.querySelector('[aria-label="Opções de compartilhamento do artigo"]')!;
-    const webStory = header.querySelector('a[href="/web-stories/guia-visual"]')!;
+    const webStory = header.querySelector('a[href="/web-stories/guia-visual"]');
     const cover = article.querySelector('img[alt="Foto da matéria"]')!;
     const toc = article.querySelector('[aria-label="Índice do artigo"]');
     const intro = article.querySelector(".prose p")!;
 
     expect(header.querySelector(".hero-answer")?.textContent).toBe(post.heroAnswer);
     expect(share.innerHTML).toContain("min-h-[36px]");
-    expect(webStory.textContent).toContain("Resumo visual:");
+    expect(webStory).toBeNull();
     expect(cover.getAttribute("loading")).toBe("eager");
     expect(cover.className).toContain("max-h-[210px]");
     expect(Boolean(toc)).toBe(type === "guide");

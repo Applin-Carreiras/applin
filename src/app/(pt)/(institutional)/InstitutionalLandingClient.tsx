@@ -30,10 +30,7 @@ import {
   BLOG_CATEGORY_FILTERS,
 } from "@/lib/editorial/categories";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
-import {
-  getAllApplinLePodcasts,
-  type ApplinLePodcastEpisode,
-} from "@/lib/editorial/applinLePodcasts";
+import type { ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
 import { POSTS_PER_PAGE_RECENTES } from "@/lib/editorial/pagination";
 import { EDITORIAL_SECTIONS, resolvePostSections } from "@/lib/editorial/taxonomy";
 
@@ -63,7 +60,6 @@ export default function InstitutionalLandingClient({
   mostReadSlugs,
   indicators = FALLBACK_INDICATORS,
   videos,
-  podcasts,
   webStories = [],
   profissoesDestaque = [],
   totalOcupacoesAtivas,
@@ -142,8 +138,7 @@ export default function InstitutionalLandingClient({
   const tempoRealNews = publishedNewsPosts.filter((p) => p.slug !== leadArticle?.slug).slice(0, 4);
   const emAltaArticles = publishedAllEditorial
     .filter((p) => !spotlightIds.has(p.articleId) && !spotlightArticles.some((s) => s.articleId === p.articleId))
-    .slice(0, 3);
-  const latestPodcasts = podcasts && podcasts.length > 0 ? podcasts : getAllApplinLePodcasts();
+    .slice(0, 4);
 
   // Deduplicação rigorosa entre faixas superiores e "Últimos Guias Publicados"
   const featuredSlugs = new Set<string>([
@@ -182,8 +177,8 @@ export default function InstitutionalLandingClient({
         {/* PUBLICIDADE DISPLAY (AUTO ADS DESATIVADO — CLS ZERO) */}
         <AdSenseDisplay className="!my-6" />
 
-        {/* 3. FAIXA EM ALTA + PODCAST APPLIN LÊ NA LATERAL */}
-        <HomeEmAltaPodcastBand articles={emAltaArticles} episodes={latestPodcasts} />
+        {/* 3. FAIXA EM ALTA (LARGURA TOTAL SEM SIDEBAR DE PODCAST) */}
+        <HomeEmAltaPodcastBand articles={emAltaArticles} />
 
         {/* 4. FAIXA DEDICADA DE FERRAMENTAS GRATUITAS */}
         <HomeToolsStrip />
@@ -204,6 +199,9 @@ export default function InstitutionalLandingClient({
       )}
 
       <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-12">
+
+      {/* PUBLICIDADE DISPLAY INTERMEDIÁRIA NA HOME (AUTO ADS DESATIVADO — CLS ZERO) */}
+      <AdSenseDisplay className="!my-8" />
 
       {/* RENDERIZAÇÃO: PÁGINA CORRIDA POR CLUSTERS OU TEMA ESPECÍFICO */}
       {activeCategoryId === "todos" ? (
@@ -239,6 +237,9 @@ export default function InstitutionalLandingClient({
               currentSlug={leadArticle?.slug}
             />
           </div>
+
+          {/* PUBLICIDADE DISPLAY BASE DA HOME (AUTO ADS DESATIVADO — CLS ZERO) */}
+          <AdSenseDisplay className="!my-8" />
 
           {/* VÍDEOS EM DESTAQUE (ENXUTO + MODAL LIGHTBOX) */}
           <HomeVideosSection videos={editorialVideos} />
