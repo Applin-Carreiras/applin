@@ -16,6 +16,7 @@ import {
   type TipoEmpregadorPis,
 } from "@/lib/editorial/pisPasep";
 import ToolNextStepsCard from "./ToolNextStepsCard";
+import { useToolCompletionAfterInteraction } from "./useToolCompletionAfterInteraction";
 import ToolSharePrompt from "./ToolSharePrompt";
 
 function formatBRL(valor: number): string {
@@ -74,6 +75,12 @@ export default function PisPasepCalculator() {
     [mesesTrabalhados, mediaSalarial, tempoCadastro, tipoEmpregador, mesNascimento],
   );
 
+  const markSimulationInteraction = useToolCompletionAfterInteraction(
+    "calculadora-pis-pasep",
+    "simulate",
+    mediaSalarial > 0,
+  );
+
   const handleSalarioChange = (raw: string) => {
     const parsed = parseMaskedDigits(raw);
     setMediaSalarial(parsed);
@@ -81,6 +88,7 @@ export default function PisPasepCalculator() {
   };
 
   const handleChipSalario = (valor: number) => {
+    markSimulationInteraction();
     setMediaSalarial(valor);
     setMediaSalarialInput(formatInputMask(valor));
   };
@@ -115,7 +123,7 @@ export default function PisPasepCalculator() {
   };
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-7" onChangeCapture={markSimulationInteraction}>
       {/* Cabeçalho interno do simulador */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-100">
         <div className="flex items-center gap-3">
@@ -161,7 +169,10 @@ export default function PisPasepCalculator() {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => setMesesTrabalhados((prev) => Math.max(0, prev - 1))}
+              onClick={() => {
+                markSimulationInteraction();
+                setMesesTrabalhados((prev) => Math.max(0, prev - 1));
+              }}
               aria-label="Diminuir 1 mês"
               className="h-11 w-11 rounded-xl border border-slate-300 bg-white font-bold text-[#0A2540] hover:bg-slate-100 shrink-0 cursor-pointer"
             >
@@ -179,7 +190,10 @@ export default function PisPasepCalculator() {
             />
             <button
               type="button"
-              onClick={() => setMesesTrabalhados((prev) => Math.min(12, prev + 1))}
+              onClick={() => {
+                markSimulationInteraction();
+                setMesesTrabalhados((prev) => Math.min(12, prev + 1));
+              }}
               aria-label="Aumentar 1 mês"
               className="h-11 w-11 rounded-xl border border-slate-300 bg-white font-bold text-[#0A2540] hover:bg-slate-100 shrink-0 cursor-pointer"
             >

@@ -5,6 +5,7 @@ import {
   rememberEditorialPath,
   trackEditorialInternalClick,
   trackToolCompleted,
+  trackToolNextStepClick,
   trackPodcastPlay,
   trackPodcastListenDepth,
   trackPodcastListenSummary,
@@ -143,6 +144,14 @@ describe('PostHog Analytics (capturePostHogEvent)', () => {
     rememberEditorialPath('/blog/tabela-inss-2027-faixas-aliquotas-calcular');
     trackEditorialInternalClick('/ferramentas/calculadora-salario-liquido-clt', 'inline');
     trackToolCompleted('calculadora-salario-liquido-clt', 'calculate');
+    trackToolNextStepClick('calculadora-salario-liquido-clt', '/ferramentas/simulador-escala-6x1', 'primary');
+
+    expect(captureMock).toHaveBeenCalledWith('tool_next_step_click', {
+      tool_slug: 'calculadora-salario-liquido-clt',
+      source_path: '/ferramentas/calculadora-salario-liquido-clt',
+      destination_path: '/ferramentas/simulador-escala-6x1',
+      placement: 'primary',
+    });
 
     expect(captureMock).toHaveBeenCalledWith('editorial_internal_link_click', {
       source_path: '/blog/tabela-inss-2027-faixas-aliquotas-calcular',

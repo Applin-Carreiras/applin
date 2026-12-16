@@ -5,6 +5,7 @@ import { Sparkles, Copy, Check, RotateCcw, HelpCircle, ShieldCheck } from "lucid
 import { CurriculoA4Mockup } from "./CurriculoA4Mockup";
 import ToolSharePrompt from "./ToolSharePrompt";
 import ToolNextStepsCard from "./ToolNextStepsCard";
+import { trackToolCompleted } from "@/lib/analytics/posthog";
 
 type AreaAtuacao =
   | "servicos_gerais"
@@ -238,6 +239,9 @@ export default function ObjetivoCurriculoGenerator() {
     if (e) e.preventDefault();
     const opts = obterOpcoes();
     setOpcoesGeradas(opts);
+    if (opts.length > 0) {
+      trackToolCompleted("gerador-objetivo-curriculo", "generate_objective");
+    }
     setOpcaoSelecionada(0);
 
     setTimeout(() => {

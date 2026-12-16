@@ -165,6 +165,19 @@ export function trackToolCompleted(
   });
 }
 
+export function trackToolNextStepClick(
+  toolSlug: string,
+  destinationPath: string,
+  placement: "primary" | "secondary" | "footer",
+): void {
+  capturePostHogEvent("tool_next_step_click", {
+    tool_slug: toolSlug,
+    source_path: `/ferramentas/${toolSlug}`,
+    destination_path: destinationPath,
+    placement,
+  });
+}
+
 export function trackEditorialCopy(
   eventName: 'editorial_copy_section_view' | 'editorial_copy_success' | 'editorial_generator_click',
   slug: string,
