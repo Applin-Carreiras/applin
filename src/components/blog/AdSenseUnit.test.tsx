@@ -64,7 +64,7 @@ describe("AdSenseUnit", () => {
 
       expect(html).toContain('aria-label="Publicidade Lateral"');
       expect(html).toContain('data-ad-slot="3689832443"');
-      expect(html).toContain("w-[178px] 2xl:w-[318px]");
+      expect(html).toContain("w-[250px] 2xl:w-[318px]");
       expect(html).toContain("border-transparent bg-transparent");
       expect(html).toContain("invisible group-has-[ins[data-ad-status=filled]]/ad:visible");
     });

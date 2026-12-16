@@ -356,11 +356,11 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                 </details>
               )}
 
-              {/* Anúncio de Topo (Display): Visível no primeiro scroll (~15-25%), antes do início da leitura profunda */}
-              <AdSenseDisplay className="!my-3" />
+              {/* Anúncio de Topo (Display): Colapsa para 0px se unfilled (UX-06) */}
+              <AdSenseDisplay className="!my-2" />
 
               {/* Article Main Prose Content: 18px base (text-lg), leading 1.68, measure unificada alinhada ao container */}
-              <div className="prose prose-neutral dark:prose-invert max-w-none w-full text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 prose-headings:font-heading prose-headings:font-semibold prose-h2:font-heading prose-h2:mt-6 prose-h2:mb-0 prose-h2:border-t prose-h2:border-zinc-200 dark:prose-h2:border-zinc-800 prose-h2:pt-8 prose-h3:font-heading prose-p:my-0 prose-p:text-lg prose-p:leading-[1.68] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.68] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
+              <div className="prose prose-neutral dark:prose-invert max-w-none w-full text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 prose-headings:font-heading prose-headings:font-semibold prose-h2:font-heading prose-h2:mt-6 prose-h2:mb-0 prose-h2:border-t prose-h2:border-zinc-200 dark:prose-h2:border-zinc-800 prose-h2:pt-8 [&>h2:first-child]:mt-0 [&>h2:first-child]:pt-2 [&>h2:first-child]:border-t-0 prose-h3:font-heading prose-p:my-0 prose-p:text-lg prose-p:leading-[1.68] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.68] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
                 <BlogArticleContent Content={Content} />
               </div>
 

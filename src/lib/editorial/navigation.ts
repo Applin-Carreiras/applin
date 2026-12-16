@@ -104,13 +104,21 @@ export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
   { label: "Artigos Salvos", href: "/salvos" },
 ];
 
-export const EDITORIAL_SUBNAV_LINKS: readonly NavItem[] = [
+export const EDITORIAL_SUBNAV_EDITORIAL_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
   { label: "Últimas Notícias", href: "/noticias" },
-  { label: "Profissões", href: "/profissoes" },
   ...EDITORIAL_SECTIONS.map((section) => ({ label: section.label, href: getEditorialSectionPath(section.slug) })),
+];
+
+export const EDITORIAL_SUBNAV_UTILITY_LINKS: readonly NavItem[] = [
+  { label: "Profissões", href: "/profissoes" },
   { label: "Ferramentas", href: "/ferramentas" },
   { label: "Vídeos", href: "/videos" },
+];
+
+export const EDITORIAL_SUBNAV_LINKS: readonly NavItem[] = [
+  ...EDITORIAL_SUBNAV_EDITORIAL_LINKS,
+  ...EDITORIAL_SUBNAV_UTILITY_LINKS,
 ];
 
 export interface BlogNavigationSection {

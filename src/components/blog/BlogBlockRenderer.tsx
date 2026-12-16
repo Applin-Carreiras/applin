@@ -938,9 +938,9 @@ export default function BlogBlockRenderer({
             ? (
                 <div
                   key={idx}
-                  className="not-prose my-2 rounded-lg border border-article-divider bg-[#FFFFFF] p-4 dark:bg-zinc-950 space-y-2.5 text-[15px] sm:text-base leading-relaxed"
+                  className="not-prose my-3 space-y-3 text-[15px] sm:text-base leading-relaxed"
                 >
-                  <div className="border-l-[3px] border-[#BA2221] pl-3 py-0.5 dark:border-red-400">
+                  <div className="border-l-[3px] border-[#BA2221] bg-red-50/40 dark:bg-red-950/15 rounded-r-md pl-3.5 pr-3 py-2 dark:border-red-400">
                     <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#BA2221] dark:text-red-400">
                       <span aria-hidden="true" className="font-bold">✕</span>
                       <span>Fraca</span>
@@ -949,7 +949,7 @@ export default function BlogBlockRenderer({
                       {renderInlineContent(stripExperienceBeforePrefix(block.items[0]), undefined, posts)}
                     </div>
                   </div>
-                  <div className="border-l-[3px] border-[#0A2540] pl-3 py-0.5 dark:border-zinc-300">
+                  <div className="border-l-[3px] border-[#0A2540] bg-slate-50/70 dark:bg-zinc-900/50 rounded-r-md pl-3.5 pr-3 py-2 dark:border-zinc-300">
                     <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0A2540] dark:text-zinc-200">
                       <span aria-hidden="true" className="font-bold">✓</span>
                       <span>Melhor</span>
@@ -986,12 +986,12 @@ export default function BlogBlockRenderer({
           return (
             <Fragment key={`block-group-${idx}`}>
               {isVideo && (
-                <div key="injected-applin-le-video" className="my-10 not-prose">
+                <div key="injected-applin-le-video" className="my-8 not-prose empty:hidden">
                   {videoSlot}
                 </div>
               )}
               {isAd && (
-                <div key={`injected-in-article-ad-${adSlotNumber}`} className="my-10 not-prose">
+                <div key={`injected-in-article-ad-${adSlotNumber}`} className="my-6 not-prose empty:hidden">
                   {resolvedAdElement}
                 </div>
               )}
