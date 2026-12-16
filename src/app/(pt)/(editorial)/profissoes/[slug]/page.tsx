@@ -137,10 +137,10 @@ export default async function ProfissaoDetailPage({
   const mediana45 = r45 ? formatCurrencyBrl(r45.salario_admissao_mediano ?? r45.salario_admissao_medio) : "—";
 
   return (
-    <article className="bg-background pb-12 pt-5 md:pb-16 md:pt-8">
-      {/* ─── FAIXA 1: CABEÇALHO EDITORIAL CENTRALIZADO (720px, padrão Applin) ─── */}
-      <div className="mx-auto w-full max-w-[720px] px-4 sm:px-6 md:px-8">
-        <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-zinc-500 flex flex-wrap items-center gap-1.5 mb-3">
+    <article className="bg-background pb-12 pt-3 md:pb-16 md:pt-4">
+      {/* ─── FAIXA 1: CABEÇALHO EDITORIAL CENTRALIZADO (768px, padrão Applin) ─── */}
+      <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+        <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-zinc-500 flex flex-wrap items-center gap-1.5 mb-2">
           <Link href="/" className="hover:text-[#0A2540] transition-colors">
             Início
           </Link>
@@ -152,7 +152,7 @@ export default async function ProfissaoDetailPage({
           <span className="text-zinc-900 font-semibold">{tituloNatural}</span>
         </nav>
 
-        <header className="space-y-3 sm:space-y-4 border-b border-zinc-200 pb-5">
+        <header className="space-y-2.5 sm:space-y-3 border-b border-zinc-200 pb-4">
           <div className="flex flex-wrap items-center gap-2.5">
             <CopyCboButton cboFormatado={detalhe.cbo_formatado} />
             <span className="text-xs sm:text-sm text-zinc-600 inline-flex items-center gap-1.5">
@@ -163,7 +163,7 @@ export default async function ProfissaoDetailPage({
             </span>
           </div>
 
-          <h1 className="font-heading text-[28px] sm:text-4xl md:text-[42px] font-bold tracking-tight text-zinc-950 leading-[1.14] text-balance">
+          <h1 className="font-heading text-[28px] sm:text-[34px] md:text-[38px] font-bold tracking-tight text-zinc-950 leading-[1.13] text-balance">
             {tituloNatural}: salário CLT, CBO {detalhe.cbo_formatado} e o que faz
           </h1>
 
@@ -212,7 +212,7 @@ export default async function ProfissaoDetailPage({
 
         {/* Foto leve e específica do ofício com legenda e crédito E-E-A-T */}
         {mediaCurada && (
-          <div className="mt-5 sm:mt-6">
+          <div className="mt-3.5 sm:mt-4">
             <BlogArticleCover media={mediaCurada} title={tituloNatural} className="w-full" />
           </div>
         )}
@@ -358,8 +358,8 @@ export default async function ProfissaoDetailPage({
         </section>
       )}
 
-      {/* ─── FAIXA 3: CORPO EDITORIAL & ATIVIDADES CURADAS (coluna centralizada 720px) ─── */}
-      <div className="mx-auto w-full max-w-[720px] px-4 sm:px-6 md:px-8 mt-10 space-y-8">
+      {/* ─── FAIXA 3: CORPO EDITORIAL & ATIVIDADES CURADAS (coluna centralizada 768px) ─── */}
+      <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 mt-10 space-y-8">
         <div className="space-y-8 border-t border-slate-200 pt-8">
           {editorialSections.map((sec) => (
             <section key={sec.id} aria-labelledby={`sec-${sec.id}`} className="space-y-3">
@@ -500,11 +500,11 @@ export default async function ProfissaoDetailPage({
         />
       </div>
 
-      {/* ─── FAIXA 5: FAQ PRÁTICO (coluna centralizada 720px) ─── */}
+      {/* ─── FAIXA 5: FAQ PRÁTICO (coluna centralizada 768px) ─── */}
       {faqItems.length > 0 && (
         <section
           aria-labelledby="faq-profissao-heading"
-          className="mx-auto w-full max-w-[720px] px-4 sm:px-6 md:px-8 mt-10"
+          className="mx-auto w-full max-w-3xl px-4 sm:px-6 mt-10"
         >
           <div className="border-t border-slate-200 pt-8">
             <div className="flex items-center gap-2.5 mb-5">
