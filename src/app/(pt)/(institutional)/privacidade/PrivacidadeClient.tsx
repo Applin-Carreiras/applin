@@ -52,7 +52,7 @@ export default function PrivacidadeClient() {
           <p>{t("privacidade.s3Text")}</p>
         </section>
 
-        <section>
+        <section id="analise-curriculo">
           <h2 className="mb-2 text-lg font-semibold text-foreground">
             {t("privacidade.s4Title")}
           </h2>
@@ -70,8 +70,15 @@ export default function PrivacidadeClient() {
           <h2 className="mb-2 text-lg font-semibold text-foreground">
             {t("privacidade.s6Title")}
           </h2>
+          <p>{t("privacidade.s6Text")}</p>
+        </section>
+
+        <section>
+          <h2 className="mb-2 text-lg font-semibold text-foreground">
+            {t("privacidade.s7Title")}
+          </h2>
           <p>
-            {t("privacidade.s6Text")}{" "}
+            {t("privacidade.s7Text")}{" "}
             <a
               href="mailto:contato@applin.com.br"
               className="font-medium text-foreground underline transition-colors hover:text-brand"
