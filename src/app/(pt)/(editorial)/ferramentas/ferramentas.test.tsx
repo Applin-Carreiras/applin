@@ -22,10 +22,13 @@ describe("Dynamic Tool Page (/ferramentas/[slug])", () => {
   it("generateStaticParams pre-renders all registered tools", async () => {
     const params = await generateStaticParams();
     expect(params.length).toBe(EDITORIAL_TOOLS.length);
-    expect(params.length).toBe(8);
+    expect(params.length).toBe(11);
     expect(params.map((p) => p.slug)).toEqual(EDITORIAL_TOOLS.map((t) => t.slug));
     expect(params.map((p) => p.slug)).toContain("consulta-cbo");
     expect(params.map((p) => p.slug)).toContain("comparador-profissoes");
+    expect(params.map((p) => p.slug)).toContain("calculadora-pis-pasep");
+    expect(params.map((p) => p.slug)).toContain("simulador-clt-x-mei");
+    expect(params.map((p) => p.slug)).toContain("simulador-escala-6x1");
   });
 
   it("generates correct metadata and canonical for a valid tool", async () => {
@@ -66,5 +69,21 @@ describe("Dynamic Tool Page (/ferramentas/[slug])", () => {
     });
     expect(meta.title).toContain("Comparador de Profissões");
     expect(meta.alternates?.canonical).toBe("https://applin.com.br/ferramentas/comparador-profissoes");
+  });
+
+  it("generates canonical metadata and renders the 3 new tools (pis-pasep, clt-x-mei, escala-6x1)", async () => {
+    const newSlugs = [
+      "calculadora-pis-pasep",
+      "simulador-clt-x-mei",
+      "simulador-escala-6x1",
+    ] as const;
+
+    for (const slug of newSlugs) {
+      const meta = await generateToolMetadata({ params: Promise.resolve({ slug }) });
+      expect(meta.alternates?.canonical).toBe(`https://applin.com.br/ferramentas/${slug}`);
+
+      const page = await EditorialToolPage({ params: Promise.resolve({ slug }) });
+      expect(page).toBeDefined();
+    }
   });
 });

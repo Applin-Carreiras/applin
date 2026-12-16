@@ -5,7 +5,7 @@ import type { EditorialTool } from "@/lib/editorial/tools";
 import { getToolFaqItems } from "@/components/editorial/tools/ToolFaqAccordion";
 import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import { getApplinLePodcast, type ApplinLePodcastEpisode } from "@/lib/editorial/applinLePodcasts";
-import { resolveWikidataEntity } from "@/lib/seo/wikidataTaxonomy";
+import { resolveWikidataEntity, TOOL_WIKIDATA_ABOUT } from "@/lib/seo/wikidataTaxonomy";
 import { buildArticleCoverImageObject, buildArticleCoverImageObjects, buildArticleImagesField } from "@/lib/editorial/imageBlocks";
 import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogArticleOgImageUrl, getBlogAuthorUrl, getBlogBreadcrumb, hasMeaningfulEditorialUpdate } from "@/lib/seo/blog";
 import { getPostKicker } from "@/lib/editorial/taxonomy";
@@ -899,42 +899,7 @@ export function buildPodcastsHubSchema(
  * Constrói o grafo Schema.org canônico para a página individual de uma ferramenta (/ferramentas/[slug]).
  * Utiliza WebApplication sem nós de preços comerciais, declarando isAccessibleForFree: true.
  */
-const TOOL_WIKIDATA_ABOUT: Record<string, Array<{ "@type": "Thing"; name: string; sameAs: string }>> = {
-  "calculadora-rescisao-clt": [
-    { "@type": "Thing", name: "Consolidação das Leis do Trabalho", sameAs: "https://www.wikidata.org/wiki/Q4886861" },
-    { "@type": "Thing", name: "Direito do trabalho", sameAs: "https://www.wikidata.org/wiki/Q29485" },
-  ],
-  "calculadora-salario-liquido-clt": [
-    { "@type": "Thing", name: "Consolidação das Leis do Trabalho", sameAs: "https://www.wikidata.org/wiki/Q4886861" },
-    { "@type": "Thing", name: "Direito do trabalho", sameAs: "https://www.wikidata.org/wiki/Q29485" },
-  ],
-  "gerador-mensagem-whatsapp": [
-    { "@type": "Thing", name: "WhatsApp", sameAs: "https://www.wikidata.org/wiki/Q28913988" },
-    { "@type": "Thing", name: "Emprego", sameAs: "https://www.wikidata.org/wiki/Q650462" },
-  ],
-  "gerador-objetivo-curriculo": [
-    { "@type": "Thing", name: "Curriculum vitae", sameAs: "https://www.wikidata.org/wiki/Q186649" },
-    { "@type": "Thing", name: "Applicant Tracking System", sameAs: "https://www.wikidata.org/wiki/Q738983" },
-  ],
-  "gerador-curriculo-ats": [
-    { "@type": "Thing", name: "Curriculum vitae", sameAs: "https://www.wikidata.org/wiki/Q186649" },
-    { "@type": "Thing", name: "Applicant Tracking System", sameAs: "https://www.wikidata.org/wiki/Q738983" },
-  ],
-  "calculadora-seguro-desemprego": [
-    { "@type": "Thing", name: "Seguro-desemprego", sameAs: "https://www.wikidata.org/wiki/Q190024" },
-    { "@type": "Thing", name: "Consolidação das Leis do Trabalho", sameAs: "https://www.wikidata.org/wiki/Q4886861" },
-  ],
-  "consulta-cbo": [
-    { "@type": "Thing", name: "Ministério do Trabalho e Emprego", sameAs: "https://www.wikidata.org/wiki/Q10330366" },
-    { "@type": "Thing", name: "Carreira profissional", sameAs: "https://www.wikidata.org/wiki/Q28640" },
-    { "@type": "Thing", name: "Mercado de trabalho e emprego", sameAs: "https://www.wikidata.org/wiki/Q650462" },
-  ],
-  "comparador-profissoes": [
-    { "@type": "Thing", name: "Ministério do Trabalho e Emprego", sameAs: "https://www.wikidata.org/wiki/Q10330366" },
-    { "@type": "Thing", name: "Carreira profissional", sameAs: "https://www.wikidata.org/wiki/Q28640" },
-    { "@type": "Thing", name: "Mercado de trabalho e emprego", sameAs: "https://www.wikidata.org/wiki/Q650462" },
-  ],
-};
+
 
 export function buildToolSchema(tool: EditorialTool) {
   const toolUrl = `${SITE_URL}/ferramentas/${tool.slug}`;

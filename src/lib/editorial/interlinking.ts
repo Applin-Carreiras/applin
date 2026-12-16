@@ -11,7 +11,7 @@ const CONTEXTUAL_TOOL_OVERRIDES: Readonly<Record<string, ContextualToolSlug | nu
   "novo-caged-2026-brasil-soma-vagas-formais-setores":
     "calculadora-salario-liquido-clt",
   "abono-salarial-pis-pasep-2026-prazo-saque-dezembro":
-    "calculadora-salario-liquido-clt",
+    "calculadora-pis-pasep",
   "primeira-parcela-13-salario-2026-prazo-calculo":
     "calculadora-salario-liquido-clt",
   "guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt":
@@ -97,11 +97,17 @@ function resolveContextualTool(currentPost: BlogPost): EditorialTool | null {
 
   if (/(seguro-desemprego|seguro desemprego)/.test(haystack)) {
     targetSlug = "calculadora-seguro-desemprego";
+  } else if (/(pis|pasep|abono-salarial|abono salarial)/.test(haystack)) {
+    targetSlug = "calculadora-pis-pasep";
+  } else if (/(escala-6x1|escala 6x1|jornada-de-trabalho|hora-extra|hora extra|adicional-noturno)/.test(haystack)) {
+    targetSlug = "simulador-escala-6x1";
+  } else if (/(clt-x-mei|clt vs mei|abrir-mei|abrir mei|\bmei\b|microempreendedor)/.test(haystack)) {
+    targetSlug = "simulador-clt-x-mei";
   } else if (/(comparar-profiss|comparador-profiss|transicao-de-carreira|mudar-de-profissao)/.test(haystack)) {
     targetSlug = "comparador-profissoes";
   } else if (/(cbo|codigo-cbo|classificacao-brasileira|familia-ocupacional)/.test(haystack)) {
     targetSlug = "consulta-cbo";
-  } else if (/(salario|liquido|inss|irrf|holerite|contracheque|desconto|13|pis|pasep)/.test(haystack)) {
+  } else if (/(salario|liquido|inss|irrf|holerite|contracheque|desconto|13)/.test(haystack)) {
     targetSlug = "calculadora-salario-liquido-clt";
   } else if (/(rescisao|demissao|aviso-previo|fgts|clt|trabalhista)/.test(haystack)) {
     targetSlug = "calculadora-rescisao-clt";

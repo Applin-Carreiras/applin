@@ -439,3 +439,110 @@ export function ComparadorProfissoesIllustration({ className = "w-full h-36" }: 
     </div>
   );
 }
+
+export function PisPasepIllustration({ className = "w-full h-36" }: IllustrationProps) {
+  return (
+    <div className={`flex items-center justify-center bg-[#ECFDF5] rounded-t-xl overflow-hidden relative ${className}`}>
+      <div className="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-emerald-100/80 pointer-events-none" />
+      <div className="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-teal-100/60 pointer-events-none" />
+
+      <svg
+        viewBox="0 0 160 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-28 w-auto relative z-10 drop-shadow-sm select-none"
+        aria-hidden="true"
+      >
+        <rect x="28" y="20" width="84" height="82" rx="8" fill="#FFFFFF" stroke="#0A2540" strokeWidth="2.5" />
+        <rect x="28" y="20" width="84" height="22" rx="8" fill="#0A2540" />
+        <circle cx="46" cy="20" r="4" fill="#BA2221" />
+        <circle cx="94" cy="20" r="4" fill="#BA2221" />
+        <text x="70" y="34" fill="#FFFFFF" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">
+          PIS / PASEP
+        </text>
+        <rect x="38" y="52" width="18" height="12" rx="3" fill="#D1FAE5" />
+        <rect x="61" y="52" width="18" height="12" rx="3" fill="#D1FAE5" />
+        <rect x="84" y="52" width="18" height="12" rx="3" fill="#10B981" />
+        <rect x="38" y="70" width="64" height="8" rx="3" fill="#E2E8F0" />
+        <rect x="38" y="84" width="44" height="8" rx="3" fill="#CBD5E1" />
+
+        <circle cx="118" cy="78" r="20" fill="#10B981" stroke="#FFFFFF" strokeWidth="3" />
+        <text x="118" y="82" fill="#FFFFFF" fontSize="11" fontWeight="800" textAnchor="middle" fontFamily="sans-serif">
+          R$
+        </text>
+      </svg>
+    </div>
+  );
+}
+
+export function CltVsMeiIllustration({ className = "w-full h-36" }: IllustrationProps) {
+  return (
+    <div className={`flex items-center justify-center bg-[#FEF2F2] rounded-t-xl overflow-hidden relative ${className}`}>
+      <div className="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-rose-100/80 pointer-events-none" />
+      <div className="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-slate-200/60 pointer-events-none" />
+
+      <svg
+        viewBox="0 0 160 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-28 w-auto relative z-10 drop-shadow-sm select-none"
+        aria-hidden="true"
+      >
+        <rect x="18" y="24" width="54" height="74" rx="7" fill="#FFFFFF" stroke="#0A2540" strokeWidth="2.5" />
+        <rect x="18" y="24" width="54" height="18" rx="7" fill="#0A2540" />
+        <text x="45" y="36" fill="#FFFFFF" fontSize="9" fontWeight="800" textAnchor="middle" fontFamily="sans-serif">
+          CLT
+        </text>
+        <rect x="26" y="50" width="38" height="7" rx="3" fill="#DBEAFE" />
+        <rect x="26" y="62" width="32" height="7" rx="3" fill="#10B981" />
+        <rect x="26" y="74" width="38" height="7" rx="3" fill="#CBD5E1" />
+
+        <rect x="88" y="24" width="54" height="74" rx="7" fill="#FFFFFF" stroke="#BA2221" strokeWidth="2.5" />
+        <rect x="88" y="24" width="54" height="18" rx="7" fill="#BA2221" />
+        <text x="115" y="36" fill="#FFFFFF" fontSize="9" fontWeight="800" textAnchor="middle" fontFamily="sans-serif">
+          MEI
+        </text>
+        <rect x="96" y="50" width="38" height="7" rx="3" fill="#FEE2E2" />
+        <rect x="96" y="62" width="38" height="7" rx="3" fill="#FCA5A5" />
+        <rect x="96" y="74" width="26" height="7" rx="3" fill="#0A2540" />
+
+        <circle cx="80" cy="61" r="12" fill="#0A2540" stroke="#FFFFFF" strokeWidth="2.5" />
+        <text x="80" y="64" fill="#FFFFFF" fontSize="8" fontWeight="800" textAnchor="middle" fontFamily="sans-serif">
+          X
+        </text>
+      </svg>
+    </div>
+  );
+}
+
+export function Escala6x1Illustration({ className = "w-full h-36" }: IllustrationProps) {
+  return (
+    <div className={`flex items-center justify-center bg-[#EFF6FF] rounded-t-xl overflow-hidden relative ${className}`}>
+      <div className="absolute -right-4 -bottom-4 w-24 h-24 rounded-full bg-blue-100/80 pointer-events-none" />
+      <div className="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-sky-100/70 pointer-events-none" />
+
+      <svg
+        viewBox="0 0 160 120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-28 w-auto relative z-10 drop-shadow-sm select-none"
+        aria-hidden="true"
+      >
+        <rect x="20" y="22" width="88" height="76" rx="8" fill="#FFFFFF" stroke="#0A2540" strokeWidth="2.5" />
+        <rect x="20" y="22" width="88" height="20" rx="8" fill="#0A2540" />
+        <text x="64" y="35" fill="#FFFFFF" fontSize="9" fontWeight="800" textAnchor="middle" fontFamily="sans-serif">
+          6x1 → 5x2
+        </text>
+        <rect x="30" y="50" width="12" height="12" rx="3" fill="#0A2540" />
+        <rect x="46" y="50" width="12" height="12" rx="3" fill="#0A2540" />
+        <rect x="62" y="50" width="12" height="12" rx="3" fill="#0A2540" />
+        <rect x="78" y="50" width="12" height="12" rx="3" fill="#10B981" />
+        <rect x="30" y="68" width="60" height="7" rx="3" fill="#DBEAFE" />
+        <rect x="30" y="80" width="42" height="7" rx="3" fill="#BA2221" />
+
+        <circle cx="116" cy="72" r="22" fill="#FFFFFF" stroke="#0A2540" strokeWidth="2.5" />
+        <path d="M116 58V72L126 78" stroke="#BA2221" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </div>
+  );
+}

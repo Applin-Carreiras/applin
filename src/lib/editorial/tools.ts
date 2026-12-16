@@ -82,6 +82,72 @@ export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
     isFeatured: true,
   },
   {
+    slug: "calculadora-pis-pasep",
+    name: "Calculadora de PIS/PASEP 2027: Valor e Calendário",
+    seoTitle: "Calculadora PIS/PASEP 2027 Grátis: Valor e Calendário | Applin",
+    shortDescription:
+      "Descubra em segundos — sem informar CPF — se você cumpre os critérios do Abono Salarial 2027, quanto recebe pelos meses trabalhados e quando saca.",
+    fullDescription:
+      "Simule gratuitamente sua elegibilidade ao Abono Salarial PIS/PASEP 2027 (ano-base 2025) conforme a Lei nº 7.998/1990, veja o valor proporcional de 1/12 a 12/12 sobre o salário mínimo e confira o calendário previsto por mês de nascimento.",
+    category: "direitos-trabalhistas",
+    categoryLabel: "Direitos & Cálculos",
+    targetArticleSlug: "abono-salarial-pis-pasep-2026-prazo-saque-dezembro",
+    status: "active",
+    hostingMode: "native",
+    features: [
+      "Checklist dos 4 requisitos oficiais (Lei nº 7.998/1990) sem pedir CPF",
+      "Valor proporcional de 1/12 a 12/12 com base no salário mínimo (R$ 1.621)",
+      "Data prevista de pagamento 2027 e indicação Caixa (PIS) ou BB (PASEP)",
+    ],
+    iconName: "CalendarCheck2",
+    isNew: true,
+    isFeatured: true,
+  },
+  {
+    slug: "simulador-escala-6x1",
+    name: "Simulador de Escala 6x1 e Valor da Hora Extra",
+    seoTitle: "Simulador Escala 6x1 e Valor da Hora Extra CLT Grátis | Applin",
+    shortDescription:
+      "Calcule quanto vale sua hora hoje na escala 6x1 (44h), quanto sobe em 40h ou 36h e quanto você recebe de hora extra, noturno e DSR.",
+    fullDescription:
+      "Descubra na hora o valor da sua hora normal, hora extra 50% e 100%, adicional noturno com hora reduzida (52m30s) e reflexo no DSR, comparando a escala 6x1 (divisor 220) com jornadas de 42h, 40h (5x2) e 36h.",
+    category: "direitos-trabalhistas",
+    categoryLabel: "Direitos & Cálculos",
+    targetArticleSlug: "escala-6x1-jornada-clt-2027-direitos",
+    status: "active",
+    hostingMode: "native",
+    features: [
+      "Comparativo instantâneo entre divisores CLT 220 (6x1), 210, 200 (5x2) e 180",
+      "Cálculo de hora extra 50%, 100%, adicional noturno (20% + 52m30s) e DSR",
+      "Memória de cálculo detalhada para conferir no holerite e copiar no WhatsApp",
+    ],
+    iconName: "Clock",
+    isNew: true,
+    isFeatured: true,
+  },
+  {
+    slug: "simulador-clt-x-mei",
+    name: "Simulador CLT x MEI 2027: Quanto Sobra no Bolso",
+    seoTitle: "Simulador CLT x MEI 2027 Grátis: Quanto Sobra no Bolso | Applin",
+    shortDescription:
+      "Compare quanto cai na conta no mês e no ano todo (com 13º, 1/3 de férias, FGTS e isenção do IRPF até R$ 5.000) para decidir entre CLT e MEI.",
+    fullDescription:
+      "Coloque uma vaga CLT e uma proposta MEI lado a lado com a tabela INSS 2026, isenção de IRPF até R$ 5.000 (Lei nº 15.270/2025), DAS mensal, benefícios e ponto de equilíbrio anual.",
+    category: "carreira-planejamento",
+    categoryLabel: "Carreira & Planejamento",
+    targetArticleSlug: "como-abrir-mei-gratuito-gov-br-passo-a-passo",
+    status: "active",
+    hostingMode: "native",
+    features: [
+      "Visão no mês isolado vs. acumulado anual (13º, 1/3 férias e FGTS)",
+      "Regras vigentes INSS 2026, isenção IRPF até R$ 5 mil e DAS-MEI",
+      "Ponto de equilíbrio (12 e 11 meses) e alerta de limite anual do MEI",
+    ],
+    iconName: "Scale",
+    isNew: true,
+    isFeatured: true,
+  },
+  {
     slug: "calculadora-rescisao-clt",
     name: "Calculadora de Rescisão Trabalhista CLT",
     seoTitle: "Calculadora de Rescisão Trabalhista CLT Grátis 2026 | Applin",
@@ -425,6 +491,66 @@ export const TOOL_NEXT_STEPS: Readonly<Record<string, ToolNextStepsConfig>> = {
     recommendations: [
       getCareerRecommendationById("ead-mec-gratuitos"),
       getCareerRecommendationById("ead-senai-tecnicos"),
+    ],
+  },
+  "calculadora-pis-pasep": {
+    heading: "Próximos passos com a sua simulação do PIS/PASEP",
+    primary: {
+      label: "Conferir regras, prazos e consulta oficial do Abono Salarial",
+      description: "Veja como checar seus dados no app Carteira de Trabalho Digital e evitar erros no eSocial.",
+      href: "/blog/abono-salarial-pis-pasep-2026-prazo-saque-dezembro",
+      badge: "Guia 2027",
+    },
+    secondary: {
+      label: "Calcular seu Salário Líquido CLT 2026/2027",
+      description: "Confira descontos oficiais de INSS, isenção de IRPF até R$ 5.000 e valor líquido no holerite.",
+      href: "/ferramentas/calculadora-salario-liquido-clt",
+      badge: "Ferramenta grátis",
+    },
+    recommendationsHeading: "Qualificação gratuita e formalização para ampliar sua renda",
+    recommendations: [
+      getCareerRecommendationById("ead-mec-gratuitos"),
+      getCareerRecommendationById("mei-portal-gov"),
+    ],
+  },
+  "simulador-clt-x-mei": {
+    heading: "Próximos passos para decidir entre CLT e MEI",
+    primary: {
+      label: "Veja como abrir MEI de graça no Gov.br (7 passos seguros)",
+      description: "Decidiu empreender? Evite golpes de sites pagos e abra seu CNPJ gratuitamente no portal oficial.",
+      href: "/blog/como-abrir-mei-gratuito-gov-br-passo-a-passo",
+      badge: "Guia 2027",
+    },
+    secondary: {
+      label: "Simular Rescisão Trabalhista CLT completa",
+      description: "Vai sair do emprego formal? Calcule aviso prévio, férias, 13º e multa do FGTS antes de decidir.",
+      href: "/ferramentas/calculadora-rescisao-clt",
+      badge: "Ferramenta grátis",
+    },
+    recommendationsHeading: "Caminhos oficiais para formalização e gestão do seu negócio",
+    recommendations: [
+      getCareerRecommendationById("mei-portal-gov"),
+      getCareerRecommendationById("ead-sebrae-gestao"),
+    ],
+  },
+  "simulador-escala-6x1": {
+    heading: "Continue conferindo seus direitos na jornada CLT",
+    primary: {
+      label: "Ver 5 direitos na Escala 6x1 e Jornada CLT 2027",
+      description: "Entenda folgas semanais, intervalos obrigatórios, horas extras e adicional noturno na prática.",
+      href: "/blog/escala-6x1-jornada-clt-2027-direitos",
+      badge: "Guia 2027",
+    },
+    secondary: {
+      label: "Calcular Salário Líquido CLT com INSS e IRPF",
+      description: "Descubra quanto sobra líquido na conta no 5º dia útil considerando os descontos oficiais.",
+      href: "/ferramentas/calculadora-salario-liquido-clt",
+      badge: "Ferramenta grátis",
+    },
+    recommendationsHeading: "Qualificação técnica e normas oficiais para valorizar sua hora",
+    recommendations: [
+      getCareerRecommendationById("nr-normas-mte"),
+      getCareerRecommendationById("ead-senac-servicos"),
     ],
   },
 };
