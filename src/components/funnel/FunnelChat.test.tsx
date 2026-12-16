@@ -22,12 +22,13 @@ async function setInputValue(input: HTMLInputElement, value: string) {
   });
 }
 
-describe("FunnelChat ([Funil 05], [Funil 06], [Funil 20], [Funil 21])", () => {
+describe("FunnelChat (RD-Style UI + Pix Inline + API)", () => {
   let container: HTMLDivElement | null = null;
   let root: Root | null = null;
 
   beforeEach(() => {
     sessionStorage.clear();
+    localStorage.clear();
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);
@@ -47,7 +48,7 @@ describe("FunnelChat ([Funil 05], [Funil 06], [Funil 20], [Funil 21])", () => {
     root = null;
   });
 
-  it("guides user through nome -> area chip -> cidade -> email with separate LGPD consent", async () => {
+  it("guides user through nome -> area chip -> cidade -> email with separate LGPD consent and RD menu", async () => {
     vi.spyOn(apiClient, "getFunnelSession").mockResolvedValue(null);
     const startSpy = vi.spyOn(apiClient, "startFunnelSession").mockResolvedValue({
       funnelId: "fnl_test123",
@@ -88,8 +89,28 @@ describe("FunnelChat ([Funil 05], [Funil 06], [Funil 20], [Funil 21])", () => {
       root!.render(<FunnelChat />);
     });
 
+    // Abre e fecha menu estilo RD Station (•••) com switch de som
+    const menuBtn = container!.querySelector(
+      'button[aria-label="Abrir menu da conversa"]'
+    ) as HTMLButtonElement;
+    expect(menuBtn).toBeTruthy();
+    await act(async () => {
+      menuBtn.click();
+    });
+    expect(container!.textContent).toContain("Notificações sonoras de conversas");
+    expect(container!.textContent).toContain("Iniciar nova conversa");
+
+    const backFromMenuBtn = container!.querySelector(
+      'button[aria-label="Voltar para a conversa"]'
+    ) as HTMLButtonElement;
+    await act(async () => {
+      backFromMenuBtn.click();
+    });
+
     // 1. Nome
-    const nomeInput = container!.querySelector('input[placeholder="Digite seu nome..."]') as HTMLInputElement;
+    const nomeInput = container!.querySelector(
+      'input[placeholder="Digite seu primeiro nome ou apelido..."]'
+    ) as HTMLInputElement;
     expect(nomeInput).toBeTruthy();
     await setInputValue(nomeInput, "Maria");
     await act(async () => {
@@ -108,7 +129,9 @@ describe("FunnelChat ([Funil 05], [Funil 06], [Funil 20], [Funil 21])", () => {
     });
 
     // 3. Cidade
-    const cidadeInput = container!.querySelector('input[placeholder="Ex.: Campinas, SP"]') as HTMLInputElement;
+    const cidadeInput = container!.querySelector(
+      'input[placeholder="Ex.: Campinas, SP"]'
+    ) as HTMLInputElement;
     expect(cidadeInput).toBeTruthy();
     await setInputValue(cidadeInput, "São Paulo");
     await act(async () => {
@@ -120,7 +143,9 @@ describe("FunnelChat ([Funil 05], [Funil 06], [Funil 20], [Funil 21])", () => {
     expect(startSpy).toHaveBeenCalledTimes(1);
 
     // 4. E-mail exige consentimento de análise separado do marketing
-    const emailInput = container!.querySelector('input[type="email"]') as HTMLInputElement;
+    const emailInput = container!.querySelector(
+      'input[type="email"]'
+    ) as HTMLInputElement;
     expect(emailInput).toBeTruthy();
     await setInputValue(emailInput, "maria@exemplo.com");
     await act(async () => {
@@ -153,8 +178,8 @@ describe("FunnelChat ([Funil 05], [Funil 06], [Funil 20], [Funil 21])", () => {
     expect(container!.textContent).toContain("Toque para anexar seu currículo");
   });
 
-  it("renders analysis preview and R$ 9,90 offer when session is already analisado", async () => {
-    vi.spyOn(apiClient, "getFunnelSession").mockResolvedValue({
+  it("generates inline Pix QR Code when user clicks R$ 9,90 CTA on analisado session", async () => {
+    const baseSession: apiClient.FunnelSessionDto = {
       funnelId: "fnl_done123",
       status: "analisado",
       nome: "Carlos",
@@ -174,14 +199,47 @@ describe("FunnelChat ([Funil 05], [Funil 06], [Funil 20], [Funil 21])", () => {
         jobMatch: null,
       },
       updatedAt: new Date().toISOString(),
-    });
+    };
+
+    vi.spyOn(apiClient, "getFunnelSession").mockResolvedValue(baseSession);
+    const pixSpy = vi
+      .spyOn(apiClient, "createFunnelPixCheckout")
+      .mockResolvedValue({
+        pix: {
+          paymentId: "mp-123",
+          amountBrl: 9.9,
+          qrCode: "00020126580014BR.GOV.BCB.PIX",
+          qrCodeBase64: "iVBORw0KGgo=",
+          expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+        },
+        session: {
+          ...baseSession,
+          status: "aguardando_pix",
+          pixPayment: {
+            paymentId: "mp-123",
+            amountBrl: 9.9,
+            qrCode: "00020126580014BR.GOV.BCB.PIX",
+            qrCodeBase64: "iVBORw0KGgo=",
+            expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+          },
+        },
+      });
 
     await act(async () => {
       root!.render(<FunnelChat />);
     });
 
     expect(container!.textContent).toContain("79");
-    expect(container!.textContent).toContain("8 anos de experiência.");
-    expect(container!.textContent).toContain("R$ 9,90");
+    const ctaBtn = [...container!.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes("Desbloquear via Pix por R$ 9,90")
+    );
+    expect(ctaBtn).toBeTruthy();
+
+    await act(async () => {
+      ctaBtn!.click();
+    });
+
+    expect(pixSpy).toHaveBeenCalledTimes(1);
+    expect(container!.textContent).toContain("Copiar código Pix");
   });
 });

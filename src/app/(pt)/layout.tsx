@@ -3,6 +3,7 @@ import RootHeader from "@/components/layout/RootHeader";
 import IndicatorsTickerBar from "@/components/layout/IndicatorsTickerBar";
 import Footer from "@/components/layout/Footer";
 import FloatingAction from "@/components/common/FloatingAction";
+import FunnelFloatingWidget from "@/components/funnel/FunnelFloatingWidget";
 import ToastNotification from "@/components/ui/ToastNotification";
 import { EditorialSectionProvider } from "@/components/layout/EditorialSectionContext";
 import { defaultMetadata } from "../AppRootLayout";
@@ -27,6 +28,7 @@ export default function PortugueseRootLayout({
         </main>
         <Footer />
         <FloatingAction mode="top" />
+        <FunnelFloatingWidget />
         <ToastNotification />
       </div>
     </EditorialSectionProvider>
