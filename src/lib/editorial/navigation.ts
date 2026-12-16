@@ -1,5 +1,6 @@
 import { EDITORIAL_TOOLS } from "./tools";
 import { EDITORIAL_SECTIONS, getEditorialSectionPath } from "./taxonomy";
+import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 
 export interface NavItem {
   label: string;
@@ -8,6 +9,16 @@ export interface NavItem {
   description?: string;
   subItems?: readonly NavItem[];
 }
+
+const FUNNEL_NAV_ITEMS: readonly NavItem[] = isFunnelEnabled()
+  ? [
+      {
+        label: "Analisar Currículo",
+        href: "/analise",
+        description: "Diagnóstico ATS gratuito com opção de revisão humana",
+      },
+    ]
+  : [];
 
 export const HEADER_CLUSTER_LINKS: readonly NavItem[] = EDITORIAL_SECTIONS.map((section) => ({
   label: section.label,
@@ -33,6 +44,7 @@ export const MAIN_NAV_LINKS: readonly NavItem[] = [
     label: "Ferramentas",
     href: "/ferramentas",
     subItems: [
+      ...FUNNEL_NAV_ITEMS,
       ...EDITORIAL_TOOLS.map((tool) => ({
         label: tool.name,
         href: `/ferramentas/${tool.slug}`,
@@ -84,6 +96,7 @@ export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
   { label: "Indicadores", href: "/indicadores" },
   ...EDITORIAL_SECTIONS.map((section) => ({ label: section.label, href: getEditorialSectionPath(section.slug) })),
   { label: "Guias & Artigos", href: "/#feed-artigos" },
+  ...FUNNEL_NAV_ITEMS,
   { label: "Ferramentas Gratuitas", href: "/ferramentas" },
   { label: "Podcasts", href: "/podcasts" },
   { label: "Vídeos", href: "/videos" },

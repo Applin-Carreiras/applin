@@ -1,5 +1,66 @@
 import { getFunnelApiBaseUrl, isFunnelEnabled } from "./featureFlag";
 
+export const FUNNEL_PRIVACY_POLICY_VERSION = "2026-12-16";
+
+export type FunnelStatus =
+  | "iniciado"
+  | "email_capturado"
+  | "cv_recebido"
+  | "analisado"
+  | "aguardando_pix"
+  | "pago"
+  | "em_revisao"
+  | "entregue";
+
+export type AnalysisStage =
+  | "idle"
+  | "queued"
+  | "reading_cv"
+  | "comparing_job"
+  | "writing_analysis"
+  | "completed"
+  | "failed";
+
+export interface TargetJobInput {
+  mode: "description" | "role" | "skip";
+  role?: string;
+  description?: string;
+}
+
+export interface PublicAnalysisPreview {
+  score: number;
+  summaryFeedback: string;
+  strengths: string[];
+  painPoints: string[];
+  jobMatch?: {
+    adherenceScore: number;
+    matchedRequirements: string[];
+    gaps: string[];
+  } | null;
+}
+
+export interface FunnelSessionDto {
+  funnelId: string;
+  status: FunnelStatus;
+  nome: string | null;
+  area: string | null;
+  cidade: string | null;
+  email: string | null;
+  consentimento: {
+    analysisAccepted: boolean;
+    analysisAcceptedAt?: string;
+    analysisPolicyVersion?: string;
+    marketingOptIn: boolean;
+    marketingOptInAt?: string;
+  };
+  resumeFilename: string | null;
+  targetJob: TargetJobInput | null;
+  analysisStage: AnalysisStage;
+  analysisError: string | null;
+  analysisPreview: PublicAnalysisPreview | null;
+  updatedAt: string;
+}
+
 export interface FunnelHealthResponse {
   status: "ok";
   service: "applin-api";
@@ -98,4 +159,110 @@ export function getFunnelHealth(
     signal,
     bypassFeatureFlag: true,
   });
+}
+
+export async function getFunnelSession(
+  signal?: AbortSignal
+): Promise<FunnelSessionDto | null> {
+  const res = await funnelRequest<{ session: FunnelSessionDto | null }>(
+    "/session",
+    { method: "GET", signal }
+  );
+  return res.session;
+}
+
+export async function startFunnelSession(input: {
+  nome: string;
+  area: string;
+  cidade: string;
+  turnstileToken?: string;
+  utms?: {
+    utmSource?: string;
+    utmMedium?: string;
+    utmCampaign?: string;
+    utmContent?: string;
+    utmTerm?: string;
+  };
+}): Promise<FunnelSessionDto> {
+  const res = await funnelRequest<{ session: FunnelSessionDto }>("/session", {
+    method: "POST",
+    body: input,
+  });
+  return res.session;
+}
+
+export async function captureFunnelEmail(input: {
+  email: string;
+  analysisAccepted: true;
+  analysisPolicyVersion?: string;
+  marketingOptIn: boolean;
+}): Promise<FunnelSessionDto> {
+  const res = await funnelRequest<{ session: FunnelSessionDto }>(
+    "/session/email",
+    {
+      method: "PATCH",
+      body: {
+        ...input,
+        analysisPolicyVersion:
+          input.analysisPolicyVersion ?? FUNNEL_PRIVACY_POLICY_VERSION,
+      },
+    }
+  );
+  return res.session;
+}
+
+export interface PresignedUploadResponse {
+  url: string;
+  key: string;
+  contentType: string;
+  expiresInSeconds: number;
+}
+
+export function requestResumeUploadUrl(input: {
+  extension: "pdf" | "docx";
+  contentLength: number;
+}): Promise<PresignedUploadResponse> {
+  return funnelRequest<PresignedUploadResponse>("/upload-url", {
+    method: "POST",
+    body: input,
+  });
+}
+
+export async function uploadResumeToPresignedUrl(
+  presigned: PresignedUploadResponse,
+  file: File
+): Promise<void> {
+  const res = await fetch(presigned.url, {
+    method: "PUT",
+    headers: {
+      "Content-Type": presigned.contentType,
+    },
+    body: file,
+  });
+  if (!res.ok) {
+    throw new FunnelApiError(
+      res.status,
+      "S3_UPLOAD_FAILED",
+      "Não foi possível enviar o arquivo do currículo. Tente novamente."
+    );
+  }
+}
+
+export async function submitResumeForAnalysis(input: {
+  resumeFileKey: string;
+  resumeFilename: string;
+  resumeText: string;
+  targetJob?: TargetJobInput;
+}): Promise<FunnelSessionDto> {
+  const res = await funnelRequest<{ session: FunnelSessionDto }>("/submit-cv", {
+    method: "POST",
+    body: input,
+  });
+  return res.session;
+}
+
+export async function recordScannedPdfEvent(): Promise<void> {
+  await funnelRequest<{ recorded: boolean }>("/events/scanned-pdf", {
+    method: "POST",
+  }).catch(() => {});
 }
