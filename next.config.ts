@@ -63,6 +63,21 @@ const nextConfig: NextConfig = {
       { source: "/servicos/:path*", destination: "/", permanent: true },
     ];
   },
+  async rewrites() {
+    if (process.env.NODE_ENV !== "development") {
+      return [];
+    }
+    const target = (
+      process.env.FUNNEL_DEV_PROXY_TARGET?.trim() ||
+      "https://funil-staging.applin.com.br"
+    ).replace(/\/+$/, "");
+    return [
+      {
+        source: "/api/funil/:path*",
+        destination: `${target}/api/funil/:path*`,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
