@@ -350,7 +350,7 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
 
     // HeroAnswer visível no topo com measure confortável e alinhamento unificado
     expect(html).toContain("Resposta rápida utilitária no topo.");
-    expect(html).toContain("max-w-[720px]");
+    expect(html).toContain("max-w-3xl");
     expect(html).toContain("max-w-none");
 
     // KeyTakeaways como details/summary colapsável (Benchmark G1)
@@ -365,7 +365,7 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     // TOC lateral sticky no desktop (lg+) inicia apenas na linha do corpo (row-start-2), mantendo topo limpo
     expect(html).toContain('aria-label="Sumário lateral do artigo"');
     expect(html).toContain('aria-label="Sumário do artigo"');
-    expect(html).toContain("lg:grid-cols-[220px_minmax(0,720px)]");
+    expect(html).toContain("lg:grid-cols-[220px_minmax(0,768px)]");
     expect(html).toContain("hidden lg:block lg:col-start-1");
     expect(html).toContain("sticky top-28");
     expect(html).toContain('class="w-full lg:hidden"');
@@ -554,8 +554,8 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
 
         expect(hero).not.toBeNull();
         expect(hero.className).toContain("mx-auto");
-        expect(hero.className).toContain("max-w-[720px]");
-        expect(bodyZone.className).toContain("xl:grid-cols-[minmax(0,1fr)_minmax(0,720px)_minmax(0,1fr)]");
+        expect(hero.className).toContain("max-w-3xl");
+        expect(bodyZone.className).toContain("xl:grid-cols-[minmax(0,1fr)_minmax(0,768px)_minmax(0,1fr)]");
         expect(bodyZone.className).not.toContain("items-start");
         expect(page.innerHTML).not.toContain("z-[60] h-[2px]");
         expect(hero.querySelector("h1")?.textContent).toBe(post.title);

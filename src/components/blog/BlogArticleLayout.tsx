@@ -216,29 +216,29 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   );
 
   return (
-    <div className="relative mx-auto w-full max-w-[1440px] px-2 sm:px-4 lg:px-6 my-4 md:my-8">
-      <article className="blog-layout w-full min-w-0 bg-background pb-10 pt-4 md:pb-16 md:pt-8">
+    <div className="relative mx-auto w-full max-w-[1440px] px-2 sm:px-4 lg:px-6 mt-1.5 mb-6 md:mt-2.5 md:mb-10">
+      <article className="blog-layout w-full min-w-0 bg-background pb-10 pt-2 md:pb-16 md:pt-3">
         <EditorialSectionSync section={resolvedSection} />
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
 
-        {/* FAIXA 1: TOPO HERO CENTRALIZADO (Estilo InfoMoney — alinhado pixel a pixel com a coluna central de 720px) */}
+        {/* FAIXA 1: TOPO HERO CENTRALIZADO (Alinhado pixel a pixel com a coluna central de 768px) */}
         <div
           data-article-hero="true"
-          className="mx-auto w-full max-w-[720px] px-4 sm:px-6 md:px-8"
+          className="mx-auto w-full max-w-3xl px-4 sm:px-6"
         >
           <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
-          {/* ARTICLE HEADER (Hierarquia clara: Título -> Lide -> Byline + Ações na mesma linha) */}
-          <header className="mt-2.5 sm:mt-4 space-y-3 sm:space-y-4 border-b border-zinc-200 dark:border-zinc-800 pb-4 sm:pb-5">
-            <h1 className="font-heading text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl md:text-[42px] leading-[1.14] text-balance">
+          {/* ARTICLE HEADER (Hierarquia compacta acima da dobra: Título -> Lide -> Byline + Ações) */}
+          <header className="mt-2 space-y-2.5 sm:space-y-3 border-b border-zinc-200 dark:border-zinc-800 pb-3 sm:pb-4">
+            <h1 className="font-heading text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-[34px] md:text-[38px] leading-[1.13] text-balance">
               {post.title}
             </h1>
 
-            <p className="hero-answer w-full text-[15px] sm:text-lg leading-[1.55] sm:leading-[1.65] text-zinc-700 dark:text-zinc-300 font-normal">
+            <p className="hero-answer w-full text-[15px] sm:text-[17px] leading-[1.52] sm:leading-[1.58] text-zinc-700 dark:text-zinc-300 font-normal">
               {renderInlineContent(post.heroAnswer, undefined, livePosts)}
             </p>
 
-            <div className="flex flex-col gap-3 border-t border-zinc-200/80 dark:border-zinc-800/80 pt-3">
+            <div className="flex flex-col gap-2.5 border-t border-zinc-200/80 dark:border-zinc-800/80 pt-2.5">
               <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between md:gap-4">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
                   <Link
@@ -284,8 +284,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             </div>
           </header>
 
-          {/* Cover Image: Featured prominently below header (mobile max-h 210px) */}
-          <div className="mt-5 sm:mt-6">
+          {/* Cover Image: Encaixe completo na primeira dobra */}
+          <div className="mt-3.5 sm:mt-4">
             <BlogArticleCover
               media={post.media}
               title={post.title}
@@ -295,13 +295,13 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           </div>
         </div>
 
-        {/* FAIXA 2: ZONA DE LEITURA SIMÉTRICA (Coluna central 720px sempre alinhada ao Hero, com ou sem Sumário; items-stretch preserva position: sticky) */}
+        {/* FAIXA 2: ZONA DE LEITURA SIMÉTRICA (Coluna central 768px sempre alinhada ao Hero, com ou sem Sumário; items-stretch preserva position: sticky) */}
         <div
           data-article-body-zone="true"
-          className={`mt-6 sm:mt-8 w-full ${
+          className={`mt-5 sm:mt-6 w-full ${
             hasDesktopToc
-              ? "mx-auto max-w-[720px] lg:max-w-[964px] xl:max-w-none lg:grid lg:grid-cols-[220px_minmax(0,720px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,720px)_minmax(0,1fr)] lg:gap-x-6 xl:gap-x-8"
-              : "mx-auto max-w-[720px] xl:max-w-none xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,720px)_minmax(0,1fr)] xl:gap-x-8"
+              ? "mx-auto max-w-3xl lg:max-w-[1012px] xl:max-w-none lg:grid lg:grid-cols-[220px_minmax(0,768px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,768px)_minmax(0,1fr)] lg:gap-x-6 xl:gap-x-8"
+              : "mx-auto max-w-3xl xl:max-w-none xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,768px)_minmax(0,1fr)] xl:gap-x-8"
           }`}
         >
           {/* Desktop Sticky Table of Contents: coluna 1 alinhada à direita em xl: */}
@@ -316,8 +316,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
             </aside>
           )}
 
-          {/* CORPO DO ARTIGO E SEÇÕES FINAIS (sempre na coluna central 720px) */}
-          <div className={`w-full min-w-0 flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"} px-4 sm:px-6 md:px-8 ${hasDesktopToc ? "lg:col-start-2" : "xl:col-start-2"}`}>
+          {/* CORPO DO ARTIGO E SEÇÕES FINAIS (sempre na coluna central 768px) */}
+          <div className={`w-full min-w-0 flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"} px-4 sm:px-6 ${hasDesktopToc ? "lg:col-start-2" : "xl:col-start-2"}`}>
               {/* Integrated Table of Contents: Collapsible accordion right below cover image (mobile/tablet < lg; oculto em notícias) */}
               {!isNews && tocItems && tocItems.length > 0 && (
                 <div className="w-full lg:hidden">
