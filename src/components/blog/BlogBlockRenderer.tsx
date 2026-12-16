@@ -227,6 +227,8 @@ export interface BlogBlockRendererProps {
   article?: Pick<BlogPost, "slug" | "title" | "heroAnswer" | "keyTakeaways" | "faq">;
   videoSlot?: ReactNode;
   adSlot?: ReactNode;
+  /** Factory para injeção escalonada de múltiplos blocos AdSenseInArticle (1 a 4 slots conforme extensão do artigo). */
+  renderAdSlot?: (slotIndex: number) => ReactNode;
   contextualProfissaoSlot?: ReactNode;
   contextualArticleSlot?: ReactNode;
   contextualToolSlot?: ReactNode;
@@ -280,6 +282,92 @@ export function findVideoInsertionIndex(blocks: EditorialBlock[]): number {
 
 const AD_INSERTION_TARGET_RATIO = 0.35;
 const MIN_BLOCKS_BEFORE_IN_ARTICLE_AD = 3;
+const MIN_BLOCKS_BETWEEN_IN_ARTICLE_ADS = 4;
+
+function isAdjacentToCopyableBlock(blocks: readonly EditorialBlock[], index: number): boolean {
+  return isCopyableModelBlock(blocks[index]) || isCopyableModelBlock(blocks[index - 1]);
+}
+
+/**
+ * Calcula múltiplos pontos seguros para injeção de anúncios In-Article conforme
+ * o comprimento do conteúdo (1 a 4 slots), mantendo densidade mobile < 30%,
+ * espaçamento mínimo entre anúncios e distância segura de blocos copiáveis.
+ */
+export function findAdInsertionIndices(
+  blocks: EditorialBlock[],
+  options?: { avoidIndices?: readonly number[]; maxAds?: number },
+): number[] {
+  if (!blocks || blocks.length < 6) return [];
+
+  const total = blocks.length;
+  let targetRatios: readonly number[];
+  if (total < 12) {
+    targetRatios = [0.35];
+  } else if (total < 18) {
+    targetRatios = [0.25, 0.68];
+  } else if (total < 26) {
+    targetRatios = [0.20, 0.50, 0.78];
+  } else {
+    targetRatios = [0.18, 0.40, 0.63, 0.84];
+  }
+
+  const maxAds = options?.maxAds ?? targetRatios.length;
+  const avoidSet = new Set((options?.avoidIndices ?? []).filter((idx) => idx >= 0));
+  const selected: number[] = [];
+
+  const isValidCandidate = (candidate: number): boolean => {
+    if (candidate < MIN_BLOCKS_BEFORE_IN_ARTICLE_AD || candidate >= total) return false;
+    if (avoidSet.has(candidate)) return false;
+    if (isAdjacentToCopyableBlock(blocks, candidate)) return false;
+    return selected.every((prev) => Math.abs(candidate - prev) >= MIN_BLOCKS_BETWEEN_IN_ARTICLE_ADS);
+  };
+
+  for (const ratio of targetRatios) {
+    if (selected.length >= maxAds) break;
+    const ideal = Math.max(MIN_BLOCKS_BEFORE_IN_ARTICLE_AD, Math.floor(total * ratio));
+
+    // 1. Preferência por um H2 próximo ao ponto ideal (janela ±3 blocos)
+    let chosen = -1;
+    for (let offset = 0; offset <= 3; offset++) {
+      const forward = ideal + offset;
+      if (forward < total && blocks[forward]?.type === "heading" && blocks[forward]?.level === 2 && isValidCandidate(forward)) {
+        chosen = forward;
+        break;
+      }
+      if (offset > 0) {
+        const backward = ideal - offset;
+        if (backward >= MIN_BLOCKS_BEFORE_IN_ARTICLE_AD && blocks[backward]?.type === "heading" && blocks[backward]?.level === 2 && isValidCandidate(backward)) {
+          chosen = backward;
+          break;
+        }
+      }
+    }
+
+    // 2. Fallback: bloco seguro mais próximo ao ponto ideal (janela ±3 blocos)
+    if (chosen === -1) {
+      for (let offset = 0; offset <= 3; offset++) {
+        const forward = ideal + offset;
+        if (isValidCandidate(forward)) {
+          chosen = forward;
+          break;
+        }
+        if (offset > 0) {
+          const backward = ideal - offset;
+          if (isValidCandidate(backward)) {
+            chosen = backward;
+            break;
+          }
+        }
+      }
+    }
+
+    if (chosen !== -1) {
+      selected.push(chosen);
+    }
+  }
+
+  return selected.sort((a, b) => a - b);
+}
 
 /**
  * Prioriza o primeiro H2 a partir de 35% do artigo (com mínimo de 3 blocos de leitura
@@ -787,15 +875,30 @@ export default function BlogBlockRenderer({
   article,
   videoSlot,
   adSlot,
+  renderAdSlot,
   contextualProfissaoSlot,
   contextualArticleSlot,
   contextualToolSlot,
 }: BlogBlockRendererProps) {
   const videoIndex = videoSlot ? avoidTableSourceNoteIndex(blocks, findVideoInsertionIndex(blocks)) : -1;
-  const adIndex = adSlot ? avoidTableSourceNoteIndex(blocks, findAdInsertionIndex(blocks, { avoidIndex: videoIndex })) : -1;
   const contextualProfissaoIndex = contextualProfissaoSlot ? avoidTableSourceNoteIndex(blocks, findNthH2InsertionIndex(blocks, 1)) : -1;
   const contextualArticleIndex = contextualArticleSlot ? avoidTableSourceNoteIndex(blocks, findNthH2InsertionIndex(blocks, 2)) : -1;
   const contextualToolIndex = contextualToolSlot ? avoidTableSourceNoteIndex(blocks, findNthH2InsertionIndex(blocks, 4)) : -1;
+  const adIndices: number[] = renderAdSlot
+    ? Array.from(
+        new Set(
+          findAdInsertionIndices(blocks, {
+            avoidIndices: [videoIndex, contextualProfissaoIndex, contextualArticleIndex, contextualToolIndex],
+          }).map((idx) => avoidTableSourceNoteIndex(blocks, idx)),
+        ),
+      )
+    : adSlot
+      ? (() => {
+          const single = avoidTableSourceNoteIndex(blocks, findAdInsertionIndex(blocks, { avoidIndex: videoIndex }));
+          return single >= 0 ? [single] : [];
+        })()
+      : [];
+  const adIndexToSlotNumber = new Map(adIndices.map((blockIdx, slotNumber) => [blockIdx, slotNumber]));
   const { presentations, generatorLocations } = inspectCopyBlocks(blocks, article);
   const generatorByIndex = new Map(Array.from(generatorLocations, ([resource, index]) => [index, COPY_GENERATORS[resource]]));
 
@@ -869,7 +972,12 @@ export default function BlogBlockRenderer({
             : renderEditorialBlock(block, idx, posts, resolvedPresentation);
         const generator = generatorByIndex.get(idx);
         const isVideo = idx === videoIndex && videoSlot;
-        const isAd = idx === adIndex && adSlot;
+        const adSlotNumber = adIndexToSlotNumber.get(idx);
+        const resolvedAdElement =
+          adSlotNumber !== undefined
+            ? (renderAdSlot ? renderAdSlot(adSlotNumber) : adSlot)
+            : null;
+        const isAd = Boolean(resolvedAdElement);
         const isContextualProfissao = idx === contextualProfissaoIndex && contextualProfissaoSlot;
         const isContextualArticle = idx === contextualArticleIndex && contextualArticleSlot;
         const isContextualTool = idx === contextualToolIndex && contextualToolSlot;
@@ -883,8 +991,8 @@ export default function BlogBlockRenderer({
                 </div>
               )}
               {isAd && (
-                <div key="injected-in-article-ad" className="my-10 not-prose">
-                  {adSlot}
+                <div key={`injected-in-article-ad-${adSlotNumber}`} className="my-10 not-prose">
+                  {resolvedAdElement}
                 </div>
               )}
               {isContextualProfissao && (

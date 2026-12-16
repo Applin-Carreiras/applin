@@ -4,6 +4,7 @@ import BlogBlockRenderer, {
   renderInlineContent,
   findVideoInsertionIndex,
   findAdInsertionIndex,
+  findAdInsertionIndices,
   extractTrailingCoverCreditNote,
   sanitizeTableSourceNote,
 } from "./BlogBlockRenderer";
@@ -488,6 +489,59 @@ describe("BlogBlockRenderer", () => {
 
     expect(html).toContain("Dica prática");
     expect(html).toContain("Teste seu currículo no Bloco de Notas antes de enviar.");
+  });
+
+  it("scales findAdInsertionIndices from 0 to 4 slots while keeping minimum spacing and avoiding copyable blocks", () => {
+    const makeArticle = (length: number): EditorialBlock[] =>
+      Array.from({ length }, (_, idx) =>
+        idx % 4 === 0
+          ? { type: "heading" as const, level: 2 as const, text: `Seção ${idx}`, id: `sec-${idx}` }
+          : { type: "paragraph" as const, content: `Parágrafo ${idx}` },
+      );
+
+    expect(findAdInsertionIndices(makeArticle(5))).toEqual([]);
+    expect(findAdInsertionIndices(makeArticle(10))).toHaveLength(1);
+    expect(findAdInsertionIndices(makeArticle(16))).toHaveLength(2);
+    expect(findAdInsertionIndices(makeArticle(22))).toHaveLength(3);
+
+    const longIndices = findAdInsertionIndices(makeArticle(30));
+    expect(longIndices).toHaveLength(4);
+    for (let i = 1; i < longIndices.length; i++) {
+      expect(longIndices[i]! - longIndices[i - 1]!).toBeGreaterThanOrEqual(4);
+    }
+
+    // Garante que nunca injeta adjacente a blocos copiáveis (example_box / whatsapp_message)
+    const withCopyable = makeArticle(20);
+    withCopyable[4] = { type: "whatsapp_message", title: "Modelo", messageText: "Olá!" };
+    withCopyable[10] = { type: "example_box", title: "Exemplo", paragraphs: ["Texto"] };
+    const safeIndices = findAdInsertionIndices(withCopyable);
+    expect(safeIndices.length).toBeGreaterThanOrEqual(2);
+    for (const idx of safeIndices) {
+      expect(withCopyable[idx]?.type).not.toBe("whatsapp_message");
+      expect(withCopyable[idx]?.type).not.toBe("example_box");
+      expect(withCopyable[idx - 1]?.type).not.toBe("whatsapp_message");
+      expect(withCopyable[idx - 1]?.type).not.toBe("example_box");
+    }
+  });
+
+  it("renders multiple independent in-article ad slots when renderAdSlot is provided", () => {
+    const blocks: EditorialBlock[] = Array.from({ length: 28 }, (_, idx) =>
+      idx % 4 === 0
+        ? { type: "heading" as const, level: 2 as const, text: `Seção ${idx}`, id: `sec-${idx}` }
+        : { type: "paragraph" as const, content: `Conteúdo ${idx}` },
+    );
+
+    const html = renderToStaticMarkup(
+      <BlogBlockRenderer
+        blocks={blocks}
+        renderAdSlot={(slotIdx) => <div data-ad-slot={slotIdx}>Ad {slotIdx}</div>}
+      />,
+    );
+
+    expect(html).toContain('data-ad-slot="0"');
+    expect(html).toContain('data-ad-slot="1"');
+    expect(html).toContain('data-ad-slot="2"');
+    expect(html).toContain('data-ad-slot="3"');
   });
 
   it("renders standalone >> Leia também paragraphs as clean inline callouts with crimson accent", () => {

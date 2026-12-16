@@ -14,7 +14,7 @@ vi.mock("next/navigation", () => ({
 describe("Home Editorial Applin (Consolidada com Blog)", () => {
   const html = renderToStaticMarkup(<InstitutionalLandingClient />);
 
-  it("renders InfoMoney-style HomeEditorialHero, IndicatorsPanel, Em Alta + Podcast, and ToolsStrip", () => {
+  it("renders InfoMoney-style HomeEditorialHero, IndicatorsPanel, Em Alta (without Podcast sidebar), and ToolsStrip", () => {
     const h1Count = (html.match(/<h1[\s>]/g) || []).length;
     expect(h1Count).toBe(1);
     expect(html).toContain("Tempo real");
@@ -22,14 +22,14 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(html).toContain("Mais Lidos da Semana");
     expect(html).toContain("Painel de indicadores do trabalho e economia");
     expect(html).toContain("Em alta");
-    expect(html).toContain("Podcast Applin Lê");
+    expect(html).not.toContain("Podcast Applin Lê");
     expect(html).toContain("Ferramentas gratuitas do Applin Carreiras");
     expect(html).toContain("Mercado &amp; Trabalho no Brasil");
     expect(html).toContain('href="/noticias"');
     expect(html).toContain('href="/indicadores"');
-    expect(html).toContain('href="/podcasts"');
     expect(html).toContain('href="/ferramentas"');
     expect(html).not.toContain("ESCUTE TAMBÉM");
+    expect((html.match(/aria-label="Publicidade"/g) || []).length).toBe(3);
   });
 
   it("renders MostRecentArticlesSection on home", () => {
@@ -51,7 +51,7 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(filteredHtml).toContain("Artigos em alta e mais lidos");
   });
 
-  it("renders canonical editorial section clusters with hub links, mobile shortcuts, and direct podcast links on home", () => {
+  it("renders canonical editorial section clusters with hub links and mobile shortcuts on home", () => {
     expect(html).toContain('id="feed-artigos"');
     expect(html).toContain('id="clusters-editoriais"');
     expect(html).toContain('id="cluster-oficios-e-curriculo"');
@@ -59,7 +59,7 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(html).toContain('href="/oficios-e-curriculo"');
     expect(html).toContain("Ver tudo em Ofícios &amp; Currículo");
     expect(html).toContain('aria-label="Acesso rápido por tema"');
-    expect(html).toMatch(/href="\/blog\/[^"]+#podcast"/);
+    expect(html).not.toMatch(/href="\/blog\/[^"]+#podcast"/);
   });
 
   it("renders filtered category feed with return button when category param is present", () => {

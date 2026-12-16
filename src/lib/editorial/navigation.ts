@@ -96,9 +96,8 @@ export const EDITORIAL_SUBNAV_LINKS: readonly NavItem[] = [
   { label: "Últimas Notícias", href: "/noticias" },
   { label: "Profissões", href: "/profissoes" },
   ...EDITORIAL_SECTIONS.map((section) => ({ label: section.label, href: getEditorialSectionPath(section.slug) })),
-  { label: "Podcasts", href: "/podcasts" },
+  { label: "Ferramentas", href: "/ferramentas" },
   { label: "Vídeos", href: "/videos" },
-  { label: "Web Stories", href: "/web-stories" },
 ];
 
 export interface BlogNavigationSection {

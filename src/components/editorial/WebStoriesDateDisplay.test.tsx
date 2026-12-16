@@ -118,8 +118,7 @@ describe("Exibição de datas editoriais", () => {
 
     expect(emAltaHtml).toContain('<time dateTime="2026-11-18T12:00:00Z"');
     expect(emAltaHtml).toContain("18/11/2026");
-    expect(emAltaHtml).toContain('<time dateTime="2026-11-25T12:00:00Z"');
-    expect(emAltaHtml).toContain("25/11/2026");
+    expect(emAltaHtml).not.toContain("Podcast Applin Lê");
     expect(spotlightHtml).toContain('<time dateTime="2026-11-18T12:00:00Z"');
     expect(spotlightHtml).toContain("18/11/2026");
   });

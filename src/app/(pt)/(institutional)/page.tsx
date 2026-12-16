@@ -12,11 +12,6 @@ import {
   getFallbackEditorialVideos,
   type EditorialVideoItem,
 } from "@/lib/editorial/videos";
-import {
-  getAllApplinLePodcasts,
-  getLiveApplinLePodcasts,
-  type ApplinLePodcastEpisode,
-} from "@/lib/editorial/applinLePodcasts";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import {
   fetchProfissoesManifest,
@@ -68,7 +63,6 @@ export default async function HomePage() {
   let mostReadSlugs: string[] = [];
   let indicators: readonly WorkerIndicator[] = FALLBACK_INDICATORS;
   let videos: readonly EditorialVideoItem[] = getFallbackEditorialVideos();
-  let podcasts: readonly ApplinLePodcastEpisode[] = getAllApplinLePodcasts();
   let webStories: readonly WebStoryRecord[] = [];
   let profissoesDestaque: readonly ProfissaoDestaque[] = [];
   let totalOcupacoesAtivas: number | undefined;
@@ -78,7 +72,6 @@ export default async function HomePage() {
       mostReadResult,
       indicatorsResult,
       videosResult,
-      podcastsResult,
       webStoriesResult,
       profissoesManifest,
     ] = await Promise.all([
@@ -86,7 +79,6 @@ export default async function HomePage() {
       fetchMostReadSlugs(),
       fetchWorkerIndicators(),
       fetchLiveEditorialVideos(),
-      getLiveApplinLePodcasts(),
       fetchPublishedWebStories(5),
       fetchProfissoesManifest().catch(() => null),
     ]);
@@ -94,7 +86,6 @@ export default async function HomePage() {
     mostReadSlugs = mostReadResult;
     indicators = indicatorsResult;
     videos = videosResult;
-    podcasts = podcastsResult.length > 0 ? podcastsResult : getAllApplinLePodcasts();
     webStories = webStoriesResult;
     if (profissoesManifest?.ocupacoes_destaque?.length) {
       profissoesDestaque = profissoesManifest.ocupacoes_destaque.slice(0, 8);
@@ -116,7 +107,6 @@ export default async function HomePage() {
         mostReadSlugs={mostReadSlugs}
         indicators={indicators}
         videos={videos}
-        podcasts={podcasts}
         webStories={webStories}
         profissoesDestaque={profissoesDestaque}
         totalOcupacoesAtivas={totalOcupacoesAtivas}
