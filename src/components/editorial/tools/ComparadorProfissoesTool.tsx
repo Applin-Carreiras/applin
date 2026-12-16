@@ -27,6 +27,7 @@ import {
   type ProfissoesSearchDatasets,
 } from "@/lib/editorial/profissoes";
 import ToolNextStepsCard from "./ToolNextStepsCard";
+import { useToolCompletionAfterInteraction } from "./useToolCompletionAfterInteraction";
 
 interface ComparadorProfissoesToolProps {
   initialManifest: ProfissoesManifest | null;
@@ -306,19 +307,31 @@ export default function ComparadorProfissoesTool({
     return () => window.clearTimeout(timer);
   }, [loadDatasets]);
 
+  const markComparison = useToolCompletionAfterInteraction(
+    "comparador-profissoes",
+    "compare",
+    !!detailA && !!detailB && detailA.cbo !== detailB.cbo,
+  );
+
   const handleSelectA = useCallback(async (cbo: string) => {
     setLoadingPair(true);
     const data = await fetchProfissaoDetailClient(cbo);
-    if (data) setDetailA(data);
+    if (data) {
+      setDetailA(data);
+      markComparison();
+    }
     setLoadingPair(false);
-  }, []);
+  }, [markComparison]);
 
   const handleSelectB = useCallback(async (cbo: string) => {
     setLoadingPair(true);
     const data = await fetchProfissaoDetailClient(cbo);
-    if (data) setDetailB(data);
+    if (data) {
+      setDetailB(data);
+      markComparison();
+    }
     setLoadingPair(false);
-  }, []);
+  }, [markComparison]);
 
   const handleSelectPreset = useCallback(async (cboA: string, cboB: string) => {
     setLoadingPair(true);
@@ -328,8 +341,9 @@ export default function ComparadorProfissoesTool({
     ]);
     if (a) setDetailA(a);
     if (b) setDetailB(b);
+    if (a && b) markComparison();
     setLoadingPair(false);
-  }, []);
+  }, [markComparison]);
 
   const handleSwap = () => {
     setDetailA(detailB);

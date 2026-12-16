@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { trackToolNextStepClick } from "@/lib/analytics/posthog";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CareerRecommendationItem } from "@/lib/editorial/careerRecommendations";
 import { getToolNextSteps } from "@/lib/editorial/tools";
@@ -116,6 +119,7 @@ export default function ToolNextStepsCard({
 }: ToolNextStepsCardProps) {
   const config = getToolNextSteps(toolSlug);
   if (!config) return null;
+  const { footerLink } = config;
 
   return (
     <aside
@@ -133,6 +137,7 @@ export default function ToolNextStepsCard({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-stretch">
         <Link
           href={config.primary.href}
+          onClick={() => trackToolNextStepClick(toolSlug, config.primary.href, "primary")}
           className="h-full group flex flex-col justify-between min-h-[44px] rounded-xl bg-white text-[#0A2540] p-4 sm:p-5 border border-slate-200 hover:border-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] transition-colors"
         >
           <div>
@@ -154,6 +159,7 @@ export default function ToolNextStepsCard({
 
         <Link
           href={config.secondary.href}
+          onClick={() => trackToolNextStepClick(toolSlug, config.secondary.href, "secondary")}
           className="h-full group flex flex-col justify-between min-h-[44px] rounded-xl bg-white text-[#0A2540] p-4 sm:p-5 border border-slate-200 hover:border-[#0A2540] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] transition-colors"
         >
           <div>
@@ -174,14 +180,15 @@ export default function ToolNextStepsCard({
         </Link>
       </div>
 
-      {config.footerLink && (
+      {footerLink && (
         <p className="mt-4 pt-3.5 border-t border-slate-200/90 text-sm text-slate-700 leading-relaxed">
-          {config.footerLink.prefix}{" "}
+          {footerLink.prefix}{" "}
           <Link
-            href={config.footerLink.href}
+            href={footerLink.href}
+            onClick={() => trackToolNextStepClick(toolSlug, footerLink.href, "footer")}
             className="font-semibold text-[#0A2540] underline decoration-[#BA2221]/60 underline-offset-4 hover:text-[#BA2221] transition-colors"
           >
-            {config.footerLink.label}
+            {footerLink.label}
           </Link>
         </p>
       )}

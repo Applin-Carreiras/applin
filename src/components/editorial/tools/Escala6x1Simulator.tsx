@@ -18,6 +18,7 @@ import {
   type DivisorJornadaClt,
 } from "@/lib/editorial/escala6x1";
 import ToolNextStepsCard from "./ToolNextStepsCard";
+import { useToolCompletionAfterInteraction } from "./useToolCompletionAfterInteraction";
 import ToolSharePrompt from "./ToolSharePrompt";
 
 function formatBRL(valor: number): string {
@@ -87,6 +88,12 @@ export default function Escala6x1Simulator() {
     ],
   );
 
+  const markSimulationInteraction = useToolCompletionAfterInteraction(
+    "simulador-escala-6x1",
+    "simulate",
+    salarioBruto > 0,
+  );
+
   const handleSalarioChange = (raw: string) => {
     const parsed = parseMaskedDigits(raw);
     setSalarioBruto(parsed);
@@ -94,6 +101,7 @@ export default function Escala6x1Simulator() {
   };
 
   const handleChipSalario = (valor: number) => {
+    markSimulationInteraction();
     setSalarioBruto(valor);
     setSalarioInput(formatInputMask(valor));
   };
@@ -149,7 +157,7 @@ export default function Escala6x1Simulator() {
   const sinalGanho = resultado.ganhoPercentual >= 0 ? "+" : "";
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-7" onChangeCapture={markSimulationInteraction}>
       {/* Cabeçalho interno */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-100">
         <div className="flex items-center gap-3">

@@ -19,6 +19,7 @@ import {
   type AtividadeMei,
 } from "@/lib/editorial/cltVsMei";
 import ToolNextStepsCard from "./ToolNextStepsCard";
+import { useToolCompletionAfterInteraction } from "./useToolCompletionAfterInteraction";
 import ToolSharePrompt from "./ToolSharePrompt";
 
 function formatBRL(valor: number): string {
@@ -92,6 +93,12 @@ export default function CltVsMeiSimulator() {
     ],
   );
 
+  const markSimulationInteraction = useToolCompletionAfterInteraction(
+    "simulador-clt-x-mei",
+    "simulate",
+    salarioClt > 0 && propostaMeiEfetiva > 0,
+  );
+
   const handleSalarioCltChange = (raw: string) => {
     const parsed = parseMaskedDigits(raw);
     setSalarioClt(parsed);
@@ -103,6 +110,7 @@ export default function CltVsMeiSimulator() {
   };
 
   const handleChipClt = (valor: number) => {
+    markSimulationInteraction();
     setSalarioClt(valor);
     setSalarioCltInput(formatInputMask(valor));
     if (mesmoValorMei) {
@@ -172,7 +180,7 @@ export default function CltVsMeiSimulator() {
   const semValores = salarioClt <= 0 && propostaMeiEfetiva <= 0;
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-7" onChangeCapture={markSimulationInteraction}>
       {/* Cabeçalho interno */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-100">
         <div className="flex items-center gap-3">

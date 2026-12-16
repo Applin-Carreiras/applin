@@ -498,7 +498,7 @@ export const TOOL_NEXT_STEPS: Readonly<Record<string, ToolNextStepsConfig>> = {
     primary: {
       label: "Conferir regras, prazos e consulta oficial do Abono Salarial",
       description: "Veja como checar seus dados no app Carteira de Trabalho Digital e evitar erros no eSocial.",
-      href: "/blog/abono-salarial-pis-pasep-2026-prazo-saque-dezembro",
+      href: "/blog/calendario-pis-pasep-2027-datas-valor-regras",
       badge: "Guia 2027",
     },
     secondary: {

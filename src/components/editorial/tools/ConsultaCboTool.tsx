@@ -27,6 +27,7 @@ import {
   type ProfissoesSearchDatasets,
 } from "@/lib/editorial/profissoes";
 import ToolNextStepsCard from "./ToolNextStepsCard";
+import { trackToolCompleted } from "@/lib/analytics/posthog";
 
 interface ConsultaCboToolProps {
   initialManifest: ProfissoesManifest | null;
@@ -140,6 +141,7 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
   const handleCopyCbo = async (cboFormatado: string) => {
     try {
       await navigator.clipboard.writeText(cboFormatado);
+      trackToolCompleted("consulta-cbo", "copy_code");
     } catch {
       // Fallback silencioso
     }
