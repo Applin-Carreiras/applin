@@ -99,3 +99,64 @@ export function resolveWikidataEntity(tag: string): WikidataEntityRef | undefine
 
   return WIKIDATA_TOPIC_TAXONOMY[slug];
 }
+
+export interface ToolWikidataThing {
+  readonly "@type": "Thing";
+  readonly name: string;
+  readonly sameAs: string;
+}
+
+/**
+ * Mapeamento canônico de ferramentas (/ferramentas/[slug]) para entidades do Wikidata.
+ */
+export const TOOL_WIKIDATA_ABOUT: Readonly<Record<string, readonly ToolWikidataThing[]>> = {
+  "calculadora-rescisao-clt": [
+    { "@type": "Thing", name: "Consolidação das Leis do Trabalho", sameAs: "https://www.wikidata.org/wiki/Q4886861" },
+    { "@type": "Thing", name: "Direito do trabalho", sameAs: "https://www.wikidata.org/wiki/Q29485" },
+  ],
+  "calculadora-salario-liquido-clt": [
+    { "@type": "Thing", name: "Consolidação das Leis do Trabalho", sameAs: "https://www.wikidata.org/wiki/Q4886861" },
+    { "@type": "Thing", name: "Direito do trabalho", sameAs: "https://www.wikidata.org/wiki/Q29485" },
+  ],
+  "gerador-mensagem-whatsapp": [
+    { "@type": "Thing", name: "WhatsApp", sameAs: "https://www.wikidata.org/wiki/Q28913988" },
+    { "@type": "Thing", name: "Emprego", sameAs: "https://www.wikidata.org/wiki/Q650462" },
+  ],
+  "gerador-objetivo-curriculo": [
+    { "@type": "Thing", name: "Curriculum vitae", sameAs: "https://www.wikidata.org/wiki/Q186649" },
+    { "@type": "Thing", name: "Applicant Tracking System", sameAs: "https://www.wikidata.org/wiki/Q738983" },
+  ],
+  "gerador-curriculo-ats": [
+    { "@type": "Thing", name: "Curriculum vitae", sameAs: "https://www.wikidata.org/wiki/Q186649" },
+    { "@type": "Thing", name: "Applicant Tracking System", sameAs: "https://www.wikidata.org/wiki/Q738983" },
+  ],
+  "calculadora-seguro-desemprego": [
+    { "@type": "Thing", name: "Seguro-desemprego", sameAs: "https://www.wikidata.org/wiki/Q190024" },
+    { "@type": "Thing", name: "Consolidação das Leis do Trabalho", sameAs: "https://www.wikidata.org/wiki/Q4886861" },
+  ],
+  "consulta-cbo": [
+    { "@type": "Thing", name: "Ministério do Trabalho e Emprego", sameAs: "https://www.wikidata.org/wiki/Q10330366" },
+    { "@type": "Thing", name: "Carreira profissional", sameAs: "https://www.wikidata.org/wiki/Q28640" },
+    { "@type": "Thing", name: "Mercado de trabalho e emprego", sameAs: "https://www.wikidata.org/wiki/Q650462" },
+  ],
+  "comparador-profissoes": [
+    { "@type": "Thing", name: "Ministério do Trabalho e Emprego", sameAs: "https://www.wikidata.org/wiki/Q10330366" },
+    { "@type": "Thing", name: "Carreira profissional", sameAs: "https://www.wikidata.org/wiki/Q28640" },
+    { "@type": "Thing", name: "Mercado de trabalho e emprego", sameAs: "https://www.wikidata.org/wiki/Q650462" },
+  ],
+  "calculadora-pis-pasep": [
+    { "@type": "Thing", name: "PIS/PASEP", sameAs: "https://www.wikidata.org/wiki/Q10343381" },
+    { "@type": "Thing", name: "Salário mínimo", sameAs: "https://www.wikidata.org/wiki/Q186228" },
+    { "@type": "Thing", name: "Ministério do Trabalho e Emprego", sameAs: "https://www.wikidata.org/wiki/Q10330366" },
+  ],
+  "simulador-clt-x-mei": [
+    { "@type": "Thing", name: "Consolidação das Leis do Trabalho", sameAs: "https://www.wikidata.org/wiki/Q4886861" },
+    { "@type": "Thing", name: "Microempreendedor Individual", sameAs: "https://www.wikidata.org/wiki/Q20059522" },
+    { "@type": "Thing", name: "Trabalho autônomo", sameAs: "https://www.wikidata.org/wiki/Q611606" },
+  ],
+  "simulador-escala-6x1": [
+    { "@type": "Thing", name: "Consolidação das Leis do Trabalho", sameAs: "https://www.wikidata.org/wiki/Q4886861" },
+    { "@type": "Thing", name: "Direito do trabalho", sameAs: "https://www.wikidata.org/wiki/Q29485" },
+    { "@type": "Thing", name: "Salário mínimo", sameAs: "https://www.wikidata.org/wiki/Q186228" },
+  ],
+};

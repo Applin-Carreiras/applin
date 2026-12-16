@@ -14,6 +14,9 @@ import ObjetivoCurriculoGenerator from "@/components/editorial/tools/ObjetivoCur
 import CurriculoAtsGenerator from "@/components/editorial/tools/curriculo-ats/CurriculoAtsGenerator";
 import ConsultaCboTool from "@/components/editorial/tools/ConsultaCboTool";
 import ComparadorProfissoesTool from "@/components/editorial/tools/ComparadorProfissoesTool";
+import PisPasepCalculator from "@/components/editorial/tools/PisPasepCalculator";
+import CltVsMeiSimulator from "@/components/editorial/tools/CltVsMeiSimulator";
+import Escala6x1Simulator from "@/components/editorial/tools/Escala6x1Simulator";
 import ToolFaqAccordion from "@/components/editorial/tools/ToolFaqAccordion";
 import ToolSeoContent from "@/components/editorial/tools/ToolSeoContent";
 import { fetchProfissaoByCbo, fetchProfissoesManifest } from "@/lib/editorial/profissoes";
@@ -26,6 +29,9 @@ import {
   CurriculoAtsIllustration,
   ConsultaCboIllustration,
   ComparadorProfissoesIllustration,
+  PisPasepIllustration,
+  CltVsMeiIllustration,
+  Escala6x1Illustration,
 } from "@/components/editorial/tools/ToolIllustrations";
 
 export const revalidate = 3600;
@@ -101,6 +107,9 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
       : [null, null];
 
   const renderIllustration = (toolSlug: string) => {
+    if (toolSlug.includes("pis-pasep")) return <PisPasepIllustration className="w-full h-32" />;
+    if (toolSlug.includes("clt-x-mei")) return <CltVsMeiIllustration className="w-full h-32" />;
+    if (toolSlug.includes("escala-6x1")) return <Escala6x1Illustration className="w-full h-32" />;
     if (toolSlug.includes("seguro-desemprego")) return <SeguroDesempregoIllustration className="w-full h-32" />;
     if (toolSlug.includes("salario-liquido")) return <SalarioLiquidoIllustration className="w-full h-32" />;
     if (toolSlug.includes("rescisao")) return <RescisaoIllustration className="w-full h-32" />;
@@ -113,6 +122,30 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
   };
 
   const getCategoryTheme = (toolSlug: string) => {
+    if (toolSlug.includes("pis-pasep")) {
+      return {
+        label: "ABONO 2027",
+        pill: "bg-emerald-100 text-emerald-900 border-emerald-200",
+        action: "Consultar abono",
+        actionColor: "text-emerald-800 group-hover:text-emerald-950",
+      };
+    }
+    if (toolSlug.includes("clt-x-mei")) {
+      return {
+        label: "CLT x MEI",
+        pill: "bg-rose-100 text-rose-900 border-rose-200",
+        action: "Comparar regimes",
+        actionColor: "text-[#BA2221] group-hover:text-red-900",
+      };
+    }
+    if (toolSlug.includes("escala-6x1")) {
+      return {
+        label: "JORNADA CLT",
+        pill: "bg-blue-100 text-blue-900 border-blue-200",
+        action: "Simular hora",
+        actionColor: "text-[#0A2540] group-hover:text-blue-900",
+      };
+    }
     if (toolSlug.includes("seguro-desemprego")) {
       return {
         label: "BENEFÍCIO CLT",
@@ -228,6 +261,9 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
           {tool.slug === "calculadora-rescisao-clt" && <RescisaoCalculator />}
           {tool.slug === "calculadora-seguro-desemprego" && <SeguroDesempregoCalculator />}
           {tool.slug === "calculadora-salario-liquido-clt" && <SalarioLiquidoCalculator />}
+          {tool.slug === "calculadora-pis-pasep" && <PisPasepCalculator />}
+          {tool.slug === "simulador-clt-x-mei" && <CltVsMeiSimulator />}
+          {tool.slug === "simulador-escala-6x1" && <Escala6x1Simulator />}
           {tool.slug === "gerador-mensagem-whatsapp" && <WhatsAppMessageGenerator />}
           {tool.slug === "gerador-objetivo-curriculo" && <ObjetivoCurriculoGenerator />}
           {tool.slug === "gerador-curriculo-ats" && <CurriculoAtsGenerator />}

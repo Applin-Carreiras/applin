@@ -1,5 +1,10 @@
 import Link from "next/link";
 import { SEGURO_DESEMPREGO_TABLE } from "@/lib/editorial/seguroDesemprego";
+import {
+  PIS_PASEP_2027_CONFIG,
+  getTabelaProporcionalPisPasep,
+} from "@/lib/editorial/pisPasep";
+import { getTabelaDivisoresExemplo } from "@/lib/editorial/escala6x1";
 
 function formatBrl(value: number): string {
   return value.toLocaleString("pt-BR", {
@@ -447,6 +452,302 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
             className="font-semibold text-[#0A2540] underline decoration-[#BA2221]/50 underline-offset-2 hover:text-[#BA2221]"
           >
             Como enviar currículo pelo WhatsApp: 7 mensagens prontas
+          </Link>
+          .
+        </p>
+      </section>
+    );
+  }
+
+  if (toolSlug === "calculadora-pis-pasep") {
+    return (
+      <section
+        aria-labelledby="pis-pasep-2027-ssr-heading"
+        className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-xs space-y-8"
+      >
+        <div className="space-y-3">
+          <h2
+            id="pis-pasep-2027-ssr-heading"
+            className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540]"
+          >
+            Quem tem direito ao PIS/PASEP 2027 e como o valor é calculado?
+          </h2>
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Têm direito ao <strong>Abono Salarial PIS/PASEP 2027</strong> os trabalhadores
+            cadastrados há pelo menos <strong>5 anos</strong> que exerceram atividade remunerada com
+            carteira assinada por no mínimo <strong>30 dias</strong> no ano-base (
+            <strong>{PIS_PASEP_2027_CONFIG.anoBase}</strong>) para empregador pessoa jurídica, com
+            remuneração média mensal dentro do teto vigente (
+            <strong>{formatBrl(PIS_PASEP_2027_CONFIG.tetoMediaSalarialMensal)}</strong>). O valor
+            corresponde a <strong>1/12 do salário mínimo vigente (R$ 1.621,00)</strong> multiplicado
+            pelos meses trabalhados no ano-base, seguindo o calendário unificado por mês de
+            nascimento.
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0A2540]">
+            Tabela de valores do PIS/PASEP 2027 por meses trabalhados
+          </h3>
+          <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50 text-[#0A2540]">
+                  <th className="py-2.5 px-3.5 font-bold">Meses Trabalhados</th>
+                  <th className="py-2.5 px-3.5 font-bold">Proporção</th>
+                  <th className="py-2.5 px-3.5 font-bold">Valor do Abono (Base R$ 1.621)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                {getTabelaProporcionalPisPasep().map((row) => (
+                  <tr
+                    key={row.meses}
+                    className={row.meses === 12 ? "bg-emerald-50/40 font-semibold" : ""}
+                  >
+                    <td className="py-2 px-3.5 text-slate-900">
+                      {row.meses} {row.meses === 1 ? "mês" : "meses"}
+                    </td>
+                    <td className="py-2 px-3.5">{row.proporcao}</td>
+                    <td className="py-2 px-3.5 font-semibold text-[#0A2540]">
+                      {formatBrl(row.valor)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0A2540]">
+            Calendário previsto do PIS/PASEP 2027 por mês de nascimento
+          </h3>
+          <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50 text-[#0A2540]">
+                  <th className="py-2.5 px-3.5 font-bold">Mês de Nascimento</th>
+                  <th className="py-2.5 px-3.5 font-bold">Liberação Prevista (PIS e PASEP)</th>
+                  <th className="py-2.5 px-3.5 font-bold">Prazo Limite para Saque</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                {PIS_PASEP_2027_CONFIG.calendarioPorNascimento.map((item) => (
+                  <tr key={item.mes}>
+                    <td className="py-2 px-3.5 font-medium text-slate-900">{item.nomeMes}</td>
+                    <td className="py-2 px-3.5 font-semibold text-emerald-800">
+                      {item.dataLiberacao}
+                    </td>
+                    <td className="py-2 px-3.5 text-slate-600">
+                      {PIS_PASEP_2027_CONFIG.prazoFinalSaque}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+          Quer conferir o prazo de saque do ciclo anterior e o passo a passo na Carteira de Trabalho
+          Digital? Veja nosso guia sobre{" "}
+          <Link
+            href="/blog/abono-salarial-pis-pasep-2026-prazo-saque-dezembro"
+            className="font-semibold text-[#0A2540] underline decoration-[#BA2221]/50 underline-offset-2 hover:text-[#BA2221]"
+          >
+            Abono Salarial PIS/PASEP: prazos e consulta oficial
+          </Link>
+          .
+        </p>
+      </section>
+    );
+  }
+
+  if (toolSlug === "simulador-clt-x-mei") {
+    return (
+      <section
+        aria-labelledby="clt-mei-2027-ssr-heading"
+        className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-xs space-y-6"
+      >
+        <div className="space-y-3">
+          <h2
+            id="clt-mei-2027-ssr-heading"
+            className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540]"
+          >
+            CLT ou MEI em 2027: por que o valor mensal engana na comparação?
+          </h2>
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Na faixa salarial entre <strong>R$ 1.621,00 e R$ 5.000,00</strong>, trabalhar como{" "}
+            <strong>MEI</strong> costuma deixar mais dinheiro livre na conta durante o mês porque
+            não há desconto progressivo de INSS (7,5% a 14%) e o{" "}
+            <strong>IRPF está zerado até R$ 5.000,00</strong> pela Lei nº 15.270/2025. No entanto,
+            no acumulado de 12 meses, a <strong>CLT</strong> costuma superar propostas MEI de mesmo
+            valor bruto ao somar{" "}
+            <strong>13º salário, adicional de 1/3 de férias e depósitos mensais de 8% no FGTS</strong>
+            .
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0A2540]">
+            Comparativo direto: CLT vs. MEI (Regras 2026/2027)
+          </h3>
+          <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50 text-[#0A2540]">
+                  <th className="py-2.5 px-3.5 font-bold">Critério</th>
+                  <th className="py-2.5 px-3.5 font-bold">Regime CLT</th>
+                  <th className="py-2.5 px-3.5 font-bold">Regime MEI</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td className="py-2.5 px-3.5 font-semibold text-slate-900">
+                    Desconto / Imposto Mensal
+                  </td>
+                  <td className="py-2.5 px-3.5">
+                    INSS progressivo (7,5% a 14%) + IRPF isento até R$ 5.000
+                  </td>
+                  <td className="py-2.5 px-3.5">
+                    DAS fixo: R$ 82,05 (Comércio), R$ 86,05 (Serviços) ou R$ 87,05 (Ambos)
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-3.5 font-semibold text-slate-900">13º Salário</td>
+                  <td className="py-2.5 px-3.5 font-semibold text-emerald-700">
+                    Sim (1 salário extra/ano)
+                  </td>
+                  <td className="py-2.5 px-3.5 text-slate-500">Não possui</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-3.5 font-semibold text-slate-900">
+                    Férias Remuneradas + 1/3
+                  </td>
+                  <td className="py-2.5 px-3.5 font-semibold text-emerald-700">
+                    Sim (30 dias + adicional de 1/3)
+                  </td>
+                  <td className="py-2.5 px-3.5 text-slate-500">
+                    Não remunerado (dias parados reduzem faturamento)
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-3.5 font-semibold text-slate-900">
+                    FGTS e Multa Rescisória
+                  </td>
+                  <td className="py-2.5 px-3.5 font-semibold text-emerald-700">
+                    8% ao mês + 40% na demissão sem justa causa
+                  </td>
+                  <td className="py-2.5 px-3.5 text-slate-500">Não possui</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-3.5 font-semibold text-slate-900">Seguro-Desemprego</td>
+                  <td className="py-2.5 px-3.5 font-semibold text-emerald-700">
+                    Sim (3 a 5 parcelas conforme tempo)
+                  </td>
+                  <td className="py-2.5 px-3.5 text-slate-500">Não possui</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 px-3.5 font-semibold text-slate-900">Aposentadoria INSS</td>
+                  <td className="py-2.5 px-3.5">
+                    Proporcional à média salarial (idade e tempo)
+                  </td>
+                  <td className="py-2.5 px-3.5">
+                    1 salário mínimo por idade (com guia básica de 5%)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+          Vai formalizar sua atividade? Confira o passo a passo seguro em{" "}
+          <Link
+            href="/blog/como-abrir-mei-gratuito-gov-br-passo-a-passo"
+            className="font-semibold text-[#0A2540] underline decoration-[#BA2221]/50 underline-offset-2 hover:text-[#BA2221]"
+          >
+            Como abrir MEI gratuito no Gov.br sem cair em golpes
+          </Link>
+          .
+        </p>
+      </section>
+    );
+  }
+
+  if (toolSlug === "simulador-escala-6x1") {
+    return (
+      <section
+        aria-labelledby="escala-6x1-ssr-heading"
+        className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-xs space-y-6"
+      >
+        <div className="space-y-3">
+          <h2
+            id="escala-6x1-ssr-heading"
+            className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540]"
+          >
+            Como funciona o cálculo da hora na escala 6x1 e na transição para 40h
+          </h2>
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Na <strong>escala 6x1 (44 horas semanais)</strong>, a legislação trabalhista brasileira
+            utiliza o <strong>divisor mensal 220</strong> para encontrar o valor da hora normal do
+            trabalhador CLT. Caso a jornada seja reduzida para{" "}
+            <strong>42h semanais (divisor 210)</strong> ou para a{" "}
+            <strong>escala 5x2 de 40h semanais (divisor 200)</strong> sem redução salarial, o valor
+            de cada hora trabalhada e de cada hora extra sobe automaticamente em{" "}
+            <strong>4,76%</strong> e <strong>10%</strong>, respectivamente.
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0A2540]">
+            Comparativo de divisores CLT (exemplo no Salário Mínimo de R$ 1.621,00)
+          </h3>
+          <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50 text-[#0A2540]">
+                  <th className="py-2.5 px-3.5 font-bold">Jornada Semanal</th>
+                  <th className="py-2.5 px-3.5 font-bold">Divisor CLT</th>
+                  <th className="py-2.5 px-3.5 font-bold">Hora Normal</th>
+                  <th className="py-2.5 px-3.5 font-bold">Hora Extra 50%</th>
+                  <th className="py-2.5 px-3.5 font-bold">Ganho vs. 6x1</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                {getTabelaDivisoresExemplo(1621).map((row) => (
+                  <tr
+                    key={row.divisor}
+                    className={row.divisor === 200 ? "bg-emerald-50/40" : ""}
+                  >
+                    <td className="py-2.5 px-3.5 font-semibold text-slate-900">
+                      {row.jornadaLabel}
+                    </td>
+                    <td className="py-2.5 px-3.5">{row.divisor}</td>
+                    <td className="py-2.5 px-3.5 font-semibold text-[#0A2540]">
+                      {formatBrl(row.horaNormal)}
+                    </td>
+                    <td className="py-2.5 px-3.5">{formatBrl(row.horaExtra50)}</td>
+                    <td className="py-2.5 px-3.5 font-semibold text-emerald-700">
+                      {row.divisor === 220
+                        ? "Base atual"
+                        : `+${row.ganhoVs6x1Pct.toFixed(2).replace(".", ",")}%`}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+          Quer entender folgas semanais, intervalos obrigatórios e limites legais de jornada? Leia o
+          guia completo{" "}
+          <Link
+            href="/blog/escala-6x1-jornada-clt-2027-direitos"
+            className="font-semibold text-[#0A2540] underline decoration-[#BA2221]/50 underline-offset-2 hover:text-[#BA2221]"
+          >
+            Escala 6x1 e Jornada CLT 2027: 5 direitos que você precisa conferir
           </Link>
           .
         </p>

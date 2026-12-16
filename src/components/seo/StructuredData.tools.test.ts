@@ -101,4 +101,34 @@ describe("tools structured data schemas", () => {
     expect(graph.find((node) => node["@type"] === "BreadcrumbList")).toBeDefined();
     expect(graph.find((node) => node["@type"] === "FAQPage")).toBeDefined();
   });
+
+  it("generates valid WebApplication, Wikidata about and FAQPage for the 3 new tools without price nodes", () => {
+    const expected = [
+      { slug: "calculadora-pis-pasep", qid: "https://www.wikidata.org/wiki/Q10343381" },
+      { slug: "simulador-clt-x-mei", qid: "https://www.wikidata.org/wiki/Q20059522" },
+      { slug: "simulador-escala-6x1", qid: "https://www.wikidata.org/wiki/Q4886861" },
+    ] as const;
+
+    for (const item of expected) {
+      const tool = EDITORIAL_TOOLS.find((t) => t.slug === item.slug);
+      expect(tool).toBeDefined();
+
+      const data = buildToolSchema(tool!);
+      const graph = data["@graph"] as Array<Record<string, unknown>>;
+
+      const webApp = graph.find((node) => node["@type"] === "WebApplication");
+      expect(webApp).toBeDefined();
+      expect(webApp?.["@id"]).toBe(`https://applin.com.br/ferramentas/${item.slug}#app`);
+      expect(webApp?.isAccessibleForFree).toBe(true);
+      expect(webApp?.offers).toBeUndefined();
+      expect(webApp?.price).toBeUndefined();
+
+      const about = webApp?.about as Array<Record<string, unknown>>;
+      expect(Array.isArray(about)).toBe(true);
+      expect(about.some((thing) => thing.sameAs === item.qid)).toBe(true);
+
+      expect(graph.find((node) => node["@type"] === "BreadcrumbList")).toBeDefined();
+      expect(graph.find((node) => node["@type"] === "FAQPage")).toBeDefined();
+    }
+  });
 });

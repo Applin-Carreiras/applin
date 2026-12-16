@@ -99,4 +99,39 @@ describe("getContextualLinks", () => {
     expect(result.article?.slug).toBe("guia-evergreen-carreira");
     expect(result.tool?.slug).toBe("calculadora-salario-liquido-clt");
   });
+
+  it("maps PIS/PASEP, Escala 6x1 and MEI articles to their dedicated tools", () => {
+    const pisResult = getContextualLinks(
+      {
+        ...published[0],
+        slug: "abono-salarial-pis-pasep-2026-prazo-saque-dezembro",
+        title: "Abono salarial PIS/PASEP: prazo de saque",
+        tags: ["pis-pasep", "abono-salarial"],
+      },
+      published,
+    );
+    expect(pisResult.tool?.slug).toBe("calculadora-pis-pasep");
+
+    const escalaResult = getContextualLinks(
+      {
+        ...published[0],
+        slug: "escala-6x1-jornada-clt-2027-direitos",
+        title: "Escala 6x1 e jornada CLT: direitos",
+        tags: ["clt", "escala-6x1"],
+      },
+      published,
+    );
+    expect(escalaResult.tool?.slug).toBe("simulador-escala-6x1");
+
+    const meiResult = getContextualLinks(
+      {
+        ...published[0],
+        slug: "como-abrir-mei-gratuito-gov-br-passo-a-passo",
+        title: "Como abrir MEI de graça no Gov.br",
+        tags: ["mei", "trabalho-autonomo"],
+      },
+      published,
+    );
+    expect(meiResult.tool?.slug).toBe("simulador-clt-x-mei");
+  });
 });

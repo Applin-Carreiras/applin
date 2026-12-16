@@ -207,6 +207,81 @@ const TOOL_FAQS: Record<string, { title: string; items: FaqItem[] }> = {
       },
     ],
   },
+  'calculadora-pis-pasep': {
+    title: 'Dúvidas Frequentes sobre o PIS/PASEP 2027',
+    items: [
+      {
+        question: 'Quem tem direito ao Abono Salarial PIS/PASEP 2027?',
+        answer:
+          'Tem direito quem está inscrito no PIS/PASEP há pelo menos 5 anos, trabalhou com carteira assinada por no mínimo 30 dias no ano-base (2025) para empregador pessoa jurídica (empresa privada ou órgão público), recebeu média salarial dentro do teto vigente (R$ 2.765,93) e teve os dados informados corretamente no eSocial/RAIS.',
+      },
+      {
+        question: 'Empregado doméstico ou contratado por CPF recebe PIS/PASEP?',
+        answer:
+          'Não. Pela Lei nº 7.998/1990, o Abono Salarial é pago apenas a trabalhadores vinculados a empregadores Pessoa Jurídica (CNPJ) que contribuem para o PIS ou PASEP. Empregados domésticos e trabalhadores contratados por Pessoa Física não entram no programa.',
+      },
+      {
+        question: 'Como saber se recebo pela Caixa (PIS) ou pelo Banco do Brasil (PASEP)?',
+        answer:
+          'Trabalhadores de empresas privadas (CLT) recebem o PIS pela Caixa Econômica Federal (conta Caixa, aplicativo Caixa Tem ou casas lotéricas). Servidores públicos estatutários ou celetistas de órgãos públicos recebem o PASEP pelo Banco do Brasil (conta BB, PIX/TED via Gov.br ou agências).',
+      },
+      {
+        question: 'Onde confirmar oficialmente se o meu abono foi liberado?',
+        answer:
+          'A consulta oficial gratuita é feita pelo aplicativo Carteira de Trabalho Digital (aba Benefícios → Abono Salarial), pelo portal Gov.br ou pelo telefone Alô Trabalho (158). Nunca informe senhas bancárias em sites de terceiros.',
+      },
+    ],
+  },
+  'simulador-clt-x-mei': {
+    title: 'Dúvidas Frequentes sobre CLT x MEI em 2027',
+    items: [
+      {
+        question: 'Por que o MEI parece pagar mais no mês, mas a CLT costuma ganhar no ano?',
+        answer:
+          'No mês isolado, o MEI desconta apenas a guia fixa do DAS (entre R$ 82,05 e R$ 87,05), enquanto a CLT desconta o INSS progressivo. Porém, ao longo de 12 meses, a CLT soma 13º salário, férias remuneradas com adicional de 1/3 e depósitos mensais de 8% no FGTS — verbas que o MEI não recebe automaticamente.',
+      },
+      {
+        question: 'Como a isenção do IRPF até R$ 5.000 afeta a comparação CLT x MEI?',
+        answer:
+          'Com a Lei nº 15.270/2025 zerando o Imposto de Renda mensal para quem ganha até R$ 5.000,00 brutos (e reduzindo o imposto até R$ 7.350,00), o salário líquido da CLT subiu nessa faixa, diminuindo a diferença mensal em relação ao MEI.',
+      },
+      {
+        question: 'O que acontece se eu faturar mais de R$ 81.000 por ano como MEI?',
+        answer:
+          'O limite tradicional de faturamento do MEI é de R$ 81.000,00 por ano (média de R$ 6.750,00/mês). Se ultrapassar esse teto, o empreendedor precisa migrar para Microempresa (ME) no Simples Nacional, onde a carga tributária e o custo contábil passam a ser maiores.',
+      },
+      {
+        question: 'O DAS do MEI garante aposentadoria igual à da CLT?',
+        answer:
+          'A contribuição básica de 5% no DAS-MEI garante cobertura previdenciária no INSS (aposentadoria por idade, auxílio-doença e salário-maternidade) no valor de 1 salário mínimo. O MEI não tem direito a Seguro-Desemprego nem a depósitos de FGTS.',
+      },
+    ],
+  },
+  'simulador-escala-6x1': {
+    title: 'Dúvidas Frequentes sobre Escala 6x1 e Hora Extra CLT',
+    items: [
+      {
+        question: 'Por que o divisor da escala 6x1 (44h semanais) é 220 na CLT?',
+        answer:
+          'Na CLT, o divisor mensal é calculado multiplicando a jornada semanal por 5 semanas (44h × 5 = 220). Quando a jornada cai para 40h semanais (escala 5x2), o divisor passa a ser 200; em 36h semanais, o divisor é 180.',
+      },
+      {
+        question: 'Se a jornada cair de 44h para 40h sem cortar o salário, minha hora sobe?',
+        answer:
+          'Sim. Mantendo o mesmo salário bruto mensal, dividir por 200 em vez de 220 aumenta o valor de cada hora normal — e, consequentemente, de cada hora extra — em exatos 10%. Na redução para 36h (divisor 180), o ganho por hora é de 22,22%.',
+      },
+      {
+        question: 'Como funciona o adicional noturno com hora reduzida (52m30s)?',
+        answer:
+          'Pelo Art. 73 da CLT, o trabalho urbano entre 22h e 5h tem acréscimo mínimo de 20% sobre a hora normal e duração ficta reduzida de 52 minutos e 30 segundos por hora (fator 60 ÷ 52,5), o que eleva o ganho real por hora trabalhada à noite.',
+      },
+      {
+        question: 'O que é o reflexo das horas extras no DSR (Descanso Semanal Remunerado)?',
+        answer:
+          'Sempre que você faz horas extras ou recebe adicional noturno, esses valores também devem refletir no seu dia de folga remunerada (DSR). A estimativa divide o total de adicionais pelos dias úteis do mês e multiplica pelos domingos e feriados do período.',
+      },
+    ],
+  },
 };
 
 export function getToolFaqItems(toolSlug: string): FaqItem[] {

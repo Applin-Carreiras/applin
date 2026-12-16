@@ -13,6 +13,9 @@ import {
   CurriculoAtsIllustration,
   ConsultaCboIllustration,
   ComparadorProfissoesIllustration,
+  PisPasepIllustration,
+  CltVsMeiIllustration,
+  Escala6x1Illustration,
 } from "./tools/ToolIllustrations";
 
 interface ToolInteractiveSearchProps {
@@ -35,6 +38,9 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
   }, [searchTerm, initialTools]);
 
   const renderIllustration = (slug: string) => {
+    if (slug.includes("pis-pasep")) return <PisPasepIllustration className="w-full h-36" />;
+    if (slug.includes("clt-x-mei")) return <CltVsMeiIllustration className="w-full h-36" />;
+    if (slug.includes("escala-6x1")) return <Escala6x1Illustration className="w-full h-36" />;
     if (slug.includes("seguro-desemprego")) return <SeguroDesempregoIllustration className="w-full h-36" />;
     if (slug.includes("salario-liquido")) return <SalarioLiquidoIllustration className="w-full h-36" />;
     if (slug.includes("rescisao")) return <RescisaoIllustration className="w-full h-36" />;
@@ -47,6 +53,30 @@ export default function ToolInteractiveSearch({ initialTools }: ToolInteractiveS
   };
 
   const getCategoryTheme = (slug: string, fallbackLabel: string) => {
+    if (slug.includes("pis-pasep")) {
+      return {
+        label: "ABONO 2027",
+        pill: "bg-emerald-100 text-emerald-900 border-emerald-200",
+        action: "Consultar abono",
+        actionColor: "text-emerald-800 group-hover:text-emerald-950",
+      };
+    }
+    if (slug.includes("clt-x-mei")) {
+      return {
+        label: "CLT x MEI",
+        pill: "bg-rose-100 text-rose-900 border-rose-200",
+        action: "Comparar regimes",
+        actionColor: "text-[#BA2221] group-hover:text-red-900",
+      };
+    }
+    if (slug.includes("escala-6x1")) {
+      return {
+        label: "JORNADA CLT",
+        pill: "bg-blue-100 text-blue-900 border-blue-200",
+        action: "Simular hora",
+        actionColor: "text-[#0A2540] group-hover:text-blue-900",
+      };
+    }
     if (slug.includes("seguro-desemprego")) {
       return {
         label: "BENEFÍCIO CLT",

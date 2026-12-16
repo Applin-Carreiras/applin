@@ -10,9 +10,15 @@ import {
   CurriculoAtsIllustration,
   ConsultaCboIllustration,
   ComparadorProfissoesIllustration,
+  PisPasepIllustration,
+  CltVsMeiIllustration,
+  Escala6x1Illustration,
 } from "./ToolIllustrations";
 
 function renderIllustration(toolSlug: string) {
+  if (toolSlug.includes("pis-pasep")) return <PisPasepIllustration className="w-full h-32" />;
+  if (toolSlug.includes("clt-x-mei")) return <CltVsMeiIllustration className="w-full h-32" />;
+  if (toolSlug.includes("escala-6x1")) return <Escala6x1Illustration className="w-full h-32" />;
   if (toolSlug.includes("seguro-desemprego")) return <SeguroDesempregoIllustration className="w-full h-32" />;
   if (toolSlug.includes("salario-liquido")) return <SalarioLiquidoIllustration className="w-full h-32" />;
   if (toolSlug.includes("rescisao")) return <RescisaoIllustration className="w-full h-32" />;
@@ -25,6 +31,30 @@ function renderIllustration(toolSlug: string) {
 }
 
 function getCategoryTheme(toolSlug: string) {
+  if (toolSlug.includes("pis-pasep")) {
+    return {
+      label: "ABONO 2027",
+      pill: "bg-emerald-100 text-emerald-900 border-emerald-200",
+      action: "Consultar abono",
+      actionColor: "text-emerald-800 group-hover:text-emerald-950",
+    };
+  }
+  if (toolSlug.includes("clt-x-mei")) {
+    return {
+      label: "CLT x MEI",
+      pill: "bg-rose-100 text-rose-900 border-rose-200",
+      action: "Comparar regimes",
+      actionColor: "text-[#BA2221] group-hover:text-red-900",
+    };
+  }
+  if (toolSlug.includes("escala-6x1")) {
+    return {
+      label: "JORNADA CLT",
+      pill: "bg-blue-100 text-blue-900 border-blue-200",
+      action: "Simular hora",
+      actionColor: "text-[#0A2540] group-hover:text-blue-900",
+    };
+  }
   if (toolSlug.includes("seguro-desemprego")) {
     return {
       label: "BENEFÍCIO CLT",
@@ -114,7 +144,7 @@ export default function HomeToolsStrip() {
           href="/ferramentas"
           className="inline-flex min-h-[44px] items-center gap-1 px-2 text-sm font-semibold text-[#0A2540] dark:text-zinc-200 hover:text-[#BA2221] hover:underline shrink-0"
         >
-          <span>Ver todas</span>
+          <span>Ver todas ({EDITORIAL_TOOLS.length})</span>
           <ChevronRight className="w-4 h-4" />
         </Link>
       </div>

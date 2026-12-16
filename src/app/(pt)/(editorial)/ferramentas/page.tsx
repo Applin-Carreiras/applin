@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Ferramentas | Applin Carreiras",
   description:
-    "Ferramentas práticas e simuladores do Applin Carreiras: cálculo de rescisão trabalhista CLT, gerador de objetivo para currículo ATS e mensagens para WhatsApp.",
+    "Ferramentas práticas e simuladores gratuitos do Applin Carreiras: PIS/PASEP 2027, Escala 6x1, CLT x MEI, rescisão CLT, salário líquido, Seguro-Desemprego e currículo ATS.",
   alternates: {
     canonical: `${SITE_URL}/ferramentas`,
   },
@@ -51,7 +51,7 @@ export default function ToolsHubPage() {
             Ferramentas
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
-            O <strong>Applin Carreiras</strong> disponibiliza ferramentas práticas e gratuitas para trabalhadores e profissionais: simulação exata de rescisão trabalhista CLT (saldo de salário, aviso prévio, 13º proporcional, férias e multa do FGTS), geradores de frases de objetivo profissional para currículos otimizados para triagem automatizada ATS (Gupy, Kenoby) e modelos formais de contato com recrutadores via WhatsApp.
+            O <strong>Applin Carreiras</strong> disponibiliza ferramentas práticas e gratuitas para trabalhadores e profissionais: calculadoras de PIS/PASEP 2027, Escala 6x1 e horas extras, simulador CLT x MEI, rescisão trabalhista, Seguro-Desemprego, salário líquido, consulta de código CBO e gerador de currículo ATS em 1 coluna.
           </p>
         </div>
       </StickySectionHero>
