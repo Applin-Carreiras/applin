@@ -59,7 +59,7 @@
   },
   "env": {
     "staging": {
-      "name": "applin-web-staging",
+      "name": "applin-web-stagin",
       "routes": [
         {
           "pattern": "dev.applin.com.br",
@@ -69,13 +69,19 @@
       "services": [
         {
           "binding": "WORKER_SELF_REFERENCE",
-          "service": "applin-web-staging"
+          "service": "applin-web-stagin"
         }
       ],
       "kv_namespaces": [
         {
           "binding": "NEXT_INC_CACHE_KV",
           "id": "357e8147146648909e3be3eff8245859"
+        }
+      ],
+      "migrations": [
+        {
+          "tag": "v1",
+          "new_sqlite_classes": ["DOQueueHandler", "DOShardedTagCache"]
         }
       ],
       "durable_objects": {
