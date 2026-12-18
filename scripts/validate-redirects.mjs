@@ -31,4 +31,22 @@ if (goneTargets.length) {
   throw new Error(`Redirects apontando para URLs 410 Gone detectados:\n${goneTargets.join("\n")}`);
 }
 
-console.log("Redirects sem chains e sem destinos 410.");
+const noindexSource = readFileSync("src/lib/seo/noindex.ts", "utf8");
+const noindexBlock = noindexSource.match(/NOINDEX_SLUGS[\s\S]*?new Set\(\[([\s\S]*?)\]\)/)?.[1] ?? "";
+const noindexSlugs = new Set([...noindexBlock.matchAll(/"([^"]+)"/g)].map((m) => m[1]));
+const noindexTargets = rules
+  .filter((rule) => {
+    const clean = rule.destination.replace(/\/+$/, "");
+    const slug = clean.startsWith("/blog/")
+      ? clean.slice("/blog/".length)
+      : clean.startsWith("/noticias/")
+        ? clean.slice("/noticias/".length).split("/").at(-1) || ""
+        : "";
+    return slug && noindexSlugs.has(slug);
+  })
+  .map((rule) => `${rule.source} -> ${rule.destination} (NOINDEX)`);
+if (noindexTargets.length) {
+  throw new Error(`Redirects apontando para URLs NOINDEX detectados:\n${noindexTargets.join("\n")}`);
+}
+
+console.log("Redirects sem chains, sem destinos 410 e sem destinos noindex.");

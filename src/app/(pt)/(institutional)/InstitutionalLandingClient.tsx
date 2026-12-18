@@ -40,7 +40,6 @@ interface InstitutionalLandingClientProps {
   posts?: readonly BlogRegistryPost[];
   mostReadSlugs?: readonly string[];
   indicators?: readonly WorkerIndicator[];
-  videos?: readonly unknown[];
   podcasts?: readonly ApplinLePodcastEpisode[];
   webStories?: readonly WebStoryRecord[];
   profissoesDestaque?: readonly ProfissaoDestaque[];
