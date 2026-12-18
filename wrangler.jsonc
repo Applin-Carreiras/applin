@@ -9,6 +9,7 @@
   ],
   "minify": true,
   "observability": {
+    "enabled": true,
     "logs": {
       "enabled": true,
       "invocation_logs": true,
