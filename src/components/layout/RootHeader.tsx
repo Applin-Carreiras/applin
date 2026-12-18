@@ -9,9 +9,8 @@ import { useSafeTranslation } from "@/hooks/useSafeTranslation";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
 import type { RouteUiLanguage } from "@/lib/seo/route-locale";
 import dynamic from "next/dynamic";
-import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 import {
-  MOBILE_DRAWER_LINKS,
+  getMobileDrawerLinks,
   EDITORIAL_SUBNAV_EDITORIAL_LINKS,
   EDITORIAL_SUBNAV_UTILITY_LINKS,
 } from "@/lib/editorial/navigation";
@@ -36,6 +35,8 @@ const COLORS = {
 export interface RootHeaderProps {
   /** Optional variant preserved for API compatibility across routes. */
   variant?: "landing" | "blog";
+  /** Resolvido no Server Component para evitar hydration mismatch de env vars. */
+  funnelEnabled?: boolean;
 }
 
 export function isEditorialNavItemActive(
@@ -113,7 +114,10 @@ export function computeNextEditorialNavState(
   return prev;
 }
 
-export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) {
+export default function RootHeader({
+  variant: _variant,
+  funnelEnabled = false,
+}: RootHeaderProps = {}) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -469,7 +473,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
             Navegação
           </p>
           <ul className="space-y-1">
-            {MOBILE_DRAWER_LINKS.map((link) => {
+            {getMobileDrawerLinks(funnelEnabled).map((link) => {
               const isActive = isEditorialNavItemActive(
                 link.href,
                 normalizedPath,
@@ -499,24 +503,6 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                 </li>
               );
             })}
-            {isFunnelEnabled() && (
-              <li>
-                <Link
-                  href="/analise"
-                  onClick={closeDrawer}
-                  aria-current={normalizedPath === "/analise" ? "page" : undefined}
-                  className={`flex min-h-[48px] items-center justify-between rounded-xl px-3.5 py-3 text-base font-medium transition-colors hover:bg-white/10 ${
-                    normalizedPath === "/analise"
-                      ? "bg-white/15 font-semibold text-white"
-                      : "text-white/85"
-                  }`}
-                  style={{ color: COLORS.headerText }}
-                >
-                  <span>Raio-X de Currículo ATS</span>
-                  <ChevronRight className="h-4 w-4 text-white/40" />
-                </Link>
-              </li>
-            )}
           </ul>
         </nav>
       </aside>

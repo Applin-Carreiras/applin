@@ -47,6 +47,14 @@ export interface FunnelPixPaymentDto {
   expiresAt: string;
 }
 
+export interface FunnelNotificationDto {
+  eventKey: "analysis_ready" | "payment_confirmed" | "resume_delivered";
+  title: string;
+  message: string;
+  read: boolean;
+  createdAt: string;
+}
+
 export interface FunnelSessionDto {
   funnelId: string;
   status: FunnelStatus;
@@ -70,6 +78,8 @@ export interface FunnelSessionDto {
   isCustomer?: boolean;
   paidAt?: string | null;
   deliveredAt?: string | null;
+  notifications?: FunnelNotificationDto[];
+  unreadNotificationsCount?: number;
   updatedAt: string;
 }
 
@@ -288,4 +298,10 @@ export function createFunnelPixCheckout(): Promise<FunnelPixCheckoutResponse> {
   return funnelRequest<FunnelPixCheckoutResponse>("/checkout/pix", {
     method: "POST",
   });
+}
+
+export async function markFunnelNotificationsRead(): Promise<void> {
+  await funnelRequest<{ ok: boolean }>("/notifications/read", {
+    method: "POST",
+  }).catch(() => {});
 }
