@@ -308,7 +308,7 @@ export async function fetchLiveEditorialPosts(options?: {
 }): Promise<BlogPost[]> {
   try {
     const remoteItems = await fetchRemoteArticlesList({
-      limit: options?.limit ?? 100,
+      limit: options?.limit ?? 1000,
       status: options?.status ?? "published",
       type: options?.type,
       cluster: options?.cluster,
