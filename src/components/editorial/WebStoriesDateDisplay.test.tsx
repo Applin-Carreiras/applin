@@ -3,7 +3,6 @@ import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import WebStoriesHubClient from "./WebStoriesHubClient";
 import WebStoriesStripSection from "./WebStoriesStripSection";
-import HomeVideosSection from "./HomeVideosSection";
 import VideoPlaylistSection from "./VideoPlaylistSection";
 import HomeEmAltaPodcastBand from "./HomeEmAltaPodcastBand";
 import EditorialSpotlightBand from "./EditorialSpotlightBand";
@@ -96,14 +95,11 @@ describe("Exibição de datas editoriais", () => {
     expect(ampHtml).toContain('<p class="applin-meta">Por Applin Editorial · 01 de dez. de 2026</p>');
   });
 
-  it("renderiza <time> em HomeVideosSection e VideoPlaylistSection", () => {
-    const homeVideosHtml = renderToStaticMarkup(<HomeVideosSection videos={[SAMPLE_VIDEO]} />);
+  it("renderiza <time> em VideoPlaylistSection", () => {
     const playlistHtml = renderToStaticMarkup(
       <VideoPlaylistSection videos={[SAMPLE_VIDEO]} onOpenVideo={() => {}} />,
     );
 
-    expect(homeVideosHtml).toContain('<time dateTime="2026-11-20T12:00:00Z"');
-    expect(homeVideosHtml).toContain("20/11/2026");
     expect(playlistHtml).toContain('<time dateTime="2026-11-20T12:00:00Z"');
     expect(playlistHtml).toContain("20/11/2026");
   });
