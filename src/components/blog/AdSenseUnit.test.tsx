@@ -112,8 +112,8 @@ describe("AdSenseUnit", () => {
       globalThis.IntersectionObserver = originalIntersectionObserver;
     });
 
-    it("exports calibrated idle fallback (3500ms) and per-slot rootMargins", () => {
-      expect(ADSENSE_IDLE_FALLBACK_MS).toBe(3500);
+    it("exports calibrated idle fallback (8000ms) and per-slot rootMargins", () => {
+      expect(ADSENSE_IDLE_FALLBACK_MS).toBe(8000);
       expect(ADSENSE_ROOT_MARGINS).toEqual({
         display: "600px 0px",
         inArticle: "450px 0px",
@@ -122,7 +122,7 @@ describe("AdSenseUnit", () => {
       });
     });
 
-    it("defers adsbygoogle.js out of the LCP window and activates after 3500ms with calibrated IntersectionObserver options", async () => {
+    it("defers adsbygoogle.js out of the LCP window and activates after 8000ms with calibrated IntersectionObserver options", async () => {
       (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
       vi.useFakeTimers();
       Object.defineProperty(window, "location", {
@@ -166,12 +166,12 @@ describe("AdSenseUnit", () => {
         );
       });
 
-      // Antes de 3500ms (janela crítica de LCP), o script não deve ser injetado
+      // Antes de 8000ms (janela crítica de LCP/TBT mobile), o script não deve ser injetado
       expect(document.head.querySelector('script[src*="adsbygoogle.js"]')).toBeNull();
       expect(observedOptions).toHaveLength(0);
 
       await act(async () => {
-        vi.advanceTimersByTime(3499);
+        vi.advanceTimersByTime(7999);
       });
       expect(document.head.querySelector('script[src*="adsbygoogle.js"]')).toBeNull();
 
