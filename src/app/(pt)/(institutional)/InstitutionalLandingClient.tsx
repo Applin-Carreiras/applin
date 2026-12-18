@@ -1,5 +1,4 @@
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { ArrowLeft } from "lucide-react";
 import type { BlogSortOrder } from "@/components/blog/BlogCategoryFilterTabs";
 import BlogArticleFeed from "@/components/blog/BlogArticleFeed";
@@ -15,14 +14,8 @@ import { FALLBACK_INDICATORS, type WorkerIndicator } from "@/lib/editorial/indic
 import { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
 import WebStoriesStripSection from "@/components/editorial/WebStoriesStripSection";
-
-const HomeVideosSection = dynamic(() => import("@/components/editorial/HomeVideosSection"));
 import type { WebStoryRecord } from "@/lib/editorial/webStories";
 import EditorialClusterSection from "@/components/editorial/EditorialClusterSection";
-import {
-  getFallbackEditorialVideos,
-  type EditorialVideoItem,
-} from "@/lib/editorial/videos";
 import type { BlogPost } from "@/lib/seo/blog";
 import {
   normalizeCategoryQuery,
@@ -47,7 +40,7 @@ interface InstitutionalLandingClientProps {
   posts?: readonly BlogRegistryPost[];
   mostReadSlugs?: readonly string[];
   indicators?: readonly WorkerIndicator[];
-  videos?: readonly EditorialVideoItem[];
+  videos?: readonly unknown[];
   podcasts?: readonly ApplinLePodcastEpisode[];
   webStories?: readonly WebStoryRecord[];
   profissoesDestaque?: readonly ProfissaoDestaque[];
@@ -59,13 +52,11 @@ export default function InstitutionalLandingClient({
   posts,
   mostReadSlugs,
   indicators = FALLBACK_INDICATORS,
-  videos,
   webStories = [],
   profissoesDestaque = [],
   totalOcupacoesAtivas,
   searchParams,
 }: InstitutionalLandingClientProps = {}) {
-  const editorialVideos = videos ?? getFallbackEditorialVideos();
   const allPosts = posts ?? (blogPostsFromRegistry as readonly BlogRegistryPost[]);
   const publishedPtPosts = allPosts
     .filter((p) => p.status === "published" && p.locale === "pt-BR" && p.type !== "news")
@@ -254,25 +245,24 @@ export default function InstitutionalLandingClient({
             totalOcupacoesAtivas={totalOcupacoesAtivas}
           />
 
-          {/* ÚLTIMOS GUIAS PUBLICADOS (COMPACTO E DISCRETO NA HOME — UX-05) */}
+          {/* ÚLTIMOS GUIAS PUBLICADOS (4 CARDS SSR + LINK DIRETO PARA ARQUIVO — SEM SERIALIZAR CARDS OCULTOS) */}
           <div className="my-8 sm:my-10">
             <MostRecentArticlesSection
-              limit={12}
+              limit={4}
               initialVisible={4}
-              pageSize={4}
               heading="Últimos Guias Publicados"
               description="Publicações e análises mais recentes da nossa redação."
               articles={recentGuidesForFeed as unknown as BlogPost[]}
               currentSlug={leadArticle?.slug}
+              showAllLink
+              allHref="/blog/recentes"
+              allLabel="Ver arquivo completo →"
               compact
             />
           </div>
 
           {/* PUBLICIDADE DISPLAY BASE DA HOME (AUTO ADS DESATIVADO — CLS ZERO) */}
           <AdSenseDisplay className="!my-8" />
-
-          {/* VÍDEOS EM DESTAQUE (ENXUTO + MODAL LIGHTBOX) */}
-          <HomeVideosSection videos={editorialVideos} />
 
           {/* WEB STORIES RECENTES (LINKS DIRETOS AMP PARA DISCOVERY & GOOGLEBOT) */}
           <WebStoriesStripSection
