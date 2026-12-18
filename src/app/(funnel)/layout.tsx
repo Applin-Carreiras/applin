@@ -14,27 +14,27 @@ export const metadata: Metadata = {
 /**
  * Layout dedicado do funil (/analise) com Visão de Túnel:
  * - Zero menu de navegação, zero barra de indicadores, zero widget flutuante.
- * - Cabeçalho minimalista com logo oficial + selo de ambiente seguro.
+ * - Cabeçalho dark minimalista integrado ao Hero escuro gradiente.
  * - Rodapé mínimo de conformidade (Privacidade, Termos e suporte).
  */
 export default function FunnelLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0A2540]">
-      <header className="border-b border-slate-200 bg-white">
+    <div className="flex min-h-screen flex-col bg-white text-[#0A2540]">
+      <header className="border-b border-white/10 bg-[#071A2F]">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center">
             <Logo
               variant="stacked"
-              theme="light"
+              theme="dark"
               locale="pt"
               className="h-9 w-auto sm:h-10"
             />
           </div>
 
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-700/20 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-900">
-            <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-200">
+            <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
             <span>Ambiente seguro · Pix Mercado Pago</span>
           </div>
         </div>
