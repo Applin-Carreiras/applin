@@ -50,6 +50,31 @@ export const PRUNED_ARTICLE_SLUGS: ReadonlySet<string> = new Set([
   "palavras-chave-mais-buscadas-para-curriculo-administrativo",
   "curriculo-vendedor-de-loja",
   "curriculo-para-vigilante-seguranca-patrimonial",
+
+  // 5. Saneamento em lote GSC (17/12/2026): notícias antigas fora do ICP e antigos 301->404
+  "coach-de-ia-da-corporate-america-diz-a-ia-nao-tem-visao-lideres-tem-voce-esta-pr",
+  "responsible-ai-means-knowing-the-limits-of-agent-autonomy",
+  "ghost-jobs-fake-applicants-hiring-trust-gap",
+  "christian-worker-fired-religious-social-media-posts-20k",
+  "california-revamps-ai-protections-workers-bill-signings",
+  "lideres-renunciam-cultura-organizacional-metas",
+  "principais-conferencias-rh-2027-hr-dive",
+  "ia-fim-do-ingles-barreira-mercado-global",
+  "executivos-usam-mais-ia-que-funcionarios",
+  "confianca-trabalho-despenca-patamares-historicos",
+  "google-limita-gemini-gratuito-a-partir-de-sexta",
+  "calouros-analistas-tese-ex-eletrobras-desafio-investimentos",
+  "ibge-reune-corporacoes-tecnologia-servicos",
+  "colegas-trabalho-desconfianca-recorde-pesquisa",
+  "enamed-candidatos-checar-reaplicacao-aprovada",
+  "nr-1-capacitacao-liderancas-maior-desafio-aplicacao-norma",
+  "diretora-suzano-escola-caos-board",
+  "lideres-rh-despreparados-mudancas-ia-trabalho",
+  "narrador-demitido-horas-apos-contratacao-posts-ofensivos",
+  "82-das-empresas-usam-ia-sem-aprovacao-somente-18-integram",
+  "selecao-simplificada-recife-60-vagas-professores",
+  "adocao-de-ia-pode-travar-crescimento-e-redefinir-carreiras",
+  "ceo-sap-empresa-autonoma-caminho-sem-volta",
 ]);
 
 function createGoneResponse(): NextResponse {
@@ -150,12 +175,14 @@ export function proxy(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
 
-  // 1. Rotas residuais em outros idiomas (/en/* e /es/*)
+  // 1. Rotas residuais em outros idiomas (/en/* e /es/*) e tópicos aposentados sem redirect 301
   if (
     pathname === "/en" ||
     pathname.startsWith("/en/") ||
     pathname === "/es" ||
-    pathname.startsWith("/es/")
+    pathname.startsWith("/es/") ||
+    pathname === "/topico" ||
+    pathname.startsWith("/topico/")
   ) {
     return createGoneResponse();
   }

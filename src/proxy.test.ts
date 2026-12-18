@@ -64,4 +64,18 @@ describe("Edge Proxy - HTTP 410 Gone Pruning (Next.js 16)", () => {
     const res = proxy(req);
     expect(res.status).toBe(410);
   });
+
+  it("retorna HTTP 410 Gone para tópicos aposentados (/topico/*) e notícias podadas do lote GSC", () => {
+    const retiredPaths = [
+      "/topico/qualquer-topico-legado",
+      "/noticias/ia-fim-do-ingles-barreira-mercado-global",
+      "/noticias/ghost-jobs-fake-applicants-hiring-trust-gap",
+    ];
+    for (const path of retiredPaths) {
+      const req = new NextRequest(`https://applin.com.br${path}`);
+      const res = proxy(req);
+      expect(res.status, `Falha em ${path}`).toBe(410);
+      expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    }
+  });
 });
