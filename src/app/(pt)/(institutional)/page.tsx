@@ -4,6 +4,7 @@ import StructuredData, {
   buildEditorialHomeStructuredData,
 } from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts, fetchMostReadSlugs } from "@/lib/editorial/articleService";
+import { toEditorialCardDto } from "@/lib/editorial/cardDto";
 import { fetchPublishedWebStories } from "@/lib/editorial/webStoriesService";
 import type { WebStoryRecord } from "@/lib/editorial/webStories";
 import { fetchWorkerIndicators, FALLBACK_INDICATORS, type WorkerIndicator } from "@/lib/editorial/indicators";
@@ -92,7 +93,7 @@ export default async function HomePage() {
       fetchPublishedWebStories(5),
       fetchProfissoesManifest().catch(() => null),
     ]);
-    livePosts = postsResult as readonly BlogRegistryPost[];
+    livePosts = (postsResult as readonly BlogRegistryPost[]).map(toEditorialCardDto);
     mostReadSlugs = mostReadResult;
     indicators = indicatorsResult;
     const onlyShorts = videosResult.filter((v) => v.isShort);
@@ -103,7 +104,7 @@ export default async function HomePage() {
       totalOcupacoesAtivas = profissoesManifest.totais.ocupacoes_ativas;
     }
   } catch {
-    livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
+    livePosts = (blogPostsFromRegistry as readonly BlogRegistryPost[]).map(toEditorialCardDto);
   }
 
   const published = livePosts
