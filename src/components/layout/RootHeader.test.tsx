@@ -65,6 +65,7 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
     expect(html).toContain("min-h-[44px]");
 
     // Accessible search and menu buttons
+    expect(html).toContain('aria-label="Buscar notícias, guias e temas"');
     expect(html).toContain('aria-label="Buscar artigos, guias e tópicos"');
     expect(html).toContain(">Buscar</span>");
     expect(html).toContain('aria-label="Abrir menu"');

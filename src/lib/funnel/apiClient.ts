@@ -75,6 +75,7 @@ export interface FunnelSessionDto {
   analysisError: string | null;
   analysisPreview: PublicAnalysisPreview | null;
   pixPayment?: FunnelPixPaymentDto | null;
+  isCustomer?: boolean;
   paidAt?: string | null;
   deliveredAt?: string | null;
   notifications?: FunnelNotificationDto[];
@@ -288,14 +289,13 @@ export async function recordScannedPdfEvent(): Promise<void> {
   }).catch(() => {});
 }
 
-export async function createFunnelPixCheckout(): Promise<{
-  pix?: FunnelPixPaymentDto;
+export interface FunnelPixCheckoutResponse {
+  pix?: FunnelPixPaymentDto | null;
   session: FunnelSessionDto;
-}> {
-  return funnelRequest<{
-    pix?: FunnelPixPaymentDto;
-    session: FunnelSessionDto;
-  }>("/checkout/pix", {
+}
+
+export function createFunnelPixCheckout(): Promise<FunnelPixCheckoutResponse> {
+  return funnelRequest<FunnelPixCheckoutResponse>("/checkout/pix", {
     method: "POST",
   });
 }

@@ -7,6 +7,7 @@ import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
 import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
 import StructuredData from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
+import { toEditorialCardDto } from "@/lib/editorial/cardDto";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import {
   EDITORIAL_SECTIONS,
@@ -251,12 +252,12 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
           </section>
         )}
         <ClusterHubClient
-          articles={sectionArticles}
+          articles={sectionArticles.map(toEditorialCardDto)}
           searchPlaceholder={`Buscar em ${section.label.toLowerCase()}...`}
           clusterLabel={section.label}
         />
         <AdSenseDisplay className="!my-6" />
-        <ToolsGuidesFeed articles={guideArticles} />
+        <ToolsGuidesFeed articles={guideArticles.slice(0, 12).map(toEditorialCardDto)} />
       </div>
       <StructuredData data={structuredData} />
     </div>

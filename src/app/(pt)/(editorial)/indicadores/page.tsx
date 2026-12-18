@@ -213,7 +213,7 @@ export default async function IndicatorsHubPage() {
                 <h2 className="font-serif text-base font-bold text-[#0A2540] dark:text-white">
                   Trabalho &amp; Renda
                 </h2>
-                <span className="text-[11px] font-semibold text-zinc-400">IBGE / MTE</span>
+                <span className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">IBGE / MTE</span>
               </div>
               <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
                 {laborIndicators.map((item) => (
@@ -240,7 +240,7 @@ export default async function IndicatorsHubPage() {
                 <h2 className="font-serif text-base font-bold text-[#0A2540] dark:text-white">
                   Preços &amp; Juros
                 </h2>
-                <span className="text-[11px] font-semibold text-zinc-400">BCB / Copom</span>
+                <span className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">BCB / Copom</span>
               </div>
               <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
                 {economyIndicators.map((item) => (

@@ -59,7 +59,7 @@ export default function FunnelFloatingWidget({
                 onClick={() => setOpen(true)}
                 className="max-w-[236px] cursor-pointer rounded-2xl border border-slate-300 bg-white px-4 py-3 text-left text-[15px] font-bold leading-snug text-[#0A2540] shadow-xl transition hover:bg-slate-50"
               >
-                Analise seu currículo grátis em 1 min
+                Raio-X do seu currículo em 1 min
               </button>
               <button
                 type="button"
@@ -75,7 +75,7 @@ export default function FunnelFloatingWidget({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="Abrir assistente de análise gratuita de currículo"
+            aria-label="Abrir assistente de Raio-X de currículo Applin"
             className="relative flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white shadow-xl ring-4 ring-white transition hover:scale-105 hover:bg-[#13385E] sm:h-16 sm:w-16"
           >
             <FileText className="h-7 w-7" aria-hidden="true" />

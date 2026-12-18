@@ -267,7 +267,7 @@ export default function RootHeader({
               onClick={() => setSearchOpen(true)}
               className="hidden md:inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-full border border-white/25 bg-white/5 px-4 text-sm font-medium text-white/85 transition-all hover:border-white/45 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
               style={{ color: COLORS.headerText }}
-              aria-label="Buscar artigos, guias e tópicos"
+              aria-label="Buscar notícias, guias e temas"
               title="Buscar notícias, guias e temas"
             >
               <Search className="h-4 w-4 shrink-0 opacity-80" aria-hidden="true" />

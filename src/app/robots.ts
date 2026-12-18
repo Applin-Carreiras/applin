@@ -1,6 +1,18 @@
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
+  // Blindagem SEO: ambiente de homologação (dev.applin.com.br) nunca deve ser indexado
+  if (process.env.NEXT_PUBLIC_APP_ENV === "staging") {
+    return {
+      rules: [
+        {
+          userAgent: "*",
+          disallow: "/",
+        },
+      ],
+    };
+  }
+
   return {
     rules: [
       {

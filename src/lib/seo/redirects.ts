@@ -62,14 +62,9 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/blog/como-explicar-periodo-de-desemprego-e-retorno-ao-mercado", destination: "/blog/como-explicar-lacuna-no-curriculo", statusCode: 301 },
   { source: "/blog/curriculo-para-quem-quer-mudar-de-area-profissional", destination: "/blog/curriculo-para-transicao-de-carreira", statusCode: 301 },
   { source: "/noticias/empregos-prova-ia-jovens-profissionais", destination: "/blog/ia-vai-substituir-empregos-o-que-os-dados-mostram-e-como-se-preparar-para-o-futuro-do-trabalho", statusCode: 301 },
-  // Correção de slugs truncados e em inglês (Issue #281)
-  { source: "/blog/coach-de-ia-da-corporate-america-diz-a-ia-nao-tem-visao-lideres-tem-voce-esta-pr", destination: "/blog/habilidades-humanas-que-ia-nao-substitui", statusCode: 301 },
+  // Correção de slugs truncados (Issue #281 — destinos inexistentes removidos e movidos para 410 Gone no proxy.ts)
   { source: "/blog/ilusao-de-competencia-como-a-ia-pode-esconder-que-suas-habilidades-estao-erodind", destination: "/blog/curriculo-com-ia", statusCode: 301 },
   { source: "/blog/voce-superou-a-sua-carreira-ou-so-precisa-de-uma-pequena-mudanca-5-passos-para-d", destination: "/blog/curriculo-para-transicao-de-carreira", statusCode: 301 },
-  { source: "/blog/responsible-ai-means-knowing-the-limits-of-agent-autonomy", destination: "/blog/ia-responsavel-limites-da-autonomia-dos-agentes", statusCode: 301 },
-  { source: "/noticias/ghost-jobs-fake-applicants-hiring-trust-gap", destination: "/blog/vagas-fantasmas-candidatos-falsos-crise-confianca-recrutamento", statusCode: 301 },
-  { source: "/noticias/christian-worker-fired-religious-social-media-posts-20k", destination: "/blog/trabalhador-demitido-posts-religiosos-acordo-indenizacao", statusCode: 301 },
-  { source: "/noticias/california-revamps-ai-protections-workers-bill-signings", destination: "/blog/california-aprova-leis-protecao-trabalhadores-contra-ia", statusCode: 301 },
   // Limpeza de 404s identificados na auditoria OpenSEO (Issue #76 e novas descobertas)
   { source: "/topico/cnh-no-curriculo", destination: "/blog/como-colocar-cnh-no-curriculo", statusCode: 301 },
   { source: "/topico/categoria-cnh", destination: "/blog/como-colocar-cnh-no-curriculo", statusCode: 301 },
@@ -128,6 +123,14 @@ const STATIC_SEO_REDIRECTS: readonly SeoRedirect[] = [
   { source: "/en/free-resume-template", destination: "/ferramentas/gerador-curriculo-ats", statusCode: 301 },
   { source: "/es/plantilla-curriculum-gratis", destination: "/ferramentas/gerador-curriculo-ats", statusCode: 301 },
   { source: "/en/career-change-resume", destination: "/blog/curriculo-para-transicao-de-carreira", statusCode: 301 },
+  { source: "/es/cambio-de-carrera-curriculum", destination: "/blog/curriculo-para-transicao-de-carreira", statusCode: 301 },
+  // Saneamento em lote GSC (17/12/2026): /topico/* residuais e slug truncado do LinkedIn
+  { source: "/topico/resume", destination: "/ferramentas/gerador-curriculo-ats", statusCode: 301 },
+  { source: "/topico/ats", destination: "/blog/alternativa-ao-canva-para-curriculo-ats", statusCode: 301 },
+  { source: "/topico/profissoes-oficios", destination: "/oficios-e-curriculo", statusCode: 301 },
+  { source: "/topico/novo-emprego", destination: "/carreira", statusCode: 301 },
+  { source: "/topico/primeiro-emprego", destination: "/carreira", statusCode: 301 },
+  { source: "/blog/como-usar-o-linkedin-para-ser-encontrado-por-quem", destination: "/blog/como-usar-o-linkedin-para-ser-encontrado-por-recrutadores-e-headhunters", statusCode: 301 },
 ];
 
 export function getSeoRedirects(): SeoRedirect[] {

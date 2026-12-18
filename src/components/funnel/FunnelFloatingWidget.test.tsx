@@ -49,10 +49,10 @@ describe("FunnelFloatingWidget (RD-Style Launcher)", () => {
     await act(async () => {
       root!.render(<FunnelFloatingWidget />);
     });
-    expect(container!.textContent).toContain("Analise seu currículo grátis em 1 min");
+    expect(container!.textContent).toContain("Raio-X do seu currículo em 1 min");
     expect(
       container!.querySelector(
-        'button[aria-label="Abrir assistente de análise gratuita de currículo"]'
+        'button[aria-label="Abrir assistente de Raio-X de currículo Applin"]'
       )
     ).toBeTruthy();
   });

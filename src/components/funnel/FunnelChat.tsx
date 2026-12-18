@@ -9,7 +9,10 @@ import {
   RotateCcw,
   X,
 } from "lucide-react";
-import FunnelResultPixStep from "./FunnelResultPixStep";
+import {
+  FunnelDiagnosticResultCard,
+  FunnelPixCheckoutCard,
+} from "./FunnelCheckoutAndResult";
 import FunnelChatControls, { type StagedResumeFile } from "./FunnelChatControls";
 import { extractTextFromUpload } from "@/lib/editorial/curriculo-ats/parser";
 import {
@@ -24,117 +27,32 @@ import {
   startFunnelSession,
   submitResumeForAnalysis,
   uploadResumeToPresignedUrl,
-  type AnalysisStage,
   type FunnelSessionDto,
   type TargetJobInput,
 } from "@/lib/funnel/apiClient";
+import { bucketizeAtsScore, trackFunnelEvent } from "@/lib/funnel/telemetry";
 import {
-  bucketizeAtsScore,
-  trackFunnelEvent,
-} from "@/lib/funnel/telemetry";
+  deriveStepFromSession,
+  isPixExpired,
+  playSoftTone,
+  readUtmsFromWindow,
+  STAGE_LABELS,
+  STEP_INDEX,
+  type DraftState,
+  type OnboardingStep,
+} from "./funnelChatHelpers";
 
 const STORAGE_KEY = "applin:funnel:onboarding-draft";
 const SOUND_STORAGE_KEY = "applin:funnel:sound-enabled";
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
 
-type OnboardingStep =
-  | "nome"
-  | "area"
-  | "cidade"
-  | "email"
-  | "upload"
-  | "vaga"
-  | "processing"
-  | "result";
-
-const STEP_INDEX: Record<OnboardingStep, number> = {
-  nome: 1,
-  area: 2,
-  cidade: 3,
-  email: 4,
-  upload: 5,
-  vaga: 6,
-  processing: 7,
-  result: 8,
-};
-
-const STAGE_LABELS: Record<AnalysisStage, string> = {
-  idle: "Preparando sua análise...",
-  queued: "Lendo seu currículo...",
-  reading_cv: "Lendo seu currículo...",
-  comparing_job: "Comparando com a vaga...",
-  writing_analysis: "Escrevendo sua análise...",
-  completed: "Análise concluída!",
-  failed: "Não conseguimos concluir sua análise agora.",
-};
-
-interface DraftState {
-  nome: string;
-  area: string;
-  cidade: string;
-  email: string;
-}
-
 export interface FunnelChatProps {
-  /** Modo compacto/drawer usado pelo widget flutuante RD-style. */
+  /** Modo compacto para widget flutuante. */
   compact?: boolean;
-  /** Callback para minimizar o drawer quando usado no widget flutuante. */
+  /** Callback para minimizar o drawer no modo flutuante. */
   onMinimize?: () => void;
-  /** Área sugerida opcional (ex.: vinda de um card editorial inline). */
+  /** Área pré-selecionada via contexto editorial (ex.: página de artigo). */
   suggestedArea?: string;
-}
-
-function readUtmsFromWindow() {
-  if (typeof window === "undefined") return undefined;
-  const params = new URLSearchParams(window.location.search);
-  const utms = {
-    utmSource: params.get("utm_source") || undefined,
-    utmMedium: params.get("utm_medium") || undefined,
-    utmCampaign: params.get("utm_campaign") || undefined,
-    utmContent: params.get("utm_content") || undefined,
-    utmTerm: params.get("utm_term") || undefined,
-  };
-  return Object.values(utms).some(Boolean) ? utms : undefined;
-}
-
-function deriveStepFromSession(
-  session: FunnelSessionDto | null,
-  draft: DraftState
-): OnboardingStep {
-  if (!session) {
-    if (!draft.nome.trim()) return "nome";
-    if (!draft.area.trim()) return "area";
-    return "cidade";
-  }
-  if (session.status === "iniciado") return "email";
-  if (session.status === "email_capturado") return "upload";
-  if (session.status === "cv_recebido") return "processing";
-  return "result";
-}
-
-function playSoftTone(enabled: boolean): void {
-  if (!enabled || typeof window === "undefined") return;
-  try {
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext })
-        .webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.12);
-    gain.gain.setValueAtTime(0.03, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.25);
-  } catch {
-    // ignora restrição de autoplay
-  }
 }
 
 export default function FunnelChat({
@@ -157,30 +75,33 @@ export default function FunnelChat({
   const [menuOpen, setMenuOpen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
 
-  // Arquivo extraído localmente aguardando definição da vaga alvo
   const [stagedFile, setStagedFile] = useState<StagedResumeFile | null>(null);
   const [jobMode, setJobMode] = useState<TargetJobInput["mode"] | null>(null);
   const [jobInput, setJobInput] = useState("");
 
-  // Checkout Pix inline
-  const [pixCopied, setPixCopied] = useState(false);
-  const [pixSecondsLeft, setPixSecondsLeft] = useState<number>(0);
-
   const [isBusy, setIsBusy] = useState(false);
+  const [isGeneratingPix, setIsGeneratingPix] = useState(false);
+  const [copiedPix, setCopiedPix] = useState(false);
   const [isHydrating, setIsHydrating] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
-  const trackedAnalysisRef = useRef(false);
   const trackedPaidRef = useRef(false);
+  const trackedDeliveredRef = useRef(false);
 
   // Rola suavemente para a última mensagem a cada mudança de etapa
   useEffect(() => {
     const el = scrollContainerRef.current;
     if (!el) return;
     el.scrollTop = el.scrollHeight;
-  }, [step, session?.analysisStage, session?.status, session?.pixPayment?.paymentId, errorMsg]);
+  }, [
+    step,
+    session?.analysisStage,
+    session?.status,
+    session?.pixPayment?.paymentId,
+    errorMsg,
+  ]);
 
   // Hidrata rascunho local + preferência de som + sessão do servidor ao montar
   useEffect(() => {
@@ -215,7 +136,7 @@ export default function FunnelChat({
       new URLSearchParams(window.location.search).get("retomada") === "1";
 
     trackFunnelEvent("funil_visita", {
-      funnel_step: "init",
+      funnel_step: "inicio",
       is_resumed_session: isResumed,
     });
 
@@ -226,16 +147,6 @@ export default function FunnelChat({
         setDraft(localDraft);
         setSession(serverSession);
         setStep(deriveStepFromSession(serverSession, localDraft));
-        if (serverSession?.pixPayment?.expiresAt) {
-          const secs = Math.max(
-            0,
-            Math.floor(
-              (Date.parse(serverSession.pixPayment.expiresAt) - Date.now()) /
-                1000
-            )
-          );
-          setPixSecondsLeft(secs);
-        }
         if (serverSession?.unreadNotificationsCount) {
           void markFunnelNotificationsRead();
         }
@@ -264,13 +175,40 @@ export default function FunnelChat({
     }
   }, [draft]);
 
-  // Polling real durante processamento na Queue OU aguardando confirmação do Pix
-  const shouldPollSession =
-    (step === "processing" && session?.analysisStage !== "failed") ||
-    (step === "result" && session?.status === "aguardando_pix");
+  const handleGeneratePix = useCallback(async () => {
+    setErrorMsg(null);
+    setIsGeneratingPix(true);
+    try {
+      const res = await createFunnelPixCheckout();
+      setSession(res.session);
+      playSoftTone(soundEnabled);
+      trackFunnelEvent("funil_pix_gerado", {
+        funnel_step: "checkout",
+        amount_brl: res.pix?.amountBrl ?? 9.9,
+        payment_method: "pix",
+      });
+      if (
+        res.session.isCustomer ||
+        res.session.status === "pago" ||
+        res.session.status === "entregue"
+      ) {
+        setStep(res.session.analysisPreview ? "result" : "processing");
+      }
+    } catch (err) {
+      setErrorMsg(
+        err instanceof FunnelApiError
+          ? err.message
+          : "Não conseguimos gerar o código Pix agora. Tente novamente."
+      );
+    } finally {
+      setIsGeneratingPix(false);
+    }
+  }, [soundEnabled]);
 
+  // Polling automático na etapa de checkout Pix aguardando confirmação do Mercado Pago (a cada 3s)
   useEffect(() => {
-    if (!shouldPollSession) return;
+    if (step !== "checkout") return;
+    if (!session?.pixPayment) return;
 
     const timer = window.setInterval(async () => {
       try {
@@ -278,32 +216,36 @@ export default function FunnelChat({
         if (!updated) return;
         setSession(updated);
 
-        if (
-          step === "processing" &&
-          (updated.status === "analisado" || updated.analysisPreview)
-        ) {
-          setStep("result");
-          playSoftTone(soundEnabled);
-          if (!trackedAnalysisRef.current && updated.analysisPreview) {
-            trackedAnalysisRef.current = true;
-            trackFunnelEvent("funil_analise", {
-              ats_score_bucket: bucketizeAtsScore(updated.analysisPreview.score),
+        const isPaid = Boolean(
+          updated.isCustomer ||
+            updated.status === "pago" ||
+            updated.status === "analisado" ||
+            updated.status === "entregue"
+        );
+        if (isPaid) {
+          if (!trackedPaidRef.current) {
+            trackedPaidRef.current = true;
+            playSoftTone(soundEnabled);
+            trackFunnelEvent("funil_pago", {
+              funnel_step: "pago",
+              amount_brl: 9.9,
+              payment_method: "pix",
             });
           }
-        }
-
-        if (
-          (updated.status === "pago" ||
-            updated.status === "em_revisao" ||
-            updated.status === "entregue") &&
-          !trackedPaidRef.current
-        ) {
-          trackedPaidRef.current = true;
-          playSoftTone(soundEnabled);
-          trackFunnelEvent("funil_pago", {
-            amount_brl: 9.9,
-            payment_method: "pix",
-          });
+          if (updated.analysisPreview) {
+            if (!trackedDeliveredRef.current) {
+              trackedDeliveredRef.current = true;
+              trackFunnelEvent("funil_entregue", {
+                funnel_step: "entregue",
+                ats_score_bucket: bucketizeAtsScore(
+                  updated.analysisPreview.score
+                ),
+              });
+            }
+            setStep("result");
+          } else {
+            setStep("processing");
+          }
         }
       } catch {
         // tenta novamente no próximo ciclo
@@ -311,28 +253,42 @@ export default function FunnelChat({
     }, 3000);
 
     return () => window.clearInterval(timer);
-  }, [shouldPollSession, step, soundEnabled]);
+  }, [step, session?.pixPayment, soundEnabled]);
 
-  // Contador regressivo de validade do Pix
+  // Polling enquanto o Worker processa o Diagnóstico DeepSeek após pagamento (a cada 2.5s)
   useEffect(() => {
-    if (session?.status !== "aguardando_pix" || !session.pixPayment?.expiresAt) {
-      return;
-    }
+    if (step !== "processing") return;
+    if (session?.analysisStage === "failed") return;
 
-    const tick = () => {
-      const remaining = Math.max(
-        0,
-        Math.floor(
-          (Date.parse(session.pixPayment!.expiresAt) - Date.now()) / 1000
-        )
-      );
-      setPixSecondsLeft(remaining);
-    };
+    const timer = window.setInterval(async () => {
+      try {
+        const updated = await getFunnelSession();
+        if (!updated) return;
+        setSession(updated);
+        if (
+          updated.status === "entregue" ||
+          updated.status === "analisado" ||
+          updated.analysisPreview
+        ) {
+          if (updated.analysisPreview && !trackedDeliveredRef.current) {
+            trackedDeliveredRef.current = true;
+            playSoftTone(soundEnabled);
+            trackFunnelEvent("funil_entregue", {
+              funnel_step: "entregue",
+              ats_score_bucket: bucketizeAtsScore(
+                updated.analysisPreview.score
+              ),
+            });
+          }
+          setStep("result");
+        }
+      } catch {
+        // tenta novamente no próximo ciclo
+      }
+    }, 2500);
 
-    tick();
-    const interval = window.setInterval(tick, 1000);
-    return () => window.clearInterval(interval);
-  }, [session?.status, session?.pixPayment]);
+    return () => window.clearInterval(timer);
+  }, [step, session?.analysisStage, soundEnabled]);
 
   const handleToggleSound = () => {
     const next = !soundEnabled;
@@ -485,7 +441,8 @@ export default function FunnelChat({
       setInputValue("");
       playSoftTone(soundEnabled);
       trackFunnelEvent("funil_email", {
-        funnel_step: "email_capturado",
+        funnel_step: "email",
+        area_cluster: draft.area || undefined,
       });
       setStep("upload");
     } catch (err) {
@@ -529,9 +486,6 @@ export default function FunnelChat({
         kb > 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${kb} KB`;
       setStagedFile({ file, extension, extractedText, sizeLabel });
       playSoftTone(soundEnabled);
-      trackFunnelEvent("funil_curriculo", {
-        file_extension: extension,
-      });
       setStep("vaga");
     } catch (err) {
       const message =
@@ -550,7 +504,7 @@ export default function FunnelChat({
     }
   };
 
-  const handleDispatchAnalysis = async (targetJob: TargetJobInput) => {
+  const handleDispatchCv = async (targetJob: TargetJobInput) => {
     if (!stagedFile) {
       setStep("upload");
       return;
@@ -570,12 +524,18 @@ export default function FunnelChat({
         targetJob,
       });
       setSession(updated);
-      setStep("processing");
+      playSoftTone(soundEnabled);
+      trackFunnelEvent("funil_curriculo", {
+        funnel_step: "cv",
+        file_extension: stagedFile.extension,
+        target_job_mode: targetJob.mode,
+      });
+      setStep("checkout");
     } catch (err) {
       setErrorMsg(
         err instanceof FunnelApiError
           ? err.message
-          : "Erro ao enviar seu currículo para análise. Tente novamente."
+          : "Erro ao salvar seu currículo. Tente novamente."
       );
     } finally {
       setIsBusy(false);
@@ -589,7 +549,7 @@ export default function FunnelChat({
         setErrorMsg("Digite o nome do cargo que você está buscando.");
         return;
       }
-      void handleDispatchAnalysis({ mode: "role", role: jobInput.trim() });
+      void handleDispatchCv({ mode: "role", role: jobInput.trim() });
     } else if (jobMode === "description") {
       if (jobInput.trim().length < 20) {
         setErrorMsg(
@@ -597,42 +557,14 @@ export default function FunnelChat({
         );
         return;
       }
-      void handleDispatchAnalysis({
+      void handleDispatchCv({
         mode: "description",
         description: jobInput.trim(),
       });
     }
   };
 
-  const handleGeneratePix = async () => {
-    setErrorMsg(null);
-    setIsBusy(true);
-    try {
-      const res = await createFunnelPixCheckout();
-      setSession(res.session);
-      const expiresAt = res.pix?.expiresAt ?? res.session.pixPayment?.expiresAt;
-      if (expiresAt) {
-        setPixSecondsLeft(
-          Math.max(0, Math.floor((Date.parse(expiresAt) - Date.now()) / 1000))
-        );
-      }
-      playSoftTone(soundEnabled);
-      trackFunnelEvent("funil_pix_gerado", {
-        amount_brl: 9.9,
-        payment_method: "pix",
-      });
-    } catch (err) {
-      setErrorMsg(
-        err instanceof FunnelApiError
-          ? err.message
-          : "Não conseguimos gerar seu Pix agora. Tente novamente."
-      );
-    } finally {
-      setIsBusy(false);
-    }
-  };
-
-  const handleCopyPix = async () => {
+  const handleCopyPixCode = async () => {
     const code = session?.pixPayment?.qrCode;
     if (!code) return;
     try {
@@ -647,8 +579,8 @@ export default function FunnelChat({
       document.execCommand("copy");
       document.body.removeChild(ta);
     }
-    setPixCopied(true);
-    window.setTimeout(() => setPixCopied(false), 3000);
+    setCopiedPix(true);
+    window.setTimeout(() => setCopiedPix(false), 3000);
   };
 
   const activeName = session?.nome || draft.nome;
@@ -659,10 +591,11 @@ export default function FunnelChat({
   const stepNum = STEP_INDEX[step];
   const stageLabel =
     STAGE_LABELS[session?.analysisStage ?? "queued"] || STAGE_LABELS.queued;
+  const pixExpired = isPixExpired(session?.pixPayment?.expiresAt);
 
   return (
     <section
-      aria-label="Assistente de Análise Gratuita de Currículo Applin"
+      aria-label="Assistente de Raio-X de Currículo Applin"
       className={`relative flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white text-[#0A2540] shadow-md ${
         compact ? "h-full w-full" : "mx-auto w-full max-w-2xl"
       }`}
@@ -773,10 +706,10 @@ export default function FunnelChat({
 
         <div className="flex flex-col items-center px-1 text-center">
           <span className="font-serif text-[17px] font-bold leading-tight text-[#0A2540] sm:text-[18px]">
-            Applin · Análise de Currículo
+            Applin · Raio-X de Currículo
           </span>
           <span className="text-[13px] font-semibold text-emerald-700">
-            ● Gratuito · Sem cadastro prévio
+            ● Diagnóstico ATS · R$ 9,90 no Pix
           </span>
         </div>
 
@@ -810,7 +743,7 @@ export default function FunnelChat({
             <span />
           )}
           <span className="text-xs font-semibold text-slate-600">
-            Etapa {stepNum} de 8
+            Etapa {stepNum} de 9
           </span>
         </div>
       )}
@@ -841,11 +774,11 @@ export default function FunnelChat({
             {/* Etapa 1: Boas-vindas + Nome */}
             <div className="max-w-[92%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-base leading-relaxed text-[#0A2540]">
               <p className="font-serif text-[18px] font-bold text-[#0A2540]">
-                Olá! Vamos avaliar o seu currículo gratuitamente.
+                Olá! Vamos preparar o Raio-X Profissional do seu currículo.
               </p>
               <p className="mt-1.5 text-slate-800">
-                Em menos de 1 minuto você descobre sua nota de 0 a 100 nos
-                filtros automáticos das empresas e o que corrigir agora.
+                Envie seu PDF ou Word, pague R$ 9,90 no Pix e receba sua nota
+                ATS, pontos fortes e 3 ajustes prioritários.
               </p>
               <p className="mt-2 font-bold text-[#0A2540]">
                 Como você prefere ser chamado(a)?
@@ -887,9 +820,8 @@ export default function FunnelChat({
             {/* Etapa 4: E-mail + LGPD */}
             {stepNum >= 4 && (
               <div className="max-w-[92%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-base leading-relaxed text-[#0A2540]">
-                Para qual <strong>e-mail</strong> podemos enviar o resumo da sua
-                avaliação? Confirme também sua autorização de privacidade
-                abaixo.
+                Para qual <strong>e-mail</strong> podemos enviar o seu Raio-X
+                ATS? Confirme também sua autorização de privacidade abaixo.
               </div>
             )}
             {activeEmail && stepNum > 4 && (
@@ -925,7 +857,20 @@ export default function FunnelChat({
               </div>
             )}
 
-            {/* Etapa 7: Processamento assíncrono */}
+            {/* Etapa 7: Checkout Pix R$ 9,90 antes da IA */}
+            {step === "checkout" && (
+              <FunnelPixCheckoutCard
+                session={session}
+                fallbackEmail={activeEmail}
+                pixExpired={pixExpired}
+                isGeneratingPix={isGeneratingPix}
+                copiedPix={copiedPix}
+                onGeneratePix={() => void handleGeneratePix()}
+                onCopyPixCode={() => void handleCopyPixCode()}
+              />
+            )}
+
+            {/* Etapa 8: Processamento assíncrono pós-Pix */}
             {step === "processing" && (
               <div className="max-w-[92%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-base leading-relaxed text-[#0A2540]">
                 {session?.analysisStage === "failed" ? (
@@ -956,25 +901,19 @@ export default function FunnelChat({
                       </span>
                     </div>
                     <p className="text-sm text-slate-600">
-                      Aguarde alguns instantes, estamos preparando seu
-                      diagnóstico gratuito.
+                      Aguarde alguns instantes, estamos preparando o seu Raio-X
+                      ATS.
                     </p>
                   </div>
                 )}
               </div>
             )}
 
-            {/* Etapa 8: Resultado + Prévia Bloqueada + Checkout Pix Inline */}
+            {/* Etapa 9: Resultado completo do Raio-X */}
             {step === "result" && session?.analysisPreview && (
-              <FunnelResultPixStep
+              <FunnelDiagnosticResultCard
                 session={session}
-                activeName={activeName}
-                activeEmail={activeEmail}
-                isBusy={isBusy}
-                pixCopied={pixCopied}
-                pixSecondsLeft={pixSecondsLeft}
-                onGeneratePix={() => void handleGeneratePix()}
-                onCopyPix={() => void handleCopyPix()}
+                fallbackEmail={activeEmail}
               />
             )}
 
@@ -991,38 +930,41 @@ export default function FunnelChat({
       </div>
 
       {/* D. ÁREA DE INTERAÇÃO FIXA NA BASE (ETAPAS 1 A 6) */}
-      {!isHydrating && step !== "processing" && step !== "result" && (
-        <FunnelChatControls
-          step={step}
-          inputValue={inputValue}
-          onInputChange={setInputValue}
-          showCustomArea={showCustomArea}
-          analysisConsent={analysisConsent}
-          onAnalysisConsentChange={setAnalysisConsent}
-          marketingOptIn={marketingOptIn}
-          onMarketingOptInChange={setMarketingOptIn}
-          stagedFile={stagedFile}
-          jobMode={jobMode}
-          onSelectJobMode={(mode) => {
-            setJobMode(mode);
-            setJobInput("");
-            setErrorMsg(null);
-          }}
-          jobInput={jobInput}
-          onJobInputChange={setJobInput}
-          isBusy={isBusy}
-          fileInputRef={fileInputRef}
-          onNomeSubmit={handleNomeSubmit}
-          onAreaSelect={handleAreaSelect}
-          onAreaSubmit={handleAreaSubmit}
-          onCidadeSubmit={handleCidadeSubmit}
-          onEmailSubmit={handleEmailSubmit}
-          onFileSelected={handleFileSelected}
-          onChangeFile={() => setStep("upload")}
-          onSkipJob={() => void handleDispatchAnalysis({ mode: "skip" })}
-          onTargetJobSubmit={handleTargetJobSubmit}
-        />
-      )}
+      {!isHydrating &&
+        step !== "checkout" &&
+        step !== "processing" &&
+        step !== "result" && (
+          <FunnelChatControls
+            step={step}
+            inputValue={inputValue}
+            onInputChange={setInputValue}
+            showCustomArea={showCustomArea}
+            analysisConsent={analysisConsent}
+            onAnalysisConsentChange={setAnalysisConsent}
+            marketingOptIn={marketingOptIn}
+            onMarketingOptInChange={setMarketingOptIn}
+            stagedFile={stagedFile}
+            jobMode={jobMode}
+            onSelectJobMode={(mode) => {
+              setJobMode(mode);
+              setJobInput("");
+              setErrorMsg(null);
+            }}
+            jobInput={jobInput}
+            onJobInputChange={setJobInput}
+            isBusy={isBusy}
+            fileInputRef={fileInputRef}
+            onNomeSubmit={handleNomeSubmit}
+            onAreaSelect={handleAreaSelect}
+            onAreaSubmit={handleAreaSubmit}
+            onCidadeSubmit={handleCidadeSubmit}
+            onEmailSubmit={handleEmailSubmit}
+            onFileSelected={handleFileSelected}
+            onChangeFile={() => setStep("upload")}
+            onSkipJob={() => void handleDispatchCv({ mode: "skip" })}
+            onTargetJobSubmit={handleTargetJobSubmit}
+          />
+        )}
 
       {/* E. AVISO DISCRETO LGPD NA BASE DO CHAT */}
       <div className="shrink-0 border-t border-slate-200 bg-white px-4 py-2 text-center text-xs text-slate-600">

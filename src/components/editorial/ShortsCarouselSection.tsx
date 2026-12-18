@@ -28,22 +28,31 @@ export function ShortVideoCard({
   const clusterMeta = VIDEO_CLUSTER_BY_ID[classifyVideoCluster(short)];
   const hasDuration = Boolean(short.durationLabel?.trim());
   const formattedDate = formatEditorialDate(short.publishedAt, "short");
+  const thumbnailSrc =
+    short.thumbnailUrl?.trim() ||
+    (short.youtubeId ? `https://i.ytimg.com/vi/${short.youtubeId}/hqdefault.jpg` : "");
 
   return (
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`Assistir vídeo curto: ${displayTitle}`}
       className={`group flex flex-col text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BA2221] focus-visible:ring-offset-2 rounded-xl ${className}`}
     >
       <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-[#0A2540] shadow-sm">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={short.thumbnailUrl}
-          alt={displayTitle}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-        />
+        {thumbnailSrc && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={thumbnailSrc}
+              alt=""
+              width={270}
+              height={480}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          </>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-black/25" />
 
         {hasDuration && (

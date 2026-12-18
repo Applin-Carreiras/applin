@@ -3,6 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { act } from "react";
 import FunnelChat from "./FunnelChat";
 import * as apiClient from "@/lib/funnel/apiClient";
+import * as telemetry from "@/lib/funnel/telemetry";
 
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -22,7 +23,7 @@ async function setInputValue(input: HTMLInputElement, value: string) {
   });
 }
 
-describe("FunnelChat (RD-Style UI + Pix Inline + API)", () => {
+describe("FunnelChat (RD-Style UI + Diagnóstico Pago R$ 9,90 via Pix)", () => {
   let container: HTMLDivElement | null = null;
   let root: Root | null = null;
 
@@ -33,9 +34,11 @@ describe("FunnelChat (RD-Style UI + Pix Inline + API)", () => {
     document.body.appendChild(container);
     root = createRoot(container);
     vi.restoreAllMocks();
+    vi.spyOn(telemetry, "trackFunnelEvent").mockImplementation(() => ({}));
   });
 
   afterEach(async () => {
+    vi.useRealTimers();
     if (root) {
       await act(async () => {
         root?.unmount();
@@ -106,6 +109,8 @@ describe("FunnelChat (RD-Style UI + Pix Inline + API)", () => {
     await act(async () => {
       backFromMenuBtn.click();
     });
+
+    expect(container!.textContent?.toLowerCase()).not.toContain("análise gratuita");
 
     // 1. Nome
     const nomeInput = container!.querySelector(
@@ -178,68 +183,97 @@ describe("FunnelChat (RD-Style UI + Pix Inline + API)", () => {
     expect(container!.textContent).toContain("Toque para anexar seu currículo");
   });
 
-  it("generates inline Pix QR Code when user clicks R$ 9,90 CTA on analisado session", async () => {
-    const baseSession: apiClient.FunnelSessionDto = {
-      funnelId: "fnl_done123",
-      status: "analisado",
+  it("renders Pix R$ 9,90 checkout when session is cv_recebido, generates QR code and transitions on paid polling", async () => {
+    vi.useFakeTimers();
+
+    const cvSession: apiClient.FunnelSessionDto = {
+      funnelId: "fnl_pix_flow",
+      status: "cv_recebido",
       nome: "Carlos",
       area: "Logística",
       cidade: "Curitiba",
       email: "carlos@exemplo.com",
-      consentimento: { analysisAccepted: true, marketingOptIn: false },
+      consentimento: { analysisAccepted: true, marketingOptIn: true },
       resumeFilename: "cv.pdf",
-      targetJob: null,
-      analysisStage: "completed",
+      targetJob: { mode: "skip" },
+      analysisStage: "idle",
       analysisError: null,
+      analysisPreview: null,
+      pixPayment: null,
+      isCustomer: false,
+      updatedAt: new Date().toISOString(),
+    };
+
+    const aguardandoPixSession: apiClient.FunnelSessionDto = {
+      ...cvSession,
+      status: "aguardando_pix",
+      pixPayment: {
+        paymentId: "mp-990",
+        amountBrl: 9.9,
+        qrCode: "000201PIXTESTE990",
+        qrCodeBase64: "iVBORw0KGgo=",
+        expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+      },
+    };
+
+    const deliveredSession: apiClient.FunnelSessionDto = {
+      ...aguardandoPixSession,
+      status: "entregue",
+      isCustomer: true,
+      paidAt: new Date().toISOString(),
+      deliveredAt: new Date().toISOString(),
+      analysisStage: "completed",
       analysisPreview: {
-        score: 79,
+        score: 82,
         summaryFeedback: "Boa base operacional, mas faltam indicadores claros.",
         strengths: ["8 anos de experiência.", "Domínio de estoque."],
         painPoints: ["Sem resumo no topo.", "Sem métricas.", "Layout antigo."],
         jobMatch: null,
       },
-      updatedAt: new Date().toISOString(),
     };
 
-    vi.spyOn(apiClient, "getFunnelSession").mockResolvedValue(baseSession);
-    const pixSpy = vi
+    const getSessionSpy = vi
+      .spyOn(apiClient, "getFunnelSession")
+      .mockResolvedValueOnce(cvSession)
+      .mockResolvedValue(deliveredSession);
+
+    const createPixSpy = vi
       .spyOn(apiClient, "createFunnelPixCheckout")
       .mockResolvedValue({
-        pix: {
-          paymentId: "mp-123",
-          amountBrl: 9.9,
-          qrCode: "00020126580014BR.GOV.BCB.PIX",
-          qrCodeBase64: "iVBORw0KGgo=",
-          expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
-        },
-        session: {
-          ...baseSession,
-          status: "aguardando_pix",
-          pixPayment: {
-            paymentId: "mp-123",
-            amountBrl: 9.9,
-            qrCode: "00020126580014BR.GOV.BCB.PIX",
-            qrCodeBase64: "iVBORw0KGgo=",
-            expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
-          },
-        },
+        pix: aguardandoPixSession.pixPayment,
+        session: aguardandoPixSession,
       });
 
     await act(async () => {
       root!.render(<FunnelChat />);
     });
 
-    expect(container!.textContent).toContain("79");
-    const ctaBtn = [...container!.querySelectorAll("button")].find((b) =>
-      b.textContent?.includes("Desbloquear via Pix por R$ 9,90")
+    expect(container!.textContent).toContain("R$ 9,90");
+    expect(container!.textContent).toContain("Gerar QR Code Pix (R$ 9,90)");
+
+    const genBtn = [...container!.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes("Gerar QR Code Pix")
     );
-    expect(ctaBtn).toBeTruthy();
+    expect(genBtn).toBeTruthy();
 
     await act(async () => {
-      ctaBtn!.click();
+      genBtn!.click();
     });
 
-    expect(pixSpy).toHaveBeenCalledTimes(1);
+    expect(createPixSpy).toHaveBeenCalledTimes(1);
+    expect(container!.textContent).toContain("000201PIXTESTE990");
     expect(container!.textContent).toContain("Copiar código Pix");
+
+    // Avança o timer de polling (3s) -> confirma pagamento e exibe Raio-X completo
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(3100);
+    });
+
+    expect(getSessionSpy).toHaveBeenCalledTimes(2);
+    expect(container!.textContent).toContain("82");
+    expect(container!.textContent).toContain("8 anos de experiência.");
+    expect(container!.textContent).toContain("Abrir Ferramentas Gratuitas do Applin");
+    expect(container!.textContent?.toLowerCase()).not.toContain("revisão humana");
+    expect(container!.textContent?.toLowerCase()).not.toContain("currículo reescrito");
   });
 });
