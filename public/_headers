@@ -1,3 +1,6 @@
 /favicon.ico
   X-Robots-Tag: noindex
   Cache-Control: public, max-age=86400
+
+/robots.txt
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
