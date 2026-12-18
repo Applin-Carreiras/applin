@@ -3,6 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { act } from "react";
 import FunnelChat from "./FunnelChat";
 import * as apiClient from "@/lib/funnel/apiClient";
+import * as parser from "@/lib/editorial/curriculo-ats/parser";
 import * as telemetry from "@/lib/funnel/telemetry";
 
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -23,7 +24,7 @@ async function setInputValue(input: HTMLInputElement, value: string) {
   });
 }
 
-describe("FunnelChat (RD-Style UI + Diagnóstico Pago R$ 9,90 via Pix)", () => {
+describe("FunnelChat V2 (Upload + Prévia Local -> Nome/Vaga -> E-mail/LGPD -> Pix Automático)", () => {
   let container: HTMLDivElement | null = null;
   let root: Root | null = null;
 
@@ -51,14 +52,20 @@ describe("FunnelChat (RD-Style UI + Diagnóstico Pago R$ 9,90 via Pix)", () => {
     root = null;
   });
 
-  it("guides user through nome -> area chip -> cidade -> email with separate LGPD consent and RD menu", async () => {
+  it("guides user through upload -> local preview -> nome + vaga -> email/LGPD -> auto Pix checkout", async () => {
     vi.spyOn(apiClient, "getFunnelSession").mockResolvedValue(null);
+    vi.spyOn(parser, "extractTextFromUpload").mockResolvedValue(
+      "Maria Silva maria@exemplo.com (11) 98888-7777 Experiência Profissional em Auxiliar Administrativo Formação Ensino Médio Habilidades Excel e atendimento ".repeat(
+        4
+      )
+    );
+
     const startSpy = vi.spyOn(apiClient, "startFunnelSession").mockResolvedValue({
-      funnelId: "fnl_test123",
+      funnelId: "fnl_v2_123",
       status: "iniciado",
       nome: "Maria",
-      area: "Administrativo",
-      cidade: "São Paulo",
+      area: "Auxiliar Administrativo",
+      cidade: "Brasil",
       email: null,
       consentimento: { analysisAccepted: false, marketingOptIn: false },
       resumeFilename: null,
@@ -69,11 +76,11 @@ describe("FunnelChat (RD-Style UI + Diagnóstico Pago R$ 9,90 via Pix)", () => {
       updatedAt: new Date().toISOString(),
     });
     const emailSpy = vi.spyOn(apiClient, "captureFunnelEmail").mockResolvedValue({
-      funnelId: "fnl_test123",
+      funnelId: "fnl_v2_123",
       status: "email_capturado",
       nome: "Maria",
-      area: "Administrativo",
-      cidade: "São Paulo",
+      area: "Auxiliar Administrativo",
+      cidade: "Brasil",
       email: "maria@exemplo.com",
       consentimento: {
         analysisAccepted: true,
@@ -87,12 +94,60 @@ describe("FunnelChat (RD-Style UI + Diagnóstico Pago R$ 9,90 via Pix)", () => {
       analysisPreview: null,
       updatedAt: new Date().toISOString(),
     });
+    vi.spyOn(apiClient, "requestResumeUploadUrl").mockResolvedValue({
+      url: "https://s3.example.com/presigned",
+      key: "resumes/fnl_v2_123/cv.pdf",
+      contentType: "application/pdf",
+      expiresInSeconds: 300,
+    });
+    vi.spyOn(apiClient, "uploadResumeToPresignedUrl").mockResolvedValue(undefined);
+    const cvReceivedSession: apiClient.FunnelSessionDto = {
+      funnelId: "fnl_v2_123",
+      status: "cv_recebido",
+      nome: "Maria",
+      area: "Auxiliar Administrativo",
+      cidade: "Brasil",
+      email: "maria@exemplo.com",
+      consentimento: { analysisAccepted: true, marketingOptIn: false },
+      resumeFilename: "Curriculo_Maria.pdf",
+      targetJob: { mode: "role", role: "Auxiliar Administrativo" },
+      analysisStage: "idle",
+      analysisError: null,
+      analysisPreview: null,
+      pixPayment: null,
+      updatedAt: new Date().toISOString(),
+    };
+    const submitSpy = vi
+      .spyOn(apiClient, "submitResumeForAnalysis")
+      .mockResolvedValue(cvReceivedSession);
+    const createPixSpy = vi
+      .spyOn(apiClient, "createFunnelPixCheckout")
+      .mockResolvedValue({
+        pix: {
+          paymentId: "mp-v2",
+          amountBrl: 9.9,
+          qrCode: "000201V2PIX",
+          qrCodeBase64: "iVBORw0KGgo=",
+          expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+        },
+        session: {
+          ...cvReceivedSession,
+          status: "aguardando_pix",
+          pixPayment: {
+            paymentId: "mp-v2",
+            amountBrl: 9.9,
+            qrCode: "000201V2PIX",
+            qrCodeBase64: "iVBORw0KGgo=",
+            expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+          },
+        },
+      });
 
     await act(async () => {
       root!.render(<FunnelChat />);
     });
 
-    // Abre e fecha menu estilo RD Station (•••) com switch de som
+    // Menu (•••) continua acessível
     const menuBtn = container!.querySelector(
       'button[aria-label="Abrir menu da conversa"]'
     ) as HTMLButtonElement;
@@ -101,66 +156,80 @@ describe("FunnelChat (RD-Style UI + Diagnóstico Pago R$ 9,90 via Pix)", () => {
       menuBtn.click();
     });
     expect(container!.textContent).toContain("Notificações sonoras de conversas");
-    expect(container!.textContent).toContain("Iniciar nova conversa");
-
-    const backFromMenuBtn = container!.querySelector(
-      'button[aria-label="Voltar para a conversa"]'
-    ) as HTMLButtonElement;
     await act(async () => {
-      backFromMenuBtn.click();
+      (
+        container!.querySelector(
+          'button[aria-label="Voltar para a conversa"]'
+        ) as HTMLButtonElement
+      ).click();
     });
 
-    expect(container!.textContent?.toLowerCase()).not.toContain("análise gratuita");
+    // 1. Upload imediato na abertura (sem preço repetido)
+    expect(container!.textContent).toContain("Toque para enviar seu currículo");
+    expect(container!.textContent).not.toContain("Etapa 1 de 9");
 
-    // 1. Nome
+    const fileInput = container!.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
+    const file = new File(["%PDF-1.4 mock"], "Curriculo_Maria.pdf", {
+      type: "application/pdf",
+    });
+    Object.defineProperty(file, "arrayBuffer", {
+      value: async () => new Uint8Array([1, 2, 3]).buffer,
+    });
+    await act(async () => {
+      Object.defineProperty(fileInput, "files", {
+        value: [file],
+        configurable: true,
+      });
+      fileInput.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    // Verifica Prévia Técnica Local Gratuita
+    expect(container!.textContent).toContain("Leitura inicial concluída (gratuita)");
+
+    // 2. Nome (minúscula -> capitalizado) + Cargo desejado em destaque
     const nomeInput = container!.querySelector(
-      'input[placeholder="Digite seu primeiro nome ou apelido..."]'
+      "#funnel-first-name"
     ) as HTMLInputElement;
     expect(nomeInput).toBeTruthy();
-    await setInputValue(nomeInput, "Maria");
-    await act(async () => {
-      container!.querySelector('button[type="submit"]')?.dispatchEvent(
-        new MouseEvent("click", { bubbles: true })
-      );
-    });
+    await setInputValue(nomeInput, "maria");
 
-    // 2. Área via chip rápido
-    const areaChip = [...container!.querySelectorAll("button")].find(
-      (b) => b.textContent?.trim() === "Administrativo"
+    const roleBtn = [...container!.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes("Informar cargo desejado")
     );
-    expect(areaChip).toBeTruthy();
+    expect(roleBtn).toBeTruthy();
     await act(async () => {
-      areaChip!.click();
+      roleBtn!.click();
     });
 
-    // 3. Cidade
-    const cidadeInput = container!.querySelector(
-      'input[placeholder="Ex.: Campinas, SP"]'
+    const roleInput = container!.querySelector(
+      'input[placeholder*="Auxiliar Administrativo"]'
     ) as HTMLInputElement;
-    expect(cidadeInput).toBeTruthy();
-    await setInputValue(cidadeInput, "São Paulo");
+    await setInputValue(roleInput, "Auxiliar Administrativo");
     await act(async () => {
       container!.querySelector('button[type="submit"]')?.dispatchEvent(
         new MouseEvent("click", { bubbles: true })
       );
     });
 
-    expect(startSpy).toHaveBeenCalledTimes(1);
+    // 3. E-mail + LGPD humana (sem DeepSeek e sem "(LGPD confirmada)")
+    expect(container!.textContent).toContain("Prazer, Maria!");
+    expect(container!.textContent).not.toContain("DeepSeek");
 
-    // 4. E-mail exige consentimento de análise separado do marketing
     const emailInput = container!.querySelector(
       'input[type="email"]'
     ) as HTMLInputElement;
-    expect(emailInput).toBeTruthy();
     await setInputValue(emailInput, "maria@exemplo.com");
+
+    // Exige consentimento obrigatório
     await act(async () => {
       container!.querySelector('button[type="submit"]')?.dispatchEvent(
         new MouseEvent("click", { bubbles: true })
       );
     });
-
     expect(container!.textContent).toContain("confirme o consentimento de análise");
-    expect(emailSpy).not.toHaveBeenCalled();
+    expect(startSpy).not.toHaveBeenCalled();
 
     const checkboxes = container!.querySelectorAll('input[type="checkbox"]');
     expect(checkboxes.length).toBe(2);
@@ -173,17 +242,27 @@ describe("FunnelChat (RD-Style UI + Diagnóstico Pago R$ 9,90 via Pix)", () => {
       );
     });
 
+    expect(startSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        nome: "Maria",
+        area: "Auxiliar Administrativo",
+        cidade: "Brasil",
+      })
+    );
     expect(emailSpy).toHaveBeenCalledWith(
       expect.objectContaining({
         email: "maria@exemplo.com",
         analysisAccepted: true,
-        marketingOptIn: false,
       })
     );
-    expect(container!.textContent).toContain("Toque para anexar seu currículo");
+    expect(submitSpy).toHaveBeenCalledTimes(1);
+    expect(createPixSpy).toHaveBeenCalledTimes(1);
+    expect(container!.textContent).toContain("000201V2PIX");
+    expect(container!.textContent).toContain("Copiar código Pix");
+    expect(container!.textContent).not.toContain("LGPD confirmada");
   });
 
-  it("renders Pix R$ 9,90 checkout when session is cv_recebido, generates QR code and transitions on paid polling", async () => {
+  it("auto-generates Pix when resuming cv_recebido session and transitions on paid polling", async () => {
     vi.useFakeTimers();
 
     const cvSession: apiClient.FunnelSessionDto = {
@@ -248,18 +327,7 @@ describe("FunnelChat (RD-Style UI + Diagnóstico Pago R$ 9,90 via Pix)", () => {
       root!.render(<FunnelChat />);
     });
 
-    expect(container!.textContent).toContain("R$ 9,90");
-    expect(container!.textContent).toContain("Gerar QR Code Pix (R$ 9,90)");
-
-    const genBtn = [...container!.querySelectorAll("button")].find((b) =>
-      b.textContent?.includes("Gerar QR Code Pix")
-    );
-    expect(genBtn).toBeTruthy();
-
-    await act(async () => {
-      genBtn!.click();
-    });
-
+    // Pix é gerado automaticamente ao entrar em checkout sem pix ativo
     expect(createPixSpy).toHaveBeenCalledTimes(1);
     expect(container!.textContent).toContain("000201PIXTESTE990");
     expect(container!.textContent).toContain("Copiar código Pix");
@@ -272,8 +340,12 @@ describe("FunnelChat (RD-Style UI + Diagnóstico Pago R$ 9,90 via Pix)", () => {
     expect(getSessionSpy).toHaveBeenCalledTimes(2);
     expect(container!.textContent).toContain("82");
     expect(container!.textContent).toContain("8 anos de experiência.");
-    expect(container!.textContent).toContain("Abrir Ferramentas Gratuitas do Applin");
+    expect(container!.textContent).toContain(
+      "Abrir Ferramentas Gratuitas do Applin"
+    );
     expect(container!.textContent?.toLowerCase()).not.toContain("revisão humana");
-    expect(container!.textContent?.toLowerCase()).not.toContain("currículo reescrito");
+    expect(container!.textContent?.toLowerCase()).not.toContain(
+      "currículo reescrito"
+    );
   });
 });

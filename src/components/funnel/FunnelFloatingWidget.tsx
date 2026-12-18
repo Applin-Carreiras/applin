@@ -59,7 +59,7 @@ export default function FunnelFloatingWidget({
                 onClick={() => setOpen(true)}
                 className="max-w-[236px] cursor-pointer rounded-2xl border border-slate-300 bg-white px-4 py-3 text-left text-[15px] font-bold leading-snug text-[#0A2540] shadow-xl transition hover:bg-slate-50"
               >
-                Raio-X do seu currículo em 1 min
+                Seu currículo passa na triagem?
               </button>
               <button
                 type="button"

@@ -83,70 +83,88 @@ export function FunnelPixCheckoutCard(props: {
         </p>
 
         {!session?.pixPayment || pixExpired ? (
-          <button
-            type="button"
-            disabled={isGeneratingPix}
-            onClick={onGeneratePix}
-            className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#BA2221] px-5 text-base font-bold text-white hover:bg-[#9d1a19] disabled:opacity-60"
-          >
-            <QrCode className="h-5 w-5" aria-hidden="true" />
-            <span>
-              {isGeneratingPix
-                ? "Gerando QR Code Pix..."
-                : pixExpired
+          isGeneratingPix ? (
+            <div
+              role="status"
+              className="mt-5 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-xl border border-[#0A2540]/20 bg-white px-5 text-sm font-bold text-[#0A2540]"
+            >
+              <RefreshCw className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span>Gerando seu código Pix automaticamente...</span>
+            </div>
+          ) : (
+            <button
+              type="button"
+              disabled={isGeneratingPix}
+              onClick={onGeneratePix}
+              className="mt-5 inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#BA2221] px-5 text-base font-bold text-white hover:bg-[#9d1a19] disabled:opacity-60"
+            >
+              <QrCode className="h-5 w-5" aria-hidden="true" />
+              <span>
+                {pixExpired
                   ? "Gerar novo Pix (R$ 9,90)"
                   : "Gerar QR Code Pix (R$ 9,90)"}
-            </span>
-          </button>
+              </span>
+            </button>
+          )
         ) : (
           <div className="mt-5 space-y-4 rounded-xl border border-slate-200 bg-white p-4">
-            <div className="flex flex-col items-center text-center">
-              {session.pixPayment.qrCodeBase64 ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={`data:image/png;base64,${session.pixPayment.qrCodeBase64}`}
-                  alt="QR Code Pix para pagamento de R$ 9,90"
-                  className="h-48 w-48 rounded-lg border border-slate-200 p-2"
-                />
-              ) : null}
-              <p className="mt-2 text-sm font-semibold text-[#0A2540]">
-                Escaneie o QR Code no app do seu banco ou copie o código abaixo:
-              </p>
-            </div>
+            <div className="flex flex-col gap-4">
+              {/* Mobile-first: Copiar código Pix aparece primeiro no celular */}
+              <div className="order-1 space-y-3 sm:order-2">
+                <p className="text-center text-sm font-semibold text-[#0A2540] sm:hidden">
+                  Copie o código abaixo e pague no app do seu banco:
+                </p>
 
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-              <p className="break-all font-mono text-xs text-slate-700">
-                {session.pixPayment.qrCode}
-              </p>
-            </div>
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={onCopyPixCode}
+                    className="inline-flex min-h-[50px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0A2540] px-4 text-base font-bold text-white hover:bg-[#13385e]"
+                  >
+                    {copiedPix ? (
+                      <>
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                        <span>Código Pix copiado!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-4 w-4" aria-hidden="true" />
+                        <span>Copiar código Pix</span>
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isGeneratingPix}
+                    onClick={onGeneratePix}
+                    className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-[#0A2540] hover:bg-slate-50 disabled:opacity-60"
+                  >
+                    <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                    <span>Gerar novo Pix</span>
+                  </button>
+                </div>
 
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <button
-                type="button"
-                onClick={onCopyPixCode}
-                className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#0A2540] px-4 text-sm font-bold text-white hover:bg-[#13385e]"
-              >
-                {copiedPix ? (
-                  <>
-                    <Check className="h-4 w-4" aria-hidden="true" />
-                    <span>Código Pix copiado!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-4 w-4" aria-hidden="true" />
-                    <span>Copiar código Pix</span>
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                disabled={isGeneratingPix}
-                onClick={onGeneratePix}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-[#0A2540] hover:bg-slate-50 disabled:opacity-60"
-              >
-                <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                <span>Gerar novo Pix</span>
-              </button>
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                  <p className="break-all font-mono text-xs text-slate-700">
+                    {session.pixPayment.qrCode}
+                  </p>
+                </div>
+              </div>
+
+              {/* QR Code: primeiro no desktop (sm:order-1), secundário no mobile (order-2) */}
+              <div className="order-2 flex flex-col items-center text-center sm:order-1">
+                {session.pixPayment.qrCodeBase64 ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={`data:image/png;base64,${session.pixPayment.qrCodeBase64}`}
+                    alt="QR Code Pix para pagamento de R$ 9,90"
+                    className="h-40 w-40 rounded-lg border border-slate-200 p-2 sm:h-48 sm:w-48"
+                  />
+                ) : null}
+                <p className="mt-2 hidden text-sm font-semibold text-[#0A2540] sm:block">
+                  Escaneie o QR Code no app do seu banco ou copie o código abaixo:
+                </p>
+              </div>
             </div>
 
             <div

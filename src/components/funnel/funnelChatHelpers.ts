@@ -1,26 +1,20 @@
 import type { AnalysisStage, FunnelSessionDto } from "@/lib/funnel/apiClient";
 
 export type OnboardingStep =
-  | "nome"
-  | "area"
-  | "cidade"
-  | "email"
   | "upload"
   | "vaga"
+  | "email"
   | "checkout"
   | "processing"
   | "result";
 
 export const STEP_INDEX: Record<OnboardingStep, number> = {
-  nome: 1,
-  area: 2,
-  cidade: 3,
-  email: 4,
-  upload: 5,
-  vaga: 6,
-  checkout: 7,
-  processing: 8,
-  result: 9,
+  upload: 1,
+  vaga: 2,
+  email: 3,
+  checkout: 4,
+  processing: 5,
+  result: 6,
 };
 
 export const STAGE_LABELS: Record<AnalysisStage, string> = {
@@ -37,8 +31,13 @@ export const STAGE_LABELS: Record<AnalysisStage, string> = {
 export interface DraftState {
   nome: string;
   area: string;
-  cidade: string;
   email: string;
+}
+
+export function formatFirstName(raw: string): string {
+  const first = raw.trim().split(/\s+/)[0] || "";
+  if (!first) return "";
+  return first.charAt(0).toUpperCase() + first.slice(1);
 }
 
 export function readUtmsFromWindow() {
@@ -55,13 +54,10 @@ export function readUtmsFromWindow() {
 }
 
 export function deriveStepFromSession(
-  session: FunnelSessionDto | null,
-  draft: DraftState
+  session: FunnelSessionDto | null
 ): OnboardingStep {
   if (!session) {
-    if (!draft.nome.trim()) return "nome";
-    if (!draft.area.trim()) return "area";
-    return "cidade";
+    return "upload";
   }
   if (session.status === "iniciado") return "email";
   if (session.status === "email_capturado") return "upload";
