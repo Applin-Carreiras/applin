@@ -312,10 +312,10 @@ export default function SalarioLiquidoCalculator() {
               />
               <div>
                 <span className="text-sm sm:text-base text-slate-800 font-medium block">
-                  Optante pelo Vale-Transporte (Desconto legal de até 6% do salário base)
+                  Optante pelo Vale-Transporte (Teto estimado de 6% do salário base)
                 </span>
                 <span className="text-xs sm:text-sm text-slate-500">
-                  Conforme a Lei 7.418/85, o desconto é de até 6% ou o valor real gasto em passagens.
+                  Teto estimado de 6% (Decreto 10.854/2021): na folha real, o desconto é limitado ao menor valor entre 6% do salário base e o custo mensal das passagens.
                 </span>
               </div>
             </label>
@@ -458,7 +458,7 @@ export default function SalarioLiquidoCalculator() {
             {resultado.valeTransporte > 0 && (
               <div className="px-5 py-3.5 grid grid-cols-12 gap-2 hover:bg-slate-50/50 text-sm">
                 <div className="col-span-6 sm:col-span-7 font-medium text-slate-900">
-                  103 — Vale-Transporte (Limite de 6% do salário base)
+                  103 — Vale-Transporte (Teto estimado de 6% do salário base)
                 </div>
                 <div className="col-span-3 sm:col-span-3 text-right text-slate-400">-</div>
                 <div className="col-span-3 sm:col-span-2 text-right font-semibold text-rose-700">

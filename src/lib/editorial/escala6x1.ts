@@ -14,14 +14,14 @@ export const JORNADAS_CLT: Readonly<Record<DivisorJornadaClt, JornadaCltInfo>> =
     horasSemanais: 44,
     labelCurto: "Escala 6x1 (44h/sem)",
     labelSelect: "Escala 6x1 (44h/sem • divisor 220)",
-    descricao: "Padrão constitucional atual de 44 horas semanais.",
+    descricao: "Cenário anterior de 44 horas semanais.",
   },
   210: {
     divisor: 210,
     horasSemanais: 42,
     labelCurto: "Transição 42h/sem",
     labelSelect: "Transição 42h/sem • divisor 210",
-    descricao: "Cenário intermediário de redução gradual de jornada.",
+    descricao: "Transição geral para 42h/sem e 2 folgas desde 16/12 (R$ 11,90/h em R$ 2.500).",
   },
   200: {
     divisor: 200,

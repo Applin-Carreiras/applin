@@ -51,7 +51,7 @@ const CHIPS_SALARIO = [
 export default function Escala6x1Simulator() {
   const [salarioBruto, setSalarioBruto] = useState<number>(1621);
   const [salarioInput, setSalarioInput] = useState<string>("1.621,00");
-  const [divisorAtual, setDivisorAtual] = useState<DivisorJornadaClt>(220);
+  const [divisorAtual, setDivisorAtual] = useState<DivisorJornadaClt>(210);
   const [divisorComparacao, setDivisorComparacao] = useState<DivisorJornadaClt>(200);
 
   const [mostrarAdicionais, setMostrarAdicionais] = useState<boolean>(false);
@@ -109,7 +109,7 @@ export default function Escala6x1Simulator() {
   const handleLimpar = () => {
     setSalarioBruto(0);
     setSalarioInput("");
-    setDivisorAtual(220);
+    setDivisorAtual(210);
     setDivisorComparacao(200);
     setHe50(0);
     setHe100(0);
