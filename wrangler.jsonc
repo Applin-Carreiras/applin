@@ -56,5 +56,46 @@
   "vars": {
     "NEXT_PUBLIC_SITE_URL": "https://applin.com.br",
     "BLOG_CDN_BASE_URL": "https://cdn.applin.com.br"
+  },
+  "env": {
+    "staging": {
+      "name": "applin-web-staging",
+      "routes": [
+        {
+          "pattern": "dev.applin.com.br",
+          "custom_domain": true
+        }
+      ],
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "applin-web-staging"
+        }
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "NEXT_INC_CACHE_KV",
+          "id": "357e8147146648909e3be3eff8245859"
+        }
+      ],
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "NEXT_CACHE_DO_QUEUE",
+            "class_name": "DOQueueHandler"
+          },
+          {
+            "name": "NEXT_TAG_CACHE_DO_SHARDED",
+            "class_name": "DOShardedTagCache"
+          }
+        ]
+      },
+      "vars": {
+        "NEXT_PUBLIC_APP_ENV": "staging",
+        "NEXT_PUBLIC_SITE_URL": "https://dev.applin.com.br",
+        "BLOG_CDN_BASE_URL": "https://cdn.applin.com.br",
+        "NEXT_PUBLIC_FUNNEL_ENABLED": "true"
+      }
+    }
   }
 }

@@ -4,10 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
-  CheckCircle2,
   FileText,
-  Lock,
-  RefreshCw,
   Send,
   ShieldCheck,
   Sparkles,
@@ -15,7 +12,12 @@ import {
 } from "lucide-react";
 import { extractTextFromUpload } from "@/lib/editorial/curriculo-ats/parser";
 import {
+  FunnelDiagnosticResultCard,
+  FunnelPixCheckoutCard,
+} from "./FunnelCheckoutAndResult";
+import {
   captureFunnelEmail,
+  createFunnelPixCheckout,
   FUNNEL_PRIVACY_POLICY_VERSION,
   FunnelApiError,
   getFunnelSession,
@@ -28,6 +30,7 @@ import {
   type FunnelSessionDto,
   type TargetJobInput,
 } from "@/lib/funnel/apiClient";
+import { bucketizeAtsScore, trackFunnelEvent } from "@/lib/funnel/telemetry";
 
 const STORAGE_KEY = "applin:funnel:onboarding-draft";
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -50,17 +53,18 @@ type OnboardingStep =
   | "email"
   | "upload"
   | "vaga"
+  | "checkout"
   | "processing"
   | "result";
 
 const STAGE_LABELS: Record<AnalysisStage, string> = {
-  idle: "Preparando sua análise...",
-  queued: "Currículo recebido! Entrando na fila de análise...",
+  idle: "Preparando seu Raio-X ATS...",
+  queued: "Pagamento confirmado! Iniciando a leitura do seu currículo...",
   reading_cv: "Lendo seu currículo e identificando experiências...",
   comparing_job: "Comparando seu perfil com os requisitos da vaga...",
-  writing_analysis: "Escrevendo diagnóstico ATS e sugestões de melhoria...",
-  completed: "Análise concluída!",
-  failed: "Não conseguimos concluir sua análise agora.",
+  writing_analysis: "Escrevendo sua nota ATS, pontos fortes e 3 ajustes prioritários...",
+  completed: "Raio-X concluído!",
+  failed: "Não conseguimos concluir seu diagnóstico agora.",
 };
 
 interface DraftState {
@@ -71,10 +75,8 @@ interface DraftState {
 }
 
 export interface FunnelChatProps {
-  /** Modo compacto para reutilização futura no botão flutuante (Issue 18). */
+  /** Modo compacto para reutilização futura. */
   compact?: boolean;
-  /** Callback opcional acionado ao clicar na oferta de R$ 9,90 (plugado ao Pix no Lote 1B). */
-  onStartCheckout?: (session: FunnelSessionDto) => void;
 }
 
 function readUtmsFromWindow() {
@@ -90,7 +92,10 @@ function readUtmsFromWindow() {
   return Object.values(utms).some(Boolean) ? utms : undefined;
 }
 
-function deriveStepFromSession(session: FunnelSessionDto | null, draft: DraftState): OnboardingStep {
+function deriveStepFromSession(
+  session: FunnelSessionDto | null,
+  draft: DraftState
+): OnboardingStep {
   if (!session) {
     if (!draft.nome.trim()) return "nome";
     if (!draft.area.trim()) return "area";
@@ -98,11 +103,29 @@ function deriveStepFromSession(session: FunnelSessionDto | null, draft: DraftSta
   }
   if (session.status === "iniciado") return "email";
   if (session.status === "email_capturado") return "upload";
-  if (session.status === "cv_recebido") return "processing";
-  return "result";
+  if (session.status === "cv_recebido" || session.status === "aguardando_pix") {
+    return "checkout";
+  }
+  if (
+    session.analysisPreview &&
+    (session.status === "entregue" || session.status === "analisado" || session.isCustomer)
+  ) {
+    return "result";
+  }
+  if (session.status === "pago") {
+    return "processing";
+  }
+  return session.analysisPreview ? "result" : "processing";
 }
 
-export default function FunnelChat({ compact = false, onStartCheckout }: FunnelChatProps) {
+function isPixExpired(expiresAt?: string | null): boolean {
+  if (!expiresAt) return false;
+  const parsed = Date.parse(expiresAt);
+  if (Number.isNaN(parsed)) return false;
+  return parsed <= Date.now();
+}
+
+export default function FunnelChat({ compact = false }: FunnelChatProps) {
   const [session, setSession] = useState<FunnelSessionDto | null>(null);
   const [draft, setDraft] = useState<DraftState>({
     nome: "",
@@ -126,15 +149,27 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
   const [jobInput, setJobInput] = useState("");
 
   const [isBusy, setIsBusy] = useState(false);
+  const [isGeneratingPix, setIsGeneratingPix] = useState(false);
+  const [copiedPix, setCopiedPix] = useState(false);
   const [isHydrating, setIsHydrating] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [checkoutNotice, setCheckoutNotice] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const trackedPaidRef = useRef(false);
+  const trackedDeliveredRef = useRef(false);
 
   // Hidrata rascunho local + sessão do servidor ao montar (persiste ao recarregar)
   useEffect(() => {
     let active = true;
+    const isResumed =
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("retomada") === "1";
+
+    trackFunnelEvent("funil_visita", {
+      funnel_step: "inicio",
+      is_resumed_session: isResumed,
+    });
+
     let localDraft: DraftState = { nome: "", area: "", cidade: "", email: "" };
     try {
       const saved = sessionStorage.getItem(STORAGE_KEY);
@@ -181,7 +216,83 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
     }
   }, [draft]);
 
-  // Polling real enquanto o Worker processa na Cloudflare Queue (Issue 21)
+  const handleGeneratePix = useCallback(async () => {
+    setErrorMsg(null);
+    setIsGeneratingPix(true);
+    try {
+      const res = await createFunnelPixCheckout();
+      setSession(res.session);
+      trackFunnelEvent("funil_pix_gerado", {
+        funnel_step: "checkout",
+        amount_brl: res.pix?.amountBrl ?? 9.9,
+        payment_method: "pix",
+      });
+      if (
+        res.session.isCustomer ||
+        res.session.status === "pago" ||
+        res.session.status === "entregue"
+      ) {
+        setStep(res.session.analysisPreview ? "result" : "processing");
+      }
+    } catch (err) {
+      setErrorMsg(
+        err instanceof FunnelApiError
+          ? err.message
+          : "Não conseguimos gerar o código Pix agora. Tente novamente."
+      );
+    } finally {
+      setIsGeneratingPix(false);
+    }
+  }, []);
+
+  // Polling automático na etapa de checkout Pix aguardando confirmação do Mercado Pago (a cada 3s)
+  useEffect(() => {
+    if (step !== "checkout") return;
+    if (!session?.pixPayment) return;
+
+    const timer = window.setInterval(async () => {
+      try {
+        const updated = await getFunnelSession();
+        if (!updated) return;
+        setSession(updated);
+
+        const isPaid = Boolean(
+          updated.isCustomer ||
+            updated.status === "pago" ||
+            updated.status === "analisado" ||
+            updated.status === "entregue"
+        );
+        if (isPaid) {
+          if (!trackedPaidRef.current) {
+            trackedPaidRef.current = true;
+            trackFunnelEvent("funil_pago", {
+              funnel_step: "pago",
+              amount_brl: 9.9,
+              payment_method: "pix",
+            });
+          }
+          if (updated.analysisPreview) {
+            if (!trackedDeliveredRef.current) {
+              trackedDeliveredRef.current = true;
+              trackFunnelEvent("funil_entregue", {
+                funnel_step: "entregue",
+                ats_score_bucket: bucketizeAtsScore(updated.analysisPreview.score),
+              });
+            }
+            setStep("result");
+          } else {
+            setStep("processing");
+          }
+        }
+      } catch {
+        // tenta novamente no próximo ciclo
+      }
+    }, 3000);
+
+    return () => window.clearInterval(timer);
+  }, [step, session?.pixPayment]);
+
+  // Polling enquanto o Worker processa o Diagnóstico DeepSeek após pagamento (a cada 2.5s)
   useEffect(() => {
     if (step !== "processing") return;
     if (session?.analysisStage === "failed") return;
@@ -191,7 +302,18 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
         const updated = await getFunnelSession();
         if (!updated) return;
         setSession(updated);
-        if (updated.status === "analisado" || updated.analysisPreview) {
+        if (
+          updated.status === "entregue" ||
+          updated.status === "analisado" ||
+          updated.analysisPreview
+        ) {
+          if (updated.analysisPreview && !trackedDeliveredRef.current) {
+            trackedDeliveredRef.current = true;
+            trackFunnelEvent("funil_entregue", {
+              funnel_step: "entregue",
+              ats_score_bucket: bucketizeAtsScore(updated.analysisPreview.score),
+            });
+          }
           setStep("result");
         }
       } catch {
@@ -273,7 +395,7 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
       setErrorMsg(
         err instanceof FunnelApiError
           ? err.message
-          : "Não foi possível iniciar sua análise agora. Tente novamente."
+          : "Não foi possível iniciar seu diagnóstico agora. Tente novamente."
       );
     } finally {
       setIsBusy(false);
@@ -284,7 +406,7 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
     e.preventDefault();
     const email = inputValue.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      setErrorMsg("Informe um e-mail válido para receber sua análise.");
+      setErrorMsg("Informe um e-mail válido para receber seu Raio-X.");
       return;
     }
     if (!analysisConsent) {
@@ -305,6 +427,10 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
       setSession(updated);
       setDraft((prev) => ({ ...prev, email }));
       setInputValue("");
+      trackFunnelEvent("funil_email", {
+        funnel_step: "email",
+        area_cluster: draft.area || undefined,
+      });
       setStep("upload");
     } catch (err) {
       setErrorMsg(
@@ -361,7 +487,7 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
     }
   };
 
-  const handleDispatchAnalysis = async (targetJob: TargetJobInput) => {
+  const handleDispatchCv = async (targetJob: TargetJobInput) => {
     if (!stagedFile) {
       setStep("upload");
       return;
@@ -381,12 +507,17 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
         targetJob,
       });
       setSession(updated);
-      setStep("processing");
+      trackFunnelEvent("funil_curriculo", {
+        funnel_step: "cv",
+        file_extension: stagedFile.extension,
+        target_job_mode: targetJob.mode,
+      });
+      setStep("checkout");
     } catch (err) {
       setErrorMsg(
         err instanceof FunnelApiError
           ? err.message
-          : "Erro ao enviar seu currículo para análise. Tente novamente."
+          : "Erro ao salvar seu currículo. Tente novamente."
       );
     } finally {
       setIsBusy(false);
@@ -400,21 +531,34 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
         setErrorMsg("Digite o nome do cargo que você está buscando.");
         return;
       }
-      void handleDispatchAnalysis({ mode: "role", role: jobInput.trim() });
+      void handleDispatchCv({ mode: "role", role: jobInput.trim() });
     } else if (jobMode === "description") {
       if (jobInput.trim().length < 20) {
         setErrorMsg("Cole os requisitos principais da vaga ou escolha outra opção.");
         return;
       }
-      void handleDispatchAnalysis({
+      void handleDispatchCv({
         mode: "description",
         description: jobInput.trim(),
       });
     }
   };
 
+  const handleCopyPixCode = async () => {
+    const code = session?.pixPayment?.qrCode;
+    if (!code) return;
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedPix(true);
+      window.setTimeout(() => setCopiedPix(false), 3000);
+    } catch {
+      setErrorMsg("Não foi possível copiar automaticamente. Selecione o código manualmente.");
+    }
+  };
+
   const stageLabel =
     STAGE_LABELS[session?.analysisStage ?? "queued"] || STAGE_LABELS.queued;
+  const pixExpired = isPixExpired(session?.pixPayment?.expiresAt);
 
   return (
     <div
@@ -430,10 +574,10 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
           </div>
           <div>
             <p className="text-base font-bold text-[#0A2540]">
-              Diagnóstico de Currículo Applin
+              Raio-X de Currículo Applin
             </p>
             <p className="text-xs text-slate-600">
-              Análise gratuita para sistemas ATS · Leva menos de 2 minutos
+              Diagnóstico ATS completo · R$ 9,90 pagamento único no Pix
             </p>
           </div>
         </div>
@@ -449,7 +593,7 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
         )}
       </div>
 
-      {/* Histórico resumido do chat */}
+      {/* Etapas do funil */}
       <div className="space-y-3">
         {isHydrating ? (
           <div
@@ -469,8 +613,9 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
         {!isHydrating && step === "nome" && (
           <form onSubmit={handleNomeSubmit} className="space-y-4">
             <div className="rounded-2xl rounded-tl-sm bg-slate-100 px-4 py-3 text-base text-[#0A2540]">
-              Olá! Vamos avaliar como o seu currículo se sai nos sistemas de
-              seleção das empresas. Como você prefere ser chamado(a)?
+              Olá! Vamos preparar o Raio-X Profissional do seu currículo para
+              sistemas de seleção ATS (R$ 9,90 no Pix). Como você prefere ser
+              chamado(a)?
             </div>
             <div className="flex gap-2">
               <input
@@ -498,7 +643,11 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
               Prazer, <strong>{draft.nome}</strong>! Em qual área você atua ou
               está buscando recolocação?
             </div>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Áreas de atuação">
+            <div
+              className="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Áreas de atuação"
+            >
               {QUICK_AREAS.map((area) => (
                 <button
                   key={area}
@@ -557,8 +706,9 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
         {!isHydrating && step === "email" && (
           <form onSubmit={handleEmailSubmit} className="space-y-4">
             <div className="rounded-2xl rounded-tl-sm bg-slate-100 px-4 py-3 text-base text-[#0A2540]">
-              Antes de enviar seu currículo, qual é o seu melhor e-mail? É por
-              ele que você pode retomar sua análise quando quiser.
+              Qual é o seu melhor e-mail? Vamos enviar uma cópia do seu Raio-X
+              ATS e um link permanente para você consultar o resultado sempre que
+              quiser.
             </div>
             <input
               type="email"
@@ -570,7 +720,7 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
               className="min-h-[48px] w-full rounded-xl border border-slate-300 px-4 text-base text-[#0A2540] focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20"
             />
 
-            {/* Consentimentos LGPD separados (Issue 06) */}
+            {/* Consentimentos LGPD separados */}
             <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
               <label className="flex cursor-pointer items-start gap-3">
                 <input
@@ -582,7 +732,7 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
                 <span>
                   <strong>Obrigatório:</strong> Autorizo o Applin a armazenar meu
                   currículo em servidor privado e processá-lo com IA (DeepSeek)
-                  para gerar minha análise, conforme a{" "}
+                  após o pagamento Pix para gerar meu diagnóstico, conforme a{" "}
                   <Link
                     href="/privacidade#analise-curriculo"
                     target="_blank"
@@ -602,9 +752,9 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
                   className="mt-1 h-4 w-4 accent-[#0A2540]"
                 />
                 <span>
-                  <strong>Opcional:</strong> Quero receber lembretes da minha
-                  análise e dicas práticas de carreira do Applin (descadastro em
-                  1 clique).
+                  <strong>Opcional:</strong> Quero receber lembretes do meu
+                  diagnóstico e dicas práticas de carreira do Applin (descadastro
+                  em 1 clique).
                 </span>
               </label>
             </div>
@@ -648,7 +798,10 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
               </span>
             </button>
             <p className="flex items-center gap-2 text-xs text-slate-500">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+              <ShieldCheck
+                className="h-4 w-4 shrink-0 text-emerald-700"
+                aria-hidden="true"
+              />
               Seu arquivo vai para armazenamento privado criptografado e expira
               automaticamente em 30 dias.
             </p>
@@ -672,8 +825,8 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
             </div>
 
             <div className="rounded-2xl rounded-tl-sm bg-slate-100 px-4 py-3 text-base text-[#0A2540]">
-              Você está mirando em alguma vaga específica agora? Se sim, eu
-              comparo seu currículo direto com os requisitos dela.
+              Você está mirando em alguma vaga específica agora? Se sim, o
+              Raio-X compara seu currículo direto com os requisitos dela.
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -710,10 +863,10 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
               <button
                 type="button"
                 disabled={isBusy}
-                onClick={() => void handleDispatchAnalysis({ mode: "skip" })}
+                onClick={() => void handleDispatchCv({ mode: "skip" })}
                 className="min-h-[44px] rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
               >
-                Pular (análise geral)
+                Pular (diagnóstico geral)
               </button>
             </div>
 
@@ -731,7 +884,7 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
                   disabled={isBusy}
                   className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#BA2221] px-5 text-base font-bold text-white hover:bg-[#9d1a19] disabled:opacity-60"
                 >
-                  {isBusy ? "Enviando..." : "Gerar minha análise gratuita"}
+                  {isBusy ? "Salvando currículo..." : "Avançar para o Pix (R$ 9,90)"}
                 </button>
               </form>
             )}
@@ -750,11 +903,23 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
                   disabled={isBusy}
                   className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#BA2221] px-5 text-base font-bold text-white hover:bg-[#9d1a19] disabled:opacity-60"
                 >
-                  {isBusy ? "Enviando..." : "Comparar e gerar análise gratuita"}
+                  {isBusy ? "Salvando currículo..." : "Avançar para o Pix (R$ 9,90)"}
                 </button>
               </form>
             )}
           </div>
+        )}
+
+        {!isHydrating && step === "checkout" && (
+          <FunnelPixCheckoutCard
+            session={session}
+            fallbackEmail={draft.email}
+            pixExpired={pixExpired}
+            isGeneratingPix={isGeneratingPix}
+            copiedPix={copiedPix}
+            onGeneratePix={() => void handleGeneratePix()}
+            onCopyPixCode={() => void handleCopyPixCode()}
+          />
         )}
 
         {!isHydrating && step === "processing" && (
@@ -768,16 +933,18 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
                 <div className="space-y-3">
                   <p className="font-semibold text-[#BA2221]">
                     {session.analysisError ||
-                      "Não conseguimos concluir sua análise agora."}
+                      "Não conseguimos concluir seu diagnóstico agora."}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setStep("upload")}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0A2540] px-4 text-sm font-bold text-white"
-                  >
-                    <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                    Tentar de novo
-                  </button>
+                  <p className="text-sm text-slate-700">
+                    Seu pagamento já foi confirmado. Escreva para{" "}
+                    <a
+                      href="mailto:contato@applin.com.br"
+                      className="font-semibold underline"
+                    >
+                      contato@applin.com.br
+                    </a>{" "}
+                    informando seu e-mail para reprocessamento imediato.
+                  </p>
                 </div>
               ) : (
                 <div className="flex items-center gap-3">
@@ -794,113 +961,10 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
         )}
 
         {!isHydrating && step === "result" && session?.analysisPreview && (
-          <div className="space-y-5">
-            <div className="rounded-2xl border border-[#0A2540]/15 bg-[#0A2540] p-5 text-white">
-              <p className="text-xs font-bold uppercase tracking-wider text-white/80">
-                Nota de Aderência ATS
-              </p>
-              <p className="mt-1 text-4xl font-extrabold">
-                {session.analysisPreview.score}
-                <span className="text-lg font-normal text-white/75">/100</span>
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-white/90">
-                {session.analysisPreview.summaryFeedback}
-              </p>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-                <h3 className="mb-2 text-sm font-bold text-emerald-950">
-                  2 Pontos Fortes
-                </h3>
-                <ul className="space-y-2 text-sm text-emerald-900">
-                  {session.analysisPreview.strengths.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-4">
-                <h3 className="mb-2 text-sm font-bold text-rose-950">
-                  3 Pontos para Corrigir
-                </h3>
-                <ul className="list-disc space-y-1.5 pl-4 text-sm text-rose-900">
-                  {session.analysisPreview.painPoints.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {session.analysisPreview.jobMatch && (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
-                <p className="font-bold text-[#0A2540]">
-                  Aderência à vaga alvo:{" "}
-                  {session.analysisPreview.jobMatch.adherenceScore}%
-                </p>
-                {session.analysisPreview.jobMatch.matchedRequirements.length >
-                  0 && (
-                  <p className="mt-2 text-slate-700">
-                    <strong>Atendidos:</strong>{" "}
-                    {session.analysisPreview.jobMatch.matchedRequirements.join(
-                      " · "
-                    )}
-                  </p>
-                )}
-                {session.analysisPreview.jobMatch.gaps.length > 0 && (
-                  <p className="mt-1 text-slate-700">
-                    <strong>Lacunas identificadas:</strong>{" "}
-                    {session.analysisPreview.jobMatch.gaps.join(" · ")}
-                  </p>
-                )}
-              </div>
-            )}
-
-            {/* Prévia bloqueada (draft nunca trafega antes do pagamento — Issue 09) */}
-            <div className="rounded-2xl border-2 border-[#0A2540] bg-white p-5">
-              <div className="flex items-start gap-3">
-                <Lock className="mt-1 h-5 w-5 shrink-0 text-[#BA2221]" />
-                <div>
-                  <h3 className="text-lg font-bold text-[#0A2540]">
-                    Receba seu currículo reescrito e revisado por R$ 9,90
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-700">
-                    Inclui a versão otimizada para sistemas ATS em{" "}
-                    <strong>PDF profissional e Word (.docx)</strong>,{" "}
-                    <strong>revisão humana pela equipe Applin</strong> antes do
-                    envio e entrega por e-mail. Garantia de reembolso integral em
-                    7 dias (
-                    <Link href="/termos#reembolso" className="underline">
-                      Termos
-                    </Link>
-                    ).
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  if (onStartCheckout) {
-                    onStartCheckout(session);
-                  } else {
-                    setCheckoutNotice(true);
-                  }
-                }}
-                className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#BA2221] px-5 text-base font-bold text-white hover:bg-[#9d1a19]"
-              >
-                Desbloquear via Pix por R$ 9,90
-              </button>
-              {checkoutNotice && (
-                <p className="mt-2 text-center text-xs text-slate-600">
-                  O checkout Pix será ativado na próxima etapa (Lote 1B).
-                </p>
-              )}
-            </div>
-          </div>
+          <FunnelDiagnosticResultCard
+            session={session}
+            fallbackEmail={draft.email}
+          />
         )}
 
         {errorMsg && (

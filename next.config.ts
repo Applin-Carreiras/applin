@@ -35,6 +35,16 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      ...(process.env.NEXT_PUBLIC_APP_ENV === "staging"
+        ? [
+            {
+              source: "/:path*",
+              headers: [
+                { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+              ],
+            },
+          ]
+        : []),
       {
         source: "/robots.txt",
         headers: [

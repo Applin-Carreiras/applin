@@ -39,6 +39,14 @@ export interface PublicAnalysisPreview {
   } | null;
 }
 
+export interface FunnelPixPaymentDto {
+  paymentId: string;
+  amountBrl: number;
+  qrCode: string;
+  qrCodeBase64: string;
+  expiresAt: string;
+}
+
 export interface FunnelSessionDto {
   funnelId: string;
   status: FunnelStatus;
@@ -58,6 +66,10 @@ export interface FunnelSessionDto {
   analysisStage: AnalysisStage;
   analysisError: string | null;
   analysisPreview: PublicAnalysisPreview | null;
+  pixPayment?: FunnelPixPaymentDto | null;
+  isCustomer?: boolean;
+  paidAt?: string | null;
+  deliveredAt?: string | null;
   updatedAt: string;
 }
 
@@ -265,4 +277,15 @@ export async function recordScannedPdfEvent(): Promise<void> {
   await funnelRequest<{ recorded: boolean }>("/events/scanned-pdf", {
     method: "POST",
   }).catch(() => {});
+}
+
+export interface FunnelPixCheckoutResponse {
+  pix?: FunnelPixPaymentDto | null;
+  session: FunnelSessionDto;
+}
+
+export function createFunnelPixCheckout(): Promise<FunnelPixCheckoutResponse> {
+  return funnelRequest<FunnelPixCheckoutResponse>("/checkout/pix", {
+    method: "POST",
+  });
 }
