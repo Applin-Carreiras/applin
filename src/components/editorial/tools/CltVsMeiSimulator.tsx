@@ -190,7 +190,7 @@ export default function CltVsMeiSimulator() {
           <div>
             <p className="text-sm font-bold text-[#0A2540]">Comparativo ao vivo sem cadastro</p>
             <p className="text-xs text-slate-600">
-              Regras vigentes INSS 2026 + Isenção IRPF até R$ 5.000 (Lei nº 15.270/2025)
+              Parâmetros vigentes de 2026 (DAS 2026 e teto MEI de R$ 81 mil) até validação das tabelas de 2027 (LC 238/2026 condiciona R$ 110 mil à LOA) • INSS 2026 + Isenção IRPF até R$ 5.000 (Lei nº 15.270/2025)
             </p>
           </div>
         </div>
