@@ -1,36 +1,44 @@
 import type { AnalysisStage, FunnelSessionDto } from "@/lib/funnel/apiClient";
 
 export type OnboardingStep =
+  | "nome"
+  | "area"
+  | "cidade"
+  | "email"
   | "upload"
   | "vaga"
-  | "email"
   | "checkout"
   | "processing"
   | "result";
 
 export const STEP_INDEX: Record<OnboardingStep, number> = {
-  upload: 1,
-  vaga: 2,
-  email: 3,
-  checkout: 4,
-  processing: 5,
-  result: 6,
+  nome: 1,
+  area: 2,
+  cidade: 3,
+  email: 4,
+  upload: 5,
+  vaga: 6,
+  checkout: 7,
+  processing: 8,
+  result: 9,
 };
 
 export const STAGE_LABELS: Record<AnalysisStage, string> = {
   idle: "Preparando seu Raio-X ATS...",
-  queued: "Pagamento confirmado! Iniciando a leitura do seu currículo...",
-  reading_cv: "Lendo seu currículo e identificando experiências...",
-  comparing_job: "Comparando seu perfil com os requisitos da vaga...",
+  queued: "Pagamento confirmado! Colocando seu currículo na fila prioritária...",
+  reading_cv: "Lendo cada seção da sua experiência e formação...",
+  comparing_job: "Cruzando seu perfil com os critérios de triagem da sua área...",
   writing_analysis:
-    "Escrevendo sua nota ATS, pontos fortes e 3 ajustes prioritários...",
+    "Preparando sua nota e os 3 ajustes práticos para você aplicar hoje...",
   completed: "Raio-X concluído!",
-  failed: "Não conseguimos concluir seu diagnóstico agora.",
+  failed:
+    "Tivemos uma instabilidade rápida ao ler seu arquivo agora — mas seu pagamento já está garantido.",
 };
 
 export interface DraftState {
   nome: string;
   area: string;
+  cidade: string;
   email: string;
 }
 
@@ -54,10 +62,13 @@ export function readUtmsFromWindow() {
 }
 
 export function deriveStepFromSession(
-  session: FunnelSessionDto | null
+  session: FunnelSessionDto | null,
+  draft?: DraftState
 ): OnboardingStep {
   if (!session) {
-    return "upload";
+    if (!draft?.nome.trim()) return "nome";
+    if (!draft?.area.trim()) return "area";
+    return "cidade";
   }
   if (session.status === "iniciado") return "email";
   if (session.status === "email_capturado") return "upload";

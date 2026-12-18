@@ -3,25 +3,21 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { FileText } from "lucide-react";
+import { FileSearch, Sparkles } from "lucide-react";
 import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
+import { resolveFloatingCallout } from "./funnelChatCopy";
 
 // Carregado sob demanda somente quando o leitor abre o drawer (zero impacto em Core Web Vitals)
 const FunnelChat = dynamic(() => import("./FunnelChat"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full w-full items-center justify-center rounded-2xl border border-slate-300 bg-white p-6 text-sm font-semibold text-[#0A2540] shadow-2xl">
-      Carregando assistente Applin...
+    <div className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-[#071A2F] p-6 text-sm font-bold text-white shadow-2xl">
+      <Sparkles className="h-6 w-6 animate-pulse text-emerald-400" aria-hidden="true" />
+      <span>Abrindo Raio-X ATS...</span>
     </div>
   ),
 });
 
-/**
- * Widget conversacional flutuante estilo RD Station ([Funil 18]).
- * - Controlado por feature flag (`NEXT_PUBLIC_FUNNEL_ENABLED`).
- * - Oculto automaticamente na página `/analise` (onde o chat já roda em tela cheia).
- * - Respeita safe-area e não colide com o botão "Voltar ao topo" nem com o player de podcast.
- */
 export interface FunnelFloatingWidgetProps {
   /** Resolvido no Server Component para evitar hydration mismatch de env vars. */
   funnelEnabled?: boolean;
@@ -38,6 +34,8 @@ export default function FunnelFloatingWidget({
   if (!active) return null;
   if (pathname?.startsWith("/analise")) return null;
 
+  const calloutText = resolveFloatingCallout(pathname);
+
   return (
     <div
       className="fixed right-4 z-50 sm:right-6"
@@ -47,7 +45,7 @@ export default function FunnelFloatingWidget({
       }}
     >
       {open ? (
-        <div className="h-[84dvh] max-h-[650px] w-[calc(100vw-32px)] max-w-[420px] overflow-hidden rounded-2xl shadow-2xl">
+        <div className="h-[84dvh] max-h-[660px] w-[calc(100vw-32px)] max-w-[420px] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-slate-900/15">
           <FunnelChat compact onMinimize={() => setOpen(false)} />
         </div>
       ) : (
@@ -57,15 +55,21 @@ export default function FunnelFloatingWidget({
               <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="max-w-[236px] cursor-pointer rounded-2xl border border-slate-300 bg-white px-4 py-3 text-left text-[15px] font-bold leading-snug text-[#0A2540] shadow-xl transition hover:bg-slate-50"
+                className="group max-w-[260px] cursor-pointer rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left shadow-xl shadow-slate-900/10 transition hover:-translate-y-0.5 hover:border-emerald-400"
               >
-                Seu currículo passa na triagem?
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">
+                  <Sparkles className="h-3 w-3 text-emerald-600" aria-hidden="true" />
+                  Leitura inicial grátis
+                </span>
+                <span className="mt-1 block font-sans text-[14px] font-extrabold leading-snug text-[#0A2540] group-hover:text-emerald-900">
+                  {calloutText}
+                </span>
               </button>
               <button
                 type="button"
                 onClick={() => setCalloutDismissed(true)}
                 aria-label="Fechar balão de convite"
-                className="absolute -right-2 -top-2 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-slate-300 bg-white text-xs font-bold text-slate-600 shadow hover:bg-slate-100"
+                className="absolute -right-2 -top-2 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-500 shadow hover:bg-slate-100 hover:text-[#0A2540]"
               >
                 ×
               </button>
@@ -76,13 +80,16 @@ export default function FunnelFloatingWidget({
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Abrir assistente de Raio-X de currículo Applin"
-            className="relative flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white shadow-xl ring-4 ring-white transition hover:scale-105 hover:bg-[#13385E] sm:h-16 sm:w-16"
+            className="relative flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-[#071A2F] via-[#0D2B4E] to-[#1A2456] text-white shadow-xl shadow-slate-900/25 ring-4 ring-white transition hover:scale-105 sm:h-16 sm:w-16"
           >
-            <FileText className="h-7 w-7" aria-hidden="true" />
+            <FileSearch className="h-7 w-7 text-emerald-300" aria-hidden="true" />
             <span
               aria-hidden="true"
-              className="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#BA2221]"
-            />
+              className="absolute right-0.5 top-0.5 flex h-3.5 w-3.5"
+            >
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500" />
+            </span>
           </button>
         </div>
       )}

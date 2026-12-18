@@ -24,7 +24,7 @@ async function setInputValue(input: HTMLInputElement, value: string) {
   });
 }
 
-describe("FunnelChat V2 (Upload + Prévia Local -> Nome/Vaga -> E-mail/LGPD -> Pix Automático)", () => {
+describe("FunnelChat v2.0 (Roteiro 9 Etapas com Micro-Dividendos & Pré-Checagem Local)", () => {
   let container: HTMLDivElement | null = null;
   let root: Root | null = null;
 
@@ -52,20 +52,20 @@ describe("FunnelChat V2 (Upload + Prévia Local -> Nome/Vaga -> E-mail/LGPD -> P
     root = null;
   });
 
-  it("guides user through upload -> local preview -> nome + vaga -> email/LGPD -> auto Pix checkout", async () => {
+  it("guides user through PAS nome -> area + micro-dividend -> cidade + micro-dividend -> email -> upload local check -> vaga", async () => {
     vi.spyOn(apiClient, "getFunnelSession").mockResolvedValue(null);
     vi.spyOn(parser, "extractTextFromUpload").mockResolvedValue(
-      "Maria Silva maria@exemplo.com (11) 98888-7777 Experiência Profissional em Auxiliar Administrativo Formação Ensino Médio Habilidades Excel e atendimento ".repeat(
+      "Maria Silva maria@exemplo.com (11) 98888-7777 Experiência Profissional em Administrativo Formação Ensino Médio Habilidades Excel ".repeat(
         4
       )
     );
 
     const startSpy = vi.spyOn(apiClient, "startFunnelSession").mockResolvedValue({
-      funnelId: "fnl_v2_123",
+      funnelId: "fnl_v2_chat",
       status: "iniciado",
       nome: "Maria",
-      area: "Auxiliar Administrativo",
-      cidade: "Brasil",
+      area: "Administrativo",
+      cidade: "Campinas, SP",
       email: null,
       consentimento: { analysisAccepted: false, marketingOptIn: false },
       resumeFilename: null,
@@ -76,11 +76,11 @@ describe("FunnelChat V2 (Upload + Prévia Local -> Nome/Vaga -> E-mail/LGPD -> P
       updatedAt: new Date().toISOString(),
     });
     const emailSpy = vi.spyOn(apiClient, "captureFunnelEmail").mockResolvedValue({
-      funnelId: "fnl_v2_123",
+      funnelId: "fnl_v2_chat",
       status: "email_capturado",
       nome: "Maria",
-      area: "Auxiliar Administrativo",
-      cidade: "Brasil",
+      area: "Administrativo",
+      cidade: "Campinas, SP",
       email: "maria@exemplo.com",
       consentimento: {
         analysisAccepted: true,
@@ -94,84 +94,72 @@ describe("FunnelChat V2 (Upload + Prévia Local -> Nome/Vaga -> E-mail/LGPD -> P
       analysisPreview: null,
       updatedAt: new Date().toISOString(),
     });
-    vi.spyOn(apiClient, "requestResumeUploadUrl").mockResolvedValue({
-      url: "https://s3.example.com/presigned",
-      key: "resumes/fnl_v2_123/cv.pdf",
-      contentType: "application/pdf",
-      expiresInSeconds: 300,
-    });
-    vi.spyOn(apiClient, "uploadResumeToPresignedUrl").mockResolvedValue(undefined);
-    const cvReceivedSession: apiClient.FunnelSessionDto = {
-      funnelId: "fnl_v2_123",
-      status: "cv_recebido",
-      nome: "Maria",
-      area: "Auxiliar Administrativo",
-      cidade: "Brasil",
-      email: "maria@exemplo.com",
-      consentimento: { analysisAccepted: true, marketingOptIn: false },
-      resumeFilename: "Curriculo_Maria.pdf",
-      targetJob: { mode: "role", role: "Auxiliar Administrativo" },
-      analysisStage: "idle",
-      analysisError: null,
-      analysisPreview: null,
-      pixPayment: null,
-      updatedAt: new Date().toISOString(),
-    };
-    const submitSpy = vi
-      .spyOn(apiClient, "submitResumeForAnalysis")
-      .mockResolvedValue(cvReceivedSession);
-    const createPixSpy = vi
-      .spyOn(apiClient, "createFunnelPixCheckout")
-      .mockResolvedValue({
-        pix: {
-          paymentId: "mp-v2",
-          amountBrl: 9.9,
-          qrCode: "000201V2PIX",
-          qrCodeBase64: "iVBORw0KGgo=",
-          expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
-        },
-        session: {
-          ...cvReceivedSession,
-          status: "aguardando_pix",
-          pixPayment: {
-            paymentId: "mp-v2",
-            amountBrl: 9.9,
-            qrCode: "000201V2PIX",
-            qrCodeBase64: "iVBORw0KGgo=",
-            expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
-          },
-        },
-      });
 
     await act(async () => {
       root!.render(<FunnelChat />);
     });
 
-    // Menu (•••) continua acessível
-    const menuBtn = container!.querySelector(
-      'button[aria-label="Abrir menu da conversa"]'
-    ) as HTMLButtonElement;
-    expect(menuBtn).toBeTruthy();
+    // Etapa 1: Abertura PAS
+    expect(container!.textContent).toContain("Como posso te chamar?");
+
+    const nomeInput = container!.querySelector(
+      'input[placeholder="Digite seu primeiro nome..."]'
+    ) as HTMLInputElement;
+    await setInputValue(nomeInput, "maria");
     await act(async () => {
-      menuBtn.click();
-    });
-    expect(container!.textContent).toContain("Notificações sonoras de conversas");
-    await act(async () => {
-      (
-        container!.querySelector(
-          'button[aria-label="Voltar para a conversa"]'
-        ) as HTMLButtonElement
-      ).click();
+      container!.querySelector('button[type="submit"]')?.dispatchEvent(
+        new MouseEvent("click", { bubbles: true })
+      );
     });
 
-    // 1. Upload imediato na abertura (sem preço repetido)
-    expect(container!.textContent).toContain("Toque para enviar seu currículo");
-    expect(container!.textContent).not.toContain("Etapa 1 de 9");
+    // Etapa 2: Área + Micro-dividendo
+    expect(container!.textContent).toContain("Prazer, Maria!");
+    const areaChip = [...container!.querySelectorAll("button")].find(
+      (b) => b.textContent?.trim() === "Administrativo"
+    );
+    await act(async () => {
+      areaChip!.click();
+    });
+    expect(container!.textContent).toContain(
+      "Para Administrativo, os filtros buscam clareza em rotinas de escritório"
+    );
 
+    // Etapa 3: Cidade + Micro-dividendo regional
+    const cidadeInput = container!.querySelector(
+      'input[placeholder="Ex.: Campinas, SP"]'
+    ) as HTMLInputElement;
+    await setInputValue(cidadeInput, "Campinas, SP");
+    await act(async () => {
+      container!.querySelector('button[type="submit"]')?.dispatchEvent(
+        new MouseEvent("click", { bubbles: true })
+      );
+    });
+    expect(startSpy).toHaveBeenCalledTimes(1);
+    expect(container!.textContent).toContain("Anotado (Campinas, SP)");
+
+    // Etapa 4: E-mail + LGPD (sem DeepSeek)
+    expect(container!.textContent).not.toContain("DeepSeek");
+    const emailInput = container!.querySelector(
+      'input[type="email"]'
+    ) as HTMLInputElement;
+    await setInputValue(emailInput, "maria@exemplo.com");
+    const checkboxes = container!.querySelectorAll('input[type="checkbox"]');
+    await act(async () => {
+      (checkboxes[0] as HTMLInputElement).click();
+    });
+    await act(async () => {
+      container!.querySelector('button[type="submit"]')?.dispatchEvent(
+        new MouseEvent("click", { bubbles: true })
+      );
+    });
+    expect(emailSpy).toHaveBeenCalledTimes(1);
+
+    // Etapa 5: Upload com pré-checagem local gratuita
+    expect(container!.textContent).toContain("Escolher arquivo (PDF ou Word)");
     const fileInput = container!.querySelector(
       'input[type="file"]'
     ) as HTMLInputElement;
-    const file = new File(["%PDF-1.4 mock"], "Curriculo_Maria.pdf", {
+    const file = new File(["%PDF-1.4"], "Curriculo_Maria.pdf", {
       type: "application/pdf",
     });
     Object.defineProperty(file, "arrayBuffer", {
@@ -185,92 +173,24 @@ describe("FunnelChat V2 (Upload + Prévia Local -> Nome/Vaga -> E-mail/LGPD -> P
       fileInput.dispatchEvent(new Event("change", { bubbles: true }));
     });
 
-    // Verifica Prévia Técnica Local Gratuita
-    expect(container!.textContent).toContain("Leitura inicial concluída (gratuita)");
-
-    // 2. Nome (minúscula -> capitalizado) + Cargo desejado em destaque
-    const nomeInput = container!.querySelector(
-      "#funnel-first-name"
-    ) as HTMLInputElement;
-    expect(nomeInput).toBeTruthy();
-    await setInputValue(nomeInput, "maria");
-
-    const roleBtn = [...container!.querySelectorAll("button")].find((b) =>
-      b.textContent?.includes("Informar cargo desejado")
+    // Variação A: pré-checagem local + Etapa 6 (Vaga)
+    expect(container!.textContent).toContain("Boa notícia, Maria:");
+    expect(container!.textContent).toContain("palavras");
+    expect(container!.textContent).toContain("Tenho uma vaga específica");
+    expect(container!.textContent).toContain(
+      "Fazer avaliação geral para Administrativo"
     );
-    expect(roleBtn).toBeTruthy();
-    await act(async () => {
-      roleBtn!.click();
-    });
-
-    const roleInput = container!.querySelector(
-      'input[placeholder*="Auxiliar Administrativo"]'
-    ) as HTMLInputElement;
-    await setInputValue(roleInput, "Auxiliar Administrativo");
-    await act(async () => {
-      container!.querySelector('button[type="submit"]')?.dispatchEvent(
-        new MouseEvent("click", { bubbles: true })
-      );
-    });
-
-    // 3. E-mail + LGPD humana (sem DeepSeek e sem "(LGPD confirmada)")
-    expect(container!.textContent).toContain("Prazer, Maria!");
-    expect(container!.textContent).not.toContain("DeepSeek");
-
-    const emailInput = container!.querySelector(
-      'input[type="email"]'
-    ) as HTMLInputElement;
-    await setInputValue(emailInput, "maria@exemplo.com");
-
-    // Exige consentimento obrigatório
-    await act(async () => {
-      container!.querySelector('button[type="submit"]')?.dispatchEvent(
-        new MouseEvent("click", { bubbles: true })
-      );
-    });
-    expect(container!.textContent).toContain("confirme o consentimento de análise");
-    expect(startSpy).not.toHaveBeenCalled();
-
-    const checkboxes = container!.querySelectorAll('input[type="checkbox"]');
-    expect(checkboxes.length).toBe(2);
-    await act(async () => {
-      (checkboxes[0] as HTMLInputElement).click();
-    });
-    await act(async () => {
-      container!.querySelector('button[type="submit"]')?.dispatchEvent(
-        new MouseEvent("click", { bubbles: true })
-      );
-    });
-
-    expect(startSpy).toHaveBeenCalledWith(
-      expect.objectContaining({
-        nome: "Maria",
-        area: "Auxiliar Administrativo",
-        cidade: "Brasil",
-      })
-    );
-    expect(emailSpy).toHaveBeenCalledWith(
-      expect.objectContaining({
-        email: "maria@exemplo.com",
-        analysisAccepted: true,
-      })
-    );
-    expect(submitSpy).toHaveBeenCalledTimes(1);
-    expect(createPixSpy).toHaveBeenCalledTimes(1);
-    expect(container!.textContent).toContain("000201V2PIX");
-    expect(container!.textContent).toContain("Copiar código Pix");
-    expect(container!.textContent).not.toContain("LGPD confirmada");
   });
 
-  it("auto-generates Pix when resuming cv_recebido session and transitions on paid polling", async () => {
+  it("renders Pix R$ 9,90 checkout when session is cv_recebido, generates Pix and transitions on paid polling", async () => {
     vi.useFakeTimers();
 
     const cvSession: apiClient.FunnelSessionDto = {
       funnelId: "fnl_pix_flow",
       status: "cv_recebido",
       nome: "Carlos",
-      area: "Logística",
-      cidade: "Curitiba",
+      area: "Logística e Estoque",
+      cidade: "Curitiba, PR",
       email: "carlos@exemplo.com",
       consentimento: { analysisAccepted: true, marketingOptIn: true },
       resumeFilename: "cv.pdf",
@@ -327,25 +247,31 @@ describe("FunnelChat V2 (Upload + Prévia Local -> Nome/Vaga -> E-mail/LGPD -> P
       root!.render(<FunnelChat />);
     });
 
-    // Pix é gerado automaticamente ao entrar em checkout sem pix ativo
+    expect(container!.textContent).toContain("Desbloqueie seu Raio-X Completo");
+    expect(container!.textContent).toContain("Gerar Pix e ver minha nota agora");
+
+    const genBtn = [...container!.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes("Gerar Pix e ver minha nota agora")
+    );
+    expect(genBtn).toBeTruthy();
+
+    await act(async () => {
+      genBtn!.click();
+    });
+
     expect(createPixSpy).toHaveBeenCalledTimes(1);
     expect(container!.textContent).toContain("000201PIXTESTE990");
     expect(container!.textContent).toContain("Copiar código Pix");
 
-    // Avança o timer de polling (3s) -> confirma pagamento e exibe Raio-X completo
+    // Polling 3s confirma pagamento e entrega Etapa 9
     await act(async () => {
       await vi.advanceTimersByTimeAsync(3100);
     });
 
     expect(getSessionSpy).toHaveBeenCalledTimes(2);
+    expect(container!.textContent).toContain("Pronto, Carlos!");
     expect(container!.textContent).toContain("82");
-    expect(container!.textContent).toContain("8 anos de experiência.");
-    expect(container!.textContent).toContain(
-      "Abrir Ferramentas Gratuitas do Applin"
-    );
-    expect(container!.textContent?.toLowerCase()).not.toContain("revisão humana");
-    expect(container!.textContent?.toLowerCase()).not.toContain(
-      "currículo reescrito"
-    );
+    expect(container!.textContent).toContain("No caminho certo");
+    expect(container!.textContent).toContain("Expandir relatório / Imprimir");
   });
 });
