@@ -4,6 +4,7 @@ import NoticiasHubClient from "@/components/editorial/NoticiasHubClient";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
 import StructuredData from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
+import { toEditorialCardDto } from "@/lib/editorial/cardDto";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import {
   BLOG_SITE_URL,
@@ -94,7 +95,7 @@ export default async function NoticiasHubPage() {
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: newsArticles.length,
-          itemListElement: newsArticles.map((post, index) => ({
+          itemListElement: newsArticles.slice(0, 20).map((post, index) => ({
             "@type": "ListItem",
             position: index + 1,
             url: `${BLOG_SITE_URL}${getBlogPostUrl(post)}`,
@@ -142,9 +143,9 @@ export default async function NoticiasHubPage() {
 
       {/* ─── Corpo: Busca + Grade 4 Colunas + Feed de Guias ─── */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
-        <NoticiasHubClient articles={newsArticles} />
+        <NoticiasHubClient articles={newsArticles.slice(0, 48).map(toEditorialCardDto)} />
 
-        <ToolsGuidesFeed articles={guideArticles} />
+        <ToolsGuidesFeed articles={guideArticles.slice(0, 12).map(toEditorialCardDto)} />
       </div>
 
       <StructuredData data={structuredData} />

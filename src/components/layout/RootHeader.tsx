@@ -9,6 +9,7 @@ import { useSafeTranslation } from "@/hooks/useSafeTranslation";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
 import type { RouteUiLanguage } from "@/lib/seo/route-locale";
 import dynamic from "next/dynamic";
+import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 import {
   MOBILE_DRAWER_LINKS,
   EDITORIAL_SUBNAV_EDITORIAL_LINKS,
@@ -262,7 +263,7 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
               onClick={() => setSearchOpen(true)}
               className="hidden md:inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-full border border-white/25 bg-white/5 px-4 text-sm font-medium text-white/85 transition-all hover:border-white/45 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
               style={{ color: COLORS.headerText }}
-              aria-label="Buscar artigos, guias e tópicos"
+              aria-label="Buscar notícias, guias e temas"
               title="Buscar notícias, guias e temas"
             >
               <Search className="h-4 w-4 shrink-0 opacity-80" aria-hidden="true" />
@@ -498,6 +499,24 @@ export default function RootHeader({ variant: _variant }: RootHeaderProps = {}) 
                 </li>
               );
             })}
+            {isFunnelEnabled() && (
+              <li>
+                <Link
+                  href="/analise"
+                  onClick={closeDrawer}
+                  aria-current={normalizedPath === "/analise" ? "page" : undefined}
+                  className={`flex min-h-[48px] items-center justify-between rounded-xl px-3.5 py-3 text-base font-medium transition-colors hover:bg-white/10 ${
+                    normalizedPath === "/analise"
+                      ? "bg-white/15 font-semibold text-white"
+                      : "text-white/85"
+                  }`}
+                  style={{ color: COLORS.headerText }}
+                >
+                  <span>Raio-X de Currículo ATS</span>
+                  <ChevronRight className="h-4 w-4 text-white/40" />
+                </Link>
+              </li>
+            )}
           </ul>
         </nav>
       </aside>
