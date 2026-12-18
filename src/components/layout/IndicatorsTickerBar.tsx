@@ -18,10 +18,11 @@ function getDeltaColorClass(indicator: WorkerIndicator): string {
 export default async function IndicatorsTickerBar() {
   const indicators = await fetchWorkerIndicators();
 
-  const renderItem = (item: WorkerIndicator, keyPrefix: string) => (
+  const renderItem = (item: WorkerIndicator, keyPrefix: string, isHiddenClone = false) => (
     <Link
       key={`${keyPrefix}-${item.id}`}
       href={`/indicadores/${item.slug}`}
+      tabIndex={isHiddenClone ? -1 : undefined}
       className="flex shrink-0 items-center gap-2 px-4 py-0.5 text-xs border-r border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors rounded-sm"
       title={`${item.sourceName} (Ref.: ${item.referenceDate}) — Ver série histórica e fonte oficial`}
     >
@@ -53,7 +54,7 @@ export default async function IndicatorsTickerBar() {
                 {indicators.map((item) => renderItem(item, "primary"))}
               </div>
               <div className="flex shrink-0 items-center" aria-hidden="true">
-                {indicators.map((item) => renderItem(item, "loop"))}
+                {indicators.map((item) => renderItem(item, "loop", true))}
               </div>
             </div>
           </div>

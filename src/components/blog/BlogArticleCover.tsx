@@ -54,6 +54,7 @@ export default function BlogArticleCover({ media, title, className, creditNote }
           height={630}
           sizes="(min-width: 1024px) 896px, calc(100vw - 48px)"
           priority
+          fetchPriority="high"
           loading="eager"
           placeholder="blur"
           blurDataURL={getBlurPlaceholder(media.blurDataURL)}

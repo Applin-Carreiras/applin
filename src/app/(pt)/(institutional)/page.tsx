@@ -49,7 +49,17 @@ export const metadata: Metadata = {
     description,
     images: ["https://applin.com.br/opengraph-image"],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   verification: {
     other: {
       "msvalidate.01": "4BDACA152F36BE52B03A2483FF157688",
@@ -85,7 +95,8 @@ export default async function HomePage() {
     livePosts = postsResult as readonly BlogRegistryPost[];
     mostReadSlugs = mostReadResult;
     indicators = indicatorsResult;
-    videos = videosResult;
+    const onlyShorts = videosResult.filter((v) => v.isShort);
+    videos = (onlyShorts.length > 0 ? onlyShorts : videosResult).slice(0, 8);
     webStories = webStoriesResult;
     if (profissoesManifest?.ocupacoes_destaque?.length) {
       profissoesDestaque = profissoesManifest.ocupacoes_destaque.slice(0, 8);

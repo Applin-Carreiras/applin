@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const ADSENSE_SCRIPT_SRC =
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1617947243547979";
-export const ADSENSE_IDLE_FALLBACK_MS = 3500;
+export const ADSENSE_IDLE_FALLBACK_MS = 8000;
 export const ADSENSE_ROOT_MARGINS = {
   display: "600px 0px",
   inArticle: "450px 0px",
