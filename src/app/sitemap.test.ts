@@ -442,4 +442,52 @@ describe("Sitemap Generation & Google Image Sitemap (sitemap.ts)", () => {
     expect(xml).toContain("https://applin.com.br/sitemap-institucional.xml");
     expect(xml).toContain("https://applin.com.br/sitemap-web-stories.xml");
   });
+
+  it("paginates beyond 200 mixed items so older blog guides after recent news are never omitted", async () => {
+    // Simula 210 notícias mais recentes seguidas de 115 guias de blog (325 itens ao todo)
+    const mixedCatalog: articleService.RemoteArticleListItem[] = [
+      ...Array.from({ length: 210 }, (_, i) => ({
+        id: `news-${i}`,
+        sourceUri: `https://applin.com.br/noticias/direitos-e-dinheiro/noticia-${i}`,
+        title: `Notícia ${i}`,
+        status: "published",
+        type: "news",
+        publishedSection: "direitos-e-dinheiro",
+        cluster: "direitos",
+        category: "Notícias",
+        slug: `noticia-${i}`,
+        publishedAt: "2026-12-20T10:00:00.000Z",
+      })),
+      ...Array.from({ length: 115 }, (_, i) => ({
+        id: `guide-${i}`,
+        sourceUri: `https://applin.com.br/blog/guia-paginado-${i}`,
+        title: `Guia Paginado ${i}`,
+        status: "published",
+        cluster: "carreira",
+        category: "Carreira",
+        slug: `guia-paginado-${i}`,
+        publishedAt: "2026-10-01T10:00:00.000Z",
+      })),
+    ];
+
+    vi.spyOn(articleService, "fetchRemoteArticlesList").mockImplementation(async (opts) => {
+      let list = mixedCatalog;
+      if (opts?.type) {
+        list = list.filter((item) => item.type === opts.type);
+      }
+      const offset = opts?.offset ?? 0;
+      const limit = opts?.limit ?? 100;
+      return list.slice(offset, offset + limit);
+    });
+
+    const blogEntries = await getBlogSitemapEntries();
+    for (let i = 0; i < 115; i++) {
+      expect(blogEntries.some((e) => e.url === `https://applin.com.br/blog/guia-paginado-${i}`)).toBe(true);
+    }
+    expect(blogEntries.some((e) => e.url.includes("/noticias/"))).toBe(false);
+
+    const allEntries = await sitemap();
+    expect(allEntries.some((e) => e.url === "https://applin.com.br/blog/guia-paginado-114")).toBe(true);
+    expect(allEntries.some((e) => e.url === "https://applin.com.br/noticias/direitos-e-dinheiro/noticia-209")).toBe(true);
+  });
 });

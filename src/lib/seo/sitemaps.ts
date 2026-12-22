@@ -192,6 +192,26 @@ export function resolveLatestArticleDate(
   return latest;
 }
 
+const ARTICLE_SITEMAP_PAGE_SIZE = 100;
+
+async function fetchAllRemoteArticles(options?: {
+  status?: string;
+  type?: string;
+}): Promise<RemoteArticleListItem[]> {
+  const all: RemoteArticleListItem[] = [];
+  for (let offset = 0; ; offset += ARTICLE_SITEMAP_PAGE_SIZE) {
+    const page = await fetchRemoteArticlesList({
+      limit: ARTICLE_SITEMAP_PAGE_SIZE,
+      offset,
+      status: options?.status ?? "published",
+      ...(options?.type ? { type: options.type } : {}),
+    });
+    all.push(...page);
+    if (page.length < ARTICLE_SITEMAP_PAGE_SIZE) break;
+  }
+  return all;
+}
+
 /**
  * Sitemap 1: Guias evergreen de /blog (exclui notícias datadas de /noticias).
  */
@@ -205,8 +225,7 @@ export async function getBlogSitemapEntries(
   try {
     const remoteItems =
       prefetchedRemoteItems ??
-      (await fetchRemoteArticlesList({
-        limit: 200,
+      (await fetchAllRemoteArticles({
         status: "published",
       }));
 
@@ -258,9 +277,6 @@ export async function getBlogSitemapEntries(
   return remoteEntries.concat(blogPages);
 }
 
-const NEWS_SITEMAP_PAGE_SIZE = 100;
-const MAX_NEWS_SITEMAP_ENTRIES = 1000;
-
 /**
  * Sitemap 1B: Acervo completo de notícias publicadas (/noticias/[section]/[slug])
  * para descoberta contínua na Busca Web além da janela de 48h do /news-sitemap.xml.
@@ -273,26 +289,12 @@ export async function getNewsSitemapEntries(
   const remoteSlugs = new Set<string>();
 
   try {
-    let remoteItems: RemoteArticleListItem[];
-    if (prefetchedRemoteItems) {
-      remoteItems = prefetchedRemoteItems.filter((item) => item.type === "news");
-    } else {
-      remoteItems = [];
-      for (
-        let offset = 0;
-        offset < MAX_NEWS_SITEMAP_ENTRIES;
-        offset += NEWS_SITEMAP_PAGE_SIZE
-      ) {
-        const page = await fetchRemoteArticlesList({
-          limit: NEWS_SITEMAP_PAGE_SIZE,
-          offset,
+    const remoteItems = prefetchedRemoteItems
+      ? prefetchedRemoteItems.filter((item) => item.type === "news")
+      : await fetchAllRemoteArticles({
           status: "published",
           type: "news",
         });
-        remoteItems.push(...page);
-        if (page.length < NEWS_SITEMAP_PAGE_SIZE) break;
-      }
-    }
 
     for (const item of remoteItems) {
       if (!item.slug || isNoindexSlug(item.slug)) continue;
@@ -415,8 +417,7 @@ export async function getInstitutionalSitemapEntries(
     remoteItems = prefetchedRemoteItems;
   } else {
     try {
-      remoteItems = await fetchRemoteArticlesList({
-        limit: 100,
+      remoteItems = await fetchAllRemoteArticles({
         status: "published",
       });
     } catch (err) {
@@ -497,8 +498,8 @@ export async function getWebStoriesSitemapEntries(): Promise<MetadataRoute.Sitem
     const cdnWebStories = await fetchCdnWebStoriesIndex();
     const stories =
       cdnWebStories && cdnWebStories.items.length > 0
-        ? cdnWebStories.items.slice(0, 100)
-        : await listWebStoriesFromDynamo({ status: "published", limit: 100 });
+        ? cdnWebStories.items
+        : await listWebStoriesFromDynamo({ status: "published", limit: 500 });
     for (const story of stories) {
       if (!story.slug) continue;
       const url = `${SITE_URL}/web-stories/${story.slug}`;
@@ -525,8 +526,7 @@ export async function getWebStoriesSitemapEntries(): Promise<MetadataRoute.Sitem
 export async function getAllSitemapEntries(): Promise<MetadataRoute.Sitemap> {
   let remoteItems: RemoteArticleListItem[] | undefined;
   try {
-    remoteItems = await fetchRemoteArticlesList({
-      limit: 200,
+    remoteItems = await fetchAllRemoteArticles({
       status: "published",
     });
   } catch (err) {
