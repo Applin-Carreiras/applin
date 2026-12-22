@@ -167,7 +167,12 @@ function createGoneResponse(): NextResponse {
 }
 
 export function proxy(request: NextRequest) {
-  const host = (request.headers.get("host") || "").toLowerCase();
+  const host = (
+    request.headers.get("x-forwarded-host") ||
+    request.headers.get("host") ||
+    request.nextUrl.hostname ||
+    ""
+  ).toLowerCase();
   const isNonProdHost =
     host.startsWith("dev.") ||
     host.endsWith(".vercel.app") ||
