@@ -92,4 +92,26 @@ describe("FunnelFloatingWidget (Launcher Contextual v2.0)", () => {
     });
     expect(container!.innerHTML).toBe("");
   });
+
+  it("opens 100% full-screen on mobile viewports when launcher button is clicked", async () => {
+    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
+    mockPathname = "/blog/como-fazer-curriculo";
+    await act(async () => {
+      root!.render(<FunnelFloatingWidget />);
+    });
+
+    const launcher = container!.querySelector(
+      'button[aria-label="Abrir assistente de Raio-X de currículo Applin"]'
+    ) as HTMLButtonElement;
+    expect(launcher).not.toBeNull();
+
+    await act(async () => {
+      launcher.click();
+    });
+
+    const wrapper = container!.firstElementChild as HTMLElement;
+    expect(wrapper.className).toContain("inset-0");
+    expect(wrapper.className).toContain("h-[100dvh]");
+    expect(wrapper.className).toContain("w-screen");
+  });
 });

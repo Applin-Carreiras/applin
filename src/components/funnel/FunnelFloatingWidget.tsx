@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { FileSearch } from "lucide-react";
@@ -31,6 +31,18 @@ export default function FunnelFloatingWidget({
   const [calloutDismissed, setCalloutDismissed] = useState(false);
 
   const active = funnelEnabled ?? isFunnelEnabled();
+
+  // Trava rolagem do artigo por trás quando o chat ocupa 100% da tela no smartphone
+  useEffect(() => {
+    if (!active || !open || typeof window === "undefined") return;
+    if (window.innerWidth >= 640) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [active, open]);
+
   if (!active) return null;
   if (pathname?.startsWith("/analise")) return null;
 
@@ -39,16 +51,25 @@ export default function FunnelFloatingWidget({
 
   return (
     <div
-      className="fixed right-4 z-50 sm:right-6"
-      style={{
-        bottom:
-          "calc(16px + env(safe-area-inset-bottom) + var(--podcast-player-offset, 0px))",
-      }}
+      className={
+        open
+          ? "fixed inset-0 z-50 h-[100dvh] w-screen sm:inset-auto sm:right-6 sm:h-[84dvh] sm:max-h-[660px] sm:w-[420px] sm:overflow-hidden sm:rounded-3xl sm:shadow-2xl sm:ring-1 sm:ring-slate-900/15"
+          : "fixed right-4 z-50 sm:right-6"
+      }
+      style={
+        open
+          ? {
+              bottom:
+                "calc(24px + env(safe-area-inset-bottom) + var(--podcast-player-offset, 0px))",
+            }
+          : {
+              bottom:
+                "calc(16px + env(safe-area-inset-bottom) + var(--podcast-player-offset, 0px))",
+            }
+      }
     >
       {open ? (
-        <div className="h-[84dvh] max-h-[660px] w-[calc(100vw-32px)] max-w-[420px] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-slate-900/15">
-          <FunnelChat compact onMinimize={() => setOpen(false)} />
-        </div>
+        <FunnelChat compact onMinimize={() => setOpen(false)} />
       ) : (
         <div className="flex items-center justify-end gap-3">
           {!calloutDismissed && !hideCalloutOnTools && (
