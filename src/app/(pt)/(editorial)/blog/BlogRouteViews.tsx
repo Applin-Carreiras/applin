@@ -6,7 +6,10 @@ import ContextualArticleCallout from "@/components/blog/ContextualArticleCallout
 import { getContextualLinks } from "@/lib/editorial/interlinking";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 import { getLiveApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
-import { AdSenseInArticle } from "@/components/blog/AdSenseUnit";
+import EditorialInlineActionCard from "@/components/editorial/EditorialInlineActionCard";
+import EditorialInlineCallout from "@/components/editorial/EditorialInlineCallout";
+import { resolveArticleFunnelKit } from "@/lib/editorial/funnelBanners";
+import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
 import { resolveArticleBySlug, fetchMostReadSlugs, fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { fetchProfissoesManifest } from "@/lib/editorial/profissoes";
@@ -156,13 +159,38 @@ export async function BlogArticleRoute({
     { slug, title: resolved.post.title, tags: resolved.post.tags },
     profissoesManifest?.ocupacoes_destaque ?? [],
   );
+  const funnelKit = resolveArticleFunnelKit({
+    slug,
+    cluster: resolved.post.cluster,
+    funnelEnabled: isFunnelEnabled(),
+  });
 
   const Content = () => (
     <BlogBlockRenderer
       blocks={renderableBlocks}
       posts={livePosts}
       article={resolved.post}
-      renderAdSlot={(slotIdx) => <AdSenseInArticle key={`in-article-ad-${slotIdx}`} />}
+      renderAdSlot={(slotIdx) => {
+        if (slotIdx === 0) {
+          return (
+            <EditorialInlineActionCard
+              key="rd-inline-action"
+              card={funnelKit.inlineAction}
+              articleSlug={slug}
+            />
+          );
+        }
+        if (slotIdx === 1) {
+          return (
+            <EditorialInlineCallout
+              key="rd-inline-callout"
+              callout={funnelKit.inlineCallout}
+              articleSlug={slug}
+            />
+          );
+        }
+        return null;
+      }}
       contextualProfissaoSlot={
         relatedProfissao ? (
           <ArticleRelatedProfissaoCallout profissao={relatedProfissao} />

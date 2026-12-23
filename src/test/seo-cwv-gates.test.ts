@@ -7,7 +7,10 @@ const ROOT = process.cwd();
 const readRel = (relPath: string) => readFileSync(path.join(ROOT, relPath), "utf8");
 
 describe("SEO, CWV, A11y & Cloudflare Quality Gates (anti-regressão)", () => {
-  it("mantém ADSENSE_IDLE_FALLBACK_MS >= 8000ms para não bloquear LCP/TBT mobile", () => {
+  it("garante que AdSenseUnit não carrega scripts externos de anúncio", () => {
+    const adsenseSrc = readRel("src/components/blog/AdSenseUnit.tsx");
+    expect(adsenseSrc).not.toContain("googlesyndication.com");
+    expect(adsenseSrc).not.toContain("adsbygoogle");
     expect(ADSENSE_IDLE_FALLBACK_MS).toBeGreaterThanOrEqual(8000);
   });
 
