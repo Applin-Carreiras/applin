@@ -34,6 +34,7 @@ export default function FunnelFloatingWidget({
   if (!active) return null;
   if (pathname?.startsWith("/analise")) return null;
 
+  const hideCalloutOnTools = Boolean(pathname?.startsWith("/ferramentas"));
   const calloutText = resolveFloatingCallout(pathname);
 
   return (
@@ -50,7 +51,7 @@ export default function FunnelFloatingWidget({
         </div>
       ) : (
         <div className="flex items-center justify-end gap-3">
-          {!calloutDismissed && (
+          {!calloutDismissed && !hideCalloutOnTools && (
             <div className="relative hidden sm:block">
               <button
                 type="button"
@@ -59,7 +60,7 @@ export default function FunnelFloatingWidget({
               >
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">
                   <Sparkles className="h-3 w-3 text-emerald-600" aria-hidden="true" />
-                  Leitura inicial grátis
+                  Análise de Currículo · R$ 9,90
                 </span>
                 <span className="mt-1 block font-sans text-[14px] font-extrabold leading-snug text-[#0A2540] group-hover:text-emerald-900">
                   {calloutText}

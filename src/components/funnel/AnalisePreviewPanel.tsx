@@ -130,19 +130,19 @@ export default function AnalisePreviewPanel({
               Gupy e de outros portais.
             </p>
 
-            {/* Régua de Interpretação */}
+            {/* Régua de Interpretação (Nota Applin) */}
             <div className="grid gap-2 rounded-xl bg-slate-50 p-3 text-xs sm:grid-cols-3">
               <div>
-                <strong className="text-emerald-800">85–100 · Forte:</strong>{" "}
-                <span className="text-slate-600">passa na maioria dos ATS</span>
+                <strong className="text-emerald-800">85 a 100 · Forte:</strong>{" "}
+                <span className="text-slate-600">boa legibilidade técnica</span>
               </div>
               <div>
-                <strong className="text-amber-800">70–84 · Bom:</strong>{" "}
-                <span className="text-slate-600">ainda perde pontos</span>
+                <strong className="text-amber-800">70 a 84 · Bom:</strong>{" "}
+                <span className="text-slate-600">exige ajustes de clareza</span>
               </div>
               <div>
                 <strong className="text-rose-800">&lt; 70 · Risco:</strong>{" "}
-                <span className="text-slate-600">alta chance de filtro</span>
+                <span className="text-slate-600">dificulta a leitura</span>
               </div>
             </div>
           </div>
@@ -274,50 +274,43 @@ export default function AnalisePreviewPanel({
             Desbloqueie seu Raio-X Completo agora
           </h3>
           <p className="mt-1.5 text-sm text-slate-600">
-            Veja todos os <strong>{preview.criticalCount} ajustes</strong>{" "}
-            detalhados + textos prontos no formato{" "}
-            <strong>Antes e Depois</strong> para atualizar seu currículo em 10
-            minutos.
+            Receba a nota Applin de leitura, pontos fortes, 3 ajustes
+            prioritários e a comparação com a vaga desejada.
           </p>
 
           <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
               <span>
-                Lista exata de tudo que bloqueia seu currículo na Gupy, Kenoby e
-                Workable
+                Nota Applin de leitura do arquivo e resumo geral
               </span>
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
               <span>
-                Palavras-chave que estão faltando para sua área/vaga
+                Pontos fortes reais identificados no seu histórico
               </span>
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
               <span>
-                Sugestões prontas de <strong>Antes → Depois</strong> para suas
-                experiências e resumo
+                3 ajustes prioritários e comparação com a vaga desejada
               </span>
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
               <span>
-                Checklist final + cópia enviada para o seu e-mail
+                Cópia por e-mail e link de recuperação do relatório
               </span>
             </li>
           </ul>
 
           <div className="mt-6 rounded-2xl bg-slate-50 p-4 text-center">
-            <p className="text-xs font-semibold text-slate-500">
-              De <span className="line-through">R$ 29,90</span> por apenas
-            </p>
             <p className="mt-0.5 font-sans text-4xl font-extrabold text-[#0A2540]">
               R$ 9,90
             </p>
             <p className="text-xs font-semibold text-emerald-800">
-              Pagamento único no Pix — sem mensalidade
+              Pagamento único no Pix, sem mensalidade
             </p>
           </div>
 
@@ -340,7 +333,7 @@ export default function AnalisePreviewPanel({
                 className="h-3.5 w-3.5 text-emerald-600"
                 aria-hidden="true"
               />
-              <span>Garantia incondicional de 7 dias</span>
+              <span>7 dias para pedir reembolso</span>
             </p>
             <p className="flex items-center gap-2">
               <Lock className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />

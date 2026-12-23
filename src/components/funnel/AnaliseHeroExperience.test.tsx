@@ -150,7 +150,7 @@ describe("AnaliseHeroExperience (Fluxo Dedicado LP /analise V3)", () => {
     expect(container!.textContent).toContain(
       "Arraste seu currículo aqui ou clique para enviar"
     );
-    expect(container!.textContent).toContain("Verificar meu currículo agora");
+    expect(container!.textContent).toContain("Verificar meu currículo grátis");
 
     const fileInput = container!.querySelector(
       'input[type="file"]'

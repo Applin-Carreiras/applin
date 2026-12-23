@@ -6,12 +6,11 @@ import {
   CheckCircle2,
   FileText,
   Loader2,
-  Lock,
   RefreshCw,
   ShieldCheck,
-  Star,
   Upload,
 } from "lucide-react";
+import Link from "next/link";
 import { extractTextFromUpload } from "@/lib/editorial/curriculo-ats/parser";
 import {
   buildLocalTechnicalPreview,
@@ -50,7 +49,7 @@ const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
 const LOADING_STEPS = [
   {
     title: "Lendo a estrutura do arquivo...",
-    detail: "verificando colunas, tabelas e cabeçalhos na Gupy/Kenoby",
+    detail: "verificando colunas, tabelas e cabeçalhos para sistemas de triagem",
   },
   {
     title: "Extraindo suas experiências e datas...",
@@ -571,11 +570,6 @@ export default function AnaliseHeroExperience() {
                     : "border-cyan-300/45 bg-[#071A2F]/55 hover:border-emerald-400/80 hover:bg-[#071A2F]/75"
                 }`}
               >
-                <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-cyan-100 ring-1 ring-white/15">
-                  <Lock className="h-3 w-3 text-emerald-400" aria-hidden="true" />
-                  100% confidencial
-                </span>
-
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30">
                   <Upload className="h-7 w-7" aria-hidden="true" />
                 </div>
@@ -588,7 +582,7 @@ export default function AnaliseHeroExperience() {
                 </p>
 
                 <span className="mt-5 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-emerald-500 px-7 text-base font-extrabold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-400">
-                  <span>Verificar meu currículo agora</span>
+                  <span>Verificar meu currículo grátis</span>
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </span>
               </div>
@@ -635,7 +629,7 @@ export default function AnaliseHeroExperience() {
                 type="submit"
                 className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-base font-extrabold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-400"
               >
-                <span>Verificar meu currículo agora</span>
+                <span>Verificar meu currículo grátis</span>
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
             </form>
@@ -656,77 +650,70 @@ export default function AnaliseHeroExperience() {
               aria-hidden="true"
             />
             <span>
-              100% confidencial • Seus dados são protegidos pela LGPD e não são
-              compartilhados com terceiros.
+              A checagem gratuita roda no seu navegador. No relatório pago, o
+              texto é enviado à DeepSeek (provedor de IA) e armazenado em
+              servidor privado AWS para análise.{" "}
+              <Link
+                href="/privacidade#analise-curriculo"
+                className="underline hover:text-white"
+              >
+                Veja a Política de Privacidade
+              </Link>
+              .
             </span>
           </p>
+        </div>
+      )}
 
-          <div className="mt-3 text-center">
-            <button
-              type="button"
-              onClick={() => {
-                setRecoveryOpen((prev) => !prev);
-                setRecoveryStatus(null);
-              }}
-              className="cursor-pointer text-xs font-semibold text-cyan-200 underline underline-offset-4 hover:text-white"
+      {stage === "idle" && (
+        <div className="mt-4 text-center">
+          <button
+            type="button"
+            onClick={() => {
+              setRecoveryOpen((prev) => !prev);
+              setRecoveryStatus(null);
+            }}
+            className="cursor-pointer text-xs font-semibold text-cyan-200 underline underline-offset-4 hover:text-white"
+          >
+            Já paguei e perdi o acesso? Recuperar meu relatório por e-mail
+          </button>
+
+          {recoveryOpen && (
+            <form
+              onSubmit={handleRecoverySubmit}
+              className="mx-auto mt-3 max-w-md rounded-xl border border-white/15 bg-[#071A2F]/80 p-3 text-left"
             >
-              Já paguei e perdi o acesso? Recuperar meu relatório por e-mail
-            </button>
-
-            {recoveryOpen && (
-              <form
-                onSubmit={handleRecoverySubmit}
-                className="mx-auto mt-3 max-w-md rounded-xl border border-white/15 bg-[#071A2F]/80 p-3 text-left"
+              <label
+                htmlFor="recovery-email-input"
+                className="block text-xs font-bold text-slate-200"
               >
-                <label
-                  htmlFor="recovery-email-input"
-                  className="block text-xs font-bold text-slate-200"
-                >
-                  E-mail usado na compra:
-                </label>
-                <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
-                  <input
-                    id="recovery-email-input"
-                    type="email"
-                    required
-                    value={recoveryEmail}
-                    onChange={(e) => setRecoveryEmail(e.target.value)}
-                    placeholder="seuemail@exemplo.com"
-                    className="min-h-[48px] flex-1 rounded-lg border border-white/20 bg-white px-3 text-sm text-[#0A2540] focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    disabled={isRecovering}
-                    className="min-h-[48px] cursor-pointer rounded-lg bg-[#BA2221] px-4 text-xs font-extrabold text-white hover:bg-[#9E1C1B] disabled:opacity-60"
-                  >
-                    {isRecovering ? "Enviando..." : "Enviar link"}
-                  </button>
-                </div>
-                {recoveryStatus && (
-                  <p className="mt-2 text-xs font-semibold text-emerald-300">
-                    {recoveryStatus}
-                  </p>
-                )}
-              </form>
-            )}
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 border-t border-white/10 pt-4 text-xs font-semibold text-slate-200">
-            <span className="flex items-center gap-0.5 text-amber-400">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star
-                  key={i}
-                  className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
-                  aria-hidden="true"
+                E-mail usado na compra:
+              </label>
+              <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
+                <input
+                  id="recovery-email-input"
+                  type="email"
+                  required
+                  value={recoveryEmail}
+                  onChange={(e) => setRecoveryEmail(e.target.value)}
+                  placeholder="seuemail@exemplo.com"
+                  className="min-h-[48px] flex-1 rounded-lg border border-white/20 bg-white px-3 text-sm text-[#0A2540] focus:outline-none"
                 />
-              ))}
-            </span>
-            <span>
-              <strong className="text-white">4,9/5</strong> • Mais de{" "}
-              <strong className="text-white">12.400</strong> currículos
-              analisados no Brasil
-            </span>
-          </div>
+                <button
+                  type="submit"
+                  disabled={isRecovering}
+                  className="min-h-[48px] cursor-pointer rounded-lg bg-[#BA2221] px-4 text-xs font-extrabold text-white hover:bg-[#9E1C1B] disabled:opacity-60"
+                >
+                  {isRecovering ? "Enviando..." : "Enviar link"}
+                </button>
+              </div>
+              {recoveryStatus && (
+                <p className="mt-2 text-xs font-semibold text-emerald-300">
+                  {recoveryStatus}
+                </p>
+              )}
+            </form>
+          )}
         </div>
       )}
 

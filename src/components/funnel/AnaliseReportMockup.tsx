@@ -23,10 +23,9 @@ export default function AnaliseReportMockup() {
           </span>
           <h2
             id="preview-produto-titulo"
-            className="mt-4 font-sans text-3xl font-extrabold tracking-tight text-[#0A2540] sm:text-4xl"
+            className="mt-4 font-serif text-3xl font-extrabold tracking-tight text-[#0A2540] sm:text-4xl"
           >
-            Veja exatamente o que está impedindo seu currículo de chegar ao
-            recrutador
+            Veja o que entra no relatório pago
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
             Em vez de dicas genéricas, você recebe um diagnóstico visual do seu
@@ -47,7 +46,7 @@ export default function AnaliseReportMockup() {
               </span>
             </div>
             <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 ring-1 ring-emerald-200">
-              Pronto em segundos
+              Exemplo ilustrativo
             </span>
           </div>
 
@@ -103,8 +102,8 @@ export default function AnaliseReportMockup() {
                     Atenção necessária
                   </p>
                   <p className="mt-0.5 text-xs text-slate-600">
-                    Seu arquivo passa em checagens básicas, mas perde pontos
-                    importantes na Gupy.
+                    Nota Applin de leitura do arquivo. Não é a nota da Gupy nem
+                    de outro sistema.
                   </p>
                 </div>
               </div>
@@ -164,7 +163,7 @@ export default function AnaliseReportMockup() {
                   <div className="rounded-2xl border border-rose-200 bg-rose-50/60 p-4 sm:p-5">
                     <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rose-800">
                       <XCircle className="h-4 w-4 text-rose-600" />
-                      <span>Antes (Texto vago — reprovado na triagem)</span>
+                      <span>Antes: texto vago</span>
                     </div>
                     <p className="mt-2.5 text-sm italic leading-relaxed text-slate-700 sm:text-base">
                       “Responsável pelo atendimento ao cliente, controle de
@@ -199,9 +198,8 @@ export default function AnaliseReportMockup() {
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 px-4 py-3 text-xs text-slate-600">
                 <span>
-                  <strong className="text-[#0A2540]">Resultado:</strong> texto
-                  direto, escaneável por robôs ATS e pronto para o recrutador
-                  bater o olho em 6 segundos.
+                  <strong className="text-[#0A2540]">Exemplo ilustrativo.</strong>{" "}
+                  Use somente números e ferramentas reais do seu histórico.
                 </span>
               </div>
             </div>
