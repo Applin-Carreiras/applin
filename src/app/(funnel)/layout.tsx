@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Lock } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import ToastNotification from "@/components/ui/ToastNotification";
 import { defaultMetadata } from "../AppRootLayout";
@@ -23,20 +22,13 @@ export default function FunnelLayout({
   return (
     <div className="flex min-h-screen flex-col bg-white text-[#0A2540]">
       <header className="border-b border-white/10 bg-[#071A2F]">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center">
-            <Logo
-              variant="stacked"
-              theme="dark"
-              locale="pt"
-              className="h-9 w-auto sm:h-10"
-            />
-          </div>
-
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-200">
-            <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
-            <span>Ambiente seguro · Pix Mercado Pago</span>
-          </div>
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-center px-4 sm:px-6">
+          <Logo
+            variant="stacked"
+            theme="dark"
+            locale="pt"
+            className="h-9 w-auto sm:h-10"
+          />
         </div>
       </header>
 

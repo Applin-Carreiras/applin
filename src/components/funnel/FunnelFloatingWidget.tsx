@@ -3,7 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { FileSearch, Sparkles } from "lucide-react";
+import { FileSearch } from "lucide-react";
 import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 import { resolveFloatingCallout } from "./funnelChatCopy";
 
@@ -12,7 +12,7 @@ const FunnelChat = dynamic(() => import("./FunnelChat"), {
   ssr: false,
   loading: () => (
     <div className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-[#071A2F] p-6 text-sm font-bold text-white shadow-2xl">
-      <Sparkles className="h-6 w-6 animate-pulse text-emerald-400" aria-hidden="true" />
+      <FileSearch className="h-6 w-6 animate-pulse text-emerald-300" aria-hidden="true" />
       <span>Abrindo Raio-X ATS...</span>
     </div>
   ),
@@ -58,8 +58,8 @@ export default function FunnelFloatingWidget({
                 onClick={() => setOpen(true)}
                 className="group max-w-[260px] cursor-pointer rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left shadow-xl shadow-slate-900/10 transition hover:-translate-y-0.5 hover:border-emerald-400"
               >
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">
-                  <Sparkles className="h-3 w-3 text-emerald-600" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
                   Análise de Currículo · R$ 9,90
                 </span>
                 <span className="mt-1 block font-sans text-[14px] font-extrabold leading-snug text-[#0A2540] group-hover:text-emerald-900">
