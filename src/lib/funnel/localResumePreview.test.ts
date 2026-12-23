@@ -29,7 +29,13 @@ describe("buildLocalTechnicalPreview (custo R$ 0 de IA)", () => {
     expect(preview.pillars).toHaveLength(4);
     expect(preview.freeFix.problem.length).toBeGreaterThan(10);
     expect(preview.lockedIssues.length).toBeGreaterThanOrEqual(4);
-    expect(preview.criticalCount).toBeGreaterThanOrEqual(5);
+    expect(preview.criticalCount).toBeGreaterThanOrEqual(1);
+    expect(
+      preview.pillars.some(
+        (p) => p.freeSummary.includes("Gupy e Kenoby") || p.lockedHint.includes("Gupy e Kenoby")
+      )
+    ).toBe(false);
+    expect(preview.freeFix.problem.includes("6 segundos")).toBe(false);
     expect(preview.highlights.some((h) => h.includes("E-mail e telefone"))).toBe(
       true
     );

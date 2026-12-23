@@ -5,7 +5,7 @@ import { AlertTriangle, CheckCircle2, Sparkles, XCircle } from "lucide-react";
  * Mockup estilo dashboard interativo (Resume Worded / Enhancv / Jobscan) em HTML/SVG puro.
  */
 export default function AnaliseReportMockup() {
-  const score = 74;
+  const score = 58;
   const radius = 44;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (score / 100) * circumference;
@@ -25,7 +25,7 @@ export default function AnaliseReportMockup() {
             id="preview-produto-titulo"
             className="mt-4 font-serif text-3xl font-extrabold tracking-tight text-[#0A2540] sm:text-4xl"
           >
-            Veja o que entra no relatório pago
+            Veja o que entra no relatório pago (exemplo ilustrativo)
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
             Em vez de dicas genéricas, você recebe um diagnóstico visual do seu
@@ -86,7 +86,7 @@ export default function AnaliseReportMockup() {
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
                     <span className="font-sans text-3xl font-extrabold text-[#0A2540]">
-                      74
+                      58
                     </span>
                     <span className="text-[11px] font-bold text-slate-500">
                       / 100

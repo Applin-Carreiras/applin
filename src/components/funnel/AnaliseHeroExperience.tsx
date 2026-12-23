@@ -79,7 +79,13 @@ interface StagedResume {
   extractedText: string;
 }
 
-export default function AnaliseHeroExperience() {
+export interface AnaliseHeroExperienceProps {
+  onStageChange?: (stage: HeroFlowStage) => void;
+}
+
+export default function AnaliseHeroExperience({
+  onStageChange,
+}: AnaliseHeroExperienceProps = {}) {
   const [stage, setStage] = useState<HeroFlowStage>("idle");
   const [session, setSession] = useState<FunnelSessionDto | null>(null);
   const [staged, setStaged] = useState<StagedResume | null>(null);
@@ -112,6 +118,10 @@ export default function AnaliseHeroExperience() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const trackedPaidRef = useRef(false);
   const trackedDeliveredRef = useRef(false);
+
+  useEffect(() => {
+    onStageChange?.(stage);
+  }, [stage, onStageChange]);
 
   // Hidrata sessão existente (ex.: retorno via Link Mágico ?retomada=1 ou cookie ativo)
   useEffect(() => {
