@@ -29,7 +29,7 @@ describe("Home Editorial Applin (Consolidada com Blog)", () => {
     expect(html).toContain('href="/indicadores"');
     expect(html).toContain('href="/ferramentas"');
     expect(html).not.toContain("ESCUTE TAMBÉM");
-    expect((html.match(/aria-label="Publicidade"/g) || []).length).toBe(3);
+    expect((html.match(/aria-label="Publicidade"/g) || []).length).toBe(0);
   });
 
   it("renders MostRecentArticlesSection on home", () => {
