@@ -552,7 +552,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
           Quer conferir o prazo de saque do ciclo anterior e o passo a passo na Carteira de Trabalho
           Digital? Veja nosso guia sobre{" "}
           <Link
-            href="/blog/abono-salarial-pis-pasep-2026-prazo-saque-dezembro"
+            href="/noticias/direitos-e-dinheiro/abono-salarial-pis-pasep-2026-prazo-saque-dezembro"
             className="font-semibold text-[#0A2540] underline decoration-[#BA2221]/50 underline-offset-2 hover:text-[#BA2221]"
           >
             Abono Salarial PIS/PASEP: prazos e consulta oficial

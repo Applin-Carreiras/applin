@@ -28,6 +28,7 @@ import {
   formatCurrencyBrl,
   formatIntegerPtBr,
 } from "@/lib/editorial/profissoes";
+import { buildProfissaoMetaDescription } from "@/lib/editorial/profissoesContent";
 import {
   buildAtividadeSeoDetail,
   buildProfissaoEditorialSections,
@@ -71,13 +72,18 @@ export async function generateMetadata({
   const { detalhe } = resolved;
   const tituloNatural = formatPortugueseJobTitle(detalhe.titulo);
   const canonical = `${SITE_URL}/profissoes/${detalhe.slug}`;
-  const title = buildProfissaoSeoTitle(tituloNatural, detalhe.cbo_formatado);
+  const title = buildProfissaoSeoTitle(tituloNatural, detalhe.cbo_formatado, 60, detalhe.slug);
   const salarioStr = formatCurrencyBrl(
     detalhe.mercado_caged_12m.geral?.salario_admissao_mediano ??
       detalhe.mercado_caged_12m.geral?.salario_admissao_medio,
   );
   const mediaCurada = resolveMediaProfissao(detalhe);
-  const description = `${tituloNatural} (CBO ${detalhe.cbo_formatado}): quanto ganha (mediana CLT de ${salarioStr}), o que faz na prática, admissões 45+ por estado no Novo CAGED e como destacar no currículo.`;
+  const description = buildProfissaoMetaDescription(
+    tituloNatural,
+    detalhe.cbo_formatado,
+    salarioStr,
+    detalhe.mercado_caged_12m.meses_cobertos,
+  );
 
   return {
     title,
