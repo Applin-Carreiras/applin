@@ -81,7 +81,7 @@ export default function FunnelFloatingWidget({
               >
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
-                  Análise de Currículo · R$ 9,90
+                  Assistente Applin · Raio-X (R$ 9,90)
                 </span>
                 <span className="mt-1 block font-sans text-[14px] font-extrabold leading-snug text-[#0A2540] group-hover:text-emerald-900">
                   {calloutText}
@@ -102,9 +102,15 @@ export default function FunnelFloatingWidget({
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Abrir assistente de Raio-X de currículo Applin"
-            className="relative flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-[#071A2F] via-[#0D2B4E] to-[#1A2456] text-white shadow-xl shadow-slate-900/25 ring-4 ring-white transition hover:scale-105 sm:h-16 sm:w-16"
+            className="relative flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#071A2F] shadow-xl shadow-slate-900/25 ring-4 ring-white transition hover:scale-105 sm:h-16 sm:w-16"
           >
-            <FileSearch className="h-7 w-7 text-emerald-300" aria-hidden="true" />
+            <span className="h-full w-full overflow-hidden rounded-full">
+              <img
+                src="/images/assistente-applin.webp"
+                alt="Atendente Applin"
+                className="h-full w-full object-cover"
+              />
+            </span>
             <span
               aria-hidden="true"
               className="absolute right-0.5 top-0.5 flex h-3.5 w-3.5"

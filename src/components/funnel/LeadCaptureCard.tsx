@@ -447,77 +447,35 @@ export default function LeadCaptureCard({
                   />
                 </div>
 
-                {/* Tópicos de Interesse */}
+                {/* Tópicos de Interesse como pílulas selecionáveis (sem conflitar com checkboxes legais) */}
                 <div className="space-y-1.5 pt-0.5">
                   <span className="block text-[11px] font-semibold text-foreground uppercase tracking-wider">
                     Tópicos de Interesse (opcional)
                   </span>
-                  <div
-                    className={
-                      isCompact
-                        ? "grid grid-cols-1 gap-1.5"
-                        : "grid grid-cols-1 sm:grid-cols-2 gap-2.5"
-                    }
-                  >
+                  <div className="flex flex-wrap gap-1.5">
                     {TOPIC_OPTIONS.map((topic) => {
                       const isChecked = selectedTopics.includes(topic.id);
                       return (
-                        <label
+                        <button
                           key={topic.id}
-                          className={`flex items-center gap-2 ${
-                            isCompact ? "text-xs" : "text-sm"
-                          } text-foreground cursor-pointer select-none`}
+                          type="button"
+                          aria-pressed={isChecked}
+                          onClick={() => toggleTopic(topic.id)}
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition select-none ${
+                            isChecked
+                              ? "border-[#0A2540] bg-[#0A2540] text-white dark:border-emerald-400 dark:bg-emerald-500 dark:text-[#071A2F]"
+                              : "border-border/80 bg-background text-foreground hover:border-foreground/50"
+                          }`}
                         >
-                          <input
-                            type="checkbox"
-                            checked={isChecked}
-                            onChange={() => toggleTopic(topic.id)}
-                            className="size-4 shrink-0 rounded border-border text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
-                          />
+                          <span aria-hidden="true">{isChecked ? "✓" : "+"}</span>
                           <span>{topic.label}</span>
-                        </label>
+                        </button>
                       );
                     })}
                   </div>
                 </div>
-
-                <label className="flex items-start gap-2.5 text-xs text-foreground cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={newsletterOptIn}
-                    onChange={(e) => setNewsletterOptIn(e.target.checked)}
-                    className="mt-0.5 size-4 rounded border-border accent-[#0A2540] cursor-pointer"
-                  />
-                  <span>
-                    Quero receber também o Boletim Semanal do Applin (opcional).
-                  </span>
-                </label>
               </div>
             )}
-
-            <label className="flex items-start gap-2.5 text-xs text-muted-foreground cursor-pointer select-none leading-relaxed">
-              <input
-                type="checkbox"
-                checked={consentAccepted}
-                onChange={(e) => {
-                  setConsentAccepted(e.target.checked);
-                  if (errorMessage) setErrorMessage(null);
-                }}
-                className="mt-0.5 size-4 shrink-0 rounded border-border accent-[#0A2540] cursor-pointer"
-              />
-              <span>
-                {effectiveMode === "updates"
-                  ? "Concordo em receber novidades do Applin (no máximo 1 por semana, saída em 1 clique)."
-                  : "Concordo em receber este material e dicas de emprego do Applin (saída em 1 clique)."}{" "}
-                <Link
-                  href="/privacidade"
-                  className="underline underline-offset-2 hover:text-foreground"
-                >
-                  Política de Privacidade
-                </Link>
-                .
-              </span>
-            </label>
 
             {errorMessage && (
               <p role="alert" className="text-sm font-semibold text-destructive">
@@ -543,23 +501,64 @@ export default function LeadCaptureCard({
               </button>
             </div>
 
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Ao se cadastrar, você concorda com nossos{" "}
-              <Link
-                href="/termos"
-                className="underline underline-offset-2 hover:text-foreground"
-              >
-                Termos de Uso
-              </Link>{" "}
-              e{" "}
-              <Link
-                href="/privacidade"
-                className="underline underline-offset-2 hover:text-foreground"
-              >
-                Política de Privacidade
-              </Link>
-              . Zero spam: cancele quando quiser com um clique.
-            </p>
+            {/* Bloco dedicado de autorização e boletim semanal abaixo do botão */}
+            <div className="space-y-2.5 border-t border-emerald-900/10 dark:border-emerald-500/20 pt-3">
+              {effectiveMode === "progressive" && isExpanded && (
+                <label className="flex items-start gap-2.5 text-xs text-foreground cursor-pointer select-none leading-relaxed">
+                  <input
+                    type="checkbox"
+                    checked={newsletterOptIn}
+                    onChange={(e) => setNewsletterOptIn(e.target.checked)}
+                    className="mt-0.5 size-4 shrink-0 rounded border-border accent-[#0A2540] cursor-pointer"
+                  />
+                  <span>
+                    Quero receber também o Boletim Semanal do Applin (opcional).
+                  </span>
+                </label>
+              )}
+
+              <label className="flex items-start gap-2.5 text-xs text-muted-foreground cursor-pointer select-none leading-relaxed">
+                <input
+                  type="checkbox"
+                  checked={consentAccepted}
+                  onChange={(e) => {
+                    setConsentAccepted(e.target.checked);
+                    if (errorMessage) setErrorMessage(null);
+                  }}
+                  className="mt-0.5 size-4 shrink-0 rounded border-border accent-[#0A2540] cursor-pointer"
+                />
+                <span>
+                  {effectiveMode === "updates"
+                    ? "Concordo em receber novidades do Applin (no máximo 1 por semana, saída em 1 clique)."
+                    : "Concordo em receber este material e dicas de emprego do Applin (saída em 1 clique)."}{" "}
+                  <Link
+                    href="/privacidade"
+                    className="underline underline-offset-2 hover:text-foreground"
+                  >
+                    Política de Privacidade
+                  </Link>
+                  .
+                </span>
+              </label>
+
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                Ao se cadastrar, você concorda com nossos{" "}
+                <Link
+                  href="/termos"
+                  className="underline underline-offset-2 hover:text-foreground"
+                >
+                  Termos de Uso
+                </Link>{" "}
+                e{" "}
+                <Link
+                  href="/privacidade"
+                  className="underline underline-offset-2 hover:text-foreground"
+                >
+                  Política de Privacidade
+                </Link>
+                . Zero spam: cancele quando quiser com um clique.
+              </p>
+            </div>
           </form>
         </div>
       )}

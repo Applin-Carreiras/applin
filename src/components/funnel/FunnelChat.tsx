@@ -663,14 +663,22 @@ export default function FunnelChat({
           <MoreHorizontal className="h-6 w-6" aria-hidden="true" />
         </button>
 
-        <div className="flex flex-col items-center px-1 text-center">
-          <span className="font-sans text-[16px] font-extrabold tracking-tight text-white">
-            Applin · Raio-X de Currículo
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-            <span>Diagnóstico ATS · Pagamento único R$ 9,90 no Pix</span>
-          </span>
+        <div className="flex items-center gap-2.5 px-1">
+          <img
+            src="/images/assistente-applin.webp"
+            alt=""
+            aria-hidden="true"
+            className="h-8 w-8 shrink-0 rounded-full object-cover ring-2 ring-emerald-400/60"
+          />
+          <div className="flex flex-col items-start text-left">
+            <span className="font-sans text-[15px] font-extrabold tracking-tight text-white">
+              Applin · Raio-X de Currículo
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+              <span>Diagnóstico ATS · Pagamento único R$ 9,90 no Pix</span>
+            </span>
+          </div>
         </div>
 
         {compact && onMinimize ? (
