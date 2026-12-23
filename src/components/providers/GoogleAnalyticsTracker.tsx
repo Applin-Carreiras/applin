@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { isNonProductionHostname } from '@/lib/analytics/telemetryGuard';
 
 function GAPageTracker() {
   const pathname = usePathname();
@@ -10,6 +11,7 @@ function GAPageTracker() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (isNonProductionHostname(window.location.hostname)) return;
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
