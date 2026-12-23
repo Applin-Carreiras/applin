@@ -301,12 +301,18 @@ export default function LeadCaptureCard({
     setStep(3);
   };
 
+  const isCompact = layout === "compact";
+
   const containerBaseClasses =
     layout === "inline"
       ? "w-full my-8 border-y border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-950/20 py-8 px-4 sm:px-8"
-      : layout === "compact"
-      ? "w-full my-6 rounded-2xl border border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/60 dark:bg-emerald-950/25 p-5 sm:p-6 shadow-xs"
+      : isCompact
+      ? "w-full my-4 rounded-2xl border border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/60 dark:bg-emerald-950/25 p-4 sm:p-5 shadow-xs"
       : "w-full my-10 rounded-2xl border border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/60 dark:bg-emerald-950/25 p-6 sm:p-8 md:p-10 shadow-xs";
+
+  const inputClasses = isCompact
+    ? "w-full rounded-md border border-border/80 bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition"
+    : "w-full rounded-md border border-border/80 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition";
 
   const defaultTitle =
     variant === "quick_alert"
@@ -334,11 +340,11 @@ export default function LeadCaptureCard({
         <div className="max-w-xl">
           {/* Ícone de Envelope com linhas de velocidade estilo SEJ */}
           <div
-            className="mb-4 inline-flex items-center text-foreground"
+            className={`${isCompact ? "mb-2.5" : "mb-4"} inline-flex items-center text-foreground`}
             aria-hidden="true"
           >
             <svg
-              className="size-8"
+              className={isCompact ? "size-6" : "size-8"}
               viewBox="0 0 38 28"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -371,16 +377,31 @@ export default function LeadCaptureCard({
             </svg>
           </div>
 
-          <div className="mb-6 space-y-2">
-            <h2 className="text-2xl font-serif font-bold tracking-tight text-foreground sm:text-3xl leading-snug">
+          <div className={isCompact ? "mb-4 space-y-1.5" : "mb-6 space-y-2"}>
+            <h2
+              className={
+                isCompact
+                  ? "text-xl font-serif font-bold tracking-tight text-foreground leading-snug"
+                  : "text-2xl font-serif font-bold tracking-tight text-foreground sm:text-3xl leading-snug"
+              }
+            >
               {title ?? defaultTitle}
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            <p
+              className={
+                isCompact
+                  ? "text-xs sm:text-sm text-muted-foreground leading-relaxed"
+                  : "text-sm sm:text-base text-muted-foreground leading-relaxed"
+              }
+            >
               {description ?? defaultDescription}
             </p>
           </div>
 
-          <form onSubmit={handleStep1Submit} className="space-y-4">
+          <form
+            onSubmit={handleStep1Submit}
+            className={isCompact ? "space-y-3" : "space-y-4"}
+          >
             {/* Campo Único Inicial: E-mail */}
             <div>
               <label htmlFor={`${componentId}-email`} className="sr-only">
@@ -402,13 +423,13 @@ export default function LeadCaptureCard({
                   }
                 }}
                 placeholder="Seu melhor e-mail*"
-                className="w-full rounded-md border border-border/80 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition"
+                className={inputClasses}
               />
             </div>
 
             {/* Micro-expansão fluida de dados complementares (Modo A progressive) */}
             {effectiveMode === "progressive" && isExpanded && (
-              <div className="space-y-4 pt-1 transition-all">
+              <div className={isCompact ? "space-y-3 pt-0.5 transition-all" : "space-y-4 pt-1 transition-all"}>
                 <div>
                   <label htmlFor={`${componentId}-name`} className="sr-only">
                     Seu nome completo (opcional)
@@ -422,28 +443,36 @@ export default function LeadCaptureCard({
                       setName(e.target.value)
                     }
                     placeholder="Seu nome completo (opcional)"
-                    className="w-full rounded-md border border-border/80 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition"
+                    className={inputClasses}
                   />
                 </div>
 
                 {/* Tópicos de Interesse */}
-                <div className="space-y-2 pt-1">
-                  <span className="block text-xs font-semibold text-foreground uppercase tracking-wider">
+                <div className="space-y-1.5 pt-0.5">
+                  <span className="block text-[11px] font-semibold text-foreground uppercase tracking-wider">
                     Tópicos de Interesse (opcional)
                   </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div
+                    className={
+                      isCompact
+                        ? "grid grid-cols-1 gap-1.5"
+                        : "grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+                    }
+                  >
                     {TOPIC_OPTIONS.map((topic) => {
                       const isChecked = selectedTopics.includes(topic.id);
                       return (
                         <label
                           key={topic.id}
-                          className="flex items-center gap-2.5 text-sm text-foreground cursor-pointer select-none"
+                          className={`flex items-center gap-2 ${
+                            isCompact ? "text-xs" : "text-sm"
+                          } text-foreground cursor-pointer select-none`}
                         >
                           <input
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => toggleTopic(topic.id)}
-                            className="size-4 rounded border-border text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
+                            className="size-4 shrink-0 rounded border-border text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600"
                           />
                           <span>{topic.label}</span>
                         </label>
@@ -496,11 +525,15 @@ export default function LeadCaptureCard({
               </p>
             )}
 
-            <div className="pt-2">
+            <div className={isCompact ? "pt-1" : "pt-2"}>
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full sm:w-auto inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-8 py-3.5 text-base font-bold shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                className={
+                  isCompact
+                    ? "w-full inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-4 py-2.5 text-[13px] font-bold leading-tight whitespace-nowrap shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                    : "w-full sm:w-auto inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-8 py-3.5 text-base font-bold whitespace-nowrap shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                }
               >
                 {isLoading
                   ? "Enviando..."
@@ -535,29 +568,41 @@ export default function LeadCaptureCard({
           ETAPA 2: PERFILAMENTO PROGRESSIVO (ESTILO SEJ)
           ───────────────────────────────────────────────────────────── */}
       {step === 2 && (
-        <div className="max-w-xl space-y-6">
+        <div className={isCompact ? "max-w-xl space-y-4" : "max-w-xl space-y-6"}>
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
               Inscrição confirmada
             </span>
-            <h2 className="mt-1 text-2xl font-serif font-bold tracking-tight text-foreground sm:text-3xl">
+            <h2
+              className={
+                isCompact
+                  ? "mt-1 text-xl font-serif font-bold tracking-tight text-foreground leading-snug"
+                  : "mt-1 text-2xl font-serif font-bold tracking-tight text-foreground sm:text-3xl"
+              }
+            >
               Você já está cadastrado e seja bem-vindo!
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">
+            <p
+              className={
+                isCompact
+                  ? "mt-1.5 text-xs sm:text-sm text-muted-foreground leading-relaxed"
+                  : "mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed"
+              }
+            >
               {variant === "quick_alert"
                 ? "Para enviarmos os resumos e guias mais úteis para o seu momento, responda rapidinho em 10 segundos:"
                 : "Para enviarmos os modelos e dicas mais adequados ao seu objetivo, responda rapidinho em 10 segundos:"}
             </p>
           </div>
 
-          <form onSubmit={handleStep2Submit} className="space-y-4">
-            {/* Cargo ou Área pretendida */}
+          <form onSubmit={handleStep2Submit} className={isCompact ? "space-y-3.5" : "space-y-5"}>
+            {/* 1. Cargo ou Área pretendida (Select único) */}
             <div>
               <label
                 htmlFor={`${componentId}-target-role`}
-                className="mb-1.5 block text-sm font-semibold text-foreground"
+                className="mb-1.5 block text-xs sm:text-sm font-semibold text-foreground"
               >
-                Qual é a sua área ou cargo pretendido?
+                1. Qual é a sua área ou cargo pretendido?
               </label>
               <select
                 id={`${componentId}-target-role`}
@@ -565,7 +610,7 @@ export default function LeadCaptureCard({
                 onChange={(e: ChangeEvent<HTMLSelectElement>) =>
                   setSelectedRole(e.target.value)
                 }
-                className="w-full rounded-md border border-border/80 bg-background px-4 py-3 text-base text-foreground focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition"
+                className={inputClasses}
               >
                 {LEADING_ROLES.map((role) => (
                   <option key={role} value={role}>
@@ -590,41 +635,74 @@ export default function LeadCaptureCard({
                       setCustomRole(e.target.value)
                     }
                     placeholder="Ex: Eletricista, Garçom, Vendedora..."
-                    className="w-full rounded-md border border-border/80 bg-background px-4 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+                    className={inputClasses}
                   />
                 </div>
               )}
             </div>
 
-            {/* Momento profissional */}
-            <div>
-              <label
-                htmlFor={`${componentId}-step2-career-moment`}
-                className="mb-1.5 block text-sm font-semibold text-foreground"
+            {/* 2. Momento profissional (Botões de seleção direta — sem segundo dropdown colado) */}
+            <div className="border-t border-emerald-900/10 dark:border-emerald-500/20 pt-3">
+              <span
+                id={`${componentId}-step2-career-moment-label`}
+                className="mb-2 block text-xs sm:text-sm font-semibold text-foreground"
               >
-                Qual é o seu momento profissional atual?
-              </label>
-              <select
-                id={`${componentId}-step2-career-moment`}
-                value={careerMoment}
-                onChange={(e: ChangeEvent<HTMLSelectElement>) =>
-                  setCareerMoment(e.target.value as CareerMoment)
-                }
-                className="w-full rounded-md border border-border/80 bg-background px-4 py-3 text-base text-foreground focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition"
+                2. Qual é o seu momento profissional atual?
+              </span>
+              <div
+                role="radiogroup"
+                aria-labelledby={`${componentId}-step2-career-moment-label`}
+                className="grid grid-cols-1 gap-1.5"
               >
-                {CAREER_MOMENT_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
+                {CAREER_MOMENT_OPTIONS.map((opt) => {
+                  const isSelected = careerMoment === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={isSelected}
+                      onClick={() => setCareerMoment(opt.value)}
+                      className={`flex w-full cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-xs leading-snug transition ${
+                        isSelected
+                          ? "border-[#0A2540] bg-[#0A2540]/5 font-semibold text-[#0A2540] dark:border-emerald-400 dark:bg-emerald-950/50 dark:text-emerald-200"
+                          : "border-border/70 bg-background/80 text-foreground hover:border-foreground/40"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`flex size-3.5 shrink-0 items-center justify-center rounded-full border ${
+                          isSelected
+                            ? "border-[#0A2540] bg-[#0A2540] dark:border-emerald-400 dark:bg-emerald-400"
+                            : "border-muted-foreground/50 bg-background"
+                        }`}
+                      >
+                        {isSelected && (
+                          <span className="size-1.5 rounded-full bg-white dark:bg-[#0A2540]" />
+                        )}
+                      </span>
+                      <span>{opt.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
+            <div
+              className={
+                isCompact
+                  ? "pt-1 flex flex-col items-stretch gap-2.5 text-center"
+                  : "pt-2 flex flex-col sm:flex-row sm:items-center gap-3"
+              }
+            >
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full sm:w-auto inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-8 py-3.5 text-base font-bold shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                className={
+                  isCompact
+                    ? "w-full inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-5 py-2.5 text-sm font-bold whitespace-nowrap shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                    : "w-full sm:w-auto inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-8 py-3.5 text-base font-bold whitespace-nowrap shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                }
               >
                 {isLoading ? "Salvando..." : "Salvar Preferências"}
               </button>
@@ -632,7 +710,7 @@ export default function LeadCaptureCard({
               <button
                 type="button"
                 onClick={handleSkipStep2}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground underline underline-offset-4"
+                className="cursor-pointer text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground underline underline-offset-4 whitespace-nowrap"
               >
                 Pular e conferir meu e-mail →
               </button>
@@ -646,7 +724,7 @@ export default function LeadCaptureCard({
           ───────────────────────────────────────────────────────────── */}
       {step === 3 && (
         <div
-          className="max-w-xl space-y-5"
+          className={isCompact ? "max-w-xl space-y-3.5" : "max-w-xl space-y-5"}
           role="status"
           aria-live="polite"
         >
@@ -667,19 +745,25 @@ export default function LeadCaptureCard({
             </svg>
           </div>
 
-          <div className="space-y-2">
-            <h2 className="text-2xl font-serif font-bold tracking-tight text-foreground sm:text-3xl leading-snug">
+          <div className="space-y-1.5">
+            <h2
+              className={
+                isCompact
+                  ? "text-xl font-serif font-bold tracking-tight text-foreground leading-snug"
+                  : "text-2xl font-serif font-bold tracking-tight text-foreground sm:text-3xl leading-snug"
+              }
+            >
               Tudo pronto! Verifique seu e-mail
             </h2>
-            <p className="text-base text-muted-foreground leading-relaxed">
+            <p className={isCompact ? "text-sm text-muted-foreground leading-relaxed" : "text-base text-muted-foreground leading-relaxed"}>
               Enviamos os materiais e instruções diretamente para:
             </p>
-            <p className="text-lg font-semibold text-foreground">
+            <p className={isCompact ? "text-base font-semibold text-foreground break-all" : "text-lg font-semibold text-foreground break-all"}>
               {email || "seu endereço de e-mail"}
             </p>
           </div>
 
-          <div className="rounded-xl border border-emerald-900/10 dark:border-emerald-500/20 bg-background/80 p-4 text-sm text-muted-foreground leading-relaxed space-y-2">
+          <div className="rounded-xl border border-emerald-900/10 dark:border-emerald-500/20 bg-background/80 p-3.5 text-xs sm:text-sm text-muted-foreground leading-relaxed space-y-2">
             <p>
               <strong>Dica prática:</strong> caso não encontre nossa mensagem na
               caixa de entrada em até 2 minutos, dê uma olhada na pasta de{" "}
@@ -691,12 +775,22 @@ export default function LeadCaptureCard({
             </p>
           </div>
 
-          <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
+          <div
+            className={
+              isCompact
+                ? "pt-1 flex flex-col items-stretch gap-2.5 text-center"
+                : "pt-2 flex flex-col sm:flex-row sm:items-center gap-3"
+            }
+          >
             <a
               href={getEmailProviderUrl(email)}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-full bg-foreground text-background px-8 py-3.5 text-base font-bold shadow-xs transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className={
+                isCompact
+                  ? "w-full inline-flex min-h-[44px] items-center justify-center rounded-full bg-foreground text-background px-5 py-2.5 text-sm font-bold whitespace-nowrap shadow-xs transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  : "w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-full bg-foreground text-background px-8 py-3.5 text-base font-bold whitespace-nowrap shadow-xs transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              }
             >
               {getEmailProviderLabel(email)}
             </a>
@@ -707,7 +801,7 @@ export default function LeadCaptureCard({
                 setStep(1);
                 setIsExpanded(false);
               }}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground underline underline-offset-4"
+              className="cursor-pointer text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground underline underline-offset-4 whitespace-nowrap"
             >
               Cadastrar outro e-mail
             </button>

@@ -493,7 +493,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           </div>
 
           <div className="hidden xl:block xl:col-start-3 xl:justify-self-start w-[250px] 2xl:w-[318px]">
-            <div className="sticky top-24">
+            <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain pr-1">
               <LeadCaptureCard
                 mode="progressive"
                 layout="compact"
