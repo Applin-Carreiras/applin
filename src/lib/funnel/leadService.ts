@@ -76,6 +76,16 @@ export interface LeadEnrichResult {
   offlineSaved?: boolean;
 }
 
+export class LeadApiRejectionError extends Error {
+  constructor(
+    message: string,
+    public readonly status: number
+  ) {
+    super(message);
+    this.name = "LeadApiRejectionError";
+  }
+}
+
 export interface LeadWhatsAppClickResult {
   success: boolean;
   leadId: string;
@@ -240,7 +250,7 @@ export async function syncOfflineLeads(): Promise<void> {
           if (res.ok) {
             const data = (await res.json()) as LeadSubmissionResult;
             idMap[item.id] = data.leadId;
-          } else {
+          } else if (res.status >= 500) {
             remaining.push(item);
           }
         } else if (item.type === "enrich" && item.leadId) {
@@ -257,7 +267,7 @@ export async function syncOfflineLeads(): Promise<void> {
               body: JSON.stringify(item.data),
             }
           );
-          if (!res.ok) {
+          if (!res.ok && res.status >= 500) {
             remaining.push(item);
           }
         }
@@ -342,6 +352,9 @@ export async function submitLead(
       } catch {
         // Ignora body não-JSON
       }
+      if (response.status >= 400 && response.status < 500) {
+        throw new LeadApiRejectionError(errorMessage, response.status);
+      }
       throw new Error(errorMessage);
     }
 
@@ -357,8 +370,11 @@ export async function submitLead(
           phone: mergedPayload.phone,
         }),
     };
-  } catch {
-    // Em falhas de rede (ex: perda súbita de 3G/4G), guarda no localStorage e entrega o modelo
+  } catch (err) {
+    if (err instanceof LeadApiRejectionError) {
+      throw err;
+    }
+    // Em falhas de rede (ex: perda súbita de 3G/4G) ou 5xx, guarda no localStorage e entrega o modelo
     const tempId = `offline_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
     saveOfflineItem({
       id: tempId,
@@ -423,11 +439,18 @@ export async function enrichLead(
     );
 
     if (!response.ok) {
-      throw new Error(`Não foi possível atualizar seus dados (${response.status})`);
+      const msg = `Não foi possível atualizar seus dados (${response.status})`;
+      if (response.status >= 400 && response.status < 500) {
+        throw new LeadApiRejectionError(msg, response.status);
+      }
+      throw new Error(msg);
     }
 
     return (await response.json()) as LeadEnrichResult;
-  } catch {
+  } catch (err) {
+    if (err instanceof LeadApiRejectionError) {
+      throw err;
+    }
     // Salva para sincronização futura
     saveOfflineItem({
       id: `enrich_${Date.now()}`,
