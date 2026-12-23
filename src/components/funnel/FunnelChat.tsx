@@ -4,162 +4,176 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
-  CheckCircle2,
-  FileText,
-  Lock,
+  MoreHorizontal,
   RefreshCw,
-  Send,
-  ShieldCheck,
-  Sparkles,
-  Upload,
+  X,
 } from "lucide-react";
+import {
+  FunnelDiagnosticResultCard,
+  FunnelPixCheckoutCard,
+} from "./FunnelCheckoutAndResult";
+import FunnelChatControls, { type StagedResumeFile } from "./FunnelChatControls";
+import FunnelChatMenuOverlay from "./FunnelChatMenuOverlay";
 import { extractTextFromUpload } from "@/lib/editorial/curriculo-ats/parser";
 import {
+  buildLocalTechnicalPreview,
+  type LocalTechnicalPreview,
+} from "@/lib/funnel/localResumePreview";
+import {
   captureFunnelEmail,
+  createFunnelPixCheckout,
   FUNNEL_PRIVACY_POLICY_VERSION,
   FunnelApiError,
   getFunnelSession,
+  markFunnelNotificationsRead,
   recordScannedPdfEvent,
   requestResumeUploadUrl,
   startFunnelSession,
   submitResumeForAnalysis,
   uploadResumeToPresignedUrl,
-  type AnalysisStage,
   type FunnelSessionDto,
   type TargetJobInput,
 } from "@/lib/funnel/apiClient";
+import { bucketizeAtsScore, trackFunnelEvent } from "@/lib/funnel/telemetry";
+import {
+  deriveStepFromSession,
+  formatFirstName,
+  isPixExpired,
+  playSoftTone,
+  readUtmsFromWindow,
+  STEP_INDEX,
+  type DraftState,
+  type OnboardingStep,
+} from "./funnelChatHelpers";
+import {
+  getAreaMicroDividend,
+  getStageLabelForUser,
+  SCANNED_PDF_HELP_TIP,
+} from "./funnelChatCopy";
 
 const STORAGE_KEY = "applin:funnel:onboarding-draft";
+const SOUND_STORAGE_KEY = "applin:funnel:sound-enabled";
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
 
-const QUICK_AREAS = [
-  "Administrativo",
-  "Logística e Estoque",
-  "Vendas e Atendimento",
-  "Produção e Indústria",
-  "Portaria e Segurança",
-  "Saúde e Cuidados",
-  "Motorista e Entregas",
-  "Outra área",
-] as const;
-
-type OnboardingStep =
-  | "nome"
-  | "area"
-  | "cidade"
-  | "email"
-  | "upload"
-  | "vaga"
-  | "processing"
-  | "result";
-
-const STAGE_LABELS: Record<AnalysisStage, string> = {
-  idle: "Preparando sua análise...",
-  queued: "Currículo recebido! Entrando na fila de análise...",
-  reading_cv: "Lendo seu currículo e identificando experiências...",
-  comparing_job: "Comparando seu perfil com os requisitos da vaga...",
-  writing_analysis: "Escrevendo diagnóstico ATS e sugestões de melhoria...",
-  completed: "Análise concluída!",
-  failed: "Não conseguimos concluir sua análise agora.",
-};
-
-interface DraftState {
-  nome: string;
-  area: string;
-  cidade: string;
-  email: string;
-}
-
 export interface FunnelChatProps {
-  /** Modo compacto para reutilização futura no botão flutuante (Issue 18). */
+  /** Modo compacto para widget flutuante. */
   compact?: boolean;
-  /** Callback opcional acionado ao clicar na oferta de R$ 9,90 (plugado ao Pix no Lote 1B). */
-  onStartCheckout?: (session: FunnelSessionDto) => void;
+  /** Callback para minimizar o drawer no modo flutuante. */
+  onMinimize?: () => void;
+  /** Área pré-selecionada via contexto editorial (ex.: página de artigo). */
+  suggestedArea?: string;
 }
 
-function readUtmsFromWindow() {
-  if (typeof window === "undefined") return undefined;
-  const params = new URLSearchParams(window.location.search);
-  const utms = {
-    utmSource: params.get("utm_source") || undefined,
-    utmMedium: params.get("utm_medium") || undefined,
-    utmCampaign: params.get("utm_campaign") || undefined,
-    utmContent: params.get("utm_content") || undefined,
-    utmTerm: params.get("utm_term") || undefined,
-  };
-  return Object.values(utms).some(Boolean) ? utms : undefined;
-}
-
-function deriveStepFromSession(session: FunnelSessionDto | null, draft: DraftState): OnboardingStep {
-  if (!session) {
-    if (!draft.nome.trim()) return "nome";
-    if (!draft.area.trim()) return "area";
-    return "cidade";
-  }
-  if (session.status === "iniciado") return "email";
-  if (session.status === "email_capturado") return "upload";
-  if (session.status === "cv_recebido") return "processing";
-  return "result";
-}
-
-export default function FunnelChat({ compact = false, onStartCheckout }: FunnelChatProps) {
+export default function FunnelChat({
+  compact = false,
+  onMinimize,
+  suggestedArea,
+}: FunnelChatProps) {
   const [session, setSession] = useState<FunnelSessionDto | null>(null);
   const [draft, setDraft] = useState<DraftState>({
     nome: "",
-    area: "",
+    area: suggestedArea || "",
     cidade: "",
     email: "",
   });
   const [step, setStep] = useState<OnboardingStep>("nome");
   const [inputValue, setInputValue] = useState("");
+  const [showCustomArea, setShowCustomArea] = useState(false);
   const [analysisConsent, setAnalysisConsent] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
-  const [turnstileToken] = useState<string | undefined>(undefined);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [isResumedBanner, setIsResumedBanner] = useState(false);
 
-  // Arquivo extraído localmente aguardando definição da vaga alvo
-  const [stagedFile, setStagedFile] = useState<{
-    file: File;
-    extension: "pdf" | "docx";
-    extractedText: string;
-  } | null>(null);
+  const [stagedFile, setStagedFile] = useState<StagedResumeFile | null>(null);
+  const [localPreview, setLocalPreview] =
+    useState<LocalTechnicalPreview | null>(null);
+  const [scannedPdfDetected, setScannedPdfDetected] = useState(false);
+  const [showScannedHelp, setShowScannedHelp] = useState(false);
   const [jobMode, setJobMode] = useState<TargetJobInput["mode"] | null>(null);
   const [jobInput, setJobInput] = useState("");
 
   const [isBusy, setIsBusy] = useState(false);
+  const [isGeneratingPix, setIsGeneratingPix] = useState(false);
+  const [copiedPix, setCopiedPix] = useState(false);
   const [isHydrating, setIsHydrating] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [checkoutNotice, setCheckoutNotice] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const trackedPaidRef = useRef(false);
+  const trackedDeliveredRef = useRef(false);
 
-  // Hidrata rascunho local + sessão do servidor ao montar (persiste ao recarregar)
+  // Rola suavemente para a última mensagem a cada mudança de etapa
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    el.scrollTop = el.scrollHeight;
+  }, [
+    step,
+    localPreview,
+    scannedPdfDetected,
+    showScannedHelp,
+    session?.analysisStage,
+    session?.status,
+    session?.pixPayment?.paymentId,
+    errorMsg,
+  ]);
+
+  // Hidrata rascunho local + preferência de som + sessão do servidor ao montar
   useEffect(() => {
     let active = true;
-    let localDraft: DraftState = { nome: "", area: "", cidade: "", email: "" };
+    let localDraft: DraftState = {
+      nome: "",
+      area: suggestedArea || "",
+      cidade: "",
+      email: "",
+    };
+    let savedSound = true;
+
     try {
       const saved = sessionStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved) as Partial<DraftState>;
         localDraft = {
           nome: parsed.nome || "",
-          area: parsed.area || "",
+          area: parsed.area || suggestedArea || "",
           cidade: parsed.cidade || "",
           email: parsed.email || "",
         };
       }
+      const rawSound = localStorage.getItem(SOUND_STORAGE_KEY);
+      if (rawSound === "false") savedSound = false;
     } catch {
       // ignora erro de storage
     }
 
+    const isResumed =
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("retomada") === "1";
+
+    trackFunnelEvent("funil_visita", {
+      funnel_step: "inicio",
+      is_resumed_session: isResumed,
+    });
+
     getFunnelSession()
       .then((serverSession) => {
         if (!active) return;
+        setSoundEnabled(savedSound);
         setDraft(localDraft);
         setSession(serverSession);
         setStep(deriveStepFromSession(serverSession, localDraft));
+        if (serverSession && isResumed) {
+          setIsResumedBanner(true);
+        }
+        if (serverSession?.unreadNotificationsCount) {
+          void markFunnelNotificationsRead();
+        }
       })
       .catch(() => {
         if (!active) return;
+        setSoundEnabled(savedSound);
         setDraft(localDraft);
         setStep(deriveStepFromSession(null, localDraft));
       })
@@ -170,7 +184,7 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
     return () => {
       active = false;
     };
-  }, []);
+  }, [suggestedArea]);
 
   // Salva rascunho de onboarding no sessionStorage
   useEffect(() => {
@@ -181,7 +195,87 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
     }
   }, [draft]);
 
-  // Polling real enquanto o Worker processa na Cloudflare Queue (Issue 21)
+  const handleGeneratePix = useCallback(async () => {
+    setErrorMsg(null);
+    setIsGeneratingPix(true);
+    try {
+      const res = await createFunnelPixCheckout();
+      setSession(res.session);
+      playSoftTone(soundEnabled);
+      trackFunnelEvent("funil_pix_gerado", {
+        funnel_step: "checkout",
+        amount_brl: res.pix?.amountBrl ?? 9.9,
+        payment_method: "pix",
+      });
+      if (
+        res.session.isCustomer ||
+        res.session.status === "pago" ||
+        res.session.status === "entregue"
+      ) {
+        setStep(res.session.analysisPreview ? "result" : "processing");
+      }
+    } catch (err) {
+      setErrorMsg(
+        err instanceof FunnelApiError
+          ? err.message
+          : "Não conseguimos gerar o código Pix agora. Tente novamente."
+      );
+    } finally {
+      setIsGeneratingPix(false);
+    }
+  }, [soundEnabled]);
+
+  // Polling automático na etapa de checkout Pix (a cada 3s)
+  useEffect(() => {
+    if (step !== "checkout") return;
+    if (!session?.pixPayment) return;
+
+    const timer = window.setInterval(async () => {
+      try {
+        const updated = await getFunnelSession();
+        if (!updated) return;
+        setSession(updated);
+
+        const isPaid = Boolean(
+          updated.isCustomer ||
+            updated.status === "pago" ||
+            updated.status === "analisado" ||
+            updated.status === "entregue"
+        );
+        if (isPaid) {
+          if (!trackedPaidRef.current) {
+            trackedPaidRef.current = true;
+            playSoftTone(soundEnabled);
+            trackFunnelEvent("funil_pago", {
+              funnel_step: "pago",
+              amount_brl: 9.9,
+              payment_method: "pix",
+            });
+          }
+          if (updated.analysisPreview) {
+            if (!trackedDeliveredRef.current) {
+              trackedDeliveredRef.current = true;
+              trackFunnelEvent("funil_entregue", {
+                funnel_step: "entregue",
+                ats_score_bucket: bucketizeAtsScore(
+                  updated.analysisPreview.score
+                ),
+              });
+            }
+            setStep("result");
+          } else {
+            setStep("processing");
+          }
+        }
+      } catch {
+        // tenta novamente no próximo ciclo
+      }
+    }, 3000);
+
+    return () => window.clearInterval(timer);
+  }, [step, session?.pixPayment, soundEnabled]);
+
+  // Polling enquanto o Worker processa o Diagnóstico pós-Pix (a cada 2.5s)
   useEffect(() => {
     if (step !== "processing") return;
     if (session?.analysisStage === "failed") return;
@@ -191,7 +285,21 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
         const updated = await getFunnelSession();
         if (!updated) return;
         setSession(updated);
-        if (updated.status === "analisado" || updated.analysisPreview) {
+        if (
+          updated.status === "entregue" ||
+          updated.status === "analisado" ||
+          updated.analysisPreview
+        ) {
+          if (updated.analysisPreview && !trackedDeliveredRef.current) {
+            trackedDeliveredRef.current = true;
+            playSoftTone(soundEnabled);
+            trackFunnelEvent("funil_entregue", {
+              funnel_step: "entregue",
+              ats_score_bucket: bucketizeAtsScore(
+                updated.analysisPreview.score
+              ),
+            });
+          }
           setStep("result");
         }
       } catch {
@@ -200,7 +308,41 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
     }, 2500);
 
     return () => window.clearInterval(timer);
-  }, [step, session?.analysisStage]);
+  }, [step, session?.analysisStage, soundEnabled]);
+
+  const handleToggleSound = () => {
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    try {
+      localStorage.setItem(SOUND_STORAGE_KEY, String(next));
+    } catch {
+      // ignora
+    }
+    if (next) playSoftTone(true);
+  };
+
+  const handleResetConversation = () => {
+    try {
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // ignora
+    }
+    setSession(null);
+    setDraft({ nome: "", area: suggestedArea || "", cidade: "", email: "" });
+    setStagedFile(null);
+    setLocalPreview(null);
+    setScannedPdfDetected(false);
+    setShowScannedHelp(false);
+    setJobMode(null);
+    setJobInput("");
+    setInputValue("");
+    setAnalysisConsent(false);
+    setMarketingOptIn(false);
+    setIsResumedBanner(false);
+    setErrorMsg(null);
+    setStep("nome");
+    setMenuOpen(false);
+  };
 
   const handleBackStep = useCallback(() => {
     setErrorMsg(null);
@@ -214,12 +356,20 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
       setJobMode(null);
       setJobInput("");
       setStep("upload");
+    } else if (step === "processing" && session?.analysisStage === "failed") {
+      setStep("upload");
     }
-  }, [step, draft.nome, draft.area]);
+  }, [step, draft.nome, draft.area, session?.analysisStage]);
+
+  const canGoBack =
+    step === "area" ||
+    step === "cidade" ||
+    step === "vaga" ||
+    (step === "processing" && session?.analysisStage === "failed");
 
   const handleNomeSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleaned = inputValue.trim();
+    const cleaned = formatFirstName(inputValue);
     if (cleaned.length < 2) {
       setErrorMsg("Digite seu primeiro nome para continuarmos.");
       return;
@@ -227,13 +377,21 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
     setErrorMsg(null);
     setDraft((prev) => ({ ...prev, nome: cleaned }));
     setInputValue("");
-    setStep("area");
+    playSoftTone(soundEnabled);
+    setStep(draft.area ? "cidade" : "area");
   };
 
   const handleAreaSelect = (areaLabel: string) => {
+    if (areaLabel === "Outra área") {
+      setShowCustomArea(true);
+      setErrorMsg(null);
+      return;
+    }
     setErrorMsg(null);
+    setShowCustomArea(false);
     setDraft((prev) => ({ ...prev, area: areaLabel }));
     setInputValue("");
+    playSoftTone(soundEnabled);
     setStep("cidade");
   };
 
@@ -251,7 +409,7 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
     e.preventDefault();
     const cidade = inputValue.trim();
     if (cidade.length < 2) {
-      setErrorMsg("Informe sua cidade (ex.: São Paulo, SP).");
+      setErrorMsg("Informe sua cidade e estado (ex.: Campinas, SP).");
       return;
     }
     setErrorMsg(null);
@@ -260,14 +418,14 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
       const nextDraft = { ...draft, cidade };
       setDraft(nextDraft);
       const created = await startFunnelSession({
-        nome: nextDraft.nome,
-        area: nextDraft.area,
+        nome: formatFirstName(nextDraft.nome) || "Candidato",
+        area: nextDraft.area || "Geral",
         cidade,
-        turnstileToken,
         utms: readUtmsFromWindow(),
       });
       setSession(created);
       setInputValue(nextDraft.email);
+      playSoftTone(soundEnabled);
       setStep("email");
     } catch (err) {
       setErrorMsg(
@@ -305,6 +463,11 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
       setSession(updated);
       setDraft((prev) => ({ ...prev, email }));
       setInputValue("");
+      playSoftTone(soundEnabled);
+      trackFunnelEvent("funil_email", {
+        funnel_step: "email",
+        area_cluster: draft.area || undefined,
+      });
       setStep("upload");
     } catch (err) {
       setErrorMsg(
@@ -321,6 +484,8 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
     const file = e.target.files?.[0];
     if (!file) return;
     setErrorMsg(null);
+    setScannedPdfDetected(false);
+    setShowScannedHelp(false);
 
     const lower = file.name.toLowerCase();
     const extension: "pdf" | "docx" | null = lower.endsWith(".pdf")
@@ -330,11 +495,15 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
         : null;
 
     if (!extension) {
-      setErrorMsg("Envie apenas arquivos em PDF (.pdf) ou Word (.docx).");
+      setErrorMsg(
+        "Por segurança, eu só consigo ler currículos em PDF (.pdf) ou Word (.docx). Se o seu estiver em foto, salve em PDF ou Word antes de enviar."
+      );
       return;
     }
     if (file.size > MAX_UPLOAD_BYTES) {
-      setErrorMsg("O arquivo excede o limite de 5 MB.");
+      setErrorMsg(
+        "Esse arquivo ficou um pouco pesado (passou de 5 MB). Tente salvar uma versão mais leve em PDF ou enviar em Word (.docx)."
+      );
       return;
     }
 
@@ -342,7 +511,17 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const extractedText = await extractTextFromUpload(file.name, bytes);
-      setStagedFile({ file, extension, extractedText });
+      const kb = Math.max(15, Math.round(file.size / 1024));
+      const sizeLabel =
+        kb > 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${kb} KB`;
+      const preview = buildLocalTechnicalPreview(extractedText, file.name);
+      setStagedFile({ file, extension, extractedText, sizeLabel });
+      setLocalPreview(preview);
+      playSoftTone(soundEnabled);
+      trackFunnelEvent("funil_previa_local", {
+        funnel_step: "upload",
+        file_extension: extension,
+      });
       setStep("vaga");
     } catch (err) {
       const message =
@@ -350,9 +529,11 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
           ? err.message
           : "Não conseguimos ler esse arquivo. Tente outro PDF ou DOCX.";
       if (message.toLowerCase().includes("escaneada")) {
+        setScannedPdfDetected(true);
         void recordScannedPdfEvent();
+      } else {
+        setErrorMsg(message);
       }
-      setErrorMsg(message);
     } finally {
       setIsBusy(false);
       if (fileInputRef.current) {
@@ -361,7 +542,7 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
     }
   };
 
-  const handleDispatchAnalysis = async (targetJob: TargetJobInput) => {
+  const handleDispatchCv = async (targetJob: TargetJobInput) => {
     if (!stagedFile) {
       setStep("upload");
       return;
@@ -381,12 +562,18 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
         targetJob,
       });
       setSession(updated);
-      setStep("processing");
+      playSoftTone(soundEnabled);
+      trackFunnelEvent("funil_curriculo", {
+        funnel_step: "cv",
+        file_extension: stagedFile.extension,
+        target_job_mode: targetJob.mode,
+      });
+      setStep("checkout");
     } catch (err) {
       setErrorMsg(
         err instanceof FunnelApiError
           ? err.message
-          : "Erro ao enviar seu currículo para análise. Tente novamente."
+          : "Erro ao salvar seu currículo. Tente novamente."
       );
     } finally {
       setIsBusy(false);
@@ -395,67 +582,148 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
 
   const handleTargetJobSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (jobMode === "role") {
-      if (jobInput.trim().length < 2) {
-        setErrorMsg("Digite o nome do cargo que você está buscando.");
-        return;
-      }
-      void handleDispatchAnalysis({ mode: "role", role: jobInput.trim() });
-    } else if (jobMode === "description") {
-      if (jobInput.trim().length < 20) {
-        setErrorMsg("Cole os requisitos principais da vaga ou escolha outra opção.");
-        return;
-      }
-      void handleDispatchAnalysis({
-        mode: "description",
-        description: jobInput.trim(),
-      });
+    const cleaned = jobInput.trim();
+    if (cleaned.length < 2) {
+      setErrorMsg("Digite o nome da vaga ou cole os requisitos dela.");
+      return;
     }
+    const target: TargetJobInput =
+      cleaned.length > 60
+        ? { mode: "description", description: cleaned }
+        : { mode: "role", role: cleaned };
+    void handleDispatchCv(target);
   };
 
-  const stageLabel =
-    STAGE_LABELS[session?.analysisStage ?? "queued"] || STAGE_LABELS.queued;
+  const handleCopyPixCode = async () => {
+    const code = session?.pixPayment?.qrCode;
+    if (!code) return;
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = code;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    setCopiedPix(true);
+    window.setTimeout(() => setCopiedPix(false), 3000);
+  };
+
+  const activeName = formatFirstName(session?.nome || draft.nome);
+  const activeArea = session?.area || draft.area;
+  const activeCidade = session?.cidade || draft.cidade;
+  const activeEmail = session?.email || draft.email;
+  const activeFilename = session?.resumeFilename || stagedFile?.file.name;
+  const stepNum = STEP_INDEX[step];
+  const stageLabel = getStageLabelForUser(
+    session?.analysisStage,
+    activeName,
+    activeArea
+  );
+  const pixExpired = isPixExpired(session?.pixPayment?.expiresAt);
 
   return (
-    <div
-      className={`mx-auto w-full rounded-2xl border border-slate-200 bg-white shadow-sm ${
-        compact ? "max-w-md p-4" : "max-w-2xl p-5 sm:p-7"
+    <section
+      aria-label="Assistente de Raio-X de Currículo Applin"
+      className={`relative flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white font-sans text-[#0A2540] shadow-md ${
+        compact ? "h-full w-full" : "mx-auto w-full max-w-2xl"
       }`}
     >
-      {/* Cabeçalho do chat */}
-      <div className="mb-5 flex items-center justify-between border-b border-slate-100 pb-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0A2540] text-white">
-            <Sparkles className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div>
-            <p className="text-base font-bold text-[#0A2540]">
-              Diagnóstico de Currículo Applin
-            </p>
-            <p className="text-xs text-slate-600">
-              Análise gratuita para sistemas ATS · Leva menos de 2 minutos
-            </p>
-          </div>
+      {/* A. MENU INTERATIVO OVERLAY (•••) */}
+      {menuOpen && (
+        <FunnelChatMenuOverlay
+          compact={compact}
+          canGoBack={canGoBack}
+          soundEnabled={soundEnabled}
+          onClose={() => setMenuOpen(false)}
+          onMinimize={onMinimize}
+          onResetConversation={handleResetConversation}
+          onBackStep={handleBackStep}
+          onToggleSound={handleToggleSound}
+        />
+      )}
+
+      {/* B. CABEÇALHO DARK GRADIENTE */}
+      <header className="flex min-h-[66px] shrink-0 items-center justify-between bg-gradient-to-r from-[#071A2F] via-[#0D2B4E] to-[#1A2456] px-3 text-white">
+        <button
+          type="button"
+          onClick={() => setMenuOpen(true)}
+          aria-label="Abrir menu da conversa"
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-white/85 transition hover:bg-white/10 hover:text-white"
+        >
+          <MoreHorizontal className="h-6 w-6" aria-hidden="true" />
+        </button>
+
+        <div className="flex flex-col items-center px-1 text-center">
+          <span className="font-sans text-[16px] font-extrabold tracking-tight text-white">
+            Applin · Raio-X de Currículo
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+            <span>Diagnóstico ATS · Pagamento único R$ 9,90 no Pix</span>
+          </span>
         </div>
-        {(step === "area" || step === "cidade" || step === "vaga") && (
+
+        {compact && onMinimize ? (
           <button
             type="button"
-            onClick={handleBackStep}
-            className="inline-flex min-h-[40px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-[#0A2540]"
+            onClick={onMinimize}
+            aria-label="Minimizar janela de análise"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-white/85 transition hover:bg-white/10 hover:text-white"
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Voltar
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
+        ) : (
+          <div className="w-11" aria-hidden="true" />
         )}
-      </div>
+      </header>
 
-      {/* Histórico resumido do chat */}
-      <div className="space-y-3">
+      {/* Barra secundária: Voltar + barra de progresso esmeralda */}
+      {stepNum > 1 && stepNum < 7 && (
+        <div className="shrink-0 border-b border-slate-200 bg-slate-50">
+          <div className="flex items-center justify-between px-4 py-1.5">
+            {canGoBack ? (
+              <button
+                type="button"
+                onClick={handleBackStep}
+                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs font-bold text-[#0A2540] hover:bg-slate-200/70"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                Voltar uma etapa
+              </button>
+            ) : (
+              <span />
+            )}
+            <span className="text-xs font-semibold text-slate-600">
+              Etapa {stepNum} de 6
+            </span>
+          </div>
+          <div className="h-1 w-full bg-slate-200">
+            <div
+              className="h-full bg-emerald-500 transition-all duration-300"
+              style={{ width: `${Math.round((stepNum / 6) * 100)}%` }}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* C. CORPO CONVERSACIONAL (9 ETAPAS COM MICRO-DIVIDENDOS) */}
+      <div
+        ref={scrollContainerRef}
+        role="log"
+        aria-live="polite"
+        className={`flex-1 space-y-3.5 overflow-y-auto bg-white p-4 sm:p-5 ${
+          compact ? "min-h-0" : "min-h-[340px] max-h-[620px]"
+        }`}
+      >
         {isHydrating ? (
           <div
             role="status"
-            aria-live="polite"
-            className="inline-flex items-center gap-2 rounded-2xl rounded-tl-sm bg-slate-100 px-4 py-3 text-sm text-slate-700"
+            className="inline-flex items-center gap-2 rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700"
           >
             <span>Carregando sua conversa</span>
             <span className="inline-flex gap-1" aria-hidden="true">
@@ -464,454 +732,331 @@ export default function FunnelChat({ compact = false, onStartCheckout }: FunnelC
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0A2540] [animation-delay:300ms] motion-reduce:animate-none" />
             </span>
           </div>
-        ) : null}
-
-        {!isHydrating && step === "nome" && (
-          <form onSubmit={handleNomeSubmit} className="space-y-4">
-            <div className="rounded-2xl rounded-tl-sm bg-slate-100 px-4 py-3 text-base text-[#0A2540]">
-              Olá! Vamos avaliar como o seu currículo se sai nos sistemas de
-              seleção das empresas. Como você prefere ser chamado(a)?
-            </div>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Digite seu nome..."
-                autoComplete="given-name"
-                className="min-h-[48px] flex-1 rounded-xl border border-slate-300 px-4 text-base text-[#0A2540] focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20"
-              />
-              <button
-                type="submit"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#0A2540] px-5 text-sm font-bold text-white hover:bg-[#13385e]"
-              >
-                <span>Avançar</span>
-                <Send className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </form>
-        )}
-
-        {!isHydrating && step === "area" && (
-          <div className="space-y-4">
-            <div className="rounded-2xl rounded-tl-sm bg-slate-100 px-4 py-3 text-base text-[#0A2540]">
-              Prazer, <strong>{draft.nome}</strong>! Em qual área você atua ou
-              está buscando recolocação?
-            </div>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Áreas de atuação">
-              {QUICK_AREAS.map((area) => (
-                <button
-                  key={area}
-                  type="button"
-                  onClick={() => handleAreaSelect(area)}
-                  className="min-h-[44px] rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-[#0A2540] transition-colors hover:border-[#0A2540] hover:bg-slate-50"
-                >
-                  {area}
-                </button>
-              ))}
-            </div>
-            <form onSubmit={handleAreaSubmit} className="flex gap-2">
-              <input
-                type="text"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Ou digite sua área..."
-                className="min-h-[48px] flex-1 rounded-xl border border-slate-300 px-4 text-base text-[#0A2540] focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20"
-              />
-              <button
-                type="submit"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#0A2540] px-5 text-sm font-bold text-white hover:bg-[#13385e]"
-              >
-                Continuar
-              </button>
-            </form>
-          </div>
-        )}
-
-        {!isHydrating && step === "cidade" && (
-          <form onSubmit={handleCidadeSubmit} className="space-y-4">
-            <div className="rounded-2xl rounded-tl-sm bg-slate-100 px-4 py-3 text-base text-[#0A2540]">
-              Ótimo! Em qual cidade e estado você está buscando oportunidades na
-              área de <strong>{draft.area}</strong>?
-            </div>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Ex.: Campinas, SP"
-                autoComplete="address-level2"
-                className="min-h-[48px] flex-1 rounded-xl border border-slate-300 px-4 text-base text-[#0A2540] focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20"
-              />
-              <button
-                type="submit"
-                disabled={isBusy}
-                className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#0A2540] px-5 text-sm font-bold text-white hover:bg-[#13385e] disabled:opacity-60"
-              >
-                {isBusy ? "Salvando..." : "Avançar"}
-              </button>
-            </div>
-          </form>
-        )}
-
-        {!isHydrating && step === "email" && (
-          <form onSubmit={handleEmailSubmit} className="space-y-4">
-            <div className="rounded-2xl rounded-tl-sm bg-slate-100 px-4 py-3 text-base text-[#0A2540]">
-              Antes de enviar seu currículo, qual é o seu melhor e-mail? É por
-              ele que você pode retomar sua análise quando quiser.
-            </div>
-            <input
-              type="email"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              placeholder="seuemail@exemplo.com"
-              autoComplete="email"
-              required
-              className="min-h-[48px] w-full rounded-xl border border-slate-300 px-4 text-base text-[#0A2540] focus:border-[#0A2540] focus:outline-none focus:ring-2 focus:ring-[#0A2540]/20"
-            />
-
-            {/* Consentimentos LGPD separados (Issue 06) */}
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
-              <label className="flex cursor-pointer items-start gap-3">
-                <input
-                  type="checkbox"
-                  checked={analysisConsent}
-                  onChange={(e) => setAnalysisConsent(e.target.checked)}
-                  className="mt-1 h-4 w-4 accent-[#0A2540]"
-                />
-                <span>
-                  <strong>Obrigatório:</strong> Autorizo o Applin a armazenar meu
-                  currículo em servidor privado e processá-lo com IA (DeepSeek)
-                  para gerar minha análise, conforme a{" "}
-                  <Link
-                    href="/privacidade#analise-curriculo"
-                    target="_blank"
-                    className="font-semibold text-[#0A2540] underline"
-                  >
-                    Política de Privacidade
-                  </Link>
-                  .
-                </span>
-              </label>
-
-              <label className="flex cursor-pointer items-start gap-3">
-                <input
-                  type="checkbox"
-                  checked={marketingOptIn}
-                  onChange={(e) => setMarketingOptIn(e.target.checked)}
-                  className="mt-1 h-4 w-4 accent-[#0A2540]"
-                />
-                <span>
-                  <strong>Opcional:</strong> Quero receber lembretes da minha
-                  análise e dicas práticas de carreira do Applin (descadastro em
-                  1 clique).
-                </span>
-              </label>
-            </div>
-
-            <button
-              type="submit"
-              disabled={isBusy}
-              className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#0A2540] px-5 text-base font-bold text-white hover:bg-[#13385e] disabled:opacity-60"
-            >
-              {isBusy ? "Salvando..." : "Continuar para envio do currículo"}
-            </button>
-          </form>
-        )}
-
-        {!isHydrating && step === "upload" && (
-          <div className="space-y-4">
-            <div className="rounded-2xl rounded-tl-sm bg-slate-100 px-4 py-3 text-base text-[#0A2540]">
-              Perfeito! Agora envie o seu currículo em <strong>PDF</strong> ou{" "}
-              <strong>Word (.docx)</strong> de até 5 MB.
-            </div>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-              onChange={handleFileSelected}
-              className="sr-only"
-              aria-label="Selecionar arquivo de currículo em PDF ou DOCX"
-            />
-            <button
-              type="button"
-              disabled={isBusy}
-              onClick={() => fileInputRef.current?.click()}
-              className="flex min-h-[120px] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#0A2540]/30 bg-slate-50 p-6 text-center transition-colors hover:border-[#0A2540] hover:bg-slate-100 disabled:opacity-60"
-            >
-              <Upload className="h-7 w-7 text-[#0A2540]" aria-hidden="true" />
-              <span className="text-base font-bold text-[#0A2540]">
-                {isBusy ? "Lendo arquivo..." : "Toque para anexar seu currículo"}
-              </span>
-              <span className="text-xs text-slate-600">
-                PDF com texto selecionável ou Word (.docx) · Máximo 5 MB
-              </span>
-            </button>
-            <p className="flex items-center gap-2 text-xs text-slate-500">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
-              Seu arquivo vai para armazenamento privado criptografado e expira
-              automaticamente em 30 dias.
-            </p>
-          </div>
-        )}
-
-        {!isHydrating && step === "vaga" && stagedFile && (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-              <span className="flex items-center gap-2 font-semibold">
-                <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {stagedFile.file.name}
-              </span>
-              <button
-                type="button"
-                onClick={() => setStep("upload")}
-                className="text-xs font-bold underline"
-              >
-                Trocar arquivo
-              </button>
-            </div>
-
-            <div className="rounded-2xl rounded-tl-sm bg-slate-100 px-4 py-3 text-base text-[#0A2540]">
-              Você está mirando em alguma vaga específica agora? Se sim, eu
-              comparo seu currículo direto com os requisitos dela.
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setJobMode("description");
-                  setJobInput("");
-                  setErrorMsg(null);
-                }}
-                className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold transition-colors ${
-                  jobMode === "description"
-                    ? "border-[#0A2540] bg-[#0A2540] text-white"
-                    : "border-slate-300 bg-white text-[#0A2540] hover:bg-slate-50"
-                }`}
-              >
-                Colar descrição da vaga
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setJobMode("role");
-                  setJobInput("");
-                  setErrorMsg(null);
-                }}
-                className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold transition-colors ${
-                  jobMode === "role"
-                    ? "border-[#0A2540] bg-[#0A2540] text-white"
-                    : "border-slate-300 bg-white text-[#0A2540] hover:bg-slate-50"
-                }`}
-              >
-                Informar só o cargo
-              </button>
-              <button
-                type="button"
-                disabled={isBusy}
-                onClick={() => void handleDispatchAnalysis({ mode: "skip" })}
-                className="min-h-[44px] rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
-              >
-                Pular (análise geral)
-              </button>
-            </div>
-
-            {jobMode === "role" && (
-              <form onSubmit={handleTargetJobSubmit} className="space-y-3">
-                <input
-                  type="text"
-                  value={jobInput}
-                  onChange={(e) => setJobInput(e.target.value)}
-                  placeholder="Ex.: Assistente Administrativo, Conferente..."
-                  className="min-h-[48px] w-full rounded-xl border border-slate-300 px-4 text-base text-[#0A2540]"
-                />
-                <button
-                  type="submit"
-                  disabled={isBusy}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#BA2221] px-5 text-base font-bold text-white hover:bg-[#9d1a19] disabled:opacity-60"
-                >
-                  {isBusy ? "Enviando..." : "Gerar minha análise gratuita"}
-                </button>
-              </form>
+        ) : (
+          <>
+            {isResumedBanner && activeName && (
+              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm leading-relaxed text-emerald-950">
+                Que bom te ver de volta, <strong>{activeName}</strong>! Guardei
+                o ponto onde você parou para você não precisar preencher tudo de
+                novo.
+              </div>
             )}
 
-            {jobMode === "description" && (
-              <form onSubmit={handleTargetJobSubmit} className="space-y-3">
-                <textarea
-                  rows={5}
-                  value={jobInput}
-                  onChange={(e) => setJobInput(e.target.value)}
-                  placeholder="Cole aqui o texto ou requisitos da vaga..."
-                  className="w-full rounded-xl border border-slate-300 p-3 text-sm text-[#0A2540]"
-                />
-                <button
-                  type="submit"
-                  disabled={isBusy}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#BA2221] px-5 text-base font-bold text-white hover:bg-[#9d1a19] disabled:opacity-60"
-                >
-                  {isBusy ? "Enviando..." : "Comparar e gerar análise gratuita"}
-                </button>
-              </form>
-            )}
-          </div>
-        )}
+            {/* Etapa 1: Acolhimento Pain-First (PAS) + Nome */}
+            <div className="max-w-[94%] space-y-2 rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
+              <p>
+                Oi! Sei como é frustrante enviar vários currículos e não receber
+                nem um retorno. Na maioria das vezes você tem a experiência na
+                prática, mas os sistemas automáticos das empresas barram o
+                arquivo antes mesmo de um recrutador ler.
+              </p>
+              <p>
+                Eu vou te ajudar a destravar isso em 1 minuto.{" "}
+                <strong>Como posso te chamar?</strong>
+              </p>
+            </div>
 
-        {!isHydrating && step === "processing" && (
-          <div className="space-y-4">
-            <div
-              role="status"
-              aria-live="polite"
-              className="rounded-2xl rounded-tl-sm bg-slate-100 px-4 py-4 text-base text-[#0A2540]"
-            >
-              {session?.analysisStage === "failed" ? (
-                <div className="space-y-3">
-                  <p className="font-semibold text-[#BA2221]">
-                    {session.analysisError ||
-                      "Não conseguimos concluir sua análise agora."}
+            {activeName && stepNum > 1 && (
+              <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-bold text-white">
+                {activeName}
+              </div>
+            )}
+
+            {/* Etapa 2: Área + Micro-Dividendo */}
+            {stepNum >= 2 && (
+              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
+                Prazer, <strong>{activeName}</strong>! Para eu ajustar os
+                critérios da triagem ao que as empresas realmente procuram no
+                seu perfil, <strong>em qual área você quer trabalhar?</strong>
+              </div>
+            )}
+
+            {activeArea && stepNum > 2 && (
+              <>
+                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-bold text-white">
+                  {activeArea}
+                </div>
+                <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-emerald-200/80 bg-emerald-50/50 p-3.5 text-sm leading-relaxed text-slate-800">
+                  {getAreaMicroDividend(activeArea, activeName)}
+                </div>
+              </>
+            )}
+
+            {/* Etapa 3: Cidade + Micro-Dividendo Local */}
+            {stepNum >= 3 && (
+              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
+                E em qual <strong>cidade e estado</strong> você está buscando
+                vaga? Assim eu calibro a análise para o nível de concorrência da
+                sua região.
+              </div>
+            )}
+
+            {activeCidade && stepNum > 3 && (
+              <>
+                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-bold text-white">
+                  {activeCidade}
+                </div>
+                <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-emerald-200/80 bg-emerald-50/50 p-3.5 text-sm leading-relaxed text-slate-800">
+                  Anotado (<strong>{activeCidade}</strong>). Em mercados como o
+                  da sua região, os primeiros segundos de leitura e um cabeçalho
+                  bem estruturado definem se você vai para a entrevista ou para
+                  a pilha de descartados.
+                </div>
+              </>
+            )}
+
+            {/* Etapa 4: E-mail + LGPD */}
+            {stepNum >= 4 && (
+              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
+                Perfeito, <strong>{activeName}</strong>. Para onde eu envio uma
+                cópia segura do seu diagnóstico para você poder consultar no
+                celular ou imprimir quando precisar?
+              </div>
+            )}
+
+            {activeEmail && stepNum > 4 && (
+              <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-bold text-white">
+                {activeEmail}
+              </div>
+            )}
+
+            {/* Etapa 5: Upload + Pré-checagem local ou alerta de PDF escaneado */}
+            {stepNum >= 5 && (
+              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
+                Agora pode anexar seu currículo aqui embaixo (
+                <strong>PDF ou Word</strong>, até 5 MB). Vou fazer uma{" "}
+                <strong>checagem técnica inicial gratuita</strong> na hora
+                para ver se os robôs das empresas conseguem ler o seu arquivo.
+              </div>
+            )}
+
+            {scannedPdfDetected && step === "upload" && (
+              <div className="max-w-[94%] space-y-2 rounded-2xl rounded-tl-sm border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
+                <p className="font-bold">
+                  {activeName}, achei o motivo de você não estar recebendo
+                  respostas!
+                </p>
+                <p>
+                  Esse PDF foi salvo como <strong>imagem (foto ou escaneado)</strong>.
+                  Para os robôs de triagem das empresas (como Gupy e Kenoby),
+                  esse arquivo aparece como uma folha em branco.
+                </p>
+                <p>
+                  Se você tiver a versão original em <strong>Word (.docx)</strong>{" "}
+                  ou um <strong>PDF gerado direto do computador</strong>, envie
+                  ela aqui embaixo para eu analisar corretamente:
+                </p>
+              </div>
+            )}
+
+            {showScannedHelp && step === "upload" && (
+              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-cyan-200 bg-cyan-50/70 p-3.5 text-xs leading-relaxed text-slate-800">
+                {SCANNED_PDF_HELP_TIP}
+              </div>
+            )}
+
+            {activeFilename && stepNum > 5 && (
+              <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-bold text-white">
+                Currículo anexado: {activeFilename}
+              </div>
+            )}
+
+            {/* Variação A: Pré-checagem técnica local gratuita (custo R$ 0 IA) */}
+            {localPreview && stepNum >= 6 && (
+              <div className="max-w-[94%] space-y-2 rounded-2xl rounded-tl-sm border border-emerald-200 bg-emerald-50/70 p-4 text-sm leading-relaxed text-emerald-950">
+                <p>
+                  <strong>Boa notícia, {activeName}:</strong> o texto do seu
+                  arquivo está legível e consegui extrair{" "}
+                  <strong>{localPreview.wordCount} palavras</strong> para a
+                  análise.
+                </p>
+                <p className="text-slate-800">
+                  Porém, na leitura estrutural já notei pontos de organização e
+                  palavras-chave que costumam derrubar a nota na triagem de{" "}
+                  <strong>{activeArea || "sua área"}</strong>. Falta só um
+                  detalhe antes de gerar seu Raio-X completo.
+                </p>
+              </div>
+            )}
+
+            {/* Etapa 6: Vaga Alvo */}
+            {step === "vaga" && (
+              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
+                Último passo antes do seu diagnóstico: você quer comparar seu
+                currículo com uma <strong>vaga específica</strong> ou prefere
+                uma{" "}
+                <strong>
+                  avaliação geral para {activeArea || "sua área"}
+                </strong>
+                ?
+              </div>
+            )}
+
+            {/* Etapa 7: Transição Emocional -> Racional + Checkout Pix */}
+            {step === "checkout" && (
+              <>
+                <div className="max-w-[94%] space-y-2 rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
+                  <p>
+                    <strong>{activeName || "Pronto"}</strong>, seu currículo já
+                    está pronto para o <strong>Raio-X Completo</strong>. Em
+                    menos de 1 minuto após o pagamento, você recebe na tela e no
+                    e-mail <strong>{activeEmail}</strong>:
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setStep("upload")}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0A2540] px-4 text-sm font-bold text-white"
-                  >
-                    <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                    Tentar de novo
-                  </button>
-                </div>
-              ) : (
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex gap-1" aria-hidden="true">
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-[#0A2540] motion-reduce:animate-none" />
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-[#0A2540] [animation-delay:150ms] motion-reduce:animate-none" />
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-[#0A2540] [animation-delay:300ms] motion-reduce:animate-none" />
-                  </span>
-                  <span className="font-medium">{stageLabel}</span>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {!isHydrating && step === "result" && session?.analysisPreview && (
-          <div className="space-y-5">
-            <div className="rounded-2xl border border-[#0A2540]/15 bg-[#0A2540] p-5 text-white">
-              <p className="text-xs font-bold uppercase tracking-wider text-white/80">
-                Nota de Aderência ATS
-              </p>
-              <p className="mt-1 text-4xl font-extrabold">
-                {session.analysisPreview.score}
-                <span className="text-lg font-normal text-white/75">/100</span>
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-white/90">
-                {session.analysisPreview.summaryFeedback}
-              </p>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-                <h3 className="mb-2 text-sm font-bold text-emerald-950">
-                  2 Pontos Fortes
-                </h3>
-                <ul className="space-y-2 text-sm text-emerald-900">
-                  {session.analysisPreview.strengths.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-                      <span>{item}</span>
+                  <ol className="list-decimal space-y-1 pl-4 text-slate-800">
+                    <li>
+                      <strong>Sua Nota ATS (0 a 100)</strong> para{" "}
+                      {activeArea || "sua área"};
                     </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-4">
-                <h3 className="mb-2 text-sm font-bold text-rose-950">
-                  3 Pontos para Corrigir
-                </h3>
-                <ul className="list-disc space-y-1.5 pl-4 text-sm text-rose-900">
-                  {session.analysisPreview.painPoints.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {session.analysisPreview.jobMatch && (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
-                <p className="font-bold text-[#0A2540]">
-                  Aderência à vaga alvo:{" "}
-                  {session.analysisPreview.jobMatch.adherenceScore}%
-                </p>
-                {session.analysisPreview.jobMatch.matchedRequirements.length >
-                  0 && (
-                  <p className="mt-2 text-slate-700">
-                    <strong>Atendidos:</strong>{" "}
-                    {session.analysisPreview.jobMatch.matchedRequirements.join(
-                      " · "
-                    )}
+                    <li>
+                      <strong>Os 3 erros exatos</strong> que estão travando suas
+                      entrevistas hoje;
+                    </li>
+                    <li>
+                      <strong>O que escrever no lugar</strong> (frases prontas e
+                      palavras-chave da área).
+                    </li>
+                  </ol>
+                  <p>
+                    É <strong>pagamento único de R$ 9,90 no Pix</strong> — sem
+                    mensalidade e sem cartão.
                   </p>
-                )}
-                {session.analysisPreview.jobMatch.gaps.length > 0 && (
-                  <p className="mt-1 text-slate-700">
-                    <strong>Lacunas identificadas:</strong>{" "}
-                    {session.analysisPreview.jobMatch.gaps.join(" · ")}
-                  </p>
+                </div>
+
+                <FunnelPixCheckoutCard
+                  session={session}
+                  fallbackEmail={activeEmail}
+                  pixExpired={pixExpired}
+                  isGeneratingPix={isGeneratingPix}
+                  copiedPix={copiedPix}
+                  onGeneratePix={() => void handleGeneratePix()}
+                  onCopyPixCode={() => void handleCopyPixCode()}
+                />
+              </>
+            )}
+
+            {/* Etapa 8: Processamento assíncrono pós-Pix */}
+            {step === "processing" && (
+              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
+                {session?.analysisStage === "failed" ? (
+                  <div className="space-y-3">
+                    <p className="font-bold text-[#BA2221]">
+                      Tivemos uma instabilidade rápida ao ler seu arquivo agora
+                      — mas seu pagamento já está garantido. Clique abaixo para
+                      tentar novamente sem pagar nada a mais.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setStep("upload")}
+                      className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 text-sm font-extrabold text-slate-950 hover:bg-emerald-400"
+                    >
+                      <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                      <span>Tentar análise novamente</span>
+                    </button>
+                  </div>
+                ) : (
+                  <div role="status" className="space-y-1.5">
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex gap-1.5" aria-hidden="true">
+                        <span className="h-2 w-2 animate-bounce rounded-full bg-emerald-600 motion-reduce:animate-none" />
+                        <span className="h-2 w-2 animate-bounce rounded-full bg-emerald-600 [animation-delay:150ms] motion-reduce:animate-none" />
+                        <span className="h-2 w-2 animate-bounce rounded-full bg-emerald-600 [animation-delay:300ms] motion-reduce:animate-none" />
+                      </span>
+                      <span className="font-bold text-[#0A2540]">
+                        {stageLabel}
+                      </span>
+                    </div>
+                  </div>
                 )}
               </div>
             )}
 
-            {/* Prévia bloqueada (draft nunca trafega antes do pagamento — Issue 09) */}
-            <div className="rounded-2xl border-2 border-[#0A2540] bg-white p-5">
-              <div className="flex items-start gap-3">
-                <Lock className="mt-1 h-5 w-5 shrink-0 text-[#BA2221]" />
-                <div>
-                  <h3 className="text-lg font-bold text-[#0A2540]">
-                    Receba seu currículo reescrito e revisado por R$ 9,90
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-700">
-                    Inclui a versão otimizada para sistemas ATS em{" "}
-                    <strong>PDF profissional e Word (.docx)</strong>,{" "}
-                    <strong>revisão humana pela equipe Applin</strong> antes do
-                    envio e entrega por e-mail. Garantia de reembolso integral em
-                    7 dias (
-                    <Link href="/termos#reembolso" className="underline">
-                      Termos
-                    </Link>
-                    ).
+            {/* Etapa 9: Resultado Completo */}
+            {step === "result" && session?.analysisPreview && (
+              <>
+                <div className="max-w-[94%] space-y-2 rounded-2xl rounded-tl-sm border border-emerald-200 bg-emerald-50/70 p-4 text-sm leading-relaxed text-emerald-950">
+                  <p>
+                    <strong>Pronto, {activeName || "aqui está"}!</strong> Aqui
+                    está o seu <strong>Raio-X Completo</strong>.
+                  </p>
+                  <p className="text-slate-800">
+                    Comece aplicando os <strong>3 ajustes prioritários</strong>{" "}
+                    abaixo antes de enviar sua próxima candidatura — você não
+                    precisa refazer o currículo do zero, só corrigir o que os
+                    filtros estavam bloqueando. Também enviei uma cópia para{" "}
+                    <strong>{activeEmail}</strong>.
                   </p>
                 </div>
-              </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  if (onStartCheckout) {
-                    onStartCheckout(session);
-                  } else {
-                    setCheckoutNotice(true);
-                  }
-                }}
-                className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#BA2221] px-5 text-base font-bold text-white hover:bg-[#9d1a19]"
+                <FunnelDiagnosticResultCard
+                  session={session}
+                  fallbackEmail={activeEmail}
+                />
+              </>
+            )}
+
+            {errorMsg && (
+              <div
+                role="alert"
+                className="rounded-xl border-2 border-amber-500 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-950"
               >
-                Desbloquear via Pix por R$ 9,90
-              </button>
-              {checkoutNotice && (
-                <p className="mt-2 text-center text-xs text-slate-600">
-                  O checkout Pix será ativado na próxima etapa (Lote 1B).
-                </p>
-              )}
-            </div>
-          </div>
-        )}
-
-        {errorMsg && (
-          <div
-            role="alert"
-            className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-900"
-          >
-            {errorMsg}
-          </div>
+                {errorMsg}
+              </div>
+            )}
+          </>
         )}
       </div>
-    </div>
+
+      {/* D. ÁREA DE INTERAÇÃO FIXA NA BASE (ETAPAS 1 A 6) */}
+      {!isHydrating &&
+        step !== "checkout" &&
+        step !== "processing" &&
+        step !== "result" && (
+          <FunnelChatControls
+            step={step}
+            activeArea={activeArea}
+            inputValue={inputValue}
+            onInputChange={setInputValue}
+            showCustomArea={showCustomArea}
+            analysisConsent={analysisConsent}
+            onAnalysisConsentChange={setAnalysisConsent}
+            marketingOptIn={marketingOptIn}
+            onMarketingOptInChange={setMarketingOptIn}
+            stagedFile={stagedFile}
+            scannedPdfDetected={scannedPdfDetected}
+            onToggleScannedHelp={() => setShowScannedHelp((prev) => !prev)}
+            jobMode={jobMode}
+            onSelectJobMode={(mode) => {
+              setJobMode(mode);
+              setJobInput("");
+              setErrorMsg(null);
+            }}
+            jobInput={jobInput}
+            onJobInputChange={setJobInput}
+            isBusy={isBusy}
+            fileInputRef={fileInputRef}
+            onNomeSubmit={handleNomeSubmit}
+            onAreaSelect={handleAreaSelect}
+            onAreaSubmit={handleAreaSubmit}
+            onCidadeSubmit={handleCidadeSubmit}
+            onEmailSubmit={handleEmailSubmit}
+            onFileSelected={handleFileSelected}
+            onChangeFile={() => setStep("upload")}
+            onSkipJob={() => void handleDispatchCv({ mode: "skip" })}
+            onTargetJobSubmit={handleTargetJobSubmit}
+          />
+        )}
+
+      {/* E. AVISO DISCRETO LGPD NA BASE DO CHAT */}
+      <div className="shrink-0 border-t border-slate-200 bg-white px-4 py-2 text-center text-xs text-slate-600">
+        Dados protegidos pela LGPD.{" "}
+        <Link
+          href="/privacidade#analise-curriculo"
+          target="_blank"
+          className="font-semibold text-[#0A2540] underline hover:text-[#BA2221]"
+        >
+          Política de Privacidade
+        </Link>
+      </div>
+    </section>
   );
 }

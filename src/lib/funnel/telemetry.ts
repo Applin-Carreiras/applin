@@ -3,6 +3,7 @@ import { capturePostHogEvent } from "@/lib/analytics/posthog";
 
 export type FunnelAnalyticsEventName =
   | "funil_visita"
+  | "funil_previa_local"
   | "funil_email"
   | "funil_curriculo"
   | "funil_analise"

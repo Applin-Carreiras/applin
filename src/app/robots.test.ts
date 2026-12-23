@@ -31,4 +31,22 @@ describe("Robots.txt Rules (public/robots.txt)", () => {
       expect(robotsTxt).toContain(`User-Agent: ${bot}`);
     }
   });
+
+  it("disallows all crawlers and omits sitemaps in staging environment", () => {
+    const prev = process.env.NEXT_PUBLIC_APP_ENV;
+    process.env.NEXT_PUBLIC_APP_ENV = "staging";
+    try {
+      const config = robots();
+      expect(config.sitemap).toBeUndefined();
+      const rules = Array.isArray(config.rules) ? config.rules[0] : config.rules;
+      expect(rules.userAgent).toBe("*");
+      expect(rules.disallow).toBe("/");
+    } finally {
+      if (prev === undefined) {
+        delete process.env.NEXT_PUBLIC_APP_ENV;
+      } else {
+        process.env.NEXT_PUBLIC_APP_ENV = prev;
+      }
+    }
+  });
 });

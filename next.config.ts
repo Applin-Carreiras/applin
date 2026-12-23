@@ -35,6 +35,16 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      ...(process.env.NEXT_PUBLIC_APP_ENV === "staging"
+        ? [
+            {
+              source: "/:path*",
+              headers: [
+                { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+              ],
+            },
+          ]
+        : []),
       {
         source: "/robots.txt",
         headers: [
@@ -78,6 +88,21 @@ const nextConfig: NextConfig = {
       { source: "/blog/mercado-de-trabalho/:path*", destination: "/?categoria=mercado-de-trabalho", permanent: true },
       { source: "/sitemap-news.xml", destination: "/news-sitemap.xml", permanent: true },
       { source: "/servicos/:path*", destination: "/", permanent: true },
+    ];
+  },
+  async rewrites() {
+    if (process.env.NODE_ENV !== "development") {
+      return [];
+    }
+    const target = (
+      process.env.FUNNEL_DEV_PROXY_TARGET?.trim() ||
+      "https://funil-staging.applin.com.br"
+    ).replace(/\/+$/, "");
+    return [
+      {
+        source: "/api/funil/:path*",
+        destination: `${target}/api/funil/:path*`,
+      },
     ];
   },
 };

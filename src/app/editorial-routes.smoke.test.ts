@@ -9,7 +9,7 @@ describe("editorial route integrity", () => {
     const layout = read("(pt)/layout.tsx");
     expect(layout).toContain('import Footer from "@/components/layout/Footer"');
     expect(layout).toContain('import RootHeader from "@/components/layout/RootHeader"');
-    expect(layout).toContain("<RootHeader />");
+    expect(layout).toMatch(/<RootHeader(\s|\/>)/);
     expect(layout).toContain("<Footer />");
     expect(layout).not.toContain("EditorialHeader");
     expect(layout).not.toContain("EditorialFooter");

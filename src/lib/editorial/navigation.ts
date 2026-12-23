@@ -1,6 +1,5 @@
 import { EDITORIAL_TOOLS } from "./tools";
 import { EDITORIAL_SECTIONS, getEditorialSectionPath } from "./taxonomy";
-import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 
 export interface NavItem {
   label: string;
@@ -10,15 +9,12 @@ export interface NavItem {
   subItems?: readonly NavItem[];
 }
 
-const FUNNEL_NAV_ITEMS: readonly NavItem[] = isFunnelEnabled()
-  ? [
-      {
-        label: "Analisar Currículo",
-        href: "/analise",
-        description: "Diagnóstico ATS gratuito com opção de revisão humana",
-      },
-    ]
-  : [];
+export const FUNNEL_ANALISE_NAV_ITEM: NavItem = {
+  label: "Raio-X de Currículo",
+  href: "/analise",
+  description:
+    "Descubra se os robôs de seleção estão bloqueando seu currículo (R$ 9,90 no Pix)",
+};
 
 export const HEADER_CLUSTER_LINKS: readonly NavItem[] = EDITORIAL_SECTIONS.map((section) => ({
   label: section.label,
@@ -44,7 +40,6 @@ export const MAIN_NAV_LINKS: readonly NavItem[] = [
     label: "Ferramentas",
     href: "/ferramentas",
     subItems: [
-      ...FUNNEL_NAV_ITEMS,
       ...EDITORIAL_TOOLS.map((tool) => ({
         label: tool.name,
         href: `/ferramentas/${tool.slug}`,
@@ -96,13 +91,27 @@ export const MOBILE_DRAWER_LINKS: readonly NavItem[] = [
   { label: "Indicadores", href: "/indicadores" },
   ...EDITORIAL_SECTIONS.map((section) => ({ label: section.label, href: getEditorialSectionPath(section.slug) })),
   { label: "Guias & Artigos", href: "/#feed-artigos" },
-  ...FUNNEL_NAV_ITEMS,
   { label: "Ferramentas Gratuitas", href: "/ferramentas" },
   { label: "Podcasts", href: "/podcasts" },
   { label: "Vídeos", href: "/videos" },
   { label: "Web Stories", href: "/web-stories" },
   { label: "Artigos Salvos", href: "/salvos" },
 ];
+
+/**
+ * Monta os links do Drawer recebendo `funnelEnabled` do Server Component (layout)
+ * para garantir SSR e hidratação 100% determinísticos sem hydration mismatch.
+ */
+export function getMobileDrawerLinks(funnelEnabled: boolean): readonly NavItem[] {
+  if (!funnelEnabled) return MOBILE_DRAWER_LINKS;
+  const idx = MOBILE_DRAWER_LINKS.findIndex((item) => item.href === "/ferramentas");
+  if (idx < 0) return [...MOBILE_DRAWER_LINKS, FUNNEL_ANALISE_NAV_ITEM];
+  return [
+    ...MOBILE_DRAWER_LINKS.slice(0, idx),
+    FUNNEL_ANALISE_NAV_ITEM,
+    ...MOBILE_DRAWER_LINKS.slice(idx),
+  ];
+}
 
 export const EDITORIAL_SUBNAV_EDITORIAL_LINKS: readonly NavItem[] = [
   { label: "Início", href: "/" },
