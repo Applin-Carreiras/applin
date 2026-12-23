@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildAtividadeSeoDetail,
   buildProfissaoEditorialSections,
+  buildProfissaoMetaDescription,
   buildProfissaoSeoTitle,
   formatPortugueseJobTitle,
   resolveRelatedGuidesForProfissao,
@@ -210,5 +211,50 @@ describe("profissoesContent SEO/GEO helpers", () => {
     expect(detail.resumoPratico).toContain("Operador de caixa");
     expect(detail.resumoPratico).toContain("4211-25");
     expect(detail.exemploCurriculo).toContain("realizar fechamento de caixa");
+  });
+
+  it("uses curated pilot SEO titles without trailing prepositions and keeps meta descriptions within 152 chars", () => {
+    expect(
+      buildProfissaoSeoTitle(
+        "Trabalhador de serviços de limpeza e conservação de áreas públicas",
+        "5142-25",
+        60,
+        "trabalhador-de-servicos-de-limpeza-e-conservacao-de-areas-publicas",
+      ),
+    ).toBe("CBO 5142-25: Limpeza e Conservação de Áreas Públicas");
+
+    expect(
+      buildProfissaoSeoTitle(
+        "Motorista de furgão ou veículo similar",
+        "7823-10",
+        60,
+        "motorista-de-furgao-ou-veiculo-similar",
+      ),
+    ).toBe("CBO 7823-10: Motorista de Furgão, Salário e Funções");
+
+    expect(
+      buildProfissaoSeoTitle(
+        "Vendedor de comércio varejista",
+        "5211-10",
+        60,
+        "vendedor-de-comercio-varejista",
+      ),
+    ).toBe("CBO 5211-10: Vendedor de Comércio Varejista e Salário");
+
+    const fallback = buildProfissaoSeoTitle(
+      "Trabalhador de serviços de limpeza e conservação de áreas públicas",
+      "5142-25",
+    );
+    expect(fallback).not.toMatch(/\s(de|da|do|e)\s+\(CBO/i);
+
+    const metaLong = buildProfissaoMetaDescription(
+      "Trabalhador de serviços de limpeza e conservação de áreas públicas",
+      "5142-25",
+      "R$ 1.693",
+      12,
+    );
+    expect(metaLong.length).toBeLessThanOrEqual(152);
+    expect(metaLong).toContain("5142-25");
+    expect(metaLong).toContain("45+");
   });
 });

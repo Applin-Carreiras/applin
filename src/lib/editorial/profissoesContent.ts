@@ -190,6 +190,15 @@ export function buildProfissaoEditorialSections(
   return sections;
 }
 
+const CURATED_PROFISSAO_SEO_TITLES: Record<string, string> = {
+  "trabalhador-de-servicos-de-limpeza-e-conservacao-de-areas-publicas":
+    "CBO 5142-25: Limpeza e Conservação de Áreas Públicas",
+  "motorista-de-furgao-ou-veiculo-similar":
+    "CBO 7823-10: Motorista de Furgão, Salário e Funções",
+  "vendedor-de-comercio-varejista":
+    "CBO 5211-10: Vendedor de Comércio Varejista e Salário",
+};
+
 /**
  * Gera um `<title>` estratégico de alto CTR (≤ 60 caracteres) com palavra-chave
  * e código CBO preservados à esquerda, evitando truncamento na SERP do Google.
@@ -198,7 +207,12 @@ export function buildProfissaoSeoTitle(
   tituloNatural: string,
   cboFormatado: string,
   maxLength = 60,
+  slug?: string,
 ): string {
+  if (slug && CURATED_PROFISSAO_SEO_TITLES[slug]) {
+    return CURATED_PROFISSAO_SEO_TITLES[slug];
+  }
+
   const cleanTitle = tituloNatural.replace(/\s+/g, " ").trim();
   const baseTitle = cleanTitle.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim() || cleanTitle;
 
@@ -225,8 +239,34 @@ export function buildProfissaoSeoTitle(
     if (next.length > budget) break;
     shortened = next;
   }
-  const finalBase = (shortened || baseTitle.slice(0, budget)).replace(/[\s,;-]+$/, "");
+  const finalBase = (shortened || baseTitle.slice(0, budget))
+    .replace(/[\s,;-]+$/, "")
+    .replace(/\s+(?:de|da|do|das|dos|e|em|para|ou)$/i, "");
   return `${finalBase}${suffix}`.slice(0, maxLength).trim();
+}
+
+/**
+ * Gera meta description concisa (≤ 152 caracteres) com salário mediano de admissão,
+ * recorte temporal do Novo CAGED e recorte 45+ quando couber.
+ */
+export function buildProfissaoMetaDescription(
+  tituloNatural: string,
+  cboFormatado: string,
+  salarioMediano: string,
+  mesesCobertos = 12,
+  maxLength = 152,
+): string {
+  const janela = `${mesesCobertos}m`;
+  const candidates = [
+    `${tituloNatural} (CBO ${cboFormatado}): salário mediano de ${salarioMediano} na CLT, admissões 45+ (${janela}) no Novo CAGED e como destacar no currículo.`,
+    `CBO ${cboFormatado} (${tituloNatural}): salário mediano de ${salarioMediano} na CLT, vagas 45+ (${janela}) no Novo CAGED e dicas de currículo.`,
+    `CBO ${cboFormatado}: salário mediano de ${salarioMediano} na CLT, admissões 45+ (${janela}) no Novo CAGED e atividades oficiais para o currículo.`,
+  ];
+
+  for (const candidate of candidates) {
+    if (candidate.length <= maxLength) return candidate;
+  }
+  return candidates[candidates.length - 1].slice(0, maxLength).trim();
 }
 
 /**
