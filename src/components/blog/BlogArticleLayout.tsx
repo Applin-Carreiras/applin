@@ -27,6 +27,7 @@ import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOf
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
 import EditorialPostOpeningBanner from "@/components/editorial/EditorialPostOpeningBanner";
+import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import { resolveArticleFunnelKit } from "@/lib/editorial/funnelBanners";
 import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 import { renderInlineContent } from "@/components/blog/BlogBlockRenderer";
@@ -491,7 +492,17 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         </div>
           </div>
 
-          <div className="hidden xl:block xl:col-start-3 xl:justify-self-start" />
+          <div className="hidden xl:block xl:col-start-3 xl:justify-self-start w-[250px] 2xl:w-[318px]">
+            <div className="sticky top-24">
+              <LeadCaptureCard
+                mode="progressive"
+                layout="compact"
+                sourceSlug={post.slug}
+                sourceCategory={post.cluster}
+                sourcePageType="blog_article"
+              />
+            </div>
+          </div>
         </div>
       </article>
     </div>

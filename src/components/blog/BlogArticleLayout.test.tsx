@@ -258,12 +258,13 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).not.toContain("Nota de transparência editorial");
   });
 
-  it("does not render the email capture form in the article layout", () => {
+  it("renders LeadCaptureCard in the desktop article sidebar", () => {
     const html = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
 
-    expect(html).not.toContain('type="email"');
+    expect(html).toContain('type="email"');
+    expect(html).toContain("Seu melhor e-mail*");
   });
 
   it("renders a single compact final CTA to Gerador de Currículo Grátis before RelatedBlogPosts", () => {

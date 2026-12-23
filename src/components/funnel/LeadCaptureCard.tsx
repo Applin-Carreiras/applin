@@ -5,13 +5,17 @@ import Link from "next/link";
 import {
   submitLead,
   enrichLead,
+  type CaptureVariant,
   type CareerMoment,
+  type LeadIntent,
   type LeadSubmissionResult,
   type SourcePageType,
 } from "@/lib/funnel/leadService";
 
 export interface LeadCaptureCardProps {
   variant?: "resume_kit" | "quick_alert";
+  mode?: CaptureVariant;
+  leadIntent?: LeadIntent;
   layout?: "card" | "inline" | "compact";
   sourceSlug?: string;
   sourceCategory?: string;
@@ -162,6 +166,8 @@ function getEmailProviderLabel(email: string): string {
 
 export default function LeadCaptureCard({
   variant = "resume_kit",
+  mode,
+  leadIntent,
   layout = "card",
   sourceSlug,
   sourceCategory,
@@ -171,6 +177,8 @@ export default function LeadCaptureCard({
   className = "",
 }: LeadCaptureCardProps) {
   const componentId = useId();
+  const effectiveMode: CaptureVariant =
+    mode ?? (variant === "quick_alert" ? "updates" : "progressive");
 
   // Máquina de estados: 1 = Formulário progressivo, 2 = Perfilamento, 3 = Sucesso orientado a e-mail
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -181,6 +189,8 @@ export default function LeadCaptureCard({
   // Dados Step 1
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
+  const [consentAccepted, setConsentAccepted] = useState(false);
+  const [newsletterOptIn, setNewsletterOptIn] = useState(false);
   const [selectedTopics, setSelectedTopics] = useState<string[]>([
     "ats",
     "gupy",
@@ -216,17 +226,34 @@ export default function LeadCaptureCard({
       setErrorMessage("Por favor, informe um endereço de e-mail válido.");
       return;
     }
+    if (!consentAccepted) {
+      setErrorMessage(
+        "Marque a caixa de autorização para receber os envios no seu e-mail."
+      );
+      return;
+    }
 
     setIsLoading(true);
     try {
+      const resolvedIntent: LeadIntent =
+        leadIntent ??
+        (variant === "quick_alert" ? "newsletter_alerts" : "resume_kit");
       const result = await submitLead({
         email: cleanEmail,
         name: name.trim() || undefined,
-        leadIntent:
-          variant === "quick_alert" ? "newsletter_alerts" : "resume_kit",
+        leadIntent: resolvedIntent,
+        captureVariant: effectiveMode,
+        consentAccepted: true,
+        consentTextVersion: "2026-12-23",
+        newsletterOptIn:
+          effectiveMode === "updates" ? true : newsletterOptIn,
         careerMoment,
         sourceSlug,
         sourcePageType,
+        metadata:
+          effectiveMode === "progressive"
+            ? { topics: selectedTopics }
+            : undefined,
       });
 
       setSubmissionResult(result);
@@ -365,18 +392,22 @@ export default function LeadCaptureCard({
                 required
                 autoComplete="email"
                 value={email}
-                onFocus={() => setIsExpanded(true)}
+                onFocus={() => {
+                  if (effectiveMode === "progressive") setIsExpanded(true);
+                }}
                 onChange={(e: ChangeEvent<HTMLInputElement>) => {
                   setEmail(e.target.value);
-                  if (!isExpanded) setIsExpanded(true);
+                  if (effectiveMode === "progressive" && !isExpanded) {
+                    setIsExpanded(true);
+                  }
                 }}
                 placeholder="Seu melhor e-mail*"
                 className="w-full rounded-md border border-border/80 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition"
               />
             </div>
 
-            {/* Micro-expansão fluida de dados complementares */}
-            {isExpanded && (
+            {/* Micro-expansão fluida de dados complementares (Modo A progressive) */}
+            {effectiveMode === "progressive" && isExpanded && (
               <div className="space-y-4 pt-1 transition-all">
                 <div>
                   <label htmlFor={`${componentId}-name`} className="sr-only">
@@ -420,8 +451,44 @@ export default function LeadCaptureCard({
                     })}
                   </div>
                 </div>
+
+                <label className="flex items-start gap-2.5 text-xs text-foreground cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={newsletterOptIn}
+                    onChange={(e) => setNewsletterOptIn(e.target.checked)}
+                    className="mt-0.5 size-4 rounded border-border accent-[#0A2540] cursor-pointer"
+                  />
+                  <span>
+                    Quero receber também o Boletim Semanal do Applin (opcional).
+                  </span>
+                </label>
               </div>
             )}
+
+            <label className="flex items-start gap-2.5 text-xs text-muted-foreground cursor-pointer select-none leading-relaxed">
+              <input
+                type="checkbox"
+                checked={consentAccepted}
+                onChange={(e) => {
+                  setConsentAccepted(e.target.checked);
+                  if (errorMessage) setErrorMessage(null);
+                }}
+                className="mt-0.5 size-4 shrink-0 rounded border-border accent-[#0A2540] cursor-pointer"
+              />
+              <span>
+                {effectiveMode === "updates"
+                  ? "Concordo em receber novidades do Applin (no máximo 1 por semana, saída em 1 clique)."
+                  : "Concordo em receber este material e dicas de emprego do Applin (saída em 1 clique)."}{" "}
+                <Link
+                  href="/privacidade"
+                  className="underline underline-offset-2 hover:text-foreground"
+                >
+                  Política de Privacidade
+                </Link>
+                .
+              </span>
+            </label>
 
             {errorMessage && (
               <p role="alert" className="text-sm font-semibold text-destructive">
