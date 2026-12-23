@@ -78,4 +78,20 @@ describe("Edge Proxy - HTTP 410 Gone Pruning (Next.js 16)", () => {
       expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     }
   });
+
+  it("aplica X-Robots-Tag: noindex, nofollow em hosts não-produtivos sem afetar produção", () => {
+    const devReq = new NextRequest("https://dev.applin.com.br/?categoria=maturidade-45");
+    const devRes = proxy(devReq);
+    expect(devRes.status).toBe(200);
+    expect(devRes.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+
+    const previewReq = new NextRequest("https://applin-preview.workers.dev/blog");
+    const previewRes = proxy(previewReq);
+    expect(previewRes.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+
+    const prodReq = new NextRequest("https://applin.com.br/?categoria=maturidade-45");
+    const prodRes = proxy(prodReq);
+    expect(prodRes.status).toBe(200);
+    expect(prodRes.headers.get("x-robots-tag")).toBeNull();
+  });
 });
