@@ -5,13 +5,17 @@ import type { BlogRegistryPost } from "@/lib/editorial/registry";
  * removendo campos pesados não renderizados em cards de listagem (tags, keywords,
  * inlineImages, blocos, fontes, etc.) para reduzir o payload RSC (__next_f).
  */
-export function toEditorialCardDto(article: BlogRegistryPost): BlogRegistryPost {
+export function toEditorialCardDto(
+  article: BlogRegistryPost,
+  options?: { includeBlur?: boolean } | number,
+): BlogRegistryPost {
+  const includeBlur = typeof options === "object" && options !== null ? options.includeBlur ?? true : true;
   const media = article.media
     ? {
         ...(article.media.coverHorizontal ? { coverHorizontal: article.media.coverHorizontal } : {}),
         ...(article.media.coverSquare ? { coverSquare: article.media.coverSquare } : {}),
         ...(article.media.coverAlt ? { coverAlt: article.media.coverAlt } : {}),
-        ...(article.media.blurDataURL ? { blurDataURL: article.media.blurDataURL } : {}),
+        ...(includeBlur && article.media.blurDataURL ? { blurDataURL: article.media.blurDataURL } : {}),
       }
     : undefined;
 

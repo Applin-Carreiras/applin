@@ -4,14 +4,10 @@ import StructuredData, {
   buildEditorialHomeStructuredData,
 } from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts, fetchMostReadSlugs } from "@/lib/editorial/articleService";
+import { toEditorialCardDto } from "@/lib/editorial/cardDto";
 import { fetchPublishedWebStories } from "@/lib/editorial/webStoriesService";
 import type { WebStoryRecord } from "@/lib/editorial/webStories";
 import { fetchWorkerIndicators, FALLBACK_INDICATORS, type WorkerIndicator } from "@/lib/editorial/indicators";
-import {
-  fetchLiveEditorialVideos,
-  getFallbackEditorialVideos,
-  type EditorialVideoItem,
-} from "@/lib/editorial/videos";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import {
   fetchProfissoesManifest,
@@ -72,7 +68,6 @@ export default async function HomePage() {
   let livePosts: readonly BlogRegistryPost[];
   let mostReadSlugs: string[] = [];
   let indicators: readonly WorkerIndicator[] = FALLBACK_INDICATORS;
-  let videos: readonly EditorialVideoItem[] = getFallbackEditorialVideos();
   let webStories: readonly WebStoryRecord[] = [];
   let profissoesDestaque: readonly ProfissaoDestaque[] = [];
   let totalOcupacoesAtivas: number | undefined;
@@ -81,29 +76,29 @@ export default async function HomePage() {
       postsResult,
       mostReadResult,
       indicatorsResult,
-      videosResult,
       webStoriesResult,
       profissoesManifest,
     ] = await Promise.all([
       fetchLiveEditorialPosts(),
       fetchMostReadSlugs(),
       fetchWorkerIndicators(),
-      fetchLiveEditorialVideos(),
       fetchPublishedWebStories(5),
       fetchProfissoesManifest().catch(() => null),
     ]);
-    livePosts = postsResult as readonly BlogRegistryPost[];
+    livePosts = (postsResult as readonly BlogRegistryPost[]).map((p) =>
+      toEditorialCardDto(p, { includeBlur: false }),
+    );
     mostReadSlugs = mostReadResult;
     indicators = indicatorsResult;
-    const onlyShorts = videosResult.filter((v) => v.isShort);
-    videos = (onlyShorts.length > 0 ? onlyShorts : videosResult).slice(0, 8);
     webStories = webStoriesResult;
     if (profissoesManifest?.ocupacoes_destaque?.length) {
       profissoesDestaque = profissoesManifest.ocupacoes_destaque.slice(0, 8);
       totalOcupacoesAtivas = profissoesManifest.totais.ocupacoes_ativas;
     }
   } catch {
-    livePosts = blogPostsFromRegistry as readonly BlogRegistryPost[];
+    livePosts = (blogPostsFromRegistry as readonly BlogRegistryPost[]).map((p) =>
+      toEditorialCardDto(p, { includeBlur: false }),
+    );
   }
 
   const published = livePosts
@@ -117,7 +112,6 @@ export default async function HomePage() {
         posts={livePosts}
         mostReadSlugs={mostReadSlugs}
         indicators={indicators}
-        videos={videos}
         webStories={webStories}
         profissoesDestaque={profissoesDestaque}
         totalOcupacoesAtivas={totalOcupacoesAtivas}

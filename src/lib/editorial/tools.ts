@@ -170,7 +170,7 @@ export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
   {
     slug: "calculadora-seguro-desemprego",
     name: "Calculadora de Seguro-Desemprego Grátis",
-    seoTitle: "Calculadora de Seguro-Desemprego Grátis 2026/2027 | Applin",
+    seoTitle: "Calculadora de Seguro-Desemprego 2027 Grátis | Simulador",
     shortDescription:
       "Simule se você tem direito, quantas parcelas vai receber (3, 4 ou 5) e o valor estimado do Seguro-Desemprego.",
     fullDescription:

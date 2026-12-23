@@ -1,0 +1,26 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /v1/
+Disallow: /drafts/
+Disallow: /*/opengraph-image
+
+User-Agent: Googlebot
+User-Agent: Bingbot
+User-Agent: Bravebot
+User-Agent: OAI-SearchBot
+User-Agent: GPTBot
+User-Agent: PerplexityBot
+User-Agent: ClaudeBot
+User-Agent: Claude-SearchBot
+User-Agent: Claude-User
+Allow: /
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /v1/
+Disallow: /drafts/
+Disallow: /*/opengraph-image
+
+Sitemap: https://applin.com.br/sitemap.xml
+Sitemap: https://applin.com.br/news-sitemap.xml

@@ -147,4 +147,31 @@ describe("POST /api/revalidate", () => {
     expect(revalidatePath).toHaveBeenCalledWith("/");
     expect(revalidatePath).toHaveBeenCalledWith("/podcasts");
   });
+
+  it("revalidates Home and /sitemap-blog.xml on /blog/* and purges Cloudflare edge cache when configured", async () => {
+    process.env.CLOUDFLARE_ZONE_ID = "zone-123";
+    process.env.CLOUDFLARE_CACHE_PURGE_TOKEN = "token-abc";
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(new Response(JSON.stringify({ success: true }), { status: 200 }));
+
+    try {
+      const response = await POST(
+        req(`secret=${TEST_SECRET}&path=/blog/seguro-desemprego-2027-regras-valores-como-pedir`),
+      );
+      expect(response.status).toBe(200);
+      const json = await response.json();
+      expect(revalidatePath).toHaveBeenCalledWith("/");
+      expect(revalidatePath).toHaveBeenCalledWith("/sitemap-blog.xml");
+      expect(json.edgePurged).toBe(5);
+      expect(fetchSpy).toHaveBeenCalledWith(
+        "https://api.cloudflare.com/client/v4/zones/zone-123/purge_cache",
+        expect.objectContaining({ method: "POST" }),
+      );
+    } finally {
+      fetchSpy.mockRestore();
+      delete process.env.CLOUDFLARE_ZONE_ID;
+      delete process.env.CLOUDFLARE_CACHE_PURGE_TOKEN;
+    }
+  });
 });

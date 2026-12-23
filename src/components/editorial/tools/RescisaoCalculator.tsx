@@ -119,13 +119,19 @@ export default function RescisaoCalculator() {
     anosCompletos = Math.max(0, anosCompletos);
     const diasAviso = Math.min(90, 30 + anosCompletos * 3);
 
-    // 3. 13º Salário Proporcional
-    let meses13 = dem.getMonth();
-    if (dem.getFullYear() === adm.getFullYear()) {
-      meses13 = dem.getMonth() - adm.getMonth();
+    // 3. 13º Salário Proporcional (projeta aviso prévio indenizado conforme CLT art. 487 / Súmula 371 TST)
+    const projetaAviso13 =
+      avisoTipo === "indenizado" &&
+      (motivo === "sem_justa_causa" || motivo === "acordo_comum");
+    const dem13 = projetaAviso13
+      ? new Date(dem.getFullYear(), dem.getMonth(), dem.getDate() + diasAviso)
+      : dem;
+    let meses13 = dem13.getMonth();
+    if (dem13.getFullYear() === adm.getFullYear()) {
+      meses13 = dem13.getMonth() - adm.getMonth();
       if (adm.getDate() > 15) meses13 = Math.max(0, meses13 - 1);
     }
-    if (dem.getDate() >= 15) {
+    if (dem13.getDate() >= 15) {
       meses13 += 1;
     }
     meses13 = Math.max(0, Math.min(12, meses13));
@@ -361,7 +367,7 @@ export default function RescisaoCalculator() {
               htmlFor="saldoFgts"
               className="block text-sm sm:text-base font-semibold text-slate-900 mb-1.5"
             >
-              Saldo total no FGTS (R$)
+              Base do FGTS para fins rescisórios deste vínculo (R$)
             </label>
             <input
               id="saldoFgts"

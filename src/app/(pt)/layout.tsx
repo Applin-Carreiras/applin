@@ -10,10 +10,14 @@ import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 import { defaultMetadata } from "../AppRootLayout";
 import "../globals.css";
 
+const isNonProdEnv = process.env.NEXT_PUBLIC_APP_ENV === "staging";
+
 export const metadata: Metadata = {
   ...defaultMetadata,
   metadataBase: new URL("https://applin.com.br"),
-  robots: { index: true, follow: true },
+  robots: isNonProdEnv
+    ? { index: false, follow: false }
+    : { index: true, follow: true },
 };
 
 export default function PortugueseRootLayout({
