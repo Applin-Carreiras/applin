@@ -247,4 +247,97 @@ describe("AnaliseHeroExperience (Fluxo Dedicado LP /analise V3)", () => {
     expect(container!.textContent).toContain("Raio-X Completo Liberado");
     expect(container!.textContent).toContain("86");
   });
+
+  it("não abre o modal do Pix automaticamente em aguardando_pix sem ?retomada=1 e permite descartar com resetFunnelSession", async () => {
+    window.history.replaceState({}, "", "/servicos/analisar-curriculo");
+
+    const pendingSession: apiClient.FunnelSessionDto = {
+      funnelId: "fnl_pending_pix",
+      status: "aguardando_pix",
+      nome: "Renata",
+      area: "Administrativo",
+      cidade: "Brasil",
+      email: "renata@exemplo.com",
+      consentimento: { analysisAccepted: true, marketingOptIn: false },
+      resumeFilename: "Curriculo_Antigo.pdf",
+      targetJob: { mode: "skip" },
+      analysisStage: "idle",
+      analysisError: null,
+      analysisPreview: null,
+      pixPayment: {
+        paymentId: "mp-old-pix",
+        amountBrl: 9.9,
+        qrCode: "000201OLDPIX990",
+        qrCodeBase64: "iVBORw0KGgo=",
+        expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+      },
+      updatedAt: new Date().toISOString(),
+    };
+
+    vi.spyOn(apiClient, "getFunnelSession").mockResolvedValueOnce(pendingSession);
+    const resetSpy = vi
+      .spyOn(apiClient, "resetFunnelSession")
+      .mockResolvedValue(undefined);
+
+    await act(async () => {
+      root!.render(<AnaliseHeroExperience />);
+    });
+
+    // Não abre o modal do Pix na cara do usuário
+    expect(container!.textContent).not.toContain("000201OLDPIX990");
+    expect(container!.textContent).toContain(
+      "Você tem uma análise pendente de pagamento (Curriculo_Antigo.pdf)."
+    );
+    expect(container!.textContent).toContain("Continuar pagamento Pix");
+
+    const discardBtn = [...container!.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes("Descartar e fazer nova análise")
+    );
+    expect(discardBtn).toBeTruthy();
+
+    await act(async () => {
+      discardBtn!.click();
+    });
+
+    expect(resetSpy).toHaveBeenCalledTimes(1);
+    expect(container!.textContent).not.toContain(
+      "Você tem uma análise pendente de pagamento"
+    );
+  });
+
+  it("abre o modal do Pix automaticamente quando ?retomada=1 está presente", async () => {
+    window.history.replaceState({}, "", "/servicos/analisar-curriculo?retomada=1");
+
+    const pendingSession: apiClient.FunnelSessionDto = {
+      funnelId: "fnl_magic_pix",
+      status: "aguardando_pix",
+      nome: "Renata",
+      area: "Administrativo",
+      cidade: "Brasil",
+      email: "renata@exemplo.com",
+      consentimento: { analysisAccepted: true, marketingOptIn: false },
+      resumeFilename: "Curriculo_Magico.pdf",
+      targetJob: { mode: "skip" },
+      analysisStage: "idle",
+      analysisError: null,
+      analysisPreview: null,
+      pixPayment: {
+        paymentId: "mp-magic-pix",
+        amountBrl: 9.9,
+        qrCode: "000201MAGICPIX",
+        qrCodeBase64: "iVBORw0KGgo=",
+        expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+      },
+      updatedAt: new Date().toISOString(),
+    };
+
+    vi.spyOn(apiClient, "getFunnelSession").mockResolvedValueOnce(pendingSession);
+
+    await act(async () => {
+      root!.render(<AnaliseHeroExperience />);
+    });
+
+    expect(container!.textContent).toContain("000201MAGICPIX");
+    window.history.replaceState({}, "", "/");
+  });
 });

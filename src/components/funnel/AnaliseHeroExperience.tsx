@@ -27,6 +27,7 @@ import {
   recordScannedPdfEvent,
   requestFunnelRecovery,
   requestResumeUploadUrl,
+  resetFunnelSession,
   startFunnelSession,
   submitResumeForAnalysis,
   uploadResumeToPresignedUrl,
@@ -88,6 +89,8 @@ export default function AnaliseHeroExperience({
 }: AnaliseHeroExperienceProps = {}) {
   const [stage, setStage] = useState<HeroFlowStage>("idle");
   const [session, setSession] = useState<FunnelSessionDto | null>(null);
+  const [pendingResumeSession, setPendingResumeSession] =
+    useState<FunnelSessionDto | null>(null);
   const [staged, setStaged] = useState<StagedResume | null>(null);
   const [preview, setPreview] = useState<LocalTechnicalPreview | null>(null);
 
@@ -158,7 +161,11 @@ export default function AnaliseHeroExperience({
           serverSession.status === "cv_recebido" ||
           serverSession.status === "aguardando_pix"
         ) {
-          setCheckoutOpen(true);
+          if (isResumed) {
+            setCheckoutOpen(true);
+          } else {
+            setPendingResumeSession(serverSession);
+          }
         }
       })
       .catch(() => {
@@ -270,6 +277,11 @@ export default function AnaliseHeroExperience({
 
   const processFile = useCallback(async (file: File) => {
     setErrorMsg(null);
+    if (pendingResumeSession) {
+      setPendingResumeSession(null);
+      setSession(null);
+      void resetFunnelSession();
+    }
     const lower = file.name.toLowerCase();
     const extension: "pdf" | "docx" | null = lower.endsWith(".pdf")
       ? "pdf"
@@ -306,7 +318,7 @@ export default function AnaliseHeroExperience({
       }
       setErrorMsg(message);
     }
-  }, []);
+  }, [pendingResumeSession]);
 
   const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -331,6 +343,11 @@ export default function AnaliseHeroExperience({
       return;
     }
     setErrorMsg(null);
+    if (pendingResumeSession) {
+      setPendingResumeSession(null);
+      setSession(null);
+      void resetFunnelSession();
+    }
     try {
       const docxFile = await createDocxFileFromPastedText(cleaned);
       setStaged({
@@ -524,10 +541,12 @@ export default function AnaliseHeroExperience({
   };
 
   const handleReset = () => {
+    void resetFunnelSession();
     setStage("idle");
     setStaged(null);
     setPreview(null);
     setSession(null);
+    setPendingResumeSession(null);
     setTargetJobRaw("");
     setTargetJob({ mode: "skip" });
     setShowPasteMode(false);
@@ -547,6 +566,40 @@ export default function AnaliseHeroExperience({
       {/* ESTADO 0: DROPZONE DIRETO NO HERO */}
       {stage === "idle" && (
         <div className="rounded-3xl border border-white/15 bg-white/10 p-5 shadow-2xl backdrop-blur-md sm:p-7">
+          {pendingResumeSession && (
+            <div
+              role="status"
+              className="mb-4 rounded-2xl border border-amber-300/40 bg-amber-500/15 p-3.5 text-left text-xs text-amber-100"
+            >
+              <p className="font-semibold text-white">
+                Você tem uma análise pendente de pagamento
+                {pendingResumeSession.resumeFilename
+                  ? ` (${pendingResumeSession.resumeFilename})`
+                  : ""}
+                .
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSession(pendingResumeSession);
+                    setPendingResumeSession(null);
+                    setCheckoutOpen(true);
+                  }}
+                  className="cursor-pointer rounded-lg bg-emerald-400 px-3 py-1.5 font-bold text-slate-950 transition hover:bg-emerald-300"
+                >
+                  Continuar pagamento Pix
+                </button>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="cursor-pointer rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 font-semibold text-white transition hover:bg-white/20"
+                >
+                  Descartar e fazer nova análise
+                </button>
+              </div>
+            </div>
+          )}
           <input
             ref={fileInputRef}
             type="file"

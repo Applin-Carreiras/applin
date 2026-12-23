@@ -28,6 +28,7 @@ import {
   markFunnelNotificationsRead,
   recordScannedPdfEvent,
   requestResumeUploadUrl,
+  resetFunnelSession,
   startFunnelSession,
   submitResumeForAnalysis,
   uploadResumeToPresignedUrl,
@@ -324,6 +325,7 @@ export default function FunnelChat({
   };
 
   const handleResetConversation = () => {
+    void resetFunnelSession();
     try {
       sessionStorage.removeItem(STORAGE_KEY);
     } catch {
@@ -901,6 +903,22 @@ export default function FunnelChat({
                   onGeneratePix={() => void handleGeneratePix()}
                   onCopyPixCode={() => void handleCopyPixCode()}
                 />
+
+                <div className="flex flex-col items-center gap-1 pt-1 text-center">
+                  {!isResumedBanner && (
+                    <p className="text-xs text-slate-600">
+                      Não quer continuar esta tentativa? Você pode enviar outro currículo do zero.
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleResetConversation}
+                    className="inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#0A2540] transition hover:bg-slate-100"
+                  >
+                    <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Analisar outro currículo / Iniciar nova análise</span>
+                  </button>
+                </div>
               </>
             )}
 
@@ -961,6 +979,17 @@ export default function FunnelChat({
                   session={session}
                   fallbackEmail={activeEmail}
                 />
+
+                <div className="flex justify-center pt-1">
+                  <button
+                    type="button"
+                    onClick={handleResetConversation}
+                    className="inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#0A2540] transition hover:bg-slate-100"
+                  >
+                    <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Analisar outro currículo / Iniciar nova análise</span>
+                  </button>
+                </div>
               </>
             )}
 
