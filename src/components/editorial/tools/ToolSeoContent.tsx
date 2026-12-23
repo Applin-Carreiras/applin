@@ -301,7 +301,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
     return (
       <section
         aria-labelledby="guia-curriculo-ats-heading"
-        className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-xs space-y-5"
+        className="min-w-0 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-8 shadow-xs space-y-5"
       >
         <h2
           id="guia-curriculo-ats-heading"
@@ -338,7 +338,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">
               <tr>
-                <td className="py-2.5 px-3 font-semibold">Leitura por robôs (Gupy/Kenoby)</td>
+                <td className="py-2.5 px-3 font-semibold">Leitura por robôs (Gupy e outros sistemas)</td>
                 <td className="py-2.5 px-3">Extração fiel de cargos, datas e telefone</td>
                 <td className="py-2.5 px-3">Risco de embaralhar colunas e perder palavras-chave</td>
               </tr>
