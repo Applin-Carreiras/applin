@@ -14,6 +14,7 @@ import {
 } from "./FunnelCheckoutAndResult";
 import FunnelChatControls, { type StagedResumeFile } from "./FunnelChatControls";
 import FunnelChatMenuOverlay from "./FunnelChatMenuOverlay";
+import FunnelChatOpener, { type OpenerIntent } from "./FunnelChatOpener";
 import { extractTextFromUpload } from "@/lib/editorial/curriculo-ats/parser";
 import {
   buildLocalTechnicalPreview,
@@ -84,6 +85,7 @@ export default function FunnelChat({
   const [menuOpen, setMenuOpen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [isResumedBanner, setIsResumedBanner] = useState(false);
+  const [openerIntent, setOpenerIntent] = useState<OpenerIntent>("none");
 
   const [stagedFile, setStagedFile] = useState<StagedResumeFile | null>(null);
   const [localPreview, setLocalPreview] =
@@ -111,6 +113,7 @@ export default function FunnelChat({
     el.scrollTop = el.scrollHeight;
   }, [
     step,
+    openerIntent,
     localPreview,
     scannedPdfDetected,
     showScannedHelp,
@@ -629,8 +632,10 @@ export default function FunnelChat({
   return (
     <section
       aria-label="Assistente de Raio-X de Currículo Applin"
-      className={`relative flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white font-sans text-[#0A2540] shadow-md ${
-        compact ? "h-full w-full" : "mx-auto w-full max-w-2xl"
+      className={`relative flex flex-col overflow-hidden bg-white font-sans text-[#0A2540] ${
+        compact
+          ? "h-full w-full rounded-none border-0 sm:rounded-2xl sm:border sm:border-slate-300 sm:shadow-md"
+          : "mx-auto w-full max-w-2xl rounded-2xl border border-slate-300 shadow-md"
       }`}
     >
       {/* A. MENU INTERATIVO OVERLAY (•••) */}
@@ -742,19 +747,13 @@ export default function FunnelChat({
               </div>
             )}
 
-            {/* Etapa 1: Acolhimento Pain-First (PAS) + Nome */}
-            <div className="max-w-[94%] space-y-2 rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
-              <p>
-                Oi! Sei como é frustrante enviar vários currículos e não receber
-                nem um retorno. Na maioria das vezes você tem a experiência na
-                prática, mas os sistemas automáticos das empresas barram o
-                arquivo antes mesmo de um recrutador ler.
-              </p>
-              <p>
-                Eu vou te ajudar a destravar isso em 1 minuto.{" "}
-                <strong>Como posso te chamar?</strong>
-              </p>
-            </div>
+            {/* Etapa 1: Abertura conversacional com opções rápidas (estilo RD Station) */}
+            <FunnelChatOpener
+              showOptions={step === "nome" && !activeName}
+              openerIntent={openerIntent}
+              onSelectIntent={setOpenerIntent}
+              onMinimize={onMinimize}
+            />
 
             {activeName && stepNum > 1 && (
               <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-bold text-white">

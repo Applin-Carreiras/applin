@@ -99,7 +99,17 @@ describe("FunnelChat v2.0 (Roteiro 9 Etapas com Micro-Dividendos & Pré-Checagem
       root!.render(<FunnelChat />);
     });
 
-    // Etapa 1: Abertura PAS
+    // Etapa 1: Abertura conversacional com 3 opções rápidas
+    expect(container!.textContent).toContain("Quero fazer o Raio-X do meu currículo");
+    expect(container!.textContent).toContain("Como funciona a análise por R$ 9,90?");
+    expect(container!.textContent).toContain("Já paguei e quero recuperar meu diagnóstico");
+
+    const startOption = [...container!.querySelectorAll("button")].find(
+      (b) => b.textContent?.trim() === "Quero fazer o Raio-X do meu currículo"
+    );
+    await act(async () => {
+      startOption!.click();
+    });
     expect(container!.textContent).toContain("Como posso te chamar?");
 
     const nomeInput = container!.querySelector(
