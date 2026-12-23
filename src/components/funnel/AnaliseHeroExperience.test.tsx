@@ -194,10 +194,11 @@ describe("AnaliseHeroExperience (Fluxo Dedicado LP /analise V3)", () => {
       );
     });
 
-    // Etapa 3: Leitura técnica do arquivo com placar + 4 pilares + 1 verificação liberada + blur
-    expect(container!.textContent).toContain("Leitura técnica do arquivo concluída");
-    expect(container!.textContent).toContain("1. Leitura por Robôs (ATS)");
-    expect(container!.textContent).toContain("1 verificação técnica do arquivo liberada");
+    // Etapa 3: Leitura técnica do arquivo com status qualitativo + 4 categorias + 1 sinal técnico + oferta única
+    expect(container!.textContent).toContain("Leitura técnica concluída");
+    expect(container!.textContent).toContain("1. Leitura automática do arquivo");
+    expect(container!.textContent).toContain("Verificação técnica gratuita");
+    expect(container!.textContent).not.toContain("/ 100");
     expect(container!.textContent).toContain(
       "Desbloquear Raio-X por R$ 9,90 (Pix)"
     );

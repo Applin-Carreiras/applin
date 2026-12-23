@@ -47,9 +47,9 @@ function clamp(n: number, min: number, max: number): number {
 }
 
 function toStatus(score: number): { status: LocalPillarStatus; label: string } {
-  if (score >= 80) return { status: "good", label: "Bom" };
-  if (score >= 58) return { status: "warning", label: "Médio" };
-  return { status: "critical", label: "Crítico" };
+  if (score >= 78) return { status: "good", label: "Boa" };
+  if (score >= 58) return { status: "warning", label: "Atenção" };
+  return { status: "critical", label: "Precisa melhorar" };
 }
 
 /**
@@ -167,108 +167,104 @@ export function buildLocalTechnicalPreview(
   const pillars: LocalPillarDiagnostic[] = [
     {
       id: "ats",
-      title: "1. Leitura por Robôs (ATS)",
+      title: "1. Leitura automática do arquivo",
       score: atsScore,
       status: atsMeta.status,
       statusLabel: atsMeta.label,
       freeSummary:
         atsScore < 65
-          ? "Detectamos trechos de estrutura que portais como Gupy e Kenoby podem embaralhar."
-          : "Estrutura base legível, mas há blocos que podem perder pontos na triagem automática.",
-      lockedHint: "Posição exata do erro e como reorganizar o layout",
+          ? "Há blocos que sistemas de triagem podem ler fora de ordem."
+          : "Estrutura base legível, com pontos de organização a conferir.",
+      lockedHint: "Mapeamento completo no relatório pago",
     },
     {
       id: "keywords",
-      title: "2. Palavras-Chave da Área",
+      title: "2. Palavras-chave e contexto",
       score: keywordsScore,
       status: kwMeta.status,
       statusLabel: kwMeta.label,
       freeSummary: targetJobHint?.trim()
-        ? `Faltam termos essenciais buscados por recrutadores para "${targetJobHint.trim().slice(0, 40)}".`
-        : "Faltam termos técnicos e palavras-chave buscados por recrutadores na sua função.",
-      lockedHint: "Lista completa das palavras-chave ausentes",
+        ? `Comparação com "${targetJobHint.trim().slice(0, 40)}" disponível no relatório completo.`
+        : "Informe uma vaga ou cargo desejado para comparar os termos do seu currículo.",
+      lockedHint: "Termos e lacunas para a vaga no relatório pago",
     },
     {
       id: "impact",
-      title: "3. Impacto e Resultados",
+      title: "3. Descrição das experiências",
       score: impactScore,
       status: impMeta.status,
       statusLabel: impMeta.label,
       freeSummary: hasMetrics
-        ? "Você citou alguns números, mas suas experiências ainda podem destacar mais resultado."
-        : "Suas experiências estão descritas como tarefas genéricas, sem números ou impacto claro.",
-      lockedHint: "Sugestão de reescrita Antes → Depois pronta para copiar",
+        ? "O texto cita alguns números, mas há espaço para deixar os resultados mais claros."
+        : "As atividades estão descritas de forma geral, com poucos dados concretos.",
+      lockedHint: "Orientações práticas de ajuste no relatório pago",
     },
     {
       id: "clarity",
-      title: "4. Clareza e Erros de RH",
+      title: "4. Organização e dados de contato",
       score: clarityScore,
       status: clrMeta.status,
       statusLabel: clrMeta.label,
       freeSummary:
         hasEmail && hasPhone
-          ? "Tamanho do arquivo e dados de contato principais estão adequados."
-          : "Falta padronizar telefone/e-mail ou ordem das seções para leitura em 6 segundos.",
-      lockedHint: "Ajustes finos de verbos de ação, datas e resumo",
+          ? "Tamanho do arquivo e dados de contato principais identificados."
+          : "Falta padronizar telefone, e-mail ou blocos principais de leitura.",
+      lockedHint: "Ajustes de clareza e estrutura no relatório pago",
     },
   ];
 
-  // 1 ajuste real liberado gratuitamente
+  // Sinal técnico objetivo sem entregar fórmula de reescrita
   let freeFix: LocalFreeFix;
   if (!hasEmail || !hasPhone) {
     freeFix = {
       problem:
-        "Seus dados de contato (telefone/WhatsApp ou e-mail) não foram detectados com clareza no topo do texto.",
+        "Seus dados de contato (telefone/WhatsApp ou e-mail) não foram detectados com clareza no texto.",
       howToFix:
-        'Coloque na primeira linha abaixo do seu nome, em texto simples (sem tabela ou caixa de texto): "Cidade - UF | (DDD) 9XXXX-XXXX | seuemail@dominio.com".',
+        "O relatório completo indica exatamente o que ajustar no cabeçalho para evitar falhas de leitura.",
     };
   } else if (hasVagueClichés || !hasMetrics) {
     freeFix = {
       problem:
-        'Seu currículo usa descrições genéricas ou sem números de volume/resultado (ex.: tarefas soltas sem mostrar escala).',
+        "As experiências trazem poucos números ou resultados concretos verificáveis.",
       howToFix:
-        'Substitua frases vagas por uma fórmula direta: "[Cargo/Ação] em [Área/Ferramenta], atendendo [volume/rotina] com foco em [resultado entregue]".',
+        "O relatório completo mostra os 3 ajustes prioritários para deixar suas realizações mais objetivas.",
     };
   } else if (!hasSkillsSection) {
     freeFix = {
       problem:
-        "Não encontramos uma seção explícita de Habilidades / Ferramentas para o robô indexar suas palavras-chave.",
+        "Não foi identificado um bloco separado de Habilidades ou Ferramentas no arquivo.",
       howToFix:
-        'Crie um bloco curto chamado "Habilidades e Ferramentas" logo após as experiências listando sistemas, equipamentos, CNH ou rotinas da sua área.',
+        "O relatório completo orienta onde e como organizar suas habilidades sem inventar informações.",
     };
   } else {
     freeFix = {
       problem:
-        "Alguns títulos de seção e verbos iniciais podem ficar mais diretos para a triagem em 6 segundos do recrutador.",
+        "O texto do arquivo foi extraído com sucesso e possui os blocos principais identificados.",
       howToFix:
-        'Use títulos padrão ("Resumo Profissional", "Experiência Profissional", "Formação") e inicie cada tópico com verbos de ação concretos.',
+        "O relatório completo avalia a clareza de cada trecho e a aderência à vaga desejada.",
     };
   }
 
   const lockedIssues: LocalLockedIssue[] = [
     {
-      title: "Erro Crítico #2: Estrutura e leitura ATS na Gupy/Kenoby",
-      subtitle:
-        "Mapeamento dos blocos e formatações que reduzem sua nota na triagem automática",
-      ctaLabel: "Desbloquear correção",
+      title: "Nota Applin de leitura (0 a 100)",
+      subtitle: "Pontuação geral e diagnóstico individual do seu currículo",
+      ctaLabel: "Incluído no relatório",
     },
     {
-      title: "Erro Crítico #3: Palavras-chave de alta busca ausentes",
-      subtitle:
-        "Lista dos termos exatos que os filtros das empresas procuram para o seu perfil",
-      ctaLabel: "Ver lista completa",
+      title: "Pontos fortes identificados no histórico",
+      subtitle: "O que já funciona bem e deve ser mantido no seu arquivo",
+      ctaLabel: "Incluído no relatório",
     },
     {
-      title: "Melhoria de Impacto #4: Reescrita Antes → Depois",
-      subtitle:
-        "Exemplos práticos prontos para copiar e destacar resultados reais nas suas experiências",
-      ctaLabel: "Ver textos prontos",
+      title: "3 ajustes prioritários acionáveis",
+      subtitle: "O que mudar primeiro e como adaptar os trechos reais",
+      ctaLabel: "Incluído no relatório",
     },
     {
-      title: "Alerta de RH #5: Ordem das seções, datas e leitura em 6 segundos",
-      subtitle:
-        "Checklist final passo a passo para deixar seu PDF pronto para envio hoje",
-      ctaLabel: "Ver passo a passo",
+      title: "Comparação com a vaga desejada",
+      subtitle: "Requisitos atendidos e lacunas honestas para o cargo",
+      ctaLabel: "Incluído no relatório",
     },
   ];
 
@@ -307,20 +303,20 @@ export function buildLocalTechnicalPreview(
   }
   if (wordCount < 140) {
     attentionPoints.push(
-      "Currículo curto — pode estar faltando detalhamento de atividades"
+      "Currículo curto, com pouco detalhamento de atividades"
     );
   } else if (wordCount > 900) {
     attentionPoints.push(
-      "Currículo extenso — sistemas ATS priorizam objetividade"
+      "Currículo extenso, acima do padrão mais objetivo"
     );
   }
   if (attentionPoints.length === 0) {
     attentionPoints.push(
-      "Falta medir a nota ATS real e o alinhamento com os requisitos da sua vaga"
+      "Falta medir a nota Applin e o alinhamento com os requisitos da vaga"
     );
   }
 
-  const criticalCount = Math.max(5, Math.min(8, lockedIssues.length + attentionPoints.length));
+  const criticalCount = attentionPoints.length;
 
   return {
     filename,
