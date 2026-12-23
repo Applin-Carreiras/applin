@@ -157,6 +157,11 @@ describe("LeadCaptureCard", () => {
 
       await setInputValue(nameInput, "Severino José");
 
+      const checkboxes = container!.querySelectorAll('input[type="checkbox"]');
+      await act(async () => {
+        (checkboxes[checkboxes.length - 1] as HTMLInputElement).click();
+      });
+
       const submitBtn = container!.querySelector('button[type="submit"]') as HTMLButtonElement;
 
       await act(async () => {
@@ -206,6 +211,11 @@ describe("LeadCaptureCard", () => {
       const emailInput = container!.querySelector('input[type="email"]') as HTMLInputElement;
 
       await setInputValue(emailInput, "maria@gmail.com");
+
+      const checkboxes = container!.querySelectorAll('input[type="checkbox"]');
+      await act(async () => {
+        (checkboxes[checkboxes.length - 1] as HTMLInputElement).click();
+      });
 
       const submitBtn = container!.querySelector('button[type="submit"]') as HTMLButtonElement;
 
@@ -263,6 +273,11 @@ describe("LeadCaptureCard", () => {
       const emailInput = container!.querySelector('input[type="email"]') as HTMLInputElement;
 
       await setInputValue(emailInput, "carlos@outlook.com");
+
+      const checkboxes = container!.querySelectorAll('input[type="checkbox"]');
+      await act(async () => {
+        (checkboxes[checkboxes.length - 1] as HTMLInputElement).click();
+      });
 
       const submitBtn = container!.querySelector('button[type="submit"]') as HTMLButtonElement;
 

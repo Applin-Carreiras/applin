@@ -10,7 +10,15 @@ export const APPLIN_LEAD_ASSETS = {
     "https://cdn.applin.com.br/downloads/modelos/modelo-curriculo-padrao-harvard.pdf",
 } as const;
 
-export type LeadIntent = "resume_kit" | "newsletter_alerts" | "job_alerts";
+export type LeadIntent =
+  | "resume_kit"
+  | "clt_direitos"
+  | "tools_updates"
+  | "news_alerts"
+  | "newsletter_alerts"
+  | "job_alerts";
+
+export type CaptureVariant = "progressive" | "updates";
 
 export type CareerMoment =
   | "unemployed_seeking"
@@ -37,6 +45,10 @@ export interface LeadPayload {
   phone?: string;
   name?: string;
   leadIntent?: LeadIntent;
+  captureVariant?: CaptureVariant;
+  consentAccepted?: boolean;
+  consentTextVersion?: string;
+  newsletterOptIn?: boolean;
   careerMoment?: CareerMoment;
   sourceSlug?: string;
   sourcePageType?: SourcePageType;
@@ -47,6 +59,7 @@ export interface LeadPayload {
   utmTerm?: string;
   referrerUrl?: string;
   whatsappOptIn?: boolean;
+  metadata?: Record<string, unknown>;
 }
 
 export interface LeadEnrichPayload {
@@ -303,6 +316,10 @@ export async function submitLead(
   const mergedPayload: LeadPayload = {
     ...navContext,
     leadIntent: payload.leadIntent ?? "resume_kit",
+    captureVariant: payload.captureVariant ?? "progressive",
+    consentAccepted: payload.consentAccepted ?? true,
+    consentTextVersion: payload.consentTextVersion ?? "2026-12-23",
+    newsletterOptIn: payload.newsletterOptIn ?? false,
     sourcePageType: payload.sourcePageType ?? "blog_article",
     whatsappOptIn: payload.whatsappOptIn ?? true,
     ...payload,

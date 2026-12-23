@@ -9,7 +9,7 @@ import HomeToolsStrip from "@/components/editorial/tools/HomeToolsStrip";
 import HomeProfissoesStrip from "@/components/editorial/profissoes/HomeProfissoesStrip";
 import EditorialSpotlightBand from "@/components/editorial/EditorialSpotlightBand";
 import type { ProfissaoDestaque } from "@/lib/editorial/profissoes";
-import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
+import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import { FALLBACK_INDICATORS, type WorkerIndicator } from "@/lib/editorial/indicators";
 import { resolveMostReadArticles } from "@/components/editorial/MostReadArticlesSection";
 import MostRecentArticlesSection from "@/components/editorial/MostRecentArticlesSection";
@@ -171,9 +171,6 @@ export default function InstitutionalLandingClient({
         {/* 2. PAINEL DE INDICADORES COM GRÁFICO NA HOME (ESTILO COTAÇÕES DO INFOMONEY) */}
         <HomeIndicatorsPanel indicators={indicators} />
 
-        {/* PUBLICIDADE DISPLAY (AUTO ADS DESATIVADO — CLS ZERO) */}
-        <AdSenseDisplay className="!my-6" />
-
         {/* 3. FAIXA EM ALTA (LARGURA TOTAL SEM SIDEBAR DE PODCAST) */}
         <HomeEmAltaPodcastBand articles={emAltaArticles} />
 
@@ -212,9 +209,6 @@ export default function InstitutionalLandingClient({
       )}
 
       <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-12">
-
-      {/* PUBLICIDADE DISPLAY INTERMEDIÁRIA NA HOME (AUTO ADS DESATIVADO — CLS ZERO) */}
-      <AdSenseDisplay className="!my-8" />
 
       {/* RENDERIZAÇÃO: CLUSTERS RESTANTES + FAIXA PROFISSÕES OU TEMA ESPECÍFICO */}
       {activeCategoryId === "todos" ? (
@@ -260,9 +254,6 @@ export default function InstitutionalLandingClient({
             />
           </div>
 
-          {/* PUBLICIDADE DISPLAY BASE DA HOME (AUTO ADS DESATIVADO — CLS ZERO) */}
-          <AdSenseDisplay className="!my-8" />
-
           {/* WEB STORIES RECENTES (LINKS DIRETOS AMP PARA DISCOVERY & GOOGLEBOT) */}
           <WebStoriesStripSection
             stories={webStories}
@@ -270,6 +261,15 @@ export default function InstitutionalLandingClient({
             description="Resumos visuais rápidos sobre salário, benefícios, vagas e currículo para ler no celular."
             maxItems={5}
           />
+
+          <section aria-label="Receba os guias e modelos do Applin" className="my-10">
+            <LeadCaptureCard
+              mode="progressive"
+              layout="card"
+              sourceSlug="home"
+              sourcePageType="blog_home"
+            />
+          </section>
         </>
       ) : (
         <section

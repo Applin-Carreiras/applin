@@ -4,7 +4,7 @@ import StickySectionHero from "@/components/editorial/StickySectionHero";
 import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 import ToolInteractiveSearch from "@/components/editorial/ToolInteractiveSearch";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
-import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
+import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import StructuredData, { buildToolsHubSchema } from "@/components/seo/StructuredData";
 import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
@@ -90,11 +90,21 @@ export default function ToolsHubPage() {
           </section>
         )}
 
-        {/* Publicidade Display (Auto Ads Desativado — CLS Zero) */}
-        <AdSenseDisplay className="!my-6" />
-
         {/* Feed "Últimos Guias e Artigos" com Botão "Carregar mais" */}
         <ToolsGuidesFeed articles={publishedArticles} />
+
+        <section aria-label="Novidades de ferramentas do Applin" className="mt-10">
+          <LeadCaptureCard
+            variant="quick_alert"
+            mode="updates"
+            leadIntent="tools_updates"
+            layout="inline"
+            sourceSlug="ferramentas"
+            sourcePageType="blog_hub"
+            title="Receba novidades das ferramentas e calculadoras"
+            description="Avisamos no máximo 1 vez por semana quando houver atualização de tabela ou nova ferramenta."
+          />
+        </section>
       </div>
 
       {/* ─── Schema.org Structured Data ─── */}
