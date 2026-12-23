@@ -150,7 +150,7 @@ describe("AnaliseHeroExperience (Fluxo Dedicado LP /analise V3)", () => {
     expect(container!.textContent).toContain(
       "Arraste seu currículo aqui ou clique para enviar"
     );
-    expect(container!.textContent).toContain("Fazer leitura gratuita agora");
+    expect(container!.textContent).toContain("Verificar meu currículo agora");
 
     const fileInput = container!.querySelector(
       'input[type="file"]'
@@ -194,10 +194,10 @@ describe("AnaliseHeroExperience (Fluxo Dedicado LP /analise V3)", () => {
       );
     });
 
-    // Etapa 3: Pré-análise gratuita com placar + 4 pilares + 1 ajuste liberado + blur
-    expect(container!.textContent).toContain("Pré-análise concluída");
+    // Etapa 3: Leitura técnica do arquivo com placar + 4 pilares + 1 verificação liberada + blur
+    expect(container!.textContent).toContain("Leitura técnica do arquivo concluída");
     expect(container!.textContent).toContain("1. Leitura por Robôs (ATS)");
-    expect(container!.textContent).toContain("ajustes liberado gratuitamente");
+    expect(container!.textContent).toContain("1 verificação técnica do arquivo liberada");
     expect(container!.textContent).toContain(
       "Desbloquear Raio-X por R$ 9,90 (Pix)"
     );

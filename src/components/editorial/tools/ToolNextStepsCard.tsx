@@ -5,6 +5,7 @@ import { trackToolNextStepClick } from "@/lib/analytics/posthog";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CareerRecommendationItem } from "@/lib/editorial/careerRecommendations";
 import { getToolNextSteps } from "@/lib/editorial/tools";
+import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 
 interface CareerRecommendationsBlockProps {
   recommendations: readonly CareerRecommendationItem[];
@@ -117,8 +118,24 @@ export default function ToolNextStepsCard({
   toolSlug,
   className = "",
 }: ToolNextStepsCardProps) {
-  const config = getToolNextSteps(toolSlug);
-  if (!config) return null;
+  const baseConfig = getToolNextSteps(toolSlug);
+  if (!baseConfig) return null;
+
+  const config =
+    toolSlug === "gerador-curriculo-ats" && isFunnelEnabled()
+      ? {
+          ...baseConfig,
+          primary: {
+            label: "Conferir o que pode travar seu currículo antes de enviar",
+            description:
+              "Envie o arquivo que você acabou de baixar para receber diagnóstico ATS completo e 3 ajustes práticos.",
+            href: "/analise?utm_source=gerador-ats&utm_medium=tool_next_step&utm_content=pos-download",
+            badge: "Análise Completa · Pix R$ 9,90",
+          },
+          secondary: baseConfig.primary,
+        }
+      : baseConfig;
+
   const { footerLink } = config;
 
   return (

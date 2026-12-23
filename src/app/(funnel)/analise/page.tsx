@@ -20,9 +20,9 @@ import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 
 export const metadata: Metadata = {
   title:
-    "Descubra por que seu currículo não passa na triagem | Raio-X ATS Applin",
+    "Análise Completa de Currículo ATS por R$ 9,90 (Pix) | Applin",
   description:
-    "Envie seu currículo agora e receba uma leitura gratuita na hora contra os robôs de triagem (Gupy, Kenoby e Workable). Desbloqueie o Raio-X completo por R$ 9,90 no Pix.",
+    "Envie seu currículo para conferir a leitura técnica do arquivo no navegador e desbloquear o diagnóstico completo por IA (pontos fortes, ajustes práticos e aderência à vaga) por R$ 9,90 no Pix.",
   alternates: {
     canonical: "https://applin.com.br/analise",
   },
@@ -30,37 +30,37 @@ export const metadata: Metadata = {
 
 const COMPARISON_ROWS = [
   {
-    feature: "Pontuação geral de compatibilidade ATS",
-    free: "Grátis",
+    feature: "Verificação técnica de leitura do arquivo (texto, páginas e seções)",
+    free: "Incluso",
     paid: "Incluso",
     freeIncluded: true,
   },
   {
-    feature: "Diagnóstico de legibilidade (colunas, tabelas, fontes)",
+    feature: "Sinalização básica de formato (contato, seções e extensão)",
     free: "Resumo",
     paid: "Detalhado",
     freeIncluded: true,
   },
   {
-    feature: "Lista completa de erros que travam a Gupy/Kenoby",
+    feature: "Diagnóstico individual por IA (nota ATS e leitura geral)",
     free: null,
     paid: "Incluso",
     freeIncluded: false,
   },
   {
-    feature: "Palavras-chave que estão faltando no seu perfil",
+    feature: "Pontos fortes reais e 3 ajustes prioritários acionáveis",
     free: null,
     paid: "Incluso",
     freeIncluded: false,
   },
   {
-    feature: 'Sugestões práticas de reescrita ("Antes vs. Depois")',
+    feature: "Comparação com a vaga desejada (requisitos e lacunas)",
     free: null,
     paid: "Incluso",
     freeIncluded: false,
   },
   {
-    feature: "Checklist passo a passo do que corrigir hoje",
+    feature: "Cópia por e-mail e link de recuperação do relatório",
     free: null,
     paid: "Incluso",
     freeIncluded: false,
@@ -108,25 +108,23 @@ export default function AnalisePage() {
 
         <div className="relative mx-auto max-w-5xl">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-cyan-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-slate-100">
               <Sparkles className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              Raio-X de Currículo ATS · Leitura inicial grátis
+              Análise Completa de Currículo · Pix único R$ 9,90
             </span>
 
-            <h1 className="mt-4 font-sans text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl">
-              Descubra em segundos por que seu currículo não passa na triagem
-              das empresas
+            <h1 className="mt-4 font-serif text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl">
+              Descubra exatamente o que está travando seu currículo antes de enviar
             </h1>
 
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-              Envie seu currículo agora e receba uma{" "}
-              <strong className="text-emerald-300">
-                leitura gratuita na hora
+              Confira no navegador se seu arquivo PDF ou Word pode ser lido sem
+              falhas e desbloqueie o{" "}
+              <strong className="text-white">
+                diagnóstico completo com 3 ajustes práticos e aderência à vaga
               </strong>{" "}
-              contra os mesmos robôs de triagem (ATS) usados por{" "}
-              <strong className="text-white">Gupy, Kenoby e Workable</strong>.
-              Veja o que está travando suas candidaturas e saiba exatamente o
-              que corrigir.
+              por <strong className="text-emerald-300">R$ 9,90 no Pix</strong>{" "}
+              (pagamento único, sem mensalidade).
             </p>
           </div>
 
@@ -163,11 +161,11 @@ export default function AnalisePage() {
                 1
               </div>
               <h3 className="mt-4 font-sans text-lg font-extrabold text-[#0A2540]">
-                Envie seu currículo grátis
+                1. Envie seu arquivo para conferência
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Faça o upload do seu PDF ou Word em segundos. Não precisa
-                preencher cadastros longos antes de testar.
+                Faça o upload do seu PDF ou Word em segundos. Verificamos no
+                próprio navegador se o texto está legível e sem bloqueios.
               </p>
             </div>
 
@@ -176,11 +174,11 @@ export default function AnalisePage() {
                 2
               </div>
               <h3 className="mt-4 font-sans text-lg font-extrabold text-[#0A2540]">
-                Receba sua pré-análise na hora
+                Veja o resumo técnico e o exemplo
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Nosso sistema lê seu arquivo como um robô de RH e mostra
-                imediatamente sua nota inicial e os principais pontos de alerta.
+                Mostramos a checagem técnica do arquivo e o que entra no
+                relatório completo antes de você decidir pelo pagamento.
               </p>
             </div>
 
@@ -277,7 +275,7 @@ export default function AnalisePage() {
         </div>
       </section>
 
-      {/* SEÇÃO 5: LEITURA GRATUITA VS. RAIO-X COMPLETO (R$ 9,90) */}
+      {/* SEÇÃO 5: VERIFICAÇÃO TÉCNICA VS. DIAGNÓSTICO COMPLETO (R$ 9,90) */}
       <section
         aria-labelledby="comparativo-planos-titulo"
         className="bg-[#EEF6FF]/70 px-4 py-16 sm:px-6 sm:py-20"
@@ -289,9 +287,9 @@ export default function AnalisePage() {
             </span>
             <h2
               id="comparativo-planos-titulo"
-              className="mt-4 font-sans text-3xl font-extrabold tracking-tight text-[#0A2540] sm:text-4xl"
+              className="mt-4 font-serif text-3xl font-extrabold tracking-tight text-[#0A2540] sm:text-4xl"
             >
-              Comece grátis. Só pague se quiser o plano completo de correção.
+              Confira a leitura do arquivo antes. Pague apenas R$ 9,90 pelo diagnóstico completo.
             </h2>
           </div>
 
@@ -304,7 +302,7 @@ export default function AnalisePage() {
                       O que está incluído
                     </th>
                     <th className="px-5 py-4 text-center font-extrabold text-slate-600">
-                      Leitura Inicial
+                      Verificação Técnica
                     </th>
                     <th className="bg-[#0A2540] px-5 py-4 text-center font-extrabold text-white">
                       Raio-X Completo
@@ -438,8 +436,9 @@ export default function AnalisePage() {
                 <ChevronDown className="h-5 w-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180" />
               </summary>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
-                Não. Você envia o currículo direto no topo da página e recebe a
-                leitura inicial gratuita na hora, sem burocracia.
+                Não. Você envia o currículo direto no topo da página para
+                conferir a leitura técnica do arquivo e só informa seu e-mail no
+                momento de gerar o Pix do diagnóstico completo.
               </p>
             </details>
 
@@ -483,9 +482,9 @@ export default function AnalisePage() {
           </p>
           <a
             href="#upload-box"
-            className="mt-7 inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl bg-emerald-500 px-8 text-base font-extrabold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-400"
+            className="mt-7 inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl bg-[#BA2221] px-8 text-base font-extrabold text-white shadow-lg transition hover:bg-[#9E1C1B]"
           >
-            <span>Analisar meu currículo grátis agora</span>
+            <span>Verificar meu currículo agora</span>
             <ArrowUp className="h-5 w-5" aria-hidden="true" />
           </a>
         </div>

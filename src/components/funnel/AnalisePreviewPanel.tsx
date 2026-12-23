@@ -57,7 +57,7 @@ export default function AnalisePreviewPanel({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-800 ring-1 ring-emerald-200">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            Pré-análise concluída · {preview.filename}
+            Leitura técnica do arquivo concluída · {preview.filename}
           </span>
           <button
             type="button"
@@ -212,7 +212,7 @@ export default function AnalisePreviewPanel({
               <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-900">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                 <span>
-                  1 de {preview.criticalCount} ajustes liberado gratuitamente
+                  1 verificação técnica do arquivo liberada
                 </span>
               </p>
               <p className="mt-2 text-sm text-slate-800">
@@ -247,8 +247,8 @@ export default function AnalisePreviewPanel({
                         aria-hidden="true"
                         className="mt-1.5 select-none text-xs text-slate-600 blur-[3px]"
                       >
-                        {issue.subtitle} — Detalhamento personalizado com termos
-                        exatos e exemplo de reescrita para o seu perfil.
+                        {issue.subtitle}. Detalhamento personalizado com termos
+                        exatos e orientações práticas para o seu perfil.
                       </p>
                     </div>
                     <button

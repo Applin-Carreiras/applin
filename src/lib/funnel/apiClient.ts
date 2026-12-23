@@ -305,3 +305,10 @@ export async function markFunnelNotificationsRead(): Promise<void> {
     method: "POST",
   }).catch(() => {});
 }
+
+export async function requestFunnelRecovery(email: string): Promise<{ ok: boolean; message: string }> {
+  return funnelRequest<{ ok: boolean; message: string }>("/recover", {
+    method: "POST",
+    body: { email },
+  });
+}

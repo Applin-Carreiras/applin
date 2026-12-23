@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   ArrowRight,
   Check,
@@ -130,6 +130,7 @@ export default function Step1Data({ data, onChange, onCompleteStep, onImportedSu
   const [importError, setImportError] = useState<string | null>(null);
   const [importSuccess, setImportSuccess] = useState<string | null>(null);
   const [contactWarning, setContactWarning] = useState<string | null>(null);
+  const importInputRef = useRef<HTMLInputElement | null>(null);
 
   // Estado do modal de revisão da importação
   const [pendingImport, setPendingImport] = useState<{
@@ -191,6 +192,10 @@ export default function Step1Data({ data, onChange, onCompleteStep, onImportedSu
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.basics.email.trim());
     if (!data.basics.name.trim() || !emailOk) {
       setContactWarning("Informe seu nome completo e um e-mail válido para continuar.");
+      const targetId = !data.basics.name.trim() ? "ats-basics-name" : "ats-basics-email";
+      const el = document.getElementById(targetId) ?? document.querySelector<HTMLInputElement>("#cartao-criador input:not([type='file'])");
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      el?.focus({ preventScroll: true });
       return;
     }
     setContactWarning(null);
@@ -280,7 +285,7 @@ export default function Step1Data({ data, onChange, onCompleteStep, onImportedSu
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setActiveSub(isOpen ? null : sub.id)}
-                className="w-full px-4 py-3 flex items-center justify-between gap-3 text-left"
+                className="min-h-[48px] w-full cursor-pointer px-4 py-3 flex items-center justify-between gap-3 text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span
@@ -318,7 +323,21 @@ export default function Step1Data({ data, onChange, onCompleteStep, onImportedSu
                   {sub.id === 1 ? (
                     <>
                       <div className="grid gap-3 sm:grid-cols-2">
-                        <label className="cursor-pointer rounded-xl border-2 border-dashed border-[#0A2540]/40 bg-blue-50/40 p-4 hover:border-[#0A2540] hover:bg-blue-50/70 transition flex flex-col gap-1.5">
+                        <input
+                          ref={importInputRef}
+                          type="file"
+                          accept=".pdf,.docx,.md,.txt"
+                          onChange={handleFileUpload}
+                          disabled={importing}
+                          aria-label="Selecionar arquivo de currículo em PDF ou Word"
+                          className="sr-only"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => importInputRef.current?.click()}
+                          disabled={importing}
+                          className="min-h-[48px] cursor-pointer rounded-xl border-2 border-dashed border-[#0A2540]/40 bg-blue-50/40 p-4 text-left hover:border-[#0A2540] hover:bg-blue-50/70 transition flex flex-col gap-1.5 disabled:opacity-60"
+                        >
                           <div className="flex items-center gap-2 text-xs font-semibold text-[#0A2540]">
                             <FileUp className="h-4 w-4" aria-hidden="true" />
                             {importing ? "Lendo seu arquivo..." : "Já tenho um currículo"}
@@ -326,19 +345,12 @@ export default function Step1Data({ data, onChange, onCompleteStep, onImportedSu
                           <span className="text-[11px] text-slate-600">
                             Envie PDF ou Word para revisar o que lemos antes de preencher
                           </span>
-                          <input
-                            type="file"
-                            accept=".pdf,.docx,.md,.txt"
-                            onChange={handleFileUpload}
-                            disabled={importing}
-                            className="sr-only"
-                          />
-                        </label>
+                        </button>
 
                         <button
                           type="button"
                           onClick={() => advanceToSub(2)}
-                          className="rounded-xl border border-slate-200 bg-white p-4 text-left hover:border-[#0A2540] hover:bg-slate-50 transition flex flex-col gap-1.5"
+                          className="min-h-[48px] cursor-pointer rounded-xl border border-slate-200 bg-white p-4 text-left hover:border-[#0A2540] hover:bg-slate-50 transition flex flex-col gap-1.5"
                         >
                           <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
                             <ArrowRight className="h-4 w-4 text-[#0A2540]" aria-hidden="true" />
