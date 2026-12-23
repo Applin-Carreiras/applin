@@ -247,7 +247,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
       <div
         className={`${
           tool.slug === "gerador-curriculo-ats" ? "max-w-6xl" : "max-w-4xl"
-        } mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12`}
+        } mx-auto w-full min-w-0 overflow-x-clip px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12`}
       >
         {/* Card Principal da Ferramenta (Consulta CBO e Comparador repousam limpos sobre branco) */}
         <section

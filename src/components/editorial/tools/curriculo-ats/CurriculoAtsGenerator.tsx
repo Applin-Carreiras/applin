@@ -220,7 +220,7 @@ export default function CurriculoAtsGenerator() {
 
       {/* Grid 5fr / 7fr no desktop */}
       <div className="grid gap-6 lg:grid-cols-[5fr_7fr] items-start">
-        <div id="cartao-criador" className="space-y-4">
+        <div id="cartao-criador" className="min-w-0 space-y-4">
           <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
             <button
               type="button"
@@ -281,7 +281,7 @@ export default function CurriculoAtsGenerator() {
         </div>
 
         {/* Coluna direita: Prévia ao vivo sticky */}
-        <div className={`lg:sticky lg:top-20 ${hasGenerated ? "block" : "hidden lg:block"}`}>
+        <div className={`min-w-0 lg:sticky lg:top-20 ${hasGenerated ? "block" : "hidden lg:block"}`}>
           <GeneratedResult
             data={debouncedData}
             onChange={(next) => {
