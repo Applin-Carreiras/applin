@@ -31,19 +31,21 @@ describe("editorial route integrity", () => {
   it("preserves legacy commercial routes through redirects", () => {
     const redirectSources = new Set(getSeoRedirects().map((redirect) => redirect.source));
     expect([...redirectSources]).toEqual(
-      expect.arrayContaining(["/precos", "/modelos", "/curriculo-com-ia", "/servicos"]),
+      expect.arrayContaining(["/precos", "/modelos", "/curriculo-com-ia", "/servicos/retorno"]),
     );
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(institutional)/page.tsx"))).toBe(true);
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/blog/page.tsx"))).toBe(true);
   });
 
-  it("ensures dual editorial routes (/noticias and /blog) exist while legacy services route remains retired with 301", () => {
+  it("ensures dual editorial routes (/noticias and /blog) and canonical /servicos/analisar-curriculo route exist", () => {
     const nextConfigContent = fs.readFileSync(path.resolve(__dirname, "../../next.config.ts"), "utf8");
     expect(nextConfigContent).not.toContain('{ source: "/noticias", destination: "/", permanent: true }');
     expect(nextConfigContent).not.toContain('{ source: "/noticias/:slug*", destination: "/blog/:slug*", permanent: true }');
     expect(nextConfigContent).toContain('{ source: "/sitemap-news.xml", destination: "/news-sitemap.xml", permanent: true }');
     expect(nextConfigContent).toContain("...getSeoRedirects()");
-    expect(nextConfigContent).toContain('{ source: "/servicos/:path*", destination: "/", permanent: true }');
+    expect(nextConfigContent).toContain('{ source: "/analise", destination: "/servicos/analisar-curriculo", permanent: true }');
+    expect(nextConfigContent).toContain('{ source: "/servicos", destination: "/servicos/analisar-curriculo", permanent: false }');
+    expect(fs.existsSync(path.resolve(__dirname, "(funnel)/servicos/analisar-curriculo/page.tsx"))).toBe(true);
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/noticias/page.tsx"))).toBe(true);
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/noticias/[...slug]/page.tsx"))).toBe(true);
     const noticiasPage = read("(pt)/(editorial)/noticias/[...slug]/page.tsx");

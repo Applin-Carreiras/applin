@@ -12,7 +12,7 @@ describe("resolveArticleFunnelKit (Padrão RD Station)", () => {
     expect(kit.openingBanner.desktopSrc).toBe("/banners/banner-curriculo-desktop.webp");
     expect(kit.openingBanner.mobileSrc).toBe("/banners/banner-curriculo-mobile.webp");
     expect(kit.openingBanner.href).toContain("/ferramentas/gerador-curriculo-ats");
-    expect(kit.inlineAction.href).toContain("/analise");
+    expect(kit.inlineAction.href).toContain("/servicos/analisar-curriculo");
     expect(kit.inlineCallout.href).toContain("/ferramentas/gerador-mensagem-whatsapp");
   });
 

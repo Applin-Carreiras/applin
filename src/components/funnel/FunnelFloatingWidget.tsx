@@ -44,7 +44,12 @@ export default function FunnelFloatingWidget({
   }, [active, open]);
 
   if (!active) return null;
-  if (pathname?.startsWith("/analise")) return null;
+  if (
+    pathname?.startsWith("/analise") ||
+    pathname?.startsWith("/servicos/analisar-curriculo")
+  ) {
+    return null;
+  }
 
   const hideCalloutOnTools = Boolean(pathname?.startsWith("/ferramentas"));
   const calloutText = resolveFloatingCallout(pathname);

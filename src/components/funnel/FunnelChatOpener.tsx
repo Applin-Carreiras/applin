@@ -93,7 +93,7 @@ export default function FunnelChatOpener({
               diretamente para o mesmo e-mail usado na compra:
             </p>
             <Link
-              href="/analise?recuperar=1"
+              href="/servicos/analisar-curriculo?recuperar=1"
               onClick={() => onMinimize?.()}
               className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#0A2540] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0f3459]"
             >

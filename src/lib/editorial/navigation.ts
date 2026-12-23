@@ -11,7 +11,7 @@ export interface NavItem {
 
 export const FUNNEL_ANALISE_NAV_ITEM: NavItem = {
   label: "Raio-X de Currículo",
-  href: "/analise",
+  href: "/servicos/analisar-curriculo",
   description:
     "Descubra se os robôs de seleção estão bloqueando seu currículo (R$ 9,90 no Pix)",
 };
