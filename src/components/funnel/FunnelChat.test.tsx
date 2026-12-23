@@ -284,4 +284,53 @@ describe("FunnelChat v2.0 (Roteiro 9 Etapas com Micro-Dividendos & Pré-Checagem
     expect(container!.textContent).toContain("No caminho certo");
     expect(container!.textContent).toContain("Expandir relatório / Imprimir");
   });
+
+  it("chama resetFunnelSession ao clicar em Analisar outro currículo no checkout Pix", async () => {
+    const aguardandoPixSession: apiClient.FunnelSessionDto = {
+      funnelId: "fnl_pix_reset",
+      status: "aguardando_pix",
+      nome: "Carlos",
+      area: "Logística",
+      cidade: "Guarulhos, SP",
+      email: "carlos@exemplo.com",
+      consentimento: { analysisAccepted: true, marketingOptIn: false },
+      resumeFilename: "Carlos_CV.pdf",
+      targetJob: { mode: "skip" },
+      analysisStage: "idle",
+      analysisError: null,
+      analysisPreview: null,
+      pixPayment: {
+        paymentId: "mp-reset-990",
+        amountBrl: 9.9,
+        qrCode: "000201PIXRESET",
+        qrCodeBase64: "iVBORw0KGgo=",
+        expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+      },
+      updatedAt: new Date().toISOString(),
+    };
+
+    vi.spyOn(apiClient, "getFunnelSession").mockResolvedValueOnce(
+      aguardandoPixSession
+    );
+    const resetSpy = vi
+      .spyOn(apiClient, "resetFunnelSession")
+      .mockResolvedValue(undefined);
+
+    await act(async () => {
+      root!.render(<FunnelChat />);
+    });
+
+    expect(container!.textContent).toContain("000201PIXRESET");
+    const resetBtn = [...container!.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes("Analisar outro currículo / Iniciar nova análise")
+    );
+    expect(resetBtn).toBeTruthy();
+
+    await act(async () => {
+      resetBtn!.click();
+    });
+
+    expect(resetSpy).toHaveBeenCalledTimes(1);
+    expect(container!.textContent).toContain("Quero fazer o Raio-X do meu currículo");
+  });
 });

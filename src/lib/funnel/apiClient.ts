@@ -312,3 +312,9 @@ export async function requestFunnelRecovery(email: string): Promise<{ ok: boolea
     body: { email },
   });
 }
+
+export async function resetFunnelSession(): Promise<void> {
+  await funnelRequest<{ ok: boolean }>("/session", {
+    method: "DELETE",
+  }).catch(() => {});
+}

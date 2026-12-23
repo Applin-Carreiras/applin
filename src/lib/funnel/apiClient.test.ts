@@ -3,6 +3,7 @@ import {
   FunnelApiError,
   funnelRequest,
   getFunnelHealth,
+  resetFunnelSession,
 } from "./apiClient";
 import { isFunnelEnabled } from "./featureFlag";
 
@@ -102,5 +103,30 @@ describe("Funnel API Client ([Funil 24])", () => {
       status: 429,
       code: "RATE_LIMITED",
     });
+  });
+
+  it("calls DELETE /api/funil/session in resetFunnelSession and swallows network errors", async () => {
+    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
+    vi.stubEnv("NEXT_PUBLIC_FUNNEL_API_BASE_URL", "");
+
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ ok: true }),
+    });
+    global.fetch = fetchMock as unknown as typeof fetch;
+
+    await expect(resetFunnelSession()).resolves.toBeUndefined();
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/funil/session",
+      expect.objectContaining({
+        method: "DELETE",
+        credentials: "include",
+        cache: "no-store",
+      })
+    );
+
+    global.fetch = vi.fn().mockRejectedValue(new Error("network down")) as unknown as typeof fetch;
+    await expect(resetFunnelSession()).resolves.toBeUndefined();
   });
 });
