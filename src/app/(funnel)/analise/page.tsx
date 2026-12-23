@@ -8,21 +8,19 @@ import {
   Heading,
   KeyRound,
   ShieldCheck,
-  Sparkles,
   TrendingDown,
   X,
   Zap,
 } from "lucide-react";
 import AnaliseHeroExperience from "@/components/funnel/AnaliseHeroExperience";
 import AnaliseReportMockup from "@/components/funnel/AnaliseReportMockup";
-import AnaliseTestimonialsSection from "@/components/funnel/AnaliseTestimonialsSection";
 import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 
 export const metadata: Metadata = {
   title:
     "Análise Completa de Currículo ATS por R$ 9,90 (Pix) | Applin",
   description:
-    "Envie seu currículo para conferir a leitura técnica do arquivo no navegador e desbloquear o diagnóstico completo por IA (pontos fortes, ajustes práticos e aderência à vaga) por R$ 9,90 no Pix.",
+    "Confira grátis se o texto do seu PDF ou Word pode ser lido no navegador. Por R$ 9,90 no Pix, receba a nota Applin, 3 ajustes prioritários e a comparação com a vaga.",
   alternates: {
     canonical: "https://applin.com.br/analise",
   },
@@ -31,7 +29,7 @@ export const metadata: Metadata = {
 const COMPARISON_ROWS = [
   {
     feature: "Verificação técnica de leitura do arquivo (texto, páginas e seções)",
-    free: "Incluso",
+    free: "Grátis",
     paid: "Incluso",
     freeIncluded: true,
   },
@@ -42,13 +40,13 @@ const COMPARISON_ROWS = [
     freeIncluded: true,
   },
   {
-    feature: "Diagnóstico individual por IA (nota ATS e leitura geral)",
+    feature: "Nota Applin de leitura e diagnóstico geral",
     free: null,
     paid: "Incluso",
     freeIncluded: false,
   },
   {
-    feature: "Pontos fortes reais e 3 ajustes prioritários acionáveis",
+    feature: "Pontos fortes reais e 3 ajustes prioritários",
     free: null,
     paid: "Incluso",
     freeIncluded: false,
@@ -109,22 +107,21 @@ export default function AnalisePage() {
         <div className="relative mx-auto max-w-5xl">
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-slate-100">
-              <Sparkles className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              Análise Completa de Currículo · Pix único R$ 9,90
+              Análise de Currículo Applin · Pix único R$ 9,90
             </span>
 
             <h1 className="mt-4 font-serif text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl">
-              Descubra exatamente o que está travando seu currículo antes de enviar
+              Veja o que ajustar no seu currículo antes de enviar
             </h1>
 
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-              Confira no navegador se seu arquivo PDF ou Word pode ser lido sem
-              falhas e desbloqueie o{" "}
-              <strong className="text-white">
-                diagnóstico completo com 3 ajustes práticos e aderência à vaga
-              </strong>{" "}
-              por <strong className="text-emerald-300">R$ 9,90 no Pix</strong>{" "}
-              (pagamento único, sem mensalidade).
+              Confira grátis se o texto do seu PDF ou Word pode ser lido. Por{" "}
+              <strong className="text-emerald-300">R$ 9,90 no Pix</strong>,
+              receba a nota Applin, 3 ajustes prioritários e a comparação com a
+              vaga (você informa a vaga na etapa seguinte).
+            </p>
+            <p className="mt-2 text-xs font-semibold text-slate-300">
+              Sem assinatura. 7 dias para pedir reembolso.
             </p>
           </div>
 
@@ -144,14 +141,11 @@ export default function AnalisePage() {
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-900">
-              Simples e sem burocracia
-            </span>
             <h2
               id="como-funciona-titulo"
-              className="mt-4 font-sans text-3xl font-extrabold tracking-tight text-[#0A2540] sm:text-4xl"
+              className="font-serif text-3xl font-extrabold tracking-tight text-[#0A2540] sm:text-4xl"
             >
-              Do envio do arquivo às correções em menos de 2 minutos
+              Do envio do arquivo ao relatório completo
             </h2>
           </div>
 
@@ -161,11 +155,11 @@ export default function AnalisePage() {
                 1
               </div>
               <h3 className="mt-4 font-sans text-lg font-extrabold text-[#0A2540]">
-                1. Envie seu arquivo para conferência
+                Envie seu arquivo para conferência
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Faça o upload do seu PDF ou Word em segundos. Verificamos no
-                próprio navegador se o texto está legível e sem bloqueios.
+                Faça o upload do seu PDF ou Word. A checagem gratuita roda no
+                próprio navegador para confirmar se o texto está legível.
               </p>
             </div>
 
@@ -174,11 +168,11 @@ export default function AnalisePage() {
                 2
               </div>
               <h3 className="mt-4 font-sans text-lg font-extrabold text-[#0A2540]">
-                Veja o resumo técnico e o exemplo
+                Informe a vaga e veja o resumo técnico
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Mostramos a checagem técnica do arquivo e o que entra no
-                relatório completo antes de você decidir pelo pagamento.
+                Na etapa seguinte você pode colar a vaga ou cargo desejado e ver
+                a checagem técnica do arquivo antes de decidir pelo pagamento.
               </p>
             </div>
 
@@ -187,12 +181,11 @@ export default function AnalisePage() {
                 3
               </div>
               <h3 className="mt-4 font-sans text-lg font-extrabold text-[#0A2540]">
-                Desbloqueie o Raio-X completo por R$ 9,90
+                Desbloqueie o relatório completo por R$ 9,90
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Quer a lista completa de erros, palavras-chave faltantes e
-                sugestões prontas de ajuste? Libere tudo em um pagamento único
-                via Pix.
+                Receba a nota Applin, pontos fortes, 3 ajustes prioritários e a
+                comparação com a vaga em um pagamento único via Pix.
               </p>
             </div>
           </div>
@@ -206,15 +199,14 @@ export default function AnalisePage() {
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-block rounded-full bg-rose-100 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-rose-900">
-              Por que seu currículo é bloqueado antes de um humano ler?
-            </span>
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#BA2221]">
+              O que pode deixar seu currículo difícil de ler e de encontrar
+            </p>
             <h2
               id="por-que-reprova-titulo"
-              className="mt-4 font-sans text-3xl font-extrabold tracking-tight text-[#0A2540] sm:text-4xl"
+              className="mt-3 font-serif text-3xl font-extrabold tracking-tight text-[#0A2540] sm:text-4xl"
             >
-              75% dos currículos são descartados por detalhes técnicos, não por
-              falta de capacidade
+              Quatro problemas que atrapalham a leitura do seu currículo
             </h2>
           </div>
 
@@ -282,14 +274,11 @@ export default function AnalisePage() {
       >
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
-            <span className="inline-block rounded-full bg-[#0A2540]/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0A2540]">
-              Transparência total
-            </span>
             <h2
               id="comparativo-planos-titulo"
-              className="mt-4 font-serif text-3xl font-extrabold tracking-tight text-[#0A2540] sm:text-4xl"
+              className="font-serif text-3xl font-extrabold tracking-tight text-[#0A2540] sm:text-4xl"
             >
-              Confira a leitura do arquivo antes. Pague apenas R$ 9,90 pelo diagnóstico completo.
+              Confira a leitura do arquivo antes. Pague apenas R$ 9,90 pelo relatório completo.
             </h2>
           </div>
 
@@ -375,20 +364,16 @@ export default function AnalisePage() {
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
               <p className="text-xs leading-relaxed text-slate-700">
                 <strong className="text-[#0A2540]">
-                  Garantia incondicional de 7 dias:
+                  Garantia de 7 dias:
                 </strong>{" "}
-                Se o relatório não ajudar você a melhorar seu currículo,
-                devolvemos seus R$ 9,90.
+                7 dias para pedir o dinheiro de volta, sem precisar justificar.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SEÇÃO 6: DEPOIMENTOS (6 CARDS) */}
-      <AnaliseTestimonialsSection />
-
-      {/* SEÇÃO 7: FAQ (5 PERGUNTAS — HTML NATIVO <details>/<summary>) */}
+      {/* SEÇÃO 6: FAQ (5 PERGUNTAS — HTML NATIVO <details>/<summary>) */}
       <section
         aria-labelledby="faq-analise-titulo"
         className="bg-white px-4 py-16 sm:px-6 sm:py-20"
@@ -396,7 +381,7 @@ export default function AnalisePage() {
         <div className="mx-auto max-w-3xl">
           <h2
             id="faq-analise-titulo"
-            className="text-center font-sans text-3xl font-extrabold tracking-tight text-[#0A2540] sm:text-4xl"
+            className="text-center font-serif text-3xl font-extrabold tracking-tight text-[#0A2540] sm:text-4xl"
           >
             Dúvidas frequentes
           </h2>
@@ -448,9 +433,10 @@ export default function AnalisePage() {
                 <ChevronDown className="h-5 w-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180" />
               </summary>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
-                Sim. Seguimos a LGPD: seu currículo é usado exclusivamente para
-                gerar a sua análise e não é vendido nem compartilhado com
-                empresas ou recrutadores sem sua autorização.
+                Sim. A checagem gratuita roda no seu navegador. No relatório
+                pago, o texto é enviado à DeepSeek (provedor de IA) e armazenado
+                em servidor privado AWS para análise, seguindo a nossa Política
+                de Privacidade.
               </p>
             </details>
 
@@ -469,22 +455,21 @@ export default function AnalisePage() {
         </div>
       </section>
 
-      {/* SEÇÃO 8: CTA FINAL */}
+      {/* SEÇÃO 7: CTA FINAL */}
       <section className="bg-gradient-to-br from-[#071A2F] via-[#0D2B4E] to-[#1A2456] px-4 py-16 text-center text-white sm:px-6 sm:py-20">
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-sans text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Pare de perder vagas por erros invisíveis no seu currículo
+          <h2 className="font-serif text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Deixe seu currículo mais claro antes de se candidatar
           </h2>
           <p className="mt-3 text-base text-slate-200 sm:text-lg">
-            Descubra agora sua pontuação nos sistemas de triagem e saiba
-            exatamente o que ajustar para voltar a receber convites de
-            entrevista.
+            Verifique se o seu arquivo está legível e receba a nota Applin com 3
+            ajustes prioritários e comparação com a vaga.
           </p>
           <a
             href="#upload-box"
-            className="mt-7 inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl bg-[#BA2221] px-8 text-base font-extrabold text-white shadow-lg transition hover:bg-[#9E1C1B]"
+            className="mt-7 inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl bg-emerald-500 px-8 text-base font-extrabold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-400"
           >
-            <span>Verificar meu currículo agora</span>
+            <span>Verificar meu currículo grátis</span>
             <ArrowUp className="h-5 w-5" aria-hidden="true" />
           </a>
         </div>
