@@ -444,14 +444,15 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
       );
     });
 
-    it("renders AdSenseSidebar with desktop-only sticky skyscraper slot 3689832443", () => {
+    it("renders EditorialPostOpeningBanner and zero AdSense units", () => {
       const html = renderToStaticMarkup(
         <BlogArticleLayout post={basePost} Content={DummyContent} />
       );
 
-      expect(html).toContain('aria-label="Publicidade Lateral"');
-      expect(html).toContain("hidden xl:block");
-      expect(html).toContain('data-ad-slot="3689832443"');
+      expect(html).toContain("banner-curriculo-desktop.webp");
+      expect(html).not.toContain("Publicidade Lateral");
+      expect(html).not.toContain("data-ad-slot=");
+      expect(html).not.toContain("adsbygoogle");
     });
   });
 
@@ -561,7 +562,8 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
         expect(hero.querySelector("h1")?.textContent).toBe(post.title);
         expect(hero.querySelector('img[alt="Capa do artigo"]')).not.toBeNull();
         expect(hero.querySelector('[aria-label="Publicidade Lateral"]')).toBeNull();
-        expect(adSidebar).not.toBeNull();
+        expect(adSidebar).toBeNull();
+        expect(bodyZone.innerHTML).toContain("banner-curriculo-desktop.webp");
         expect(hero.compareDocumentPosition(bodyZone) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       },
     );
