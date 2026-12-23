@@ -82,7 +82,7 @@ export default function ToolsHubPage() {
               </p>
             </div>
             <Link
-              href="/analise"
+              href="/servicos/analisar-curriculo"
               className="mt-4 inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-[#0A2540] px-5 text-sm font-bold text-white transition-colors hover:bg-[#13385e] sm:mt-0"
             >
               Fazer Raio-X (R$ 9,90)

@@ -145,7 +145,7 @@ export function resolveArticleFunnelKit(input: {
           description:
             "Confira grátis se o arquivo está legível e veja 3 ajustes prioritários por R$ 9,90 no Pix.",
           ctaLabel: "Verificar currículo",
-          href: `/analise?${utm}&utm_medium=card_inline`,
+          href: `/servicos/analisar-curriculo?${utm}&utm_medium=card_inline`,
         }
       : {
           title: "Gerador de Currículo ATS Grátis:",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import AnaliseHeroExperience from "./AnaliseHeroExperience";
 
 interface AnalisePageShellProps {
@@ -29,12 +30,23 @@ export default function AnalisePageShell({ children }: AnalisePageShellProps) {
         <div className="relative mx-auto max-w-5xl">
           {!isPostUpload && (
             <div className="mx-auto max-w-3xl text-center">
+              <nav
+                aria-label="Breadcrumb"
+                className="mb-3 flex items-center justify-center gap-1.5 text-xs font-medium text-slate-300"
+              >
+                <Link href="/" className="hover:text-white underline-offset-2 hover:underline">
+                  Início
+                </Link>
+                <span aria-hidden="true">›</span>
+                <span className="text-slate-100">Análise de currículo</span>
+              </nav>
+
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-slate-100">
                 Análise de Currículo Applin · Pix único R$ 9,90
               </span>
 
               <h1 className="mt-4 font-serif text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl">
-                Veja o que ajustar no seu currículo antes de enviar
+                Análise de currículo online
               </h1>
 
               <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">

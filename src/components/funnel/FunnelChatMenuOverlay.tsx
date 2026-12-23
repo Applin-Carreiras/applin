@@ -104,11 +104,11 @@ export default function FunnelChatMenuOverlay({
 
         {compact && (
           <Link
-            href="/analise"
+            href="/servicos/analisar-curriculo"
             onClick={onClose}
             className="flex min-h-[52px] w-full items-center justify-between rounded-xl border-2 border-[#0A2540]/20 bg-white px-4 py-3 text-base font-bold text-[#0A2540] hover:bg-slate-50"
           >
-            <span>Abrir análise em tela cheia (/analise)</span>
+            <span>Abrir análise em tela cheia</span>
             <span aria-hidden="true">↗</span>
           </Link>
         )}

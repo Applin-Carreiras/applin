@@ -16,13 +16,29 @@ import AnalisePageShell from "@/components/funnel/AnalisePageShell";
 import AnaliseReportMockup from "@/components/funnel/AnaliseReportMockup";
 import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 
+const CANONICAL_URL = "https://applin.com.br/servicos/analisar-curriculo";
+
 export const metadata: Metadata = {
-  title:
-    "Análise Completa de Currículo ATS por R$ 9,90 (Pix) | Applin",
+  title: {
+    absolute: "Análise de Currículo Online e ATS | Applin",
+  },
   description:
-    "Confira grátis se o texto do seu PDF ou Word pode ser lido no navegador. Por R$ 9,90 no Pix, receba a nota Applin, 3 ajustes prioritários e a comparação com a vaga.",
+    "Avalie seu currículo online, descubra pontos fortes e oportunidades de melhoria e conheça a análise completa do Applin.",
   alternates: {
-    canonical: "https://applin.com.br/analise",
+    canonical: CANONICAL_URL,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: CANONICAL_URL,
+    title: "Análise de Currículo Online e ATS | Applin",
+    description:
+      "Avalie seu currículo online, descubra pontos fortes e oportunidades de melhoria e conheça a análise completa do Applin.",
+    siteName: "Applin Carreiras",
   },
 };
 
@@ -90,8 +106,57 @@ export default function AnalisePage() {
     );
   }
 
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Início",
+            item: "https://applin.com.br/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Análise de currículo",
+            item: CANONICAL_URL,
+          },
+        ],
+      },
+      {
+        "@type": "Service",
+        name: "Análise de Currículo Online e ATS",
+        description:
+          "Verificação técnica de leitura do currículo no navegador e diagnóstico completo com nota Applin, 3 ajustes prioritários e comparação com a vaga.",
+        url: CANONICAL_URL,
+        provider: {
+          "@id": "https://applin.com.br/#organization",
+        },
+        areaServed: {
+          "@type": "Country",
+          name: "Brasil",
+        },
+        offers: {
+          "@type": "Offer",
+          price: "9.90",
+          priceCurrency: "BRL",
+          availability: "https://schema.org/InStock",
+          url: CANONICAL_URL,
+        },
+      },
+    ],
+  };
+
   return (
-    <AnalisePageShell>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <AnalisePageShell>
       {/* SEÇÃO 2: PREVIEW VISUAL DO PRODUTO ("ANTES VS. DEPOIS") */}
       <AnaliseReportMockup />
 
@@ -436,5 +501,6 @@ export default function AnalisePage() {
         </div>
       </section>
     </AnalisePageShell>
+    </>
   );
 }
