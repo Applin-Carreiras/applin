@@ -4,15 +4,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
-  MoreHorizontal,
   RefreshCw,
-  X,
 } from "lucide-react";
 import {
   FunnelDiagnosticResultCard,
   FunnelPixCheckoutCard,
 } from "./FunnelCheckoutAndResult";
 import FunnelChatControls, { type StagedResumeFile } from "./FunnelChatControls";
+import FunnelChatHeader from "./FunnelChatHeader";
 import FunnelChatMenuOverlay from "./FunnelChatMenuOverlay";
 import FunnelChatOpener, { type OpenerIntent } from "./FunnelChatOpener";
 import { extractTextFromUpload } from "@/lib/editorial/curriculo-ats/parser";
@@ -653,39 +652,11 @@ export default function FunnelChat({
       )}
 
       {/* B. CABEÇALHO DARK GRADIENTE */}
-      <header className="flex min-h-[66px] shrink-0 items-center justify-between bg-gradient-to-r from-[#071A2F] via-[#0D2B4E] to-[#1A2456] px-3 text-white">
-        <button
-          type="button"
-          onClick={() => setMenuOpen(true)}
-          aria-label="Abrir menu da conversa"
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-white/85 transition hover:bg-white/10 hover:text-white"
-        >
-          <MoreHorizontal className="h-6 w-6" aria-hidden="true" />
-        </button>
-
-        <div className="flex flex-col items-center px-1 text-center">
-          <span className="font-sans text-[16px] font-extrabold tracking-tight text-white">
-            Applin · Raio-X de Currículo
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-            <span>Diagnóstico ATS · Pagamento único R$ 9,90 no Pix</span>
-          </span>
-        </div>
-
-        {compact && onMinimize ? (
-          <button
-            type="button"
-            onClick={onMinimize}
-            aria-label="Minimizar janela de análise"
-            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-white/85 transition hover:bg-white/10 hover:text-white"
-          >
-            <X className="h-5 w-5" aria-hidden="true" />
-          </button>
-        ) : (
-          <div className="w-11" aria-hidden="true" />
-        )}
-      </header>
+      <FunnelChatHeader
+        compact={compact}
+        onOpenMenu={() => setMenuOpen(true)}
+        onMinimize={onMinimize}
+      />
 
       {/* Barra secundária: Voltar + barra de progresso esmeralda */}
       {stepNum > 1 && stepNum < 7 && (
