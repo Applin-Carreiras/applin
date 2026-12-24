@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Bookmark,
@@ -59,12 +59,10 @@ export default function MobileNavDrawer({
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const wasOpenRef = useRef(false);
 
-  // Sempre recolhe os grupos ao abrir a gaveta para manter escaneabilidade
-  useEffect(() => {
-    if (open) {
-      setExpandedGroups({});
-    }
-  }, [open]);
+  const handleClose = useCallback(() => {
+    setExpandedGroups({});
+    onClose();
+  }, [onClose]);
 
   useEffect(() => {
     if (open) {
@@ -75,7 +73,7 @@ export default function MobileNavDrawer({
 
       const handleEscape = (event: KeyboardEvent) => {
         if (event.key === "Escape") {
-          onClose();
+          handleClose();
         }
       };
 
@@ -90,7 +88,7 @@ export default function MobileNavDrawer({
       wasOpenRef.current = false;
       returnFocusRef.current?.focus({ preventScroll: true });
     }
-  }, [open, onClose, returnFocusRef]);
+  }, [open, handleClose, returnFocusRef]);
 
   const handleGroupToggle = (groupId: string) => {
     setExpandedGroups((prev) => {
@@ -109,7 +107,7 @@ export default function MobileNavDrawer({
             : "pointer-events-none opacity-0"
         }`}
         aria-hidden="true"
-        onClick={onClose}
+        onClick={handleClose}
       />
 
       <aside
@@ -133,7 +131,7 @@ export default function MobileNavDrawer({
           <button
             ref={closeButtonRef}
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="flex min-h-[48px] min-w-[48px] cursor-pointer items-center justify-center rounded-lg p-2 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
             aria-label={closeMenuLabel}
           >
@@ -147,7 +145,7 @@ export default function MobileNavDrawer({
             type="button"
             onClick={() => {
               onSelectLink("drawer_actions", "search", "/busca");
-              onClose();
+              handleClose();
               onOpenSearch();
             }}
             className="flex min-h-[48px] w-full cursor-pointer items-center gap-2.5 rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-left text-base text-white/90 transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
@@ -160,7 +158,7 @@ export default function MobileNavDrawer({
             href="/ferramentas"
             onClick={() => {
               onSelectLink("drawer_actions", "ferramentas-cta", "/ferramentas");
-              onClose();
+              handleClose();
             }}
             className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#BA2221] px-4 py-3 text-base font-bold text-white shadow-sm transition-colors hover:bg-[#9d1a19] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
           >
@@ -186,7 +184,7 @@ export default function MobileNavDrawer({
                       aria-current={isDirectActive ? "page" : undefined}
                       onClick={() => {
                         onSelectLink("direct", item.id, item.href);
-                        onClose();
+                        handleClose();
                       }}
                       className={`flex min-h-[48px] items-center justify-between px-1 py-3 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
                         isDirectActive
@@ -251,7 +249,7 @@ export default function MobileNavDrawer({
                               aria-current={subActive ? "page" : undefined}
                               onClick={() => {
                                 onSelectLink(item.id, sub.id, sub.href);
-                                onClose();
+                                handleClose();
                               }}
                               className={`block min-h-[48px] rounded-xl px-3 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
                                 subActive
@@ -285,7 +283,7 @@ export default function MobileNavDrawer({
             type="button"
             onClick={() => {
               onSelectLink("relacionamento", "newsletter", "/newsletter");
-              onClose();
+              handleClose();
               onOpenNewsletter();
             }}
             className="flex min-h-[48px] w-full cursor-pointer items-center gap-3 rounded-xl px-2 py-2.5 text-left text-base font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
@@ -300,7 +298,7 @@ export default function MobileNavDrawer({
             aria-current={isItemActive("/salvos") ? "page" : undefined}
             onClick={() => {
               onSelectLink("relacionamento", "salvos", "/salvos");
-              onClose();
+              handleClose();
             }}
             className={`flex min-h-[48px] items-center justify-between rounded-xl px-2 py-2.5 text-base font-medium transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
               isItemActive("/salvos")
@@ -320,7 +318,7 @@ export default function MobileNavDrawer({
               type="button"
               onClick={() => {
                 onSelectLink("relacionamento", "entrar", "/auth");
-                onClose();
+                handleClose();
                 onOpenAuth();
               }}
               className="flex min-h-[48px] w-full cursor-pointer items-center gap-3 rounded-xl px-2 py-2.5 text-left text-base font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"

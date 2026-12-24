@@ -79,11 +79,12 @@ export default function RootHeader({
   funnelEnabled = false,
   servicesPromotionEnabled = false,
 }: RootHeaderProps = {}) {
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [openDesktopGroupId, setOpenDesktopGroupId] = useState<string | null>(
-    null,
-  );
-  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [drawerOpenPath, setDrawerOpenPath] = useState<string | null>(null);
+  const [openDesktopGroup, setOpenDesktopGroup] = useState<{
+    id: string;
+    path: string;
+  } | null>(null);
+  const [accountMenuPath, setAccountMenuPath] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [newsletterOpen, setNewsletterOpen] = useState(false);
@@ -116,15 +117,13 @@ export default function RootHeader({
     [normalizedPath],
   );
 
-  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
-  const closeDesktopDropdown = useCallback(() => setOpenDesktopGroupId(null), []);
+  const drawerOpen = drawerOpenPath === normalizedPath;
+  const openDesktopGroupId =
+    openDesktopGroup?.path === normalizedPath ? openDesktopGroup.id : null;
+  const accountMenuOpen = accountMenuPath === normalizedPath;
 
-  // Fecha menus abertos ao trocar de rota
-  useEffect(() => {
-    setOpenDesktopGroupId(null);
-    setAccountMenuOpen(false);
-    setDrawerOpen(false);
-  }, [normalizedPath]);
+  const closeDrawer = useCallback(() => setDrawerOpenPath(null), []);
+  const closeDesktopDropdown = useCallback(() => setOpenDesktopGroup(null), []);
 
   // Fecha popover de conta ao clicar fora ou pressionar Escape
   useEffect(() => {
@@ -135,13 +134,13 @@ export default function RootHeader({
         accountMenuRef.current &&
         !accountMenuRef.current.contains(event.target as Node)
       ) {
-        setAccountMenuOpen(false);
+        setAccountMenuPath(null);
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setAccountMenuOpen(false);
+        setAccountMenuPath(null);
       }
     };
 
@@ -179,23 +178,24 @@ export default function RootHeader({
   );
 
   const handleToggleDesktopGroup = (groupId: string) => {
-    setAccountMenuOpen(false);
-    setOpenDesktopGroupId((prev) => {
-      const next = prev === groupId ? null : groupId;
-      if (next) {
-        trackNavOpen({ surface: "desktop_dropdown", groupId, pageType });
-      }
-      return next;
+    setAccountMenuPath(null);
+    setOpenDesktopGroup((prev) => {
+      const isCurrentlyOpen =
+        prev?.id === groupId && prev?.path === normalizedPath;
+      if (isCurrentlyOpen) return null;
+      trackNavOpen({ surface: "desktop_dropdown", groupId, pageType });
+      return { id: groupId, path: normalizedPath };
     });
   };
 
   const handleToggleDrawer = () => {
-    setDrawerOpen((prev) => {
-      const next = !prev;
-      if (next) {
+    setDrawerOpenPath((prev) => {
+      const nextOpen = prev !== normalizedPath;
+      if (nextOpen) {
         trackNavOpen({ surface: "mobile_drawer", groupId: "drawer", pageType });
+        return normalizedPath;
       }
-      return next;
+      return null;
     });
   };
 
@@ -395,8 +395,10 @@ export default function RootHeader({
                 <button
                   type="button"
                   onClick={() => {
-                    setOpenDesktopGroupId(null);
-                    setAccountMenuOpen((prev) => !prev);
+                    setOpenDesktopGroup(null);
+                    setAccountMenuPath((prev) =>
+                      prev === normalizedPath ? null : normalizedPath,
+                    );
                   }}
                   aria-expanded={accountMenuOpen}
                   aria-label="Menu da conta"
@@ -436,7 +438,7 @@ export default function RootHeader({
                             destinationPath: "/salvos",
                             pageType,
                           });
-                          setAccountMenuOpen(false);
+                          setAccountMenuPath(null);
                         }}
                         className="flex min-h-[40px] items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[#0A2540] transition-colors hover:bg-slate-100"
                       >
@@ -456,7 +458,7 @@ export default function RootHeader({
                             destinationPath: "/auth",
                             pageType,
                           });
-                          setAccountMenuOpen(false);
+                          setAccountMenuPath(null);
                           logout();
                         }}
                         className="flex min-h-[40px] w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#0A2540]"
