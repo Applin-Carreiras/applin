@@ -27,11 +27,34 @@ export interface TargetJobInput {
   description?: string;
 }
 
+export type ActionItemType = "rewrite" | "guidance" | "missing_info";
+
+export interface AnalysisActionItemDto {
+  type: ActionItemType;
+  title: string;
+  section: string;
+  evidence?: string;
+  explanation: string;
+  suggestedText: string;
+}
+
+export interface FunnelCommercialTermsDto {
+  productId: string;
+  productVersion: string;
+  priceCents: number;
+  currency: string;
+  deliveryType: string;
+}
+
+export type EmailDeliveryStatus = "pending" | "sent" | "failed" | "suppressed";
+
 export interface PublicAnalysisPreview {
+  reportVersion?: string;
   score: number;
   summaryFeedback: string;
   strengths: string[];
   painPoints: string[];
+  actionItems?: AnalysisActionItemDto[];
   jobMatch?: {
     adherenceScore: number;
     matchedRequirements: string[];
@@ -74,6 +97,9 @@ export interface FunnelSessionDto {
   analysisStage: AnalysisStage;
   analysisError: string | null;
   analysisPreview: PublicAnalysisPreview | null;
+  commercialTerms?: FunnelCommercialTermsDto | null;
+  emailDeliveryStatus?: EmailDeliveryStatus | null;
+  emailDeliveredAt?: string | null;
   pixPayment?: FunnelPixPaymentDto | null;
   isCustomer?: boolean;
   paidAt?: string | null;
@@ -194,9 +220,9 @@ export async function getFunnelSession(
 }
 
 export async function startFunnelSession(input: {
-  nome: string;
-  area: string;
-  cidade: string;
+  nome?: string;
+  area?: string;
+  cidade?: string;
   turnstileToken?: string;
   utms?: {
     utmSource?: string;
@@ -205,7 +231,7 @@ export async function startFunnelSession(input: {
     utmContent?: string;
     utmTerm?: string;
   };
-}): Promise<FunnelSessionDto> {
+} = {}): Promise<FunnelSessionDto> {
   const res = await funnelRequest<{ session: FunnelSessionDto }>("/session", {
     method: "POST",
     body: input,
@@ -310,6 +336,39 @@ export async function requestFunnelRecovery(email: string): Promise<{ ok: boolea
   return funnelRequest<{ ok: boolean; message: string }>("/recover", {
     method: "POST",
     body: { email },
+  });
+}
+
+export async function updateFunnelMarketingOptIn(input: {
+  marketingOptIn: true;
+  source?: string;
+  version?: string;
+}): Promise<FunnelSessionDto> {
+  const res = await funnelRequest<{ session: FunnelSessionDto }>(
+    "/session/marketing",
+    {
+      method: "PATCH",
+      body: {
+        marketingOptIn: input.marketingOptIn,
+        source: input.source ?? "post_purchase_report",
+        version: input.version ?? "v1-2026-12",
+      },
+    }
+  );
+  return res.session;
+}
+
+export async function resendFunnelReportEmail(): Promise<{
+  ok: boolean;
+  emailDeliveryStatus: EmailDeliveryStatus;
+  session: FunnelSessionDto;
+}> {
+  return funnelRequest<{
+    ok: boolean;
+    emailDeliveryStatus: EmailDeliveryStatus;
+    session: FunnelSessionDto;
+  }>("/session/resend-email", {
+    method: "POST",
   });
 }
 

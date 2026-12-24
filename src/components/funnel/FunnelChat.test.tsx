@@ -281,8 +281,8 @@ describe("FunnelChat v2.0 (Roteiro 9 Etapas com Micro-Dividendos & Pré-Checagem
     expect(getSessionSpy).toHaveBeenCalledTimes(2);
     expect(container!.textContent).toContain("Pronto, Carlos!");
     expect(container!.textContent).toContain("82");
-    expect(container!.textContent).toContain("No caminho certo");
-    expect(container!.textContent).toContain("Expandir relatório / Imprimir");
+    expect(container!.textContent).toContain("Boa base estrutural");
+    expect(container!.textContent).toContain("Imprimir relatório");
   });
 
   it("chama resetFunnelSession ao clicar em Analisar outro currículo no checkout Pix", async () => {

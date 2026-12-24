@@ -28,7 +28,7 @@ async function setInputValue(
   });
 }
 
-describe("AnaliseHeroExperience (Fluxo Dedicado LP /analise V3)", () => {
+describe("AnaliseHeroExperience (Funil V1 — 4 telas + 7 ajustes finais)", () => {
   let container: HTMLDivElement | null = null;
   let root: Root | null = null;
 
@@ -37,6 +37,8 @@ describe("AnaliseHeroExperience (Fluxo Dedicado LP /analise V3)", () => {
     document.body.appendChild(container);
     root = createRoot(container);
     vi.restoreAllMocks();
+    window.localStorage.clear();
+    window.history.replaceState({}, "", "/servicos/analisar-curriculo");
     vi.spyOn(telemetry, "trackFunnelEvent").mockImplementation(() => ({}));
   });
 
@@ -54,7 +56,7 @@ describe("AnaliseHeroExperience (Fluxo Dedicado LP /analise V3)", () => {
     root = null;
   });
 
-  it("runs upload -> progressive loading -> optional context -> free preview -> Pix modal -> paid result", async () => {
+  it("runs upload -> instant local preview (zero network before consent) -> inline checkout -> Pix -> report with copy buttons, recommendations before score, generator before opt-in", async () => {
     vi.useFakeTimers();
 
     const getSessionSpy = vi
@@ -68,11 +70,11 @@ describe("AnaliseHeroExperience (Fluxo Dedicado LP /analise V3)", () => {
     );
 
     const baseSession: apiClient.FunnelSessionDto = {
-      funnelId: "fnl_lp_v3",
+      funnelId: "fnl_v1_e2e",
       status: "iniciado",
-      nome: "Renata",
+      nome: null,
       area: "Assistente Administrativa",
-      cidade: "Brasil",
+      cidade: null,
       email: null,
       consentimento: { analysisAccepted: false, marketingOptIn: false },
       resumeFilename: null,
@@ -94,12 +96,14 @@ describe("AnaliseHeroExperience (Fluxo Dedicado LP /analise V3)", () => {
         email: "renata@exemplo.com",
         consentimento: { analysisAccepted: true, marketingOptIn: false },
       });
-    vi.spyOn(apiClient, "requestResumeUploadUrl").mockResolvedValue({
-      url: "https://s3.example.com/upload",
-      key: "resumes/fnl_lp_v3/cv.pdf",
-      contentType: "application/pdf",
-      expiresInSeconds: 300,
-    });
+    const uploadUrlSpy = vi
+      .spyOn(apiClient, "requestResumeUploadUrl")
+      .mockResolvedValue({
+        url: "https://s3.example.com/upload",
+        key: "uploads/fnl_v1_e2e/cv.pdf",
+        contentType: "application/pdf",
+        expiresInSeconds: 300,
+      });
     vi.spyOn(apiClient, "uploadResumeToPresignedUrl").mockResolvedValue(
       undefined
     );
@@ -116,228 +120,254 @@ describe("AnaliseHeroExperience (Fluxo Dedicado LP /analise V3)", () => {
       ...cvSession,
       status: "aguardando_pix",
       pixPayment: {
-        paymentId: "mp-lp-v3",
+        paymentId: "mp-v1-e2e",
         amountBrl: 9.9,
-        qrCode: "000201LPV3PIX990",
-        qrCodeBase64: "iVBORw0KGgo=",
-        expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+        qrCode: "000201PIXCODEV1",
+        qrCodeBase64: "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        expiresAt: new Date(Date.now() + 30 * 60_000).toISOString(),
       },
     };
-    const pixSpy = vi
-      .spyOn(apiClient, "createFunnelPixCheckout")
-      .mockResolvedValue({ pix: pixSession.pixPayment, session: pixSession });
+    vi.spyOn(apiClient, "createFunnelPixCheckout").mockResolvedValue({
+      pix: pixSession.pixPayment,
+      session: pixSession,
+    });
 
     const deliveredSession: apiClient.FunnelSessionDto = {
       ...pixSession,
       status: "entregue",
       isCustomer: true,
+      emailDeliveryStatus: "sent",
       analysisStage: "completed",
       analysisPreview: {
-        score: 86,
-        summaryFeedback: "Ótima base administrativa com impacto mensurável.",
-        strengths: ["Organização clara.", "Experiência consistente."],
-        painPoints: ["Adicionar CRM.", "Destacar métricas.", "Resumo direto."],
-        jobMatch: null,
+        reportVersion: "2.0.0",
+        score: 84,
+        summaryFeedback: "Seu currículo tem boa estrutura base e leitura limpa.",
+        strengths: [
+          "Dados de contato completos e legíveis",
+          "Seção de habilidades presente no texto",
+        ],
+        painPoints: [
+          "Detalhar ferramentas usadas na rotina administrativa",
+        ],
+        actionItems: [
+          {
+            type: "rewrite",
+            title: "Detalhar uso do Excel na rotina",
+            section: "Experiência",
+            evidence: "Assistente Administrativa",
+            explanation: "Especificar tarefas concretas ajuda na triagem.",
+            suggestedText:
+              "Atuava como Assistente Administrativa organizando planilhas no Excel e rotinas de atendimento.",
+          },
+        ],
+        jobMatch: {
+          adherenceScore: 80,
+          matchedRequirements: ["Atendimento", "Excel"],
+          gaps: ["ERP"],
+        },
       },
     };
-    getSessionSpy.mockResolvedValue(deliveredSession);
+
+    const optInSpy = vi
+      .spyOn(apiClient, "updateFunnelMarketingOptIn")
+      .mockResolvedValue({
+        ...deliveredSession,
+        consentimento: { analysisAccepted: true, marketingOptIn: true },
+      });
+
+    const writeTextSpy = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: writeTextSpy },
+      configurable: true,
+    });
 
     await act(async () => {
       root!.render(<AnaliseHeroExperience />);
     });
 
-    // Dropzone direto na abertura (sem chat genérico)
-    expect(container!.textContent).toContain(
-      "PDF ou Word (.docx) de até 5 MB"
-    );
-    expect(container!.textContent).toContain("Verificar meu currículo grátis");
-
-    const fileInput = container!.querySelector(
-      'input[type="file"]'
-    ) as HTMLInputElement;
-    const file = new File(["%PDF-1.4"], "Curriculo_Renata.pdf", {
+    // 1. Upload local sem nenhuma chamada de rede de sessão/upload
+    const fileInput = container!.querySelector<HTMLInputElement>('input[type="file"]')!;
+    const pdfFile = new File(["%PDF-1.4"], "Curriculo_Renata.pdf", {
       type: "application/pdf",
     });
-    Object.defineProperty(file, "arrayBuffer", {
-      value: async () => new Uint8Array([1, 2, 3]).buffer,
+    Object.defineProperty(pdfFile, "arrayBuffer", {
+      value: async () => new Uint8Array([37, 80, 68, 70]).buffer,
     });
+
     await act(async () => {
       Object.defineProperty(fileInput, "files", {
-        value: [file],
+        value: [pdfFile],
         configurable: true,
       });
       fileInput.dispatchEvent(new Event("change", { bubbles: true }));
     });
 
-    // Etapa 1: Loading progressivo
-    expect(container!.textContent).toContain("Lendo a estrutura do arquivo...");
+    // Direto para a prévia (zero espera artificial de 2.8s, zero etapa intermediária de nome/vaga)
+    expect(container!.textContent).toContain("Conseguimos ler seu currículo");
+    expect(startSpy).not.toHaveBeenCalled();
+    expect(uploadUrlSpy).not.toHaveBeenCalled();
+
+    // 2. Abre acelerador opcional de vaga na prévia e informa cargo
+    const accordionBtn = container!.querySelector<HTMLButtonElement>("#job-accordion-btn")!;
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(2900);
+      accordionBtn.click();
+    });
+    const roleRadio = container!.querySelector<HTMLInputElement>('input[name="jobMode"][value="role"]')!;
+    await act(async () => {
+      roleRadio.click();
+    });
+    const roleInput = container!.querySelector<HTMLInputElement>("#job-role-input")!;
+    await setInputValue(roleInput, "Assistente Administrativa");
+
+    // Clica no CTA da oferta para ir ao checkout integrado (sem modal)
+    const unlockBtn = Array.from(container!.querySelectorAll("button")).find((b) =>
+      b.textContent?.includes("Quero meu relatório completo")
+    )!;
+    await act(async () => {
+      unlockBtn.click();
     });
 
-    // Etapa 2: Contexto opcional
-    expect(container!.textContent).toContain(
-      "Quer comparar seu currículo com uma vaga específica?"
-    );
-    const jobInput = container!.querySelector(
-      "#hero-target-job"
-    ) as HTMLTextAreaElement;
-    await setInputValue(jobInput, "Assistente Administrativa");
-    const nameInput = container!.querySelector(
-      "#hero-first-name"
-    ) as HTMLInputElement;
-    await setInputValue(nameInput, "renata");
+    expect(container!.querySelector('[role="dialog"]')).toBeNull();
+    expect(container!.textContent).toContain("Receba sua análise completa");
 
-    await act(async () => {
-      container!.querySelector('button[type="submit"]')?.dispatchEvent(
-        new MouseEvent("click", { bubbles: true })
-      );
-    });
-
-    // Etapa 3: Leitura técnica do arquivo com status qualitativo + 4 categorias + 1 sinal técnico + oferta única
-    expect(container!.textContent).toContain("Leitura técnica concluída");
-    expect(container!.textContent).toContain("1. Leitura automática do arquivo");
-    expect(container!.textContent).toContain("Verificação técnica gratuita");
-    expect(container!.textContent).not.toContain("/ 100");
-    expect(container!.textContent).toContain(
-      "Desbloquear Raio-X por R$ 9,90 (Pix)"
-    );
-
-    // Etapa 4: Abre modal de checkout Pix
-    const unlockBtn = [...container!.querySelectorAll("button")].find((b) =>
-      b.textContent?.includes("Desbloquear Raio-X por R$ 9,90")
-    );
-    expect(unlockBtn).toBeTruthy();
-    await act(async () => {
-      unlockBtn!.click();
-    });
-
-    expect(container!.textContent).toContain(
-      "Falta só 1 passo para liberar seu Raio-X completo"
-    );
-    expect(container!.textContent).not.toContain("DeepSeek");
-
-    const emailInput = container!.querySelector(
-      "#checkout-email"
-    ) as HTMLInputElement;
+    // 3. Preenche e-mail + checkbox único obrigatório e gera Pix
+    const emailInput = container!.querySelector<HTMLInputElement>("#checkout-email")!;
     await setInputValue(emailInput, "renata@exemplo.com");
-
-    const checkboxes = container!.querySelectorAll('input[type="checkbox"]');
+    const consentCheckbox = container!.querySelector<HTMLInputElement>("#checkout-consent")!;
     await act(async () => {
-      (checkboxes[0] as HTMLInputElement).click();
+      consentCheckbox.click();
     });
 
+    const generatePixBtn = container!.querySelector<HTMLButtonElement>("#btn-generate-pix")!;
+    expect(generatePixBtn.disabled).toBe(false);
+
     await act(async () => {
-      container!.querySelector('button[type="submit"]')?.dispatchEvent(
-        new MouseEvent("click", { bubbles: true })
-      );
+      generatePixBtn.click();
     });
 
     expect(startSpy).toHaveBeenCalledTimes(1);
-    expect(emailSpy).toHaveBeenCalledTimes(1);
-    expect(pixSpy).toHaveBeenCalledTimes(1);
-    expect(container!.textContent).toContain("000201LPV3PIX990");
-    expect(container!.textContent).toContain("Copiar código Pix (R$ 9,90)");
+    expect(emailSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        email: "renata@exemplo.com",
+        analysisAccepted: true,
+        marketingOptIn: false,
+      })
+    );
+    expect(container!.textContent).toContain("Seu Pix está pronto");
+    expect(window.location.search).toContain("pedido=fnl_v1_e2e");
 
-    // Polling 3s confirma pagamento e exibe Raio-X completo
+    // 4. Polling detecta pagamento confirmado e exibe relatório
+    getSessionSpy.mockResolvedValue(deliveredSession);
     await act(async () => {
       await vi.advanceTimersByTimeAsync(3100);
     });
 
-    expect(container!.textContent).toContain("Raio-X Completo Liberado");
-    expect(container!.textContent).toContain("86");
+    const fullText = container!.textContent || "";
+    expect(fullText).toContain("Sua análise está pronta");
+    expect(fullText).toContain("Copiar sugestão");
+
+    // Ajuste #6: recomendações aparecem ANTES da Nota Applin; Gerador ATS aparece ANTES do opt-in de novidades
+    const actionsPos = fullText.indexOf("Ação prioritária");
+    const scorePos = fullText.indexOf("Nota Applin");
+    const generatorPos = fullText.indexOf("Usar o Gerador de Currículo ATS gratuito");
+    const optInPos = fullText.indexOf("Gostou da análise?");
+    expect(actionsPos).toBeGreaterThan(-1);
+    expect(scorePos).toBeGreaterThan(actionsPos);
+    expect(generatorPos).toBeGreaterThan(-1);
+    expect(optInPos).toBeGreaterThan(generatorPos);
+
+    // Ajuste #5: clicar em "Copiar sugestão" copia o texto sugerido
+    const copyBtn = Array.from(container!.querySelectorAll("button")).find((b) =>
+      b.textContent?.includes("Copiar sugestão")
+    )!;
+    await act(async () => {
+      copyBtn.click();
+    });
+    expect(writeTextSpy).toHaveBeenCalledWith(
+      "Atuava como Assistente Administrativa organizando planilhas no Excel e rotinas de atendimento."
+    );
+
+    // Complemento #4: opt-in voluntário pós-venda
+    const optInCheckbox = container!.querySelector<HTMLInputElement>('input[type="checkbox"]')!;
+    await act(async () => {
+      optInCheckbox.click();
+    });
+    const optInBtn = container!.querySelector<HTMLButtonElement>("#btn-optin")!;
+    await act(async () => {
+      optInBtn.click();
+    });
+    expect(optInSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        marketingOptIn: true,
+        source: "post_purchase_report",
+      })
+    );
   });
 
-  it("não abre o modal do Pix automaticamente em aguardando_pix sem ?retomada=1 e permite descartar com resetFunnelSession", async () => {
-    window.history.replaceState({}, "", "/servicos/analisar-curriculo");
-
-    const pendingSession: apiClient.FunnelSessionDto = {
-      funnelId: "fnl_pending_pix",
-      status: "aguardando_pix",
-      nome: "Renata",
-      area: "Administrativo",
-      cidade: "Brasil",
-      email: "renata@exemplo.com",
-      consentimento: { analysisAccepted: true, marketingOptIn: false },
-      resumeFilename: "Curriculo_Antigo.pdf",
-      targetJob: { mode: "skip" },
-      analysisStage: "idle",
-      analysisError: null,
-      analysisPreview: null,
-      pixPayment: {
-        paymentId: "mp-old-pix",
-        amountBrl: 9.9,
-        qrCode: "000201OLDPIX990",
-        qrCodeBase64: "iVBORw0KGgo=",
-        expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
-      },
-      updatedAt: new Date().toISOString(),
-    };
-
-    vi.spyOn(apiClient, "getFunnelSession").mockResolvedValueOnce(pendingSession);
-    const resetSpy = vi
-      .spyOn(apiClient, "resetFunnelSession")
+  it("activates paste fallback immediately when PDF is scanned", async () => {
+    vi.spyOn(apiClient, "getFunnelSession").mockResolvedValueOnce(null);
+    const scannedSpy = vi
+      .spyOn(apiClient, "recordScannedPdfEvent")
       .mockResolvedValue(undefined);
+    vi.spyOn(parser, "extractTextFromUpload").mockRejectedValue(
+      new Error("Arquivo parece ser imagem escaneada.")
+    );
 
     await act(async () => {
       root!.render(<AnaliseHeroExperience />);
     });
 
-    // Não abre o modal do Pix na cara do usuário
-    expect(container!.textContent).not.toContain("000201OLDPIX990");
-    expect(container!.textContent).toContain(
-      "Você tem uma análise pendente de pagamento (Curriculo_Antigo.pdf)."
-    );
-    expect(container!.textContent).toContain("Continuar pagamento Pix");
-
-    const discardBtn = [...container!.querySelectorAll("button")].find((b) =>
-      b.textContent?.includes("Descartar e fazer nova análise")
-    );
-    expect(discardBtn).toBeTruthy();
-
-    await act(async () => {
-      discardBtn!.click();
+    const fileInput = container!.querySelector<HTMLInputElement>('input[type="file"]')!;
+    const pdfFile = new File(["%PDF"], "escaneado.pdf", {
+      type: "application/pdf",
+    });
+    Object.defineProperty(pdfFile, "arrayBuffer", {
+      value: async () => new Uint8Array([37, 80, 68, 70]).buffer,
     });
 
-    expect(resetSpy).toHaveBeenCalledTimes(1);
-    expect(container!.textContent).not.toContain(
-      "Você tem uma análise pendente de pagamento"
-    );
+    await act(async () => {
+      Object.defineProperty(fileInput, "files", {
+        value: [pdfFile],
+        configurable: true,
+      });
+      fileInput.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(scannedSpy).toHaveBeenCalledTimes(1);
+    expect(container!.querySelector("#paste-resume-textarea")).not.toBeNull();
+    expect(container!.textContent).toContain("imagem digitalizada");
   });
 
-  it("abre o modal do Pix automaticamente quando ?retomada=1 está presente", async () => {
-    window.history.replaceState({}, "", "/servicos/analisar-curriculo?retomada=1");
-
-    const pendingSession: apiClient.FunnelSessionDto = {
-      funnelId: "fnl_magic_pix",
+  it("restores Pix screen automatically on mobile reload when ?pedido= matches active session", async () => {
+    window.history.replaceState({}, "", "/servicos/analisar-curriculo?pedido=fnl_mobile_rec");
+    vi.spyOn(apiClient, "getFunnelSession").mockResolvedValueOnce({
+      funnelId: "fnl_mobile_rec",
       status: "aguardando_pix",
-      nome: "Renata",
-      area: "Administrativo",
-      cidade: "Brasil",
-      email: "renata@exemplo.com",
+      nome: null,
+      area: null,
+      cidade: null,
+      email: "mobile@exemplo.com",
       consentimento: { analysisAccepted: true, marketingOptIn: false },
-      resumeFilename: "Curriculo_Magico.pdf",
-      targetJob: { mode: "skip" },
+      resumeFilename: "cv.pdf",
+      targetJob: null,
       analysisStage: "idle",
       analysisError: null,
       analysisPreview: null,
       pixPayment: {
-        paymentId: "mp-magic-pix",
+        paymentId: "mp_mob_1",
         amountBrl: 9.9,
-        qrCode: "000201MAGICPIX",
-        qrCodeBase64: "iVBORw0KGgo=",
-        expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+        qrCode: "000201MOBILEPIX",
+        qrCodeBase64: "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        expiresAt: new Date(Date.now() + 15 * 60_000).toISOString(),
       },
       updatedAt: new Date().toISOString(),
-    };
-
-    vi.spyOn(apiClient, "getFunnelSession").mockResolvedValueOnce(pendingSession);
+    });
 
     await act(async () => {
       root!.render(<AnaliseHeroExperience />);
     });
 
-    expect(container!.textContent).toContain("000201MAGICPIX");
-    window.history.replaceState({}, "", "/");
+    expect(container!.textContent).toContain("Seu Pix está pronto");
+    expect(container!.querySelector("#btn-copy-pix")).not.toBeNull();
   });
 });
