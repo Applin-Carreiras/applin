@@ -1,62 +1,108 @@
 "use client";
 
-import Image from "next/image";
 import { useState, type ReactNode } from "react";
-import AnaliseHeroExperience from "./AnaliseHeroExperience";
+import AnaliseHeroExperience, {
+  type HeroFlowStage,
+} from "./AnaliseHeroExperience";
 
-export default function AnalisePageShell({
-  children,
-}: {
+interface AnalisePageShellProps {
   children: ReactNode;
-}) {
-  const [isPostUpload, setIsPostUpload] = useState(false);
+}
+
+const PROGRESS_STEPS = [
+  { num: 1, label: "Currículo" },
+  { num: 2, label: "Resultado" },
+  { num: 3, label: "Pagamento" },
+  { num: 4, label: "Relatório" },
+] as const;
+
+function resolveProgressStep(stage: HeroFlowStage): number {
+  switch (stage) {
+    case "selecao":
+    case "leitura":
+      return 1;
+    case "previa":
+      return 2;
+    case "checkout":
+    case "pix":
+      return 3;
+    case "processamento":
+    case "resultado":
+      return 4;
+  }
+}
+
+/**
+ * Separa o estado pré-upload (landing editorial com Hero azul-marinho sólido + seções SSR)
+ * das etapas internas do funil V1 (fundo branco papel + barra compacta de progresso).
+ */
+export default function AnalisePageShell({ children }: AnalisePageShellProps) {
+  const [stage, setStage] = useState<HeroFlowStage>("selecao");
+  const isLanding = stage === "selecao";
+  const currentStep = resolveProgressStep(stage);
 
   return (
-    <div className="font-sans text-[#0A2540]">
-      <section className="bg-[#0A2540] px-5 py-10 text-white sm:px-8 lg:py-16">
-        <div
-          className={
-            isPostUpload
-              ? "mx-auto max-w-5xl"
-              : "mx-auto grid max-w-6xl items-center gap-6 md:grid-cols-2 lg:gap-12"
-          }
-        >
-          <div className="min-w-0">
-            {!isPostUpload && (
-              <>
-                <p className="flex items-center gap-3 text-sm text-white font-bold uppercase tracking-[0.12em]">
-                  <span aria-hidden className="h-1 w-8 bg-[#ef5751]" />
-                  Verificação gratuita
-                </p>
-                <h1 className="mt-5 text-[clamp(2.25rem,4.4vw,3.875rem)] leading-[1.02] font-bold tracking-tight text-white">
-                  Análise de <br />
-                  currículo online
-                </h1>
-                <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#e0ebf4] sm:text-xl">
-                  Confira se o texto do currículo está legível. A verificação é feita no seu navegador, sem cadastro. O relatório completo é opcional e custa{" "}
-                  <strong className="whitespace-nowrap text-white">
-                    R$ 9,90 no Pix.
-                  </strong>
-                </p>
-              </>
-            )}
-            <AnaliseHeroExperience
-              onStageChange={(stage) => setIsPostUpload(stage !== "idle")}
-            />
+    <div className="font-sans">
+      {/* Barra compacta de progresso nas etapas internas */}
+      {!isLanding && (
+        <div className="border-b border-[#DCE3EC] bg-[#F4F7FA] text-[#1E293B]">
+          <div className="mx-auto max-w-5xl px-4 py-2.5 sm:px-6">
+            <ol
+              aria-label="Progresso da análise"
+              className="flex flex-wrap items-center justify-between gap-y-1 text-[11px] font-medium sm:flex-nowrap sm:justify-start sm:gap-3 sm:text-sm"
+            >
+              {PROGRESS_STEPS.map((item, idx) => {
+                const done = item.num < currentStep;
+                const active = item.num === currentStep;
+                return (
+                  <li
+                    key={item.num}
+                    className="flex items-center gap-1 whitespace-nowrap sm:gap-1.5"
+                  >
+                    {idx > 0 && (
+                      <span
+                        aria-hidden="true"
+                        className="mr-0.5 text-slate-400 sm:mr-1.5"
+                      >
+                        →
+                      </span>
+                    )}
+                    <span
+                      className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
+                        done
+                          ? "bg-[#15803D] text-white"
+                          : active
+                            ? "bg-[#0A2540] text-white"
+                            : "border border-[#DCE3EC] bg-white text-[#526277]"
+                      }`}
+                    >
+                      {done ? "✓" : item.num}
+                    </span>
+                    <span
+                      className={
+                        done
+                          ? "text-[#15803D]"
+                          : active
+                            ? "font-bold text-[#0A2540]"
+                            : "text-[#526277]"
+                      }
+                    >
+                      {item.label}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
-          {!isPostUpload && (
-            <Image
-              src="/images/analise-curriculo.svg"
-              width={560}
-              height={504}
-              alt=""
-              loading="eager"
-              className="mx-auto w-64 sm:w-80 md:w-full"
-            />
-          )}
         </div>
-      </section>
-      {!isPostUpload && children}
+      )}
+
+      {/* Etapa 1 (Landing Hero Azul-Marinho Sólido) vs. Etapas Internas (Fundo Branco Papel) */}
+      <div className={isLanding ? "bg-[#0A2540] text-white" : "bg-white text-[#1E293B]"}>
+        <AnaliseHeroExperience onStageChange={setStage} />
+      </div>
+
+      {isLanding && children}
     </div>
   );
 }

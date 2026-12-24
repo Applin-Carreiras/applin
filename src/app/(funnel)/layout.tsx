@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import ToastNotification from "@/components/ui/ToastNotification";
 import { defaultMetadata } from "../AppRootLayout";
@@ -11,40 +12,47 @@ export const metadata: Metadata = {
 };
 
 /**
- * Layout dedicado do funil (/analise) com Visão de Túnel:
- * - Zero menu de navegação, zero barra de indicadores, zero widget flutuante.
- * - Cabeçalho dark minimalista integrado ao fundo azul da abertura.
+ * Layout dedicado do funil (/servicos/analisar-curriculo) com Visão de Túnel editorial:
+ * - Cabeçalho azul-marinho sólido (#0A2540) com Logo oficial da tríade Applin.
+ * - Fundo branco papel (#FFFFFF) para as etapas internas.
  * - Rodapé mínimo de conformidade (Privacidade, Termos e suporte).
  */
 export default function FunnelLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="[&:not(:has(#como-funciona))_header_a]:hidden flex min-h-screen flex-col bg-white text-[#0A2540]">
-      <header className="border-b border-white/15 px-5 sm:px-8 bg-[#0A2540]">
-        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between">
-          <Logo
-            variant="stacked"
-            theme="dark"
-            locale="pt"
-            className="h-9 w-auto sm:h-10"
-          />
+    <div className="flex min-h-screen flex-col bg-white text-[#1E293B]">
+      <header className="sticky top-0 z-40 border-b border-[#16385C] bg-[#0A2540] text-white">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
+          <Link
+            href="/"
+            aria-label="Ir para o início do Applin Carreiras"
+            className="inline-flex items-center"
+          >
+            <Logo
+              variant="stacked"
+              theme="dark"
+              locale="pt"
+              className="h-9 w-auto sm:h-10"
+            />
+          </Link>
+
           <a
             href="#como-funciona"
-            className="inline-flex min-h-12 items-center gap-2 font-semibold text-white hover:underline"
+            className="text-sm font-medium text-slate-200 transition-colors hover:text-white"
           >
-            Como funciona <span aria-hidden="true">↓</span>
+            Como funciona ↓
           </a>
         </div>
       </header>
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="w-full flex-1 overflow-x-hidden">
         {children}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-6 text-sm text-slate-600">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
-          <p className="font-medium text-slate-700">
+      <footer className="mt-auto border-t border-[#DCE3EC] bg-white py-6 text-xs text-[#526277]">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+          <p className="font-medium text-[#526277]">
             © {new Date().getFullYear()} Applin Carreiras · Diagnóstico de
             Currículo ATS
           </p>
@@ -53,7 +61,7 @@ export default function FunnelLayout({
               href="/privacidade#analise-curriculo"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#0A2540] underline hover:text-[#BA2221]"
+              className="font-semibold text-[#0A2540] underline underline-offset-2 hover:text-[#BA2221]"
             >
               Política de Privacidade
             </a>
@@ -61,13 +69,13 @@ export default function FunnelLayout({
               href="/termos#reembolso"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#0A2540] underline hover:text-[#BA2221]"
+              className="font-semibold text-[#0A2540] underline underline-offset-2 hover:text-[#BA2221]"
             >
               Termos de Uso
             </a>
             <a
               href="mailto:contato@applin.com.br"
-              className="font-semibold text-[#0A2540] underline hover:text-[#BA2221]"
+              className="font-semibold text-[#0A2540] underline underline-offset-2 hover:text-[#BA2221]"
             >
               contato@applin.com.br
             </a>

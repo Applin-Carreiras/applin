@@ -1,135 +1,55 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUp, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import AnalisePageShell from "@/components/funnel/AnalisePageShell";
-import AnaliseReportMockup from "@/components/funnel/AnaliseReportMockup";
+import { RESUME_ANALYSIS_OFFER } from "@/lib/funnel/catalog";
 import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 
-const CANONICAL_URL = "https://applin.com.br/servicos/analisar-curriculo";
-
-export const metadata: Metadata = {
-  title: {
-    absolute: "Análise de Currículo Online e ATS | Applin",
-  },
-  description:
-    "Avalie seu currículo online, descubra pontos fortes e oportunidades de melhoria e conheça a análise completa do Applin.",
-  alternates: {
-    canonical: CANONICAL_URL,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    url: CANONICAL_URL,
-    title: "Análise de Currículo Online e ATS | Applin",
-    description:
-      "Avalie seu currículo online, descubra pontos fortes e oportunidades de melhoria e conheça a análise completa do Applin.",
-    siteName: "Applin Carreiras",
-  },
-};
-
-const steps = [
-  [
-    "Escolha o currículo",
-    "Use um PDF ou Word (.docx) de até 5 MB. Você também pode copiar e colar o texto.",
-  ],
-  [
-    "Confira a leitura",
-    "Veja se o Applin identificou seu contato, sua formação e suas experiências. Se quiser, informe o cargo ou cole a descrição da vaga.",
-  ],
-  [
-    "Decida se quer o relatório",
-    "Por R$ 9,90 no Pix, veja seus pontos fortes, três ajustes prioritários e a comparação com a vaga informada.",
-  ],
-];
-
-const comparison = [
-  ["Leitura do texto e identificação das seções", "Sim", "Sim"],
-  ["Nota Applin de 0 a 100 e pontos fortes", "Não", "Sim"],
-  ["Três ajustes prioritários", "Não", "Sim"],
-  ["Comparação com a vaga informada", "Não", "Sim"],
-  ["Cópia do relatório por e-mail", "Não", "Sim"],
-];
-
-const questions = [
-  [
-    "O que é um sistema ATS?",
-    "É um sistema que empresas usam para organizar candidaturas. Alguns extraem o texto do currículo para preencher campos. Tabelas e imagens podem dificultar essa leitura. A verificação do Applin é uma referência e não prevê a decisão de uma empresa.",
-  ],
-  [
-    "Posso usar se estou procurando o primeiro emprego?",
-    "Sim. Inclua cursos, projetos ou trabalhos informais. Descreva o que você fez e quais ferramentas usou, mesmo que ainda não tenha trabalhado com carteira assinada.",
-  ],
-  [
-    "Preciso criar uma conta?",
-    "Não. A verificação gratuita funciona sem cadastro. Se optar pelo relatório completo, informe seu e-mail para receber o resultado e recuperar o acesso.",
-  ],
-  [
-    "O que acontece com meus dados?",
-    <>
-      A verificação gratuita acontece no navegador. Se você solicitar o
-      relatório completo e autorizar o envio, o arquivo fica em armazenamento
-      privado na AWS e o texto é enviado à DeepSeek para análise por
-      inteligência artificial. Consulte a{" "}
-      <Link
-        className="font-semibold underline"
-        href="/privacidade#analise-curriculo"
-      >
-        Política de Privacidade
-      </Link>
-      .
-    </>,
-  ],
-  [
-    "O pagamento é uma assinatura?",
-    "Não. O relatório custa R$ 9,90 em um único pagamento via Pix pelo Mercado Pago, sem renovação automática.",
-  ],
-  [
-    "Como peço reembolso?",
-    <>
-      Você tem sete dias para solicitar o reembolso integral. Veja como fazer o
-      pedido nos{" "}
-      <Link className="font-semibold underline" href="/termos#reembolso">
-        Termos de Uso
-      </Link>
-      .
-    </>,
-  ],
-] as const;
-
-export default function AnalisePage() {
+export function generateMetadata(): Metadata {
   const enabled = isFunnelEnabled();
+  return {
+    title: {
+      absolute: `${RESUME_ANALYSIS_OFFER.serviceName} | Applin`,
+    },
+    description: RESUME_ANALYSIS_OFFER.serviceDescription,
+    alternates: {
+      canonical: RESUME_ANALYSIS_OFFER.canonicalUrl,
+    },
+    robots: enabled
+      ? { index: true, follow: true }
+      : { index: false, follow: false },
+    openGraph: {
+      type: "website",
+      locale: "pt_BR",
+      url: RESUME_ANALYSIS_OFFER.canonicalUrl,
+      title: `${RESUME_ANALYSIS_OFFER.serviceName} | Applin`,
+      description: RESUME_ANALYSIS_OFFER.serviceDescription,
+      siteName: "Applin Carreiras",
+    },
+  };
+}
 
-  if (!enabled) {
-    return (
-      <div className="bg-slate-50 px-4 py-16 sm:px-6">
-        <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-          <h1 className="font-sans text-2xl font-extrabold text-[#0A2540]">
-            Análise temporariamente indisponível
-          </h1>
-          <p className="mt-2 text-sm text-slate-600">
-            Enquanto finalizamos os ajustes da nova análise, você pode usar
-            nosso Gerador de Currículo ATS 100% gratuito no navegador.
-          </p>
-          <Link
-            href="/ferramentas"
-            className="mt-5 inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#0A2540] px-6 text-sm font-bold text-white hover:bg-[#13385E]"
-          >
-            Acessar Ferramentas Gratuitas
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  const serviceJsonLd = {
+export function buildAnaliseServiceJsonLd() {
+  return {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "@id": `${RESUME_ANALYSIS_OFFER.canonicalUrl}#webpage`,
+        url: RESUME_ANALYSIS_OFFER.canonicalUrl,
+        name: `${RESUME_ANALYSIS_OFFER.serviceName} | Applin`,
+        description: RESUME_ANALYSIS_OFFER.serviceDescription,
+        inLanguage: "pt-BR",
+        isPartOf: {
+          "@id": "https://applin.com.br/#website",
+        },
+        mainEntity: {
+          "@id": RESUME_ANALYSIS_OFFER.serviceId,
+        },
+      },
+      {
         "@type": "BreadcrumbList",
+        "@id": `${RESUME_ANALYSIS_OFFER.canonicalUrl}#breadcrumb`,
         itemListElement: [
           {
             "@type": "ListItem",
@@ -141,18 +61,22 @@ export default function AnalisePage() {
             "@type": "ListItem",
             position: 2,
             name: "Análise de currículo",
-            item: CANONICAL_URL,
+            item: RESUME_ANALYSIS_OFFER.canonicalUrl,
           },
         ],
       },
       {
         "@type": "Service",
-        name: "Análise de Currículo Online e ATS",
-        description:
-          "Verificação técnica de leitura do currículo no navegador e diagnóstico completo com nota Applin, 3 ajustes prioritários e comparação com a vaga.",
-        url: CANONICAL_URL,
+        "@id": RESUME_ANALYSIS_OFFER.serviceId,
+        name: RESUME_ANALYSIS_OFFER.serviceName,
+        serviceType: "Análise e revisão estrutural de currículo para triagem ATS",
+        description: RESUME_ANALYSIS_OFFER.serviceDescription,
+        url: RESUME_ANALYSIS_OFFER.canonicalUrl,
         provider: {
-          "@id": "https://applin.com.br/#organization",
+          "@type": "Organization",
+          "@id": RESUME_ANALYSIS_OFFER.organizationId,
+          name: "Applin Carreiras",
+          url: "https://applin.com.br/",
         },
         areaServed: {
           "@type": "Country",
@@ -160,14 +84,77 @@ export default function AnalisePage() {
         },
         offers: {
           "@type": "Offer",
-          price: "9.90",
-          priceCurrency: "BRL",
+          "@id": `${RESUME_ANALYSIS_OFFER.canonicalUrl}#offer-${RESUME_ANALYSIS_OFFER.productId}`,
+          sku: RESUME_ANALYSIS_OFFER.productId,
+          price: RESUME_ANALYSIS_OFFER.priceSchema,
+          priceCurrency: RESUME_ANALYSIS_OFFER.currency,
           availability: "https://schema.org/InStock",
-          url: CANONICAL_URL,
+          url: RESUME_ANALYSIS_OFFER.canonicalUrl,
         },
       },
     ],
   };
+}
+
+const COMPARISON_ROWS = [
+  {
+    feature: "Leitura do texto e identificação das seções no navegador",
+    free: "Sim",
+    paid: "Sim",
+  },
+  {
+    feature: "1 descoberta prática gratuita sobre o arquivo",
+    free: "Sim",
+    paid: "Sim",
+  },
+  {
+    feature: "Até 3 ajustes prioritários com sugestão pronta para copiar",
+    free: "Não",
+    paid: "Sim",
+  },
+  {
+    feature: "Dois pontos fortes identificados no seu currículo",
+    free: "Não",
+    paid: "Sim",
+  },
+  {
+    feature: "Comparação com o cargo ou descrição da vaga (opcional)",
+    free: "Não",
+    paid: "Sim",
+  },
+  {
+    feature: "Nota Applin de 0 a 100 e cópia do relatório por e-mail",
+    free: "Não",
+    paid: "Sim",
+  },
+] as const;
+
+export default function AnalisePage() {
+  const enabled = isFunnelEnabled();
+
+  if (!enabled) {
+    return (
+      <div className="bg-[#F4F7FA] px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-xl rounded-xl border border-[#DCE3EC] bg-white p-8 text-center">
+          <h1 className="font-serif text-2xl font-bold text-[#0A2540]">
+            Análise temporariamente indisponível
+          </h1>
+          <p className="mt-2 text-sm text-[#526277]">
+            Enquanto finalizamos os ajustes da análise de currículo, você pode
+            usar nosso Gerador de Currículo ATS 100% gratuito no navegador.
+          </p>
+          <Link
+            href="/ferramentas"
+            className="mt-5 inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#0A2540] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#16385C]"
+          >
+            Acessar Ferramentas Gratuitas
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const serviceJsonLd = buildAnaliseServiceJsonLd();
 
   return (
     <>
@@ -176,123 +163,330 @@ export default function AnalisePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
       <AnalisePageShell>
+        {/* Seção 1: Como funciona (3 passos) */}
         <section
           id="como-funciona"
-          aria-labelledby="etapas"
-          className="px-5 py-14 sm:px-8 lg:py-20"
+          aria-labelledby="como-funciona-titulo"
+          className="border-b border-[#DCE3EC] bg-white py-14 sm:py-16"
         >
-          <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <h2
-              id="etapas"
-              className="text-3xl font-bold text-[#0A2540] sm:text-4xl"
+              id="como-funciona-titulo"
+              className="mb-10 font-serif text-2xl font-bold text-[#0A2540] sm:text-3xl"
             >
               Como funciona a análise
             </h2>
-            <ol className="mt-8 grid gap-7 md:grid-cols-3 md:gap-10">
-              {steps.map(([title, body], index) => (
-                <li key={title} className="border-t border-[#a7b7c5] pt-5">
-                  <h3 className="flex items-baseline gap-3 font-sans text-xl font-bold text-[#0A2540]">
-                    <span
-                      aria-hidden
-                      className="font-heading text-2xl text-[#BA2221]"
-                    >
-                      0{index + 1}
-                    </span>
-                    {title}
-                  </h3>
-                  <p className="mt-2 leading-relaxed sm:text-lg">{body}</p>
-                </li>
-              ))}
-            </ol>
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+              <div>
+                <p className="mb-1 font-serif text-lg font-bold text-[#BA2221]">
+                  01{" "}
+                  <span className="ml-1 font-sans text-base font-semibold text-[#0A2540] sm:text-lg">
+                    Escolha o currículo
+                  </span>
+                </p>
+                <p className="text-sm leading-relaxed text-[#526277] sm:text-base">
+                  Use um PDF ou Word (.docx) de até 5 MB. Você também pode
+                  copiar e colar o texto diretamente.
+                </p>
+              </div>
+              <div>
+                <p className="mb-1 font-serif text-lg font-bold text-[#BA2221]">
+                  02{" "}
+                  <span className="ml-1 font-sans text-base font-semibold text-[#0A2540] sm:text-lg">
+                    Confira a leitura gratuita
+                  </span>
+                </p>
+                <p className="text-sm leading-relaxed text-[#526277] sm:text-base">
+                  Veja imediatamente uma descoberta real no seu navegador e, se
+                  quiser, informe o cargo ou a vaga desejada.
+                </p>
+              </div>
+              <div>
+                <p className="mb-1 font-serif text-lg font-bold text-[#BA2221]">
+                  03{" "}
+                  <span className="ml-1 font-sans text-base font-semibold text-[#0A2540] sm:text-lg">
+                    Decida se quer o relatório
+                  </span>
+                </p>
+                <p className="text-sm leading-relaxed text-[#526277] sm:text-base">
+                  Por {RESUME_ANALYSIS_OFFER.priceFormatted} no Pix, receba até
+                  3 ajustes prioritários com sugestão pronta, 2 pontos fortes,
+                  nota Applin e comparação com a vaga.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
-        <AnaliseReportMockup />
-
+        {/* Seção 2: Exemplo Antes e Depois */}
         <section
-          aria-labelledby="comparativo"
-          className="px-5 pt-14 sm:px-8 lg:pt-20"
+          aria-labelledby="exemplo-revisao-titulo"
+          className="border-b border-[#DCE3EC] bg-[#F4F7FA] py-14 sm:py-16"
         >
-          <div className="mx-auto grid max-w-6xl gap-8 border-b border-slate-300 pb-14 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:pb-20">
-            <div>
+          <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[#BA2221]">
+                Exemplo de revisão
+              </p>
               <h2
-                id="comparativo"
-                className="text-3xl font-bold text-[#0A2540] sm:text-4xl"
+                id="exemplo-revisao-titulo"
+                className="mb-3 font-serif text-2xl font-bold leading-tight text-[#0A2540] sm:text-3xl"
+              >
+                Como descrever melhor uma experiência?
+              </h2>
+              <p className="text-sm leading-relaxed text-[#526277] sm:text-base">
+                Imagine uma vaga que pede organização e contato com clientes. Se
+                você usava o Excel, conte em qual tarefa e com que frequência —
+                sempre com base no que você realmente fez.
+              </p>
+            </div>
+            <div className="rounded-lg border border-[#DCE3EC] bg-white p-6 sm:p-7 md:col-span-7">
+              <p className="mb-4 border-b border-[#DCE3EC] pb-3 text-xs font-bold uppercase tracking-wider text-[#0A2540]">
+                Experiência profissional
+              </p>
+              <div className="mb-5">
+                <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#526277]">
+                  Antes
+                </span>
+                <p className="text-base italic text-[#526277]">
+                  “Responsável pelo atendimento ao cliente.”
+                </p>
+              </div>
+              <div>
+                <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#BA2221]">
+                  Depois
+                </span>
+                <p className="font-serif text-lg leading-snug text-[#0A2540]">
+                  “Atendia clientes por telefone e{" "}
+                  <span className="underline decoration-[#BA2221] decoration-2 underline-offset-4">
+                    registrava os pedidos no Excel
+                  </span>{" "}
+                  todos os dias.”
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Seção 3: Comparativo Grátis vs. Completo */}
+        <section
+          aria-labelledby="comparativo-planos-titulo"
+          className="border-b border-[#DCE3EC] bg-white py-14 sm:py-16"
+        >
+          <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-10 px-4 sm:px-6 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <h2
+                id="comparativo-planos-titulo"
+                className="mb-3 font-serif text-2xl font-bold text-[#0A2540] sm:text-3xl"
               >
                 O que está incluído?
               </h2>
-              <p className="mt-4 max-w-prose leading-relaxed sm:text-lg">
-                A verificação é gratuita. O relatório completo custa{" "}
-                <strong>R$ 9,90</strong>, em um único pagamento via Pix, com
-                sete dias para pedir reembolso.
+              <p className="text-sm leading-relaxed text-[#526277] sm:text-base">
+                A verificação inicial é gratuita e acontece no seu navegador. O
+                relatório completo custa{" "}
+                <strong className="text-[#0A2540]">
+                  {RESUME_ANALYSIS_OFFER.priceFormatted}
+                </strong>
+                , em pagamento único via Pix, com{" "}
+                {RESUME_ANALYSIS_OFFER.refundWindowDays} dias para pedir
+                reembolso.
               </p>
             </div>
-            <table
-              aria-labelledby="comparativo"
-              className="w-full table-fixed text-center text-base sm:text-lg"
-            >
-              <thead>
-                <tr className="border-b-2 border-[#0A2540]">
-                  <th scope="col" className="w-[46%] py-3 text-left sm:w-1/2">
-                    Recurso
-                  </th>
-                  <th scope="col">Grátis</th>
-                  <th scope="col" className="bg-[#0A2540] py-3 text-white">
-                    Relatório
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {comparison.map(([feature, free, paid]) => (
-                  <tr key={feature}>
-                    <th scope="row" className="py-3 pr-2 text-left font-normal">
-                      {feature}
+            <div className="overflow-x-auto md:col-span-7">
+              <table className="w-full border-collapse text-left text-sm sm:text-base">
+                <thead>
+                  <tr className="border-b-2 border-[#0A2540]">
+                    <th className="py-3 pr-4 font-semibold text-[#0A2540]">
+                      Recurso
                     </th>
-                    <td>{free}</td>
-                    <td className="bg-[#edf3f7] font-semibold">{paid}</td>
+                    <th className="px-4 py-3 text-center font-semibold text-[#526277]">
+                      Grátis
+                    </th>
+                    <th className="rounded-t-md bg-[#0A2540] px-4 py-3 text-center font-semibold text-white">
+                      Relatório
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-[#DCE3EC]">
+                  {COMPARISON_ROWS.map((row) => (
+                    <tr key={row.feature}>
+                      <td className="py-3.5 pr-4 text-[#1E293B]">
+                        {row.feature}
+                      </td>
+                      <td className="px-4 py-3.5 text-center text-[#526277]">
+                        {row.free}
+                      </td>
+                      <td className="bg-[#F4F7FA] px-4 py-3.5 text-center font-semibold text-[#0A2540]">
+                        {row.paid}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
-        <section aria-labelledby="faq" className="px-5 py-14 sm:px-8 lg:py-20">
-          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
+        {/* Seção 4: Metodologia objetiva de análise (E-E-A-T / GEO) */}
+        <section
+          aria-labelledby="metodologia-analise-titulo"
+          className="border-b border-[#DCE3EC] bg-[#F4F7FA] py-14 sm:py-16"
+        >
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[#BA2221]">
+              Transparência e metodologia
+            </p>
             <h2
-              id="faq"
-              className="text-3xl font-bold text-[#0A2540] sm:text-4xl"
+              id="metodologia-analise-titulo"
+              className="mb-6 font-serif text-2xl font-bold text-[#0A2540] sm:text-3xl"
+            >
+              Como avaliamos o seu currículo
+            </h2>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              <div className="rounded-lg border border-[#DCE3EC] bg-white p-5">
+                <h3 className="mb-2 text-base font-bold text-[#0A2540]">
+                  1. Leitura técnica local (grátis)
+                </h3>
+                <p className="text-sm leading-relaxed text-[#526277]">
+                  Ao escolher o arquivo, a extração do texto acontece no próprio
+                  navegador para conferir se o documento é legível por sistemas
+                  de triagem (ATS), contar palavras e identificar blocos como
+                  contato, experiência e formação.
+                </p>
+              </div>
+              <div className="rounded-lg border border-[#DCE3EC] bg-white p-5">
+                <h3 className="mb-2 text-base font-bold text-[#0A2540]">
+                  2. Revisão fundamentada no texto real
+                </h3>
+                <p className="text-sm leading-relaxed text-[#526277]">
+                  No relatório completo, nossa análise revisa exclusivamente o
+                  conteúdo do currículo enviado (e a vaga, se informada),
+                  diferenciando reescritas, orientações estruturais e dados não
+                  identificados — sem inventar empresas, datas ou resultados.
+                </p>
+              </div>
+              <div className="rounded-lg border border-[#DCE3EC] bg-white p-5">
+                <h3 className="mb-2 text-base font-bold text-[#0A2540]">
+                  3. Privacidade e sem promessas irreais
+                </h3>
+                <p className="text-sm leading-relaxed text-[#526277]">
+                  Nenhum currículo é enviado ao servidor antes da sua
+                  autorização explícita no checkout. Não prometemos entrevistas
+                  ou contratação: entregamos orientações práticas para deixar
+                  sua trajetória mais clara para quem contrata.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Seção 5: FAQ nativo (<details>/<summary>) */}
+        <section
+          aria-labelledby="faq-analise-titulo"
+          className="bg-white py-14 sm:py-16"
+        >
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
+            <h2
+              id="faq-analise-titulo"
+              className="mb-8 font-serif text-2xl font-bold text-[#0A2540] sm:text-3xl"
             >
               Dúvidas frequentes
             </h2>
-            <div className="divide-y divide-slate-300">
-              {questions.map(([question, answer]) => (
-                <details key={question} className="group">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-bold hover:underline">
-                    {question}
-                    <ChevronDown
-                      aria-hidden
-                      className="size-5 shrink-0 group-open:rotate-180"
-                    />
-                  </summary>
-                  <p className="pb-5 leading-relaxed sm:text-lg">{answer}</p>
-                </details>
-              ))}
+
+            <div className="divide-y divide-[#DCE3EC] rounded-xl border border-[#DCE3EC] bg-[#F4F7FA]/60 px-6">
+              <details className="group py-5" open>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-[#0A2540]">
+                  <span>
+                    1. Funciona para currículo simples, primeiro emprego ou
+                    trabalho autônomo?
+                  </span>
+                  <ChevronDown className="h-5 w-5 shrink-0 text-[#526277] transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#526277]">
+                  Sim. A análise avalia clareza, estrutura e adequação ao cargo
+                  independentemente do seu histórico. Experiências autônomas ou
+                  informais são tratadas como experiências profissionais
+                  legítimas, sem inventar registros formais.
+                </p>
+              </details>
+
+              <details className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-[#0A2540]">
+                  <span>
+                    2. Os {RESUME_ANALYSIS_OFFER.priceFormatted} são uma
+                    assinatura mensal?
+                  </span>
+                  <ChevronDown className="h-5 w-5 shrink-0 text-[#526277] transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#526277]">
+                  Não. É um <strong>pagamento único via Pix</strong> (processado
+                  pelo Mercado Pago), sem renovação automática nem cobrança
+                  recorrente.
+                </p>
+              </details>
+
+              <details className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-[#0A2540]">
+                  <span>3. Preciso criar conta antes de testar?</span>
+                  <ChevronDown className="h-5 w-5 shrink-0 text-[#526277] transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#526277]">
+                  Não. Você faz a primeira verificação gratuitamente no
+                  navegador sem criar conta e só informa seu e-mail se decidir
+                  gerar o Pix para o relatório completo.
+                </p>
+              </details>
+
+              <details className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-[#0A2540]">
+                  <span>4. Meus dados ficam seguros?</span>
+                  <ChevronDown className="h-5 w-5 shrink-0 text-[#526277] transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#526277]">
+                  Sim. A leitura inicial ocorre apenas no seu navegador. Somente
+                  após sua autorização expressa no checkout o arquivo é enviado
+                  para servidor privado AWS e analisado para gerar o relatório,
+                  conforme nossa{" "}
+                  <Link
+                    href="/privacidade#analise-curriculo"
+                    className="font-semibold text-[#0A2540] underline"
+                  >
+                    Política de Privacidade
+                  </Link>
+                  .
+                </p>
+              </details>
+
+              <details className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-[#0A2540]">
+                  <span>5. E se eu não gostar do relatório completo?</span>
+                  <ChevronDown className="h-5 w-5 shrink-0 text-[#526277] transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#526277]">
+                  Você tem{" "}
+                  <strong>
+                    {RESUME_ANALYSIS_OFFER.refundWindowDays} dias para solicitar
+                    reembolso
+                  </strong>{" "}
+                  integral de {RESUME_ANALYSIS_OFFER.priceFormatted}, entrando
+                  em contato pelo e-mail contato@applin.com.br.
+                </p>
+              </details>
             </div>
           </div>
         </section>
 
-        <section className="bg-[#0A2540] px-5 py-12 sm:px-8">
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <h2 className="text-3xl font-bold text-white sm:text-4xl">
+        {/* Seção 6: Chamada Final */}
+        <section className="bg-[#0A2540] py-12 text-white">
+          <div className="mx-auto flex max-w-5xl flex-col justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
+            <h2 className="font-serif text-2xl font-bold text-white sm:text-3xl">
               Seu currículo está legível?
             </h2>
             <a
               href="#upload-box"
-              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-lg bg-white px-5 py-3 text-lg font-bold hover:bg-[#e0ebf4] sm:px-8"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-white px-6 py-3 font-semibold text-[#0A2540] transition-colors hover:bg-slate-100"
             >
-              Verificar meu currículo grátis{" "}
-              <ArrowUp className="size-5 shrink-0" aria-hidden />
+              Verificar meu currículo grátis ↑
             </a>
           </div>
         </section>

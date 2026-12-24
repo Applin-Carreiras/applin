@@ -1,14 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  ArrowRight,
-  CheckCircle2,
-  FileText,
-  Loader2,
-  RefreshCw,
-  Upload,
-} from "lucide-react";
+import { Loader2, RefreshCw } from "lucide-react";
 import { extractTextFromUpload } from "@/lib/editorial/curriculo-ats/parser";
 import {
   buildLocalTechnicalPreview,
@@ -32,85 +25,126 @@ import {
   type FunnelSessionDto,
   type TargetJobInput,
 } from "@/lib/funnel/apiClient";
+import { RESUME_ANALYSIS_OFFER } from "@/lib/funnel/catalog";
 import { bucketizeAtsScore, trackFunnelEvent } from "@/lib/funnel/telemetry";
 import {
-  formatFirstName,
   isPixExpired,
   readUtmsFromWindow,
   STAGE_LABELS,
 } from "./funnelChatHelpers";
 import { FunnelDiagnosticResultCard } from "./FunnelCheckoutAndResult";
 import AnalisePreviewPanel from "./AnalisePreviewPanel";
-import AnaliseCheckoutModal from "./AnaliseCheckoutModal";
+import AnaliseInlineCheckout from "./AnaliseInlineCheckout";
+import AnaliseLandingHero from "./AnaliseLandingHero";
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
+const PIX_STORAGE_KEY = "applin:funnel:active_pix";
 
-const LOADING_STEPS = [
-  {
-    title: "Lendo a estrutura do arquivo...",
-    detail: "verificando colunas, tabelas e cabeçalhos para sistemas de triagem",
-  },
-  {
-    title: "Extraindo suas experiências e datas...",
-    detail: "simulando a leitura automática dos robôs de triagem",
-  },
-  {
-    title: "Avaliando palavras-chave e clareza de impacto...",
-    detail: "comparando com o que recrutadores procuram",
-  },
-  {
-    title: "Calculando sua pontuação ATS e preparando seu diagnóstico...",
-    detail: "organizando seus pilares e ajustes prioritários",
-  },
-] as const;
+export type HeroFlowStage =
+  | "selecao"
+  | "leitura"
+  | "previa"
+  | "checkout"
+  | "pix"
+  | "processamento"
+  | "resultado";
 
-type HeroFlowStage =
-  | "idle"
-  | "loading"
-  | "context"
-  | "preview"
-  | "processing"
-  | "result";
+type InputSource = "pdf" | "docx" | "pasted_text" | "scanned_fallback";
 
 interface StagedResume {
   file: File;
   extension: "pdf" | "docx";
   extractedText: string;
+  inputSource: InputSource;
 }
 
 export interface AnaliseHeroExperienceProps {
   onStageChange?: (stage: HeroFlowStage) => void;
 }
 
+function saveActivePixMarker(funnelId: string, pixGeneratedAtMs: number) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      PIX_STORAGE_KEY,
+      JSON.stringify({ funnelId, pixGeneratedAtMs })
+    );
+  } catch {
+    // ignora storage indisponível
+  }
+  try {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("pedido") !== funnelId) {
+      url.searchParams.set("pedido", funnelId);
+      window.history.replaceState({}, "", url.toString());
+    }
+  } catch {
+    // ignora ambientes sem history API completa
+  }
+}
+
+function clearActivePixMarker() {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(PIX_STORAGE_KEY);
+  } catch {
+    // ignora
+  }
+  try {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("pedido")) {
+      url.searchParams.delete("pedido");
+      window.history.replaceState({}, "", url.toString());
+    }
+  } catch {
+    // ignora
+  }
+}
+
+function readActivePixMarker(): {
+  funnelId?: string;
+  pixGeneratedAtMs?: number;
+} | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(PIX_STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as { funnelId?: string; pixGeneratedAtMs?: number };
+  } catch {
+    return null;
+  }
+}
+
 export default function AnaliseHeroExperience({
   onStageChange,
 }: AnaliseHeroExperienceProps = {}) {
-  const [stage, setStage] = useState<HeroFlowStage>("idle");
+  const [stage, setStage] = useState<HeroFlowStage>("selecao");
   const [session, setSession] = useState<FunnelSessionDto | null>(null);
   const [pendingResumeSession, setPendingResumeSession] =
     useState<FunnelSessionDto | null>(null);
   const [staged, setStaged] = useState<StagedResume | null>(null);
   const [preview, setPreview] = useState<LocalTechnicalPreview | null>(null);
+  const [readingFilename, setReadingFilename] = useState("");
 
-  // Dropzone & Paste states
-  const [isDragging, setIsDragging] = useState(false);
+  // Seleção & Colar texto
   const [showPasteMode, setShowPasteMode] = useState(false);
   const [pastedText, setPastedText] = useState("");
-  const [loadingStepIdx, setLoadingStepIdx] = useState(0);
+  const [cameFromScannedPdf, setCameFromScannedPdf] = useState(false);
 
-  // Contexto opcional (Etapa 2)
-  const [firstName, setFirstName] = useState("");
-  const [targetJobRaw, setTargetJobRaw] = useState("");
+  // Vaga opcional (recolhida na Etapa 2)
   const [targetJob, setTargetJob] = useState<TargetJobInput>({ mode: "skip" });
 
-  // Modal de Checkout Pix (Etapa 4)
-  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  // Checkout integrado (Etapa 3)
   const [email, setEmail] = useState("");
   const [analysisConsent, setAnalysisConsent] = useState(false);
-  const [marketingOptIn, setMarketingOptIn] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | undefined>(
+    undefined
+  );
   const [isSubmittingCheckout, setIsSubmittingCheckout] = useState(false);
   const [copiedPix, setCopiedPix] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  // Recuperação por e-mail (Tela 1)
   const [recoveryOpen, setRecoveryOpen] = useState(false);
   const [recoveryEmail, setRecoveryEmail] = useState("");
   const [recoveryStatus, setRecoveryStatus] = useState<string | null>(null);
@@ -119,55 +153,122 @@ export default function AnaliseHeroExperience({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const trackedPaidRef = useRef(false);
   const trackedDeliveredRef = useRef(false);
+  const pixGeneratedAtRef = useRef<number | null>(null);
 
   useEffect(() => {
     onStageChange?.(stage);
   }, [stage, onStageChange]);
 
-  // Hidrata sessão existente (ex.: retorno via Link Mágico ?retomada=1 ou cookie ativo)
+  const syncPaidTransition = useCallback((updated: FunnelSessionDto) => {
+    setSession(updated);
+    const isPaid = Boolean(
+      updated.isCustomer ||
+        updated.status === "pago" ||
+        updated.status === "entregue"
+    );
+    if (!isPaid) return false;
+
+    clearActivePixMarker();
+
+    if (!trackedPaidRef.current) {
+      trackedPaidRef.current = true;
+      const storedMarker = readActivePixMarker();
+      const startedAt =
+        pixGeneratedAtRef.current ?? storedMarker?.pixGeneratedAtMs ?? null;
+      const secondsToPayment =
+        startedAt && Date.now() >= startedAt
+          ? Math.round((Date.now() - startedAt) / 1000)
+          : undefined;
+      trackFunnelEvent("funil_pago", {
+        funnel_step: "pago",
+        amount_brl: RESUME_ANALYSIS_OFFER.priceBrl,
+        payment_method: "pix",
+        ...(secondsToPayment !== undefined
+          ? { seconds_to_payment: secondsToPayment }
+          : {}),
+      });
+    }
+
+    if (updated.analysisPreview) {
+      if (!trackedDeliveredRef.current) {
+        trackedDeliveredRef.current = true;
+        trackFunnelEvent("funil_entregue", {
+          funnel_step: "entregue",
+          ats_score_bucket: bucketizeAtsScore(updated.analysisPreview.score),
+        });
+      }
+      setStage("resultado");
+    } else {
+      setStage("processamento");
+    }
+    return true;
+  }, []);
+
+  // Hidrata sessão existente (retorno do app do banco via ?pedido= / localStorage ou link mágico ?retomada=1)
   useEffect(() => {
     let active = true;
-    const isResumed =
-      typeof window !== "undefined" &&
-      new URLSearchParams(window.location.search).get("retomada") === "1";
+    const params =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search)
+        : null;
+    const isResumed = params?.get("retomada") === "1";
+    const pedidoParam = params?.get("pedido")?.trim() || null;
+    const storedPix = readActivePixMarker();
+    if (storedPix?.pixGeneratedAtMs) {
+      pixGeneratedAtRef.current = storedPix.pixGeneratedAtMs;
+    }
 
     trackFunnelEvent("funil_visita", {
       funnel_step: "inicio",
-      is_resumed_session: isResumed,
+      is_resumed_session: isResumed || Boolean(pedidoParam),
     });
 
     getFunnelSession()
       .then((serverSession) => {
         if (!active || !serverSession) return;
         setSession(serverSession);
-        if (serverSession.nome) setFirstName(serverSession.nome);
         if (serverSession.email) setEmail(serverSession.email);
         if (serverSession.unreadNotificationsCount) {
           void markFunnelNotificationsRead();
         }
 
-        if (
-          serverSession.analysisPreview &&
-          (serverSession.status === "entregue" ||
-            serverSession.status === "analisado" ||
-            serverSession.isCustomer)
-        ) {
-          setStage("result");
-        } else if (serverSession.status === "pago") {
-          setStage("processing");
+        const isPaid = Boolean(
+          serverSession.isCustomer ||
+            serverSession.status === "pago" ||
+            serverSession.status === "entregue"
+        );
+
+        if (isPaid && serverSession.analysisPreview) {
+          clearActivePixMarker();
+          setStage("resultado");
+        } else if (isPaid) {
+          clearActivePixMarker();
+          setStage("processamento");
         } else if (
-          serverSession.status === "cv_recebido" ||
-          serverSession.status === "aguardando_pix"
+          serverSession.status === "aguardando_pix" ||
+          serverSession.status === "cv_recebido"
         ) {
-          if (isResumed) {
-            setCheckoutOpen(true);
+          const shouldAutoRestorePix =
+            isResumed ||
+            Boolean(pedidoParam && pedidoParam === serverSession.funnelId) ||
+            Boolean(
+              storedPix?.funnelId &&
+                storedPix.funnelId === serverSession.funnelId
+            );
+
+          if (shouldAutoRestorePix) {
+            if (serverSession.pixPayment) {
+              setStage("pix");
+            } else {
+              setStage("checkout");
+            }
           } else {
             setPendingResumeSession(serverSession);
           }
         }
       })
       .catch(() => {
-        // segue no modo idle
+        // segue no modo selecao
       });
 
     return () => {
@@ -175,73 +276,40 @@ export default function AnaliseHeroExperience({
     };
   }, []);
 
-  // Animação progressiva das 4 etapas de loading (Etapa 1)
+  // Polling automático na etapa Pix (a cada 3s) + checagem imediata ao voltar do app do banco (visibilitychange)
   useEffect(() => {
-    if (stage !== "loading") return;
-    const t1 = window.setTimeout(() => setLoadingStepIdx(1), 700);
-    const t2 = window.setTimeout(() => setLoadingStepIdx(2), 1400);
-    const t3 = window.setTimeout(() => setLoadingStepIdx(3), 2100);
-    const tDone = window.setTimeout(() => setStage("context"), 2800);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.clearTimeout(t3);
-      window.clearTimeout(tDone);
-    };
-  }, [stage]);
+    if (stage !== "pix" || !session?.pixPayment) return;
 
-  // Polling automático enquanto Modal Pix está aberto com Pix gerado (a cada 3s)
-  useEffect(() => {
-    if (!checkoutOpen || !session?.pixPayment) return;
-
-    const timer = window.setInterval(async () => {
+    const checkPayment = async () => {
       try {
         const updated = await getFunnelSession();
         if (!updated) return;
-        setSession(updated);
-
-        const isPaid = Boolean(
-          updated.isCustomer ||
-            updated.status === "pago" ||
-            updated.status === "analisado" ||
-            updated.status === "entregue"
-        );
-        if (isPaid) {
-          if (!trackedPaidRef.current) {
-            trackedPaidRef.current = true;
-            trackFunnelEvent("funil_pago", {
-              funnel_step: "pago",
-              amount_brl: 9.9,
-              payment_method: "pix",
-            });
-          }
-          setCheckoutOpen(false);
-          if (updated.analysisPreview) {
-            if (!trackedDeliveredRef.current) {
-              trackedDeliveredRef.current = true;
-              trackFunnelEvent("funil_entregue", {
-                funnel_step: "entregue",
-                ats_score_bucket: bucketizeAtsScore(
-                  updated.analysisPreview.score
-                ),
-              });
-            }
-            setStage("result");
-          } else {
-            setStage("processing");
-          }
-        }
+        syncPaidTransition(updated);
       } catch {
         // tenta no próximo ciclo
       }
+    };
+
+    const timer = window.setInterval(() => {
+      void checkPayment();
     }, 3000);
 
-    return () => window.clearInterval(timer);
-  }, [checkoutOpen, session?.pixPayment]);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        void checkPayment();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [stage, session?.pixPayment, syncPaidTransition]);
 
   // Polling durante processamento assíncrono na Cloudflare Queue pós-Pix (a cada 2.5s)
   useEffect(() => {
-    if (stage !== "processing") return;
+    if (stage !== "processamento") return;
     if (session?.analysisStage === "failed") return;
 
     const timer = window.setInterval(async () => {
@@ -249,11 +317,7 @@ export default function AnaliseHeroExperience({
         const updated = await getFunnelSession();
         if (!updated) return;
         setSession(updated);
-        if (
-          updated.status === "entregue" ||
-          updated.status === "analisado" ||
-          updated.analysisPreview
-        ) {
+        if (updated.status === "entregue" || updated.analysisPreview) {
           if (updated.analysisPreview && !trackedDeliveredRef.current) {
             trackedDeliveredRef.current = true;
             trackFunnelEvent("funil_entregue", {
@@ -263,7 +327,7 @@ export default function AnaliseHeroExperience({
               ),
             });
           }
-          setStage("result");
+          setStage("resultado");
         }
       } catch {
         // tenta no próximo ciclo
@@ -273,62 +337,77 @@ export default function AnaliseHeroExperience({
     return () => window.clearInterval(timer);
   }, [stage, session?.analysisStage]);
 
-  const processFile = useCallback(async (file: File) => {
-    setErrorMsg(null);
-    if (pendingResumeSession) {
-      setPendingResumeSession(null);
-      setSession(null);
-      void resetFunnelSession();
-    }
-    const lower = file.name.toLowerCase();
-    const extension: "pdf" | "docx" | null = lower.endsWith(".pdf")
-      ? "pdf"
-      : lower.endsWith(".docx")
-        ? "docx"
-        : null;
-
-    if (!extension) {
-      setErrorMsg("Envie apenas arquivos em PDF (.pdf) ou Word (.docx).");
-      return;
-    }
-    if (file.size > MAX_UPLOAD_BYTES) {
-      setErrorMsg("O arquivo excede o limite de 5 MB.");
-      return;
-    }
-
-    try {
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      const extractedText = await extractTextFromUpload(file.name, bytes);
-      setStaged({ file, extension, extractedText });
-      trackFunnelEvent("funil_previa_local", {
-        funnel_step: "upload",
-        file_extension: extension,
-      });
-      setLoadingStepIdx(0);
-      setStage("loading");
-    } catch (err) {
-      const message =
-        err instanceof Error
-          ? err.message
-          : "Não conseguimos ler esse arquivo. Tente outro PDF ou DOCX.";
-      if (message.toLowerCase().includes("escaneada")) {
-        void recordScannedPdfEvent();
+  const processFile = useCallback(
+    async (file: File) => {
+      setErrorMsg(null);
+      if (pendingResumeSession) {
+        setPendingResumeSession(null);
+        setSession(null);
+        clearActivePixMarker();
+        void resetFunnelSession();
       }
-      setErrorMsg(message);
-    }
-  }, [pendingResumeSession]);
+      const lower = file.name.toLowerCase();
+      const extension: "pdf" | "docx" | null = lower.endsWith(".pdf")
+        ? "pdf"
+        : lower.endsWith(".docx")
+          ? "docx"
+          : null;
+
+      if (!extension) {
+        setErrorMsg("Envie apenas arquivos em PDF (.pdf) ou Word (.docx).");
+        return;
+      }
+      if (file.size > MAX_UPLOAD_BYTES) {
+        setErrorMsg("O arquivo excede o limite de 5 MB.");
+        return;
+      }
+
+      setReadingFilename(file.name);
+      setStage("leitura");
+
+      try {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        const extractedText = await extractTextFromUpload(file.name, bytes);
+        const inputSource: InputSource = extension;
+        setStaged({ file, extension, extractedText, inputSource });
+        setTargetJob({ mode: "skip" });
+        const localResult = buildLocalTechnicalPreview(
+          extractedText,
+          file.name
+        );
+        setPreview(localResult);
+        trackFunnelEvent("funil_previa_local", {
+          funnel_step: "previa",
+          file_extension: extension,
+          input_source: inputSource,
+        });
+        setStage("previa");
+      } catch (err) {
+        const message =
+          err instanceof Error
+            ? err.message
+            : "Não conseguimos ler esse arquivo. Tente outro PDF ou cole o texto abaixo.";
+        const isScanned = message.toLowerCase().includes("escanead");
+        if (isScanned) {
+          void recordScannedPdfEvent();
+          setCameFromScannedPdf(true);
+          setShowPasteMode(true);
+        }
+        setErrorMsg(
+          isScanned
+            ? "Esse PDF parece ser uma imagem digitalizada (escaneada). Você pode copiar e colar o texto do seu currículo abaixo para fazer a verificação gratuita."
+            : message
+        );
+        setStage("selecao");
+      }
+    },
+    [pendingResumeSession]
+  );
 
   const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) void processFile(file);
     if (fileInputRef.current) fileInputRef.current.value = "";
-  };
-
-  const handleDrop = (e: React.DragEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    setIsDragging(false);
-    const file = e.dataTransfer.files?.[0];
-    if (file) void processFile(file);
   };
 
   const handlePasteSubmit = async (e: React.FormEvent) => {
@@ -344,47 +423,60 @@ export default function AnaliseHeroExperience({
     if (pendingResumeSession) {
       setPendingResumeSession(null);
       setSession(null);
+      clearActivePixMarker();
       void resetFunnelSession();
     }
+
+    setReadingFilename("texto_colado.docx");
+    setStage("leitura");
+
     try {
       const docxFile = await createDocxFileFromPastedText(cleaned);
+      const inputSource: InputSource = cameFromScannedPdf
+        ? "scanned_fallback"
+        : "pasted_text";
       setStaged({
         file: docxFile,
         extension: "docx",
         extractedText: cleaned,
+        inputSource,
       });
+      setTargetJob({ mode: "skip" });
+      const localResult = buildLocalTechnicalPreview(
+        cleaned,
+        "Texto colado do currículo"
+      );
+      setPreview(localResult);
       trackFunnelEvent("funil_previa_local", {
-        funnel_step: "upload",
+        funnel_step: "previa",
         file_extension: "docx",
+        input_source: inputSource,
       });
-      setLoadingStepIdx(0);
-      setStage("loading");
+      setStage("previa");
     } catch {
-      setErrorMsg("Não conseguimos processar o texto colado. Tente novamente.");
+      setErrorMsg(
+        "Não conseguimos processar o texto colado. Tente novamente."
+      );
+      setStage("selecao");
     }
   };
 
-  const handleFinalizeContext = (skipJob: boolean) => {
-    if (!staged) {
-      setStage("idle");
-      return;
-    }
-    const raw = skipJob ? "" : targetJobRaw.trim();
-    let nextTarget: TargetJobInput = { mode: "skip" };
-    if (raw.length >= 2) {
-      nextTarget =
-        raw.length > 60
-          ? { mode: "description", description: raw }
-          : { mode: "role", role: raw };
-    }
-    setTargetJob(nextTarget);
-    const localResult = buildLocalTechnicalPreview(
-      staged.extractedText,
-      staged.file.name,
-      raw || undefined
-    );
-    setPreview(localResult);
-    setStage("preview");
+  const handleGoToCheckout = () => {
+    setErrorMsg(null);
+    const hasTargetJob =
+      (targetJob.mode === "role" && Boolean(targetJob.role?.trim())) ||
+      (targetJob.mode === "description" &&
+        Boolean(targetJob.description?.trim()));
+    trackFunnelEvent("funil_oferta_clique", {
+      funnel_step: "previa",
+      has_target_job: hasTargetJob,
+      target_job_mode: targetJob.mode,
+    });
+    trackFunnelEvent("funil_checkout_inicio", {
+      funnel_step: "checkout",
+      has_target_job: hasTargetJob,
+    });
+    setStage("checkout");
   };
 
   const handleGeneratePixCheckout = async (e?: React.FormEvent) => {
@@ -397,12 +489,12 @@ export default function AnaliseHeroExperience({
 
     if (needsEmail) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanedEmail)) {
-        setErrorMsg("Informe um e-mail válido para enviarmos seu relatório.");
+        setErrorMsg("Digite um endereço de e-mail válido.");
         return;
       }
       if (!analysisConsent) {
         setErrorMsg(
-          "Confirme a autorização de privacidade para gerar seu Raio-X."
+          "Confirme a autorização de privacidade para gerar o código Pix."
         );
         return;
       }
@@ -412,19 +504,11 @@ export default function AnaliseHeroExperience({
     let current = session;
     try {
       if (!current) {
-        const resolvedName =
-          formatFirstName(firstName) ||
-          formatFirstName(cleanedEmail.split("@")[0] || "Candidato") ||
-          "Candidato";
-        const resolvedArea =
-          targetJob.mode === "role" && targetJob.role
-            ? targetJob.role
-            : "Geral";
-
         current = await startFunnelSession({
-          nome: resolvedName,
-          area: resolvedArea,
-          cidade: "Brasil",
+          ...(targetJob.mode === "role" && targetJob.role?.trim()
+            ? { area: targetJob.role.trim() }
+            : {}),
+          ...(turnstileToken ? { turnstileToken } : {}),
           utms: readUtmsFromWindow(),
         });
         setSession(current);
@@ -435,18 +519,27 @@ export default function AnaliseHeroExperience({
           email: cleanedEmail,
           analysisAccepted: true,
           analysisPolicyVersion: FUNNEL_PRIVACY_POLICY_VERSION,
-          marketingOptIn,
+          marketingOptIn: false,
         });
         setSession(current);
-        trackFunnelEvent("funil_email", { funnel_step: "email" });
+        trackFunnelEvent("funil_email", { funnel_step: "checkout" });
       }
 
       if (current.status === "email_capturado") {
         if (!staged) {
-          setCheckoutOpen(false);
-          setStage("idle");
+          setStage("selecao");
           return;
         }
+        const normalizedTargetJob: TargetJobInput =
+          targetJob.mode === "role" && targetJob.role?.trim()
+            ? { mode: "role", role: targetJob.role.trim() }
+            : targetJob.mode === "description" && targetJob.description?.trim()
+              ? {
+                  mode: "description",
+                  description: targetJob.description.trim(),
+                }
+              : { mode: "skip" };
+
         const presigned = await requestResumeUploadUrl({
           extension: staged.extension,
           contentLength: staged.file.size,
@@ -456,13 +549,14 @@ export default function AnaliseHeroExperience({
           resumeFileKey: presigned.key,
           resumeFilename: staged.file.name,
           resumeText: staged.extractedText,
-          targetJob,
+          targetJob: normalizedTargetJob,
         });
         setSession(current);
         trackFunnelEvent("funil_curriculo", {
-          funnel_step: "cv",
+          funnel_step: "checkout",
           file_extension: staged.extension,
-          target_job_mode: targetJob.mode,
+          input_source: staged.inputSource,
+          target_job_mode: normalizedTargetJob.mode,
         });
       }
 
@@ -470,11 +564,18 @@ export default function AnaliseHeroExperience({
         const pixRes = await createFunnelPixCheckout();
         current = pixRes.session;
         setSession(current);
+        const nowMs = Date.now();
+        pixGeneratedAtRef.current = nowMs;
+        saveActivePixMarker(current.funnelId, nowMs);
         trackFunnelEvent("funil_pix_gerado", {
-          funnel_step: "checkout",
-          amount_brl: pixRes.pix?.amountBrl ?? 9.9,
+          funnel_step: "pix",
+          amount_brl: pixRes.pix?.amountBrl ?? RESUME_ANALYSIS_OFFER.priceBrl,
           payment_method: "pix",
         });
+      } else {
+        const nowMs = pixGeneratedAtRef.current ?? Date.now();
+        pixGeneratedAtRef.current = nowMs;
+        saveActivePixMarker(current.funnelId, nowMs);
       }
 
       if (
@@ -482,8 +583,10 @@ export default function AnaliseHeroExperience({
         current.status === "pago" ||
         current.status === "entregue"
       ) {
-        setCheckoutOpen(false);
-        setStage(current.analysisPreview ? "result" : "processing");
+        clearActivePixMarker();
+        setStage(current.analysisPreview ? "resultado" : "processamento");
+      } else {
+        setStage("pix");
       }
     } catch (err) {
       setErrorMsg(
@@ -512,7 +615,7 @@ export default function AnaliseHeroExperience({
       document.body.removeChild(ta);
     }
     setCopiedPix(true);
-    window.setTimeout(() => setCopiedPix(false), 3000);
+    window.setTimeout(() => setCopiedPix(false), 2600);
   };
 
   const handleRecoverySubmit = async (e: React.FormEvent) => {
@@ -539,443 +642,205 @@ export default function AnaliseHeroExperience({
   };
 
   const handleReset = () => {
+    clearActivePixMarker();
     void resetFunnelSession();
-    setStage("idle");
+    setStage("selecao");
     setStaged(null);
     setPreview(null);
     setSession(null);
     setPendingResumeSession(null);
-    setTargetJobRaw("");
     setTargetJob({ mode: "skip" });
     setShowPasteMode(false);
     setPastedText("");
-    setCheckoutOpen(false);
+    setCameFromScannedPdf(false);
+    setAnalysisConsent(false);
     setErrorMsg(null);
+    pixGeneratedAtRef.current = null;
+    trackedPaidRef.current = false;
+    trackedDeliveredRef.current = false;
   };
 
-  const pixActive =
-    Boolean(session?.pixPayment) &&
-    !isPixExpired(session?.pixPayment?.expiresAt);
+  const pixExpired = isPixExpired(session?.pixPayment?.expiresAt);
   const stageLabel =
     STAGE_LABELS[session?.analysisStage ?? "queued"] || STAGE_LABELS.queued;
 
   return (
     <div id="upload-box" className="scroll-mt-20">
-      {/* ESTADO 0: DROPZONE DIRETO NO HERO */}
-      {stage === "idle" && (
-<div className="mt-7 max-w-lg">
-          {pendingResumeSession && (
-            <div
-              role="status"
-              className="mb-4 wrap-anywhere rounded-lg border border-amber-300/40 bg-amber-500/15 p-3.5 text-left text-sm text-amber-100"
-            >
-              <p className="font-semibold text-white">
-                Você tem uma análise pendente de pagamento
-                {pendingResumeSession.resumeFilename
-                  ? ` (${pendingResumeSession.resumeFilename})`
-                  : ""}
-                .
-              </p>
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSession(pendingResumeSession);
-                    setPendingResumeSession(null);
-                    setCheckoutOpen(true);
-                  }}
-                  className="cursor-pointer rounded-lg min-h-11 bg-white px-3 font-bold text-[#0A2540] hover:bg-slate-100"
-                >
-                  Continuar pagamento Pix
-                </button>
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="cursor-pointer rounded-lg min-h-11 border border-white/25 bg-white/10 px-3 py-1.5 font-semibold text-white transition hover:bg-white/20"
-                >
-                  Descartar e fazer nova análise
-                </button>
-              </div>
-            </div>
-          )}
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            onChange={handleFileInputChange}
-            className="hidden"
-            aria-label="Selecionar currículo em PDF ou Word"
-          />
-
-          {!showPasteMode ? (
-            <>
-              <button
-                type="button"
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setIsDragging(true);
-                }}
-                onDragLeave={() => setIsDragging(false)}
-                onDrop={handleDrop}
-                onClick={() => fileInputRef.current?.click()}
-                aria-describedby="resume-formats"
-                className={`flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-lg px-4 py-3 text-base sm:text-lg font-bold text-[#0A2540] transition-colors sm:w-auto sm:px-8 [&>*]:pointer-events-none ${isDragging ? "bg-blue-100 ring-4 ring-white" : "bg-white hover:bg-[#e0ebf4]"}`}
-              >
-                <Upload aria-hidden="true" className="size-5 shrink-0" />
-                Verificar meu currículo grátis
-              </button>
-              <p id="resume-formats" className="mt-3 text-base text-[#e0ebf4]">
-                <span className="hidden lg:inline">Arraste para o botão ou escolha um </span>
-                PDF ou Word (.docx) de até 5 MB.
-              </p>
-              <div className="mt-1 inline-block mr-6">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setErrorMsg(null);
-                    setShowPasteMode(true);
-                  }}
-                  className="min-h-11 cursor-pointer font-semibold text-white underline underline-offset-4 hover:no-underline"
-                >
-                  Colar o texto do currículo
-                </button>
-              </div>
-            </>
-          ) : (
-            <form onSubmit={handlePasteSubmit} className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <label
-                  htmlFor="paste-resume-textarea"
-                  className="text-sm font-bold text-white"
-                >
-                  Cole o texto do seu currículo abaixo:
-                </label>
-                <button
-                  type="button"
-                  onClick={() => setShowPasteMode(false)}
-                  className="cursor-pointer min-h-11 text-base font-semibold text-white underline hover:text-white"
-                >
-                  Enviar arquivo PDF/Word
-                </button>
-              </div>
-              <textarea
-                id="paste-resume-textarea"
-                rows={6}
-                value={pastedText}
-                onChange={(e) => setPastedText(e.target.value)}
-                placeholder="Cole aqui seu nome, contato, experiências, formação e habilidades..."
-                className="w-full rounded-xl border border-white/20 bg-[#071A2F]/80 p-3.5 text-base text-white placeholder:text-slate-300 focus:border-white"
-              />
-              <button
-                type="submit"
-                className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-6 text-lg font-bold text-[#0A2540] hover:bg-slate-100"
-              >
-                <span>Verificar meu currículo grátis</span>
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </form>
-          )}
-
-          {errorMsg && (
-            <div
-              role="alert"
-              className="mt-4 rounded-xl border border-amber-400/50 bg-amber-500/20 px-4 py-3 text-sm font-semibold text-amber-100"
-            >
-              {errorMsg}
-            </div>
-          )}
-
-          <button
-            type="button"
-            aria-expanded={recoveryOpen}
-            onClick={() => {
-              setRecoveryOpen((prev) => !prev);
-              setRecoveryStatus(null);
-            }}
-            className="min-h-11 cursor-pointer text-left text-base text-[#e0ebf4] underline underline-offset-4 hover:no-underline"
-          >
-            Recuperar relatório
-          </button>
-
-          {recoveryOpen && (
-            <form
-              onSubmit={handleRecoverySubmit}
-              className="mt-3 max-w-md rounded-xl border border-white/15 bg-[#071A2F]/80 p-3 text-left"
-            >
-              <label
-                htmlFor="recovery-email-input"
-                className="block text-sm font-bold text-slate-200"
-              >
-                E-mail usado na compra:
-              </label>
-              <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
-                <input
-                  id="recovery-email-input"
-                  type="email"
-                  required
-                  value={recoveryEmail}
-                  onChange={(e) => setRecoveryEmail(e.target.value)}
-                  placeholder="seuemail@exemplo.com"
-                  className="min-h-[48px] min-w-0 flex-1 rounded-lg border border-white/20 bg-white px-3 text-base text-[#0A2540]"
-                />
-                <button
-                  type="submit"
-                  disabled={isRecovering}
-                  className="min-h-[48px] cursor-pointer rounded-lg bg-[#BA2221] px-4 text-sm font-extrabold text-white hover:bg-[#9E1C1B] disabled:opacity-60"
-                >
-                  {isRecovering ? "Enviando..." : "Enviar link"}
-                </button>
-              </div>
-              {recoveryStatus && (
-                <p className="mt-2 text-sm font-semibold text-emerald-300">
-                  {recoveryStatus}
-                </p>
-              )}
-            </form>
-          )}
-        </div>
+      {/* =======================================================
+          ETAPA 1: LANDING HERO EDITORIAL (SELEÇÃO DO CURRÍCULO)
+          ======================================================= */}
+      {stage === "selecao" && (
+        <AnaliseLandingHero
+          pendingResumeSession={pendingResumeSession}
+          fileInputRef={fileInputRef}
+          onFileInputChange={handleFileInputChange}
+          onResumePendingSession={(pending) => {
+            setSession(pending);
+            setPendingResumeSession(null);
+            setStage(pending.pixPayment ? "pix" : "checkout");
+          }}
+          onReset={handleReset}
+          showPasteMode={showPasteMode}
+          onTogglePasteMode={() => {
+            setErrorMsg(null);
+            setShowPasteMode((prev) => !prev);
+          }}
+          pastedText={pastedText}
+          onPastedTextChange={setPastedText}
+          onPasteSubmit={(e) => void handlePasteSubmit(e)}
+          recoveryOpen={recoveryOpen}
+          onToggleRecovery={() => {
+            setRecoveryOpen((prev) => !prev);
+            setRecoveryStatus(null);
+          }}
+          recoveryEmail={recoveryEmail}
+          onRecoveryEmailChange={setRecoveryEmail}
+          onRecoverySubmit={(e) => void handleRecoverySubmit(e)}
+          isRecovering={isRecovering}
+          recoveryStatus={recoveryStatus}
+          errorMsg={errorMsg}
+        />
       )}
 
-      {/* ETAPA 1: LOADING INTELIGENTE PROGRESSIVO */}
-      {stage === "loading" && (
-        <div
+      {/* =======================================================
+          LEITURA REAL NO NAVEGADOR (SEM ESPERA ARTIFICIAL)
+          ======================================================= */}
+      {stage === "leitura" && (
+        <section
           role="status"
           aria-live="polite"
-          className="rounded-3xl border border-white/15 bg-white p-6 text-[#0A2540] shadow-2xl sm:p-8"
+          className="bg-white py-20 sm:py-28"
         >
-          <div className="flex items-center gap-3">
-            <Loader2
-              className="h-6 w-6 animate-spin text-emerald-600"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="font-sans text-lg font-extrabold text-[#0A2540]">
-                Verificando a leitura do currículo…
-              </p>
-              <p className="text-xs font-semibold text-slate-500">
-                Arquivo: {staged?.file.name}
-              </p>
-            </div>
-          </div>
-
-          <ul className="mt-6 space-y-3">
-            {LOADING_STEPS.map((item, idx) => {
-              const done = idx < loadingStepIdx;
-              const current = idx === loadingStepIdx;
-              return (
-                <li
-                  key={item.title}
-                  className={`flex items-start gap-3 rounded-xl border p-3.5 transition ${
-                    done
-                      ? "border-emerald-200 bg-emerald-50/70"
-                      : current
-                        ? "border-cyan-300 bg-cyan-50/70"
-                        : "border-slate-200 bg-slate-50 opacity-55"
-                  }`}
-                >
-                  {done ? (
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
-                  ) : current ? (
-                    <Loader2 className="mt-0.5 h-5 w-5 shrink-0 animate-spin text-cyan-700" />
-                  ) : (
-                    <span className="mt-1 h-4 w-4 shrink-0 rounded-full border-2 border-slate-300" />
-                  )}
-                  <div>
-                    <p className="text-sm font-bold text-[#0A2540]">
-                      {item.title}
-                    </p>
-                    <p className="text-xs text-slate-600">{item.detail}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
-
-      {/* ETAPA 2: CAPTURA OPCIONAL DA VAGA-ALVO */}
-      {stage === "context" && (
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 text-[#0A2540] shadow-2xl sm:p-8">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
-              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-              {staged?.file.name} lido com sucesso
-            </span>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="cursor-pointer text-xs font-semibold text-slate-500 underline hover:text-[#0A2540]"
-            >
-              Trocar arquivo
-            </button>
-          </div>
-
-          <h2 className="mt-4 font-sans text-2xl font-extrabold tracking-tight text-[#0A2540]">
-            Quer comparar seu currículo com uma vaga específica?{" "}
-            <span className="text-base font-semibold text-slate-500">
-              (Opcional)
-            </span>
-          </h2>
-          <p className="mt-1.5 text-sm text-slate-600">
-            Cole o título do cargo ou a descrição da vaga para verificarmos
-            quais palavras-chave estão faltando.
-          </p>
-
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleFinalizeContext(false);
-            }}
-            className="mt-5 space-y-4"
-          >
-            <div>
-              <label
-                htmlFor="hero-target-job"
-                className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600"
-              >
-                Cargo ou descrição da vaga (opcional)
-              </label>
-              <textarea
-                id="hero-target-job"
-                rows={3}
-                value={targetJobRaw}
-                onChange={(e) => setTargetJobRaw(e.target.value)}
-                placeholder="Ex: Analista Administrativo, Vendedor Interno, Desenvolvedor Júnior... ou cole aqui o texto da vaga."
-                className="w-full rounded-xl border-2 border-slate-200 bg-slate-50 p-3.5 text-sm text-[#0A2540] focus:border-[#0A2540] focus:bg-white focus:outline-none"
+          <div className="mx-auto max-w-xl px-4 text-center sm:px-6">
+            <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#DCE3EC] bg-[#F4F7FA]">
+              <Loader2
+                className="h-6 w-6 animate-spin text-[#0A2540]"
+                aria-hidden="true"
               />
             </div>
-
-            <div>
-              <label
-                htmlFor="hero-first-name"
-                className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600"
-              >
-                Seu primeiro nome (opcional)
-              </label>
-              <input
-                id="hero-first-name"
-                type="text"
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
-                placeholder="Ex.: Maria"
-                autoComplete="given-name"
-                className="min-h-[48px] w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 text-sm text-[#0A2540] focus:border-[#0A2540] focus:bg-white focus:outline-none"
-              />
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <button
-                type="submit"
-                className="inline-flex min-h-[52px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#0A2540] px-6 text-base font-bold text-white hover:bg-[#13385E]"
-              >
-                <span>Ver resultado gratuito</span>
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleFinalizeContext(true)}
-                className="min-h-[44px] cursor-pointer rounded-xl px-4 text-sm font-bold text-slate-600 underline hover:text-[#0A2540]"
-              >
-                Pular e analisar currículo geral
-              </button>
-            </div>
-          </form>
-        </div>
+            <h1 className="mb-2 font-serif text-2xl font-bold text-[#0A2540] sm:text-3xl">
+              Estamos conferindo seu currículo
+            </h1>
+            <p className="mb-4 text-base text-[#526277]">
+              Extraindo o texto e identificando as seções no seu navegador.
+            </p>
+            {readingFilename && (
+              <p className="text-xs text-[#526277]">{readingFilename}</p>
+            )}
+          </div>
+        </section>
       )}
 
-      {/* ETAPA 3: TELA DE TRANSIÇÃO (PRÉ-ANÁLISE GRATUITA + PAYWALL) */}
-      {stage === "preview" && preview && (
+      {/* =======================================================
+          ETAPA 2: PRÉVIA GRATUITA + OFERTA COMERCIAL
+          ======================================================= */}
+      {stage === "previa" && preview && (
         <AnalisePreviewPanel
           preview={preview}
-          onUnlockClick={() => {
-            setErrorMsg(null);
-            setCheckoutOpen(true);
-          }}
+          targetJob={targetJob}
+          onTargetJobChange={setTargetJob}
+          onUnlockClick={handleGoToCheckout}
           onResetFile={handleReset}
         />
       )}
 
-      {/* ETAPA 5A: PROCESSAMENTO REAL PÓS-PIX */}
-      {stage === "processing" && (
-        <div
-          role="status"
-          className="rounded-3xl border border-slate-200 bg-white p-8 text-center text-[#0A2540] shadow-2xl"
-        >
-          {session?.analysisStage === "failed" ? (
-            <div className="space-y-4">
-              <p className="text-lg font-extrabold text-[#BA2221]">
-                {session.analysisError ||
-                  "Não conseguimos concluir seu Raio-X agora."}
-              </p>
-              <button
-                type="button"
-                onClick={handleReset}
-                className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#BA2221] px-6 text-sm font-bold text-white"
-              >
-                <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                <span>Enviar novamente</span>
-              </button>
-            </div>
-          ) : (
-            <div className="flex flex-col items-center">
-              <Loader2
-                className="h-10 w-10 animate-spin text-emerald-600"
-                aria-hidden="true"
-              />
-              <p className="mt-4 font-sans text-xl font-extrabold text-[#0A2540]">
-                {stageLabel}
-              </p>
-              <p className="mt-1 text-sm text-slate-600">
-                Pagamento Pix confirmado! Estamos montando seu Raio-X completo
-                com os ajustes personalizados.
-              </p>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* ETAPA 5B: RAIO-X COMPLETO LIBERADO */}
-      {stage === "result" && session?.analysisPreview && (
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 text-[#0A2540] shadow-2xl sm:p-8">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
-            <div>
-              <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-900">
-                Raio-X Completo Liberado
-              </span>
-              <h2 className="mt-2 font-sans text-2xl font-extrabold text-[#0A2540]">
-                Seu diagnóstico completo está pronto
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="cursor-pointer text-xs font-bold text-slate-500 underline hover:text-[#0A2540]"
-            >
-              Analisar outro currículo
-            </button>
-          </div>
-          <FunnelDiagnosticResultCard session={session} fallbackEmail={email} />
-        </div>
-      )}
-
-      {/* ETAPA 4: MODAL DE CHECKOUT PIX (R$ 9,90) */}
-      {checkoutOpen && (
-        <AnaliseCheckoutModal
+      {/* =======================================================
+          ETAPA 3: CHECKOUT INTEGRADO & PAGAMENTO PIX (SEM MODAL)
+          ======================================================= */}
+      {(stage === "checkout" || stage === "pix") && (
+        <AnaliseInlineCheckout
+          mode={stage}
           session={session}
-          pixActive={pixActive}
+          targetJob={targetJob}
           email={email}
           onEmailChange={setEmail}
           analysisConsent={analysisConsent}
           onAnalysisConsentChange={setAnalysisConsent}
-          marketingOptIn={marketingOptIn}
-          onMarketingOptInChange={setMarketingOptIn}
           isSubmitting={isSubmittingCheckout}
+          pixExpired={pixExpired}
           copiedPix={copiedPix}
           errorMsg={errorMsg}
-          onSubmit={(e) => void handleGeneratePixCheckout(e)}
+          onBackToPreview={() => {
+            setErrorMsg(null);
+            setStage(preview ? "previa" : "selecao");
+          }}
+          onTurnstileTokenChange={setTurnstileToken}
+          onSubmitAuthAndGeneratePix={(e) => void handleGeneratePixCheckout(e)}
+          onRegeneratePix={() => void handleGeneratePixCheckout()}
           onCopyPix={() => void handleCopyPix()}
-          onClose={() => setCheckoutOpen(false)}
         />
+      )}
+
+      {/* =======================================================
+          PROCESSAMENTO REAL PÓS-PIX (CLOUDFLARE QUEUE + DEEPSEEK)
+          ======================================================= */}
+      {stage === "processamento" && (
+        <section
+          role="status"
+          aria-live="polite"
+          className="mx-auto max-w-xl px-4 py-16 text-center sm:px-6 sm:py-24"
+        >
+          {session?.analysisStage === "failed" ? (
+            <div className="space-y-4 rounded-xl border border-[#DCE3EC] bg-white p-8">
+              <p className="font-serif text-xl font-bold text-[#BA2221]">
+                {session.analysisError ||
+                  "Não conseguimos concluir seu relatório agora."}
+              </p>
+              <p className="text-sm text-[#526277]">
+                Seu pagamento está confirmado. Você pode tentar recarregar ou
+                escrever para{" "}
+                <a
+                  href="mailto:contato@applin.com.br"
+                  className="font-semibold text-[#0A2540] underline"
+                >
+                  contato@applin.com.br
+                </a>
+                .
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  void getFunnelSession().then((updated) => {
+                    if (updated) syncPaidTransition(updated);
+                  });
+                }}
+                className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#0A2540] px-6 text-sm font-semibold text-white hover:bg-[#16385C]"
+              >
+                <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                <span>Verificar novamente</span>
+              </button>
+            </div>
+          ) : (
+            <div className="rounded-xl border border-[#DCE3EC] bg-white p-8">
+              <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#BBF7D0] bg-[#F0FDF4]">
+                <Loader2
+                  className="h-6 w-6 animate-spin text-[#15803D]"
+                  aria-hidden="true"
+                />
+              </div>
+              <h1 className="font-serif text-2xl font-bold text-[#0A2540]">
+                {stageLabel}
+              </h1>
+              <p className="mt-2 text-sm text-[#526277] sm:text-base">
+                Pagamento Pix confirmado! Estamos preparando seu relatório
+                completo com as sugestões práticas.
+              </p>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* =======================================================
+          ETAPA 4: ENTREGA DO RELATÓRIO E RETENÇÃO
+          ======================================================= */}
+      {stage === "resultado" && session?.analysisPreview && (
+        <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+          <FunnelDiagnosticResultCard
+            session={session}
+            fallbackEmail={email}
+            onResetFlow={handleReset}
+          />
+        </section>
       )}
     </div>
   );

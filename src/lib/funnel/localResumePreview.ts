@@ -14,6 +14,7 @@ export interface LocalPillarDiagnostic {
 export interface LocalFreeFix {
   problem: string;
   howToFix: string;
+  hasIssue: boolean;
 }
 
 export interface LocalLockedIssue {
@@ -32,6 +33,7 @@ export interface LocalTechnicalPreview {
   hasEducationSection: boolean;
   hasSkillsSection: boolean;
   detectedSectionsCount: number;
+  detectedBlocks: string[];
   highlights: string[];
   attentionPoints: string[];
   estimatedScore: number;
@@ -54,7 +56,14 @@ function toStatus(score: number): { status: LocalPillarStatus; label: string } {
 
 /**
  * Leitura técnica local e determinística do texto já extraído no navegador.
- * Custo R$ 0 de IA — executada antes do pedido de e-mail e do Pix.
+ * Custo R$ 0 de IA — executada antes do checkout e do Pix.
+ *
+ * Regras V1:
+ * - Permite resultado sem problemas detectados (zero defeitos artificiais).
+ * - Não penaliza ausência de vaga.
+ * - Sem teto artificial de 84 pontos.
+ * - Diferencia explicitamente "não identificado na leitura automática" de "ausente".
+ * - Todos os diagnósticos são fundamentados no conteúdo real extraído do currículo.
  */
 export function buildLocalTechnicalPreview(
   extractedText: string,
@@ -91,16 +100,16 @@ export function buildLocalTechnicalPreview(
     );
 
   const hasMetrics =
-    /\b(\d+\s?%|\+\s?\d+|r\$\s?\d+|\d+\s?(clientes|vendas|anos|pessoas|equipe|unidades|entregas|projetos|chamados))\b/i.test(
+    /\b(\d+\s?%|\+\s?\d+|r\$\s?\d+|\d+\s?(clientes|vendas|anos|pessoas|equipe|unidades|entregas|projetos|chamados|atendimentos|pedidos|pacientes|alunos|processos))\b/i.test(
       lower
     );
-  const hasVagueClichés =
+  const hasVagueCliches =
     /\b(proativo|dinamico|dedicado|facilidade de aprendizado|trabalho em equipe|em busca de oportunidade|crescer junto)\b/.test(
       lower
     );
   const hasDates = /\b(19|20)\d{2}\b/.test(lower);
   const hasActionVerbs =
-    /\b(gerenciei|coordenei|reduzi|aumentei|implantei|atendi|controlei|operei|organizei|liderando|responsavel por|desenvolvi|vendi|negociei)\b/.test(
+    /\b(gerenciei|coordenei|reduzi|aumentei|implantei|atendi|controlei|operei|organizei|liderando|responsavel por|desenvolvi|vendi|negociei|realizei|executei|administrei|conduzi)\b/.test(
       lower
     );
 
@@ -110,19 +119,27 @@ export function buildLocalTechnicalPreview(
     hasSkillsSection,
   ].filter(Boolean).length;
 
-  // Cálculo determinístico dos 4 pilares
-  let atsScore = 54;
-  if (wordCount >= 140 && wordCount <= 900) atsScore += 14;
-  else if (wordCount >= 80) atsScore += 6;
-  if (hasExperienceSection) atsScore += 10;
-  if (hasEducationSection) atsScore += 6;
-  if (hasDates) atsScore += 6;
-  if (!hasEmail || !hasPhone) atsScore -= 10;
-  atsScore = clamp(atsScore, 38, 86);
+  const detectedBlocks: string[] = [];
+  if (hasEmail || hasPhone) detectedBlocks.push("Contato");
+  if (hasExperienceSection) detectedBlocks.push("Experiência");
+  if (hasEducationSection) detectedBlocks.push("Formação");
+  if (hasSkillsSection) detectedBlocks.push("Habilidades");
 
-  let keywordsScore = 52;
-  if (hasSkillsSection) keywordsScore += 14;
-  if (wordCount >= 220) keywordsScore += 8;
+  // Cálculo determinístico sem teto artificial de 84 pontos e sem penalização por falta de vaga
+  let atsScore = 60;
+  if (wordCount >= 140 && wordCount <= 900) atsScore += 16;
+  else if (wordCount >= 80) atsScore += 8;
+  if (hasExperienceSection) atsScore += 10;
+  if (hasEducationSection) atsScore += 8;
+  if (hasDates) atsScore += 6;
+  if (!hasEmail && !hasPhone) atsScore -= 16;
+  else if (!hasEmail || !hasPhone) atsScore -= 8;
+  atsScore = clamp(atsScore, 35, 100);
+
+  let keywordsScore = 64;
+  if (hasSkillsSection) keywordsScore += 18;
+  if (wordCount >= 200) keywordsScore += 12;
+  if (hasExperienceSection) keywordsScore += 6;
   if (targetJobHint && targetJobHint.trim().length >= 3) {
     const tokens = targetJobHint
       .toLowerCase()
@@ -132,32 +149,40 @@ export function buildLocalTechnicalPreview(
       .filter((t) => t.length >= 4);
     const matched = tokens.filter((t) => lower.includes(t)).length;
     if (tokens.length > 0) {
-      keywordsScore += Math.round((matched / tokens.length) * 18) - 6;
+      keywordsScore = clamp(
+        58 + Math.round((matched / tokens.length) * 42),
+        45,
+        100
+      );
     }
   }
-  keywordsScore = clamp(keywordsScore, 40, 84);
+  keywordsScore = clamp(keywordsScore, 40, 100);
 
-  let impactScore = 48;
-  if (hasMetrics) impactScore += 20;
-  if (hasActionVerbs) impactScore += 10;
-  if (hasVagueClichés) impactScore -= 8;
-  impactScore = clamp(impactScore, 36, 84);
+  let impactScore = 54;
+  if (hasMetrics) impactScore += 26;
+  if (hasActionVerbs) impactScore += 14;
+  if (hasDates) impactScore += 6;
+  if (hasVagueCliches) impactScore -= 8;
+  impactScore = clamp(impactScore, 36, 100);
 
-  let clarityScore = 58;
-  if (hasEmail && hasPhone) clarityScore += 18;
-  else if (hasEmail || hasPhone) clarityScore += 8;
-  if (estimatedPages <= 2) clarityScore += 10;
-  if (hasDates) clarityScore += 4;
-  clarityScore = clamp(clarityScore, 42, 92);
+  let clarityScore = 62;
+  if (hasEmail && hasPhone) clarityScore += 20;
+  else if (hasEmail || hasPhone) clarityScore += 10;
+  if (estimatedPages <= 2 && wordCount >= 120) clarityScore += 12;
+  if (hasDates) clarityScore += 6;
+  clarityScore = clamp(clarityScore, 40, 100);
 
   const estimatedScore = clamp(
-    atsScore * 0.3 + keywordsScore * 0.25 + impactScore * 0.25 + clarityScore * 0.2,
-    42,
-    84
+    atsScore * 0.3 +
+      keywordsScore * 0.25 +
+      impactScore * 0.25 +
+      clarityScore * 0.2,
+    38,
+    100
   );
 
   const scoreTier: LocalScoreTier =
-    estimatedScore >= 85 ? "forte" : estimatedScore >= 70 ? "bom" : "risco";
+    estimatedScore >= 82 ? "forte" : estimatedScore >= 64 ? "bom" : "risco";
 
   const atsMeta = toStatus(atsScore);
   const kwMeta = toStatus(keywordsScore);
@@ -173,9 +198,9 @@ export function buildLocalTechnicalPreview(
       statusLabel: atsMeta.label,
       freeSummary:
         atsScore < 65
-          ? "Há blocos que sistemas de triagem podem ler fora de ordem."
-          : "Estrutura base legível, com pontos de organização a conferir.",
-      lockedHint: "Mapeamento completo no relatório pago",
+          ? "Alguns blocos essenciais não foram identificados na leitura automática."
+          : "Texto extraído de forma legível, com estrutura base identificada.",
+      lockedHint: "Revisão detalhada no relatório completo",
     },
     {
       id: "keywords",
@@ -184,9 +209,9 @@ export function buildLocalTechnicalPreview(
       status: kwMeta.status,
       statusLabel: kwMeta.label,
       freeSummary: targetJobHint?.trim()
-        ? `Comparação com "${targetJobHint.trim().slice(0, 40)}" disponível no relatório completo.`
-        : "Informe uma vaga ou cargo desejado para comparar os termos do seu currículo.",
-      lockedHint: "Termos e lacunas para a vaga no relatório pago",
+        ? `Você poderá comparar com "${targetJobHint.trim().slice(0, 40)}" no relatório completo.`
+        : "Você pode incluir um cargo ou vaga opcional para comparar no relatório completo.",
+      lockedHint: "Comparação com a vaga no relatório completo",
     },
     {
       id: "impact",
@@ -195,9 +220,9 @@ export function buildLocalTechnicalPreview(
       status: impMeta.status,
       statusLabel: impMeta.label,
       freeSummary: hasMetrics
-        ? "O texto cita alguns números, mas há espaço para deixar os resultados mais claros."
-        : "As atividades estão descritas de forma geral, com poucos dados concretos.",
-      lockedHint: "Orientações práticas de ajuste no relatório pago",
+        ? "Identificamos dados numéricos ou resultados concretos no texto extraído."
+        : "Não identificamos números ou resultados concretos nas descrições das atividades.",
+      lockedHint: "Sugestões práticas de melhoria no relatório completo",
     },
     {
       id: "clarity",
@@ -207,63 +232,90 @@ export function buildLocalTechnicalPreview(
       statusLabel: clrMeta.label,
       freeSummary:
         hasEmail && hasPhone
-          ? "Tamanho do arquivo e dados de contato principais identificados."
-          : "Falta padronizar telefone, e-mail ou blocos principais de leitura.",
-      lockedHint: "Ajustes de clareza e estrutura no relatório pago",
+          ? "E-mail e telefone identificados na leitura automática."
+          : "Não identificamos todos os dados de contato (e-mail e telefone) na leitura automática.",
+      lockedHint: "Ajustes de clareza no relatório completo",
     },
   ];
 
-  // Sinal técnico objetivo sem entregar fórmula de reescrita
+  // 1 descoberta prática real fundamentada no conteúdo extraído (sem inventar defeito)
   let freeFix: LocalFreeFix;
-  if (!hasEmail || !hasPhone) {
+  if (!hasEmail && !hasPhone) {
     freeFix = {
+      hasIssue: true,
       problem:
-        "Seus dados de contato (telefone/WhatsApp ou e-mail) não foram detectados com clareza no texto.",
+        "Não identificamos e-mail nem telefone na leitura automática do texto. Eles podem estar ausentes ou dentro de cabeçalhos gráficos/imagens.",
       howToFix:
-        "O relatório completo indica exatamente o que ajustar no cabeçalho para evitar falhas de leitura.",
+        "Coloque seu telefone (WhatsApp) e e-mail em texto simples logo no topo do currículo, fora de caixas de texto ou imagens, para facilitar o retorno de quem contrata.",
     };
-  } else if (hasVagueClichés || !hasMetrics) {
+  } else if (!hasEmail || !hasPhone) {
+    const missingLabel = !hasEmail ? "endereço de e-mail" : "número de telefone";
     freeFix = {
-      problem:
-        "As experiências trazem poucos números ou resultados concretos verificáveis.",
+      hasIssue: true,
+      problem: `Não identificamos um ${missingLabel} na leitura automática do texto.`,
+      howToFix: `Confira se o seu ${missingLabel} está escrito em texto simples no topo do documento, sem depender de ícones ou tabelas.`,
+    };
+  } else if (wordCount < 110) {
+    freeFix = {
+      hasIssue: true,
+      problem: `O texto extraído tem apenas ${wordCount} palavras, o que pode deixar suas experiências resumidas demais para quem avalia.`,
       howToFix:
-        "O relatório completo mostra os 3 ajustes prioritários para deixar suas realizações mais objetivas.",
+        "Descreva em 2 ou 3 linhas objetivas o que você fazia em cada função, citando ferramentas, rotina ou tipos de atividade que dominava.",
+    };
+  } else if (!hasExperienceSection) {
+    freeFix = {
+      hasIssue: true,
+      problem:
+        "Não identificamos um título claro de Experiência Profissional na leitura automática.",
+      howToFix:
+        'Use um título direto como "Experiência Profissional" (mesmo para trabalhos autônomos ou informais) para ajudar o recrutador a localizar seu histórico rapidamente.',
+    };
+  } else if (!hasMetrics || hasVagueCliches) {
+    freeFix = {
+      hasIssue: true,
+      problem: !hasMetrics
+        ? "Suas experiências descrevem atividades, mas não identificamos exemplos de resultados concretos ou volume de trabalho no texto."
+        : "Encontramos expressões genéricas (como adjetivos pessoais) que podem ser trocadas por exemplos reais da sua rotina.",
+      howToFix:
+        "Sempre que souber esses dados reais, inclua ferramentas usadas no dia a dia, tipo de demanda que você resolvia e frequência ou volume aproximado do trabalho.",
     };
   } else if (!hasSkillsSection) {
     freeFix = {
+      hasIssue: true,
       problem:
-        "Não foi identificado um bloco separado de Habilidades ou Ferramentas no arquivo.",
+        "Não identificamos um bloco separado de Habilidades ou Conhecimentos na leitura automática.",
       howToFix:
-        "O relatório completo orienta onde e como organizar suas habilidades sem inventar informações.",
+        'Adicione uma seção curta chamada "Habilidades" listando ferramentas, sistemas ou competências práticas que você realmente domina.',
     };
   } else {
     freeFix = {
+      hasIssue: false,
       problem:
-        "O texto do arquivo foi extraído com sucesso e possui os blocos principais identificados.",
+        "Não detectamos problemas estruturais na leitura automática: o texto está legível, com contato e seções principais identificados.",
       howToFix:
-        "O relatório completo avalia a clareza de cada trecho e a aderência à vaga desejada.",
+        "Para deixar o currículo ainda mais direcionado, vale revisar se o resumo no topo destaca de forma objetiva o tipo de função que você busca hoje.",
     };
   }
 
   const lockedIssues: LocalLockedIssue[] = [
     {
-      title: "Nota Applin de leitura (0 a 100)",
-      subtitle: "Pontuação geral e diagnóstico individual do seu currículo",
+      title: "Até 3 ajustes prioritários com sugestão pronta",
+      subtitle: "Recomendações práticas fundamentadas no texto real do seu currículo",
       ctaLabel: "Incluído no relatório",
     },
     {
-      title: "Pontos fortes identificados no histórico",
-      subtitle: "O que já funciona bem e deve ser mantido no seu arquivo",
+      title: "Dois pontos fortes identificados",
+      subtitle: "O que já funciona bem no seu histórico e vale manter em destaque",
       ctaLabel: "Incluído no relatório",
     },
     {
-      title: "3 ajustes prioritários acionáveis",
-      subtitle: "O que mudar primeiro e como adaptar os trechos reais",
+      title: "Comparação opcional com a vaga",
+      subtitle: "Requisitos atendidos e lacunas honestas quando você informa cargo ou vaga",
       ctaLabel: "Incluído no relatório",
     },
     {
-      title: "Comparação com a vaga desejada",
-      subtitle: "Requisitos atendidos e lacunas honestas para o cargo",
+      title: "Nota Applin (0 a 100) e cópia por e-mail",
+      subtitle: "Diagnóstico completo para consultar quando quiser",
       ctaLabel: "Incluído no relatório",
     },
   ];
@@ -285,34 +337,30 @@ export function buildLocalTechnicalPreview(
     );
   }
 
+  // Permite lista vazia quando nenhum problema real for detectado
   const attentionPoints: string[] = [];
   if (!hasEmail || !hasPhone) {
     attentionPoints.push(
-      "Dados de contato incompletos ou fora do padrão de leitura"
+      "Dados de contato não identificados integralmente na leitura automática"
     );
   }
   if (!hasExperienceSection) {
     attentionPoints.push(
-      "Bloco de experiência profissional pouco explícito para triagem"
+      "Bloco de experiência profissional não identificado com clareza na leitura automática"
     );
   }
   if (!hasSkillsSection) {
     attentionPoints.push(
-      "Falta seção clara de habilidades/ferramentas para palavras-chave"
+      "Bloco separado de habilidades/ferramentas não identificado na leitura automática"
     );
   }
-  if (wordCount < 140) {
+  if (wordCount < 110) {
     attentionPoints.push(
       "Currículo curto, com pouco detalhamento de atividades"
     );
-  } else if (wordCount > 900) {
+  } else if (wordCount > 1000) {
     attentionPoints.push(
       "Currículo extenso, acima do padrão mais objetivo"
-    );
-  }
-  if (attentionPoints.length === 0) {
-    attentionPoints.push(
-      "Falta medir a nota Applin e o alinhamento com os requisitos da vaga"
     );
   }
 
@@ -328,6 +376,7 @@ export function buildLocalTechnicalPreview(
     hasEducationSection,
     hasSkillsSection,
     detectedSectionsCount,
+    detectedBlocks,
     highlights,
     attentionPoints,
     estimatedScore,

@@ -4,12 +4,15 @@ import { capturePostHogEvent } from "@/lib/analytics/posthog";
 export type FunnelAnalyticsEventName =
   | "funil_visita"
   | "funil_previa_local"
+  | "funil_oferta_clique"
+  | "funil_checkout_inicio"
   | "funil_email"
   | "funil_curriculo"
   | "funil_analise"
   | "funil_pix_gerado"
   | "funil_pago"
-  | "funil_entregue";
+  | "funil_entregue"
+  | "funil_optin_pos_venda";
 
 export interface FunnelUtmSnapshot {
   utm_source?: string;
@@ -27,10 +30,13 @@ const ALLOWED_EVENT_KEYS = new Set<string>([
   "funnel_step",
   "area_cluster",
   "file_extension",
+  "input_source",
   "target_job_mode",
+  "has_target_job",
   "ats_score_bucket",
   "amount_brl",
   "payment_method",
+  "seconds_to_payment",
   "is_resumed_session",
   "utm_source",
   "utm_medium",
