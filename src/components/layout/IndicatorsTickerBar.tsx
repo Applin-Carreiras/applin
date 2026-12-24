@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { fetchWorkerIndicators, type WorkerIndicator } from "@/lib/editorial/indicators";
-import ScrollRevealIndicatorsTicker from "@/components/layout/ScrollRevealIndicatorsTicker";
+import { FALLBACK_INDICATORS, type WorkerIndicator } from "@/lib/editorial/indicators";
 
 function getDeltaColorClass(indicator: WorkerIndicator): string {
   if (indicator.trend === "neutral" || !indicator.delta) {
@@ -15,8 +14,13 @@ function getDeltaColorClass(indicator: WorkerIndicator): string {
     : "text-[#BA2221] dark:text-red-400";
 }
 
-export default async function IndicatorsTickerBar() {
-  const indicators = await fetchWorkerIndicators();
+export interface IndicatorsTickerBarProps {
+  indicators?: readonly WorkerIndicator[];
+}
+
+export default function IndicatorsTickerBar({
+  indicators = FALLBACK_INDICATORS,
+}: IndicatorsTickerBarProps = {}) {
 
   const renderItem = (item: WorkerIndicator, keyPrefix: string, isHiddenClone = false) => (
     <Link
@@ -41,32 +45,30 @@ export default async function IndicatorsTickerBar() {
   );
 
   return (
-    <ScrollRevealIndicatorsTicker>
-      <div
-        className="border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950"
-        role="region"
-        aria-label="Indicadores econômicos e do trabalho no Brasil"
-      >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
-          <div className="relative flex-1 overflow-hidden py-1.5">
-            <div className="animate-applin-ticker">
-              <div className="flex shrink-0 items-center">
-                {indicators.map((item) => renderItem(item, "primary"))}
-              </div>
-              <div className="flex shrink-0 items-center" aria-hidden="true">
-                {indicators.map((item) => renderItem(item, "loop", true))}
-              </div>
+    <div
+      className="border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950"
+      role="region"
+      aria-label="Indicadores econômicos e do trabalho no Brasil"
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+        <div className="relative flex-1 overflow-hidden py-1.5">
+          <div className="animate-applin-ticker">
+            <div className="flex shrink-0 items-center">
+              {indicators.map((item) => renderItem(item, "primary"))}
+            </div>
+            <div className="flex shrink-0 items-center" aria-hidden="true">
+              {indicators.map((item) => renderItem(item, "loop", true))}
             </div>
           </div>
-
-          <Link
-            href="/indicadores"
-            className="hidden lg:inline-flex shrink-0 items-center text-[11px] font-bold uppercase tracking-wider text-[#0A2540] dark:text-zinc-300 hover:text-[#BA2221] dark:hover:text-red-400 transition-colors pl-3 border-l border-zinc-200 dark:border-zinc-800"
-          >
-            Ver dados →
-          </Link>
         </div>
+
+        <Link
+          href="/indicadores"
+          className="hidden lg:inline-flex shrink-0 items-center text-[11px] font-bold uppercase tracking-wider text-[#0A2540] dark:text-zinc-300 hover:text-[#BA2221] dark:hover:text-red-400 transition-colors pl-3 border-l border-zinc-200 dark:border-zinc-800"
+        >
+          Ver dados →
+        </Link>
       </div>
-    </ScrollRevealIndicatorsTicker>
+    </div>
   );
 }

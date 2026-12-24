@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import IndicatorsTickerBar from "@/components/layout/IndicatorsTickerBar";
 import StickySectionHero from "@/components/editorial/StickySectionHero";
 import ClusterHubClient from "@/components/editorial/ClusterHubClient";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
 import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
 import StructuredData from "@/components/seo/StructuredData";
 import { fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
+import { fetchWorkerIndicators } from "@/lib/editorial/indicators";
 import { toEditorialCardDto } from "@/lib/editorial/cardDto";
 import { blogPostsFromRegistry, type BlogRegistryPost } from "@/lib/editorial/registry";
 import {
@@ -129,8 +131,12 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
     ],
   };
 
+  const tickerIndicators =
+    section.slug === "mercado-e-dados" ? await fetchWorkerIndicators() : null;
+
   return (
     <div>
+      {tickerIndicators && <IndicatorsTickerBar indicators={tickerIndicators} />}
       <StickySectionHero title={section.label}>
         <div className="absolute -right-20 -top-20 h-96 w-96 rounded-full bg-red-600/15 blur-3xl pointer-events-none" />
         <div className="absolute right-1/4 -bottom-24 h-80 w-80 rounded-full bg-blue-500/15 blur-2xl pointer-events-none" />

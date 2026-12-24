@@ -1,35 +1,45 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Search, ChevronRight, User } from "lucide-react";
+import dynamic from "next/dynamic";
+import { Bookmark, ChevronDown, LogOut, Menu, Search, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useSafeTranslation } from "@/hooks/useSafeTranslation";
 import { getInstitutionalRoutePath } from "@/lib/seo/institutional-routes";
 import type { RouteUiLanguage } from "@/lib/seo/route-locale";
-import dynamic from "next/dynamic";
-import {
-  getMobileDrawerLinks,
-  EDITORIAL_SUBNAV_EDITORIAL_LINKS,
-  EDITORIAL_SUBNAV_UTILITY_LINKS,
-} from "@/lib/editorial/navigation";
+import { getPrimaryNavigation, type NavItem } from "@/lib/editorial/navigation";
 import HeaderSavedBadge from "@/components/layout/HeaderSavedBadge";
+import DesktopNavDropdown from "@/components/layout/header/DesktopNavDropdown";
+import MobileNavDrawer from "@/components/layout/header/MobileNavDrawer";
 import { useCurrentUser, logout } from "@/lib/auth/authStore";
 import { getEditorialSectionFromPath } from "@/lib/editorial/taxonomy";
 import { useActiveEditorialSection } from "@/components/layout/EditorialSectionContext";
+import {
+  classifyNavPageType,
+  trackNavOpen,
+  trackNavSelect,
+  trackNavView,
+  type NavPageType,
+} from "@/lib/analytics/navigation";
+import type { SourcePageType } from "@/lib/funnel/leadService";
 
-const SearchOverlay = dynamic(() => import("@/components/editorial/SearchOverlay"), { ssr: false });
-const AuthModal = dynamic(() => import("@/components/auth/AuthModal"), { ssr: false });
+const SearchOverlay = dynamic(
+  () => import("@/components/editorial/SearchOverlay"),
+  { ssr: false },
+);
+const AuthModal = dynamic(() => import("@/components/auth/AuthModal"), {
+  ssr: false,
+});
+const NewsletterModal = dynamic(
+  () => import("@/components/layout/header/NewsletterModal"),
+  { ssr: false },
+);
 
-/* ─── Color Tokens (Editorial palette for Applin) ─── */
 const COLORS = {
   headerBg: "var(--header-bg)",
   headerText: "var(--header-text)",
-  ctaBg: "var(--cta-bg)",
-  ctaText: "var(--cta-text)",
-  footerBg: "var(--footer-bg)",
-  footerText: "var(--footer-text)",
 } as const;
 
 export interface RootHeaderProps {
@@ -37,6 +47,8 @@ export interface RootHeaderProps {
   variant?: "landing" | "blog";
   /** Resolvido no Server Component para evitar hydration mismatch de env vars. */
   funnelEnabled?: boolean;
+  /** Controla divulgação pública do grupo Serviços (exige funil ativo). */
+  servicesPromotionEnabled?: boolean;
 }
 
 export function isEditorialNavItemActive(
@@ -46,471 +58,484 @@ export function isEditorialNavItemActive(
 ): boolean {
   if (href === "/") return normalizedPath === "/";
   if (href === "/noticias") return normalizedPath === "/noticias";
-  return normalizedPath.startsWith(href) || activeEditorialSection === href.slice(1);
+  if (href === "/blog/recentes") {
+    return normalizedPath === "/blog" || normalizedPath === "/blog/recentes";
+  }
+  return (
+    normalizedPath.startsWith(href) ||
+    activeEditorialSection === href.slice(1)
+  );
 }
 
-export interface EditorialNavScrollState {
-  isFloating: boolean;
-  isVisible: boolean;
-  accumulatedScrollUp: number;
-  accumulatedScrollDown: number;
-}
-
-const SUBNAV_FLOAT_ENTER_Y = 96;
-const SUBNAV_TOP_RESET_Y = 2;
-const SUBNAV_REVEAL_UP_DELTA = 10;
-const SUBNAV_HIDE_DOWN_DELTA = 8;
-
-export function computeNextEditorialNavState(
-  prev: EditorialNavScrollState,
-  currentScrollY: number,
-  lastScrollY: number,
-): EditorialNavScrollState {
-  const scrollDelta = currentScrollY - lastScrollY;
-
-  if (currentScrollY <= SUBNAV_TOP_RESET_Y) {
-    return {
-      isFloating: false,
-      isVisible: true,
-      accumulatedScrollUp: 0,
-      accumulatedScrollDown: 0,
-    };
-  }
-
-  if (!prev.isFloating) {
-    if (currentScrollY >= SUBNAV_FLOAT_ENTER_Y && scrollDelta > 0) {
-      return {
-        isFloating: true,
-        isVisible: false,
-        accumulatedScrollUp: 0,
-        accumulatedScrollDown: 0,
-      };
-    }
-    return prev;
-  }
-
-  if (scrollDelta > 0) {
-    const nextDown = prev.accumulatedScrollDown + scrollDelta;
-    const shouldHide = prev.isVisible ? nextDown >= SUBNAV_HIDE_DOWN_DELTA : true;
-    return {
-      isFloating: true,
-      isVisible: !shouldHide,
-      accumulatedScrollUp: 0,
-      accumulatedScrollDown: shouldHide ? 0 : nextDown,
-    };
-  }
-
-  if (scrollDelta < 0) {
-    const nextUp = prev.accumulatedScrollUp + Math.abs(scrollDelta);
-    const shouldShow = prev.isVisible ? true : nextUp >= SUBNAV_REVEAL_UP_DELTA;
-    return {
-      isFloating: true,
-      isVisible: shouldShow,
-      accumulatedScrollUp: shouldShow ? 0 : nextUp,
-      accumulatedScrollDown: 0,
-    };
-  }
-
-  return prev;
+function mapNavPageTypeToLeadSource(pageType: NavPageType): SourcePageType {
+  if (pageType === "home") return "blog_home";
+  if (pageType === "article") return "blog_article";
+  if (pageType === "section") return "blog_hub";
+  return "resource_modal";
 }
 
 export default function RootHeader({
   variant: _variant,
   funnelEnabled = false,
+  servicesPromotionEnabled = false,
 }: RootHeaderProps = {}) {
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerOpenPath, setDrawerOpenPath] = useState<string | null>(null);
+  const [openDesktopGroup, setOpenDesktopGroup] = useState<{
+    id: string;
+    path: string;
+  } | null>(null);
+  const [accountMenuPath, setAccountMenuPath] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [isSubnavFloating, setIsSubnavFloating] = useState(false);
-  const [isSubnavVisible, setIsSubnavVisible] = useState(true);
-  const [subnavHeight, setSubnavHeight] = useState(45);
-  const subnavRef = useRef<HTMLDivElement | null>(null);
+  const [newsletterOpen, setNewsletterOpen] = useState(false);
+
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
-  const drawerCloseButtonRef = useRef<HTMLButtonElement | null>(null);
-  const wasDrawerOpenRef = useRef(false);
-  const lastScrollY = useRef(0);
-  const navScrollStateRef = useRef<EditorialNavScrollState>({
-    isFloating: false,
-    isVisible: true,
-    accumulatedScrollUp: 0,
-    accumulatedScrollDown: 0,
-  });
+  const accountMenuRef = useRef<HTMLDivElement | null>(null);
+  const trackedPageViewRef = useRef<string | null>(null);
+
   const user = useCurrentUser();
   const { t } = useSafeTranslation();
-  const pathname = usePathname();
+  const pathname = usePathname() || "/";
   const routeLocale: RouteUiLanguage = "pt";
 
   const homeHref = getInstitutionalRoutePath("home", routeLocale);
-  const normalizedPath = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  const normalizedPath =
+    pathname.length > 1 && pathname.endsWith("/")
+      ? pathname.slice(0, -1)
+      : pathname;
   const contextEditorialSection = useActiveEditorialSection();
-  const activeEditorialSection = getEditorialSectionFromPath(normalizedPath) ?? contextEditorialSection;
+  const activeEditorialSection =
+    getEditorialSectionFromPath(normalizedPath) ?? contextEditorialSection;
 
-  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+  const canShowServices = Boolean(funnelEnabled && servicesPromotionEnabled);
+  const navItems = useMemo(
+    () => getPrimaryNavigation(canShowServices),
+    [canShowServices],
+  );
+  const pageType = useMemo(
+    () => classifyNavPageType(normalizedPath),
+    [normalizedPath],
+  );
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (href.includes("#feed-artigos") && (normalizedPath === "/" || normalizedPath === "")) {
-      const target = document.getElementById("feed-artigos");
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: "smooth" });
-        if (typeof window !== "undefined" && window.location.hash !== "#feed-artigos") {
-          window.history.pushState(null, "", "/#feed-artigos");
-        }
+  const drawerOpen = drawerOpenPath === normalizedPath;
+  const openDesktopGroupId =
+    openDesktopGroup?.path === normalizedPath ? openDesktopGroup.id : null;
+  const accountMenuOpen = accountMenuPath === normalizedPath;
+
+  const closeDrawer = useCallback(() => setDrawerOpenPath(null), []);
+  const closeDesktopDropdown = useCallback(() => setOpenDesktopGroup(null), []);
+
+  // Fecha popover de conta ao clicar fora ou pressionar Escape
+  useEffect(() => {
+    if (!accountMenuOpen) return;
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        accountMenuRef.current &&
+        !accountMenuRef.current.contains(event.target as Node)
+      ) {
+        setAccountMenuPath(null);
       }
-    }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setAccountMenuPath(null);
+      }
+    };
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [accountMenuOpen]);
+
+  // Registra nav_view uma vez por pageType/surface (sem duplicação)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const isDesktop = window.matchMedia?.("(min-width: 1024px)")?.matches ?? true;
+    const surface = isDesktop ? "desktop_bar" : "mobile_bar";
+    const key = `${surface}:${pageType}:${canShowServices}`;
+    if (trackedPageViewRef.current === key) return;
+    trackedPageViewRef.current = key;
+    trackNavView({ surface, pageType, servicesVisible: canShowServices });
+  }, [pageType, canShowServices]);
+
+  const checkItemActive = useCallback(
+    (href: string) =>
+      isEditorialNavItemActive(href, normalizedPath, activeEditorialSection),
+    [normalizedPath, activeEditorialSection],
+  );
+
+  const checkGroupActive = useCallback(
+    (item: NavItem) => {
+      if (!item.subItems) return checkItemActive(item.href);
+      return item.subItems.some((sub) => checkItemActive(sub.href));
+    },
+    [checkItemActive],
+  );
+
+  const handleToggleDesktopGroup = (groupId: string) => {
+    setAccountMenuPath(null);
+    setOpenDesktopGroup((prev) => {
+      const isCurrentlyOpen =
+        prev?.id === groupId && prev?.path === normalizedPath;
+      if (isCurrentlyOpen) return null;
+      trackNavOpen({ surface: "desktop_dropdown", groupId, pageType });
+      return { id: groupId, path: normalizedPath };
+    });
   };
 
-  useEffect(() => {
-    document.body.style.overflow = drawerOpen ? "hidden" : "";
-    if (drawerOpen) {
-      wasDrawerOpenRef.current = true;
-      drawerCloseButtonRef.current?.focus({ preventScroll: true });
-      const handleEscape = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-          setDrawerOpen(false);
-        }
-      };
-      document.addEventListener("keydown", handleEscape);
-      return () => {
-        document.body.style.overflow = "";
-        document.removeEventListener("keydown", handleEscape);
-      };
-    }
-
-    if (wasDrawerOpenRef.current) {
-      wasDrawerOpenRef.current = false;
-      menuButtonRef.current?.focus({ preventScroll: true });
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [drawerOpen]);
-
-  useEffect(() => {
-    const subnavEl = subnavRef.current;
-    const syncSubnavHeight = () => {
-      if (!subnavEl) return;
-      const height = Math.round(subnavEl.getBoundingClientRect().height);
-      if (height > 0) {
-        setSubnavHeight(height);
-        document.documentElement.style.setProperty("--editorial-subnav-height", `${height}px`);
+  const handleToggleDrawer = () => {
+    setDrawerOpenPath((prev) => {
+      const nextOpen = prev !== normalizedPath;
+      if (nextOpen) {
+        trackNavOpen({ surface: "mobile_drawer", groupId: "drawer", pageType });
+        return normalizedPath;
       }
-    };
-
-    syncSubnavHeight();
-    let resizeObserver: ResizeObserver | null = null;
-    if (subnavEl && typeof ResizeObserver !== "undefined") {
-      resizeObserver = new ResizeObserver(syncSubnavHeight);
-      resizeObserver.observe(subnavEl);
-    }
-
-    const onScroll = () => {
-      const maxScrollY = Math.max(
-        document.documentElement.scrollHeight - window.innerHeight,
-        0,
-      );
-      const currentScrollY = Math.min(Math.max(window.scrollY, 0), maxScrollY);
-      const next = computeNextEditorialNavState(
-        navScrollStateRef.current,
-        currentScrollY,
-        lastScrollY.current,
-      );
-
-      navScrollStateRef.current = next;
-      setIsSubnavFloating(next.isFloating);
-      setIsSubnavVisible(next.isVisible);
-      lastScrollY.current = currentScrollY;
-    };
-
-    lastScrollY.current = Math.max(window.scrollY, 0);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      resizeObserver?.disconnect();
-    };
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.dataset.editorialNavState = !isSubnavFloating
-      ? "top"
-      : isSubnavVisible
-        ? "floating"
-        : "hidden";
-  }, [isSubnavFloating, isSubnavVisible]);
+      return null;
+    });
+  };
 
   return (
     <>
-      {/* ─── Top Header Bar (Estilo InfoMoney: Menu + Busca à esquerda, Logo centralizada, CTA à direita) ─── */}
       <header
         className="sticky top-0 z-50 w-full shadow-md"
         style={{ backgroundColor: COLORS.headerBg }}
       >
-        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 md:grid md:grid-cols-3">
-          {/* Left: Hamburger Menu (Mobile + Desktop) + Desktop Search Pill */}
-          <div className="flex items-center gap-2 sm:gap-3 md:justify-self-start">
+        <div className="mx-auto flex h-16 lg:h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          {/* Esquerda: Botão Menu (mobile/tablet) + Logo + Navegação Desktop */}
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3 lg:gap-6">
             <button
               ref={menuButtonRef}
-              onClick={() => setDrawerOpen(!drawerOpen)}
-              className="flex min-h-[48px] min-w-[48px] flex-col items-center justify-center rounded-lg p-1.5 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 cursor-pointer"
-              aria-label={drawerOpen ? t("header.closeMenu") : t("header.openMenu")}
+              type="button"
+              onClick={handleToggleDrawer}
+              className="flex lg:hidden min-h-[48px] min-w-[48px] cursor-pointer items-center justify-center rounded-lg p-2 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              aria-label={
+                drawerOpen ? t("header.closeMenu") : t("header.openMenu")
+              }
               aria-expanded={drawerOpen}
               style={{ color: COLORS.headerText }}
             >
-              {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              <span className="text-[10px] font-bold uppercase tracking-wider leading-none mt-0.5 opacity-90 md:sr-only">
-                Menu
-              </span>
+              {drawerOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
             </button>
 
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="hidden md:inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-full border border-white/25 bg-white/5 px-4 text-sm font-medium text-white/85 transition-all hover:border-white/45 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-              style={{ color: COLORS.headerText }}
-              aria-label="Buscar notícias, guias e temas"
-              title="Buscar notícias, guias e temas"
+            <Link
+              href={homeHref}
+              aria-label={t("header.homeLabel")}
+              onClick={() =>
+                trackNavSelect({
+                  surface: "desktop_bar",
+                  groupId: "brand",
+                  destinationId: "home",
+                  destinationPath: homeHref,
+                  pageType,
+                })
+              }
+              className="flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
             >
-              <Search className="h-4 w-4 shrink-0 opacity-80" aria-hidden="true" />
-              <span className="hidden lg:inline">Buscar notícias, guias e temas</span>
-              <span className="lg:hidden">Buscar</span>
-            </button>
-          </div>
-
-          {/* Center: Brand Logo (Centered on Mobile & Desktop) */}
-          <div className="flex items-center justify-center md:justify-self-center">
-            <Link href={homeHref} aria-label={t("header.homeLabel")} className="flex shrink-0 items-center">
               <Logo
                 variant="stacked"
                 theme="dark"
                 locale={routeLocale}
-                className="h-10 w-auto sm:h-11"
+                className="h-9 w-auto sm:h-10 lg:h-11"
                 style={{ color: COLORS.headerText }}
               />
             </Link>
+
+            {/* Navegação Principal Desktop (barra única >= 1024px) */}
+            <nav
+              aria-label="Navegação principal"
+              className="hidden lg:flex items-center gap-1"
+            >
+              {navItems.map((item) => {
+                const hasSubItems = Boolean(
+                  item.subItems && item.subItems.length > 0,
+                );
+
+                if (!hasSubItems) {
+                  const isActive = checkItemActive(item.href);
+                  return (
+                    <Link
+                      key={item.id}
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={() =>
+                        trackNavSelect({
+                          surface: "desktop_bar",
+                          groupId: "direct",
+                          destinationId: item.id,
+                          destinationPath: item.href,
+                          pageType,
+                        })
+                      }
+                      className={`relative inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+                        isActive
+                          ? "text-white after:absolute after:bottom-1 after:left-3 after:right-3 after:h-0.5 after:bg-[#BA2221]"
+                          : "text-white/85 hover:text-white"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                }
+
+                return (
+                  <DesktopNavDropdown
+                    key={item.id}
+                    item={item}
+                    isOpen={openDesktopGroupId === item.id}
+                    isActive={checkGroupActive(item)}
+                    isChildActive={checkItemActive}
+                    onToggle={() => handleToggleDesktopGroup(item.id)}
+                    onClose={closeDesktopDropdown}
+                    onSelectLink={(destinationId, href) =>
+                      trackNavSelect({
+                        surface: "desktop_dropdown",
+                        groupId: item.id,
+                        destinationId,
+                        destinationPath: href,
+                        pageType,
+                      })
+                    }
+                  />
+                );
+              })}
+            </nav>
           </div>
 
-          {/* Right: Mobile Search Icon & Desktop Primary CTA */}
-          <div className="flex items-center justify-end gap-1 sm:gap-3 md:justify-self-end">
+          {/* Direita: Ações Mobile (< lg) e Desktop (lg+) */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:gap-3">
+            {/* Mobile/Tablet: CTA compacto + Busca */}
+            <Link
+              href="/ferramentas"
+              onClick={() =>
+                trackNavSelect({
+                  surface: "mobile_bar",
+                  groupId: "cta",
+                  destinationId: "ferramentas-cta",
+                  destinationPath: "/ferramentas",
+                  pageType,
+                })
+              }
+              className="inline-flex lg:hidden min-h-[44px] items-center justify-center rounded-lg bg-[#BA2221] px-3.5 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#9d1a19] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+            >
+              Ferramentas
+            </Link>
+
             <button
               type="button"
-              onClick={() => setSearchOpen(true)}
-              className="flex md:hidden min-h-[48px] min-w-[48px] flex-col items-center justify-center rounded-lg p-1.5 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 cursor-pointer"
+              onClick={() => {
+                trackNavSelect({
+                  surface: "mobile_bar",
+                  groupId: "utility",
+                  destinationId: "search",
+                  destinationPath: "/busca",
+                  pageType,
+                });
+                setSearchOpen(true);
+              }}
+              className="flex lg:hidden min-h-[48px] min-w-[48px] cursor-pointer items-center justify-center rounded-lg p-2 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
               style={{ color: COLORS.headerText }}
               aria-label="Buscar artigos, guias e tópicos"
             >
               <Search className="h-5 w-5" aria-hidden="true" />
-              <span className="text-[10px] font-bold uppercase tracking-wider leading-none mt-0.5 opacity-90">
-                Buscar
-              </span>
             </button>
+
+            {/* Desktop: Busca + Divisor + Entrar/Conta + CTA Ferramentas grátis */}
+            <button
+              type="button"
+              onClick={() => {
+                trackNavSelect({
+                  surface: "desktop_bar",
+                  groupId: "utility",
+                  destinationId: "search",
+                  destinationPath: "/busca",
+                  pageType,
+                });
+                setSearchOpen(true);
+              }}
+              className="hidden lg:inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              aria-label="Buscar notícias, guias e temas"
+              title="Buscar notícias, guias e temas"
+            >
+              <Search className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <span
+              aria-hidden="true"
+              className="hidden lg:block h-5 w-px bg-white/20"
+            />
+
+            {!user ? (
+              <button
+                type="button"
+                onClick={() => {
+                  trackNavSelect({
+                    surface: "desktop_bar",
+                    groupId: "relacionamento",
+                    destinationId: "entrar",
+                    destinationPath: "/auth",
+                    pageType,
+                  });
+                  setAuthModalOpen(true);
+                }}
+                className="hidden lg:inline-flex min-h-[44px] cursor-pointer items-center rounded-lg px-3 text-sm font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              >
+                Entrar
+              </button>
+            ) : (
+              <div ref={accountMenuRef} className="relative hidden lg:block">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenDesktopGroup(null);
+                    setAccountMenuPath((prev) =>
+                      prev === normalizedPath ? null : normalizedPath,
+                    );
+                  }}
+                  aria-expanded={accountMenuOpen}
+                  aria-label="Menu da conta"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg px-2.5 text-sm font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                >
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">
+                    {user.name.slice(0, 2).toUpperCase()}
+                  </span>
+                  <span className="max-w-[110px] truncate">
+                    {user.name.split(" ")[0]}
+                  </span>
+                  <ChevronDown className="h-4 w-4 text-white/70" aria-hidden="true" />
+                </button>
+
+                {accountMenuOpen && (
+                  <div className="absolute right-0 top-full z-50 mt-2 w-60 rounded-xl border border-slate-200/90 bg-white p-2 text-[#0A2540] shadow-xl">
+                    <div className="border-b border-slate-100 px-3 py-2">
+                      <p className="truncate text-sm font-bold text-[#0A2540]">
+                        {user.name}
+                      </p>
+                      <p
+                        className="truncate text-xs text-slate-500"
+                        data-clarity-mask="true"
+                      >
+                        {user.email}
+                      </p>
+                    </div>
+                    <div className="pt-1.5 space-y-0.5">
+                      <Link
+                        href="/salvos"
+                        rel="nofollow"
+                        onClick={() => {
+                          trackNavSelect({
+                            surface: "desktop_dropdown",
+                            groupId: "relacionamento",
+                            destinationId: "salvos",
+                            destinationPath: "/salvos",
+                            pageType,
+                          });
+                          setAccountMenuPath(null);
+                        }}
+                        className="flex min-h-[40px] items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[#0A2540] transition-colors hover:bg-slate-100"
+                      >
+                        <span className="flex items-center gap-2">
+                          <Bookmark className="h-4 w-4 text-slate-600" aria-hidden="true" />
+                          <span>Artigos salvos</span>
+                        </span>
+                        <HeaderSavedBadge />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          trackNavSelect({
+                            surface: "desktop_dropdown",
+                            groupId: "relacionamento",
+                            destinationId: "sair",
+                            destinationPath: "/auth",
+                            pageType,
+                          });
+                          setAccountMenuPath(null);
+                          logout();
+                        }}
+                        className="flex min-h-[40px] w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#0A2540]"
+                      >
+                        <LogOut className="h-4 w-4 text-slate-500" aria-hidden="true" />
+                        <span>Sair da conta</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
 
             <Link
               href="/ferramentas"
-              className="hidden md:inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#BA2221] hover:bg-[#9d1a19] px-5 text-sm font-bold text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              onClick={() =>
+                trackNavSelect({
+                  surface: "desktop_bar",
+                  groupId: "cta",
+                  destinationId: "ferramentas-cta",
+                  destinationPath: "/ferramentas",
+                  pageType,
+                })
+              }
+              className="hidden lg:inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#BA2221] px-4 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#9d1a19] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
-              Ferramentas Grátis
+              Ferramentas grátis
             </Link>
           </div>
         </div>
       </header>
 
-      {/* ─── Sub-barra Editorial Centralizada (Esconde ao descer, retorna ao subir sem CLS) ─── */}
-      <div
-        className="relative"
-        style={isSubnavFloating ? { height: `${subnavHeight}px` } : undefined}
-      >
-        <div
-          ref={subnavRef}
-          className={`border-t border-white/10 bg-[#061526] transition-transform duration-200 ease-out will-change-transform ${
-            isSubnavFloating
-              ? `fixed inset-x-0 top-16 z-[45] shadow-md ${isSubnavVisible ? "translate-y-0" : "-translate-y-full pointer-events-none"}`
-              : "relative translate-y-0"
-          }`}
-          aria-hidden={isSubnavFloating && !isSubnavVisible}
-          inert={isSubnavFloating && !isSubnavVisible ? true : undefined}
-        >
-          <nav
-            aria-label="Navegação principal"
-            className="mx-auto flex max-w-7xl items-center xl:justify-center gap-0.5 lg:gap-1 overflow-x-auto px-4 sm:px-6 lg:px-8 no-scrollbar"
-          >
-            {EDITORIAL_SUBNAV_EDITORIAL_LINKS.map((item) => {
-              const isSubActive = item.href.startsWith("/?")
-                ? false
-                : isEditorialNavItemActive(item.href, normalizedPath, activeEditorialSection);
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={isSubActive ? "page" : undefined}
-                  className={`relative shrink-0 whitespace-nowrap px-2 lg:px-2.5 py-2.5 text-[13px] font-semibold transition-colors min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
-                    isSubActive
-                      ? "text-white after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-0.5 after:bg-[#BA2221]"
-                      : "text-white/80 hover:text-white"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-            <span
-              aria-hidden="true"
-              className="mx-1.5 h-4 w-px shrink-0 bg-white/25"
-            />
-            {EDITORIAL_SUBNAV_UTILITY_LINKS.map((item) => {
-              const isSubActive = item.href.startsWith("/?")
-                ? false
-                : isEditorialNavItemActive(item.href, normalizedPath, activeEditorialSection);
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={isSubActive ? "page" : undefined}
-                  className={`relative shrink-0 whitespace-nowrap px-2 lg:px-2.5 py-2.5 text-[13px] font-semibold transition-colors min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
-                    isSubActive
-                      ? "text-white after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-0.5 after:bg-[#BA2221]"
-                      : "text-white/75 hover:text-white"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-      </div>
-
-      {/* ─── Drawer Overlay (Mobile + Desktop) ─── */}
-      <div
-        className={`fixed inset-0 z-60 bg-black/60 transition-opacity duration-200 ${drawerOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
-        aria-hidden="true"
-        onClick={closeDrawer}
+      <MobileNavDrawer
+        open={drawerOpen}
+        items={navItems}
+        routeLocale={routeLocale}
+        user={user}
+        closeMenuLabel={t("header.closeMenu")}
+        isItemActive={checkItemActive}
+        isGroupActive={checkGroupActive}
+        onClose={closeDrawer}
+        onOpenSearch={() => setSearchOpen(true)}
+        onOpenNewsletter={() => setNewsletterOpen(true)}
+        onOpenAuth={() => setAuthModalOpen(true)}
+        onLogout={() => logout()}
+        onToggleGroup={(groupId, nextOpen) => {
+          if (nextOpen) {
+            trackNavOpen({ surface: "mobile_drawer", groupId, pageType });
+          }
+        }}
+        onSelectLink={(groupId, destinationId, href) =>
+          trackNavSelect({
+            surface: "mobile_drawer",
+            groupId,
+            destinationId,
+            destinationPath: href,
+            pageType,
+          })
+        }
+        returnFocusRef={menuButtonRef}
       />
-
-      {/* ─── Side Drawer (Conta, Salvos, Busca e Navegação) ─── */}
-      <aside
-        role="dialog"
-        aria-modal="true"
-        aria-hidden={!drawerOpen}
-        inert={!drawerOpen ? true : undefined}
-        className={`fixed left-0 top-0 z-70 flex h-full w-[82%] max-w-xs flex-col overflow-y-auto transition-transform duration-300 ease-out ${drawerOpen ? "translate-x-0" : "-translate-x-full"}`}
-        style={{ backgroundColor: COLORS.headerBg }}
-        aria-label="Menu lateral"
-      >
-        {/* Drawer Header */}
-        <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
-          <Logo variant="stacked" theme="dark" locale={routeLocale} className="h-9 w-auto" style={{ color: COLORS.headerText }} />
-          <button
-            ref={drawerCloseButtonRef}
-            onClick={closeDrawer}
-            className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-lg p-2 transition-colors hover:bg-white/10"
-            aria-label={t("header.closeMenu")}
-            style={{ color: COLORS.headerText }}
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        {/* Drawer User Account Section */}
-        <div className="border-b border-white/10 px-4 py-3">
-          {!user ? (
-            <button
-              type="button"
-              onClick={() => {
-                closeDrawer();
-                setAuthModalOpen(true);
-              }}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-white/15 px-4 py-3 text-base font-semibold text-white transition-colors hover:bg-white/20 cursor-pointer"
-            >
-              <User className="h-5 w-5" aria-hidden="true" />
-              <span>Entrar com o Google</span>
-            </button>
-          ) : (
-            <div className="flex items-center justify-between gap-2 rounded-xl bg-white/10 p-3">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 font-bold text-white text-xs">
-                  {user.name.slice(0, 2).toUpperCase()}
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-white truncate">{user.name}</p>
-                  <p className="text-xs text-white/70 truncate" data-clarity-mask="true">
-                    {user.email}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => logout()}
-                className="rounded-lg p-2 text-xs font-semibold text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                aria-label="Sair da conta"
-              >
-                Sair
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Drawer Search */}
-        <div className="border-b border-white/10 px-4 py-3">
-          <button
-            type="button"
-            onClick={() => {
-              closeDrawer();
-              setSearchOpen(true);
-            }}
-            className="flex min-h-[48px] w-full items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2.5 text-left transition-colors hover:bg-white/15"
-            style={{ color: COLORS.headerText }}
-          >
-            <Search className="h-4 w-4 opacity-70" aria-hidden="true" />
-            <span className="text-sm sm:text-base opacity-80">Buscar artigos e guias...</span>
-          </button>
-        </div>
-
-        {/* Drawer Direct Links */}
-        <nav className="flex-1 space-y-1 px-4 py-4" aria-label="Navegação móvel">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-white/50 px-2">
-            Navegação
-          </p>
-          <ul className="space-y-1">
-            {getMobileDrawerLinks(funnelEnabled).map((link) => {
-              const isActive = isEditorialNavItemActive(
-                link.href,
-                normalizedPath,
-                activeEditorialSection,
-              );
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    rel={link.href === "/salvos" ? "nofollow" : undefined}
-                    onClick={(e) => {
-                      closeDrawer();
-                      handleNavClick(e, link.href);
-                    }}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`flex min-h-[48px] items-center justify-between rounded-xl px-3.5 py-3 text-base font-medium transition-colors hover:bg-white/10 ${
-                      isActive ? "bg-white/15 font-semibold text-white" : "text-white/85"
-                    }`}
-                    style={{ color: COLORS.headerText }}
-                  >
-                    <span className="flex items-center gap-2">
-                      <span>{link.label}</span>
-                      {link.href === "/salvos" && <HeaderSavedBadge />}
-                    </span>
-                    <ChevronRight className="h-4 w-4 text-white/40" />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </aside>
 
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
 
       {authModalOpen && (
-        <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
+        <AuthModal
+          isOpen={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
+        />
+      )}
+
+      {newsletterOpen && (
+        <NewsletterModal
+          open={newsletterOpen}
+          onClose={() => setNewsletterOpen(false)}
+          sourcePageType={mapNavPageTypeToLeadSource(pageType)}
+        />
       )}
     </>
   );

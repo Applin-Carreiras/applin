@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import IndicatorsTickerBar from "@/components/layout/IndicatorsTickerBar";
 import StickySectionHero from "@/components/editorial/StickySectionHero";
 import IndicatorSparklineChart from "@/components/editorial/IndicatorSparklineChart";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
@@ -92,6 +93,7 @@ export default async function IndicatorsHubPage() {
 
   return (
     <div>
+      <IndicatorsTickerBar indicators={indicators} />
       {/* ─── Hero Compacto Estilo InfoMoney Cotações ─── */}
       <StickySectionHero
         title="Indicadores do Trabalho e Economia"

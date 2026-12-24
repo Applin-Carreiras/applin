@@ -12,6 +12,7 @@ import {
   RefreshCw,
   XCircle,
 } from "lucide-react";
+import IndicatorsTickerBar from "@/components/layout/IndicatorsTickerBar";
 import IndicatorSparklineChart from "@/components/editorial/IndicatorSparklineChart";
 import CagedUfRankingSection from "@/components/editorial/CagedUfRankingSection";
 import CsvDownloadButton from "@/components/editorial/CsvDownloadButton";
@@ -119,7 +120,9 @@ export default async function IndicatorDetailPage(props: {
   ]);
 
   return (
-    <article className="bg-background pb-12 pt-5 md:pb-16 md:pt-8">
+    <>
+      <IndicatorsTickerBar indicators={allIndicators} />
+      <article className="bg-background pb-12 pt-5 md:pb-16 md:pt-8">
       {/* ─── FAIXA 1: TOPO EDITORIAL CENTRALIZADO (720px, padrão Applin) ─── */}
       <div className="mx-auto w-full max-w-[720px] px-4 sm:px-6 md:px-8">
         <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-zinc-500 mb-3 flex flex-wrap items-center gap-1.5">
@@ -434,5 +437,6 @@ export default async function IndicatorDetailPage(props: {
 
       <StructuredData data={buildIndicatorDetailSchema(indicator, cagedByUf)} />
     </article>
+    </>
   );
 }

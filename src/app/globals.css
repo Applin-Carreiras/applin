@@ -443,11 +443,11 @@
   color: #e2e8f0;
 }
 
-/* Anchor scroll offset for sticky header + floating subnav */
+/* Anchor scroll offset for single-row sticky header (64px mobile / 72px desktop) */
 .blog-layout .prose h2[id],
 .blog-layout .prose h3[id],
 .blog-layout .prose details[id] {
-  scroll-margin-top: 7.5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 /* Blog prose table mobile responsiveness */

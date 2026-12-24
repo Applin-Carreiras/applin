@@ -1,9 +1,20 @@
 /**
- * Feature flag central do funil de análise de currículo (/analise ↔ applin-api).
+ * Feature flag central do funil de análise de currículo (/servicos/analisar-curriculo ↔ applin-api).
  * Permite desligar o funil imediatamente no portal caso a API esteja indisponível.
  */
 export function isFunnelEnabled(): boolean {
   return process.env.NEXT_PUBLIC_FUNNEL_ENABLED === "true";
+}
+
+/**
+ * Controla a divulgação pública de Serviços no cabeçalho (desktop e mobile) e chamadas editoriais.
+ * Depende estruturalmente de `isFunnelEnabled()` para impedir divulgação com o funil desligado.
+ */
+export function isServicesPromotionEnabled(): boolean {
+  return (
+    isFunnelEnabled() &&
+    process.env.NEXT_PUBLIC_SERVICES_PROMOTION_ENABLED === "true"
+  );
 }
 
 /**

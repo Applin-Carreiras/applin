@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import IndicatorsTickerBar from "@/components/layout/IndicatorsTickerBar";
 import InstitutionalLandingClient from "./InstitutionalLandingClient";
 import StructuredData, {
   buildEditorialHomeStructuredData,
@@ -107,6 +108,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <IndicatorsTickerBar indicators={indicators} />
       <StructuredData data={buildEditorialHomeStructuredData(published.slice(0, 10))} />
       <InstitutionalLandingClient
         posts={livePosts}
