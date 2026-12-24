@@ -67,9 +67,59 @@ function resolveLinkLabel(label: string, target: string, posts?: readonly BlogPo
   return cleanPath.startsWith("/") ? humanizeSlug(cleanPath) : label;
 }
 
+export type ParagraphBoldStyle = "default" | "paragraph" | "paragraph-soft";
+
+export interface ParagraphBoldDensityAnalysis {
+  boldSpanCount: number;
+  boldWords: number;
+  totalWords: number;
+  boldWordRatio: number;
+  isHighDensity: boolean;
+}
+
+const PARAGRAPH_BOLD_RATIO_THRESHOLD = 0.25;
+const PARAGRAPH_BOLD_SPAN_THRESHOLD = 3;
+
+function countPlainWords(text: string): number {
+  const cleaned = text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\*\*|__/g, "")
+    .replace(/`+/g, "")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .trim();
+  if (!cleaned) return 0;
+  return cleaned.split(/\s+/).filter(Boolean).length;
+}
+
+/**
+ * Calcula a proporção de palavras destacadas (**...**) em um parágrafo comum.
+ * Sinaliza excesso (>= 25% das palavras ou >= 3 trechos) apenas para suavização visual.
+ */
+export function analyzeParagraphBoldDensity(text: string): ParagraphBoldDensityAnalysis {
+  if (!text || !text.trim()) {
+    return { boldSpanCount: 0, boldWords: 0, totalWords: 0, boldWordRatio: 0, isHighDensity: false };
+  }
+
+  const boldMatches = text.match(/\*\*(?:(?!\*\*).)+\*\*/g) || [];
+  const boldSpanCount = boldMatches.length;
+  const boldWords = boldMatches.reduce((acc, span) => acc + countPlainWords(span.slice(2, -2)), 0);
+  const totalWords = countPlainWords(text);
+  const boldWordRatio = totalWords > 0 ? boldWords / totalWords : 0;
+  const isHighDensity =
+    boldSpanCount >= PARAGRAPH_BOLD_SPAN_THRESHOLD || boldWordRatio >= PARAGRAPH_BOLD_RATIO_THRESHOLD;
+
+  return {
+    boldSpanCount,
+    boldWords,
+    totalWords,
+    boldWordRatio,
+    isHighDensity,
+  };
+}
+
 export function renderInlineContent(
   text: string,
-  options?: { highlightPlaceholders?: boolean; _insideBold?: boolean; _insideItalic?: boolean },
+  options?: { highlightPlaceholders?: boolean; boldStyle?: ParagraphBoldStyle; _insideBold?: boolean; _insideItalic?: boolean },
   posts?: readonly BlogPost[],
 ): ReactNode {
   if (!text) return "";
@@ -85,8 +135,14 @@ export function renderInlineContent(
 
   return parts.map((part, index) => {
     if (!options?._insideBold && part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      const strongClassName =
+        options?.boldStyle === "paragraph-soft"
+          ? "font-medium text-inherit"
+          : options?.boldStyle === "paragraph"
+            ? "font-semibold text-inherit"
+            : "text-foreground font-bold";
       return (
-        <strong key={index} className="text-foreground font-bold">
+        <strong key={index} className={strongClassName}>
           {renderInlineContent(part.slice(2, -2), { ...options, _insideBold: true }, posts)}
         </strong>
       );
@@ -460,7 +516,7 @@ export function renderEditorialBlock(
   posts?: readonly BlogPost[],
   presentation?: BlockPresentation,
 ): ReactNode {
-  const inline = (text: string, options?: { highlightPlaceholders?: boolean }) =>
+  const inline = (text: string, options?: { highlightPlaceholders?: boolean; boldStyle?: ParagraphBoldStyle }) =>
     renderInlineContent(text, options, posts);
   switch (block.type) {
     case "heading": {
@@ -529,9 +585,15 @@ export function renderEditorialBlock(
           </div>
         );
       }
+      const boldDensity = analyzeParagraphBoldDensity(block.content);
+      const boldStyle: ParagraphBoldStyle = boldDensity.isHighDensity ? "paragraph-soft" : "paragraph";
       return (
-        <p key={idx} className={`text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 ${isStandaloneCode ? "[&_code]:bg-transparent [&_code]:p-0" : ""}`}>
-          {inline(block.content)}
+        <p
+          key={idx}
+          data-bold-density={boldDensity.isHighDensity ? "high" : undefined}
+          className={`text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 ${isStandaloneCode ? "[&_code]:bg-transparent [&_code]:p-0" : ""}`}
+        >
+          {inline(block.content, { boldStyle })}
         </p>
       );
     }

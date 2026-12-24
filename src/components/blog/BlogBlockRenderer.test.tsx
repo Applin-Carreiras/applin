@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import BlogBlockRenderer, {
+  analyzeParagraphBoldDensity,
   renderInlineContent,
   findVideoInsertionIndex,
   findAdInsertionIndex,
@@ -61,14 +62,65 @@ describe("BlogBlockRenderer", () => {
   it("renders heading and paragraph blocks with inline bold formatting", () => {
     const blocks: EditorialBlock[] = [
       { type: "heading", level: 2, text: "Introdução ao Currículo", id: "intro" },
-      { type: "paragraph", content: "Este é um texto com **destaque em negrito** e *ênfase*." },
+      {
+        type: "paragraph",
+        content:
+          "Este é um parágrafo comum mais longo para validar que apenas um **destaque curto** recebe peso semibold herdado e *ênfase* preservada.",
+      },
     ];
 
     const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
     expect(html).toContain('id="intro"');
     expect(html).toContain("Introdução ao Currículo</h2>");
-    expect(html).toContain('<strong class="text-foreground font-bold">destaque em negrito</strong>');
+    expect(html).toContain('<strong class="font-semibold text-inherit">destaque curto</strong>');
     expect(html).toContain("<em>ênfase</em>");
+    expect(html).not.toContain('data-bold-density="high"');
+  });
+
+  it("softens high-density paragraph bolds without truncating text or altering strong semantics", () => {
+    const byRatio =
+      "O benefício paga **até R$ 1.518,00** para quem cumprir **todos os requisitos legais** ainda neste mês.";
+    const bySpans =
+      "Confira os pontos do edital: **prazo de inscrição**, **taxa isenta**, **prova objetiva** e entrega presencial em horário comercial para todos os candidatos inscritos.";
+
+    expect(analyzeParagraphBoldDensity(byRatio).isHighDensity).toBe(true);
+    expect(analyzeParagraphBoldDensity(bySpans).isHighDensity).toBe(true);
+
+    const html = renderToStaticMarkup(
+      <BlogBlockRenderer
+        blocks={[
+          { type: "paragraph", content: byRatio },
+          { type: "paragraph", content: bySpans },
+          {
+            type: "callout",
+            variant: "warning",
+            text: "**Alerta:** Confira o prazo de **15 dias úteis** e **nunca pague taxas**.",
+          },
+        ]}
+      />,
+    );
+
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    const paragraphs = container.querySelectorAll("p");
+    expect(paragraphs).toHaveLength(2);
+    expect(paragraphs[0]?.getAttribute("data-bold-density")).toBe("high");
+    expect(paragraphs[1]?.getAttribute("data-bold-density")).toBe("high");
+
+    const pStrongs = container.querySelectorAll("p strong");
+    expect(pStrongs.length).toBe(5);
+    pStrongs.forEach((el) => {
+      expect(el.className).toBe("font-medium text-inherit");
+    });
+
+    // Conteúdo textual preservado integralmente sem cortes
+    expect(paragraphs[0]?.textContent).toBe(
+      "O benefício paga até R$ 1.518,00 para quem cumprir todos os requisitos legais ainda neste mês.",
+    );
+
+    // Callout preserva font-bold original
+    const asideStrong = container.querySelector("aside strong");
+    expect(asideStrong?.className).toBe("text-foreground font-bold");
   });
 
   it("renders comparison table and checklist blocks", () => {
