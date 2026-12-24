@@ -11,14 +11,39 @@ export const QUICK_AREAS = [
   "Outra área",
 ] as const;
 
-/**
- * Balão contextual do FunnelFloatingWidget (máx. 2 linhas) conforme a página lida.
- */
-export function resolveFloatingCallout(pathname: string | null): string {
+const CALLOUT_POOLS = {
+  ats: [
+    "Mandando currículo sem resposta? Posso ver se o robô está te bloqueando.",
+    "Quer descobrir em 1 min o que está travando seu currículo na Gupy?",
+    "Curtiu o guia? Posso checar se os robôs conseguem ler o seu currículo.",
+  ],
+  modelos: [
+    "Seu currículo passa nos 6 segundos do recrutador? Posso revisar agora.",
+    "Quer testar se o seu modelo atual é legível pelos sistemas de triagem?",
+    "Curtiu o modelo? Posso analisar o seu currículo e sugerir 3 melhorias.",
+  ],
+  profissoes: [
+    "Quer descobrir o que falta no seu currículo para essa área?",
+    "Posso verificar as palavras-chave que recrutadores buscam nessa vaga?",
+    "Quer deixar seu currículo mais forte para essa profissão em 1 min?",
+  ],
+  blog: [
+    "Curtiu o post? Posso te ajudar a revisar seu currículo na prática.",
+    "Quer saber se o seu currículo passa pelos robôs das empresas?",
+    "Posso te ajudar a dar o próximo passo na sua candidatura?",
+  ],
+  global: [
+    "Quer saber se o seu currículo passa pelos robôs das empresas?",
+    "Posso fazer uma análise rápida do seu currículo em 1 minuto?",
+    "Quer descobrir o que pode estar travando suas entrevistas?",
+  ],
+} as const;
+
+export function getFloatingCalloutPool(pathname: string | null): readonly string[] {
   const path = (pathname || "").toLowerCase();
 
   if (/(gupy|ats|triagem|robo|robô)/.test(path)) {
-    return "Mandando currículo sem resposta? Veja se o robô está te bloqueando.";
+    return CALLOUT_POOLS.ats;
   }
 
   if (
@@ -26,7 +51,7 @@ export function resolveFloatingCallout(pathname: string | null): string {
       path
     )
   ) {
-    return "Seu currículo passa nos 6 segundos do recrutador? Faça o Raio-X.";
+    return CALLOUT_POOLS.modelos;
   }
 
   if (
@@ -35,10 +60,30 @@ export function resolveFloatingCallout(pathname: string | null): string {
       path
     )
   ) {
-    return "Quer saber o que falta no seu currículo para essa área? Teste em 1 min.";
+    return CALLOUT_POOLS.profissoes;
   }
 
-  return "Raio-X do seu currículo em 1 min · Diagnóstico ATS (R$ 9,90)";
+  if (path.startsWith("/blog")) {
+    return CALLOUT_POOLS.blog;
+  }
+
+  return CALLOUT_POOLS.global;
+}
+
+/**
+ * Balão contextual do FunnelFloatingWidget (máx. 2 linhas) conforme a página lida.
+ */
+export function resolveFloatingCallout(pathname: string | null): string {
+  return getFloatingCalloutPool(pathname)[0];
+}
+
+/**
+ * Sorteia um convite conversacional aleatório dentro do contexto da página.
+ */
+export function pickRandomFloatingCallout(pathname: string | null): string {
+  const pool = getFloatingCalloutPool(pathname);
+  const index = Math.floor(Math.random() * pool.length);
+  return pool[index] ?? pool[0];
 }
 
 /**

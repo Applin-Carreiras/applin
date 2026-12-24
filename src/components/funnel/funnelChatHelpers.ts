@@ -96,27 +96,86 @@ export function isPixExpired(expiresAt?: string | null): boolean {
   return parsed <= Date.now();
 }
 
-export function playSoftTone(enabled: boolean): void {
-  if (!enabled || typeof window === "undefined") return;
+export type ChatSoundKind = "open" | "send" | "receive" | "success" | "error";
+
+let sharedAudioCtx: AudioContext | null = null;
+
+function getAudioContext(): AudioContext | null {
+  if (typeof window === "undefined") return null;
+  const AudioCtx =
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext?: typeof AudioContext })
+      .webkitAudioContext;
+  if (!AudioCtx) return null;
+  if (!sharedAudioCtx || sharedAudioCtx.state === "closed") {
+    sharedAudioCtx = new AudioCtx();
+  }
+  if (sharedAudioCtx.state === "suspended") {
+    void sharedAudioCtx.resume().catch(() => {});
+  }
+  return sharedAudioCtx;
+}
+
+function scheduleTone(
+  ctx: AudioContext,
+  freqStart: number,
+  freqEnd: number,
+  startOffsetSec: number,
+  durationSec: number,
+  peakGain = 0.08,
+  type: OscillatorType = "sine"
+): void {
+  const now = ctx.currentTime + startOffsetSec;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freqStart, now);
+  if (freqEnd !== freqStart) {
+    osc.frequency.exponentialRampToValueAtTime(freqEnd, now + durationSec * 0.7);
+  }
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(peakGain, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + durationSec + 0.01);
+}
+
+/**
+ * Reproduz sinais sonoros distintos e claros para acessibilidade no chat.
+ */
+export function playChatSound(kind: ChatSoundKind, enabled: boolean): void {
+  if (!enabled) return;
   try {
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext })
-        .webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.12);
-    gain.gain.setValueAtTime(0.03, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.25);
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    switch (kind) {
+      case "open":
+        scheduleTone(ctx, 440, 554.37, 0, 0.16, 0.07, "sine");
+        break;
+      case "send":
+        scheduleTone(ctx, 680, 820, 0, 0.09, 0.07, "triangle");
+        break;
+      case "receive":
+        scheduleTone(ctx, 523.25, 523.25, 0, 0.1, 0.08, "sine");
+        scheduleTone(ctx, 659.25, 659.25, 0.09, 0.14, 0.08, "sine");
+        break;
+      case "success":
+        scheduleTone(ctx, 523.25, 523.25, 0, 0.1, 0.08, "sine");
+        scheduleTone(ctx, 659.25, 659.25, 0.09, 0.1, 0.08, "sine");
+        scheduleTone(ctx, 783.99, 783.99, 0.18, 0.2, 0.09, "sine");
+        break;
+      case "error":
+        scheduleTone(ctx, 392, 349.23, 0, 0.12, 0.09, "triangle");
+        scheduleTone(ctx, 311.13, 277.18, 0.11, 0.18, 0.09, "triangle");
+        break;
+    }
   } catch {
     // ignora restrição de autoplay
   }
+}
+
+export function playSoftTone(enabled: boolean): void {
+  playChatSound("receive", enabled);
 }

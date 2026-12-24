@@ -610,3 +610,37 @@
     animation: none;
   }
 }
+
+@keyframes applin-bot-ring-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes applin-bot-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+.animate-applin-bot-ring {
+  animation: applin-bot-ring-spin 8s linear infinite;
+}
+
+.animate-applin-bot-breathe {
+  animation: applin-bot-breathe 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-applin-bot-ring,
+  .animate-applin-bot-breathe {
+    animation: none;
+  }
+}

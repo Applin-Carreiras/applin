@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { FileSearch } from "lucide-react";
 import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
-import { resolveFloatingCallout } from "./funnelChatCopy";
+import { getFloatingCalloutPool, resolveFloatingCallout } from "./funnelChatCopy";
 
 // Carregado sob demanda somente quando o leitor abre o drawer (zero impacto em Core Web Vitals)
 const FunnelChat = dynamic(() => import("./FunnelChat"), {
@@ -29,8 +29,18 @@ export default function FunnelFloatingWidget({
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [calloutDismissed, setCalloutDismissed] = useState(false);
+  const [calloutIndex, setCalloutIndex] = useState<number>(0);
 
   const active = funnelEnabled ?? isFunnelEnabled();
+
+  useEffect(() => {
+    const pool = getFloatingCalloutPool(pathname);
+    const nextIndex = Math.floor(Math.random() * pool.length);
+    const id = window.setTimeout(() => {
+      setCalloutIndex(nextIndex);
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [pathname]);
 
   // Trava rolagem do artigo por trás quando o chat ocupa 100% da tela no smartphone
   useEffect(() => {
@@ -52,14 +62,17 @@ export default function FunnelFloatingWidget({
   }
 
   const hideCalloutOnTools = Boolean(pathname?.startsWith("/ferramentas"));
-  const calloutText = resolveFloatingCallout(pathname);
+  const calloutPool = getFloatingCalloutPool(pathname);
+  const calloutText =
+    calloutPool[calloutIndex % calloutPool.length] ??
+    resolveFloatingCallout(pathname);
 
   return (
     <div
       className={
         open
-          ? "fixed inset-0 z-50 h-[100dvh] w-screen sm:inset-auto sm:right-6 sm:h-[84dvh] sm:max-h-[660px] sm:w-[420px] sm:overflow-hidden sm:rounded-3xl sm:shadow-2xl sm:ring-1 sm:ring-slate-900/15"
-          : "fixed right-4 z-50 sm:right-6"
+          ? "fixed inset-0 z-50 h-[100dvh] w-screen sm:inset-auto sm:right-6 sm:h-[min(587px,calc(100dvh-24px))] sm:w-[440px] sm:overflow-hidden sm:rounded-xl sm:shadow-2xl sm:ring-1 sm:ring-slate-900/15"
+          : "fixed right-6 z-50"
       }
       style={
         open
@@ -69,26 +82,22 @@ export default function FunnelFloatingWidget({
             }
           : {
               bottom:
-                "calc(16px + env(safe-area-inset-bottom) + var(--podcast-player-offset, 0px))",
+                "calc(24px + env(safe-area-inset-bottom) + var(--podcast-player-offset, 0px))",
             }
       }
     >
       {open ? (
         <FunnelChat compact onMinimize={() => setOpen(false)} />
       ) : (
-        <div className="flex items-center justify-end gap-3">
+        <div className="flex items-center justify-end gap-2">
           {!calloutDismissed && !hideCalloutOnTools && (
-            <div className="relative hidden sm:block">
+            <div className="group/callout relative hidden sm:block">
               <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="group max-w-[260px] cursor-pointer rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left shadow-xl shadow-slate-900/10 transition hover:-translate-y-0.5 hover:border-emerald-400"
+                className="max-w-[296px] cursor-pointer rounded-2xl rounded-br-none bg-[#F1F3F5] px-6 py-4 text-left shadow-[0_4px_12px_rgba(0,0,0,0.18)] transition hover:-translate-y-0.5 hover:bg-[#E9ECEF]"
               >
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
-                  Assistente Applin · Raio-X (R$ 9,90)
-                </span>
-                <span className="mt-1 block font-sans text-[14px] font-extrabold leading-snug text-[#0A2540] group-hover:text-emerald-900">
+                <span className="block font-sans text-[15.5px] font-medium leading-snug text-slate-800">
                   {calloutText}
                 </span>
               </button>
@@ -96,7 +105,7 @@ export default function FunnelFloatingWidget({
                 type="button"
                 onClick={() => setCalloutDismissed(true)}
                 aria-label="Fechar balão de convite"
-                className="absolute -right-2 -top-2 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-500 shadow hover:bg-slate-100 hover:text-[#0A2540]"
+                className="absolute -right-1.5 -top-1.5 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[11px] font-semibold text-slate-400 opacity-0 shadow-sm ring-1 ring-slate-200/80 transition group-hover/callout:opacity-100 focus:opacity-100 hover:bg-slate-100 hover:text-slate-700"
               >
                 ×
               </button>
@@ -107,9 +116,14 @@ export default function FunnelFloatingWidget({
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Abrir assistente de Raio-X de currículo Applin"
-            className="relative flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#071A2F] shadow-xl shadow-slate-900/25 ring-4 ring-white transition hover:scale-105 sm:h-16 sm:w-16"
+            className="group relative flex h-16 w-16 shrink-0 cursor-pointer items-center justify-center rounded-full shadow-[0_4px_8px_rgba(0,0,0,0.25)] transition hover:scale-105 sm:h-20 sm:w-20 sm:shadow-none"
           >
-            <span className="h-full w-full overflow-hidden rounded-full">
+            <span
+              aria-hidden="true"
+              className="animate-applin-bot-ring absolute -inset-1.5 rounded-full bg-gradient-to-tr from-[#0D2B4E] via-emerald-400 to-cyan-400 opacity-85 sm:-inset-2"
+            />
+            <span className="animate-applin-bot-breathe relative z-10 h-full w-full overflow-hidden rounded-full bg-white ring-2 ring-white">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/assistente-applin.webp"
                 alt="Atendente Applin"
@@ -118,11 +132,8 @@ export default function FunnelFloatingWidget({
             </span>
             <span
               aria-hidden="true"
-              className="absolute right-0.5 top-0.5 flex h-3.5 w-3.5"
-            >
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500" />
-            </span>
+              className="absolute bottom-0 right-0 z-20 flex h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500"
+            />
           </button>
         </div>
       )}
