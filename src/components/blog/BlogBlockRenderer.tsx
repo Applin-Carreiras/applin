@@ -12,6 +12,13 @@ import { getBlurPlaceholder } from "@/lib/editorial/media";
 import { EDITORIAL_TOOLS } from "@/lib/editorial/tools";
 import { FALLBACK_INDICATORS } from "@/lib/editorial/indicators";
 import { COPY_GENERATORS, getGeneratorResource, type GeneratorResource } from "@/lib/editorial/copy-resources";
+import {
+  analyzeParagraphBoldDensity,
+  type ParagraphBoldDensityAnalysis,
+  type ParagraphBoldStyle,
+} from "./paragraphBoldDensity";
+
+export { analyzeParagraphBoldDensity, type ParagraphBoldDensityAnalysis, type ParagraphBoldStyle };
 
 function isPathLikeLabel(label: string, target: string): boolean {
   const cleanLabel = label.trim();
@@ -69,7 +76,7 @@ function resolveLinkLabel(label: string, target: string, posts?: readonly BlogPo
 
 export function renderInlineContent(
   text: string,
-  options?: { highlightPlaceholders?: boolean; _insideBold?: boolean; _insideItalic?: boolean },
+  options?: { highlightPlaceholders?: boolean; boldStyle?: ParagraphBoldStyle; _insideBold?: boolean; _insideItalic?: boolean },
   posts?: readonly BlogPost[],
 ): ReactNode {
   if (!text) return "";
@@ -85,8 +92,14 @@ export function renderInlineContent(
 
   return parts.map((part, index) => {
     if (!options?._insideBold && part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      const strongClassName =
+        options?.boldStyle === "paragraph-soft"
+          ? "font-medium text-inherit"
+          : options?.boldStyle === "paragraph"
+            ? "font-semibold text-inherit"
+            : "text-foreground font-bold";
       return (
-        <strong key={index} className="text-foreground font-bold">
+        <strong key={index} className={strongClassName}>
           {renderInlineContent(part.slice(2, -2), { ...options, _insideBold: true }, posts)}
         </strong>
       );
@@ -460,7 +473,7 @@ export function renderEditorialBlock(
   posts?: readonly BlogPost[],
   presentation?: BlockPresentation,
 ): ReactNode {
-  const inline = (text: string, options?: { highlightPlaceholders?: boolean }) =>
+  const inline = (text: string, options?: { highlightPlaceholders?: boolean; boldStyle?: ParagraphBoldStyle }) =>
     renderInlineContent(text, options, posts);
   switch (block.type) {
     case "heading": {
@@ -529,9 +542,15 @@ export function renderEditorialBlock(
           </div>
         );
       }
+      const boldDensity = analyzeParagraphBoldDensity(block.content);
+      const boldStyle: ParagraphBoldStyle = boldDensity.isHighDensity ? "paragraph-soft" : "paragraph";
       return (
-        <p key={idx} className={`text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 ${isStandaloneCode ? "[&_code]:bg-transparent [&_code]:p-0" : ""}`}>
-          {inline(block.content)}
+        <p
+          key={idx}
+          data-bold-density={boldDensity.isHighDensity ? "high" : undefined}
+          className={`text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 ${isStandaloneCode ? "[&_code]:bg-transparent [&_code]:p-0" : ""}`}
+        >
+          {inline(block.content, { boldStyle })}
         </p>
       );
     }
