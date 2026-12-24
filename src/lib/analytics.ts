@@ -33,3 +33,16 @@ export function trackToolCtaClick({
   trackEvent("cta_ferramenta_click", payload);
   capturePostHogEvent("cta_ferramenta_click", payload);
 }
+
+export {
+  classifyNavPageType,
+  sanitizeDestinationPath,
+  trackNavOpen,
+  trackNavSelect,
+  trackNavView,
+  type NavOpenPayload,
+  type NavPageType,
+  type NavSelectPayload,
+  type NavSurface,
+  type NavViewPayload,
+} from "@/lib/analytics/navigation";

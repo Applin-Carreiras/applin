@@ -1,98 +1,114 @@
 import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import RootHeader, {
-  computeNextEditorialNavState,
-  isEditorialNavItemActive,
-  type EditorialNavScrollState,
-} from "./RootHeader";
+import RootHeader, { isEditorialNavItemActive } from "./RootHeader";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/salvos",
 }));
 
-describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
-  it("renders direct desktop navigation links without BlogMegaMenu", () => {
-    const html = renderToStaticMarkup(<RootHeader />);
+describe("RootHeader (Applin 3.0: Single-row Header, Unified Tree & A11y)", () => {
+  it("renders single-row desktop bar and unified links in SSR HTML (pilot mode without Services)", () => {
+    const html = renderToStaticMarkup(
+      <RootHeader funnelEnabled={true} servicesPromotionEnabled={false} />,
+    );
 
-    // Direct nav links present
-    expect(html).toContain('href="/"');
-    expect(html).toContain('href="/#feed-artigos"');
-    expect(html).toContain('href="/salvos"');
+    // Primary 1st-level desktop labels
+    expect(html).toContain("Guias");
+    expect(html).toContain("Notícias");
+    expect(html).toContain("Profissões e salários");
+    expect(html).toContain("Ferramentas grátis");
+    expect(html).toContain("Entrar");
+
+    // Services hidden while promotion flag is off (even with pilot funnel enabled)
+    expect(html).not.toContain("Analisar currículo");
+    expect(html).not.toContain('href="/servicos/analisar-curriculo"');
+    expect(html).not.toContain("Ver todos os serviços");
+
+    // Collapsed dropdown/drawer links remain in HTML for SEO crawlability
+    expect(html).toContain('href="/oficios-e-curriculo"');
+    expect(html).toContain('href="/direitos-e-dinheiro"');
+    expect(html).toContain('href="/blog/recentes"');
+    expect(html).toContain('href="/ferramentas/consulta-cbo"');
+    expect(html).toContain('href="/ferramentas/comparador-profissoes"');
+    expect(html).toContain('href="/indicadores"');
+    expect(html).toContain('href="/videos"');
+    expect(html).toContain('href="/podcasts"');
+    expect(html).toContain('href="/web-stories"');
+
+    // No footer-only or legacy routes
     expect(html).not.toContain('href="/contato-redacao"');
     expect(html).not.toContain("recursos-gratuitos");
-
-    // Labels
-    expect(html).toContain("Início");
-    expect(html).toContain("Últimas Notícias");
-    expect(html).toContain("Carreira");
-    expect(html).toContain("Mercado &amp; Dados");
-    expect(html).toContain("Ofícios &amp; Currículo");
-    expect(html).toContain("Maturidade 50+");
-    expect(html).toContain("Negócios &amp; MEI");
-    expect(html).toContain("Direitos &amp; Dinheiro");
-    expect(html).toContain("Podcasts");
-    expect(html).toContain("Ferramentas Grátis");
-    expect(html).toContain("Artigos Salvos");
-    expect(html).not.toContain("Contato");
-    expect(html).not.toContain("Recursos Gratuitos");
-
-    // No mega menu markup
-    expect(html).not.toContain("mega-menu");
-    expect(html).not.toContain("BlogMegaMenu");
-
-    // Submenu horizontal sem Podcasts/Web Stories (mantidos no drawer expandido)
-    const primaryNavMatch = html.match(/<nav[^>]*aria-label="Navegação principal"[^>]*>[\s\S]*?<\/nav>/);
-    expect(primaryNavMatch).not.toBeNull();
-    expect(primaryNavMatch![0]).toContain('href="/ferramentas"');
-    expect(primaryNavMatch![0]).not.toContain('href="/podcasts"');
-    expect(primaryNavMatch![0]).not.toContain('href="/web-stories"');
-
-    const drawerNavMatch = html.match(/<nav[^>]*aria-label="Navegação móvel"[^>]*>[\s\S]*?<\/nav>/);
-    expect(drawerNavMatch).not.toBeNull();
-    expect(drawerNavMatch![0]).toContain('href="/podcasts"');
-    expect(drawerNavMatch![0]).toContain('href="/web-stories"');
-  });
-
-  it("ensures touch targets and navigation landmarks meet accessibility standards", () => {
-    const html = renderToStaticMarkup(<RootHeader />);
-
-    // Semantic nav landmarks
-    expect(html).toContain('aria-label="Navegação principal"');
-    expect(html).toContain('aria-label="Navegação móvel"');
-
-    // Touch targets >= 44px or 48px
-    expect(html).toContain("min-h-[48px]");
-    expect(html).toContain("min-h-[44px]");
-
-    // Accessible search and menu buttons
-    expect(html).toContain('aria-label="Buscar notícias, guias e temas"');
-    expect(html).toContain('aria-label="Buscar artigos, guias e tópicos"');
-    expect(html).toContain(">Buscar</span>");
-    expect(html).toContain('aria-label="Abrir menu"');
-    expect(html).toContain(">Menu</span>");
-
-    // Single-row mobile header (no second-line full-width search bar)
-    expect(html).not.toContain("pb-3 pt-0.5 md:hidden");
-
-    // Centered subheader on xl+ (prevents 1024px overflow clipping) & drawer clusters
-    expect(html).toContain("xl:justify-center");
-    expect(html).not.toContain("<h4");
-    expect(html).toContain("Ofícios &amp; Currículo");
-    expect(html).toContain("Maturidade 50+");
     expect(html).not.toContain("Central de Ajuda");
     expect(html).not.toContain("Política Editorial");
   });
 
+  it("renders Services group only when both funnel and promotion flags are enabled", () => {
+    const disabledByFunnel = renderToStaticMarkup(
+      <RootHeader funnelEnabled={false} servicesPromotionEnabled={true} />,
+    );
+    expect(disabledByFunnel).not.toContain("Analisar currículo");
+
+    const enabled = renderToStaticMarkup(
+      <RootHeader funnelEnabled={true} servicesPromotionEnabled={true} />,
+    );
+    expect(enabled).toContain("Serviços");
+    expect(enabled).toContain("Analisar currículo");
+    expect(enabled).toContain("Prévia grátis e análise completa paga");
+    expect(enabled).toContain('href="/servicos/analisar-curriculo"');
+    expect(enabled).not.toContain("Ver todos os serviços");
+  });
+
+  it("ensures touch targets, landmarks, drawer width, and relationship block meet A11y specs", () => {
+    const html = renderToStaticMarkup(<RootHeader />);
+
+    // Landmarks
+    expect(html).toContain('aria-label="Navegação principal"');
+    expect(html).toContain('aria-label="Navegação móvel"');
+    expect(html).toContain('aria-label="Menu lateral"');
+
+    // Touch targets >= 44px / 48px
+    expect(html).toContain("min-h-[48px]");
+    expect(html).toContain("min-h-[44px]");
+
+    // Drawer constrained to 90vw / 360px
+    expect(html).toContain("w-[90vw] max-w-[360px]");
+
+    // Accessible labels preserved for SEO/CWV gates
+    expect(html).toContain('aria-label="Buscar notícias, guias e temas"');
+    expect(html).toContain('aria-label="Buscar artigos, guias e tópicos"');
+    expect(html).toContain('aria-label="Abrir menu"');
+
+    // Relationship block in mobile drawer
+    expect(html).toContain("Receber novidades por e-mail");
+    expect(html).toContain("Artigos salvos");
+    expect(html).toContain('href="/salvos"');
+
+    // Mobile drawer groups start collapsed
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).not.toContain("<h4");
+  });
+
   it("marks the active link based on current pathname", () => {
     const html = renderToStaticMarkup(<RootHeader />);
-    // Current pathname is '/salvos'
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('href="/salvos"');
   });
 
   it("marks only the primary section on a news article", () => {
-    expect(isEditorialNavItemActive("/noticias", "/noticias/novo-caged-2026", "mercado-e-dados")).toBe(false);
-    expect(isEditorialNavItemActive("/mercado-e-dados", "/noticias/novo-caged-2026", "mercado-e-dados")).toBe(true);
+    expect(
+      isEditorialNavItemActive(
+        "/noticias",
+        "/noticias/novo-caged-2026",
+        "mercado-e-dados",
+      ),
+    ).toBe(false);
+    expect(
+      isEditorialNavItemActive(
+        "/mercado-e-dados",
+        "/noticias/novo-caged-2026",
+        "mercado-e-dados",
+      ),
+    ).toBe(true);
     expect(
       isEditorialNavItemActive(
         "/direitos-e-dinheiro",
@@ -100,49 +116,5 @@ describe("RootHeader (Issue #139: Direct Navigation & A11y)", () => {
         "direitos-e-dinheiro",
       ),
     ).toBe(true);
-  });
-
-  it("hides subnav on scroll down and smoothly reveals it on scroll up without premature reset", () => {
-    let state: EditorialNavScrollState = {
-      isFloating: false,
-      isVisible: true,
-      accumulatedScrollUp: 0,
-      accumulatedScrollDown: 0,
-    };
-
-    // Small initial downward scroll stays in-flow (top)
-    state = computeNextEditorialNavState(state, 50, 0);
-    expect(state.isFloating).toBe(false);
-    expect(state.isVisible).toBe(true);
-
-    // Crossing float threshold hides the floating subnav
-    state = computeNextEditorialNavState(state, 160, 50);
-    expect(state.isFloating).toBe(true);
-    expect(state.isVisible).toBe(false);
-
-    // Tiny upward jitter (< 10px) does not flash the subnav
-    state = computeNextEditorialNavState(state, 155, 160);
-    expect(state.isFloating).toBe(true);
-    expect(state.isVisible).toBe(false);
-
-    // Intentional upward scroll (>= 10px total) reveals the floating subnav
-    state = computeNextEditorialNavState(state, 148, 155);
-    expect(state.isFloating).toBe(true);
-    expect(state.isVisible).toBe(true);
-
-    // Tiny downward jitter (< 8px) keeps subnav visible (prevents getting stuck/flickering)
-    state = computeNextEditorialNavState(state, 152, 148);
-    expect(state.isFloating).toBe(true);
-    expect(state.isVisible).toBe(true);
-
-    // Scrolling up near the top (e.g. y=40) stays smoothly floating until y <= 2
-    state = computeNextEditorialNavState(state, 40, 152);
-    expect(state.isFloating).toBe(true);
-    expect(state.isVisible).toBe(true);
-
-    // Reaching top (y <= 2) hands off seamlessly back to in-flow top state
-    state = computeNextEditorialNavState(state, 0, 40);
-    expect(state.isFloating).toBe(false);
-    expect(state.isVisible).toBe(true);
   });
 });

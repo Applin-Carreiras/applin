@@ -13,6 +13,8 @@ import {
   Search,
   TrendingUp,
 } from "lucide-react";
+import IndicatorsTickerBar from "@/components/layout/IndicatorsTickerBar";
+import { fetchWorkerIndicators } from "@/lib/editorial/indicators";
 import BlogArticleCover from "@/components/blog/BlogArticleCover";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
 import { AdSenseDisplay, AdSenseMultiplex } from "@/components/blog/AdSenseUnit";
@@ -129,7 +131,10 @@ export default async function ProfissaoDetailPage({
   const mediaCurada = resolveMediaProfissao(detalhe);
   const contextualTools = resolveFerramentasProfissao(detalhe, 3);
   const geoCitation = buildProfissaoGeoCitationBlock(detalhe);
-  const publishedArticles = await fetchLiveEditorialPosts({ status: "published", limit: 300 });
+  const [publishedArticles, indicators] = await Promise.all([
+    fetchLiveEditorialPosts({ status: "published", limit: 300 }),
+    fetchWorkerIndicators(),
+  ]);
   const relatedGuides = resolveRelatedGuidesForProfissao(detalhe, publishedArticles, 3);
   const mvpSlugSet = new Set(manifest.ocupacoes_destaque.map((d) => d.slug));
   const caged = detalhe.mercado_caged_12m;
@@ -143,7 +148,9 @@ export default async function ProfissaoDetailPage({
   const mediana45 = r45 ? formatCurrencyBrl(r45.salario_admissao_mediano ?? r45.salario_admissao_medio) : "—";
 
   return (
-    <article className="bg-background pb-12 pt-3 md:pb-16 md:pt-4">
+    <>
+      <IndicatorsTickerBar indicators={indicators} />
+      <article className="bg-background pb-12 pt-3 md:pb-16 md:pt-4">
       {/* ─── FAIXA 1: CABEÇALHO EDITORIAL CENTRALIZADO (768px, padrão Applin) ─── */}
       <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
         <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-zinc-500 flex flex-wrap items-center gap-1.5 mb-2">
@@ -734,5 +741,6 @@ export default async function ProfissaoDetailPage({
 
       <StructuredData data={buildProfissaoSchema(detalhe, faqItems)} />
     </article>
+    </>
   );
 }

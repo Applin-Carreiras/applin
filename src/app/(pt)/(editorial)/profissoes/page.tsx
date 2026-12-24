@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import IndicatorsTickerBar from "@/components/layout/IndicatorsTickerBar";
 import StickySectionHero from "@/components/editorial/StickySectionHero";
 import ToolsGuidesFeed from "@/components/editorial/ToolsGuidesFeed";
 import { AdSenseDisplay } from "@/components/blog/AdSenseUnit";
@@ -7,6 +8,7 @@ import StructuredData from "@/components/seo/StructuredData";
 import { buildProfissoesHubSchema } from "@/components/seo/profissoesSchema";
 import ProfissoesHubInteractive from "@/components/editorial/profissoes/ProfissoesHubInteractive";
 import { fetchProfissoesManifest } from "@/lib/editorial/profissoes";
+import { fetchWorkerIndicators } from "@/lib/editorial/indicators";
 import { blogPostsFromRegistry } from "@/lib/editorial/registry";
 
 export const revalidate = 3600;
@@ -31,7 +33,10 @@ export const metadata: Metadata = {
 };
 
 export default async function ProfissoesHubPage() {
-  const manifest = await fetchProfissoesManifest();
+  const [manifest, indicators] = await Promise.all([
+    fetchProfissoesManifest(),
+    fetchWorkerIndicators(),
+  ]);
   const destaques = manifest?.ocupacoes_destaque ?? [];
   const janelaInicio = manifest?.controle_temporal.janela_caged_inicio;
   const janelaFim = manifest?.controle_temporal.janela_caged_fim;
@@ -39,6 +44,7 @@ export default async function ProfissoesHubPage() {
 
   return (
     <div>
+      <IndicatorsTickerBar indicators={indicators} />
       {/* ─── Hero Editorial Limpo (mesmo ritmo de /ferramentas e /noticias) ─── */}
       <StickySectionHero title="Profissões e Salários">
         <div className="relative z-10 mx-auto max-w-7xl">
