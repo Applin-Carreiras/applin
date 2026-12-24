@@ -148,7 +148,7 @@ describe("AnaliseHeroExperience (Fluxo Dedicado LP /analise V3)", () => {
 
     // Dropzone direto na abertura (sem chat genérico)
     expect(container!.textContent).toContain(
-      "Arraste seu currículo aqui ou clique para enviar"
+      "PDF ou Word (.docx) de até 5 MB"
     );
     expect(container!.textContent).toContain("Verificar meu currículo grátis");
 

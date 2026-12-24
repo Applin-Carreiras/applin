@@ -13,22 +13,28 @@ export const metadata: Metadata = {
 /**
  * Layout dedicado do funil (/analise) com Visão de Túnel:
  * - Zero menu de navegação, zero barra de indicadores, zero widget flutuante.
- * - Cabeçalho dark minimalista integrado ao Hero escuro gradiente.
+ * - Cabeçalho dark minimalista integrado ao fundo azul da abertura.
  * - Rodapé mínimo de conformidade (Privacidade, Termos e suporte).
  */
 export default function FunnelLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#0A2540]">
-      <header className="border-b border-white/10 bg-[#071A2F]">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-center px-4 sm:px-6">
+    <div className="[&:not(:has(#como-funciona))_header_a]:hidden flex min-h-screen flex-col bg-white text-[#0A2540]">
+      <header className="border-b border-white/15 px-5 sm:px-8 bg-[#0A2540]">
+        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between">
           <Logo
             variant="stacked"
             theme="dark"
             locale="pt"
             className="h-9 w-auto sm:h-10"
           />
+          <a
+            href="#como-funciona"
+            className="inline-flex min-h-12 items-center gap-2 font-semibold text-white hover:underline"
+          >
+            Como funciona <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </header>
 
@@ -36,7 +42,7 @@ export default function FunnelLayout({
         {children}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-6 text-xs text-slate-600">
+      <footer className="border-t border-slate-200 bg-white py-6 text-sm text-slate-600">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
           <p className="font-medium text-slate-700">
             © {new Date().getFullYear()} Applin Carreiras · Diagnóstico de

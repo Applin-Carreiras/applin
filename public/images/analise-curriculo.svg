@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 504" fill="none">
+  <defs>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="1.6" fill="#8db2d0"/>
+    </pattern>
+    <clipPath id="lens"><circle r="100"/></clipPath>
+  </defs>
+  <circle cx="284" cy="250" r="223" fill="url(#dots)" opacity=".6"/>
+  <g transform="rotate(9 272 245)">
+    <path fill="#799bb5" d="M122 47h310v408H122z"/>
+    <path fill="#bed4e4" d="M122 43h310v408H122z"/>
+  </g>
+  <g transform="rotate(-7 255 252)">
+    <path fill="#9bb8cb" d="M92 45h317v426H92z"/>
+    <path fill="#fffdf7" d="M92 40h317v426H92z"/>
+    <path fill="#ba2221" d="M122 74h40v6h-40z"/>
+    <text x="120" y="120" font-family="Georgia,serif" font-weight="bold" font-size="34" fill="#0a2540">Currículo</text>
+    <path stroke="#67859b" stroke-width="7" d="M123 141h147m-147 17h105"/>
+    <path stroke="#0a2540" stroke-width="2" d="M122 181h256"/>
+    <path stroke="#0a2540" stroke-width="11" d="M123 211h98m-98 106h84m-84 77h112"/>
+    <path stroke="#adc2d2" stroke-width="7" d="M123 234h235m-235 17h200m-200 17h218m-218 72h219m-219 17h162m-162 60h236m-236 17h125"/>
+    <path stroke="#ba2221" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="m101 209 7 7 15-24m-22 122 7 7 15-24"/>
+    <path stroke="#557288" stroke-width="5" stroke-linecap="round" d="M357 53v51a13 13 0 0 1-26 0V31a17 17 0 0 1 34 0v8m-25 1v58"/>
+  </g>
+  <g transform="translate(328 253)">
+    <g transform="rotate(-41)" fill="#07192b">
+      <rect x="-16" y="95" width="32" height="68"/>
+      <rect x="-26" y="136" width="52" height="159" rx="12" fill="#af1c20"/>
+      <path d="M-26 150h33v131q0 14-14 14h-7q-12 0-12-12z" fill="#e53d37"/>
+      <rect x="-27" y="130" width="54" height="25" rx="4" fill="#91aec3"/>
+      <path stroke="#dfedf5" stroke-width="8" d="M-21 137H6"/>
+      <path stroke="#ff8270" stroke-linecap="round" stroke-width="5" d="M-15 169v103"/>
+    </g>
+    <circle cy="7" r="116" fill="#061526" opacity=".3"/>
+    <circle r="115" fill="#122e48" stroke="#668aa5" stroke-width="3"/>
+    <circle r="102" fill="#fffef9" stroke="#aac4d6" stroke-width="5"/>
+    <g clip-path="url(#lens)" transform="rotate(-7)">
+      <path stroke="#acc5d8" stroke-width="10" d="M-105-69H44M-110 37h186m-186 25H95m-205 25H36"/>
+      <text x="-91" y="-6" font-family="Georgia,serif" font-size="33" font-weight="bold" fill="#0a2540" textLength="182" lengthAdjust="spacingAndGlyphs">Experiência</text>
+      <path d="M-89 10Q8 1 89 11Q30 10-20 16" stroke="#ba2221" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M-102-39A110 110 0 0 1-30-105" stroke="#d7e8f1" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

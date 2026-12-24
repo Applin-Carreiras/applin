@@ -2,18 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  RefreshCw,
-} from "lucide-react";
-import {
-  FunnelDiagnosticResultCard,
-  FunnelPixCheckoutCard,
-} from "./FunnelCheckoutAndResult";
+import { ArrowLeft } from "lucide-react";
+import FunnelBotMessage from "./FunnelBotMessage";
 import FunnelChatControls, { type StagedResumeFile } from "./FunnelChatControls";
 import FunnelChatHeader from "./FunnelChatHeader";
 import FunnelChatMenuOverlay from "./FunnelChatMenuOverlay";
 import FunnelChatOpener, { type OpenerIntent } from "./FunnelChatOpener";
+import FunnelChatPostUploadSteps from "./FunnelChatPostUploadSteps";
 import { extractTextFromUpload } from "@/lib/editorial/curriculo-ats/parser";
 import {
   buildLocalTechnicalPreview,
@@ -40,7 +35,7 @@ import {
   deriveStepFromSession,
   formatFirstName,
   isPixExpired,
-  playSoftTone,
+  playChatSound,
   readUtmsFromWindow,
   STEP_INDEX,
   type DraftState,
@@ -204,7 +199,7 @@ export default function FunnelChat({
     try {
       const res = await createFunnelPixCheckout();
       setSession(res.session);
-      playSoftTone(soundEnabled);
+      playChatSound("send", soundEnabled);
       trackFunnelEvent("funil_pix_gerado", {
         funnel_step: "checkout",
         amount_brl: res.pix?.amountBrl ?? 9.9,
@@ -248,7 +243,7 @@ export default function FunnelChat({
         if (isPaid) {
           if (!trackedPaidRef.current) {
             trackedPaidRef.current = true;
-            playSoftTone(soundEnabled);
+            playChatSound("send", soundEnabled);
             trackFunnelEvent("funil_pago", {
               funnel_step: "pago",
               amount_brl: 9.9,
@@ -295,7 +290,7 @@ export default function FunnelChat({
         ) {
           if (updated.analysisPreview && !trackedDeliveredRef.current) {
             trackedDeliveredRef.current = true;
-            playSoftTone(soundEnabled);
+            playChatSound("send", soundEnabled);
             trackFunnelEvent("funil_entregue", {
               funnel_step: "entregue",
               ats_score_bucket: bucketizeAtsScore(
@@ -313,6 +308,18 @@ export default function FunnelChat({
     return () => window.clearInterval(timer);
   }, [step, session?.analysisStage, soundEnabled]);
 
+  useEffect(() => {
+    if (errorMsg || scannedPdfDetected) {
+      playChatSound("error", soundEnabled);
+    }
+  }, [errorMsg, scannedPdfDetected, soundEnabled]);
+
+  useEffect(() => {
+    if (step === "result") {
+      playChatSound("success", soundEnabled);
+    }
+  }, [step, soundEnabled]);
+
   const handleToggleSound = () => {
     const next = !soundEnabled;
     setSoundEnabled(next);
@@ -321,7 +328,7 @@ export default function FunnelChat({
     } catch {
       // ignora
     }
-    if (next) playSoftTone(true);
+    if (next) playChatSound("receive", true);
   };
 
   const handleResetConversation = () => {
@@ -381,7 +388,7 @@ export default function FunnelChat({
     setErrorMsg(null);
     setDraft((prev) => ({ ...prev, nome: cleaned }));
     setInputValue("");
-    playSoftTone(soundEnabled);
+    playChatSound("send", soundEnabled);
     setStep(draft.area ? "cidade" : "area");
   };
 
@@ -395,7 +402,7 @@ export default function FunnelChat({
     setShowCustomArea(false);
     setDraft((prev) => ({ ...prev, area: areaLabel }));
     setInputValue("");
-    playSoftTone(soundEnabled);
+    playChatSound("send", soundEnabled);
     setStep("cidade");
   };
 
@@ -429,7 +436,7 @@ export default function FunnelChat({
       });
       setSession(created);
       setInputValue(nextDraft.email);
-      playSoftTone(soundEnabled);
+      playChatSound("send", soundEnabled);
       setStep("email");
     } catch (err) {
       setErrorMsg(
@@ -467,7 +474,7 @@ export default function FunnelChat({
       setSession(updated);
       setDraft((prev) => ({ ...prev, email }));
       setInputValue("");
-      playSoftTone(soundEnabled);
+      playChatSound("send", soundEnabled);
       trackFunnelEvent("funil_email", {
         funnel_step: "email",
         area_cluster: draft.area || undefined,
@@ -521,7 +528,7 @@ export default function FunnelChat({
       const preview = buildLocalTechnicalPreview(extractedText, file.name);
       setStagedFile({ file, extension, extractedText, sizeLabel });
       setLocalPreview(preview);
-      playSoftTone(soundEnabled);
+      playChatSound("send", soundEnabled);
       trackFunnelEvent("funil_previa_local", {
         funnel_step: "upload",
         file_extension: extension,
@@ -566,7 +573,7 @@ export default function FunnelChat({
         targetJob,
       });
       setSession(updated);
-      playSoftTone(soundEnabled);
+      playChatSound("send", soundEnabled);
       trackFunnelEvent("funil_curriculo", {
         funnel_step: "cv",
         file_extension: stagedFile.extension,
@@ -643,12 +650,10 @@ export default function FunnelChat({
       {menuOpen && (
         <FunnelChatMenuOverlay
           compact={compact}
-          canGoBack={canGoBack}
           soundEnabled={soundEnabled}
           onClose={() => setMenuOpen(false)}
           onMinimize={onMinimize}
           onResetConversation={handleResetConversation}
-          onBackStep={handleBackStep}
           onToggleSound={handleToggleSound}
         />
       )}
@@ -662,13 +667,13 @@ export default function FunnelChat({
 
       {/* Barra secundária: Voltar + barra de progresso esmeralda */}
       {stepNum > 1 && stepNum < 7 && (
-        <div className="shrink-0 border-b border-slate-200 bg-slate-50">
+        <div className="shrink-0 border-b border-slate-200/70 bg-[#F7F7F5]">
           <div className="flex items-center justify-between px-4 py-1.5">
             {canGoBack ? (
               <button
                 type="button"
                 onClick={handleBackStep}
-                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs font-bold text-[#0A2540] hover:bg-slate-200/70"
+                className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-slate-600 hover:bg-slate-200/60 hover:text-[#0A2540]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Voltar uma etapa
@@ -676,11 +681,11 @@ export default function FunnelChat({
             ) : (
               <span />
             )}
-            <span className="text-xs font-semibold text-slate-600">
+            <span className="text-[11px] font-semibold text-slate-500">
               Etapa {stepNum} de 6
             </span>
           </div>
-          <div className="h-1 w-full bg-slate-200">
+          <div className="h-0.5 w-full bg-slate-200/80">
             <div
               className="h-full bg-emerald-500 transition-all duration-300"
               style={{ width: `${Math.round((stepNum / 6) * 100)}%` }}
@@ -694,30 +699,29 @@ export default function FunnelChat({
         ref={scrollContainerRef}
         role="log"
         aria-live="polite"
-        className={`flex-1 space-y-3.5 overflow-y-auto bg-white p-4 sm:p-5 ${
+        className={`flex-1 space-y-3.5 overflow-y-auto bg-[#F7F7F5] p-4 sm:p-5 ${
           compact ? "min-h-0" : "min-h-[340px] max-h-[620px]"
         }`}
       >
         {isHydrating ? (
-          <div
-            role="status"
-            className="inline-flex items-center gap-2 rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700"
-          >
-            <span>Carregando sua conversa</span>
-            <span className="inline-flex gap-1" aria-hidden="true">
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0A2540] motion-reduce:animate-none" />
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0A2540] [animation-delay:150ms] motion-reduce:animate-none" />
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0A2540] [animation-delay:300ms] motion-reduce:animate-none" />
+          <FunnelBotMessage className="inline-flex items-center gap-2 text-slate-700">
+            <span role="status" className="inline-flex items-center gap-2">
+              <span>Carregando sua conversa</span>
+              <span className="inline-flex gap-1" aria-hidden="true">
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0A2540] motion-reduce:animate-none" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0A2540] [animation-delay:150ms] motion-reduce:animate-none" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0A2540] [animation-delay:300ms] motion-reduce:animate-none" />
+              </span>
             </span>
-          </div>
+          </FunnelBotMessage>
         ) : (
           <>
             {isResumedBanner && activeName && (
-              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm leading-relaxed text-emerald-950">
+              <FunnelBotMessage variant="success">
                 Que bom te ver de volta, <strong>{activeName}</strong>! Guardei
                 o ponto onde você parou para você não precisar preencher tudo de
                 novo.
-              </div>
+              </FunnelBotMessage>
             )}
 
             {/* Etapa 1: Abertura conversacional com opções rápidas (estilo RD Station) */}
@@ -729,81 +733,81 @@ export default function FunnelChat({
             />
 
             {activeName && stepNum > 1 && (
-              <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-bold text-white">
+              <div className="ml-auto max-w-[82%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-semibold text-white shadow-xs">
                 {activeName}
               </div>
             )}
 
             {/* Etapa 2: Área + Micro-Dividendo */}
             {stepNum >= 2 && (
-              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
+              <FunnelBotMessage>
                 Prazer, <strong>{activeName}</strong>! Para eu ajustar os
                 critérios da triagem ao que as empresas realmente procuram no
                 seu perfil, <strong>em qual área você quer trabalhar?</strong>
-              </div>
+              </FunnelBotMessage>
             )}
 
             {activeArea && stepNum > 2 && (
               <>
-                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-bold text-white">
+                <div className="ml-auto max-w-[82%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-semibold text-white shadow-xs">
                   {activeArea}
                 </div>
-                <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-emerald-200/80 bg-emerald-50/50 p-3.5 text-sm leading-relaxed text-slate-800">
+                <FunnelBotMessage variant="success">
                   {getAreaMicroDividend(activeArea, activeName)}
-                </div>
+                </FunnelBotMessage>
               </>
             )}
 
             {/* Etapa 3: Cidade + Micro-Dividendo Local */}
             {stepNum >= 3 && (
-              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
+              <FunnelBotMessage>
                 E em qual <strong>cidade e estado</strong> você está buscando
                 vaga? Assim eu calibro a análise para o nível de concorrência da
                 sua região.
-              </div>
+              </FunnelBotMessage>
             )}
 
             {activeCidade && stepNum > 3 && (
               <>
-                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-bold text-white">
+                <div className="ml-auto max-w-[82%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-semibold text-white shadow-xs">
                   {activeCidade}
                 </div>
-                <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-emerald-200/80 bg-emerald-50/50 p-3.5 text-sm leading-relaxed text-slate-800">
+                <FunnelBotMessage variant="success">
                   Anotado (<strong>{activeCidade}</strong>). Em mercados como o
                   da sua região, os primeiros segundos de leitura e um cabeçalho
                   bem estruturado definem se você vai para a entrevista ou para
                   a pilha de descartados.
-                </div>
+                </FunnelBotMessage>
               </>
             )}
 
             {/* Etapa 4: E-mail + LGPD */}
             {stepNum >= 4 && (
-              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
+              <FunnelBotMessage>
                 Perfeito, <strong>{activeName}</strong>. Para onde eu envio uma
                 cópia segura do seu diagnóstico para você poder consultar no
                 celular ou imprimir quando precisar?
-              </div>
+              </FunnelBotMessage>
             )}
 
             {activeEmail && stepNum > 4 && (
-              <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-bold text-white">
+              <div className="ml-auto max-w-[82%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-semibold text-white shadow-xs">
                 {activeEmail}
               </div>
             )}
 
             {/* Etapa 5: Upload + Pré-checagem local ou alerta de PDF escaneado */}
             {stepNum >= 5 && (
-              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
+              <FunnelBotMessage>
                 Agora pode anexar seu currículo aqui embaixo (
                 <strong>PDF ou Word</strong>, até 5 MB). Vou fazer uma{" "}
                 <strong>checagem técnica inicial gratuita</strong> na hora
                 para ver se os robôs das empresas conseguem ler o seu arquivo.
-              </div>
+              </FunnelBotMessage>
             )}
 
             {scannedPdfDetected && step === "upload" && (
-              <div className="max-w-[94%] space-y-2 rounded-2xl rounded-tl-sm border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
+              <FunnelBotMessage variant="warning" className="space-y-2">
                 <p className="font-bold">
                   {activeName}, achei o motivo de você não estar recebendo
                   respostas!
@@ -818,24 +822,24 @@ export default function FunnelChat({
                   ou um <strong>PDF gerado direto do computador</strong>, envie
                   ela aqui embaixo para eu analisar corretamente:
                 </p>
-              </div>
+              </FunnelBotMessage>
             )}
 
             {showScannedHelp && step === "upload" && (
-              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-cyan-200 bg-cyan-50/70 p-3.5 text-xs leading-relaxed text-slate-800">
+              <FunnelBotMessage variant="info" className="text-xs">
                 {SCANNED_PDF_HELP_TIP}
-              </div>
+              </FunnelBotMessage>
             )}
 
             {activeFilename && stepNum > 5 && (
-              <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-bold text-white">
+              <div className="ml-auto max-w-[82%] rounded-2xl rounded-tr-sm bg-[#0D2B4E] px-4 py-2.5 text-sm font-semibold text-white shadow-xs">
                 Currículo anexado: {activeFilename}
               </div>
             )}
 
             {/* Variação A: Pré-checagem técnica local gratuita (custo R$ 0 IA) */}
             {localPreview && stepNum >= 6 && (
-              <div className="max-w-[94%] space-y-2 rounded-2xl rounded-tl-sm border border-emerald-200 bg-emerald-50/70 p-4 text-sm leading-relaxed text-emerald-950">
+              <FunnelBotMessage variant="success" className="space-y-2">
                 <p>
                   <strong>Boa notícia, {activeName}:</strong> o texto do seu
                   arquivo está legível e consegui extrair{" "}
@@ -848,12 +852,12 @@ export default function FunnelChat({
                   <strong>{activeArea || "sua área"}</strong>. Falta só um
                   detalhe antes de gerar seu Raio-X completo.
                 </p>
-              </div>
+              </FunnelBotMessage>
             )}
 
             {/* Etapa 6: Vaga Alvo */}
             {step === "vaga" && (
-              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
+              <FunnelBotMessage>
                 Último passo antes do seu diagnóstico: você quer comparar seu
                 currículo com uma <strong>vaga específica</strong> ou prefere
                 uma{" "}
@@ -861,137 +865,26 @@ export default function FunnelChat({
                   avaliação geral para {activeArea || "sua área"}
                 </strong>
                 ?
-              </div>
+              </FunnelBotMessage>
             )}
 
-            {/* Etapa 7: Transição Emocional -> Racional + Checkout Pix */}
-            {step === "checkout" && (
-              <>
-                <div className="max-w-[94%] space-y-2 rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
-                  <p>
-                    <strong>{activeName || "Pronto"}</strong>, seu currículo já
-                    está pronto para o <strong>Raio-X Completo</strong>. Em
-                    menos de 1 minuto após o pagamento, você recebe na tela e no
-                    e-mail <strong>{activeEmail}</strong>:
-                  </p>
-                  <ol className="list-decimal space-y-1 pl-4 text-slate-800">
-                    <li>
-                      <strong>Sua Nota ATS (0 a 100)</strong> para{" "}
-                      {activeArea || "sua área"};
-                    </li>
-                    <li>
-                      <strong>Os 3 erros exatos</strong> que estão travando suas
-                      entrevistas hoje;
-                    </li>
-                    <li>
-                      <strong>O que escrever no lugar</strong> (frases prontas e
-                      palavras-chave da área).
-                    </li>
-                  </ol>
-                  <p>
-                    É <strong>pagamento único de R$ 9,90 no Pix</strong> — sem
-                    mensalidade e sem cartão.
-                  </p>
-                </div>
-
-                <FunnelPixCheckoutCard
-                  session={session}
-                  fallbackEmail={activeEmail}
-                  pixExpired={pixExpired}
-                  isGeneratingPix={isGeneratingPix}
-                  copiedPix={copiedPix}
-                  onGeneratePix={() => void handleGeneratePix()}
-                  onCopyPixCode={() => void handleCopyPixCode()}
-                />
-
-                <div className="flex flex-col items-center gap-1 pt-1 text-center">
-                  {!isResumedBanner && (
-                    <p className="text-xs text-slate-600">
-                      Não quer continuar esta tentativa? Você pode enviar outro currículo do zero.
-                    </p>
-                  )}
-                  <button
-                    type="button"
-                    onClick={handleResetConversation}
-                    className="inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#0A2540] transition hover:bg-slate-100"
-                  >
-                    <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Analisar outro currículo / Iniciar nova análise</span>
-                  </button>
-                </div>
-              </>
-            )}
-
-            {/* Etapa 8: Processamento assíncrono pós-Pix */}
-            {step === "processing" && (
-              <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-[#0A2540]">
-                {session?.analysisStage === "failed" ? (
-                  <div className="space-y-3">
-                    <p className="font-bold text-[#BA2221]">
-                      Tivemos uma instabilidade rápida ao ler seu arquivo agora
-                      — mas seu pagamento já está garantido. Clique abaixo para
-                      tentar novamente sem pagar nada a mais.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setStep("upload")}
-                      className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 text-sm font-extrabold text-slate-950 hover:bg-emerald-400"
-                    >
-                      <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                      <span>Tentar análise novamente</span>
-                    </button>
-                  </div>
-                ) : (
-                  <div role="status" className="space-y-1.5">
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex gap-1.5" aria-hidden="true">
-                        <span className="h-2 w-2 animate-bounce rounded-full bg-emerald-600 motion-reduce:animate-none" />
-                        <span className="h-2 w-2 animate-bounce rounded-full bg-emerald-600 [animation-delay:150ms] motion-reduce:animate-none" />
-                        <span className="h-2 w-2 animate-bounce rounded-full bg-emerald-600 [animation-delay:300ms] motion-reduce:animate-none" />
-                      </span>
-                      <span className="font-bold text-[#0A2540]">
-                        {stageLabel}
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Etapa 9: Resultado Completo */}
-            {step === "result" && session?.analysisPreview && (
-              <>
-                <div className="max-w-[94%] space-y-2 rounded-2xl rounded-tl-sm border border-emerald-200 bg-emerald-50/70 p-4 text-sm leading-relaxed text-emerald-950">
-                  <p>
-                    <strong>Pronto, {activeName || "aqui está"}!</strong> Aqui
-                    está o seu <strong>Raio-X Completo</strong>.
-                  </p>
-                  <p className="text-slate-800">
-                    Comece aplicando os <strong>3 ajustes prioritários</strong>{" "}
-                    abaixo antes de enviar sua próxima candidatura — você não
-                    precisa refazer o currículo do zero, só corrigir o que os
-                    filtros estavam bloqueando. Também enviei uma cópia para{" "}
-                    <strong>{activeEmail}</strong>.
-                  </p>
-                </div>
-
-                <FunnelDiagnosticResultCard
-                  session={session}
-                  fallbackEmail={activeEmail}
-                />
-
-                <div className="flex justify-center pt-1">
-                  <button
-                    type="button"
-                    onClick={handleResetConversation}
-                    className="inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#0A2540] transition hover:bg-slate-100"
-                  >
-                    <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Analisar outro currículo / Iniciar nova análise</span>
-                  </button>
-                </div>
-              </>
-            )}
+            {/* Etapas 7, 8 e 9: Checkout Pix, Processamento e Resultado */}
+            <FunnelChatPostUploadSteps
+              step={step}
+              session={session}
+              activeName={activeName}
+              activeArea={activeArea}
+              activeEmail={activeEmail}
+              pixExpired={pixExpired}
+              isGeneratingPix={isGeneratingPix}
+              copiedPix={copiedPix}
+              isResumedBanner={isResumedBanner}
+              stageLabel={stageLabel}
+              onGeneratePix={() => void handleGeneratePix()}
+              onCopyPixCode={() => void handleCopyPixCode()}
+              onResetConversation={handleResetConversation}
+              onRetryUpload={() => setStep("upload")}
+            />
 
             {errorMsg && (
               <div
@@ -1046,12 +939,12 @@ export default function FunnelChat({
         )}
 
       {/* E. AVISO DISCRETO LGPD NA BASE DO CHAT */}
-      <div className="shrink-0 border-t border-slate-200 bg-white px-4 py-2 text-center text-xs text-slate-600">
+      <div className="shrink-0 bg-[#F7F7F5] px-4 py-2 text-center text-[11px] text-slate-500">
         Dados protegidos pela LGPD.{" "}
         <Link
           href="/privacidade#analise-curriculo"
           target="_blank"
-          className="font-semibold text-[#0A2540] underline hover:text-[#BA2221]"
+          className="font-semibold text-slate-600 underline hover:text-[#0A2540]"
         >
           Política de Privacidade
         </Link>

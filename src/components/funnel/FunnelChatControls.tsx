@@ -2,7 +2,7 @@
 
 import type { RefObject } from "react";
 import Link from "next/link";
-import { FileText, HelpCircle, Lock, Upload } from "lucide-react";
+import { ArrowRight, FileText, HelpCircle, Lock, Upload } from "lucide-react";
 import type { TargetJobInput } from "@/lib/funnel/apiClient";
 import { QUICK_AREAS } from "./funnelChatCopy";
 
@@ -73,11 +73,11 @@ export default function FunnelChatControls({
   onTargetJobSubmit,
 }: FunnelChatControlsProps) {
   return (
-    <div className="shrink-0 border-t border-slate-200 bg-slate-50 p-4">
+    <div className="shrink-0 border-t border-slate-200/70 bg-[#F7F7F5] px-4 pt-3 pb-2">
       {step === "nome" && (
         <form
           onSubmit={onNomeSubmit}
-          className="flex flex-col gap-2.5 sm:flex-row"
+          className="flex items-center gap-2"
         >
           <input
             type="text"
@@ -85,13 +85,14 @@ export default function FunnelChatControls({
             onChange={(e) => onInputChange(e.target.value)}
             placeholder="Digite seu primeiro nome..."
             autoComplete="given-name"
-            className="min-h-[48px] flex-1 rounded-xl border-2 border-slate-300 bg-white px-4 text-base text-[#0A2540] focus:border-[#0A2540] focus:outline-none"
+            className="h-11 flex-1 rounded-xl border border-slate-200 bg-white px-3.5 text-[15px] text-[#0A2540] shadow-2xs focus:border-[#0A2540] focus:outline-none"
           />
           <button
             type="submit"
-            className="min-h-[48px] shrink-0 cursor-pointer rounded-xl bg-emerald-500 px-6 text-base font-extrabold text-slate-950 shadow-sm transition hover:bg-emerald-400"
+            aria-label="Continuar"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#0A2540] text-white shadow-xs transition hover:bg-[#133863]"
           >
-            Continuar
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </button>
         </form>
       )}
@@ -108,7 +109,7 @@ export default function FunnelChatControls({
                 key={area}
                 type="button"
                 onClick={() => onAreaSelect(area)}
-                className="min-h-[48px] cursor-pointer rounded-full border-2 border-[#0A2540]/20 bg-white px-4 py-2 text-sm font-bold text-[#0A2540] transition hover:border-emerald-500 hover:bg-emerald-50/60"
+                className="min-h-[42px] cursor-pointer rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0A2540] shadow-2xs transition hover:border-slate-300 hover:bg-slate-50"
               >
                 {area}
               </button>
@@ -117,20 +118,21 @@ export default function FunnelChatControls({
           {showCustomArea && (
             <form
               onSubmit={onAreaSubmit}
-              className="flex flex-col gap-2 sm:flex-row"
+              className="flex items-center gap-2"
             >
               <input
                 type="text"
                 value={inputValue}
                 onChange={(e) => onInputChange(e.target.value)}
                 placeholder="Ex.: Recepcionista, Soldador, Zelador..."
-                className="min-h-[48px] flex-1 rounded-xl border-2 border-slate-300 bg-white px-4 text-base text-[#0A2540]"
+                className="h-11 flex-1 rounded-xl border border-slate-200 bg-white px-3.5 text-[15px] text-[#0A2540] shadow-2xs focus:border-[#0A2540] focus:outline-none"
               />
               <button
                 type="submit"
-                className="min-h-[48px] cursor-pointer rounded-xl bg-emerald-500 px-5 text-base font-extrabold text-slate-950 hover:bg-emerald-400"
+                aria-label="Confirmar"
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#0A2540] text-white shadow-xs transition hover:bg-[#133863]"
               >
-                Confirmar
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
             </form>
           )}
@@ -140,7 +142,7 @@ export default function FunnelChatControls({
       {step === "cidade" && (
         <form
           onSubmit={onCidadeSubmit}
-          className="flex flex-col gap-2.5 sm:flex-row"
+          className="flex items-center gap-2"
         >
           <input
             type="text"
@@ -148,14 +150,15 @@ export default function FunnelChatControls({
             onChange={(e) => onInputChange(e.target.value)}
             placeholder="Ex.: Campinas, SP"
             autoComplete="address-level2"
-            className="min-h-[48px] flex-1 rounded-xl border-2 border-slate-300 bg-white px-4 text-base text-[#0A2540] focus:border-[#0A2540] focus:outline-none"
+            className="h-11 flex-1 rounded-xl border border-slate-200 bg-white px-3.5 text-[15px] text-[#0A2540] shadow-2xs focus:border-[#0A2540] focus:outline-none"
           />
           <button
             type="submit"
             disabled={isBusy}
-            className="min-h-[48px] shrink-0 cursor-pointer rounded-xl bg-emerald-500 px-6 text-base font-extrabold text-slate-950 shadow-sm transition hover:bg-emerald-400 disabled:opacity-60"
+            aria-label={isBusy ? "Salvando..." : "Continuar"}
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#0A2540] text-white shadow-xs transition hover:bg-[#133863] disabled:opacity-60"
           >
-            {isBusy ? "Salvando..." : "Continuar"}
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </button>
         </form>
       )}

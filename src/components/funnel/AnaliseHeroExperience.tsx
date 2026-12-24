@@ -7,10 +7,8 @@ import {
   FileText,
   Loader2,
   RefreshCw,
-  ShieldCheck,
   Upload,
 } from "lucide-react";
-import Link from "next/link";
 import { extractTextFromUpload } from "@/lib/editorial/curriculo-ats/parser";
 import {
   buildLocalTechnicalPreview,
@@ -326,7 +324,7 @@ export default function AnaliseHeroExperience({
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
-  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleDrop = (e: React.DragEvent<HTMLButtonElement>) => {
     e.preventDefault();
     setIsDragging(false);
     const file = e.dataTransfer.files?.[0];
@@ -565,11 +563,11 @@ export default function AnaliseHeroExperience({
     <div id="upload-box" className="scroll-mt-20">
       {/* ESTADO 0: DROPZONE DIRETO NO HERO */}
       {stage === "idle" && (
-        <div className="rounded-3xl border border-white/15 bg-white/10 p-5 shadow-2xl backdrop-blur-md sm:p-7">
+<div className="mt-7 max-w-lg">
           {pendingResumeSession && (
             <div
               role="status"
-              className="mb-4 rounded-2xl border border-amber-300/40 bg-amber-500/15 p-3.5 text-left text-xs text-amber-100"
+              className="mb-4 wrap-anywhere rounded-lg border border-amber-300/40 bg-amber-500/15 p-3.5 text-left text-sm text-amber-100"
             >
               <p className="font-semibold text-white">
                 Você tem uma análise pendente de pagamento
@@ -586,14 +584,14 @@ export default function AnaliseHeroExperience({
                     setPendingResumeSession(null);
                     setCheckoutOpen(true);
                   }}
-                  className="cursor-pointer rounded-lg bg-emerald-400 px-3 py-1.5 font-bold text-slate-950 transition hover:bg-emerald-300"
+                  className="cursor-pointer rounded-lg min-h-11 bg-white px-3 font-bold text-[#0A2540] hover:bg-slate-100"
                 >
                   Continuar pagamento Pix
                 </button>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="cursor-pointer rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 font-semibold text-white transition hover:bg-white/20"
+                  className="cursor-pointer rounded-lg min-h-11 border border-white/25 bg-white/10 px-3 py-1.5 font-semibold text-white transition hover:bg-white/20"
                 >
                   Descartar e fazer nova análise
                 </button>
@@ -605,13 +603,14 @@ export default function AnaliseHeroExperience({
             type="file"
             accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
             onChange={handleFileInputChange}
-            className="sr-only"
+            className="hidden"
             aria-label="Selecionar currículo em PDF ou Word"
           />
 
           {!showPasteMode ? (
             <>
-              <div
+              <button
+                type="button"
                 onDragOver={(e) => {
                   e.preventDefault();
                   setIsDragging(true);
@@ -619,47 +618,26 @@ export default function AnaliseHeroExperience({
                 onDragLeave={() => setIsDragging(false)}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    fileInputRef.current?.click();
-                  }
-                }}
-                className={`relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-5 py-8 text-center transition sm:py-10 ${
-                  isDragging
-                    ? "border-emerald-400 bg-emerald-500/15"
-                    : "border-cyan-300/45 bg-[#071A2F]/55 hover:border-emerald-400/80 hover:bg-[#071A2F]/75"
-                }`}
+                aria-describedby="resume-formats"
+                className={`flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-lg px-4 py-3 text-base sm:text-lg font-bold text-[#0A2540] transition-colors sm:w-auto sm:px-8 [&>*]:pointer-events-none ${isDragging ? "bg-blue-100 ring-4 ring-white" : "bg-white hover:bg-[#e0ebf4]"}`}
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30">
-                  <Upload className="h-7 w-7" aria-hidden="true" />
-                </div>
-
-                <p className="mt-4 font-sans text-lg font-extrabold text-white sm:text-xl">
-                  Arraste seu currículo aqui ou clique para enviar
-                </p>
-                <p className="mt-1 text-xs font-medium text-slate-300 sm:text-sm">
-                  PDF ou Word (.docx) • Máx. 5 MB
-                </p>
-
-                <span className="mt-5 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-emerald-500 px-7 text-base font-extrabold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-400">
-                  <span>Verificar meu currículo grátis</span>
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                </span>
-              </div>
-
-              <div className="mt-4 text-center">
+                <Upload aria-hidden="true" className="size-5 shrink-0" />
+                Verificar meu currículo grátis
+              </button>
+              <p id="resume-formats" className="mt-3 text-base text-[#e0ebf4]">
+                <span className="hidden lg:inline">Arraste para o botão ou escolha um </span>
+                PDF ou Word (.docx) de até 5 MB.
+              </p>
+              <div className="mt-1 inline-block mr-6">
                 <button
                   type="button"
                   onClick={() => {
                     setErrorMsg(null);
                     setShowPasteMode(true);
                   }}
-                  className="cursor-pointer text-xs font-semibold text-cyan-200 underline underline-offset-4 hover:text-white sm:text-sm"
+                  className="min-h-11 cursor-pointer font-semibold text-white underline underline-offset-4 hover:no-underline"
                 >
-                  Prefere colar o texto do currículo? Clique aqui
+                  Colar o texto do currículo
                 </button>
               </div>
             </>
@@ -675,7 +653,7 @@ export default function AnaliseHeroExperience({
                 <button
                   type="button"
                   onClick={() => setShowPasteMode(false)}
-                  className="cursor-pointer text-xs font-semibold text-cyan-200 underline hover:text-white"
+                  className="cursor-pointer min-h-11 text-base font-semibold text-white underline hover:text-white"
                 >
                   Enviar arquivo PDF/Word
                 </button>
@@ -686,11 +664,11 @@ export default function AnaliseHeroExperience({
                 value={pastedText}
                 onChange={(e) => setPastedText(e.target.value)}
                 placeholder="Cole aqui seu nome, contato, experiências, formação e habilidades..."
-                className="w-full rounded-xl border border-white/20 bg-[#071A2F]/80 p-3.5 text-sm text-white placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none"
+                className="w-full rounded-xl border border-white/20 bg-[#071A2F]/80 p-3.5 text-base text-white placeholder:text-slate-300 focus:border-white"
               />
               <button
                 type="submit"
-                className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-base font-extrabold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-400"
+                className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-white px-6 text-lg font-bold text-[#0A2540] hover:bg-slate-100"
               >
                 <span>Verificar meu currículo grátis</span>
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -707,48 +685,26 @@ export default function AnaliseHeroExperience({
             </div>
           )}
 
-          <p className="mt-5 flex items-center justify-center gap-2 text-center text-xs text-slate-200">
-            <ShieldCheck
-              className="h-4 w-4 shrink-0 text-emerald-400"
-              aria-hidden="true"
-            />
-            <span>
-              A checagem gratuita roda no seu navegador. No relatório pago, o
-              texto é enviado à DeepSeek (provedor de IA) e armazenado em
-              servidor privado AWS para análise.{" "}
-              <Link
-                href="/privacidade#analise-curriculo"
-                className="underline hover:text-white"
-              >
-                Veja a Política de Privacidade
-              </Link>
-              .
-            </span>
-          </p>
-        </div>
-      )}
-
-      {stage === "idle" && (
-        <div className="mt-4 text-center">
           <button
             type="button"
+            aria-expanded={recoveryOpen}
             onClick={() => {
               setRecoveryOpen((prev) => !prev);
               setRecoveryStatus(null);
             }}
-            className="cursor-pointer text-xs font-semibold text-cyan-200 underline underline-offset-4 hover:text-white"
+            className="min-h-11 cursor-pointer text-left text-base text-[#e0ebf4] underline underline-offset-4 hover:no-underline"
           >
-            Já paguei e perdi o acesso? Recuperar meu relatório por e-mail
+            Recuperar relatório
           </button>
 
           {recoveryOpen && (
             <form
               onSubmit={handleRecoverySubmit}
-              className="mx-auto mt-3 max-w-md rounded-xl border border-white/15 bg-[#071A2F]/80 p-3 text-left"
+              className="mt-3 max-w-md rounded-xl border border-white/15 bg-[#071A2F]/80 p-3 text-left"
             >
               <label
                 htmlFor="recovery-email-input"
-                className="block text-xs font-bold text-slate-200"
+                className="block text-sm font-bold text-slate-200"
               >
                 E-mail usado na compra:
               </label>
@@ -760,18 +716,18 @@ export default function AnaliseHeroExperience({
                   value={recoveryEmail}
                   onChange={(e) => setRecoveryEmail(e.target.value)}
                   placeholder="seuemail@exemplo.com"
-                  className="min-h-[48px] flex-1 rounded-lg border border-white/20 bg-white px-3 text-sm text-[#0A2540] focus:outline-none"
+                  className="min-h-[48px] min-w-0 flex-1 rounded-lg border border-white/20 bg-white px-3 text-base text-[#0A2540]"
                 />
                 <button
                   type="submit"
                   disabled={isRecovering}
-                  className="min-h-[48px] cursor-pointer rounded-lg bg-[#BA2221] px-4 text-xs font-extrabold text-white hover:bg-[#9E1C1B] disabled:opacity-60"
+                  className="min-h-[48px] cursor-pointer rounded-lg bg-[#BA2221] px-4 text-sm font-extrabold text-white hover:bg-[#9E1C1B] disabled:opacity-60"
                 >
                   {isRecovering ? "Enviando..." : "Enviar link"}
                 </button>
               </div>
               {recoveryStatus && (
-                <p className="mt-2 text-xs font-semibold text-emerald-300">
+                <p className="mt-2 text-sm font-semibold text-emerald-300">
                   {recoveryStatus}
                 </p>
               )}
@@ -794,7 +750,7 @@ export default function AnaliseHeroExperience({
             />
             <div>
               <p className="font-sans text-lg font-extrabold text-[#0A2540]">
-                Analisando seu currículo como um robô de RH...
+                Verificando a leitura do currículo…
               </p>
               <p className="text-xs font-semibold text-slate-500">
                 Arquivo: {staged?.file.name}
@@ -910,9 +866,9 @@ export default function AnaliseHeroExperience({
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <button
                 type="submit"
-                className="inline-flex min-h-[52px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-base font-extrabold text-slate-950 shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-400"
+                className="inline-flex min-h-[52px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#0A2540] px-6 text-base font-bold text-white hover:bg-[#13385E]"
               >
-                <span>Gerar minha nota agora</span>
+                <span>Ver resultado gratuito</span>
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
               <button

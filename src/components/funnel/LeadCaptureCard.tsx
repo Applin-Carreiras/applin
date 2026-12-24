@@ -66,13 +66,6 @@ const LEADING_ROLES = [
   "Outro cargo",
 ] as const;
 
-const TOPIC_OPTIONS = [
-  { id: "ats", label: "Currículo Formatado para ATS" },
-  { id: "gupy", label: "Dicas para Gupy e Entrevistas" },
-  { id: "transicao", label: "Transição de Carreira" },
-  { id: "primeiro_emprego", label: "Primeiro Emprego e Estágio" },
-] as const;
-
 function getSuggestedRole(sourceCategory?: string, sourceSlug?: string): string {
   const combined = `${sourceCategory ?? ""} ${sourceSlug ?? ""}`.toLowerCase();
   if (
@@ -180,56 +173,41 @@ export default function LeadCaptureCard({
   const effectiveMode: CaptureVariant =
     mode ?? (variant === "quick_alert" ? "updates" : "progressive");
 
-  // Máquina de estados: 1 = Formulário progressivo, 2 = Perfilamento, 3 = Sucesso orientado a e-mail
+  // Máquina de estados: 1 = Captura rápida, 2 = Perfilamento opcional (resume_kit), 3 = Confirmação contextual
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [isExpanded, setIsExpanded] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Dados Step 1
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
-  const [consentAccepted, setConsentAccepted] = useState(false);
   const [newsletterOptIn, setNewsletterOptIn] = useState(false);
-  const [selectedTopics, setSelectedTopics] = useState<string[]>([
-    "ats",
-    "gupy",
-  ]);
 
-  // Dados Step 2 (Perfilamento)
+  const isEmailReady = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+  const showNameField = effectiveMode === "progressive" && isEmailReady;
+
+  // Dados Step 2 (Perfilamento — sem pré-seleção para não enviesar dados)
   const suggestedRole = getSuggestedRole(sourceCategory, sourceSlug);
   const [selectedRole, setSelectedRole] = useState<string>(
     suggestedRole || LEADING_ROLES[0]
   );
   const [customRole, setCustomRole] = useState("");
-  const [careerMoment, setCareerMoment] = useState<CareerMoment>(
-    "unemployed_seeking"
+  const [careerMoment, setCareerMoment] = useState<CareerMoment | undefined>(
+    undefined
   );
 
   // Dados do lead gravado
   const [submissionResult, setSubmissionResult] =
     useState<LeadSubmissionResult | null>(null);
 
-  const toggleTopic = (id: string) => {
-    setSelectedTopics((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
-
-  // Submissão do Step 1 (Entrada de baixo atrito)
+  // Submissão do Step 1 (Entrada de baixo atrito, consentimento explícito por ação — estilo SEJ)
   const handleStep1Submit = async (e: FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
 
     const cleanEmail = email.trim().toLowerCase();
-    if (!cleanEmail || !cleanEmail.includes("@")) {
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
       setErrorMessage("Por favor, informe um endereço de e-mail válido.");
-      return;
-    }
-    if (!consentAccepted) {
-      setErrorMessage(
-        "Marque a caixa de autorização para receber os envios no seu e-mail."
-      );
       return;
     }
 
@@ -247,18 +225,13 @@ export default function LeadCaptureCard({
         consentTextVersion: "2026-12-23",
         newsletterOptIn:
           effectiveMode === "updates" ? true : newsletterOptIn,
-        careerMoment,
         sourceSlug,
         sourcePageType,
-        metadata:
-          effectiveMode === "progressive"
-            ? { topics: selectedTopics }
-            : undefined,
       });
 
       setSubmissionResult(result);
-      // Avança para o Step 2 (perfilamento progressivo)
-      setStep(2);
+      // Para alertas/updates, vai direto à confirmação; para kit de currículo, abre perfilamento opcional
+      setStep(effectiveMode === "updates" ? 3 : 2);
     } catch (err) {
       setErrorMessage(
         err instanceof Error
@@ -302,6 +275,15 @@ export default function LeadCaptureCard({
   };
 
   const isCompact = layout === "compact";
+  const isCentered = !isCompact;
+  const isUpdatesFlow = variant === "quick_alert" || effectiveMode === "updates";
+
+  const step1ButtonText =
+    variant === "quick_alert"
+      ? "Quero Acompanhar →"
+      : "Receber Modelo no meu E-mail →";
+
+  const step1ButtonLabelWithoutArrow = step1ButtonText.replace(" →", "");
 
   const containerBaseClasses =
     layout === "inline"
@@ -313,6 +295,10 @@ export default function LeadCaptureCard({
   const inputClasses = isCompact
     ? "w-full rounded-md border border-border/80 bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition"
     : "w-full rounded-md border border-border/80 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition";
+
+  const primaryButtonClasses = isCompact
+    ? "w-full inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-4 py-2.5 text-[13px] font-bold leading-tight whitespace-nowrap shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+    : "w-full sm:w-auto inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-8 py-3.5 text-base font-bold whitespace-nowrap shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50";
 
   const defaultTitle =
     variant === "quick_alert"
@@ -334,13 +320,13 @@ export default function LeadCaptureCard({
       className={`${containerBaseClasses} ${className}`}
     >
       {/* ─────────────────────────────────────────────────────────────
-          ETAPA 1: ENTRADA DE BAIXO ATRITO (ESTILO SEJ)
+          ETAPA 1: CAPTURA RÁPIDA DE BAIXO ATRITO (ESTILO SEJ)
           ───────────────────────────────────────────────────────────── */}
       {step === 1 && (
-        <div className="max-w-xl">
+        <div className={isCentered ? "mx-auto max-w-2xl text-center" : "w-full text-left"}>
           {/* Ícone de Envelope com linhas de velocidade estilo SEJ */}
           <div
-            className={`${isCompact ? "mb-2.5" : "mb-4"} inline-flex items-center text-foreground`}
+            className={`${isCompact ? "mb-2.5" : "mb-4"} inline-flex items-center justify-center text-foreground`}
             aria-hidden="true"
           >
             <svg
@@ -391,7 +377,7 @@ export default function LeadCaptureCard({
               className={
                 isCompact
                   ? "text-xs sm:text-sm text-muted-foreground leading-relaxed"
-                  : "text-sm sm:text-base text-muted-foreground leading-relaxed"
+                  : "mx-auto max-w-xl text-sm sm:text-base text-muted-foreground leading-relaxed"
               }
             >
               {description ?? defaultDescription}
@@ -400,36 +386,38 @@ export default function LeadCaptureCard({
 
           <form
             onSubmit={handleStep1Submit}
-            className={isCompact ? "space-y-3" : "space-y-4"}
+            className={isCompact ? "space-y-3" : "mx-auto max-w-xl space-y-4"}
           >
-            {/* Campo Único Inicial: E-mail */}
-            <div>
-              <label htmlFor={`${componentId}-email`} className="sr-only">
-                Seu melhor e-mail
-              </label>
-              <input
-                id={`${componentId}-email`}
-                type="email"
-                required
-                autoComplete="email"
-                value={email}
-                onFocus={() => {
-                  if (effectiveMode === "progressive") setIsExpanded(true);
-                }}
-                onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                  setEmail(e.target.value);
-                  if (effectiveMode === "progressive" && !isExpanded) {
-                    setIsExpanded(true);
-                  }
-                }}
-                placeholder="Seu melhor e-mail*"
-                className={inputClasses}
-              />
-            </div>
+            {/* Campos: E-mail único inicialmente; em card/inline, E-mail + Nome ficam lado a lado após e-mail válido */}
+            <div
+              className={
+                showNameField && isCentered
+                  ? "grid grid-cols-1 sm:grid-cols-2 gap-3 text-left"
+                  : isCompact
+                  ? "space-y-2.5 text-left"
+                  : "mx-auto max-w-md text-left"
+              }
+            >
+              <div>
+                <label htmlFor={`${componentId}-email`} className="sr-only">
+                  Seu melhor e-mail
+                </label>
+                <input
+                  id={`${componentId}-email`}
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                    setEmail(e.target.value);
+                    if (errorMessage) setErrorMessage(null);
+                  }}
+                  placeholder="Seu melhor e-mail*"
+                  className={inputClasses}
+                />
+              </div>
 
-            {/* Micro-expansão fluida de dados complementares (Modo A progressive) */}
-            {effectiveMode === "progressive" && isExpanded && (
-              <div className={isCompact ? "space-y-3 pt-0.5 transition-all" : "space-y-4 pt-1 transition-all"}>
+              {showNameField && (
                 <div>
                   <label htmlFor={`${componentId}-name`} className="sr-only">
                     Seu nome completo (opcional)
@@ -446,35 +434,21 @@ export default function LeadCaptureCard({
                     className={inputClasses}
                   />
                 </div>
+              )}
+            </div>
 
-                {/* Tópicos de Interesse como pílulas selecionáveis (sem conflitar com checkboxes legais) */}
-                <div className="space-y-1.5 pt-0.5">
-                  <span className="block text-[11px] font-semibold text-foreground uppercase tracking-wider">
-                    Tópicos de Interesse (opcional)
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {TOPIC_OPTIONS.map((topic) => {
-                      const isChecked = selectedTopics.includes(topic.id);
-                      return (
-                        <button
-                          key={topic.id}
-                          type="button"
-                          aria-pressed={isChecked}
-                          onClick={() => toggleTopic(topic.id)}
-                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition select-none ${
-                            isChecked
-                              ? "border-[#0A2540] bg-[#0A2540] text-white dark:border-emerald-400 dark:bg-emerald-500 dark:text-[#071A2F]"
-                              : "border-border/80 bg-background text-foreground hover:border-foreground/50"
-                          }`}
-                        >
-                          <span aria-hidden="true">{isChecked ? "✓" : "+"}</span>
-                          <span>{topic.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
+            {showNameField && !isCompact && (
+              <label className="inline-flex items-center justify-center gap-2 text-xs text-muted-foreground cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={newsletterOptIn}
+                  onChange={(e) => setNewsletterOptIn(e.target.checked)}
+                  className="size-3.5 shrink-0 rounded border-border accent-[#0A2540] cursor-pointer"
+                />
+                <span>
+                  Quero receber também o Boletim Semanal do Applin (opcional).
+                </span>
+              </label>
             )}
 
             {errorMessage && (
@@ -483,92 +457,57 @@ export default function LeadCaptureCard({
               </p>
             )}
 
-            <div className={isCompact ? "pt-1" : "pt-2"}>
+            <div className={isCompact ? "pt-0.5" : "pt-1"}>
               <button
                 type="submit"
                 disabled={isLoading}
-                className={
-                  isCompact
-                    ? "w-full inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-4 py-2.5 text-[13px] font-bold leading-tight whitespace-nowrap shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
-                    : "w-full sm:w-auto inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-8 py-3.5 text-base font-bold whitespace-nowrap shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
-                }
+                className={primaryButtonClasses}
               >
-                {isLoading
-                  ? "Enviando..."
-                  : variant === "quick_alert"
-                  ? "Quero Acompanhar →"
-                  : "Receber Modelo no meu E-mail →"}
+                {isLoading ? "Enviando..." : step1ButtonText}
               </button>
             </div>
 
-            {/* Bloco dedicado de autorização e boletim semanal abaixo do botão */}
-            <div className="space-y-2.5 border-t border-emerald-900/10 dark:border-emerald-500/20 pt-3">
-              {effectiveMode === "progressive" && isExpanded && (
-                <label className="flex items-start gap-2.5 text-xs text-foreground cursor-pointer select-none leading-relaxed">
-                  <input
-                    type="checkbox"
-                    checked={newsletterOptIn}
-                    onChange={(e) => setNewsletterOptIn(e.target.checked)}
-                    className="mt-0.5 size-4 shrink-0 rounded border-border accent-[#0A2540] cursor-pointer"
-                  />
-                  <span>
-                    Quero receber também o Boletim Semanal do Applin (opcional).
-                  </span>
-                </label>
-              )}
-
-              <label className="flex items-start gap-2.5 text-xs text-muted-foreground cursor-pointer select-none leading-relaxed">
-                <input
-                  type="checkbox"
-                  checked={consentAccepted}
-                  onChange={(e) => {
-                    setConsentAccepted(e.target.checked);
-                    if (errorMessage) setErrorMessage(null);
-                  }}
-                  className="mt-0.5 size-4 shrink-0 rounded border-border accent-[#0A2540] cursor-pointer"
-                />
-                <span>
-                  {effectiveMode === "updates"
-                    ? "Concordo em receber novidades do Applin (no máximo 1 por semana, saída em 1 clique)."
-                    : "Concordo em receber este material e dicas de emprego do Applin (saída em 1 clique)."}{" "}
-                  <Link
-                    href="/privacidade"
-                    className="underline underline-offset-2 hover:text-foreground"
-                  >
-                    Política de Privacidade
-                  </Link>
-                  .
-                </span>
-              </label>
-
-              <p className="text-[11px] text-muted-foreground leading-relaxed">
-                Ao se cadastrar, você concorda com nossos{" "}
-                <Link
-                  href="/termos"
-                  className="underline underline-offset-2 hover:text-foreground"
-                >
-                  Termos de Uso
-                </Link>{" "}
-                e{" "}
-                <Link
-                  href="/privacidade"
-                  className="underline underline-offset-2 hover:text-foreground"
-                >
-                  Política de Privacidade
-                </Link>
-                . Zero spam: cancele quando quiser com um clique.
-              </p>
-            </div>
+            {/* Consentimento explícito por ação (estilo SEJ): zero bloqueio, texto único e transparente */}
+            <p
+              className={
+                isCompact
+                  ? "text-[11px] text-muted-foreground leading-relaxed"
+                  : "mx-auto max-w-md text-xs text-muted-foreground leading-relaxed"
+              }
+            >
+              Ao clicar em &ldquo;{step1ButtonLabelWithoutArrow}&rdquo;, você
+              concorda com nossos{" "}
+              <Link
+                href="/termos"
+                className="underline underline-offset-2 hover:text-foreground"
+              >
+                Termos de Uso
+              </Link>{" "}
+              e{" "}
+              <Link
+                href="/privacidade"
+                className="underline underline-offset-2 hover:text-foreground"
+              >
+                Política de Privacidade
+              </Link>
+              . Zero spam: cancele quando quiser com um clique.
+            </p>
           </form>
         </div>
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          ETAPA 2: PERFILAMENTO PROGRESSIVO (ESTILO SEJ)
+          ETAPA 2: PERFILAMENTO PROGRESSIVO OPCIONAL (APENAS RESUME_KIT)
           ───────────────────────────────────────────────────────────── */}
       {step === 2 && (
-        <div className={isCompact ? "max-w-xl space-y-4" : "max-w-xl space-y-6"}>
-          <div>
+        <div
+          className={
+            isCentered
+              ? `mx-auto max-w-xl space-y-5 text-left`
+              : `w-full space-y-4 text-left`
+          }
+        >
+          <div className={isCentered ? "text-center" : ""}>
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
               Inscrição confirmada
             </span>
@@ -588,13 +527,15 @@ export default function LeadCaptureCard({
                   : "mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed"
               }
             >
-              {variant === "quick_alert"
-                ? "Para enviarmos os resumos e guias mais úteis para o seu momento, responda rapidinho em 10 segundos:"
-                : "Para enviarmos os modelos e dicas mais adequados ao seu objetivo, responda rapidinho em 10 segundos:"}
+              Para enviarmos os modelos e dicas mais adequados ao seu objetivo,
+              responda rapidinho em 10 segundos (opcional):
             </p>
           </div>
 
-          <form onSubmit={handleStep2Submit} className={isCompact ? "space-y-3.5" : "space-y-5"}>
+          <form
+            onSubmit={handleStep2Submit}
+            className={isCompact ? "space-y-3.5" : "space-y-5"}
+          >
             {/* 1. Cargo ou Área pretendida (Select único) */}
             <div>
               <label
@@ -640,7 +581,7 @@ export default function LeadCaptureCard({
               )}
             </div>
 
-            {/* 2. Momento profissional (Botões de seleção direta — sem segundo dropdown colado) */}
+            {/* 2. Momento profissional (sem pré-seleção para evitar viés) */}
             <div className="border-t border-emerald-900/10 dark:border-emerald-500/20 pt-3">
               <span
                 id={`${componentId}-step2-career-moment-label`}
@@ -651,7 +592,11 @@ export default function LeadCaptureCard({
               <div
                 role="radiogroup"
                 aria-labelledby={`${componentId}-step2-career-moment-label`}
-                className="grid grid-cols-1 gap-1.5"
+                className={
+                  isCentered
+                    ? "grid grid-cols-1 sm:grid-cols-2 gap-2"
+                    : "grid grid-cols-1 gap-1.5"
+                }
               >
                 {CAREER_MOMENT_OPTIONS.map((opt) => {
                   const isSelected = careerMoment === opt.value;
@@ -691,17 +636,13 @@ export default function LeadCaptureCard({
               className={
                 isCompact
                   ? "pt-1 flex flex-col items-stretch gap-2.5 text-center"
-                  : "pt-2 flex flex-col sm:flex-row sm:items-center gap-3"
+                  : "pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-3"
               }
             >
               <button
                 type="submit"
                 disabled={isLoading}
-                className={
-                  isCompact
-                    ? "w-full inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-5 py-2.5 text-sm font-bold whitespace-nowrap shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
-                    : "w-full sm:w-auto inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-8 py-3.5 text-base font-bold whitespace-nowrap shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
-                }
+                className={primaryButtonClasses}
               >
                 {isLoading ? "Salvando..." : "Salvar Preferências"}
               </button>
@@ -719,11 +660,15 @@ export default function LeadCaptureCard({
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          ETAPA 3: CONFIRMAÇÃO ORIENTADA A E-MAIL (ZERO DOWNLOADS NA TELA)
+          ETAPA 3: CONFIRMAÇÃO CONTEXTUALIZADA (KIT VS. ALERTAS)
           ───────────────────────────────────────────────────────────── */}
       {step === 3 && (
         <div
-          className={isCompact ? "max-w-xl space-y-3.5" : "max-w-xl space-y-5"}
+          className={
+            isCentered
+              ? "mx-auto max-w-xl space-y-5 text-center"
+              : "w-full space-y-3.5 text-left"
+          }
           role="status"
           aria-live="polite"
         >
@@ -752,54 +697,72 @@ export default function LeadCaptureCard({
                   : "text-2xl font-serif font-bold tracking-tight text-foreground sm:text-3xl leading-snug"
               }
             >
-              Tudo pronto! Verifique seu e-mail
+              {isUpdatesFlow
+                ? "Inscrição confirmada!"
+                : "Tudo pronto! Verifique seu e-mail"}
             </h2>
-            <p className={isCompact ? "text-sm text-muted-foreground leading-relaxed" : "text-base text-muted-foreground leading-relaxed"}>
-              Enviamos os materiais e instruções diretamente para:
+            <p
+              className={
+                isCompact
+                  ? "text-sm text-muted-foreground leading-relaxed"
+                  : "text-base text-muted-foreground leading-relaxed"
+              }
+            >
+              {isUpdatesFlow
+                ? "Você passará a receber nossas atualizações semanais em:"
+                : "Enviamos os materiais e instruções diretamente para:"}
             </p>
-            <p className={isCompact ? "text-base font-semibold text-foreground break-all" : "text-lg font-semibold text-foreground break-all"}>
+            <p
+              className={
+                isCompact
+                  ? "text-base font-semibold text-foreground break-all"
+                  : "text-lg font-semibold text-foreground break-all"
+              }
+            >
               {email || "seu endereço de e-mail"}
             </p>
           </div>
 
-          <div className="rounded-xl border border-emerald-900/10 dark:border-emerald-500/20 bg-background/80 p-3.5 text-xs sm:text-sm text-muted-foreground leading-relaxed space-y-2">
-            <p>
-              <strong>Dica prática:</strong> caso não encontre nossa mensagem na
-              caixa de entrada em até 2 minutos, dê uma olhada na pasta de{" "}
-              <strong>Spam</strong> ou <strong>Promoções</strong>.
+          {isUpdatesFlow ? (
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              Enviamos no máximo 1 resumo por semana, sem spam e com saída em 1
+              clique.
             </p>
-            <p>
-              Adicione nosso e-mail aos seus contatos confiáveis para receber os
-              próximos alertas e guias sem bloqueios.
-            </p>
-          </div>
+          ) : (
+            <div className="rounded-xl border border-emerald-900/10 dark:border-emerald-500/20 bg-background/80 p-3.5 text-left text-xs sm:text-sm text-muted-foreground leading-relaxed space-y-2">
+              <p>
+                <strong>Dica prática:</strong> caso não encontre nossa mensagem
+                na caixa de entrada em até 2 minutos, dê uma olhada na pasta de{" "}
+                <strong>Spam</strong> ou <strong>Promoções</strong>.
+              </p>
+              <p>
+                Adicione nosso e-mail aos seus contatos confiáveis para receber
+                os próximos alertas e guias sem bloqueios.
+              </p>
+            </div>
+          )}
 
           <div
             className={
               isCompact
                 ? "pt-1 flex flex-col items-stretch gap-2.5 text-center"
-                : "pt-2 flex flex-col sm:flex-row sm:items-center gap-3"
+                : "pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-3"
             }
           >
-            <a
-              href={getEmailProviderUrl(email)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={
-                isCompact
-                  ? "w-full inline-flex min-h-[44px] items-center justify-center rounded-full bg-foreground text-background px-5 py-2.5 text-sm font-bold whitespace-nowrap shadow-xs transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  : "w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-full bg-foreground text-background px-8 py-3.5 text-base font-bold whitespace-nowrap shadow-xs transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              }
-            >
-              {getEmailProviderLabel(email)}
-            </a>
+            {!isUpdatesFlow && (
+              <a
+                href={getEmailProviderUrl(email)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={primaryButtonClasses}
+              >
+                {getEmailProviderLabel(email)}
+              </a>
+            )}
 
             <button
               type="button"
-              onClick={() => {
-                setStep(1);
-                setIsExpanded(false);
-              }}
+              onClick={() => setStep(1)}
               className="cursor-pointer text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground underline underline-offset-4 whitespace-nowrap"
             >
               Cadastrar outro e-mail

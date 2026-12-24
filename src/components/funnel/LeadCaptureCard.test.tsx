@@ -97,7 +97,7 @@ describe("LeadCaptureCard", () => {
   });
 
   describe("Interactive Flow (Step 1 -> Step 2 -> Step 3)", () => {
-    it("expands optional name and topic checkboxes on input focus/typing", async () => {
+    it("expands gradually: focus alone keeps collapsed, valid email unlocks name without hidden topics", async () => {
       const root = createRoot(container!);
       await act(async () => {
         root.render(<LeadCaptureCard variant="resume_kit" />);
@@ -106,26 +106,26 @@ describe("LeadCaptureCard", () => {
       const emailInput = container!.querySelector('input[type="email"]') as HTMLInputElement;
       expect(emailInput).not.toBeNull();
 
-      // Antes do foco/digitação, nome não está visível
-      expect(container!.querySelector('input[autoComplete="name"]')).toBeNull();
-
-      // Foca e digita no e-mail
+      // Apenas focar o e-mail NÃO abre campos extras
       await act(async () => {
         emailInput.focus();
       });
-      await setInputValue(emailInput, "candidato@gmail.com");
+      expect(container!.querySelector('input[autoComplete="name"]')).toBeNull();
+      expect(container!.textContent).not.toContain("Tópicos de Interesse");
 
-      // Agora campos expandidos aparecem
-      expect(container!.querySelector('input[autoComplete="name"]')).not.toBeNull();
-      expect(container!.textContent).toContain("Tópicos de Interesse");
-      expect(container!.textContent).toContain("Currículo Formatado para ATS");
+      // E-mail válido desbloqueia o campo de nome e boletim opcional, sem pills de tópicos
+      await setInputValue(emailInput, "candidato@gmail.com");
+      const nameInput = container!.querySelector('input[autoComplete="name"]') as HTMLInputElement;
+      expect(nameInput).not.toBeNull();
+      expect(container!.textContent).toContain("Boletim Semanal");
+      expect(container!.textContent).not.toContain("Tópicos de Interesse");
 
       await act(async () => {
         root.unmount();
       });
     });
 
-    it("submits step 1 and transitions to progressive profiling step 2", async () => {
+    it("submits step 1 directly (SEJ-style action consent) and transitions to step 2", async () => {
       const submitSpy = vi.spyOn(leadService, "submitLead").mockResolvedValue({
         success: true,
         leadId: "lead-abc-123",
@@ -157,11 +157,6 @@ describe("LeadCaptureCard", () => {
 
       await setInputValue(nameInput, "Severino José");
 
-      const checkboxes = container!.querySelectorAll('input[type="checkbox"]');
-      await act(async () => {
-        (checkboxes[checkboxes.length - 1] as HTMLInputElement).click();
-      });
-
       const submitBtn = container!.querySelector('button[type="submit"]') as HTMLButtonElement;
 
       await act(async () => {
@@ -172,15 +167,17 @@ describe("LeadCaptureCard", () => {
         expect.objectContaining({
           name: "Severino José",
           email: "severino@gmail.com",
+          consentAccepted: true,
           sourceSlug: "curriculo-para-porteiro",
         })
       );
 
-      // Etapa 2 de perfilamento deve ser exibida
+      // Etapa 2 de perfilamento deve ser exibida sem pré-seleção de momento profissional
       expect(container!.textContent).toContain("Você já está cadastrado e seja bem-vindo!");
       expect(container!.textContent).toContain("Qual é a sua área ou cargo pretendido?");
       expect(container!.textContent).toContain("Salvar Preferências");
       expect(container!.textContent).toContain("Pular e conferir meu e-mail →");
+      expect(container!.querySelectorAll('[role="radio"][aria-checked="true"]').length).toBe(0);
 
       await act(async () => {
         root.unmount();
@@ -209,21 +206,22 @@ describe("LeadCaptureCard", () => {
       });
 
       const emailInput = container!.querySelector('input[type="email"]') as HTMLInputElement;
-
       await setInputValue(emailInput, "maria@gmail.com");
 
-      const checkboxes = container!.querySelectorAll('input[type="checkbox"]');
-      await act(async () => {
-        (checkboxes[checkboxes.length - 1] as HTMLInputElement).click();
-      });
-
       const submitBtn = container!.querySelector('button[type="submit"]') as HTMLButtonElement;
-
       await act(async () => {
         submitBtn.click();
       });
 
-      // No Step 2, submete preferências
+      // No Step 2, seleciona momento profissional e submete preferências
+      const radioOption = Array.from(container!.querySelectorAll('[role="radio"]')).find((el) =>
+        el.textContent?.includes("Em busca do primeiro emprego")
+      ) as HTMLButtonElement;
+      expect(radioOption).toBeDefined();
+      await act(async () => {
+        radioOption.click();
+      });
+
       const saveBtn = Array.from(container!.querySelectorAll("button")).find((b) =>
         b.textContent?.includes("Salvar Preferências")
       );
@@ -236,7 +234,7 @@ describe("LeadCaptureCard", () => {
       expect(enrichSpy).toHaveBeenCalledWith(
         "lead-xyz-789",
         expect.objectContaining({
-          careerMoment: "unemployed_seeking",
+          careerMoment: "first_job",
         })
       );
 
@@ -271,16 +269,9 @@ describe("LeadCaptureCard", () => {
       });
 
       const emailInput = container!.querySelector('input[type="email"]') as HTMLInputElement;
-
       await setInputValue(emailInput, "carlos@outlook.com");
 
-      const checkboxes = container!.querySelectorAll('input[type="checkbox"]');
-      await act(async () => {
-        (checkboxes[checkboxes.length - 1] as HTMLInputElement).click();
-      });
-
       const submitBtn = container!.querySelector('button[type="submit"]') as HTMLButtonElement;
-
       await act(async () => {
         submitBtn.click();
       });
@@ -303,6 +294,45 @@ describe("LeadCaptureCard", () => {
       expect(container!.innerHTML).not.toContain("downloadUrlDocx");
       expect(container!.innerHTML).not.toContain("downloadUrlPdf");
       expect(container!.innerHTML).not.toContain("Baixar no Word");
+
+      await act(async () => {
+        root.unmount();
+      });
+    });
+
+    it("goes directly to contextualized step 3 for quick_alert updates flow", async () => {
+      vi.spyOn(leadService, "submitLead").mockResolvedValue({
+        success: true,
+        leadId: "lead-alert-999",
+        leadIntent: "tools_updates",
+        status: "new",
+        isExisting: false,
+      });
+
+      const root = createRoot(container!);
+      await act(async () => {
+        root.render(
+          <LeadCaptureCard
+            variant="quick_alert"
+            mode="updates"
+            leadIntent="tools_updates"
+            layout="inline"
+          />
+        );
+      });
+
+      const emailInput = container!.querySelector('input[type="email"]') as HTMLInputElement;
+      await setInputValue(emailInput, "ana@gmail.com");
+
+      const submitBtn = container!.querySelector('button[type="submit"]') as HTMLButtonElement;
+      await act(async () => {
+        submitBtn.click();
+      });
+
+      expect(container!.textContent).toContain("Inscrição confirmada!");
+      expect(container!.textContent).toContain("Você passará a receber nossas atualizações semanais em:");
+      expect(container!.textContent).toContain("ana@gmail.com");
+      expect(container!.textContent).not.toContain("Qual é a sua área ou cargo pretendido?");
 
       await act(async () => {
         root.unmount();

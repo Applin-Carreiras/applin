@@ -333,4 +333,21 @@ describe("FunnelChat v2.0 (Roteiro 9 Etapas com Micro-Dividendos & Pré-Checagem
     expect(resetSpy).toHaveBeenCalledTimes(1);
     expect(container!.textContent).toContain("Quero fazer o Raio-X do meu currículo");
   });
+
+  it("renders bot avatar icon alongside bot messages inside the conversation log", async () => {
+    await act(async () => {
+      root!.render(<FunnelChat />);
+    });
+
+    const log = container!.querySelector('[role="log"]');
+    expect(log).not.toBeNull();
+    const messageAvatars = log!.querySelectorAll(
+      'img[src="/images/assistente-applin.webp"]'
+    );
+    expect(messageAvatars.length).toBeGreaterThanOrEqual(1);
+
+    const header = container!.querySelector("header");
+    expect(header?.textContent).toContain("Assistente Applin");
+    expect(header?.textContent).not.toContain("Online agora");
+  });
 });

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createRoot, type Root } from "react-dom/client";
 import { act } from "react";
 import FunnelFloatingWidget from "./FunnelFloatingWidget";
+import { getFloatingCalloutPool } from "./funnelChatCopy";
 
 let mockPathname = "/blog/como-fazer-curriculo";
 
@@ -52,36 +53,44 @@ describe("FunnelFloatingWidget (Launcher Contextual v2.0)", () => {
     await act(async () => {
       root!.render(<FunnelFloatingWidget />);
     });
-    expect(container!.textContent).toContain(
-      "Seu currículo passa nos 6 segundos do recrutador? Faça o Raio-X."
-    );
+    expect(
+      getFloatingCalloutPool(mockPathname).some((msg) =>
+        container!.textContent?.includes(msg)
+      )
+    ).toBe(true);
 
     // Gupy / ATS
     mockPathname = "/blog/curriculo-para-gupy-ats";
     await act(async () => {
       root!.render(<FunnelFloatingWidget />);
     });
-    expect(container!.textContent).toContain(
-      "Mandando currículo sem resposta? Veja se o robô está te bloqueando."
-    );
+    expect(
+      getFloatingCalloutPool(mockPathname).some((msg) =>
+        container!.textContent?.includes(msg)
+      )
+    ).toBe(true);
 
     // Profissões
     mockPathname = "/profissoes/motorista-de-caminhao";
     await act(async () => {
       root!.render(<FunnelFloatingWidget />);
     });
-    expect(container!.textContent).toContain(
-      "Quer saber o que falta no seu currículo para essa área? Teste em 1 min."
-    );
+    expect(
+      getFloatingCalloutPool(mockPathname).some((msg) =>
+        container!.textContent?.includes(msg)
+      )
+    ).toBe(true);
 
     // Fallback global (Home)
     mockPathname = "/";
     await act(async () => {
       root!.render(<FunnelFloatingWidget />);
     });
-    expect(container!.textContent).toContain(
-      "Raio-X do seu currículo em 1 min · Diagnóstico ATS (R$ 9,90)"
-    );
+    expect(
+      getFloatingCalloutPool(mockPathname).some((msg) =>
+        container!.textContent?.includes(msg)
+      )
+    ).toBe(true);
   });
 
   it("hides itself on /analise route to avoid duplicating full-page experience", async () => {
