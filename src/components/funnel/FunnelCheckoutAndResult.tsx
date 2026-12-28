@@ -15,11 +15,24 @@ import {
 import {
   FunnelApiError,
   resendFunnelReportEmail,
+  simulateStagingPixApproval,
   updateFunnelMarketingOptIn,
   type AnalysisActionItemDto,
   type FunnelSessionDto,
 } from "@/lib/funnel/apiClient";
 import { trackFunnelEvent } from "@/lib/funnel/telemetry";
+
+function formatSessionPrice(session: FunnelSessionDto | null): string {
+  const amountBrl = session?.pixPayment?.amountBrl;
+  if (typeof amountBrl === "number" && Number.isFinite(amountBrl) && amountBrl > 0) {
+    return `R$ ${amountBrl.toFixed(2).replace(".", ",")}`;
+  }
+  const priceCents = session?.commercialTerms?.priceCents;
+  if (typeof priceCents === "number" && Number.isFinite(priceCents) && priceCents > 0) {
+    return `R$ ${(priceCents / 100).toFixed(2).replace(".", ",")}`;
+  }
+  return "R$ 9,90";
+}
 
 async function copyTextWithFallback(text: string): Promise<boolean> {
   try {
@@ -62,6 +75,27 @@ export function FunnelPixCheckoutCard(props: {
     onGeneratePix,
     onCopyPixCode,
   } = props;
+  const displayPrice = formatSessionPrice(session);
+  const [isSimulatingPix, setIsSimulatingPix] = useState(false);
+  const [simulateMsg, setSimulateMsg] = useState<string | null>(null);
+  const isStagingHost =
+    typeof window !== "undefined" &&
+    window.location.hostname === "dev.applin.com.br";
+
+  async function handleSimulateStagingPix() {
+    setIsSimulatingPix(true);
+    setSimulateMsg(null);
+    try {
+      await simulateStagingPixApproval();
+      setSimulateMsg("Pagamento simulado! Atualizando sua análise...");
+    } catch (err) {
+      setSimulateMsg(
+        err instanceof Error ? err.message : "Não foi possível simular o Pix."
+      );
+    } finally {
+      setIsSimulatingPix(false);
+    }
+  }
 
   return (
     <div className="space-y-4">
@@ -76,7 +110,7 @@ export function FunnelPixCheckoutCard(props: {
             </h2>
           </div>
           <span className="rounded-full bg-[#0A2540] px-3 py-1 text-xs font-extrabold text-emerald-300">
-            R$ 9,90 · Pagamento único
+            {displayPrice} · Pagamento único
           </span>
         </div>
 
@@ -162,7 +196,7 @@ export function FunnelPixCheckoutCard(props: {
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={`data:image/png;base64,${session.pixPayment.qrCodeBase64}`}
-                    alt="QR Code Pix para pagamento de R$ 9,90"
+                    alt={`QR Code Pix para pagamento de ${displayPrice}`}
                     className="h-40 w-40 rounded-lg border border-slate-200 p-2 sm:h-44 sm:w-44"
                   />
                 ) : null}
@@ -180,6 +214,26 @@ export function FunnelPixCheckoutCard(props: {
               <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
               <span>Aguardando confirmação automática do pagamento...</span>
             </div>
+
+            {isStagingHost && (
+              <div className="pt-1 text-center">
+                <button
+                  type="button"
+                  disabled={isSimulatingPix}
+                  onClick={() => void handleSimulateStagingPix()}
+                  className="inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-lg border border-dashed border-amber-500 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 transition-colors hover:bg-amber-100 disabled:opacity-50"
+                >
+                  {isSimulatingPix
+                    ? "Simulando pagamento..."
+                    : "Simular pagamento Pix (Staging)"}
+                </button>
+                {simulateMsg && (
+                  <p className="mt-1.5 text-xs font-medium text-amber-900">
+                    {simulateMsg}
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         )}
 

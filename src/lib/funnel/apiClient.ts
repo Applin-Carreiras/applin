@@ -1,4 +1,4 @@
-import { getFunnelApiBaseUrl, isFunnelEnabled } from "./featureFlag";
+import { getFunnelApiBaseUrl } from "./featureFlag";
 
 export const FUNNEL_PRIVACY_POLICY_VERSION = "2026-12-16";
 
@@ -138,27 +138,17 @@ export interface FunnelRequestOptions {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
   signal?: AbortSignal;
-  /** Ignora a feature flag (usado apenas em healthchecks administrativos). */
-  bypassFeatureFlag?: boolean;
 }
 
 /**
  * Cliente tipado único do portal para o Worker `applin-api` (`/api/funil/*`).
  * - Opera na mesma origem com `credentials: "include"` (sessão em cookie HttpOnly).
  * - Não carrega nem envia nenhum secret do funil.
- * - Respeita a feature flag `NEXT_PUBLIC_FUNNEL_ENABLED`.
  */
 export async function funnelRequest<T>(
   path: string,
   options: FunnelRequestOptions = {}
 ): Promise<T> {
-  if (!options.bypassFeatureFlag && !isFunnelEnabled()) {
-    throw new FunnelApiError(
-      503,
-      "FUNNEL_DISABLED",
-      "O funil de análise de currículo está temporariamente desativado."
-    );
-  }
 
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const fullPath = normalizedPath.startsWith("/api/funil")
@@ -205,7 +195,6 @@ export function getFunnelHealth(
   return funnelRequest<FunnelHealthResponse>("/health", {
     method: "GET",
     signal,
-    bypassFeatureFlag: true,
   });
 }
 
@@ -324,6 +313,14 @@ export function createFunnelPixCheckout(): Promise<FunnelPixCheckoutResponse> {
   return funnelRequest<FunnelPixCheckoutResponse>("/checkout/pix", {
     method: "POST",
   });
+}
+
+export async function simulateStagingPixApproval(): Promise<FunnelSessionDto> {
+  const res = await funnelRequest<{ session: FunnelSessionDto }>(
+    "/checkout/pix/simulate-approval",
+    { method: "POST" }
+  );
+  return res.session;
 }
 
 export async function markFunnelNotificationsRead(): Promise<void> {
