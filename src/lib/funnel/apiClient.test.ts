@@ -5,7 +5,6 @@ import {
   getFunnelHealth,
   resetFunnelSession,
 } from "./apiClient";
-import { isFunnelEnabled } from "./featureFlag";
 
 describe("Funnel API Client ([Funil 24])", () => {
   const originalFetch = global.fetch;
@@ -16,18 +15,7 @@ describe("Funnel API Client ([Funil 24])", () => {
     vi.restoreAllMocks();
   });
 
-  it("blocks funnel requests with 503 FUNNEL_DISABLED when feature flag is off", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "false");
-    expect(isFunnelEnabled()).toBe(false);
-
-    await expect(funnelRequest("/session")).rejects.toMatchObject({
-      status: 503,
-      code: "FUNNEL_DISABLED",
-    });
-  });
-
   it("calls same-origin /api/funil/* with credentials include and no secrets", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
     vi.stubEnv("NEXT_PUBLIC_FUNNEL_API_BASE_URL", "");
 
     const fetchMock = vi.fn().mockResolvedValue({
@@ -58,9 +46,7 @@ describe("Funnel API Client ([Funil 24])", () => {
     );
   });
 
-  it("allows getFunnelHealth even when feature flag is off", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "false");
-
+  it("allows getFunnelHealth", async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       status: 200,
@@ -87,8 +73,6 @@ describe("Funnel API Client ([Funil 24])", () => {
   });
 
   it("throws typed FunnelApiError on non-2xx API responses", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
-
     global.fetch = vi.fn().mockResolvedValue({
       ok: false,
       status: 429,
@@ -106,7 +90,6 @@ describe("Funnel API Client ([Funil 24])", () => {
   });
 
   it("calls DELETE /api/funil/session in resetFunnelSession and swallows network errors", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
     vi.stubEnv("NEXT_PUBLIC_FUNNEL_API_BASE_URL", "");
 
     const fetchMock = vi.fn().mockResolvedValue({

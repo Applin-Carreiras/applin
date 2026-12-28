@@ -6,7 +6,6 @@ describe("resolveArticleFunnelKit (Padrão RD Station)", () => {
     const kit = resolveArticleFunnelKit({
       slug: "como-enviar-curriculo-pelo-whatsapp",
       cluster: "oficios-e-curriculo",
-      funnelEnabled: true,
     });
 
     expect(kit.openingBanner.desktopSrc).toBe("/banners/banner-curriculo-desktop.webp");
@@ -20,7 +19,6 @@ describe("resolveArticleFunnelKit (Padrão RD Station)", () => {
     const kit = resolveArticleFunnelKit({
       slug: "tabela-inss-2027-faixas-aliquotas-calcular",
       cluster: "direitos-e-dinheiro",
-      funnelEnabled: true,
     });
 
     expect(kit.openingBanner.desktopSrc).toBe("/banners/banner-clt-desktop.webp");

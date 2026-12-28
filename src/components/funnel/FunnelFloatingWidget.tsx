@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { FileSearch } from "lucide-react";
-import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 import { getFloatingCalloutPool, resolveFloatingCallout } from "./funnelChatCopy";
 
 // Carregado sob demanda somente quando o leitor abre o drawer (zero impacto em Core Web Vitals)
@@ -18,20 +17,11 @@ const FunnelChat = dynamic(() => import("./FunnelChat"), {
   ),
 });
 
-export interface FunnelFloatingWidgetProps {
-  /** Resolvido no Server Component para evitar hydration mismatch de env vars. */
-  funnelEnabled?: boolean;
-}
-
-export default function FunnelFloatingWidget({
-  funnelEnabled,
-}: FunnelFloatingWidgetProps = {}) {
+export default function FunnelFloatingWidget() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [calloutDismissed, setCalloutDismissed] = useState(false);
   const [calloutIndex, setCalloutIndex] = useState<number>(0);
-
-  const active = funnelEnabled ?? isFunnelEnabled();
 
   useEffect(() => {
     const pool = getFloatingCalloutPool(pathname);
@@ -44,16 +34,15 @@ export default function FunnelFloatingWidget({
 
   // Trava rolagem do artigo por trás quando o chat ocupa 100% da tela no smartphone
   useEffect(() => {
-    if (!active || !open || typeof window === "undefined") return;
+    if (!open || typeof window === "undefined") return;
     if (window.innerWidth >= 640) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prevOverflow;
     };
-  }, [active, open]);
+  }, [open]);
 
-  if (!active) return null;
   if (
     pathname?.startsWith("/analise") ||
     pathname?.startsWith("/servicos/analisar-curriculo")

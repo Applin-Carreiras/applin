@@ -6,10 +6,6 @@ import {
   trackNavSelect,
   trackNavView,
 } from "./navigation";
-import {
-  isFunnelEnabled,
-  isServicesPromotionEnabled,
-} from "@/lib/funnel/featureFlag";
 
 const trackEventMock = vi.fn();
 const capturePostHogEventMock = vi.fn();
@@ -92,21 +88,5 @@ describe("navigation analytics & services feature flag", () => {
       destination_path: "/ferramentas/consulta-cbo",
       page_type: "article",
     });
-  });
-
-  it("blocks services promotion whenever funnel is disabled, even if promotion flag is true", () => {
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "false");
-    vi.stubEnv("NEXT_PUBLIC_SERVICES_PROMOTION_ENABLED", "true");
-    expect(isFunnelEnabled()).toBe(false);
-    expect(isServicesPromotionEnabled()).toBe(false);
-
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
-    vi.stubEnv("NEXT_PUBLIC_SERVICES_PROMOTION_ENABLED", "false");
-    expect(isFunnelEnabled()).toBe(true);
-    expect(isServicesPromotionEnabled()).toBe(false);
-
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
-    vi.stubEnv("NEXT_PUBLIC_SERVICES_PROMOTION_ENABLED", "true");
-    expect(isServicesPromotionEnabled()).toBe(true);
   });
 });

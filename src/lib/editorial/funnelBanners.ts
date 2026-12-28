@@ -94,7 +94,6 @@ function resolveCltToolTarget(slug: string): {
 export function resolveArticleFunnelKit(input: {
   slug: string;
   cluster?: string;
-  funnelEnabled?: boolean;
 }): ArticleFunnelKit {
   const utm = `utm_source=artigo&utm_campaign=${encodeURIComponent(input.slug)}`;
 
@@ -126,8 +125,6 @@ export function resolveArticleFunnelKit(input: {
     };
   }
 
-  const analiseAvailable = Boolean(input.funnelEnabled);
-
   return {
     openingBanner: {
       id: "curriculo",
@@ -139,21 +136,13 @@ export function resolveArticleFunnelKit(input: {
       ctaLabel: "Criar currículo grátis",
       href: `/ferramentas/gerador-curriculo-ats?${utm}&utm_medium=banner_pos_abertura`,
     },
-    inlineAction: analiseAvailable
-      ? {
-          title: "Já tem um currículo pronto?",
-          description:
-            "Confira grátis se o arquivo está legível e veja 3 ajustes prioritários por R$ 9,90 no Pix.",
-          ctaLabel: "Verificar currículo",
-          href: `/servicos/analisar-curriculo?${utm}&utm_medium=card_inline`,
-        }
-      : {
-          title: "Gerador de Currículo ATS Grátis:",
-          description:
-            "Preencha ou importe seu arquivo para baixar em PDF e Word em 1 coluna, sem cadastro.",
-          ctaLabel: "Montar grátis",
-          href: `/ferramentas/gerador-curriculo-ats?${utm}&utm_medium=card_inline`,
-        },
+    inlineAction: {
+      title: "Já tem um currículo pronto?",
+      description:
+        "Confira grátis se o arquivo está legível e veja 3 ajustes prioritários por R$ 9,90 no Pix.",
+      ctaLabel: "Verificar currículo",
+      href: `/servicos/analisar-curriculo?${utm}&utm_medium=card_inline`,
+    },
     inlineCallout: {
       label: "Vai enviar o currículo pelo celular?",
       linkText:
