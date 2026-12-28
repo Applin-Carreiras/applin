@@ -21,7 +21,6 @@ import BlogTopicTags from "@/components/blog/BlogTopicTags";
 import EditorialPostOpeningBanner from "@/components/editorial/EditorialPostOpeningBanner";
 import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
 import { resolveArticleFunnelKit } from "@/lib/editorial/funnelBanners";
-import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 import { renderInlineContent } from "@/components/blog/BlogBlockRenderer";
 import { getBlogArticleToc } from "@/lib/editorial/blogToc";
 import MostReadArticlesSection from "@/components/editorial/MostReadArticlesSection";
@@ -178,7 +177,6 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   const funnelKit = resolveArticleFunnelKit({
     slug: post.slug,
     cluster: post.cluster,
-    funnelEnabled: isFunnelEnabled(),
   });
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);

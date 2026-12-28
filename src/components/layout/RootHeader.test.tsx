@@ -7,21 +7,21 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("RootHeader (Applin 3.0: Single-row Header, Unified Tree & A11y)", () => {
-  it("renders single-row desktop bar and unified links in SSR HTML (pilot mode without Services)", () => {
-    const html = renderToStaticMarkup(
-      <RootHeader funnelEnabled={true} servicesPromotionEnabled={false} />,
-    );
+  it("renders single-row desktop bar and unified links in SSR HTML with Services always active", () => {
+    const html = renderToStaticMarkup(<RootHeader />);
 
     // Primary 1st-level desktop labels
     expect(html).toContain("Guias");
     expect(html).toContain("Notícias");
     expect(html).toContain("Profissões e salários");
+    expect(html).toContain("Serviços");
     expect(html).toContain("Ferramentas grátis");
     expect(html).toContain("Entrar");
 
-    // Services hidden while promotion flag is off (even with pilot funnel enabled)
-    expect(html).not.toContain("Analisar currículo");
-    expect(html).not.toContain('href="/servicos/analisar-curriculo"');
+    // Services always visible and omits catalog link with 1 service
+    expect(html).toContain("Analisar currículo");
+    expect(html).toContain("Prévia grátis e análise completa paga");
+    expect(html).toContain('href="/servicos/analisar-curriculo"');
     expect(html).not.toContain("Ver todos os serviços");
 
     // Collapsed dropdown/drawer links remain in HTML for SEO crawlability
@@ -40,22 +40,6 @@ describe("RootHeader (Applin 3.0: Single-row Header, Unified Tree & A11y)", () =
     expect(html).not.toContain("recursos-gratuitos");
     expect(html).not.toContain("Central de Ajuda");
     expect(html).not.toContain("Política Editorial");
-  });
-
-  it("renders Services group only when both funnel and promotion flags are enabled", () => {
-    const disabledByFunnel = renderToStaticMarkup(
-      <RootHeader funnelEnabled={false} servicesPromotionEnabled={true} />,
-    );
-    expect(disabledByFunnel).not.toContain("Analisar currículo");
-
-    const enabled = renderToStaticMarkup(
-      <RootHeader funnelEnabled={true} servicesPromotionEnabled={true} />,
-    );
-    expect(enabled).toContain("Serviços");
-    expect(enabled).toContain("Analisar currículo");
-    expect(enabled).toContain("Prévia grátis e análise completa paga");
-    expect(enabled).toContain('href="/servicos/analisar-curriculo"');
-    expect(enabled).not.toContain("Ver todos os serviços");
   });
 
   it("ensures touch targets, landmarks, drawer width, and relationship block meet A11y specs", () => {

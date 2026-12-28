@@ -9,7 +9,6 @@ const stagingEnv = {
   NEXT_PUBLIC_APP_ENV: "staging",
   NEXT_PUBLIC_SITE_URL: "https://dev.applin.com.br",
   BLOG_CDN_BASE_URL: "https://cdn.applin.com.br",
-  NEXT_PUBLIC_FUNNEL_ENABLED: "true",
 };
 
 function run(args) {

@@ -1,27 +1,17 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   buildAnaliseServiceJsonLd,
   generateMetadata,
 } from "./page";
 import { RESUME_ANALYSIS_OFFER } from "@/lib/funnel/catalog";
-import * as featureFlag from "@/lib/funnel/featureFlag";
 
 describe("/servicos/analisar-curriculo SEO & GEO metadata/structured data", () => {
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
-
-  it("sets canonical URL and index/follow when funnel is enabled, and noindex when disabled", () => {
-    vi.spyOn(featureFlag, "isFunnelEnabled").mockReturnValue(true);
-    const metaEnabled = generateMetadata();
-    expect(metaEnabled.alternates?.canonical).toBe(
+  it("sets canonical URL and index/follow metadata", () => {
+    const meta = generateMetadata();
+    expect(meta.alternates?.canonical).toBe(
       RESUME_ANALYSIS_OFFER.canonicalUrl
     );
-    expect(metaEnabled.robots).toEqual({ index: true, follow: true });
-
-    vi.spyOn(featureFlag, "isFunnelEnabled").mockReturnValue(false);
-    const metaDisabled = generateMetadata();
-    expect(metaDisabled.robots).toEqual({ index: false, follow: false });
+    expect(meta.robots).toEqual({ index: true, follow: true });
   });
 
   it("emits consistent Service, Offer, Organization and BreadcrumbList JSON-LD from central catalog", () => {

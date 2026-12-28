@@ -37,17 +37,7 @@ describe("FunnelFloatingWidget (Launcher Contextual v2.0)", () => {
     root = null;
   });
 
-  it("renders nothing when NEXT_PUBLIC_FUNNEL_ENABLED is off", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "false");
-    await act(async () => {
-      root!.render(<FunnelFloatingWidget />);
-    });
-    expect(container!.innerHTML).toBe("");
-  });
-
   it("adapts callout copy to non-article context (Profissões, Global) and hides on /blog and /noticias", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
-
     // Oculto em artigos do blog
     mockPathname = "/blog/como-fazer-curriculo";
     await act(async () => {
@@ -86,7 +76,6 @@ describe("FunnelFloatingWidget (Launcher Contextual v2.0)", () => {
   });
 
   it("hides itself on /analise route to avoid duplicating full-page experience", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
     mockPathname = "/analise";
     await act(async () => {
       root!.render(<FunnelFloatingWidget />);
@@ -95,7 +84,6 @@ describe("FunnelFloatingWidget (Launcher Contextual v2.0)", () => {
   });
 
   it("opens 100% full-screen on mobile viewports when launcher button is clicked on eligible routes", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
     mockPathname = "/profissoes/motorista-de-caminhao";
     await act(async () => {
       root!.render(<FunnelFloatingWidget />);

@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, Copy, Loader2, Lock, RefreshCw } from "lucide-react";
-import type { FunnelSessionDto, TargetJobInput } from "@/lib/funnel/apiClient";
+import {
+  simulateStagingPixApproval,
+  type FunnelSessionDto,
+  type TargetJobInput,
+} from "@/lib/funnel/apiClient";
 import { RESUME_ANALYSIS_OFFER } from "@/lib/funnel/catalog";
 
 declare global {
@@ -97,7 +101,27 @@ export default function AnaliseInlineCheckout({
   const [countdown, setCountdown] = useState(() =>
     formatCountdown(session?.pixPayment?.expiresAt)
   );
+  const [isSimulatingPix, setIsSimulatingPix] = useState(false);
+  const [simulateMsg, setSimulateMsg] = useState<string | null>(null);
+  const isStagingHost =
+    typeof window !== "undefined" &&
+    window.location.hostname === "dev.applin.com.br";
   const displayPrice = formatSessionPrice(session);
+
+  async function handleSimulateStagingPix() {
+    setIsSimulatingPix(true);
+    setSimulateMsg(null);
+    try {
+      await simulateStagingPixApproval();
+      setSimulateMsg("Pagamento simulado! Atualizando sua análise...");
+    } catch (err) {
+      setSimulateMsg(
+        err instanceof Error ? err.message : "Não foi possível simular o Pix."
+      );
+    } finally {
+      setIsSimulatingPix(false);
+    }
+  }
   const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
   const turnstileWidgetIdRef = useRef<string | null>(null);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || "";
@@ -477,6 +501,26 @@ export default function AnaliseInlineCheckout({
                   Aguardando confirmação automática do pagamento Pix...
                 </span>
               </div>
+
+              {isStagingHost && (
+                <div className="order-4 text-center">
+                  <button
+                    type="button"
+                    disabled={isSimulatingPix}
+                    onClick={() => void handleSimulateStagingPix()}
+                    className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-lg border border-dashed border-amber-500 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-900 transition-colors hover:bg-amber-100 disabled:opacity-50"
+                  >
+                    {isSimulatingPix
+                      ? "Simulando pagamento..."
+                      : "Simular pagamento Pix (Staging)"}
+                  </button>
+                  {simulateMsg && (
+                    <p className="mt-1.5 text-xs font-medium text-amber-900">
+                      {simulateMsg}
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </div>

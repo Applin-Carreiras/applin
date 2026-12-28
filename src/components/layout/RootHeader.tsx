@@ -45,10 +45,6 @@ const COLORS = {
 export interface RootHeaderProps {
   /** Optional variant preserved for API compatibility across routes. */
   variant?: "landing" | "blog";
-  /** Resolvido no Server Component para evitar hydration mismatch de env vars. */
-  funnelEnabled?: boolean;
-  /** Controla divulgação pública do grupo Serviços (exige funil ativo). */
-  servicesPromotionEnabled?: boolean;
 }
 
 export function isEditorialNavItemActive(
@@ -76,8 +72,6 @@ function mapNavPageTypeToLeadSource(pageType: NavPageType): SourcePageType {
 
 export default function RootHeader({
   variant: _variant,
-  funnelEnabled = false,
-  servicesPromotionEnabled = false,
 }: RootHeaderProps = {}) {
   const [drawerOpenPath, setDrawerOpenPath] = useState<string | null>(null);
   const [openDesktopGroup, setOpenDesktopGroup] = useState<{
@@ -107,11 +101,7 @@ export default function RootHeader({
   const activeEditorialSection =
     getEditorialSectionFromPath(normalizedPath) ?? contextEditorialSection;
 
-  const canShowServices = Boolean(funnelEnabled && servicesPromotionEnabled);
-  const navItems = useMemo(
-    () => getPrimaryNavigation(canShowServices),
-    [canShowServices],
-  );
+  const navItems = useMemo(() => getPrimaryNavigation(), []);
   const pageType = useMemo(
     () => classifyNavPageType(normalizedPath),
     [normalizedPath],
@@ -157,11 +147,11 @@ export default function RootHeader({
     if (typeof window === "undefined") return;
     const isDesktop = window.matchMedia?.("(min-width: 1024px)")?.matches ?? true;
     const surface = isDesktop ? "desktop_bar" : "mobile_bar";
-    const key = `${surface}:${pageType}:${canShowServices}`;
+    const key = `${surface}:${pageType}`;
     if (trackedPageViewRef.current === key) return;
     trackedPageViewRef.current = key;
-    trackNavView({ surface, pageType, servicesVisible: canShowServices });
-  }, [pageType, canShowServices]);
+    trackNavView({ surface, pageType, servicesVisible: true });
+  }, [pageType]);
 
   const checkItemActive = useCallback(
     (href: string) =>

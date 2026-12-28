@@ -38,8 +38,8 @@ describe("ToolNextStepsCard (Loop de Ferramentas e Capacitação/MEI)", () => {
       <ToolNextStepsCard toolSlug="gerador-curriculo-ats" />,
     );
 
+    expect(html).toContain('href="/servicos/analisar-curriculo?utm_source=gerador-ats&amp;utm_medium=tool_next_step&amp;utm_content=pos-download"');
     expect(html).toContain('href="/ferramentas/gerador-mensagem-whatsapp"');
-    expect(html).toContain('href="/blog/estados-que-mais-contratam-45-mais"');
     expect(html).not.toContain('href="https://aprendamais.mec.gov.br/"');
   });
 

@@ -28,25 +28,26 @@ describe("editorial navigation (Applin 3.0)", () => {
     expect(HEADER_CLUSTER_LINKS[1].href).toBe("/direitos-e-dinheiro");
   });
 
-  it("builds a single unified tree for desktop and mobile without Services during pilot", () => {
-    const pilotTree = getPrimaryNavigation(false);
-    expect(pilotTree.map((item) => item.id)).toEqual([
+  it("builds a single unified tree for desktop and mobile with Services always active", () => {
+    const tree = getPrimaryNavigation();
+    expect(tree.map((item) => item.id)).toEqual([
       "guias",
       "noticias",
       "profissoes-e-salarios",
+      "servicos",
     ]);
 
-    const guias = pilotTree.find((item) => item.id === "guias");
+    const guias = tree.find((item) => item.id === "guias");
     expect(guias?.subItems?.map((sub) => sub.href)).toContain("/blog/recentes");
     expect(guias?.subItems?.map((sub) => sub.href)).toContain("/videos");
     expect(guias?.subItems?.map((sub) => sub.href)).toContain("/podcasts");
     expect(guias?.subItems?.map((sub) => sub.href)).toContain("/web-stories");
 
-    const noticias = pilotTree.find((item) => item.id === "noticias");
+    const noticias = tree.find((item) => item.id === "noticias");
     expect(noticias?.href).toBe("/noticias");
     expect(noticias?.subItems).toBeUndefined();
 
-    const profissoes = pilotTree.find(
+    const profissoes = tree.find(
       (item) => item.id === "profissoes-e-salarios",
     );
     expect(profissoes?.subItems?.map((sub) => sub.href)).toEqual([
@@ -55,11 +56,8 @@ describe("editorial navigation (Applin 3.0)", () => {
       "/ferramentas/comparador-profissoes",
       "/indicadores",
     ]);
-  });
 
-  it("exposes Services group only when promotion is enabled and omits catalog link with 1 service", () => {
-    const commercialTree = getPrimaryNavigation(true);
-    const servicos = commercialTree.find((item) => item.id === "servicos");
+    const servicos = tree.find((item) => item.id === "servicos");
     expect(servicos).toBeDefined();
     expect(servicos?.label).toBe("Serviços");
     expect(servicos?.subItems).toHaveLength(AVAILABLE_SERVICES.length);

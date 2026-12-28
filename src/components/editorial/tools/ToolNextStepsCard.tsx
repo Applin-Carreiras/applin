@@ -5,7 +5,6 @@ import { trackToolNextStepClick } from "@/lib/analytics/posthog";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CareerRecommendationItem } from "@/lib/editorial/careerRecommendations";
 import { getToolNextSteps } from "@/lib/editorial/tools";
-import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 
 interface CareerRecommendationsBlockProps {
   recommendations: readonly CareerRecommendationItem[];
@@ -122,7 +121,7 @@ export default function ToolNextStepsCard({
   if (!baseConfig) return null;
 
   const config =
-    toolSlug === "gerador-curriculo-ats" && isFunnelEnabled()
+    toolSlug === "gerador-curriculo-ats"
       ? {
           ...baseConfig,
           primary: {
