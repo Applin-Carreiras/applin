@@ -59,6 +59,18 @@ function isValidEmail(val: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim());
 }
 
+function formatSessionPrice(session: FunnelSessionDto | null): string {
+  const amountBrl = session?.pixPayment?.amountBrl;
+  if (typeof amountBrl === "number" && Number.isFinite(amountBrl) && amountBrl > 0) {
+    return `R$ ${amountBrl.toFixed(2).replace(".", ",")}`;
+  }
+  const priceCents = session?.commercialTerms?.priceCents;
+  if (typeof priceCents === "number" && Number.isFinite(priceCents) && priceCents > 0) {
+    return `R$ ${(priceCents / 100).toFixed(2).replace(".", ",")}`;
+  }
+  return RESUME_ANALYSIS_OFFER.priceFormatted;
+}
+
 /**
  * Etapa 3 — Checkout integrado à página (sem modal) + Tela de Pagamento Pix.
  * - Sub-etapa A (checkout): campo único de e-mail + caixa única de consentimento LGPD + mensagem de confiança 45+.
@@ -85,6 +97,7 @@ export default function AnaliseInlineCheckout({
   const [countdown, setCountdown] = useState(() =>
     formatCountdown(session?.pixPayment?.expiresAt)
   );
+  const displayPrice = formatSessionPrice(session);
   const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
   const turnstileWidgetIdRef = useRef<string | null>(null);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || "";
@@ -206,7 +219,7 @@ export default function AnaliseInlineCheckout({
               <p className="text-xs text-[#526277]">{jobNote}</p>
             </div>
             <span className="whitespace-nowrap font-serif text-xl font-bold text-[#0A2540]">
-              {RESUME_ANALYSIS_OFFER.priceFormatted}
+              {displayPrice}
             </span>
           </div>
 
@@ -309,7 +322,7 @@ export default function AnaliseInlineCheckout({
               ) : (
                 <span>
                   Autorizar análise e gerar Pix de{" "}
-                  {RESUME_ANALYSIS_OFFER.priceFormatted}
+                  {displayPrice}
                 </span>
               )}
             </button>
@@ -348,7 +361,7 @@ export default function AnaliseInlineCheckout({
               <>
                 Pague{" "}
                 <strong className="text-[#0A2540]">
-                  {RESUME_ANALYSIS_OFFER.priceFormatted}
+                  {displayPrice}
                 </strong>{" "}
                 para receber a análise completa.
               </>
@@ -383,7 +396,7 @@ export default function AnaliseInlineCheckout({
                 <>
                   <RefreshCw className="h-5 w-5" aria-hidden="true" />
                   <span>
-                    Gerar novo código Pix ({RESUME_ANALYSIS_OFFER.priceFormatted})
+                    Gerar novo código Pix ({displayPrice})
                   </span>
                 </>
               )}
@@ -443,7 +456,7 @@ export default function AnaliseInlineCheckout({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={`data:image/png;base64,${session.pixPayment.qrCodeBase64}`}
-                      alt={`QR Code Pix para pagamento de ${RESUME_ANALYSIS_OFFER.priceFormatted}`}
+                      alt={`QR Code Pix para pagamento de ${displayPrice}`}
                       className="h-40 w-40 sm:h-44 sm:w-44"
                     />
                   </div>
