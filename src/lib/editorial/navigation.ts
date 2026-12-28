@@ -142,13 +142,9 @@ export const PRIMARY_NAV_BASE: readonly NavItem[] = [
 
 /**
  * Fonte única de verdade para a barra desktop e para o menu lateral mobile.
- * O grupo "Serviços" só entra quando a divulgação pública estiver habilitada
- * (controlada por `isServicesPromotionEnabled()` no Server Component).
  */
-export function getPrimaryNavigation(
-  servicesPromotionEnabled: boolean,
-): readonly NavItem[] {
-  if (!servicesPromotionEnabled || AVAILABLE_SERVICES.length === 0) {
+export function getPrimaryNavigation(): readonly NavItem[] {
+  if (AVAILABLE_SERVICES.length === 0) {
     return PRIMARY_NAV_BASE;
   }
 
@@ -201,15 +197,13 @@ export const MAIN_NAV_LINKS: readonly NavItem[] = [
   { id: "salvos", label: "Artigos salvos", href: "/salvos" },
 ];
 
-export const MOBILE_DRAWER_LINKS: readonly NavItem[] = PRIMARY_NAV_BASE;
+export const MOBILE_DRAWER_LINKS: readonly NavItem[] = getPrimaryNavigation();
 
 /**
  * Compatibilidade: retorna a árvore principal usada no Drawer mobile.
  */
-export function getMobileDrawerLinks(
-  servicesPromotionEnabled: boolean,
-): readonly NavItem[] {
-  return getPrimaryNavigation(servicesPromotionEnabled);
+export function getMobileDrawerLinks(): readonly NavItem[] {
+  return getPrimaryNavigation();
 }
 
 export interface BlogNavigationSection {

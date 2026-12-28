@@ -37,17 +37,7 @@ describe("FunnelFloatingWidget (Launcher Contextual v2.0)", () => {
     root = null;
   });
 
-  it("renders nothing when NEXT_PUBLIC_FUNNEL_ENABLED is off", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "false");
-    await act(async () => {
-      root!.render(<FunnelFloatingWidget />);
-    });
-    expect(container!.innerHTML).toBe("");
-  });
-
   it("adapts callout copy to article context (Gupy/ATS, Modelos, Profissões, Global)", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
-
     // Modelos de currículo
     mockPathname = "/blog/como-fazer-curriculo";
     await act(async () => {
@@ -94,7 +84,6 @@ describe("FunnelFloatingWidget (Launcher Contextual v2.0)", () => {
   });
 
   it("hides itself on /analise route to avoid duplicating full-page experience", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
     mockPathname = "/analise";
     await act(async () => {
       root!.render(<FunnelFloatingWidget />);
@@ -103,7 +92,6 @@ describe("FunnelFloatingWidget (Launcher Contextual v2.0)", () => {
   });
 
   it("opens 100% full-screen on mobile viewports when launcher button is clicked", async () => {
-    vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
     mockPathname = "/blog/como-fazer-curriculo";
     await act(async () => {
       root!.render(<FunnelFloatingWidget />);

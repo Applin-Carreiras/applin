@@ -9,7 +9,6 @@ import { getLiveApplinLePodcast } from "@/lib/editorial/applinLePodcasts";
 import EditorialInlineActionCard from "@/components/editorial/EditorialInlineActionCard";
 import EditorialInlineCallout from "@/components/editorial/EditorialInlineCallout";
 import { resolveArticleFunnelKit } from "@/lib/editorial/funnelBanners";
-import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 import StructuredData, { buildBlogPostingStructuredData } from "@/components/seo/StructuredData";
 import { resolveArticleBySlug, fetchMostReadSlugs, fetchLiveEditorialPosts } from "@/lib/editorial/articleService";
 import { fetchProfissoesManifest } from "@/lib/editorial/profissoes";
@@ -162,7 +161,6 @@ export async function BlogArticleRoute({
   const funnelKit = resolveArticleFunnelKit({
     slug,
     cluster: resolved.post.cluster,
-    funnelEnabled: isFunnelEnabled(),
   });
 
   const Content = () => (

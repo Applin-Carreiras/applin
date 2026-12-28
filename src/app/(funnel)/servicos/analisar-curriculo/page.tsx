@@ -3,10 +3,8 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import AnalisePageShell from "@/components/funnel/AnalisePageShell";
 import { RESUME_ANALYSIS_OFFER } from "@/lib/funnel/catalog";
-import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 
 export function generateMetadata(): Metadata {
-  const enabled = isFunnelEnabled();
   return {
     title: {
       absolute: `${RESUME_ANALYSIS_OFFER.serviceName} | Applin`,
@@ -15,9 +13,7 @@ export function generateMetadata(): Metadata {
     alternates: {
       canonical: RESUME_ANALYSIS_OFFER.canonicalUrl,
     },
-    robots: enabled
-      ? { index: true, follow: true }
-      : { index: false, follow: false },
+    robots: { index: true, follow: true },
     openGraph: {
       type: "website",
       locale: "pt_BR",
@@ -130,30 +126,6 @@ const COMPARISON_ROWS = [
 ] as const;
 
 export default function AnalisePage() {
-  const enabled = isFunnelEnabled();
-
-  if (!enabled) {
-    return (
-      <div className="bg-[#F4F7FA] px-4 py-16 sm:px-6">
-        <div className="mx-auto max-w-xl rounded-xl border border-[#DCE3EC] bg-white p-8 text-center">
-          <h1 className="font-serif text-2xl font-bold text-[#0A2540]">
-            Análise temporariamente indisponível
-          </h1>
-          <p className="mt-2 text-sm text-[#526277]">
-            Enquanto finalizamos os ajustes da análise de currículo, você pode
-            usar nosso Gerador de Currículo ATS 100% gratuito no navegador.
-          </p>
-          <Link
-            href="/ferramentas"
-            className="mt-5 inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#0A2540] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#16385C]"
-          >
-            Acessar Ferramentas Gratuitas
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
   const serviceJsonLd = buildAnaliseServiceJsonLd();
 
   return (

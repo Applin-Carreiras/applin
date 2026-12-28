@@ -22,7 +22,6 @@ import { EDITORIAL_SECTIONS, getEditorialSectionPath } from "@/lib/editorial/tax
 import { listWebStoriesFromDynamo } from "@/lib/db/dynamoWebStories";
 import { fetchCdnWebStoriesIndex } from "@/lib/editorial/cdnStore";
 import { getLiveApplinLePodcasts } from "@/lib/editorial/applinLePodcasts";
-import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 
 export const SITE_URL = "https://applin.com.br";
 
@@ -445,9 +444,10 @@ export async function getInstitutionalSitemapEntries(
       ? latestPodcast.publishedAt
       : undefined;
 
-  const staticRoutes: readonly string[] = isFunnelEnabled()
-    ? [...INSTITUTIONAL_STATIC_ROUTES, "/servicos/analisar-curriculo"]
-    : INSTITUTIONAL_STATIC_ROUTES;
+  const staticRoutes: readonly string[] = [
+    ...INSTITUTIONAL_STATIC_ROUTES,
+    "/servicos/analisar-curriculo",
+  ];
 
   for (const path of staticRoutes) {
     const url = `${SITE_URL}${path}`;
