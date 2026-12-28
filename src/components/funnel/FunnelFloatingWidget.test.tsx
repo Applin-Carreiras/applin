@@ -45,30 +45,22 @@ describe("FunnelFloatingWidget (Launcher Contextual v2.0)", () => {
     expect(container!.innerHTML).toBe("");
   });
 
-  it("adapts callout copy to article context (Gupy/ATS, Modelos, Profissões, Global)", async () => {
+  it("adapts callout copy to non-article context (Profissões, Global) and hides on /blog and /noticias", async () => {
     vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
 
-    // Modelos de currículo
+    // Oculto em artigos do blog
     mockPathname = "/blog/como-fazer-curriculo";
     await act(async () => {
       root!.render(<FunnelFloatingWidget />);
     });
-    expect(
-      getFloatingCalloutPool(mockPathname).some((msg) =>
-        container!.textContent?.includes(msg)
-      )
-    ).toBe(true);
+    expect(container!.innerHTML).toBe("");
 
-    // Gupy / ATS
-    mockPathname = "/blog/curriculo-para-gupy-ats";
+    // Oculto em notícias
+    mockPathname = "/noticias/concursos/edital-2026";
     await act(async () => {
       root!.render(<FunnelFloatingWidget />);
     });
-    expect(
-      getFloatingCalloutPool(mockPathname).some((msg) =>
-        container!.textContent?.includes(msg)
-      )
-    ).toBe(true);
+    expect(container!.innerHTML).toBe("");
 
     // Profissões
     mockPathname = "/profissoes/motorista-de-caminhao";
@@ -102,9 +94,9 @@ describe("FunnelFloatingWidget (Launcher Contextual v2.0)", () => {
     expect(container!.innerHTML).toBe("");
   });
 
-  it("opens 100% full-screen on mobile viewports when launcher button is clicked", async () => {
+  it("opens 100% full-screen on mobile viewports when launcher button is clicked on eligible routes", async () => {
     vi.stubEnv("NEXT_PUBLIC_FUNNEL_ENABLED", "true");
-    mockPathname = "/blog/como-fazer-curriculo";
+    mockPathname = "/profissoes/motorista-de-caminhao";
     await act(async () => {
       root!.render(<FunnelFloatingWidget />);
     });

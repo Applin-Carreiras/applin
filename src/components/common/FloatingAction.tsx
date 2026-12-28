@@ -2,6 +2,7 @@
 
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { isFunnelEnabled } from "@/lib/funnel/featureFlag";
 
 export interface FloatingActionProps {
@@ -15,8 +16,14 @@ export default function FloatingAction({
   mode: _mode,
   funnelEnabled,
 }: FloatingActionProps = {}) {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
-  const funnelActive = funnelEnabled ?? isFunnelEnabled();
+  const isLauncherHiddenOnRoute =
+    Boolean(pathname?.startsWith("/blog")) ||
+    Boolean(pathname?.startsWith("/noticias")) ||
+    Boolean(pathname?.startsWith("/analise")) ||
+    Boolean(pathname?.startsWith("/servicos/analisar-curriculo"));
+  const funnelActive = (funnelEnabled ?? isFunnelEnabled()) && !isLauncherHiddenOnRoute;
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 360);

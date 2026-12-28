@@ -56,7 +56,9 @@ export default function FunnelFloatingWidget({
   if (!active) return null;
   if (
     pathname?.startsWith("/analise") ||
-    pathname?.startsWith("/servicos/analisar-curriculo")
+    pathname?.startsWith("/servicos/analisar-curriculo") ||
+    pathname?.startsWith("/blog") ||
+    pathname?.startsWith("/noticias")
   ) {
     return null;
   }

@@ -281,6 +281,8 @@ export default function LeadCaptureCard({
   const step1ButtonText =
     variant === "quick_alert"
       ? "Quero Acompanhar →"
+      : isCompact
+      ? "Receber Grátis →"
       : "Receber Modelo no meu E-mail →";
 
   const step1ButtonLabelWithoutArrow = step1ButtonText.replace(" →", "");
@@ -289,7 +291,7 @@ export default function LeadCaptureCard({
     layout === "inline"
       ? "w-full my-8 border-y border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-950/20 py-8 px-4 sm:px-8"
       : isCompact
-      ? "w-full my-4 rounded-2xl border border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/60 dark:bg-emerald-950/25 p-4 sm:p-5 shadow-xs"
+      ? "w-full rounded-xl border border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/60 dark:bg-emerald-950/25 p-4 shadow-xs"
       : "w-full my-10 rounded-2xl border border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/60 dark:bg-emerald-950/25 p-6 sm:p-8 md:p-10 shadow-xs";
 
   const inputClasses = isCompact
@@ -297,17 +299,25 @@ export default function LeadCaptureCard({
     : "w-full rounded-md border border-border/80 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition";
 
   const primaryButtonClasses = isCompact
-    ? "w-full inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-4 py-2.5 text-[13px] font-bold leading-tight whitespace-nowrap shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+    ? "w-full inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-4 py-2.5 text-sm font-bold leading-tight shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
     : "w-full sm:w-auto inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-8 py-3.5 text-base font-bold whitespace-nowrap shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50";
 
   const defaultTitle =
     variant === "quick_alert"
-      ? "Receba novas notícias e guias práticos no seu E-mail"
+      ? isCompact
+        ? "Alertas e Guias no E-mail"
+        : "Receba novas notícias e guias práticos no seu E-mail"
+      : isCompact
+      ? "Modelo de Currículo Grátis"
       : "Baixe Grátis: Modelo de 1 Página para Celular (Word e PDF)";
 
   const defaultDescription =
     variant === "quick_alert"
-      ? "Resumos diretos sobre direitos trabalhistas, salários, INSS e carreira direto na sua caixa de entrada. Sem propagandas."
+      ? isCompact
+        ? "Receba guias práticos sobre direitos, salários e carreira."
+        : "Resumos diretos sobre direitos trabalhistas, salários, INSS e carreira direto na sua caixa de entrada. Sem propagandas."
+      : isCompact
+      ? "Pronto para preencher no celular e aprovado no ATS. Enviamos no seu e-mail."
       : "Modelo simples e direto, pronto para preencher no celular e aprovado para vagas operacionais e sistemas ATS no Brasil. Enviamos para seu e-mail.";
 
   return (
@@ -437,13 +447,19 @@ export default function LeadCaptureCard({
               )}
             </div>
 
-            {showNameField && !isCompact && (
-              <label className="inline-flex items-center justify-center gap-2 text-xs text-muted-foreground cursor-pointer select-none">
+            {showNameField && (
+              <label
+                className={
+                  isCompact
+                    ? "flex items-start gap-2 text-[11px] text-muted-foreground cursor-pointer select-none leading-snug"
+                    : "inline-flex items-center justify-center gap-2 text-xs text-muted-foreground cursor-pointer select-none"
+                }
+              >
                 <input
                   type="checkbox"
                   checked={newsletterOptIn}
                   onChange={(e) => setNewsletterOptIn(e.target.checked)}
-                  className="size-3.5 shrink-0 rounded border-border accent-[#0A2540] cursor-pointer"
+                  className="mt-0.5 size-3.5 shrink-0 rounded border-border accent-[#0A2540] cursor-pointer"
                 />
                 <span>
                   Quero receber também o Boletim Semanal do Applin (opcional).
@@ -471,7 +487,7 @@ export default function LeadCaptureCard({
             <p
               className={
                 isCompact
-                  ? "text-[11px] text-muted-foreground leading-relaxed"
+                  ? "text-[11px] text-muted-foreground leading-snug"
                   : "mx-auto max-w-md text-xs text-muted-foreground leading-relaxed"
               }
             >
@@ -490,7 +506,7 @@ export default function LeadCaptureCard({
               >
                 Política de Privacidade
               </Link>
-              . Zero spam: cancele quando quiser com um clique.
+              . Zero spam{isCompact ? "." : ": cancele quando quiser com um clique."}
             </p>
           </form>
         </div>

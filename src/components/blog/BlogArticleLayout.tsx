@@ -1,17 +1,10 @@
-import {
-  Children,
-  cloneElement,
-  isValidElement,
-  type ComponentType,
-  type ReactElement,
-  type ReactNode,
-} from "react";
+import { Children, cloneElement, isValidElement, type ComponentType, type ReactElement, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, FileText } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import type { WebStoryRecord } from "@/lib/editorial/webStories";
 import type { EditorialVideoItem } from "@/lib/editorial/videos";
 import type { BlogPost, BlogPostSlug, BlogLocale, BlogSource } from "@/lib/seo/blog";
-import { BLOG_LOCALE_HUB_LABELS, getAbsoluteBlogPostUrl, getBlogAuthorUrl, getBlogBreadcrumb, hasMeaningfulEditorialUpdate } from "@/lib/seo/blog";
+import { BLOG_LOCALE_HUB_LABELS, getBlogAuthorUrl, getBlogBreadcrumb, hasMeaningfulEditorialUpdate } from "@/lib/seo/blog";
 import { formatBlogDateTime } from "@/lib/seo/date";
 import { resolveAuthorEntity } from "@/lib/editorial/authors";
 import { resolvePostSections } from "@/lib/editorial/taxonomy";
@@ -22,7 +15,6 @@ import BlogBreadcrumb from "@/components/blog/BlogBreadcrumb";
 import BlogShareBar from "@/components/blog/BlogShareBar";
 import ArticleHistoryTracker from "@/components/blog/ArticleHistoryTracker";
 import ArticleContinueReadingCard from "@/components/blog/ArticleContinueReadingCard";
-import CopyKeyTakeawaysButton from "@/components/blog/CopyKeyTakeawaysButton";
 import BlogTableOfContents, { type TocItem } from "@/components/blog/BlogTableOfContents";
 import RelatedBlogPosts from "@/components/blog/RelatedBlogPosts";
 import BlogTopicTags from "@/components/blog/BlogTopicTags";
@@ -224,15 +216,15 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   );
 
   return (
-    <div className="relative mx-auto w-full max-w-[1440px] px-2 sm:px-4 lg:px-6 mt-1.5 mb-6 md:mt-2.5 md:mb-10">
+    <div className="relative mx-auto w-full max-w-[1168px] px-2 sm:px-4 lg:px-6 mt-1.5 mb-6 md:mt-2.5 md:mb-10">
       <article className="blog-layout w-full min-w-0 bg-background pb-10 pt-2 md:pb-16 md:pt-3">
         <EditorialSectionSync section={resolvedSection} />
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
 
-        {/* FAIXA 1: TOPO HERO CENTRALIZADO (Alinhado pixel a pixel com a coluna central de 768px) */}
+        {/* FAIXA 1: TOPO HERO ALINHADO À COLUNA PRINCIPAL (768px) */}
         <div
           data-article-hero="true"
-          className="mx-auto w-full max-w-3xl px-4 sm:px-6"
+          className="mx-auto w-full max-w-3xl lg:mx-0 px-4 sm:px-6 lg:px-0"
         >
           <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
@@ -303,67 +295,13 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           </div>
         </div>
 
-        {/* FAIXA 2: ZONA DE LEITURA SIMÉTRICA (Coluna central 768px sempre alinhada ao Hero, com ou sem Sumário; items-stretch preserva position: sticky) */}
+        {/* FAIXA 2: ZONA DE LEITURA EM 2 COLUNAS (Coluna principal 768px + Lateral Direita 300-320px) */}
         <div
           data-article-body-zone="true"
-          className={`mt-5 sm:mt-6 w-full ${
-            hasDesktopToc
-              ? "mx-auto max-w-3xl lg:max-w-[1012px] xl:max-w-none lg:grid lg:grid-cols-[220px_minmax(0,768px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,768px)_minmax(0,1fr)] lg:gap-x-6 xl:gap-x-8"
-              : "mx-auto max-w-3xl xl:max-w-none xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,768px)_minmax(0,1fr)] xl:gap-x-8"
-          }`}
+          className="mt-5 sm:mt-6 w-full mx-auto max-w-3xl lg:max-w-none lg:grid lg:grid-cols-[minmax(0,768px)_300px] xl:grid-cols-[minmax(0,768px)_320px] lg:gap-x-10 xl:gap-x-12"
         >
-          {/* Desktop Sticky Table of Contents: coluna 1 alinhada à direita em xl: */}
-          {hasDesktopToc && (
-            <aside
-              aria-label="Sumário lateral do artigo"
-              className="hidden lg:block lg:col-start-1 xl:w-[220px] 2xl:w-[240px] xl:justify-self-end pt-1"
-            >
-              <div className="sticky top-28">
-                <BlogTableOfContents items={tocItems} variant="sidebar" />
-              </div>
-            </aside>
-          )}
-
-          {/* CORPO DO ARTIGO E SEÇÕES FINAIS (sempre na coluna central 768px) */}
-          <div className={`w-full min-w-0 flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"} px-4 sm:px-6 ${hasDesktopToc ? "lg:col-start-2" : "xl:col-start-2"}`}>
-              {/* Integrated Table of Contents: Collapsible accordion right below cover image (mobile/tablet < lg; oculto em notícias) */}
-              {!isNews && tocItems && tocItems.length > 0 && (
-                <div className="w-full lg:hidden">
-                  <BlogTableOfContents items={tocItems} collapsible />
-                </div>
-              )}
-
-              {/* KeyTakeaways: Collapsible Highlights box (oculto em notícias para leitura enxuta) */}
-              {!isNews && post.keyTakeaways && post.keyTakeaways.length > 0 && (
-                <details
-                  className="group w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 dark:border-article-divider dark:bg-zinc-900"
-                  aria-labelledby="key-takeaways-title"
-                >
-                  <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 sm:py-3.5 text-base sm:text-lg font-bold text-[#0C2340] dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C2340]">
-                    <h2
-                      id="key-takeaways-title"
-                      className="inline-flex items-center gap-2.5 font-sans font-bold text-base text-[#0C2340] dark:text-zinc-100"
-                    >
-                      <FileText className="h-5 w-5 shrink-0 text-[#0C2340] dark:text-zinc-200" aria-hidden="true" />
-                      <span className="group-open:hidden">Ver resumo</span>
-                      <span className="hidden group-open:inline">Resumo</span>
-                    </h2>
-                    <ChevronDown
-                      className="h-5 w-5 shrink-0 text-zinc-600 dark:text-zinc-400 transition-transform duration-200 group-open:rotate-180"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <div className="border-t border-[#E2E8F0] dark:border-article-divider pb-4 pt-3">
-                    <ul className="list-disc space-y-3 pl-5 text-base sm:text-lg leading-[1.75] text-zinc-900 dark:text-zinc-100 marker:font-bold marker:text-zinc-900 dark:marker:text-zinc-100">
-                      {post.keyTakeaways.map((takeaway) => (
-                        <li key={takeaway}>{renderInlineContent(takeaway, undefined, livePosts)}</li>
-                      ))}
-                    </ul>
-                    <CopyKeyTakeawaysButton title={post.title} takeaways={post.keyTakeaways} articleUrl={getAbsoluteBlogPostUrl(post)} />
-                  </div>
-                </details>
-              )}
-
+          {/* CORPO DO ARTIGO E SEÇÕES FINAIS */}
+          <div className={`w-full min-w-0 flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"} px-4 sm:px-6 lg:px-0 lg:col-start-1`}>
               {/* Banner pós-abertura estilo RD Station (WebP + CTA contextual) */}
               <EditorialPostOpeningBanner
                 banner={funnelKit.openingBanner}
@@ -492,8 +430,11 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         </div>
           </div>
 
-          <div className="hidden xl:block xl:col-start-3 xl:justify-self-start w-[250px] 2xl:w-[318px]">
-            <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain pr-1">
+          <aside
+            aria-label="Recursos e sumário do artigo"
+            className="hidden lg:block lg:col-start-2"
+          >
+            <div className="sticky top-24 space-y-6">
               <LeadCaptureCard
                 mode="progressive"
                 layout="compact"
@@ -501,9 +442,20 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                 sourceCategory={post.cluster}
                 sourcePageType="blog_article"
               />
+
+              {hasDesktopToc && (
+                <div aria-label="Sumário lateral do artigo">
+                  <BlogTableOfContents items={tocItems} variant="sidebar" />
+                </div>
+              )}
             </div>
-          </div>
+          </aside>
         </div>
+
+        {/* Índice mobile em gaveta inferior discreta (oculto em notícias e desktop) */}
+        {hasDesktopToc && (
+          <BlogTableOfContents items={tocItems} variant="mobile-footer" />
+        )}
       </article>
     </div>
   );
