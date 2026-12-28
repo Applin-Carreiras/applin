@@ -107,10 +107,10 @@ export default function BlogTableOfContents({
   if (variant === "sidebar" && !collapsible) {
     return (
       <nav aria-label="Sumário do artigo" className="w-full">
-        <p className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+        <p className="mb-3 text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-300">
           Índice
         </p>
-        <ul className="border-l border-zinc-200 dark:border-zinc-800">
+        <ul className="space-y-1 border-l border-zinc-200 dark:border-zinc-800">
           {sidebarHeadings.map((item) => {
             const isActive = resolvedActiveId === item.id;
             return (
@@ -119,9 +119,9 @@ export default function BlogTableOfContents({
                   href={`#${item.id}`}
                   aria-current={isActive ? "location" : undefined}
                   onClick={(e) => handleHeadingClick(e, item.id)}
-                  className={`-ml-px flex min-h-[34px] items-center border-l-2 py-1.5 pl-3 text-sm leading-snug transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] dark:focus-visible:outline-zinc-100 ${
+                  className={`-ml-px flex min-h-[40px] items-center border-l-2 py-2 pl-3.5 text-[15px] leading-[1.45] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] dark:focus-visible:outline-zinc-100 ${
                     isActive
-                      ? "border-[#BA2221] font-semibold text-[#0A2540] dark:border-red-400 dark:text-zinc-50"
+                      ? "border-[#BA2221] font-bold text-[#0A2540] dark:border-red-400 dark:text-zinc-50"
                       : "border-transparent font-medium text-zinc-700 hover:border-zinc-400 hover:text-[#0A2540] dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-zinc-100"
                   }`}
                 >

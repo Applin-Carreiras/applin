@@ -216,15 +216,15 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
   );
 
   return (
-    <div className="relative mx-auto w-full max-w-[1168px] px-2 sm:px-4 lg:px-6 mt-1.5 mb-6 md:mt-2.5 md:mb-10">
+    <div className="relative mx-auto w-full max-w-[1200px] px-2 sm:px-4 lg:px-6 mt-1.5 mb-6 md:mt-2.5 md:mb-10">
       <article className="blog-layout w-full min-w-0 bg-background pb-10 pt-2 md:pb-16 md:pt-3">
         <EditorialSectionSync section={resolvedSection} />
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
 
-        {/* FAIXA 1: TOPO HERO ALINHADO À COLUNA PRINCIPAL (768px) */}
+        {/* FAIXA 1: TOPO HERO CENTRALIZADO (Título -> Lide -> Autoria/Compartilhamento -> Capa) */}
         <div
           data-article-hero="true"
-          className="mx-auto w-full max-w-3xl lg:mx-0 px-4 sm:px-6 lg:px-0"
+          className="mx-auto w-full max-w-3xl px-4 sm:px-6"
         >
           <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
@@ -295,23 +295,23 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           </div>
         </div>
 
-        {/* FAIXA 2: ZONA DE LEITURA EM 2 COLUNAS (Coluna principal 768px + Lateral Direita 300-320px) */}
+        {/* FAIXA 2: ZONA DE LEITURA EM 2 COLUNAS APÓS A ABERTURA (768px + Sidebar 300-320px) */}
         <div
           data-article-body-zone="true"
-          className="mt-5 sm:mt-6 w-full mx-auto max-w-3xl lg:max-w-none lg:grid lg:grid-cols-[minmax(0,768px)_300px] xl:grid-cols-[minmax(0,768px)_320px] lg:gap-x-10 xl:gap-x-12"
+          className="mt-6 sm:mt-8 w-full mx-auto max-w-3xl lg:max-w-none lg:grid lg:grid-cols-[minmax(0,768px)_300px] xl:grid-cols-[minmax(0,768px)_320px] lg:justify-center lg:gap-x-10 xl:gap-x-12"
         >
           {/* CORPO DO ARTIGO E SEÇÕES FINAIS */}
           <div className={`w-full min-w-0 flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"} px-4 sm:px-6 lg:px-0 lg:col-start-1`}>
-              {/* Banner pós-abertura estilo RD Station (WebP + CTA contextual) */}
-              <EditorialPostOpeningBanner
-                banner={funnelKit.openingBanner}
-                articleSlug={post.slug}
-              />
-
               {/* Article Main Prose Content: 18px base (text-lg), leading 1.68, measure unificada alinhada ao container */}
               <div className="prose prose-neutral dark:prose-invert max-w-none w-full text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 prose-headings:font-heading prose-headings:font-semibold prose-h2:font-heading prose-h2:mt-6 prose-h2:mb-0 prose-h2:border-t prose-h2:border-zinc-200 dark:prose-h2:border-zinc-800 prose-h2:pt-8 [&>h2:first-child]:mt-0 [&>h2:first-child]:pt-2 [&>h2:first-child]:border-t-0 prose-h3:font-heading prose-p:my-0 prose-p:text-lg prose-p:leading-[1.68] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.68] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
                 <BlogArticleContent Content={Content} />
               </div>
+
+              {/* Banner contextual pós-leitura (sem competir com a captura na abertura da zona de leitura) */}
+              <EditorialPostOpeningBanner
+                banner={funnelKit.openingBanner}
+                articleSlug={post.slug}
+              />
 
               {/* Recirculação imediata ao final da leitura (antes da FAQ/rodapé) */}
               <ArticleContinueReadingCard currentPost={post} livePosts={livePosts} />
