@@ -98,12 +98,13 @@ describe("BlogTableOfContents (A11y & Mobile Above-The-Fold)", () => {
     expect(html).toContain('aria-current="location"');
     expect(html).toContain("1. Introdução ao Modelo");
     expect(html).toContain("2. Formatação para ATS");
+    expect(html).toContain("min-h-[44px]");
     expect(html).not.toContain("2.1 Dicas Especiais");
     expect(html).not.toContain("overflow-y-auto");
     expect(html).not.toContain("aria-expanded");
   });
 
-  it("renders mobile-footer TOC pill and opens accessible bottom drawer with H2 headings", async () => {
+  it("renders mobile-footer TOC as full-width bottom bar (>=48px) and opens accessible bottom drawer with H2 headings", async () => {
     const root = createRoot(container!);
     await act(async () => {
       root.render(<BlogTableOfContents items={sampleItems} variant="mobile-footer" />);
@@ -111,6 +112,9 @@ describe("BlogTableOfContents (A11y & Mobile Above-The-Fold)", () => {
 
     const trigger = container!.querySelector('button[aria-label="Abrir índice do artigo"]') as HTMLButtonElement;
     expect(trigger).not.toBeNull();
+    expect(trigger.className).toContain("inset-x-0");
+    expect(trigger.className).toContain("min-h-[48px]");
+    expect(trigger.textContent).toContain("Índice do artigo");
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
     expect(container!.querySelector('[role="dialog"]')).toBeNull();
 

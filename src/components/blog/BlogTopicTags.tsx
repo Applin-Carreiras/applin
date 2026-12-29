@@ -2,22 +2,15 @@ export default function BlogTopicTags({ tags }: { tags: readonly string[] }) {
   if (tags.length === 0) return null;
 
   return (
-    <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8" aria-labelledby="blog-topics-title">
+    <section className="border-t border-zinc-200 dark:border-zinc-800 pt-6" aria-labelledby="blog-topics-title">
       <h2 id="blog-topics-title" className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
         <span>Tópicos relacionados</span>
       </h2>
-      <div className="mt-4 flex flex-wrap gap-2.5">
-        {tags.map((tag) => {
-          return (
-            <span
-              key={tag}
-              className="inline-flex min-h-[40px] items-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3.5 py-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200 shadow-2xs"
-            >
-              #{tag}
-            </span>
-          );
-        })}
-      </div>
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+        {tags.map((tag) => (
+          <li key={tag}>#{tag}</li>
+        ))}
+      </ul>
     </section>
   );
 }

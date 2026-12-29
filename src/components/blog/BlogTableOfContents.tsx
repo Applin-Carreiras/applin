@@ -119,7 +119,7 @@ export default function BlogTableOfContents({
                   href={`#${item.id}`}
                   aria-current={isActive ? "location" : undefined}
                   onClick={(e) => handleHeadingClick(e, item.id)}
-                  className={`-ml-px flex min-h-[40px] items-center border-l-2 py-2 pl-3.5 text-[15px] leading-[1.45] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] dark:focus-visible:outline-zinc-100 ${
+                  className={`-ml-px flex min-h-[44px] items-center border-l-2 py-2 pl-3.5 text-[15px] leading-[1.45] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] dark:focus-visible:outline-zinc-100 ${
                     isActive
                       ? "border-[#BA2221] font-bold text-[#0A2540] dark:border-red-400 dark:text-zinc-50"
                       : "border-transparent font-medium text-zinc-700 hover:border-zinc-400 hover:text-[#0A2540] dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-zinc-100"
@@ -145,14 +145,16 @@ export default function BlogTableOfContents({
           aria-controls="mobile-toc-drawer"
           aria-label="Abrir índice do artigo"
           style={{
-            bottom:
-              "calc(16px + env(safe-area-inset-bottom) + var(--podcast-player-offset, 0px))",
+            bottom: "var(--podcast-player-offset, 0px)",
+            paddingBottom: "max(0.625rem, env(safe-area-inset-bottom))",
           }}
-          className="fixed left-4 z-40 inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#FFFFFF]/95 px-3.5 py-2 text-xs font-bold text-[#0A2540] shadow-md backdrop-blur-sm transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] dark:border-zinc-700 dark:bg-zinc-900/95 dark:text-zinc-100"
+          className="fixed inset-x-0 z-40 flex min-h-[48px] w-full cursor-pointer items-center justify-between border-t border-[#E2E8F0] bg-[#FFFFFF]/95 px-4 pt-2.5 text-sm font-bold text-[#0A2540] shadow-[0_-4px_16px_rgba(10,37,64,0.08)] backdrop-blur-sm transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] dark:border-zinc-800 dark:bg-zinc-950/95 dark:text-zinc-100"
         >
-          <List className="h-4 w-4 shrink-0 text-[#BA2221] dark:text-red-400" aria-hidden="true" />
-          <span>Índice</span>
-          <ChevronUp className="h-3.5 w-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2">
+            <List className="h-4 w-4 shrink-0 text-[#BA2221] dark:text-red-400" aria-hidden="true" />
+            <span>Índice do artigo</span>
+          </span>
+          <ChevronUp className="h-4 w-4 shrink-0 text-zinc-600 dark:text-zinc-300" aria-hidden="true" />
         </button>
 
         {isExpanded && (
@@ -177,7 +179,7 @@ export default function BlogTableOfContents({
                   type="button"
                   onClick={() => setIsExpanded(false)}
                   aria-label="Fechar índice do artigo"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-zinc-600 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] dark:text-zinc-300 dark:hover:bg-zinc-800"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-zinc-600 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] dark:text-zinc-300 dark:hover:bg-zinc-800"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
