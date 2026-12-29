@@ -57,7 +57,7 @@ export default function BlogAuthorCard({
   }
 
   return (
-    <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8" aria-label={labels.authorAbout}>
+    <section className="pt-2" aria-label={labels.authorAbout}>
       <div className="flex flex-col sm:flex-row gap-4 items-start rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/40 p-5 sm:p-6 shadow-xs">
         {author.image && (
           <Image

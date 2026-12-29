@@ -565,7 +565,7 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     });
 
     it.each(["guide", "news"] as const)(
-      "renders centered hero band above the body zone and sidebar ad for %s",
+      "renders left-aligned hero band aligned with the 2-column body zone and sidebar for %s",
       (type) => {
         const post = {
           ...basePost,
@@ -588,16 +588,22 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
         const hero = page.querySelector('[data-article-hero="true"]')!;
         const bodyZone = page.querySelector('[data-article-body-zone="true"]')!;
         const adSidebar = bodyZone.querySelector('[aria-label="Publicidade Lateral"]')!;
+        const cover = hero.querySelector('img[alt="Capa do artigo"]')!;
+        const prose = bodyZone.querySelector(".prose")!;
 
         expect(hero).not.toBeNull();
-        expect(hero.className).toContain("mx-auto");
-        expect(hero.className).toContain("max-w-3xl");
+        expect(hero.className).toContain("lg:grid-cols-[minmax(0,768px)_300px]");
+        expect(hero.className).toContain("xl:grid-cols-[minmax(0,768px)_320px]");
+        expect(hero.innerHTML).toContain("lg:col-start-1");
         expect(bodyZone.className).toContain("lg:grid-cols-[minmax(0,768px)_300px]");
         expect(bodyZone.className).toContain("xl:grid-cols-[minmax(0,768px)_320px]");
         expect(bodyZone.className).not.toContain("items-start");
+        expect(prose.className).not.toContain("prose-h2:border-t");
+        expect(cover.className).toContain("max-h-[210px]");
+        expect(cover.className).toContain("sm:max-h-[280px]");
+        expect(cover.className).toContain("lg:max-h-[290px]");
         expect(page.innerHTML).not.toContain("z-[60] h-[2px]");
         expect(hero.querySelector("h1")?.textContent).toBe(post.title);
-        expect(hero.querySelector('img[alt="Capa do artigo"]')).not.toBeNull();
         expect(hero.querySelector('[aria-label="Publicidade Lateral"]')).toBeNull();
         expect(adSidebar).toBeNull();
         expect(bodyZone.innerHTML).toContain("banner-curriculo-desktop.webp");

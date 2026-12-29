@@ -2,7 +2,7 @@ export default function BlogTopicTags({ tags }: { tags: readonly string[] }) {
   if (tags.length === 0) return null;
 
   return (
-    <section className="border-t border-zinc-200 dark:border-zinc-800 pt-6" aria-labelledby="blog-topics-title">
+    <section className="pt-2" aria-labelledby="blog-topics-title">
       <h2 id="blog-topics-title" className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
         <span>Tópicos relacionados</span>
       </h2>

@@ -58,7 +58,7 @@ export default function BlogArticleCover({ media, title, className, creditNote }
           loading="eager"
           placeholder="blur"
           blurDataURL={getBlurPlaceholder(media.blurDataURL)}
-          className="w-full object-cover aspect-[1200/630] max-h-[210px] sm:max-h-none"
+          className="w-full object-cover aspect-[1200/630] max-h-[210px] sm:max-h-[280px] lg:max-h-[290px]"
         />
       </div>
       <figcaption className="mt-1.5 text-[11px] sm:text-xs font-normal text-zinc-500 dark:text-zinc-400 leading-snug [&_a]:!text-zinc-600 dark:[&_a]:!text-zinc-300 [&_a]:!font-normal [&_a]:underline [&_a]:decoration-zinc-400/70 [&_a]:underline-offset-2 [&_a]:hover:!text-zinc-900 dark:[&_a]:hover:!text-zinc-100">
