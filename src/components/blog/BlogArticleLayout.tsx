@@ -79,7 +79,7 @@ export function BlogArticleSources({
   if (validSources.length === 0) return null;
 
   return (
-    <section className="border-t border-zinc-200 dark:border-zinc-800 pt-6" aria-labelledby="blog-sources-title">
+    <section className="pt-2" aria-labelledby="blog-sources-title">
       <h2 id="blog-sources-title" className="font-sans text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100">
         {labels.sources}{" "}
         <span className="font-normal text-sm text-zinc-600 dark:text-zinc-400">
@@ -211,89 +211,91 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         <EditorialSectionSync section={resolvedSection} />
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
 
-        {/* FAIXA 1: TOPO HERO CENTRALIZADO (Título -> Lide -> Autoria/Compartilhamento -> Capa) */}
+        {/* FAIXA 1: TOPO HERO ALINHADO AO EIXO DE LEITURA (mesma coluna 768px do corpo no desktop) */}
         <div
           data-article-hero="true"
-          className="mx-auto w-full max-w-3xl px-4 sm:px-6"
+          className="w-full mx-auto max-w-3xl lg:max-w-none lg:grid lg:grid-cols-[minmax(0,768px)_300px] xl:grid-cols-[minmax(0,768px)_320px] lg:justify-center lg:gap-x-10 xl:gap-x-12"
         >
-          <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
+          <div className="w-full min-w-0 px-4 sm:px-6 lg:px-0 lg:col-start-1">
+            <BlogBreadcrumb title={post.title} category={breadcrumb.label} categoryHref={breadcrumb.href} isNews={post.type === "news"} />
 
-          {/* ARTICLE HEADER (Hierarquia compacta acima da dobra: Título -> Lide -> Byline + Ações) */}
-          <header className="mt-2 space-y-2.5 sm:space-y-3 border-b border-zinc-200 dark:border-zinc-800 pb-3 sm:pb-4">
-            <h1 className="font-heading text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-[34px] md:text-[38px] leading-[1.13] text-balance">
-              {post.title}
-            </h1>
+            {/* ARTICLE HEADER (Hierarquia compacta acima da dobra: Título -> Lide -> Byline + Ações) */}
+            <header className="mt-1.5 space-y-2 sm:space-y-2.5 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+              <h1 className="font-heading text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-[34px] md:text-[38px] leading-[1.13] text-balance">
+                {post.title}
+              </h1>
 
-            <p className="hero-answer w-full text-[15px] sm:text-[17px] leading-[1.52] sm:leading-[1.58] text-zinc-700 dark:text-zinc-300 font-normal">
-              {renderInlineContent(post.heroAnswer, undefined, livePosts)}
-            </p>
+              <p className="hero-answer w-full text-[15px] sm:text-[17px] leading-[1.52] sm:leading-[1.58] text-zinc-700 dark:text-zinc-300 font-normal">
+                {renderInlineContent(post.heroAnswer, undefined, livePosts)}
+              </p>
 
-            <div className="flex flex-col gap-2.5 border-t border-zinc-200/80 dark:border-zinc-800/80 pt-2.5">
-              <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between md:gap-4">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                  <Link
-                    href={getBlogAuthorUrl(authorEntity.name)}
-                    className="font-bold text-zinc-900 dark:text-zinc-100 hover:text-[#BA2221] dark:hover:text-red-400 hover:underline"
-                  >
-                    {authorEntity.name}
-                  </Link>
-                  {publishedAt && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span>
-                        {labels.publishedAt}{" "}
-                        <time
-                          dateTime={publishedAt}
-                          {...(isNews ? { "data-news-publication-date": "true" } : {})}
-                        >
-                          {formatBlogDateTime(publishedAt, post.locale)}
-                        </time>
-                      </span>
-                    </>
-                  )}
-                  {hasMeaningfulUpdate && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span>
-                        {labels.updatedAt}{" "}
-                        <time dateTime={editorialUpdatedAt} data-news-editorial-update-date={isNews ? "true" : undefined}>
-                          {formatBlogDateTime(editorialUpdatedAt!, post.locale)}
-                        </time>
-                      </span>
-                    </>
-                  )}
-                  <span aria-hidden="true">·</span>
-                  <span>{post.readingTime} de leitura</span>
-                </div>
+              <div className="flex flex-col gap-2 pt-1">
+                <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-4">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                    <Link
+                      href={getBlogAuthorUrl(authorEntity.name)}
+                      className="font-bold text-zinc-900 dark:text-zinc-100 hover:text-[#BA2221] dark:hover:text-red-400 hover:underline"
+                    >
+                      {authorEntity.name}
+                    </Link>
+                    {publishedAt && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>
+                          {labels.publishedAt}{" "}
+                          <time
+                            dateTime={publishedAt}
+                            {...(isNews ? { "data-news-publication-date": "true" } : {})}
+                          >
+                            {formatBlogDateTime(publishedAt, post.locale)}
+                          </time>
+                        </span>
+                      </>
+                    )}
+                    {hasMeaningfulUpdate && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>
+                          {labels.updatedAt}{" "}
+                          <time dateTime={editorialUpdatedAt} data-news-editorial-update-date={isNews ? "true" : undefined}>
+                            {formatBlogDateTime(editorialUpdatedAt!, post.locale)}
+                          </time>
+                        </span>
+                      </>
+                    )}
+                    <span aria-hidden="true">·</span>
+                    <span>{post.readingTime} de leitura</span>
+                  </div>
 
-                {/* Faixa Editorial de Ações Rápidas em Linha Única (36px) */}
-                <div className="shrink-0">
-                  <BlogShareBar compact title={post.title} locale={post.locale} postSlug={post.slug} />
+                  {/* Faixa Editorial de Ações Rápidas (44px) */}
+                  <div className="shrink-0">
+                    <BlogShareBar compact title={post.title} locale={post.locale} postSlug={post.slug} />
+                  </div>
                 </div>
               </div>
-            </div>
-          </header>
+            </header>
 
-          {/* Cover Image: Encaixe completo na primeira dobra */}
-          <div className="mt-3.5 sm:mt-4">
-            <BlogArticleCover
-              media={post.media}
-              title={post.title}
-              className="w-full"
-              creditNote={coverCreditNote ? renderInlineContent(coverCreditNote, undefined, livePosts) : undefined}
-            />
+            {/* Cover Image: Compacta para liberar o início do texto já na primeira dobra */}
+            <div className="mt-2.5 sm:mt-3">
+              <BlogArticleCover
+                media={post.media}
+                title={post.title}
+                className="w-full"
+                creditNote={coverCreditNote ? renderInlineContent(coverCreditNote, undefined, livePosts) : undefined}
+              />
+            </div>
           </div>
         </div>
 
         {/* FAIXA 2: ZONA DE LEITURA EM 2 COLUNAS APÓS A ABERTURA (768px + Sidebar 300-320px) */}
         <div
           data-article-body-zone="true"
-          className="mt-6 sm:mt-8 w-full mx-auto max-w-3xl lg:max-w-none lg:grid lg:grid-cols-[minmax(0,768px)_300px] xl:grid-cols-[minmax(0,768px)_320px] lg:justify-center lg:gap-x-10 xl:gap-x-12"
+          className="mt-4 sm:mt-5 w-full mx-auto max-w-3xl lg:max-w-none lg:grid lg:grid-cols-[minmax(0,768px)_300px] xl:grid-cols-[minmax(0,768px)_320px] lg:justify-center lg:gap-x-10 xl:gap-x-12"
         >
           {/* CORPO DO ARTIGO E SEÇÕES FINAIS */}
           <div className={`w-full min-w-0 flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"} px-4 sm:px-6 lg:px-0 lg:col-start-1`}>
-              {/* Article Main Prose Content: 18px base (text-lg), leading 1.68, measure unificada alinhada ao container */}
-              <div className="prose prose-neutral dark:prose-invert max-w-none w-full text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 prose-headings:font-heading prose-headings:font-semibold prose-h2:font-heading prose-h2:mt-6 prose-h2:mb-0 prose-h2:border-t prose-h2:border-zinc-200 dark:prose-h2:border-zinc-800 prose-h2:pt-8 [&>h2:first-child]:mt-0 [&>h2:first-child]:pt-2 [&>h2:first-child]:border-t-0 prose-h3:font-heading prose-p:my-0 prose-p:text-lg prose-p:leading-[1.68] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.68] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
+              {/* Article Main Prose Content: 18px base (text-lg), leading 1.68, sem border-t automático entre H2s */}
+              <div className="prose prose-neutral dark:prose-invert max-w-none w-full text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 prose-headings:font-heading prose-headings:font-semibold prose-h2:font-heading prose-h2:mt-8 prose-h2:mb-0 prose-h2:pt-1 [&>h2:first-child]:mt-0 [&>h2:first-child]:pt-0 prose-h3:font-heading prose-p:my-0 prose-p:text-lg prose-p:leading-[1.68] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.68] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
                 <BlogArticleContent Content={Content} />
               </div>
 
@@ -307,11 +309,11 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               <ArticleContinueReadingCard currentPost={post} livePosts={livePosts} />
 
         {post.faq && post.faq.length > 0 && (
-          <section className="not-prose space-y-3.5 border-t border-article-divider pt-8 w-full" aria-labelledby="blog-faq-title">
+          <section className="not-prose space-y-3.5 pt-2 w-full" aria-labelledby="blog-faq-title">
             <h2 id="blog-faq-title" className="font-sans text-lg sm:text-xl font-semibold text-zinc-900 dark:text-zinc-100">
               {labels.faq}
             </h2>
-            <div className="mt-3 divide-y divide-article-divider">
+            <div className="mt-3 divide-y divide-zinc-100 dark:divide-zinc-800/70">
               {post.faq.map((item, idx) => (
                 <details
                   key={item.question}
@@ -338,11 +340,11 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           </section>
         )}
 
-        <div className="space-y-6 w-full">
-          {/* 1. Compartilhar no Fechamento (linha limpa sem caixa pesada) */}
+        <div className="space-y-7 w-full">
+          {/* 1. Compartilhar no Fechamento */}
           <section
             aria-labelledby="bottom-share-heading"
-            className="border-t border-zinc-200 dark:border-zinc-800 pt-5"
+            className="pt-2"
           >
             <h2
               id="bottom-share-heading"

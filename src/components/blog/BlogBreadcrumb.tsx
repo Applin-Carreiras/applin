@@ -25,7 +25,7 @@ export default function BlogBreadcrumb({
 }: BlogBreadcrumbProps) {
   return (
     <nav
-      className="mb-3 sm:mb-4 flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400"
+      className="mb-1.5 sm:mb-2 flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400"
       aria-label="Breadcrumb"
     >
       <Link
