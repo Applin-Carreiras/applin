@@ -63,6 +63,22 @@ describe("LeadCaptureCard", () => {
       expect(html).not.toContain(".pdf");
     });
 
+    it("renders simplified compact layout for article sidebar with short CTA and preserved consent", () => {
+      const html = renderToStaticMarkup(
+        <LeadCaptureCard
+          variant="resume_kit"
+          layout="compact"
+          sourceSlug="curriculo-para-porteiro"
+        />
+      );
+
+      expect(html).toContain("Modelo de Currículo Grátis");
+      expect(html).toContain("Receber Grátis →");
+      expect(html).toContain("Termos de Uso");
+      expect(html).toContain("Política de Privacidade");
+      expect(html).not.toContain("whitespace-nowrap");
+    });
+
     it("respects custom title and description props", () => {
       const html = renderToStaticMarkup(
         <LeadCaptureCard

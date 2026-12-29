@@ -18,7 +18,7 @@ export interface DesktopNavDropdownProps {
 export default function DesktopNavDropdown({
   item,
   isOpen,
-  isActive,
+  isActive: _isActive,
   isChildActive,
   onToggle,
   onClose,
@@ -70,8 +70,8 @@ export default function DesktopNavDropdown({
         aria-expanded={isOpen}
         aria-controls={panelId}
         className={`relative inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg px-3 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
-          isActive || isOpen
-            ? "text-white after:absolute after:bottom-1 after:left-3 after:right-3 after:h-0.5 after:bg-white/90"
+          isOpen
+            ? "text-white"
             : "text-white/85 hover:text-white"
         }`}
       >

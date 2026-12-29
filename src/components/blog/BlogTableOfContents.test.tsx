@@ -86,18 +86,54 @@ describe("BlogTableOfContents (A11y & Mobile Above-The-Fold)", () => {
     root.unmount();
   });
 
-  it("renders desktop sticky sidebar variant with vertical guide, initial active heading and H3 indent", () => {
+  it("renders desktop sticky sidebar variant with vertical guide, initial active heading and H2-only filtering", () => {
     const html = renderToStaticMarkup(
       <BlogTableOfContents items={sampleItems} variant="sidebar" />
     );
 
     expect(html).toContain('aria-label="Sumário do artigo"');
-    expect(html).toContain("Sumário");
+    expect(html).toContain("Índice");
     expect(html).toContain("border-l border-zinc-200");
     expect(html).toContain("border-[#BA2221]");
     expect(html).toContain('aria-current="location"');
-    expect(html).toContain("pl-5");
+    expect(html).toContain("1. Introdução ao Modelo");
+    expect(html).toContain("2. Formatação para ATS");
+    expect(html).not.toContain("2.1 Dicas Especiais");
+    expect(html).not.toContain("overflow-y-auto");
     expect(html).not.toContain("aria-expanded");
+  });
+
+  it("renders mobile-footer TOC pill and opens accessible bottom drawer with H2 headings", async () => {
+    const root = createRoot(container!);
+    await act(async () => {
+      root.render(<BlogTableOfContents items={sampleItems} variant="mobile-footer" />);
+    });
+
+    const trigger = container!.querySelector('button[aria-label="Abrir índice do artigo"]') as HTMLButtonElement;
+    expect(trigger).not.toBeNull();
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(container!.querySelector('[role="dialog"]')).toBeNull();
+
+    await act(async () => {
+      trigger.click();
+    });
+
+    const dialog = container!.querySelector('[role="dialog"]');
+    expect(dialog).not.toBeNull();
+    expect(dialog?.getAttribute("aria-modal")).toBe("true");
+    expect(dialog?.textContent).toContain("1. Introdução ao Modelo");
+    expect(dialog?.textContent).toContain("2. Formatação para ATS");
+    expect(dialog?.textContent).not.toContain("2.1 Dicas Especiais");
+
+    const closeBtn = container!.querySelector('button[aria-label="Fechar índice do artigo"]') as HTMLButtonElement;
+    await act(async () => {
+      closeBtn.click();
+    });
+    expect(container!.querySelector('[role="dialog"]')).toBeNull();
+
+    await act(async () => {
+      root.unmount();
+    });
   });
 
   it("updates active heading on click in sidebar variant", async () => {

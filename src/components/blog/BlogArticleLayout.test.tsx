@@ -37,7 +37,8 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     const share = header.querySelector('[aria-label="Opções de compartilhamento do artigo"]')!;
     const webStory = header.querySelector('a[href="/web-stories/guia-visual"]');
     const cover = article.querySelector('img[alt="Foto da matéria"]')!;
-    const toc = article.querySelector('[aria-label="Índice do artigo"]');
+    const toc = article.querySelector('[aria-label="Sumário lateral do artigo"]');
+    const mobileTocTrigger = article.querySelector('button[aria-label="Abrir índice do artigo"]');
     const intro = article.querySelector(".prose p")!;
 
     expect(header.querySelector(".hero-answer")?.textContent).toBe(post.heroAnswer);
@@ -46,6 +47,7 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(cover.getAttribute("loading")).toBe("eager");
     expect(cover.className).toContain("max-h-[210px]");
     expect(Boolean(toc)).toBe(type === "guide");
+    expect(Boolean(mobileTocTrigger)).toBe(type === "guide");
     expect(cover.compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     if (toc) {
       expect(cover.compareDocumentPosition(toc) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -331,7 +333,7 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).not.toContain('id="most-read-heading"');
   });
 
-  it("renders single-column 720px article with sticky desktop TOC sidebar and mobile inline accordion", () => {
+  it("renders 2-column desktop layout with right sidebar (LeadCaptureCard + H2 TOC), without Ver resumo accordion, and mobile footer TOC trigger", () => {
     const postWithTakeaways: BlogPost & { slug: BlogPostSlug } = {
       ...basePost,
       heroAnswer: "Resposta rápida utilitária no topo.",
@@ -349,32 +351,28 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
       />
     );
 
-    // HeroAnswer visível no topo com measure confortável e alinhamento unificado
+    // HeroAnswer visível no topo com measure confortável
     expect(html).toContain("Resposta rápida utilitária no topo.");
     expect(html).toContain("max-w-3xl");
     expect(html).toContain("max-w-none");
 
-    // KeyTakeaways como details/summary colapsável (Benchmark G1)
-    expect(html).toContain("<details");
-    expect(html).toContain("<summary");
-    expect(html).toContain("Ver resumo");
-    expect(html).toContain("Resumo");
-    expect(html).not.toContain("principais conclusões");
-    expect(html).toContain("Ponto 1: Formato ATS limpo");
-    expect(html).toContain("Ponto 2: Dados quantitativos");
+    // Acordeão "Ver resumo" removido visualmente (dados preservados no objeto post)
+    expect(html).not.toContain("Ver resumo");
+    expect(postWithTakeaways.keyTakeaways).toHaveLength(2);
 
-    // TOC lateral sticky no desktop (lg+) inicia apenas na linha do corpo (row-start-2), mantendo topo limpo
+    // Layout 2 colunas no desktop (768px + sidebar direita 300-320px com LeadCaptureCard + Índice)
+    expect(html).toContain('aria-label="Recursos e sumário do artigo"');
     expect(html).toContain('aria-label="Sumário lateral do artigo"');
     expect(html).toContain('aria-label="Sumário do artigo"');
-    expect(html).toContain("lg:grid-cols-[220px_minmax(0,768px)]");
-    expect(html).toContain("hidden lg:block lg:col-start-1");
-    expect(html).toContain("sticky top-28");
-    expect(html).toContain('class="w-full lg:hidden"');
-    expect(html).toContain('aria-label="Índice do artigo"');
-    expect(html).not.toContain("lg:grid-cols-[minmax(0,1fr)_240px]");
-    // Garante que o sumário lateral aparece após o topo hero (header + capa) na zona de leitura
+    expect(html).toContain("lg:grid-cols-[minmax(0,768px)_300px]");
+    expect(html).toContain("xl:grid-cols-[minmax(0,768px)_320px]");
+    expect(html).toContain('aria-label="Abrir índice do artigo"');
+    expect(html).not.toContain("overflow-y-auto overscroll-contain");
     expect(html.indexOf('aria-label="Sumário lateral do artigo"')).toBeGreaterThan(
       html.indexOf("</header>")
+    );
+    expect(html.indexOf('aria-label="Sumário lateral do artigo"')).toBeLessThan(
+      html.indexOf("Modelo de Currículo Grátis")
     );
   });
 
@@ -461,6 +459,8 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     it("renders FAQ items with only the first item open by default and subtle sans-serif headings", () => {
       const postWithFaq: BlogPost & { slug: BlogPostSlug } = {
         ...basePost,
+        heroAnswer:
+          "Destaque a **CNV ativa** e confira [nosso guia](/blog/curriculo-simples).",
         keyTakeaways: [
           "Destaque a **CNV ativa** e confira [nosso guia](/blog/curriculo-simples).",
         ],
@@ -557,7 +557,8 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
         expect(hero).not.toBeNull();
         expect(hero.className).toContain("mx-auto");
         expect(hero.className).toContain("max-w-3xl");
-        expect(bodyZone.className).toContain("xl:grid-cols-[minmax(0,1fr)_minmax(0,768px)_minmax(0,1fr)]");
+        expect(bodyZone.className).toContain("lg:grid-cols-[minmax(0,768px)_300px]");
+        expect(bodyZone.className).toContain("xl:grid-cols-[minmax(0,768px)_320px]");
         expect(bodyZone.className).not.toContain("items-start");
         expect(page.innerHTML).not.toContain("z-[60] h-[2px]");
         expect(hero.querySelector("h1")?.textContent).toBe(post.title);
