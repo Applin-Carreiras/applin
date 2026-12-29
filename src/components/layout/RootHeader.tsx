@@ -82,10 +82,13 @@ export default function RootHeader({
   const [searchOpen, setSearchOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [newsletterOpen, setNewsletterOpen] = useState(false);
+  const [hiddenOnPath, setHiddenOnPath] = useState<string | null>(null);
+  const [headerFocusWithin, setHeaderFocusWithin] = useState(false);
 
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const accountMenuRef = useRef<HTMLDivElement | null>(null);
   const trackedPageViewRef = useRef<string | null>(null);
+  const lastScrollYRef = useRef(0);
 
   const user = useCurrentUser();
   const { t } = useSafeTranslation();
@@ -111,9 +114,60 @@ export default function RootHeader({
   const openDesktopGroupId =
     openDesktopGroup?.path === normalizedPath ? openDesktopGroup.id : null;
   const accountMenuOpen = accountMenuPath === normalizedPath;
+  const keepHeaderVisible =
+    drawerOpen ||
+    Boolean(openDesktopGroupId) ||
+    accountMenuOpen ||
+    searchOpen ||
+    authModalOpen ||
+    newsletterOpen ||
+    headerFocusWithin;
+  const isMobileHeaderHidden =
+    hiddenOnPath === normalizedPath && !keepHeaderVisible;
 
   const closeDrawer = useCallback(() => setDrawerOpenPath(null), []);
   const closeDesktopDropdown = useCallback(() => setOpenDesktopGroup(null), []);
+
+  // Smart Sticky (mobile-only): oculta ao rolar para baixo (>80px) e reaparece ao rolar para cima
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    lastScrollYRef.current = Math.max(0, window.scrollY || 0);
+    let rafId = 0;
+
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const isDesktop =
+          window.matchMedia?.("(min-width: 1024px)")?.matches ?? false;
+        if (isDesktop || keepHeaderVisible) {
+          setHiddenOnPath(null);
+          lastScrollYRef.current = Math.max(0, window.scrollY || 0);
+          return;
+        }
+
+        const currentY = Math.max(0, window.scrollY || 0);
+        const delta = currentY - lastScrollYRef.current;
+
+        if (currentY <= 80) {
+          setHiddenOnPath(null);
+          lastScrollYRef.current = currentY;
+        } else if (delta > 8) {
+          setHiddenOnPath(normalizedPath);
+          lastScrollYRef.current = currentY;
+        } else if (delta < -8) {
+          setHiddenOnPath(null);
+          lastScrollYRef.current = currentY;
+        }
+      });
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [keepHeaderVisible, normalizedPath]);
 
   // Fecha popover de conta ao clicar fora ou pressionar Escape
   useEffect(() => {
@@ -192,10 +246,19 @@ export default function RootHeader({
   return (
     <>
       <header
-        className="sticky top-0 z-50 w-full shadow-md"
+        data-mobile-hidden={isMobileHeaderHidden ? "true" : "false"}
+        onFocusCapture={() => setHeaderFocusWithin(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setHeaderFocusWithin(false);
+          }
+        }}
+        className={`sticky top-0 z-50 w-full shadow-md transition-transform duration-200 ease-out motion-reduce:transition-none lg:translate-y-0 ${
+          isMobileHeaderHidden ? "-translate-y-full" : "translate-y-0"
+        }`}
         style={{ backgroundColor: COLORS.headerBg }}
       >
-        <div className="mx-auto flex h-16 lg:h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex h-16 lg:h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           {/* Esquerda: Botão Menu (mobile/tablet) + Logo + Navegação Desktop */}
           <div className="flex min-w-0 items-center gap-2 sm:gap-3 lg:gap-6">
             <button
@@ -228,7 +291,7 @@ export default function RootHeader({
                   pageType,
                 })
               }
-              className="flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              className="flex shrink-0 items-center rounded-md max-lg:absolute max-lg:left-1/2 max-lg:-translate-x-1/2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
             >
               <Logo
                 variant="stacked"
@@ -302,22 +365,7 @@ export default function RootHeader({
 
           {/* Direita: Ações Mobile (< lg) e Desktop (lg+) */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:gap-3">
-            {/* Mobile/Tablet: CTA compacto + Busca */}
-            <Link
-              href="/ferramentas"
-              onClick={() =>
-                trackNavSelect({
-                  surface: "mobile_bar",
-                  groupId: "cta",
-                  destinationId: "ferramentas-cta",
-                  destinationPath: "/ferramentas",
-                  pageType,
-                })
-              }
-              className="inline-flex lg:hidden min-h-[44px] items-center justify-center rounded-lg bg-[#BA2221] px-3.5 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#9d1a19] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-            >
-              Ferramentas
-            </Link>
+            {/* Mobile/Tablet: Busca simétrica à direita */}
 
             <button
               type="button"
