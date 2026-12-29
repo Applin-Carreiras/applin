@@ -2,7 +2,7 @@
 
 import { useState, useCallback } from "react";
 import dynamic from "next/dynamic";
-import { Check, Share2, Bookmark, BookmarkCheck } from "lucide-react";
+import { Check, Link2, Bookmark, BookmarkCheck } from "lucide-react";
 import type { BlogLocale } from "@/lib/seo/blog";
 import { BLOG_LOCALE_HUB_LABELS } from "@/lib/seo/blog";
 import { useIsArticleSaved, toggleSaveArticleSlug } from "@/lib/editorial/savedArticles";
@@ -108,22 +108,7 @@ export default function BlogShareBar({
     }
   };
 
-  const handleShareGeneral = async () => {
-    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-      try {
-        await navigator.share({
-          title,
-          text: `${labels.shareText}: ${title}`,
-          url: window.location.href,
-        });
-        return;
-      } catch (err: unknown) {
-        if (err instanceof Error && err.name === "AbortError") {
-          return;
-        }
-      }
-    }
-
+  const handleCopyLink = async () => {
     await copyToClipboard();
   };
 
@@ -134,19 +119,21 @@ export default function BlogShareBar({
       className={`w-full ${className}`}
     >
       <div
-        className={`grid gap-2 sm:gap-3 ${
+        className={`grid gap-2 sm:gap-2.5 ${
           postSlug
             ? compact
-              ? "grid-cols-4 sm:grid-cols-[repeat(3,minmax(48px,1fr))_auto]"
-              : "grid-cols-4"
-            : "grid-cols-3"
+              ? "grid-cols-[44px_44px_1fr_1fr] sm:grid-cols-[48px_48px_auto_auto]"
+              : "grid-cols-[48px_48px_1fr_1fr] sm:grid-cols-4"
+            : compact
+              ? "grid-cols-[44px_44px_1fr] sm:grid-cols-[48px_48px_auto]"
+              : "grid-cols-[48px_48px_1fr] sm:grid-cols-3"
         }`}
       >
         {/* Botão Facebook */}
         <button
           type="button"
           onClick={handleShareFacebook}
-          className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg px-2.5" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl px-2"} w-full items-center justify-center border border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-blue-600 dark:text-blue-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer active:scale-[0.99]`}
+          className={`inline-flex ${compact ? "min-h-[44px] rounded-lg px-2" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl px-2"} w-full items-center justify-center border border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-blue-600 dark:text-blue-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer active:scale-[0.99]`}
           aria-label="Compartilhar no Facebook"
           title="Compartilhar no Facebook"
         >
@@ -157,38 +144,44 @@ export default function BlogShareBar({
         <button
           type="button"
           onClick={handleShareWhatsApp}
-          className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg px-2.5" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl px-2"} w-full items-center justify-center border border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-emerald-600 dark:text-emerald-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 cursor-pointer active:scale-[0.99]`}
+          className={`inline-flex ${compact ? "min-h-[44px] rounded-lg px-2" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl px-2"} w-full items-center justify-center border border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-emerald-600 dark:text-emerald-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 cursor-pointer active:scale-[0.99]`}
           aria-label="Compartilhar no WhatsApp"
           title="Compartilhar no WhatsApp"
         >
           <WhatsAppIcon className={`${compact ? "h-4 w-4" : "h-5 w-5 sm:h-6 sm:w-6"} text-[#25D366]`} />
         </button>
 
-        {/* Botão Geral / Mais Opções — Aciona Web Share nativa ou copia link */}
+        {/* Botão Copiar Link — Ação direta e explícita */}
         <button
           type="button"
-          onClick={handleShareGeneral}
-          className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg px-2.5 sm:px-3" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl px-2 sm:px-3"} w-full items-center justify-center gap-1.5 whitespace-nowrap border transition-colors focus:outline-none focus-visible:ring-2 cursor-pointer active:scale-[0.99] ${
+          onClick={handleCopyLink}
+          className={`inline-flex ${compact ? "min-h-[44px] rounded-lg px-2.5 sm:px-3" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl px-2.5 sm:px-3"} w-full items-center justify-center gap-1.5 whitespace-nowrap border transition-colors focus:outline-none focus-visible:ring-2 cursor-pointer active:scale-[0.99] ${
             copied
               ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 focus-visible:ring-emerald-600"
               : "border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100"
           }`}
-          aria-label={copied ? labels.copied : "Mais opções de compartilhamento"}
-          title={copied ? labels.copied : "Compartilhar link"}
+          aria-label={copied ? labels.copied : "Copiar link do artigo"}
+          title={copied ? labels.copied : "Copiar link do artigo"}
         >
           {copied ? (
             <>
-              <Check className={`${compact ? "h-4 w-4" : "h-5 w-5 sm:h-6 sm:w-6"} text-emerald-700 dark:text-emerald-400`} />
-              <span className="text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 hidden sm:inline">
+              <Check className={`${compact ? "h-4 w-4" : "h-5 w-5"} shrink-0 text-emerald-700 dark:text-emerald-400`} />
+              <span className="text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300">
                 {labels.copied}
               </span>
             </>
           ) : (
-            <Share2 className={`${compact ? "h-4 w-4" : "h-5 w-5 sm:h-6 sm:w-6"} text-zinc-700 dark:text-zinc-200`} strokeWidth={2.2} />
+            <>
+              <Link2 className={`${compact ? "h-4 w-4" : "h-5 w-5"} shrink-0 text-zinc-700 dark:text-zinc-200`} strokeWidth={2.2} />
+              <span className="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-200">
+                <span className="sm:hidden">Copiar</span>
+                <span className="hidden sm:inline">Copiar link</span>
+              </span>
+            </>
           )}
         </button>
 
-        {/* Botão Salvar Guia — Integrado na mesma grade em 4 colunas simétricas (mobile & desktop) */}
+        {/* Botão Salvar Guia — Sempre rotulado no mobile e desktop */}
         {postSlug && (
           <button
             type="button"
@@ -206,7 +199,7 @@ export default function BlogShareBar({
                 ? "Guia salvo nos favoritos"
                 : "Salvar guia para ler depois"
             }
-            className={`inline-flex ${compact ? "h-9 min-h-[36px] rounded-lg px-2.5 sm:px-3.5" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl px-2.5 sm:px-3.5"} w-full items-center justify-center gap-1.5 whitespace-nowrap border transition-colors focus:outline-none focus-visible:ring-2 cursor-pointer active:scale-[0.99] ${
+            className={`inline-flex ${compact ? "min-h-[44px] rounded-lg px-2.5 sm:px-3.5" : "min-h-[48px] sm:min-h-[50px] rounded-xl sm:rounded-2xl px-2.5 sm:px-3.5"} w-full items-center justify-center gap-1.5 whitespace-nowrap border transition-colors focus:outline-none focus-visible:ring-2 cursor-pointer active:scale-[0.99] ${
               isSaved
                 ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 focus-visible:ring-emerald-600"
                 : "border-[#E2E8F0] dark:border-zinc-800 bg-[#FFFFFF] hover:bg-[#F8FAFC] dark:bg-zinc-900/80 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100"
@@ -214,15 +207,15 @@ export default function BlogShareBar({
           >
             {isSaved ? (
               <>
-                <BookmarkCheck className={`${compact ? "h-4 w-4" : "h-5 w-5 sm:h-6 sm:w-6"} text-emerald-700 dark:text-emerald-400`} />
-                <span className="text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 hidden sm:inline">
+                <BookmarkCheck className={`${compact ? "h-4 w-4" : "h-5 w-5"} shrink-0 text-emerald-700 dark:text-emerald-400`} />
+                <span className="text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300">
                   Salvo
                 </span>
               </>
             ) : (
               <>
-                <Bookmark className={`${compact ? "h-4 w-4" : "h-5 w-5 sm:h-6 sm:w-6"} text-zinc-700 dark:text-zinc-200`} strokeWidth={2.2} />
-                <span className="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-200 hidden sm:inline">
+                <Bookmark className={`${compact ? "h-4 w-4" : "h-5 w-5"} shrink-0 text-zinc-700 dark:text-zinc-200`} strokeWidth={2.2} />
+                <span className="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-200">
                   Salvar
                 </span>
               </>

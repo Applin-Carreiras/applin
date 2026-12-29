@@ -79,53 +79,45 @@ export function BlogArticleSources({
   if (validSources.length === 0) return null;
 
   return (
-    <section className="border-t border-zinc-200 dark:border-zinc-800 pt-4" aria-labelledby="blog-sources-title">
-      <details className="group">
-        <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-2 text-zinc-900 dark:text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C2340]">
-          <h2 id="blog-sources-title" className="font-sans text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-            {labels.sources}{" "}
-            <span className="font-normal text-sm text-zinc-500 dark:text-zinc-400">
-              ({validSources.length})
-            </span>
-          </h2>
-          <ChevronDown
-            className="h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400 transition-transform duration-200 group-open:rotate-180"
-            aria-hidden="true"
-          />
-        </summary>
-        <ul className="mt-2 pb-2 list-disc space-y-2 pl-5 text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-          {validSources.map((source, idx) => {
-            const displayTitle =
-              source.title ||
-              source.name ||
-              source.publisher ||
-              (source.url ? source.url.replace(/^https?:\/\/(www\.)?/, "") : "Fonte de referência");
-            const displayPublisher =
-              source.publisher ||
-              (source.name && source.name !== displayTitle ? source.name : undefined);
-            const href = source.url || "#";
+    <section className="border-t border-zinc-200 dark:border-zinc-800 pt-6" aria-labelledby="blog-sources-title">
+      <h2 id="blog-sources-title" className="font-sans text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+        {labels.sources}{" "}
+        <span className="font-normal text-sm text-zinc-600 dark:text-zinc-400">
+          ({validSources.length})
+        </span>
+      </h2>
+      <ul className="mt-3 list-disc space-y-2.5 pl-5 text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+        {validSources.map((source, idx) => {
+          const displayTitle =
+            source.title ||
+            source.name ||
+            source.publisher ||
+            (source.url ? source.url.replace(/^https?:\/\/(www\.)?/, "") : "Fonte de referência");
+          const displayPublisher =
+            source.publisher ||
+            (source.name && source.name !== displayTitle ? source.name : undefined);
+          const href = source.url || "#";
 
-            return (
-              <li key={`${href}-${idx}`}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-zinc-700 dark:text-zinc-200 underline decoration-zinc-400/70 underline-offset-2 hover:text-[#0A2540] hover:decoration-[#0A2540] dark:hover:text-white"
-                >
-                  {displayTitle}
-                </a>
-                {displayPublisher && <span className="text-zinc-600 dark:text-zinc-400"> — {displayPublisher}</span>}
-                {source.accessedAt && (
-                  <span className="text-zinc-500 dark:text-zinc-400">
-                    {" "}(acesso em <time dateTime={source.accessedAt}>{source.accessedAt}</time>)
-                  </span>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </details>
+          return (
+            <li key={`${href}-${idx}`}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block py-0.5 font-medium text-zinc-800 dark:text-zinc-200 underline decoration-zinc-400/70 underline-offset-2 hover:text-[#0A2540] hover:decoration-[#0A2540] dark:hover:text-white"
+              >
+                {displayTitle}
+              </a>
+              {displayPublisher && <span className="text-zinc-600 dark:text-zinc-400"> — {displayPublisher}</span>}
+              {source.accessedAt && (
+                <span className="text-zinc-500 dark:text-zinc-400">
+                  {" "}(acesso em <time dateTime={source.accessedAt}>{source.accessedAt}</time>)
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
@@ -215,7 +207,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
   return (
     <div className="relative mx-auto w-full max-w-[1200px] px-2 sm:px-4 lg:px-6 mt-1.5 mb-6 md:mt-2.5 md:mb-10">
-      <article className="blog-layout w-full min-w-0 bg-background pb-10 pt-2 md:pb-16 md:pt-3">
+      <article className={`blog-layout w-full min-w-0 bg-background pt-2 md:pt-3 ${hasDesktopToc ? "pb-20 lg:pb-16" : "pb-10 md:pb-16"}`}>
         <EditorialSectionSync section={resolvedSection} />
         <ArticleHistoryTracker slug={post.slug} title={post.title} />
 
@@ -430,15 +422,15 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
           <aside
             aria-label="Recursos e sumário do artigo"
-            className="hidden lg:flex lg:col-start-2 lg:flex-col lg:gap-6"
+            className="hidden lg:block lg:col-start-2"
           >
-            {hasDesktopToc && (
-              <div aria-label="Sumário lateral do artigo">
-                <BlogTableOfContents items={tocItems} variant="sidebar" />
-              </div>
-            )}
+            <div className="sticky top-24 flex flex-col gap-6 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-1">
+              {hasDesktopToc && (
+                <div aria-label="Sumário lateral do artigo">
+                  <BlogTableOfContents items={tocItems} variant="sidebar" />
+                </div>
+              )}
 
-            <div className="sticky top-24">
               <LeadCaptureCard
                 mode="progressive"
                 layout="compact"

@@ -17,7 +17,7 @@ const basePost: BlogPost & { slug: BlogPostSlug } = {
 const DummyContent = () => <p>Conteúdo do artigo de teste.</p>;
 
 describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
-  it.each(["guide", "news"] as const)("renders compact top header with share bar (36px), without web story banner, with cover (210px) and toc for %s", (type) => {
+  it.each(["guide", "news"] as const)("renders compact top header with accessible share bar (44px), without web story banner, with cover (210px) and toc for %s", (type) => {
     const post = {
       ...basePost,
       type,
@@ -42,7 +42,8 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     const intro = article.querySelector(".prose p")!;
 
     expect(header.querySelector(".hero-answer")?.textContent).toBe(post.heroAnswer);
-    expect(share.innerHTML).toContain("min-h-[36px]");
+    expect(share.innerHTML).toContain("min-h-[44px]");
+    expect(share.innerHTML).not.toContain("min-h-[36px]");
     expect(webStory).toBeNull();
     expect(cover.getAttribute("loading")).toBe("eager");
     expect(cover.className).toContain("max-h-[210px]");
@@ -360,7 +361,11 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).not.toContain("Ver resumo");
     expect(postWithTakeaways.keyTakeaways).toHaveLength(2);
 
-    // Layout 2 colunas no desktop (768px + sidebar direita 300-320px com LeadCaptureCard + Índice)
+    // Layout 2 colunas no desktop (768px + sidebar direita 300-320px sticky com Índice + LeadCaptureCard)
+    const asideMatch = html.match(/<aside[^>]*aria-label="Recursos e sumário do artigo"[\s\S]*?<\/aside>/)?.[0] ?? "";
+    expect(asideMatch).toContain("sticky top-24");
+    expect(asideMatch).toContain('aria-label="Sumário lateral do artigo"');
+    expect(asideMatch).toContain("Modelo de Currículo Grátis");
     expect(html).toContain('aria-label="Recursos e sumário do artigo"');
     expect(html).toContain('aria-label="Sumário lateral do artigo"');
     expect(html).toContain('aria-label="Sumário do artigo"');
@@ -374,6 +379,36 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html.indexOf('aria-label="Sumário lateral do artigo"')).toBeLessThan(
       html.indexOf("Modelo de Currículo Grátis")
     );
+  });
+
+  it("renders BlogArticleSources open by default with >=14px list typography and non-button topic tags", () => {
+    const postWithSourcesAndTags: BlogPost & { slug: BlogPostSlug } = {
+      ...basePost,
+      sources: [
+        {
+          title: "Lei Federal nº 14.751/2023",
+          publisher: "Planalto",
+          url: "https://www.planalto.gov.br/",
+        },
+      ],
+      tags: ["carreira", "concurso-publico"],
+    };
+
+    const html = renderToStaticMarkup(
+      <BlogArticleLayout post={postWithSourcesAndTags} Content={DummyContent} />
+    );
+
+    const sourcesStart = html.indexOf('aria-labelledby="blog-sources-title"');
+    const sourcesSection = html.slice(sourcesStart, html.indexOf("</section>", sourcesStart));
+    expect(sourcesSection).not.toContain("<details");
+    expect(sourcesSection).toContain("text-sm sm:text-base");
+    expect(sourcesSection).toContain("Lei Federal nº 14.751/2023");
+
+    const topicsStart = html.indexOf('aria-labelledby="blog-topics-title"');
+    const topicsSection = html.slice(topicsStart, html.indexOf("</section>", topicsStart));
+    expect(topicsSection).not.toContain("shadow-2xs");
+    expect(topicsSection).not.toContain("rounded-lg");
+    expect(topicsSection).toContain("#carreira");
   });
 
   it("renders both top and bottom share bars with contextual titles for guides and news", () => {
