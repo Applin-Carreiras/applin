@@ -122,13 +122,13 @@ export default function RootHeader({
     authModalOpen ||
     newsletterOpen ||
     headerFocusWithin;
-  const isMobileHeaderHidden =
+  const isHeaderHidden =
     hiddenOnPath === normalizedPath && !keepHeaderVisible;
 
   const closeDrawer = useCallback(() => setDrawerOpenPath(null), []);
   const closeDesktopDropdown = useCallback(() => setOpenDesktopGroup(null), []);
 
-  // Smart Sticky (mobile-only): oculta ao rolar para baixo (>80px) e reaparece ao rolar para cima
+  // Smart Sticky (mobile e desktop): oculta ao rolar para baixo (>80px) e reaparece ao rolar para cima
   useEffect(() => {
     if (typeof window === "undefined") return;
     lastScrollYRef.current = Math.max(0, window.scrollY || 0);
@@ -138,9 +138,7 @@ export default function RootHeader({
       if (rafId) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = 0;
-        const isDesktop =
-          window.matchMedia?.("(min-width: 1024px)")?.matches ?? false;
-        if (isDesktop || keepHeaderVisible) {
+        if (keepHeaderVisible) {
           setHiddenOnPath(null);
           lastScrollYRef.current = Math.max(0, window.scrollY || 0);
           return;
@@ -246,15 +244,15 @@ export default function RootHeader({
   return (
     <>
       <header
-        data-mobile-hidden={isMobileHeaderHidden ? "true" : "false"}
+        data-header-hidden={isHeaderHidden ? "true" : "false"}
         onFocusCapture={() => setHeaderFocusWithin(true)}
         onBlurCapture={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
             setHeaderFocusWithin(false);
           }
         }}
-        className={`sticky top-0 z-50 w-full shadow-md transition-transform duration-200 ease-out motion-reduce:transition-none lg:translate-y-0 ${
-          isMobileHeaderHidden ? "-translate-y-full" : "translate-y-0"
+        className={`sticky top-0 z-50 w-full shadow-md transition-transform duration-200 ease-out motion-reduce:transition-none ${
+          isHeaderHidden ? "-translate-y-full" : "translate-y-0"
         }`}
         style={{ backgroundColor: COLORS.headerBg }}
       >
@@ -328,11 +326,7 @@ export default function RootHeader({
                           pageType,
                         })
                       }
-                      className={`relative inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
-                        isActive
-                          ? "text-white after:absolute after:bottom-1 after:left-3 after:right-3 after:h-0.5 after:bg-[#BA2221]"
-                          : "text-white/85 hover:text-white"
-                      }`}
+                      className="relative inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold whitespace-nowrap text-white/85 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
                     >
                       {item.label}
                     </Link>

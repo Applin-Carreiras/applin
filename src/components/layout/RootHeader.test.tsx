@@ -62,9 +62,11 @@ describe("RootHeader (Applin 3.0: Single-row Header, Unified Tree & A11y)", () =
     expect(html).toContain('aria-label="Buscar artigos, guias e tópicos"');
     expect(html).toContain('aria-label="Abrir menu"');
 
-    // Mobile symmetry: centered logo, no red Ferramentas pill in mobile top bar
+    // Mobile symmetry & universal Smart Sticky: centered logo, no red Ferramentas pill in mobile top bar, no active underline in desktop nav
     expect(html).toContain("max-lg:left-1/2 max-lg:-translate-x-1/2");
-    expect(html).toContain("lg:translate-y-0");
+    expect(html).toContain('data-header-hidden="false"');
+    expect(html).not.toContain("lg:translate-y-0");
+    expect(html).not.toContain("after:h-0.5");
     expect(html).not.toContain('lg:hidden min-h-[44px] items-center justify-center rounded-lg bg-[#BA2221]');
 
     // Relationship block in mobile drawer
