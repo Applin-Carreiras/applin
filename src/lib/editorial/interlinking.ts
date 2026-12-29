@@ -24,12 +24,32 @@ export interface ContextualLinksResult {
   tool: EditorialTool | null;
 }
 
+const STOP_WORDS = new Set([
+  "como", "para", "sobre", "guia", "passo", "mais", "menos", "quem", "pode",
+  "qual", "quais", "quando", "onde", "porque", "pelo", "pela", "pelos", "pelas",
+  "entre", "apos", "antes", "depois", "tudo", "voce", "brasil", "2026", "2027",
+]);
+
+function extractKeywords(text: string): Set<string> {
+  const normalized = text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+  const tokens = new Set<string>();
+  for (const word of normalized.split(/\s+/)) {
+    if (word.length >= 4 && !STOP_WORDS.has(word)) {
+      tokens.add(word);
+    }
+  }
+  return tokens;
+}
+
 /**
  * Resolve o melhor artigo relacionado para interlinkagem contextual in-article.
- * Prioridade:
- * 1. Artigo pilar (`parentPillarId`), se o artigo atual for satélite.
- * 2. Artigo do mesmo `cluster` (mais recente).
- * 3. Artigo com maior interseção de `tags`.
+ * Ranqueia candidatos por interseção de tags, palavras-chave de título/slug,
+ * afinidade de seção/cluster e prioridade a guias evergreen (`type !== "news"`).
  */
 function resolveContextualArticle(
   currentPost: BlogPost,
@@ -44,33 +64,49 @@ function resolveContextualArticle(
       : candidates;
   const effectiveCandidates = pool.length > 0 ? pool : candidates;
 
-  // 1. Artigo do mesmo cluster
-  if (currentPost.cluster) {
-    const sameCluster = effectiveCandidates.find((p) => p.cluster === currentPost.cluster);
-    if (sameCluster) return sameCluster;
-  }
-
-  // 3. Maior interseção de tags
   const currentTags = new Set((currentPost.tags ?? []).map((t) => t.toLowerCase()));
-  if (currentTags.size > 0) {
-    let bestMatch: BlogPost | null = null;
-    let bestScore = 0;
+  const currentKeywords = extractKeywords(`${currentPost.title} ${currentPost.slug}`);
 
-    for (const candidate of effectiveCandidates) {
-      const score = (candidate.tags ?? []).reduce(
-        (acc, tag) => acc + (currentTags.has(tag.toLowerCase()) ? 1 : 0),
-        0
-      );
-      if (score > bestScore) {
-        bestScore = score;
-        bestMatch = candidate;
+  let bestMatch: BlogPost | null = null;
+  let bestScore = -1;
+
+  for (const candidate of effectiveCandidates) {
+    let score = 0;
+
+    if (currentTags.size > 0) {
+      for (const tag of candidate.tags ?? []) {
+        if (currentTags.has(tag.toLowerCase())) {
+          score += 10;
+        }
       }
     }
 
-    if (bestMatch) return bestMatch;
+    if (currentKeywords.size > 0) {
+      const candidateKeywords = extractKeywords(`${candidate.title} ${candidate.slug}`);
+      for (const kw of candidateKeywords) {
+        if (currentKeywords.has(kw)) {
+          score += 4;
+        }
+      }
+    }
+
+    if (currentPost.section && candidate.section === currentPost.section) {
+      score += 3;
+    }
+    if (currentPost.cluster && candidate.cluster === currentPost.cluster) {
+      score += 2;
+    }
+    if (candidate.type !== "news") {
+      score += 5;
+    }
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestMatch = candidate;
+    }
   }
 
-  return effectiveCandidates[0] ?? null;
+  return bestMatch ?? effectiveCandidates[0] ?? null;
 }
 
 /**

@@ -169,10 +169,10 @@ export function EditorialCopyButton({
         onClick={handleCopy}
         aria-label={status === "copied" ? successLabel : (accessibleLabel ?? label)}
         title={status === "copied" ? successLabel : (accessibleLabel ?? label)}
-        className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-2 text-xs sm:text-sm font-semibold transition-colors active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] ${
+        className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A2540] ${
           status === "copied"
             ? "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300"
-            : "border-slate-300 bg-white text-[#0A2540] hover:bg-slate-100 hover:border-[#0A2540] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+            : "border-[#0A2540] bg-[#0A2540] text-white hover:bg-[#13385E] dark:border-zinc-100 dark:bg-zinc-100 dark:text-[#0A2540] dark:hover:bg-zinc-200"
         }`}
       >
         {status === "copied" ? (
@@ -244,8 +244,8 @@ export function BlogExampleBox({
         <div className="border-t border-slate-100 dark:border-zinc-800">
           {body}
           <div className="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/50 px-4 py-2 dark:border-zinc-800 dark:bg-zinc-900/50">
-            <span className="text-xs leading-snug text-slate-500 dark:text-zinc-400">
-              {footerHint ?? "Substitua os termos entre colchetes pelos seus dados."}
+            <span className="text-xs sm:text-sm leading-snug text-slate-600 dark:text-zinc-400">
+              {footerHint ?? "Substitua os trechos sublinhados pelos seus dados."}
             </span>
             {copyButton}
           </div>
@@ -263,11 +263,9 @@ export function BlogExampleBox({
         {copyButton}
       </div>
       {body}
-      {footerHint && (
-        <div className="border-t border-slate-100 bg-slate-50/50 px-4 py-2 text-xs leading-snug text-slate-500 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400">
-          {footerHint}
-        </div>
-      )}
+      <div className="border-t border-slate-100 bg-slate-50/50 px-4 py-2 text-xs sm:text-sm leading-snug text-slate-600 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400">
+        {footerHint ?? "Texto pronto: toque em Copiar e substitua os trechos sublinhados."}
+      </div>
     </section>
   );
 }

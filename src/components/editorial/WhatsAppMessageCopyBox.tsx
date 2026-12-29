@@ -18,7 +18,7 @@ function renderMessageWithPlaceholders(text: string) {
     part.startsWith("[") && part.endsWith("]") && part.length > 2 ? (
       <span
         key={idx}
-        className="rounded bg-slate-100 px-1 py-0.5 text-[0.94em] font-semibold text-slate-900 dark:bg-zinc-800 dark:text-zinc-100"
+        className="inline bg-amber-50/70 px-0.5 font-semibold text-slate-950 underline decoration-dashed decoration-[#0A2540]/60 underline-offset-4 dark:bg-amber-950/30 dark:text-zinc-100 dark:decoration-zinc-400/70 text-[0.94em]"
       >
         {part}
       </span>
@@ -68,11 +68,9 @@ export default function WhatsAppMessageCopyBox({
           {renderMessageWithPlaceholders(messageText)}
         </p>
       </div>
-      {instructions && (
-        <div className="border-t border-slate-100 bg-slate-50/50 px-4 py-2 text-xs leading-snug text-slate-500 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400">
-          {instructions}
-        </div>
-      )}
+      <div className="border-t border-slate-100 bg-slate-50/50 px-4 py-2 text-xs sm:text-sm leading-snug text-slate-600 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400">
+        {instructions ?? "Toque em Copiar acima e substitua os trechos sublinhados pelos seus dados."}
+      </div>
     </section>
   );
 }

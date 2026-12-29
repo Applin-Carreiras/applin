@@ -166,9 +166,13 @@ function isSensitiveTopic(post: { title: string; slug: string; tags?: readonly s
 
 export default function BlogArticleLayout({ post, Content, tocItems: customTocItems, mostReadSlugs, livePosts, coverCreditNote }: BlogArticleLayoutProps) {
   const isNews = post.type === "news";
+  const isResumeNews =
+    isNews &&
+    /(curriculo|entrevista|vaga|ats|whatsapp|emprego)/.test(post.slug.toLowerCase());
   const funnelKit = resolveArticleFunnelKit({
     slug: post.slug,
     cluster: post.cluster,
+    type: post.type,
   });
   const labels = BLOG_LOCALE_HUB_LABELS[post.locale];
   const breadcrumb = getBlogBreadcrumb(post);
@@ -231,7 +235,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
               <div className="flex flex-col gap-2 pt-1">
                 <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-4">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
                     <Link
                       href={getBlogAuthorUrl(authorEntity.name)}
                       className="font-bold text-zinc-900 dark:text-zinc-100 hover:text-[#BA2221] dark:hover:text-red-400 hover:underline"
@@ -239,8 +243,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                       {authorEntity.name}
                     </Link>
                     {publishedAt && (
-                      <>
-                        <span aria-hidden="true">·</span>
+                      <span className="inline-flex items-center gap-x-2">
+                        <span aria-hidden="true" className="hidden sm:inline">·</span>
                         <span>
                           {labels.publishedAt}{" "}
                           <time
@@ -250,21 +254,23 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                             {formatBlogDateTime(publishedAt, post.locale)}
                           </time>
                         </span>
-                      </>
+                      </span>
                     )}
                     {hasMeaningfulUpdate && (
-                      <>
-                        <span aria-hidden="true">·</span>
+                      <span className="inline-flex items-center gap-x-2">
+                        <span aria-hidden="true" className="hidden sm:inline">·</span>
                         <span>
                           {labels.updatedAt}{" "}
                           <time dateTime={editorialUpdatedAt} data-news-editorial-update-date={isNews ? "true" : undefined}>
                             {formatBlogDateTime(editorialUpdatedAt!, post.locale)}
                           </time>
                         </span>
-                      </>
+                      </span>
                     )}
-                    <span aria-hidden="true">·</span>
-                    <span>{post.readingTime} de leitura</span>
+                    <span className="inline-flex items-center gap-x-2">
+                      <span aria-hidden="true" className="hidden sm:inline">·</span>
+                      <span>{post.readingTime} de leitura</span>
+                    </span>
                   </div>
 
                   {/* Faixa Editorial de Ações Rápidas (44px) */}
@@ -360,24 +366,28 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
           {/* 2. Fontes Oficiais */}
           <BlogArticleSources sources={post.sources} locale={post.locale} />
 
-          {/* 3. CTA Compacto no Final: Gerador de Currículo Grátis */}
+          {/* 3. CTA Compacto no Final: contextual (Ferramentas gerais em notícias não ligadas a currículo; Gerador ATS em guias) */}
           <aside
-            aria-label="Gerador de Currículo Grátis"
+            aria-label={isNews && !isResumeNews ? "Ferramentas Gratuitas do Applin" : "Gerador de Currículo Grátis"}
             className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-5 py-4 dark:border-zinc-800 dark:bg-zinc-900/50"
           >
             <div className="min-w-0">
               <p className="font-heading text-base sm:text-lg font-bold text-[#0C2340] dark:text-zinc-50 leading-snug">
-                Monte seu currículo pronto para a triagem (ATS)
+                {isNews && !isResumeNews
+                  ? "Simule salário líquido, rescisão e direitos trabalhistas"
+                  : "Monte seu currículo pronto para a triagem (ATS)"}
               </p>
               <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-                Baixe grátis em PDF ou Word, sem cadastro.
+                {isNews && !isResumeNews
+                  ? "Calculadoras e ferramentas 100% gratuitas no navegador, sem cadastro."
+                  : "Baixe grátis em PDF ou Word, sem cadastro."}
               </p>
             </div>
             <Link
-              href="/ferramentas/gerador-curriculo-ats"
+              href={isNews && !isResumeNews ? "/ferramentas" : "/ferramentas/gerador-curriculo-ats"}
               className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#0C2340] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0C2340]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C2340]"
             >
-              <span>Criar currículo grátis</span>
+              <span>{isNews && !isResumeNews ? "Explorar ferramentas grátis" : "Criar currículo grátis"}</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </aside>
@@ -434,6 +444,7 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
               )}
 
               <LeadCaptureCard
+                variant={isNews ? "quick_alert" : "resume_kit"}
                 mode="progressive"
                 layout="compact"
                 sourceSlug={post.slug}

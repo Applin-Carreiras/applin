@@ -253,7 +253,7 @@ describe("BlogBlockRenderer", () => {
     const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
     expect(html).not.toContain("bg-amber-100");
     expect(html).not.toContain("inline-block");
-    expect(html).toContain("bg-slate-100");
+    expect(html).toContain("decoration-dashed");
     expect(html).toContain("Objetivo — </strong>");
     expect(html).toContain("[Cargo Desejado]");
     expect(html).toContain("[Área de Especialização]");
@@ -274,7 +274,7 @@ describe("BlogBlockRenderer", () => {
     ];
 
     const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
-    expect(html).toContain("not-prose -mt-2 mb-2 text-xs");
+    expect(html).toContain("not-prose -mt-1.5 mb-2 text-sm");
     expect(html).toContain('href="https://basedosdados.org/dataset/562b56a3-0b01-4735-a049-eeac5681f056"');
     expect(html).toContain(">Base dos Dados</a>");
     expect(html).not.toContain("[Base dos Dados](");
@@ -640,8 +640,8 @@ describe("BlogBlockRenderer", () => {
 
     const html = renderToStaticMarkup(<BlogBlockRenderer blocks={blocks} />);
 
-    expect(html).toContain("not-prose -mt-2 mb-2 text-xs leading-snug text-zinc-500");
-    expect(html).toContain("[&amp;_a]:!text-zinc-600");
+    expect(html).toContain("not-prose -mt-1.5 mb-2 text-sm leading-snug text-zinc-600");
+    expect(html).toContain("[&amp;_a]:!text-zinc-700");
     expect(html).toContain('href="https://www12.senado.leg.br/"');
     expect(html).toContain("Emenda Constitucional nº 141 no Senado");
   });

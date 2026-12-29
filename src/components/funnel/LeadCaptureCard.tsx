@@ -299,7 +299,7 @@ export default function LeadCaptureCard({
     : "w-full rounded-md border border-border/80 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition";
 
   const primaryButtonClasses = isCompact
-    ? "w-full inline-flex min-h-[42px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-4 py-2 text-sm font-bold leading-tight shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+    ? "w-full inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-4 py-2 text-sm font-bold leading-tight shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
     : "w-full sm:w-auto inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-8 py-3.5 text-base font-bold whitespace-nowrap shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50";
 
   const defaultTitle =
@@ -488,7 +488,7 @@ export default function LeadCaptureCard({
               <label
                 className={
                   isCompact
-                    ? "flex items-start gap-2 text-[11px] text-muted-foreground cursor-pointer select-none leading-snug"
+                    ? "flex items-start gap-2 text-xs text-muted-foreground cursor-pointer select-none leading-snug"
                     : "inline-flex items-center justify-center gap-2 text-xs text-muted-foreground cursor-pointer select-none"
                 }
               >
@@ -524,7 +524,7 @@ export default function LeadCaptureCard({
             <p
               className={
                 isCompact
-                  ? "text-[11px] text-muted-foreground leading-snug"
+                  ? "text-xs text-muted-foreground leading-snug"
                   : "mx-auto max-w-md text-xs text-muted-foreground leading-relaxed"
               }
             >

@@ -40,6 +40,7 @@ describe("WhatsAppMessageCopyBox (WCAG 2.2 AAA & Senior Usability)", () => {
     expect(html).toContain("Vaga de Porteiro");
     expect(html).toContain("[Seu Nome]");
     expect(html).toContain("[Função]");
+    expect(html).toContain("decoration-dashed");
     expect(html).toContain("Copie e envie ao contratante.");
     expect(html).toContain("min-h-[44px]");
     expect(html).toContain('aria-label="Copiar mensagem: Modelo para WhatsApp"');

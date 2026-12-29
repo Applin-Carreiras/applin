@@ -100,6 +100,36 @@ describe("getContextualLinks", () => {
     expect(result.tool?.slug).toBe("calculadora-salario-liquido-clt");
   });
 
+  it("ranks contextual article by tags/keywords and evergreen priority over first same-cluster news", () => {
+    const unrelatedClusterNews = {
+      ...published[0],
+      slug: "pm-sp-prorroga-inscricoes-soldado",
+      title: "PM de SP prorroga inscrições para concurso de soldado",
+      type: "news" as const,
+      cluster: "salario-beneficios-tabelas" as const,
+      tags: ["concurso", "pm-sp"],
+    };
+    const relevantInssGuide = {
+      ...published[0],
+      slug: "como-calcular-salario-liquido-clt",
+      title: "Como calcular salário líquido e desconto do INSS",
+      type: "guide" as const,
+      cluster: "salario-beneficios-tabelas" as const,
+      tags: ["inss", "salario-liquido"],
+    };
+    const currentInssGuide = {
+      ...published[0],
+      slug: "tabela-inss-2027-faixas-aliquotas-calcular",
+      title: "Tabela INSS 2027: faixas, alíquotas e como calcular",
+      type: "guide" as const,
+      cluster: "salario-beneficios-tabelas" as const,
+      tags: ["inss", "salario-liquido"],
+    };
+
+    const result = getContextualLinks(currentInssGuide, [unrelatedClusterNews, relevantInssGuide]);
+    expect(result.article?.slug).toBe("como-calcular-salario-liquido-clt");
+  });
+
   it("maps PIS/PASEP, Escala 6x1 and MEI articles to their dedicated tools", () => {
     const pisResult = getContextualLinks(
       {
