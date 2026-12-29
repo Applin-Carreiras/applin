@@ -261,13 +261,27 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html).not.toContain("Nota de transparência editorial");
   });
 
-  it("renders LeadCaptureCard in the desktop article sidebar", () => {
-    const html = renderToStaticMarkup(
+  it("renders LeadCaptureCard in the desktop article sidebar with quick_alert on news", () => {
+    const guideHtml = renderToStaticMarkup(
       <BlogArticleLayout post={basePost} Content={DummyContent} />
     );
 
-    expect(html).toContain('type="email"');
-    expect(html).toContain("Seu melhor e-mail*");
+    expect(guideHtml).toContain('type="email"');
+    expect(guideHtml).toContain("Seu melhor e-mail*");
+    expect(guideHtml).toContain("Modelo de Currículo Grátis");
+
+    const newsPost = {
+      ...basePost,
+      type: "news" as const,
+      slug: "lei-idade-maxima-policias-bombeiros-militares" as BlogPostSlug,
+      title: "Lei fixa idade máxima para entrar nas polícias e bombeiros",
+    };
+    const newsHtml = renderToStaticMarkup(
+      <BlogArticleLayout post={newsPost} Content={DummyContent} />
+    );
+    expect(newsHtml).toContain("Alertas e Guias no E-mail");
+    expect(newsHtml).toContain("Explorar ferramentas grátis");
+    expect(newsHtml).not.toContain("Modelo de Currículo Grátis");
   });
 
   it("renders a single compact final CTA to Gerador de Currículo Grátis before RelatedBlogPosts", () => {

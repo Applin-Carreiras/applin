@@ -167,7 +167,7 @@ export function renderInlineContent(
       return (
         <span
           key={index}
-          className="inline rounded bg-slate-100 dark:bg-zinc-800 px-1 py-0.5 font-semibold text-slate-900 dark:text-zinc-100 text-[0.94em]"
+          className="inline bg-amber-50/70 dark:bg-amber-950/30 px-0.5 font-semibold text-slate-950 dark:text-zinc-100 underline decoration-dashed decoration-[#0A2540]/60 dark:decoration-zinc-400/70 underline-offset-4 text-[0.94em]"
         >
           {part}
         </span>
@@ -608,8 +608,12 @@ export function renderEditorialBlock(
         return null;
       }
       return (
-        <div key={idx} className={`not-prose ${presentation?.hasSourceNote ? "mt-2 mb-0" : "my-2"} overflow-x-auto`}>
-          <table className="w-full border-collapse border border-[#CBD5E1] bg-[#FFFFFF] text-left text-sm md:text-base leading-relaxed dark:border-zinc-700 dark:bg-zinc-950">
+        <div key={idx} className={`not-prose ${presentation?.hasSourceNote ? "mt-2 mb-0" : "my-2"}`}>
+          <p className="mb-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 sm:hidden" aria-hidden="true">
+            Deslize a tabela para o lado →
+          </p>
+          <div className="overflow-x-auto rounded-lg border border-[#CBD5E1]/70 dark:border-zinc-700">
+            <table className="w-full border-collapse bg-[#FFFFFF] text-left text-sm md:text-base leading-relaxed dark:bg-zinc-950">
             {headers.length > 0 && (
               <thead className="bg-[#F8FAFC] text-[#0C2340] dark:bg-zinc-900 dark:text-zinc-100">
                 <tr className="border-b-2 border-[#0C2340] dark:border-zinc-600">
@@ -636,6 +640,7 @@ export function renderEditorialBlock(
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       );
     }
@@ -983,7 +988,7 @@ export default function BlogBlockRenderer({
             ? (
                 <p
                   key={idx}
-                  className="not-prose -mt-2 mb-2 text-xs leading-snug text-zinc-500 dark:text-zinc-400 [&_a]:!text-zinc-600 dark:[&_a]:!text-zinc-300 [&_a]:!font-medium [&_a]:underline [&_a]:decoration-zinc-400/70 [&_a]:underline-offset-2 [&_a]:hover:!text-zinc-900 dark:[&_a]:hover:!text-zinc-100"
+                  className="not-prose -mt-1.5 mb-2 text-sm leading-snug text-zinc-600 dark:text-zinc-400 [&_a]:!text-zinc-700 dark:[&_a]:!text-zinc-300 [&_a]:!font-medium [&_a]:underline [&_a]:decoration-zinc-400/70 [&_a]:underline-offset-2 [&_a]:hover:!text-zinc-900 dark:[&_a]:hover:!text-zinc-100"
                 >
                   {renderInlineContent(sanitizeTableSourceNote(block.content), undefined, posts)}
                 </p>

@@ -53,7 +53,7 @@ export default function EditorialPostOpeningBanner({
             <p className="mt-1 font-serif text-base font-bold leading-snug text-white sm:text-xl">
               {banner.headline}
             </p>
-            <span className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#BA2221] px-4 py-2 text-xs font-extrabold text-white transition group-hover:bg-[#9E1C1B] sm:text-sm">
+            <span className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#BA2221] px-4 py-2 text-xs font-extrabold text-white transition group-hover:bg-[#9E1C1B] sm:text-sm">
               <span>{banner.ctaLabel}</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </span>

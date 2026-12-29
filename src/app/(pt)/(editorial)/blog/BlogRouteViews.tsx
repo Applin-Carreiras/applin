@@ -161,6 +161,7 @@ export async function BlogArticleRoute({
   const funnelKit = resolveArticleFunnelKit({
     slug,
     cluster: resolved.post.cluster,
+    type: resolved.post.type,
   });
 
   const Content = () => (
@@ -169,7 +170,7 @@ export async function BlogArticleRoute({
       posts={livePosts}
       article={resolved.post}
       renderAdSlot={(slotIdx) => {
-        if (slotIdx === 0) {
+        if (slotIdx === 0 && funnelKit.inlineAction) {
           return (
             <EditorialInlineActionCard
               key="rd-inline-action"

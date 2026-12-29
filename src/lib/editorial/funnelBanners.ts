@@ -24,8 +24,17 @@ export interface InlineCalloutConfig {
 
 export interface ArticleFunnelKit {
   openingBanner: PostOpeningBannerConfig;
-  inlineAction: InlineActionCardConfig;
+  inlineAction: InlineActionCardConfig | null;
   inlineCallout: InlineCalloutConfig;
+}
+
+function isResumeRelatedTopic(slug: string, cluster?: string): boolean {
+  const s = slug.toLowerCase();
+  const c = (cluster ?? "").toLowerCase();
+  if (c.includes("oficios")) return true;
+  return /(curriculo|entrevista|vaga|ats|gupy|kenoby|whatsapp|trabalho-autonomo)/.test(
+    s
+  );
 }
 
 function isCltRightsArticle(slug: string, cluster?: string): boolean {
@@ -94,6 +103,7 @@ function resolveCltToolTarget(slug: string): {
 export function resolveArticleFunnelKit(input: {
   slug: string;
   cluster?: string;
+  type?: "article" | "guide" | "news";
 }): ArticleFunnelKit {
   const utm = `utm_source=artigo&utm_campaign=${encodeURIComponent(input.slug)}`;
 
@@ -121,6 +131,28 @@ export function resolveArticleFunnelKit(input: {
         linkText:
           "Monte seu currículo em 1 coluna grátis em PDF e Word no navegador.",
         href: `/ferramentas/gerador-curriculo-ats?${utm}&utm_medium=callout_inline`,
+      },
+    };
+  }
+
+  if (input.type === "news" && !isResumeRelatedTopic(input.slug, input.cluster)) {
+    return {
+      openingBanner: {
+        id: "clt",
+        desktopSrc: "/banners/banner-clt-desktop.webp",
+        mobileSrc: "/banners/banner-clt-mobile.webp",
+        alt: "Explore as ferramentas gratuitas de carreira e trabalho do Applin",
+        eyebrow: "Ferramentas gratuitas Applin",
+        headline: "Calculadoras trabalhistas, consulta CBO e currículo grátis",
+        ctaLabel: "Explorar ferramentas",
+        href: `/ferramentas?${utm}&utm_medium=banner_pos_abertura`,
+      },
+      inlineAction: null,
+      inlineCallout: {
+        label: "Acompanhe os números do mercado de trabalho:",
+        linkText:
+          "Veja salário mínimo, desemprego e indicadores atualizados do Brasil.",
+        href: `/indicadores?${utm}&utm_medium=callout_inline`,
       },
     };
   }
