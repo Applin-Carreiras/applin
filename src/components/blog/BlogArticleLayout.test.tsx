@@ -371,6 +371,9 @@ describe("BlogArticleLayout (E-E-A-T & Contextual CTA)", () => {
     expect(html.indexOf('aria-label="Sumário lateral do artigo"')).toBeGreaterThan(
       html.indexOf("</header>")
     );
+    expect(html.indexOf('aria-label="Sumário lateral do artigo"')).toBeLessThan(
+      html.indexOf("Modelo de Currículo Grátis")
+    );
   });
 
   it("renders both top and bottom share bars with contextual titles for guides and news", () => {

@@ -291,15 +291,15 @@ export default function LeadCaptureCard({
     layout === "inline"
       ? "w-full my-8 border-y border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-950/20 py-8 px-4 sm:px-8"
       : isCompact
-      ? "w-full rounded-xl border border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/60 dark:bg-emerald-950/25 p-4 shadow-xs"
+      ? "w-full rounded-xl border border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/60 dark:bg-emerald-950/25 p-3.5 sm:p-4 shadow-xs"
       : "w-full my-10 rounded-2xl border border-emerald-900/10 dark:border-emerald-500/20 bg-emerald-50/60 dark:bg-emerald-950/25 p-6 sm:p-8 md:p-10 shadow-xs";
 
   const inputClasses = isCompact
-    ? "w-full rounded-md border border-border/80 bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition"
+    ? "w-full rounded-md border border-border/80 bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition"
     : "w-full rounded-md border border-border/80 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition";
 
   const primaryButtonClasses = isCompact
-    ? "w-full inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-4 py-2.5 text-sm font-bold leading-tight shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+    ? "w-full inline-flex min-h-[42px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-4 py-2 text-sm font-bold leading-tight shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
     : "w-full sm:w-auto inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full bg-[#0A2540] text-white px-8 py-3.5 text-base font-bold whitespace-nowrap shadow-xs transition hover:bg-[#0f3459] dark:bg-white dark:text-[#0A2540] dark:hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50";
 
   const defaultTitle =
@@ -335,58 +335,95 @@ export default function LeadCaptureCard({
       {step === 1 && (
         <div className={isCentered ? "mx-auto max-w-2xl text-center" : "w-full text-left"}>
           {/* Ícone de Envelope com linhas de velocidade estilo SEJ */}
-          <div
-            className={`${isCompact ? "mb-2.5" : "mb-4"} inline-flex items-center justify-center text-foreground`}
-            aria-hidden="true"
-          >
-            <svg
-              className={isCompact ? "size-6" : "size-8"}
-              viewBox="0 0 38 28"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
+          {!isCompact && (
+            <div
+              className="mb-4 inline-flex items-center justify-center text-foreground"
+              aria-hidden="true"
             >
-              <path
-                d="M2 7H7M4 14H8M2 21H7"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-              <rect
-                x="10"
-                y="3"
-                width="26"
-                height="22"
-                rx="2.5"
-                stroke="currentColor"
-                strokeWidth="2.2"
-              />
-              <path
-                d="M11 4.5L23 15L35 4.5"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinejoin="round"
-              />
-              <polygon
-                points="12,5 23,14 34,5"
-                className="fill-emerald-500/30 dark:fill-emerald-400/40"
-              />
-            </svg>
-          </div>
+              <svg
+                className="size-8"
+                viewBox="0 0 38 28"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 7H7M4 14H8M2 21H7"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+                <rect
+                  x="10"
+                  y="3"
+                  width="26"
+                  height="22"
+                  rx="2.5"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                />
+                <path
+                  d="M11 4.5L23 15L35 4.5"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinejoin="round"
+                />
+                <polygon
+                  points="12,5 23,14 34,5"
+                  className="fill-emerald-500/30 dark:fill-emerald-400/40"
+                />
+              </svg>
+            </div>
+          )}
 
-          <div className={isCompact ? "mb-4 space-y-1.5" : "mb-6 space-y-2"}>
+          <div className={isCompact ? "mb-2.5 space-y-1" : "mb-6 space-y-2"}>
             <h2
               className={
                 isCompact
-                  ? "text-xl font-serif font-bold tracking-tight text-foreground leading-snug"
+                  ? "flex items-center gap-2 text-lg font-serif font-bold tracking-tight text-foreground leading-snug"
                   : "text-2xl font-serif font-bold tracking-tight text-foreground sm:text-3xl leading-snug"
               }
             >
-              {title ?? defaultTitle}
+              {isCompact && (
+                <svg
+                  className="size-5 shrink-0 text-foreground"
+                  viewBox="0 0 38 28"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2 7H7M4 14H8M2 21H7"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+                  <rect
+                    x="10"
+                    y="3"
+                    width="26"
+                    height="22"
+                    rx="2.5"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                  />
+                  <path
+                    d="M11 4.5L23 15L35 4.5"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinejoin="round"
+                  />
+                  <polygon
+                    points="12,5 23,14 34,5"
+                    className="fill-emerald-500/30 dark:fill-emerald-400/40"
+                  />
+                </svg>
+              )}
+              <span>{title ?? defaultTitle}</span>
             </h2>
             <p
               className={
                 isCompact
-                  ? "text-xs sm:text-sm text-muted-foreground leading-relaxed"
+                  ? "text-xs text-muted-foreground leading-snug"
                   : "mx-auto max-w-xl text-sm sm:text-base text-muted-foreground leading-relaxed"
               }
             >
@@ -396,7 +433,7 @@ export default function LeadCaptureCard({
 
           <form
             onSubmit={handleStep1Submit}
-            className={isCompact ? "space-y-3" : "mx-auto max-w-xl space-y-4"}
+            className={isCompact ? "space-y-2" : "mx-auto max-w-xl space-y-4"}
           >
             {/* Campos: E-mail único inicialmente; em card/inline, E-mail + Nome ficam lado a lado após e-mail válido */}
             <div

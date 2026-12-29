@@ -430,9 +430,15 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
           <aside
             aria-label="Recursos e sumário do artigo"
-            className="hidden lg:block lg:col-start-2"
+            className="hidden lg:flex lg:col-start-2 lg:flex-col lg:gap-6"
           >
-            <div className="sticky top-24 space-y-6">
+            {hasDesktopToc && (
+              <div aria-label="Sumário lateral do artigo">
+                <BlogTableOfContents items={tocItems} variant="sidebar" />
+              </div>
+            )}
+
+            <div className="sticky top-24">
               <LeadCaptureCard
                 mode="progressive"
                 layout="compact"
@@ -440,12 +446,6 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
                 sourceCategory={post.cluster}
                 sourcePageType="blog_article"
               />
-
-              {hasDesktopToc && (
-                <div aria-label="Sumário lateral do artigo">
-                  <BlogTableOfContents items={tocItems} variant="sidebar" />
-                </div>
-              )}
             </div>
           </aside>
         </div>
