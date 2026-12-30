@@ -10,7 +10,7 @@ describe("wikidataTaxonomy — Semantic Entity Resolution", () => {
 
     const ats = resolveWikidataEntity("ats");
     expect(ats).toBeDefined();
-    expect(ats?.qid).toBe("Q738983");
+    expect(ats?.qid).toBe("Q4781462");
 
     const clt = resolveWikidataEntity("clt");
     expect(clt).toBeDefined();
@@ -26,7 +26,7 @@ describe("wikidataTaxonomy — Semantic Entity Resolution", () => {
     expect(cvAccented?.qid).toBe("Q186649");
 
     const atsCaps = resolveWikidataEntity("ATS");
-    expect(atsCaps?.qid).toBe("Q738983");
+    expect(atsCaps?.qid).toBe("Q4781462");
 
     const interviewAccented = resolveWikidataEntity("Entrevista de Emprego");
     expect(interviewAccented?.qid).toBe("Q850171");

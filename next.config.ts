@@ -102,6 +102,10 @@ const nextConfig: NextConfig = {
         source: "/api/funil/:path*",
         destination: `${target}/api/funil/:path*`,
       },
+      {
+        source: "/api/leads",
+        destination: `${target}/api/leads`,
+      },
     ];
   },
 };

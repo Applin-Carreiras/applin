@@ -16,6 +16,7 @@ Definidas em `src/lib/editorial/tools.ts` (`EDITORIAL_TOOLS`):
 | Slug (`/ferramentas/<slug>`) | Nome | Categoria | Artigo Pilar (`targetArticleSlug`) |
 |---|---|---|---|
 | `gerador-curriculo-ats` | Gerador de Currículo ATS Grátis (PDF e Word) *(Destaque)* | `curriculo-ats` | `curriculo-para-servicos-gerais` |
+| `analisador-curriculo` | Analisador de Currículo Grátis | `curriculo-ats` | `alternativa-ao-canva-para-curriculo-ats` |
 | `calculadora-rescisao-clt` | Calculadora de Rescisão Trabalhista CLT | `direitos-trabalhistas` | `guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt` |
 | `calculadora-seguro-desemprego` | Calculadora de Seguro-Desemprego Grátis | `direitos-trabalhistas` | `seguro-desemprego-2027-regras-valores-como-pedir` |
 | `calculadora-salario-liquido-clt` | Calculadora de Salário Líquido CLT | `direitos-trabalhistas` | `guia-de-calculo-de-rescisao-trabalhista-direitos-e-prazos-clt` |
@@ -45,10 +46,11 @@ A arquitetura do Applin combina **duas camadas complementares** de exposição s
   * `rescisao|demissao|aviso-previo|fgts|clt|trabalhista` → `calculadora-rescisao-clt`
   * `salario|liquido|inss|irrf|holerite|contracheque|desconto` → `calculadora-salario-liquido-clt`
   * `whatsapp|mensagem|recrutador|entrevista|contato|abordagem` → `gerador-mensagem-whatsapp`
+  * Revisão, erros ou legibilidade do currículo → `analisador-curriculo` em guias, sem duplicar um link existente.
   * Fallback padrão (currículo/objetivo) → `gerador-objetivo-curriculo`
 
 ### 2.3 Camada 3 — Loop de Ferramentas Pós-Resultado (`ToolNextStepsCard`)
-* Configurado de forma centralizada em `TOOL_NEXT_STEPS` (`src/lib/editorial/tools.ts`) e renderizado por `src/components/editorial/tools/ToolNextStepsCard.tsx` logo abaixo do resultado gerado em cada uma das 5 ferramentas ativas.
+* Configurado de forma centralizada em `TOOL_NEXT_STEPS` (`src/lib/editorial/tools.ts`) e renderizado por `src/components/editorial/tools/ToolNextStepsCard.tsx` logo abaixo do resultado gerado nas ferramentas ativas.
 * Exibe **2 botões contextuais** (1 ferramenta complementar + 1 guia 2027) e, na `calculadora-rescisao-clt`, um link discreto complementar para abertura gratuita de MEI no Gov.br.
 
 ---
@@ -66,7 +68,7 @@ O portal Applin possui identidade verificada no Wikidata (**`Q142264642`**). Cad
 | `calculadora-rescisao-clt` | Consolidação das Leis do Trabalho; Direito do trabalho | `Q4886861`, `Q29485` | `https://www.wikidata.org/wiki/Q4886861`, `.../Q29485` |
 | `calculadora-salario-liquido-clt` | Consolidação das Leis do Trabalho; Direito do trabalho | `Q4886861`, `Q29485` | `https://www.wikidata.org/wiki/Q4886861`, `.../Q29485` |
 | `gerador-mensagem-whatsapp` | WhatsApp; Emprego | `Q28913988`, `Q650462` | `https://www.wikidata.org/wiki/Q28913988`, `.../Q650462` |
-| `gerador-objetivo-curriculo` | Curriculum vitae; Applicant Tracking System | `Q186649`, `Q738983` | `https://www.wikidata.org/wiki/Q186649`, `.../Q738983` |
+| `gerador-objetivo-curriculo`, `gerador-curriculo-ats` e `analisador-curriculo` | Curriculum vitae; Applicant Tracking System | `Q186649`, `Q4781462` | `https://www.wikidata.org/wiki/Q186649`, `.../Q4781462` |
 
 * **Para os artigos que citam as ferramentas:** Garanta que `tags` do artigo no DynamoDB incluam os termos mapeados em `WIKIDATA_TOPIC_TAXONOMY` (ex.: `clt`, `direitos-trabalhistas`, `whatsapp`, `curriculo`, `curriculo-ats`), para que `buildBlogPostingStructuredData` gere automaticamente o `about` do `BlogPosting` alinhado às entidades da ferramenta.
 

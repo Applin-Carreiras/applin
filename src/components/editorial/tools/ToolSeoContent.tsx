@@ -18,6 +18,25 @@ interface ToolSeoContentProps {
 }
 
 export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
+  if (toolSlug === "analisador-curriculo") {
+    return (
+      <section aria-labelledby="revisar-curriculo" className="space-y-3 text-lg leading-relaxed text-slate-700">
+        <h2 id="revisar-curriculo" className="font-serif text-2xl font-bold text-[#0A2540]">
+          Como usar a análise antes de enviar seu currículo
+        </h2>
+        <p>
+          Comece pelo contato. Mesmo que a ferramenta encontre seu telefone e e-mail, confira se
+          estão atualizados. Se um item não aparecer na leitura, veja se o texto ficou dentro de
+          uma imagem ou se as palavras se misturaram na hora de salvar o PDF.
+        </p>
+        <p>
+          Depois, leia uma experiência em voz alta. Em vez de escrever apenas “serviços gerais”,
+          descreva uma tarefa que você fazia, como “limpeza de salas e reposição de materiais”.
+          Se busca o primeiro emprego, você pode destacar cursos, projetos escolares ou trabalho voluntário.
+        </p>
+      </section>
+    );
+  }
   if (toolSlug === "calculadora-rescisao-clt") {
     return (
       <section

@@ -132,6 +132,47 @@ const TOOL_FAQS: Record<string, { title: string; items: FaqItem[] }> = {
       },
     ],
   },
+  'analisador-curriculo': {
+    title: 'Dúvidas sobre a análise de currículo',
+    items: [
+      {
+        question: 'Como analisar meu currículo gratuitamente?',
+        answer: 'Escolha um PDF ou Word (.docx) de até 5 MB ou cole o texto completo. Selecione “Analisar meu currículo grátis” para ver os pontos identificados e o que revisar.',
+      },
+      {
+        question: 'Preciso informar meu e-mail?',
+        answer: 'Não. Você vê o resultado completo e pode imprimi-lo sem cadastro. Depois da análise, pode se inscrever para receber dicas por e-mail, se quiser.',
+      },
+      {
+        question: 'Meu currículo fica armazenado no Applin?',
+        answer: 'O navegador processa o arquivo e o texto da vaga no seu dispositivo. Eles não são enviados ao servidor. Para limpar a tela, selecione “Analisar outro currículo”.',
+      },
+      {
+        question: 'Como funciona a nota do currículo?',
+        answer: 'O índice vai de 0 a 100 e considera leitura do texto, contato, organização, experiência, formação e habilidades, além de clareza. Quando há indicação de primeiro emprego, a experiência profissional fica fora do cálculo.',
+      },
+      {
+        question: 'A análise usa inteligência artificial?',
+        answer: 'Não. A ferramenta procura padrões no texto, como um telefone, datas e nomes de seções. Ela pode deixar de reconhecer uma informação escrita de outra forma.',
+      },
+      {
+        question: 'Posso analisar um currículo feito no Canva?',
+        answer: 'Sim. Exporte em PDF e confira se é possível selecionar e copiar as frases na ordem correta. O analisador lê o texto, sem avaliar cores ou o desenho da página.',
+      },
+      {
+        question: 'Por que meu PDF não pôde ser lido?',
+        answer: 'Um arquivo protegido, danificado ou digitalizado como imagem pode impedir a leitura. Tente uma versão com texto selecionável ou cole o conteúdo do currículo.',
+      },
+      {
+        question: 'Como comparar o currículo com uma vaga?',
+        answer: 'Abra “Comparar com uma vaga” e cole os requisitos antes de analisar. A comparação procura termos inteiros e não altera a nota. Inclua apenas experiências que você realmente teve.',
+      },
+      {
+        question: 'Uma nota alta garante aprovação em sistemas de triagem (ATS)?',
+        answer: 'Não. A nota resume os sinais que a ferramenta encontrou no texto. Cada empresa define seus próprios critérios de seleção.',
+      },
+    ],
+  },
   'gerador-curriculo-ats': {
     title: 'Dúvidas sobre Currículo ATS (Gupy, Kenoby e Sólides)',
     items: [

@@ -2,6 +2,8 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { Check, Printer, RotateCcw } from "lucide-react";
+import LeadCaptureCard from "@/components/funnel/LeadCaptureCard";
+import ToolNextStepsCard from "../ToolNextStepsCard";
 import { analyzeResume } from "@/lib/editorial/curriculo-ats/analyzeResume";
 import { extractTextFromUpload, MAX_UPLOAD_BYTES } from "@/lib/editorial/curriculo-ats/parser";
 
@@ -260,6 +262,19 @@ export default function ResumeAnalyzer() {
               <RotateCcw size={18} aria-hidden />
               Analisar outro currículo
             </button>
+          </div>
+          <div className="print:hidden">
+            <ToolNextStepsCard toolSlug="analisador-curriculo" />
+            <LeadCaptureCard
+              variant="quick_alert"
+              mode="updates"
+              layout="inline"
+              sourcePageType="tool"
+              sourceSlug="analisador-curriculo"
+              leadIntent="tools_updates"
+              title="Quer receber dicas de currículo e entrevista?"
+              description="Inscreva-se para receber dicas de carreira e novidades das ferramentas por e-mail. É opcional. Seu currículo e sua nota ficam fora do cadastro."
+            />
           </div>
         </div>
       )}

@@ -1,6 +1,6 @@
 # Applin 3.0 — Transição da análise de currículo
 
-O portal prioriza aquisição orgânica e relacionamento com leitores. O trabalho atual termina na fase 2. A ferramenta já funciona por URL direta. A entrada no catálogo, as recomendações e a captação específica ficam para a fase 3.
+O portal prioriza aquisição orgânica e relacionamento com leitores. A fase 3 integra o analisador ao catálogo e à captação editorial voluntária na branch de desenvolvimento. A validação final e a aprovação para publicação permanecem pendentes.
 
 ## Fase 1 — Desacoplamento comercial
 
@@ -40,7 +40,7 @@ Mesmo repositório e branch do portal da fase 1. Nenhuma alteração adicional n
 
 Cada verificação contribui igualmente dentro de sua dimensão. Os pesos editoriais são leitura do texto (20), contato (15), organização (20), experiência e atividades (20), formação e habilidades (15) e clareza (10). O índice é a média ponderada das frações atendidas multiplicada por 100 e arredondada. Para indícios de primeiro emprego, a experiência é excluída e a soma dos pesos aplicáveis passa a 80. A comparação de palavras inteiras com a vaga ignora caixa e acentos e não altera a nota.
 
-A análise reconhece padrões no texto, sem OCR, interpretação semântica ou inspeção visual do documento. Uma informação não reconhecida pode estar presente em outro formato. Na fase 3, mover a definição para `EDITORIAL_TOOLS` e remover o tratamento separado no resolvedor.
+A análise reconhece padrões no texto, sem OCR, interpretação semântica ou inspeção visual do documento. Uma informação não reconhecida pode estar presente em outro formato.
 
 ### Verificação da fase 2
 
@@ -49,8 +49,22 @@ A análise reconhece padrões no texto, sem OCR, interpretação semântica ou i
 - O teste local bloqueou tráfego externo e a API comercial. Nenhuma chamada ao funil, requisição de escrita ou transmissão dos marcadores fictícios foi observada. O relatório usa máscara para Clarity e exclusão para PostHog. A verificação com rastreadores ativos continua na fase 4.
 - A grade do rodapé compartilhado estourava a largura em tablet. Após ajuste das colunas e da quebra de palavras, o resultado não teve rolagem horizontal em 320, 360, 390, 768 e 1440 px.
 
+## Fase 3 — Integração editorial e relacionamento
+
+- [x] Registrar o analisador em `EDITORIAL_TOOLS`, preservando os quatro destaques da home. O gerador recomenda a revisão após o download e mantém a mensagem para WhatsApp. Depois do diagnóstico, o analisador oferece o gerador e o guia de PDF legível.
+- [x] Usar a recomendação existente no final dos guias de revisão, com exceções por intenção e sem repetir o destino quando já citado no corpo. Nenhum artigo foi republicado.
+- [x] **P0 — SEO.** Título, descrição, canonical, conteúdo explicativo, nove perguntas, WebApplication gratuita, WebPage, BreadcrumbList, FAQPage e sitemap de ferramentas. As entidades verificadas são [currículo](https://www.wikidata.org/wiki/Q186649) e [sistema de triagem](https://www.wikidata.org/wiki/Q4781462).
+- [x] **P0 — Relacionamento.** O formulário de atualizações fica após o resultado e fora da impressão. A inscrição é uma ação separada, com e-mail digitado pelo leitor, sem preenchimento a partir do currículo. A origem é `sourceSlug=analisador-curriculo`, `sourcePageType=tool`, `leadIntent=tools_updates`. Sem fila local, informações do documento, nota, vaga, identificação de WhatsApp ou dados de navegação. Uma falha mantém o resultado acessível.
+
+### Evidências e limites
+
+- `npm.cmd run verify` passou em tipos, lint e redirects. O Vitest passou em 807 dos 808 testes na rodada completa. O teste de geração de DOCX e PDF excedeu 5 segundos com a suíte paralela e passou isoladamente em 1,66 segundo com o mesmo limite. Para a suíte, foi usado temporariamente o LF versionado de robots.txt, com restauração de CRLF. O build de produção atualizado fica para a fase 4.
+- Teste local de contrato entre o cliente e a rota real do Worker em memória, com repositório e remetente simulados. A primeira inscrição retornou 201, a repetição 200, com o mesmo identificador, uma reserva de contato e uma chamada simulada de boas-vindas. A recusa de consentimento não disparou requisição.
+- Chrome em localhost com resposta de inscrição interceptada. O campo apareceu vazio após o diagnóstico. HTTP 503 preservou a análise e permitiu nova tentativa com sucesso. O corpo enviado não continha os marcadores fictícios do currículo e da vaga. A página exibiu o canonical correto, três níveis de breadcrumb e nove perguntas no schema. Catálogo e guia pilar responderam 200, com um link cada para a ferramenta. O sitemap de ferramentas respondeu 200 e incluiu a URL.
+- A configuração local do Next encaminha POST em `/api/leads` ao Worker de desenvolvimento configurado por `FUNNEL_DEV_PROXY_TARGET` ou à homologação. Para testes isolados, usar o Worker local com repositório e envio simulados.
+- **Antes da produção**, validar roteamento de `/api/leads` e `/api/leads/*` para cadastro e descadastro. Em `applin-api/wrangler.jsonc`, essas rotas constam em staging, mas a seção de produção só declara `/api/funil/*`. Confirmar também acesso à tabela editorial, segredo de descadastro e entrega de e-mail. Nenhuma operação real em produção foi realizada.
+
 ## Próximas fases — fora desta entrega
 
-3. **Integração editorial e relacionamento.** Registrar no catálogo segundo a skill `applin-editorial-tools`. SEO técnico e captura opcional após o resultado são P0. Validar `/api/leads` com origem `analisador-curriculo`, consentimento e falhas isoladas.
 4. **Validação completa.** Testar 320, 360, 390, 768 e 1440 px, acessibilidade, desempenho, rede, privacidade, Clarity, monitoramento, indisponibilidade da API comercial e build.
 5. **Aprovação humana.** Entregar evidências visuais, resultados e limitações por repositório. Não promover para produção nem solicitar indexação sem autorização.

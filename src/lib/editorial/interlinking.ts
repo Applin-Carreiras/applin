@@ -8,6 +8,7 @@ type ContextualToolSlug = EditorialTool["slug"];
  * corretamente apenas por título, slug e tags. `null` desativa o cartão.
  */
 const CONTEXTUAL_TOOL_OVERRIDES: Readonly<Record<string, ContextualToolSlug | null>> = {
+  "alternativa-ao-canva-para-curriculo-ats": "analisador-curriculo",
   "novo-caged-2026-brasil-soma-vagas-formais-setores":
     "calculadora-salario-liquido-clt",
   "abono-salarial-pis-pasep-2026-prazo-saque-dezembro":
@@ -129,6 +130,11 @@ function resolveContextualTool(currentPost: BlogPost): EditorialTool | null {
     .join(" ")
     .toLowerCase();
 
+  const subject = [currentPost.slug, currentPost.title].join(" ").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/-/g, " ");
+  const review = /\bcurriculo\b/.test(subject) &&
+    /\b(revisar|revisao|analisar|analise|erros?|legibilidade|legivel|sem retorno|compatibilidade|nao passa|reprovado)\b/.test(subject);
+
   let targetSlug = "gerador-objetivo-curriculo";
 
   if (/(seguro-desemprego|seguro desemprego)/.test(haystack)) {
@@ -149,6 +155,8 @@ function resolveContextualTool(currentPost: BlogPost): EditorialTool | null {
     targetSlug = "calculadora-rescisao-clt";
   } else if (/(whatsapp|mensagem|recrutador|entrevista|contato|abordagem)/.test(haystack)) {
     targetSlug = "gerador-mensagem-whatsapp";
+  } else if (review && currentPost.type !== "news") {
+    targetSlug = "analisador-curriculo";
   } else if (/(ats|gupy|kenoby|modelo|formatar|pdf|harvard|curriculo-pronto)/.test(haystack)) {
     targetSlug = "gerador-curriculo-ats";
   }

@@ -23,7 +23,7 @@ function renderIllustration(toolSlug: string) {
   if (toolSlug.includes("salario-liquido")) return <SalarioLiquidoIllustration className="w-full h-32" />;
   if (toolSlug.includes("rescisao")) return <RescisaoIllustration className="w-full h-32" />;
   if (toolSlug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-32" />;
-  if (toolSlug.includes("curriculo-ats")) return <CurriculoAtsIllustration className="w-full h-32" />;
+  if (toolSlug.includes("curriculo-ats") || toolSlug === "analisador-curriculo") return <CurriculoAtsIllustration className="w-full h-32" />;
   if (toolSlug.includes("consulta-cbo")) return <ConsultaCboIllustration className="w-full h-32" />;
   if (toolSlug.includes("comparador-profissoes")) return <ComparadorProfissoesIllustration className="w-full h-32" />;
   if (toolSlug.includes("objetivo")) return <ObjetivoIllustration className="w-full h-32" />;
@@ -87,11 +87,11 @@ function getCategoryTheme(toolSlug: string) {
       actionColor: "text-emerald-700 group-hover:text-emerald-800",
     };
   }
-  if (toolSlug.includes("curriculo-ats")) {
+  if (toolSlug.includes("curriculo-ats") || toolSlug === "analisador-curriculo") {
     return {
-      label: "CURRÍCULO ATS",
+      label: toolSlug === "analisador-curriculo" ? "REVISÃO" : "CURRÍCULO ATS",
       pill: "bg-blue-100 text-blue-900 border-blue-200",
-      action: "Criar currículo",
+      action: toolSlug === "analisador-curriculo" ? "Analisar currículo" : "Criar currículo",
       actionColor: "text-[#0A2540] group-hover:text-blue-900",
     };
   }

@@ -5,7 +5,7 @@ import { EDITORIAL_TOOLS, TOOL_NEXT_STEPS } from "@/lib/editorial/tools";
 import { CAREER_RECOMMENDATIONS_CATALOG } from "@/lib/editorial/careerRecommendations";
 
 describe("ToolNextStepsCard (Loop de Ferramentas e Capacitação/MEI)", () => {
-  it("possui configuração de próximos passos e recomendações para todas as 6 ferramentas ativas", () => {
+  it("possui configuração de próximos passos e recomendações para todas as ferramentas ativas", () => {
     expect(EDITORIAL_TOOLS.length).toBeGreaterThanOrEqual(6);
 
     for (const tool of EDITORIAL_TOOLS) {
@@ -39,7 +39,7 @@ describe("ToolNextStepsCard (Loop de Ferramentas e Capacitação/MEI)", () => {
     );
 
     expect(html).not.toContain("/servicos");
-    expect(html).toContain('href="/blog/estados-que-mais-contratam-45-mais"');
+    expect(html).toContain('href="/ferramentas/analisador-curriculo"');
     expect(html).toContain('href="/ferramentas/gerador-mensagem-whatsapp"');
     expect(html).not.toContain('href="https://aprendamais.mec.gov.br/"');
   });
