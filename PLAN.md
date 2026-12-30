@@ -1,6 +1,6 @@
 # Applin 3.0 — Transição da análise de currículo
 
-O portal prioriza aquisição orgânica e relacionamento com leitores. A fase 3 integra o analisador ao catálogo e à captação editorial voluntária na branch de desenvolvimento. A validação final e a aprovação para publicação permanecem pendentes.
+O portal prioriza aquisição orgânica e relacionamento com leitores. O analisador gratuito integra o catálogo e oferece inscrição editorial voluntária. A fase 4 documenta a validação local. A aprovação humana e a verificação da infraestrutura de leads em produção permanecem pendentes.
 
 ## Fase 1 — Desacoplamento comercial
 
@@ -64,7 +64,38 @@ A análise reconhece padrões no texto, sem OCR, interpretação semântica ou i
 - A configuração local do Next encaminha POST em `/api/leads` ao Worker de desenvolvimento configurado por `FUNNEL_DEV_PROXY_TARGET` ou à homologação. Para testes isolados, usar o Worker local com repositório e envio simulados.
 - **Antes da produção**, validar roteamento de `/api/leads` e `/api/leads/*` para cadastro e descadastro. Em `applin-api/wrangler.jsonc`, essas rotas constam em staging, mas a seção de produção só declara `/api/funil/*`. Confirmar também acesso à tabela editorial, segredo de descadastro e entrega de e-mail. Nenhuma operação real em produção foi realizada.
 
-## Próximas fases — fora desta entrega
+## Fase 4 — Validação local em 30/12/2026
 
-4. **Validação completa.** Testar 320, 360, 390, 768 e 1440 px, acessibilidade, desempenho, rede, privacidade, Clarity, monitoramento, indisponibilidade da API comercial e build.
-5. **Aprovação humana.** Entregar evidências visuais, resultados e limitações por repositório. Não promover para produção nem solicitar indexação sem autorização.
+Amostra do portal `7605a2c` (inclui `5260ebe`) e API `37be708`. O teste usou uma cópia do Git com dependências já instaladas, sem interferir no servidor em uso. As edições simultâneas em `BlogArticleLayout` e seu teste ficaram fora da amostra.
+
+### Verificações
+
+- `npm.cmd run build` gerou 108 páginas estáticas. `npm.cmd run verify` passou em tipos, lint e redirects. O Vitest passou em 808 de 809 testes na primeira rodada. A extração no Windows converteu `public/robots.txt` para CRLF e a asserção espera LF. A cópia isolada recebeu os bytes do Git após confirmação de que só diferiam as quebras de linha. A repetição com `npm.cmd test -- --pool=threads --maxWorkers=3 --minWorkers=1` passou nos 809 testes em 132 arquivos. O robots.txt do checkout e a asserção permaneceram intactos. Na API, `npm.cmd run verify` passou com 82 testes em 20 arquivos.
+- `validate:news-seo` passou nas 21 notícias do sitemap servido pelo build local. `validate:env` acusou ausência das variáveis na cópia isolada e passou com o ambiente local carregado pelo Next. Isso verifica formato e presença, sem testar credenciais de produção. Os três scripts ausentes indicados na fase 1 continuam indisponíveis.
+- A ferramenta respondeu 200 com canonical próprio em `https://applin.com.br/ferramentas/analisador-curriculo`, `index, follow`, WebApplication sem oferta, breadcrumb de três níveis e FAQ com nove itens. O índice aponta uma vez para o sitemap de ferramentas, que contém a URL uma vez. Catálogo e guia de alternativa ao Canva têm um link cada. Gerador ATS, home, termos e privacidade responderam 200.
+- As duas URLs comerciais da fase 1 seguem em 404 direto. Os três redirecionamentos históricos mantêm os destinos previstos. A busca pela rota paga e pelas chamadas comerciais antigas nos arquivos JS e HTML gerados e nas respostas amostradas não encontrou ocorrências.
+
+### Navegador e acessibilidade
+
+Chrome local, com API comercial bloqueada. Nas cinco larguras, o teclado permitiu preencher o currículo, comparar a vaga e obter o resultado com foco no título visível. Sem rolagem horizontal ou erros de página. O axe-core não apontou violações na região principal antes ou depois da análise (10 verificações automáticas WCAG A/AA até 2.2). Leitores de tela e dispositivos físicos ficaram fora do teste.
+
+| Largura | LCP local | CLS inicial | Enter até exibir o relatório |
+| --- | ---: | ---: | ---: |
+| 320 px | 348 ms | 0 | 80 ms |
+| 360 px | 1.108 ms | 0 | 75 ms |
+| 390 px | 392 ms | 0 | 49 ms |
+| 768 px | 720 ms | 0 | 70 ms |
+| 1440 px | 440 ms | 0 | 63 ms |
+
+Uma execução por largura em localhost, sem limitação de rede e com recursos externos bloqueados. As medições servem para verificar o fluxo local. PDF e DOCX com o mesmo conteúdo produziram o mesmo resultado. Arquivo vazio, corrompido, acima de 5 MB e PDF sem texto exibiram orientação de recuperação. A impressão excluiu a inscrição.
+
+### Privacidade e relacionamento
+
+- Texto, PDF e DOCX fictícios funcionaram sem chamadas comerciais ou envio do documento. A inspeção incluiu requisições, console, URL e armazenamento local. Não apareceram os marcadores de nome, telefone, e-mail do currículo, arquivo ou vaga. Não foi identificado SDK dedicado de captura de exceções no código examinado.
+- Em uma rodada separada, scripts do Clarity 0.8.78 e PostHog rodaram com tráfego interceptado localmente. Os lotes do Clarity incluíram a mudança para o relatório, sem os marcadores pessoais. PostHog com captura automática e gravação desativadas. A fila local do Google Analytics continha apenas inicialização e configuração. O carregamento externo do Google e o recebimento nos painéis dos provedores não foram testados.
+- O e-mail começou vazio. O POST opcional para `/api/leads` enviou apenas o e-mail digitado, origem `analisador-curriculo`, tipo de página, intenção, variante e preferências de consentimento. Resposta simulada 201 exibiu confirmação. Em cinco simulações de 503, o relatório permaneceu disponível e foi possível reiniciar. Em uma sessão adicional com toque emulado a 390 px, a segunda tentativa após 503 recebeu 201 e o relatório foi preservado. O teste do Worker em memória consta na fase 3.
+- **Pendente antes de publicar** — confirmar o roteamento de cadastro e descadastro, a persistência e a entrega descritos na fase 3. Nenhum lead real foi criado. Sem merge, deploy ou solicitação de indexação.
+
+## Fase 5 — Aprovação humana pendente
+
+Entregar evidências visuais, resultados e limitações por repositório. Não promover para produção nem solicitar indexação sem autorização.
