@@ -1,6 +1,6 @@
 # Applin 3.0 — Transição da análise de currículo
 
-O portal prioriza aquisição orgânica e relacionamento com leitores. O trabalho atual termina na fase 1. O analisador gratuito e a captação específica para essa ferramenta dependem das fases seguintes.
+O portal prioriza aquisição orgânica e relacionamento com leitores. O trabalho atual termina na fase 2. A ferramenta já funciona por URL direta. A entrada no catálogo, as recomendações e a captação específica ficam para a fase 3.
 
 ## Fase 1 — Desacoplamento comercial
 
@@ -27,9 +27,30 @@ O bloqueio padrão na API é reversível. A variável `CV_ANALYSIS_COMMERCIAL_EN
 
 Antes de qualquer publicação, conferir pedidos pendentes e links de retorno. A rota de recuperação visual está isolada com o serviço. Em uma futura retomada autorizada, validar primeiro em homologação, voltar a registrar o grupo de rotas, revisar catálogo, termos, política de privacidade, links de e-mail, sitemap e chamadas pertinentes. Testar o fluxo completo com pagamentos de teste antes de reativar a entrada pública. Consultar o README da API. Para interromper novas operações, retornar a flag a `false`.
 
+## Fase 2 — Analisador de currículo gratuito
+
+Mesmo repositório e branch do portal da fase 1. Nenhuma alteração adicional na API.
+
+- [x] Servir `/ferramentas/analisador-curriculo` via página dinâmica de ferramentas. A definição é resolvida por slug, fora da lista pública até a fase 3.
+- [x] Extrair sinais do diagnóstico anterior para `resumeSignals.ts`. Reutilizar a leitura local de PDF e DOCX do gerador, até 5 MB, e aceitar texto colado. Recusar texto insuficiente ou acima de 100 mil caracteres. Oferecer alternativas para documentos ilegíveis.
+- [x] Apresentar o resultado integral, os pontos positivos, os ajustes prioritários e os demais pontos de atenção. Permitir comparação opcional com uma vaga, impressão e reinício. Sem cadastro, IA, upload, armazenamento persistente ou pagamento.
+- [x] Validar cenários fictícios de primeiro emprego, profissional 45+, trabalho operacional e autônomo. O relatório mostra verificações textuais, sem prever contratação ou aprovação em ATS.
+
+### Metodologia
+
+Cada verificação contribui igualmente dentro de sua dimensão. Os pesos editoriais são leitura do texto (20), contato (15), organização (20), experiência e atividades (20), formação e habilidades (15) e clareza (10). O índice é a média ponderada das frações atendidas multiplicada por 100 e arredondada. Para indícios de primeiro emprego, a experiência é excluída e a soma dos pesos aplicáveis passa a 80. A comparação de palavras inteiras com a vaga ignora caixa e acentos e não altera a nota.
+
+A análise reconhece padrões no texto, sem OCR, interpretação semântica ou inspeção visual do documento. Uma informação não reconhecida pode estar presente em outro formato. Na fase 3, mover a definição para `EDITORIAL_TOOLS` e remover o tratamento separado no resolvedor.
+
+### Verificação da fase 2
+
+- `npm.cmd run verify` passou em 30/12/2026 com typecheck, lint, redirects e 797 testes em 131 arquivos, incluindo 15 testes novos. Foi usado temporariamente o formato LF versionado de robots.txt, restaurando CRLF ao final. Build de produção concluído com 107 páginas pré-geradas e o analisador resolvido sob demanda.
+- No Chrome com o build local, a rota retornou 200. PDF e DOCX fictícios equivalentes tiveram o mesmo resultado. Foram testados texto com vaga, reinício, impressão em PDF, arquivos vazios, corrompidos, acima de 5 MB e PDF sem texto selecionável.
+- O teste local bloqueou tráfego externo e a API comercial. Nenhuma chamada ao funil, requisição de escrita ou transmissão dos marcadores fictícios foi observada. O relatório usa máscara para Clarity e exclusão para PostHog. A verificação com rastreadores ativos continua na fase 4.
+- A grade do rodapé compartilhado estourava a largura em tablet. Após ajuste das colunas e da quebra de palavras, o resultado não teve rolagem horizontal em 320, 360, 390, 768 e 1440 px.
+
 ## Próximas fases — fora desta entrega
 
-2. **Ferramenta gratuita.** Reaproveitar o parser e o diagnóstico local em `/ferramentas/analisador-curriculo`. Resultado completo sem IA, cadastro, upload ou cobrança. Validar pontuação, exceções e perfis diversos sem prever contratação.
 3. **Integração editorial e relacionamento.** Registrar no catálogo segundo a skill `applin-editorial-tools`. SEO técnico e captura opcional após o resultado são P0. Validar `/api/leads` com origem `analisador-curriculo`, consentimento e falhas isoladas.
 4. **Validação completa.** Testar 320, 360, 390, 768 e 1440 px, acessibilidade, desempenho, rede, privacidade, Clarity, monitoramento, indisponibilidade da API comercial e build.
 5. **Aprovação humana.** Entregar evidências visuais, resultados e limitações por repositório. Não promover para produção nem solicitar indexação sem autorização.

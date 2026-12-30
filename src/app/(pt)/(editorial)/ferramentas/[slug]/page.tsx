@@ -10,6 +10,7 @@ import SeguroDesempregoCalculator from "@/components/editorial/tools/SeguroDesem
 import SalarioLiquidoCalculator from "@/components/editorial/tools/SalarioLiquidoCalculator";
 import WhatsAppMessageGenerator from "@/components/editorial/tools/WhatsAppMessageGenerator";
 import ObjetivoCurriculoGenerator from "@/components/editorial/tools/ObjetivoCurriculoGenerator";
+import ResumeAnalyzer from "@/components/editorial/tools/curriculo-ats/ResumeAnalyzer";
 import CurriculoAtsGenerator from "@/components/editorial/tools/curriculo-ats/CurriculoAtsGenerator";
 import ConsultaCboTool from "@/components/editorial/tools/ConsultaCboTool";
 import ComparadorProfissoesTool from "@/components/editorial/tools/ComparadorProfissoesTool";
@@ -266,6 +267,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
           {tool.slug === "gerador-mensagem-whatsapp" && <WhatsAppMessageGenerator />}
           {tool.slug === "gerador-objetivo-curriculo" && <ObjetivoCurriculoGenerator />}
           {tool.slug === "gerador-curriculo-ats" && <CurriculoAtsGenerator />}
+          {tool.slug === "analisador-curriculo" && <ResumeAnalyzer />}
           {tool.slug === "consulta-cbo" && <ConsultaCboTool initialManifest={profissoesManifest} />}
           {tool.slug === "comparador-profissoes" && (
             <ComparadorProfissoesTool

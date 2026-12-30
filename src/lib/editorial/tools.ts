@@ -294,7 +294,23 @@ export function getEditorialTools(): readonly EditorialTool[] {
   return EDITORIAL_TOOLS;
 }
 
+// Disponível por URL. A inclusão em EDITORIAL_TOOLS faz parte da integração editorial.
+const resumeAnalyzer: EditorialTool = {
+  slug: "analisador-curriculo",
+  name: "Analisador de Currículo Grátis",
+  seoTitle: "Analisador de Currículo Grátis | Applin",
+  shortDescription: "Confira o que está fácil de localizar no seu currículo e o que você pode melhorar antes de enviar para uma vaga.",
+  fullDescription: "Revise o texto do seu currículo e compare os termos com uma vaga, no seu próprio navegador.",
+  category: "curriculo-ats",
+  categoryLabel: "Currículo & Modelos",
+  status: "active",
+  hostingMode: "native",
+  features: ["PDF, Word ou texto colado", "Resultado imediato sem cadastro"],
+  iconName: "FileText",
+};
+
 export function getEditorialToolBySlug(slug: string): EditorialTool | undefined {
+  if (slug === resumeAnalyzer.slug) return resumeAnalyzer;
   return EDITORIAL_TOOLS.find((tool) => tool.slug === slug);
 }
 

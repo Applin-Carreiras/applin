@@ -171,7 +171,7 @@ export default function Footer({ hideEditorialLinks: _hideEditorialLinks }: Foot
           </div>
 
           {/* Navigation Columns (Grid on right side) */}
-          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8">
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 [overflow-wrap:anywhere]">
             {columns.map((col) => (
               <div key={col.title} className="space-y-3.5">
                 <h2
