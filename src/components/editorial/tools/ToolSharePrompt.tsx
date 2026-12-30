@@ -96,7 +96,7 @@ export default function ToolSharePrompt({
             <HeartHandshake className="h-4 w-4" aria-hidden="true" />
           </div>
           <div className="space-y-1">
-            <p className="font-serif text-sm sm:text-base font-bold text-slate-900 leading-snug">
+            <p className="font-heading text-sm sm:text-base font-bold text-slate-900 leading-snug">
               {headline}
             </p>
             <p className="text-xs text-slate-600 leading-relaxed">{description}</p>

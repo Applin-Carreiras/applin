@@ -187,7 +187,7 @@ export default function MostRecentArticlesSection({
         )}
         <h2
           id="most-recent-heading"
-          className={compact ? "font-serif text-lg sm:text-xl font-bold tracking-tight text-zinc-800 dark:text-zinc-200" : "text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50"}
+          className={compact ? "font-heading text-lg sm:text-xl font-bold tracking-tight text-zinc-800 dark:text-zinc-200" : "text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50"}
         >
           {heading}
         </h2>

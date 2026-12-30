@@ -69,7 +69,7 @@ export default function EditorialSpotlightBand({
               </>
             )}
           </div>
-          <h3 className="mt-1 font-serif text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-white group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug">
+          <h3 className="mt-1 font-heading text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-white group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug">
             {article.title}
           </h3>
           {summary && (
@@ -127,7 +127,7 @@ export default function EditorialSpotlightBand({
               </>
             )}
           </div>
-          <h3 className="mt-1 font-serif text-base sm:text-[17px] font-bold text-[#0A2540] dark:text-white group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug line-clamp-3">
+          <h3 className="mt-1 font-heading text-base sm:text-[17px] font-bold text-[#0A2540] dark:text-white group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug line-clamp-3">
             {article.title}
           </h3>
           {summary && (
@@ -163,7 +163,7 @@ export default function EditorialSpotlightBand({
         <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
           <div className="flex items-center gap-2.5">
             <span className="inline-block h-5 w-1 bg-[#BA2221] rounded-xs" aria-hidden="true" />
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-white">
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-white">
               {title}
             </h2>
           </div>

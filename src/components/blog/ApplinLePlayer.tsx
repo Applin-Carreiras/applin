@@ -91,7 +91,7 @@ export default function ApplinLePlayer({ video, podcast, fallbackCoverUrl }: App
                 <span className="block text-sm font-semibold text-slate-200">
                   Applin Lê · Podcast com {podcast.audioPersona}
                 </span>
-                <span className="mt-1 block font-serif text-xl font-bold leading-tight text-white sm:text-2xl">
+                <span className="mt-1 block font-heading text-xl font-bold leading-tight text-white sm:text-2xl">
                   {podcast.title}
                 </span>
                 <div className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-slate-200">

@@ -134,7 +134,7 @@ export default function HomeToolsStrip() {
           <span className="w-1.5 h-6 bg-[#BA2221] rounded-full inline-block shrink-0" />
           <h2
             id="home-ferramentas-title"
-            className="font-serif text-xl sm:text-2xl font-bold text-slate-950 dark:text-zinc-50 tracking-tight"
+            className="font-heading text-xl sm:text-2xl font-bold text-slate-950 dark:text-zinc-50 tracking-tight"
           >
             Ferramentas gratuitas do Applin Carreiras
           </h2>

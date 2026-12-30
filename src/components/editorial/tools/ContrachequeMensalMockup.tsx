@@ -223,7 +223,7 @@ export function ContrachequeMensalMockup({ resultado }: ContrachequeMensalMockup
             </p>
             <p className="text-[11px] text-slate-400">Valor real creditado em conta bancária</p>
           </div>
-          <p className="text-2xl font-bold font-serif text-emerald-400">
+          <p className="text-2xl font-bold font-heading text-emerald-400">
             {formatCurrency(resultado.salarioLiquido)}
           </p>
         </div>

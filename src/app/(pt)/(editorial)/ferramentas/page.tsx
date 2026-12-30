@@ -47,7 +47,7 @@ export default function ToolsHubPage() {
         <div className="absolute right-1/4 -bottom-24 w-80 h-80 bg-indigo-500/15 rounded-full blur-2xl pointer-events-none" />
 
         <div className="relative z-10 mx-auto max-w-7xl">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
             Ferramentas
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">

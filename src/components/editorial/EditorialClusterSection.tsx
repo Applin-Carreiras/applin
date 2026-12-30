@@ -40,7 +40,7 @@ export default function EditorialClusterSection({
           <span className="inline-block h-5 w-1 rounded-xs bg-[#BA2221] shrink-0" aria-hidden="true" />
           <h2
             id={`cluster-heading-${category.id}`}
-            className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#0A2540] dark:text-zinc-50"
+            className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#0A2540] dark:text-zinc-50"
           >
             {category.label}
           </h2>

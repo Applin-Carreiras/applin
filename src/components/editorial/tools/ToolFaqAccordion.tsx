@@ -337,7 +337,7 @@ export function ToolFaqAccordion({ toolSlug }: { toolSlug: string }) {
     <section className="border-t border-slate-200 pt-8">
       <div className="flex items-center gap-2.5 mb-5">
         <HelpCircle className="w-5 h-5 text-[#0A2540]" aria-hidden="true" />
-        <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
+        <h2 className="font-heading text-xl sm:text-2xl font-bold text-slate-900">
           {faqData.title}
         </h2>
       </div>

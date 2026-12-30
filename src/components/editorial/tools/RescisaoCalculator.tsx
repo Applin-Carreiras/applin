@@ -522,7 +522,7 @@ export default function RescisaoCalculator() {
           className="pt-8 border-t-2 border-slate-200 space-y-6 animate-in fade-in duration-300"
         >
           <div className="flex items-center justify-between pb-2">
-            <h2 className="font-serif text-2xl font-bold text-slate-950">
+            <h2 className="font-heading text-2xl font-bold text-slate-950">
               Resultados da Simulação
             </h2>
             <span className="text-xs text-slate-500 font-medium">
@@ -536,7 +536,7 @@ export default function RescisaoCalculator() {
               <p className="text-xs uppercase tracking-wider text-slate-300 font-bold">
                 Total Líquido Estimado a Receber
               </p>
-              <p className="text-3xl sm:text-4xl font-serif font-bold text-emerald-400 mt-1">
+              <p className="text-3xl sm:text-4xl font-heading font-bold text-emerald-400 mt-1">
                 {formatCurrency(resultado.totalLiquido)}
               </p>
               <p className="text-xs text-slate-300 mt-2">

@@ -21,7 +21,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
   if (toolSlug === "analisador-curriculo") {
     return (
       <section aria-labelledby="revisar-curriculo" className="space-y-3 text-lg leading-relaxed text-slate-700">
-        <h2 id="revisar-curriculo" className="font-serif text-2xl font-bold text-[#0A2540]">
+        <h2 id="revisar-curriculo" className="font-heading text-2xl font-bold text-[#0A2540]">
           Como usar a análise antes de enviar seu currículo
         </h2>
         <p>
@@ -45,7 +45,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
       >
         <h2
           id="tabela-rescisao-2026-heading"
-          className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540]"
+          className="font-heading text-xl sm:text-2xl font-bold text-[#0A2540]"
         >
           Comparativo de Verbas por Tipo de Demissão (CLT 2026/2027)
         </h2>
@@ -127,7 +127,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
       >
         <h2
           id="tabela-salario-2026-heading"
-          className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540]"
+          className="font-heading text-xl sm:text-2xl font-bold text-[#0A2540]"
         >
           Tabela Oficial de INSS e Regras do IRPF Aplicadas (2026/2027)
         </h2>
@@ -225,7 +225,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
       >
         <h2
           id="tabela-seguro-desemprego-heading"
-          className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540]"
+          className="font-heading text-xl sm:text-2xl font-bold text-[#0A2540]"
         >
           Tabela Oficial de Cálculo e Parcelas do Seguro-Desemprego (MTE/CODEFAT)
         </h2>
@@ -324,7 +324,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
       >
         <h2
           id="guia-curriculo-ats-heading"
-          className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540]"
+          className="font-heading text-xl sm:text-2xl font-bold text-[#0A2540]"
         >
           Como Fazer Currículo ATS Grátis em 3 Passos (Sem Cadastro)
         </h2>
@@ -411,7 +411,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
       >
         <h2
           id="regras-whatsapp-curriculo-heading"
-          className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540]"
+          className="font-heading text-xl sm:text-2xl font-bold text-[#0A2540]"
         >
           3 Regras para Enviar Currículo pelo WhatsApp sem Ser Ignorado
         </h2>
@@ -487,7 +487,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
         <div className="space-y-3">
           <h2
             id="pis-pasep-2027-ssr-heading"
-            className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540]"
+            className="font-heading text-xl sm:text-2xl font-bold text-[#0A2540]"
           >
             Quem tem direito ao PIS/PASEP 2027 e como o valor é calculado?
           </h2>
@@ -505,7 +505,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
         </div>
 
         <div className="space-y-3">
-          <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0A2540]">
+          <h3 className="font-heading text-lg sm:text-xl font-bold text-[#0A2540]">
             Tabela de valores do PIS/PASEP 2027 por meses trabalhados
           </h3>
           <div className="overflow-x-auto rounded-xl border border-slate-200">
@@ -538,7 +538,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
         </div>
 
         <div className="space-y-3">
-          <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0A2540]">
+          <h3 className="font-heading text-lg sm:text-xl font-bold text-[#0A2540]">
             Calendário previsto do PIS/PASEP 2027 por mês de nascimento
           </h3>
           <div className="overflow-x-auto rounded-xl border border-slate-200">
@@ -591,7 +591,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
         <div className="space-y-3">
           <h2
             id="clt-mei-2027-ssr-heading"
-            className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540]"
+            className="font-heading text-xl sm:text-2xl font-bold text-[#0A2540]"
           >
             CLT ou MEI em 2027: por que o valor mensal engana na comparação?
           </h2>
@@ -608,7 +608,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
         </div>
 
         <div className="space-y-3">
-          <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0A2540]">
+          <h3 className="font-heading text-lg sm:text-xl font-bold text-[#0A2540]">
             Comparativo direto: CLT vs. MEI (Regras 2026/2027)
           </h3>
           <div className="overflow-x-auto rounded-xl border border-slate-200">
@@ -703,7 +703,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
         <div className="space-y-3">
           <h2
             id="escala-6x1-ssr-heading"
-            className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540]"
+            className="font-heading text-xl sm:text-2xl font-bold text-[#0A2540]"
           >
             Como funciona o cálculo da hora na escala 6x1 e na transição para 40h
           </h2>
@@ -719,7 +719,7 @@ export default function ToolSeoContent({ toolSlug }: ToolSeoContentProps) {
         </div>
 
         <div className="space-y-3">
-          <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0A2540]">
+          <h3 className="font-heading text-lg sm:text-xl font-bold text-[#0A2540]">
             Comparativo de divisores CLT (exemplo no Salário Mínimo de R$ 1.621,00)
           </h3>
           <div className="overflow-x-auto rounded-xl border border-slate-200">

@@ -30,7 +30,7 @@ export default function WebStoriesStripSection({
         <div>
           <div className="flex items-center gap-2.5">
             <span className="inline-block h-5 w-1 rounded-xs bg-[#BA2221]" aria-hidden="true" />
-            <h2 className="font-serif text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
               {heading}
             </h2>
           </div>

@@ -56,7 +56,7 @@ export default function HomeEditorialHero({
   return (
     <section aria-label="Destaques editoriais de capa" className="mb-8 sm:mb-12">
       <div className="mb-3 sm:mb-5 border-b border-zinc-200 dark:border-zinc-800 pb-2 flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="font-serif text-base sm:text-xl font-bold tracking-tight text-[#0A2540] dark:text-white">
+        <h1 className="font-heading text-base sm:text-xl font-bold tracking-tight text-[#0A2540] dark:text-white">
           Currículo e emprego: guias práticos para conseguir trabalho
         </h1>
         <span className="text-xs font-semibold uppercase tracking-wider text-[#BA2221]">
@@ -92,7 +92,7 @@ export default function HomeEditorialHero({
               <span className="inline-block rounded bg-[#BA2221] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white mb-2">
                 {getPostKicker(leadArticle) || "Destaque"}
               </span>
-              <h2 className="font-serif text-xl sm:text-2xl md:text-[28px] font-extrabold tracking-tight text-white leading-tight line-clamp-3">
+              <h2 className="font-heading text-xl sm:text-2xl md:text-[28px] font-extrabold tracking-tight text-white leading-tight line-clamp-3">
                 {leadArticle.title}
               </h2>
               {leadDate && (

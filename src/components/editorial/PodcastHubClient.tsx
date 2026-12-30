@@ -120,7 +120,7 @@ function PodcastEpisodeCard({
             )}
           </div>
 
-          <h3 className="mt-1.5 font-serif text-base sm:text-lg font-bold leading-snug text-[#0A2540] dark:text-zinc-100 line-clamp-2">
+          <h3 className="mt-1.5 font-heading text-base sm:text-lg font-bold leading-snug text-[#0A2540] dark:text-zinc-100 line-clamp-2">
             <Link
               href={podcastHref}
               className="hover:text-[#BA2221] dark:hover:text-red-400 hover:underline transition-colors"
@@ -177,7 +177,7 @@ function PodcastCarouselShelf({
     <section aria-label={title}>
       <div className="mb-4 flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-zinc-50">
+          <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-zinc-50">
             {title}
           </h2>
           {description && (

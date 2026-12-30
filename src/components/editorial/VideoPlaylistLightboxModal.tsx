@@ -60,7 +60,7 @@ export default function VideoPlaylistLightboxModal({
             <span className="inline-block rounded bg-[#BA2221] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
               {activeVideo.audioPersona}
             </span>
-            <h2 className="mt-2 font-serif text-lg sm:text-2xl font-bold leading-snug text-white line-clamp-2">
+            <h2 className="mt-2 font-heading text-lg sm:text-2xl font-bold leading-snug text-white line-clamp-2">
               {activeVideo.title}
             </h2>
           </div>

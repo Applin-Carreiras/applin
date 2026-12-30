@@ -91,7 +91,7 @@ export default function ShortsLightboxModal({
     >
       {/* Cabeçalho com Título + Botão Fechar (Overlay no mobile, topo no desktop) */}
       <div className="pointer-events-none absolute top-0 inset-x-0 z-20 flex w-full items-start justify-between gap-3 bg-gradient-to-b from-black/80 via-black/40 to-transparent px-4 pt-3 pb-8 sm:pointer-events-auto sm:static sm:mb-4 sm:max-w-4xl sm:bg-none sm:p-0">
-        <h2 className="font-sans sm:font-serif text-sm sm:text-xl font-bold leading-snug text-white line-clamp-2 drop-shadow-sm">
+        <h2 className="font-sans sm:font-heading text-sm sm:text-xl font-bold leading-snug text-white line-clamp-2 drop-shadow-sm">
           {cleanVideoDisplayTitle(activeShort.title)}
         </h2>
         <button

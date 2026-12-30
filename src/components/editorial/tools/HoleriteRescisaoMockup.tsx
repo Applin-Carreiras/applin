@@ -175,7 +175,7 @@ export function HoleriteRescisaoMockup({
             </p>
             <p className="text-[11px] text-slate-400">Prazo de pagamento: até 10 dias corridos (Art. 477 da CLT)</p>
           </div>
-          <p className="text-2xl font-bold font-serif text-emerald-400">
+          <p className="text-2xl font-bold font-heading text-emerald-400">
             {formatCurrency(resultado.totalLiquido)}
           </p>
         </div>

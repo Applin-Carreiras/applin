@@ -61,7 +61,8 @@ Nunca utilize margens ou paddings arbitrários. Use a escala fixa do Tailwind:
 O público maduro (45+, 50+, 60+) é persona central do Applin. O design deve acomodar alterações fisiológicas naturais (presbiopia, menor sensibilidade ao contraste, tremores leves e aversão a interfaces caóticas):
 
 ### 2.1 Tipografia Confortável & Contraste Estrito (Meta AAA)
-* **Texto Base de Leitura (Corpo):** Mínimo de **18px** (`text-[1.125rem]` ou `text-lg`) com `leading-relaxed` (1.6 a 1.7) no desktop e **16px** no mobile.
+* **Família Tipográfica Unificada:** **`Inter`** (`--font-sans` e `--font-heading`, pesos `400` corpo, `600` negritos internos, `700` títulos), com suavização nativa (`auto`, sem `antialiased` forçado). Proibido usar `font-serif` em UI, cards ou títulos editoriais.
+* **Texto Base de Leitura (Corpo):** **`17px` a `18px`** (`clamp(1.0625rem, 0.4vw + 0.98rem, 1.125rem)`) com `line-height: 1.7` no desktop e no mobile (lede/intro mínimo `17px` no mobile).
 * **Notas de Rodapé:** **NUNCA abaixo de 14px** (`text-sm`). Evite `text-xs` em instruções operacionais importantes.
 * **Contraste 7:1 (WCAG AAA):** Texto escuro (`zinc-900` ou `zinc-800`) sobre fundos claros (`bg-white` ou `bg-zinc-50`). Proibido texto cinza claro sobre branco ou texto sobre fotos sem overlay escuro de pelo menos 75%.
 * **Suporte a Zoom:** A interface deve suportar zoom de navegador de até **200%** sem quebra de layout ou sobreposição.

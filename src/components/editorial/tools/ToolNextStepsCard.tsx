@@ -130,7 +130,7 @@ export default function ToolNextStepsCard({
     >
       <div className="flex items-center gap-2 mb-4">
         <span className="w-1.5 h-5 rounded-full bg-[#BA2221] shrink-0" aria-hidden="true" />
-        <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0A2540] leading-snug">
+        <h3 className="font-heading text-lg sm:text-xl font-bold text-[#0A2540] leading-snug">
           {config.heading}
         </h3>
       </div>

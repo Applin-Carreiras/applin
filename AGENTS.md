@@ -30,12 +30,11 @@ O Applin opera sob a identidade visual e posicionamento de **Revista Editorial B
   - Branco Papel: `#FFFFFF` (fundo principal).
   - Deep Navy Canvas: `#061526` (modo escuro institucional).
 - **Sistema Tipográfico de Autoridade Oficial:**
-  - **Títulos e Manchetes (`--font-heading`):** **`Source Serif 4`** (Google Fonts). Elegância editorial clássica e acolhedora.
-  - **Corpo de Texto, Menus e Interface (`--font-sans`):** **`Source Sans 3`** (Google Fonts). Legibilidade superior para leitura profunda no celular para a persona 45+.
+  - **Família Única Unificada (`--font-heading` e `--font-sans`):** **`Inter`** (Google Fonts via `next/font/google`, pesos `400`, `500`, `600`, `700`). Consistência total entre editorial, notícias e ferramentas, com *x-height* generoso e alta nitidez no Windows/mobile para a persona 45+. Proibido usar `font-serif` em UI ou títulos editoriais (exceto no preview de currículo clássico imprimível).
 - **Diretrizes de Interface (Header, Footer e Artigos):**
   - **Header:** O visitante é um leitor, não um usuário de software. Navegação limpa (`Início`, `Guias`, `Temas`), busca sutil e login discreto (`Entrar ou Cadastrar`). O botão `Salvos` opera como ícone marcador discreto.
   - **Footer:** Fundo Azul Marinho (`#0A2540`), 4 blocos de links, e-mail institucional no domínio (`redacao@applin.com.br`), aviso explícito de IA com apuração humana E-E-A-T e botão circular flutuante unicamente como "Voltar ao topo".
-  - **Artigos:** Kicker temático, título em `Source Serif 4`, caixas práticas com borda azul e vermelho carmim, largura de leitura controlada (680–720px).
+  - **Artigos:** Kicker temático, título em `Inter` (`700`, `line-height: 1.18`), corpo `17px–18px` (`400`, `line-height: 1.7`), negritos internos em `600` (preservando controle de densidade), caixas práticas com borda azul e vermelho carmim, largura de leitura controlada (680–720px).
 - **Acervo Master:** Consultar `brand-kit-applin-carreiras/` (`svg/`, `png/`, `favicons/`, `react/` e `layout-editorial-blueprint/`).
 
 ## Quality-gate commands (run from repo root)

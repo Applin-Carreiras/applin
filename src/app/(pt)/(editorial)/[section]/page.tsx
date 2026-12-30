@@ -141,7 +141,7 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
         <div className="absolute -right-20 -top-20 h-96 w-96 rounded-full bg-red-600/15 blur-3xl pointer-events-none" />
         <div className="absolute right-1/4 -bottom-24 h-80 w-80 rounded-full bg-blue-500/15 blur-2xl pointer-events-none" />
         <div className="relative z-10 mx-auto max-w-7xl">
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h1 className="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
             {section.label}
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -162,7 +162,7 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
                 </p>
                 <h2
                   id="guias-por-profissao-heading"
-                  className="mt-1 font-serif text-2xl font-bold text-[#0A2540]"
+                  className="mt-1 font-heading text-2xl font-bold text-[#0A2540]"
                 >
                   Guias por Profissão
                 </h2>
@@ -189,7 +189,7 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
                       <span className="block text-xs font-semibold uppercase tracking-wide">
                         {pilot.cbo}
                       </span>
-                      <span className="mt-0.5 block font-serif text-base font-bold text-slate-700">
+                      <span className="mt-0.5 block font-heading text-base font-bold text-slate-700">
                         Currículo para {pilot.label}
                       </span>
                       <span className="mt-1 inline-block text-xs text-slate-500">
@@ -207,7 +207,7 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
                       <span className="block text-xs font-semibold uppercase tracking-wide text-[#BA2221]">
                         {pilot.cbo}
                       </span>
-                      <span className="mt-0.5 block font-serif text-base font-bold text-[#0A2540]">
+                      <span className="mt-0.5 block font-heading text-base font-bold text-[#0A2540]">
                         Currículo para {pilot.label}
                       </span>
                       <span className="mt-1 inline-block text-xs font-medium text-slate-600">
@@ -227,7 +227,7 @@ export default async function EditorialSectionPage({ params }: EditorialSectionP
           >
             <h2
               id="guias-essenciais-heading"
-              className="font-serif text-xl font-bold text-[#0A2540]"
+              className="font-heading text-xl font-bold text-[#0A2540]"
             >
               Guias Essenciais de Currículo e Envio pelo Celular
             </h2>

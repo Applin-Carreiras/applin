@@ -170,7 +170,7 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
       <div>
         <label
           htmlFor="consulta-cbo-input"
-          className="block font-serif text-lg sm:text-xl font-bold text-[#0A2540] mb-2"
+          className="block font-heading text-lg sm:text-xl font-bold text-[#0A2540] mb-2"
         >
           Digite o nome do cargo, um sinônimo ou o código CBO
         </label>
@@ -341,7 +341,7 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
                           )}
                         </div>
 
-                        <h3 className="font-serif text-lg sm:text-xl font-bold text-slate-950 leading-snug">
+                        <h3 className="font-heading text-lg sm:text-xl font-bold text-slate-950 leading-snug">
                           <HighlightedMatch text={tituloNatural} query={query} />
                         </h3>
 
@@ -446,7 +446,7 @@ export default function ConsultaCboTool({ initialManifest }: ConsultaCboToolProp
         <div className="pt-2 space-y-3">
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-5 rounded-full bg-[#BA2221] inline-block" aria-hidden="true" />
-            <h2 className="font-serif text-lg sm:text-xl font-bold text-[#0A2540]">
+            <h2 className="font-heading text-lg sm:text-xl font-bold text-[#0A2540]">
               Ocupações CBO que mais contratam profissionais 45+ (12 meses)
             </h2>
           </div>

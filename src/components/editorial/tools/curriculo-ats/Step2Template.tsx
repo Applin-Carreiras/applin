@@ -62,7 +62,7 @@ export default function Step2Template({
           <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5" role="radiogroup" aria-label="Estilo visual">
             {(
               [
-                { id: "tradicional", label: "Tradicional (Serifada)", cls: "font-serif" },
+                { id: "tradicional", label: "Tradicional (Serifada)", cls: "font-heading" },
                 { id: "moderno", label: "Moderno (Limpa)", cls: "font-sans" },
               ] as const
             ).map((st) => (

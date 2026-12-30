@@ -140,8 +140,8 @@ export default function ShortsCarouselSection({
           <h2
             className={
               compact
-                ? "font-serif text-lg sm:text-xl font-bold text-[#0A2540] dark:text-zinc-50"
-                : "font-serif text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-zinc-50"
+                ? "font-heading text-lg sm:text-xl font-bold text-[#0A2540] dark:text-zinc-50"
+                : "font-heading text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-zinc-50"
             }
           >
             {title}

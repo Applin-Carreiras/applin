@@ -236,7 +236,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
           </nav>
 
           {/* Título Principal */}
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
             {tool.name}
           </h1>
 
@@ -295,7 +295,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
             <span className="w-1.5 h-6 bg-[#BA2221] rounded-full inline-block" />
             <h2
               id="outras-ferramentas-title"
-              className="font-serif text-xl sm:text-2xl font-bold text-slate-950 tracking-tight"
+              className="font-heading text-xl sm:text-2xl font-bold text-slate-950 tracking-tight"
             >
               Explore outras ferramentas
             </h2>

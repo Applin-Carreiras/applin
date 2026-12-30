@@ -93,7 +93,7 @@ export default function ContextualArticleCallout(props: ContextualArticleCallout
         cluster={cluster}
         className="group block focus:outline-none"
       >
-        <p className="font-serif text-lg sm:text-xl font-bold text-slate-950 dark:text-zinc-50 group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug">
+        <p className="font-heading text-lg sm:text-xl font-bold text-slate-950 dark:text-zinc-50 group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug">
           {tool.name}
         </p>
         <p className="mt-1 text-sm text-slate-600 dark:text-zinc-300 line-clamp-2 leading-relaxed">

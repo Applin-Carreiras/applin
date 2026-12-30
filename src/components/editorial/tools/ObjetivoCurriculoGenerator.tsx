@@ -417,7 +417,7 @@ export default function ObjetivoCurriculoGenerator() {
         >
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-950">
+              <h3 className="font-heading text-xl sm:text-2xl font-bold text-slate-950">
                 Objetivo Profissional Pronto para Currículo
               </h3>
               <p className="text-xs sm:text-sm text-slate-500 mt-0.5">

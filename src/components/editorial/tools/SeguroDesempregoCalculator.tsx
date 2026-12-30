@@ -378,7 +378,7 @@ export default function SeguroDesempregoCalculator() {
                 <h2
                   ref={resultHeadingRef}
                   tabIndex={-1}
-                  className="font-serif text-xl sm:text-2xl font-bold scroll-mt-28 focus:outline-none"
+                  className="font-heading text-xl sm:text-2xl font-bold scroll-mt-28 focus:outline-none"
                 >
                   Você tem direito estimado ao Seguro-Desemprego
                 </h2>
@@ -418,7 +418,7 @@ export default function SeguroDesempregoCalculator() {
                 <h2
                   ref={resultHeadingRef}
                   tabIndex={-1}
-                  className="font-serif text-lg sm:text-xl font-bold text-amber-950 scroll-mt-28 focus:outline-none"
+                  className="font-heading text-lg sm:text-xl font-bold text-amber-950 scroll-mt-28 focus:outline-none"
                 >
                   Pelos dados informados, você não atinge os requisitos hoje
                 </h2>

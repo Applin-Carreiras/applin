@@ -110,7 +110,7 @@ export default function StickySectionHero({
           <div
             className={`${containerClassName} px-4 sm:px-6 lg:px-8 py-1 flex items-center justify-between gap-4`}
           >
-            <span className="font-serif text-base sm:text-lg font-bold tracking-tight text-white truncate">
+            <span className="font-heading text-base sm:text-lg font-bold tracking-tight text-white truncate">
               {title}
             </span>
 

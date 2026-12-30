@@ -31,7 +31,7 @@ export default function VideoPlaylistSection({
       className="space-y-6 border-t border-slate-200 pt-8"
     >
       <div className="flex items-center justify-between">
-        <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
+        <h2 className="font-heading text-xl sm:text-2xl font-bold text-slate-900">
           Vídeos em destaque
         </h2>
         <span className="text-xs sm:text-sm font-medium text-slate-500">

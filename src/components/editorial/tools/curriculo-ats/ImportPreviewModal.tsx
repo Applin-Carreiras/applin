@@ -69,7 +69,7 @@ export default function ImportPreviewModal({
             <FileText className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h3 id="import-modal-title" className="font-serif text-lg font-bold text-slate-900">
+            <h3 id="import-modal-title" className="font-heading text-lg font-bold text-slate-900">
               Confira o que lemos do seu arquivo
             </h3>
             <p className="text-xs text-slate-500 mt-0.5 truncate">Arquivo: {filename}</p>

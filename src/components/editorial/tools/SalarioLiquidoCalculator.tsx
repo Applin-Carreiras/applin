@@ -350,7 +350,7 @@ export default function SalarioLiquidoCalculator() {
           className="pt-8 border-t border-slate-200 space-y-6 animate-in fade-in duration-300"
         >
           <div className="flex items-center justify-between">
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-950">
+            <h3 className="font-heading text-xl sm:text-2xl font-bold text-slate-950">
               Demonstrativo de Pagamento (Holerite Mensal)
             </h3>
             <span className="text-xs font-semibold px-2.5 py-1 bg-emerald-50 text-emerald-800 rounded-full border border-emerald-200">
@@ -370,7 +370,7 @@ export default function SalarioLiquidoCalculator() {
                 </p>
               </div>
               <div className="text-left sm:text-right">
-                <span className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-emerald-400">
+                <span className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-emerald-400">
                   {formatCurrency(resultado.salarioLiquido)}
                 </span>
               </div>

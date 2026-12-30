@@ -84,7 +84,7 @@ export default function ResumeAnalyzer() {
       <h2
         ref={heading}
         tabIndex={-1}
-        className="scroll-mt-36 font-serif text-2xl font-bold sm:text-3xl"
+        className="scroll-mt-36 font-heading text-2xl font-bold sm:text-3xl"
       >
         {result ? "Resultado da análise" : "Como você prefere incluir seu currículo?"}
       </h2>
@@ -155,11 +155,11 @@ export default function ResumeAnalyzer() {
       ) : (
         <div id="resume-report" className="space-y-6">
           <div className="border-l-4 border-[#BA2221] bg-slate-50 p-5">
-            <h2 className="hidden print:block font-serif text-2xl font-bold">
+            <h2 className="hidden print:block font-heading text-2xl font-bold">
               Resultado da análise
             </h2>
             <p className="font-semibold">Índice de qualidade do currículo Applin</p>
-            <p className="my-1 font-serif text-2xl font-bold">
+            <p className="my-1 font-heading text-2xl font-bold">
               <span className="text-4xl">{result.score}</span>/100 · {result.label}
             </p>
             <p className="text-base">
@@ -175,7 +175,7 @@ export default function ResumeAnalyzer() {
           )}
           {tips.length ? (
             <section>
-              <h3 className="font-serif text-2xl font-bold">Por onde começar</h3>
+              <h3 className="font-heading text-2xl font-bold">Por onde começar</h3>
               <ol className="mt-3 list-decimal space-y-3 pl-6 marker:font-bold marker:text-[#BA2221]">
                 {tips.map((tip, i) => (
                   <li key={tip} className="break-inside-avoid pl-1">
@@ -192,7 +192,7 @@ export default function ResumeAnalyzer() {
             </p>
           )}
           <section>
-            <h3 className="font-serif text-2xl font-bold">O que identificamos</h3>
+            <h3 className="font-heading text-2xl font-bold">O que identificamos</h3>
             <div className="mt-2 divide-y divide-slate-200">
               {result.dimensions.map((d) => (
                 <div key={d.title} className="break-inside-avoid py-3">
@@ -212,7 +212,7 @@ export default function ResumeAnalyzer() {
           </section>
           {result.comparison && (
             <section className="space-y-2 border-t pt-4">
-              <h3 className="font-serif text-2xl font-bold">Comparação com a vaga</h3>
+              <h3 className="font-heading text-2xl font-bold">Comparação com a vaga</h3>
               <p>
                 <strong>Termos encontrados</strong> —{" "}
                 {result.comparison.matched.join(", ") || "Nenhum"}
