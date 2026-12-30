@@ -286,7 +286,7 @@ export default function InstitutionalLandingClient({
                 <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
                 <span>Voltar para todos os temas</span>
               </Link>
-              <h2 className="font-serif text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
+              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
                 {activeFilter.label}
               </h2>
               {activeFilter.description && (

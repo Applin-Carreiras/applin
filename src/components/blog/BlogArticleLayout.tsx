@@ -225,11 +225,11 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
 
             {/* ARTICLE HEADER (Hierarquia compacta acima da dobra: Título -> Lide -> Byline + Ações) */}
             <header className="mt-1.5 space-y-2 sm:space-y-2.5 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-              <h1 className="font-heading text-[28px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-[34px] md:text-[38px] leading-[1.13] text-balance">
+              <h1 className="font-heading text-[28px] font-bold tracking-[-0.015em] text-zinc-950 dark:text-zinc-50 sm:text-[34px] md:text-[38px] leading-[1.18] text-balance">
                 {post.title}
               </h1>
 
-              <p className="hero-answer w-full text-[15px] sm:text-[17px] leading-[1.52] sm:leading-[1.58] text-zinc-700 dark:text-zinc-300 font-normal">
+              <p className="hero-answer w-full text-[17px] sm:text-[18px] leading-[1.58] text-zinc-700 dark:text-zinc-300 font-normal">
                 {renderInlineContent(post.heroAnswer, undefined, livePosts)}
               </p>
 
@@ -300,8 +300,8 @@ export default function BlogArticleLayout({ post, Content, tocItems: customTocIt
         >
           {/* CORPO DO ARTIGO E SEÇÕES FINAIS */}
           <div className={`w-full min-w-0 flex flex-col ${isNews ? "gap-5 sm:gap-6" : "gap-6 sm:gap-8"} px-4 sm:px-6 lg:px-0 lg:col-start-1`}>
-              {/* Article Main Prose Content: 18px base (text-lg), leading 1.68, sem border-t automático entre H2s */}
-              <div className="prose prose-neutral dark:prose-invert max-w-none w-full text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 prose-headings:font-heading prose-headings:font-semibold prose-h2:font-heading prose-h2:mt-8 prose-h2:mb-0 prose-h2:pt-1 [&>h2:first-child]:mt-0 [&>h2:first-child]:pt-0 prose-h3:font-heading prose-p:my-0 prose-p:text-lg prose-p:leading-[1.68] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-lg prose-li:leading-[1.68] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
+              {/* Article Main Prose Content: 17px mobile / 18px desktop, leading 1.7, sem border-t automático entre H2s */}
+              <div className="prose prose-neutral dark:prose-invert max-w-none w-full text-[17px] sm:text-lg leading-[1.7] text-zinc-900 dark:text-zinc-100 prose-headings:font-heading prose-headings:font-bold prose-h2:font-heading prose-h2:mt-8 prose-h2:mb-0 prose-h2:pt-1 [&>h2:first-child]:mt-0 [&>h2:first-child]:pt-0 prose-h3:font-heading prose-p:my-0 prose-p:text-[17px] sm:prose-p:text-lg prose-p:leading-[1.7] prose-p:text-zinc-900 dark:prose-p:text-zinc-100 prose-li:text-[17px] sm:prose-li:text-lg prose-li:leading-[1.7] prose-li:text-zinc-900 dark:prose-li:text-zinc-100 break-words">
                 <BlogArticleContent Content={Content} />
               </div>
 

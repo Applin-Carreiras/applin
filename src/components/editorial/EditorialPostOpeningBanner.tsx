@@ -50,7 +50,7 @@ export default function EditorialPostOpeningBanner({
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-200">
               {banner.eyebrow}
             </p>
-            <p className="mt-1 font-serif text-base font-bold leading-snug text-white sm:text-xl">
+            <p className="mt-1 font-heading text-base font-bold leading-snug text-white sm:text-xl">
               {banner.headline}
             </p>
             <span className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#BA2221] px-4 py-2 text-xs font-extrabold text-white transition group-hover:bg-[#9E1C1B] sm:text-sm">

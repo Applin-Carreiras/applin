@@ -54,7 +54,7 @@ export default function VideosHubClient({ videos }: VideosHubClientProps) {
   if (allShorts.length === 0) {
     return (
       <section className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-2xs">
-        <h2 className="font-serif text-2xl font-bold text-slate-900">
+        <h2 className="font-heading text-2xl font-bold text-slate-900">
           Novos vídeos em preparação
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-slate-600">

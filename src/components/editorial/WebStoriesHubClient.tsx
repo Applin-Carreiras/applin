@@ -119,7 +119,7 @@ function WebStoriesCarouselShelf({
     <section aria-label={title}>
       <div className="mb-4 flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-zinc-50">
+          <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-zinc-50">
             {title}
           </h2>
           {description && (
@@ -218,7 +218,7 @@ export default function WebStoriesHubClient({
   if (stories.length === 0) {
     return (
       <section className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 text-center shadow-2xs">
-        <h2 className="font-serif text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+        <h2 className="font-heading text-2xl font-bold text-zinc-900 dark:text-zinc-50">
           Novos Web Stories em preparação
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">

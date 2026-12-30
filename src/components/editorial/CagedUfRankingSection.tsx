@@ -110,7 +110,7 @@ export default function CagedUfRankingSection({
           </span>
           <h2
             id="caged-uf-heading"
-            className="mt-1 font-serif text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-white"
+            className="mt-1 font-heading text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-white"
           >
             Contratações Formais 45+ por Estado
           </h2>

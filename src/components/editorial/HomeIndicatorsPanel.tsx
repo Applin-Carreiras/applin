@@ -38,7 +38,7 @@ export default function HomeIndicatorsPanel({ indicators }: HomeIndicatorsPanelP
             <div className="flex flex-wrap items-baseline gap-3">
               <Link
                 href={`/indicadores/${leadIndicator.slug}`}
-                className="font-serif text-lg font-bold text-[#0A2540] dark:text-white hover:text-[#BA2221] transition-colors"
+                className="font-heading text-lg font-bold text-[#0A2540] dark:text-white hover:text-[#BA2221] transition-colors"
               >
                 {leadIndicator.label}
               </Link>
@@ -108,7 +108,7 @@ export default function HomeIndicatorsPanel({ indicators }: HomeIndicatorsPanelP
         <div className="lg:col-span-4 space-y-4">
           <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
             <div className="flex items-center justify-between pb-2 mb-1.5 border-b border-zinc-100 dark:border-zinc-800">
-              <h2 className="font-serif text-base font-bold text-[#0A2540] dark:text-white">
+              <h2 className="font-heading text-base font-bold text-[#0A2540] dark:text-white">
                 Trabalho &amp; Renda
               </h2>
               <span className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">IBGE / MTE</span>
@@ -134,7 +134,7 @@ export default function HomeIndicatorsPanel({ indicators }: HomeIndicatorsPanelP
 
           <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
             <div className="flex items-center justify-between pb-2 mb-1.5 border-b border-zinc-100 dark:border-zinc-800">
-              <h2 className="font-serif text-base font-bold text-[#0A2540] dark:text-white">
+              <h2 className="font-heading text-base font-bold text-[#0A2540] dark:text-white">
                 Preços &amp; Juros
               </h2>
               <span className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">BCB / Copom</span>

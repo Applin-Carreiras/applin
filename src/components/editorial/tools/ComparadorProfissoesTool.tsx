@@ -156,7 +156,7 @@ function OccupationPicker({
         </div>
 
         {selected && (
-          <p className="font-serif text-base sm:text-lg font-bold text-slate-950 leading-snug">
+          <p className="font-heading text-base sm:text-lg font-bold text-slate-950 leading-snug">
             {formatPortugueseJobTitle(selected.titulo)}
           </p>
         )}
@@ -500,7 +500,7 @@ export default function ComparadorProfissoesTool({
                           </span>
                         )}
                       </div>
-                      <h3 className="font-serif text-xl font-bold text-slate-950 leading-snug">
+                      <h3 className="font-heading text-xl font-bold text-slate-950 leading-snug">
                         {tituloNatural}
                       </h3>
                       <p className="text-xs text-slate-600 line-clamp-2">
@@ -513,7 +513,7 @@ export default function ComparadorProfissoesTool({
                       <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                         Salário mediano de admissão (CLT — geral)
                       </p>
-                      <p className="font-serif text-2xl font-bold text-[#0A2540] tabular-nums">
+                      <p className="font-heading text-2xl font-bold text-[#0A2540] tabular-nums">
                         {formatCurrencyBrl(g?.salario_admissao_mediano ?? g?.salario_admissao_medio)}
                       </p>
                       <p className="text-xs text-slate-600 tabular-nums">

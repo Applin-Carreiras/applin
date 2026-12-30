@@ -927,7 +927,7 @@ export default function BlogBlockRenderer({
   const generatorByIndex = new Map(Array.from(generatorLocations, ([resource, index]) => [index, COPY_GENERATORS[resource]]));
 
   return (
-    <div className="flex flex-col gap-4 sm:gap-[18px] text-lg leading-[1.68] text-zinc-900 dark:text-zinc-100 w-full">
+    <div className="flex flex-col gap-5 text-[17px] sm:text-lg leading-[1.7] text-zinc-900 dark:text-zinc-100 w-full">
       {article && presentations.size > 0 && <EditorialCopyTracker key={article.slug} slug={article.slug} />}
       {blocks.map((block, idx) => {
         const nextBlock = blocks[idx + 1];

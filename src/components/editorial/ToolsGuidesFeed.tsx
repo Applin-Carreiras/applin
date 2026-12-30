@@ -25,7 +25,7 @@ export default function ToolsGuidesFeed({ articles }: ToolsGuidesFeedProps) {
       <div className="mb-6">
         <h2
           id="ultimos-guias-heading"
-          className="border-l-4 border-[#0A2540] dark:border-sky-400 pl-3 font-serif text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-zinc-50"
+          className="border-l-4 border-[#0A2540] dark:border-sky-400 pl-3 font-heading text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-zinc-50"
         >
           Últimos Guias e Artigos
         </h2>

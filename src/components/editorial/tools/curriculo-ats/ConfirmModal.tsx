@@ -49,7 +49,7 @@ export default function ConfirmModal({
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h3 id="confirm-modal-title" className="font-serif text-base font-bold text-slate-900">
+            <h3 id="confirm-modal-title" className="font-heading text-base font-bold text-slate-900">
               {title}
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{description}</p>

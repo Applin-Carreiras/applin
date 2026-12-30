@@ -95,7 +95,7 @@ export default function QuemSomos() {
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-300">
             Institucional · Applin Carreiras
           </p>
-          <h1 className="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
+          <h1 className="mt-3 font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
             Quem Somos
           </h1>
           <p className="mt-4 max-w-3xl text-base sm:text-lg leading-relaxed text-slate-300">
@@ -108,7 +108,7 @@ export default function QuemSomos() {
         {/* ─── Missão e Posicionamento ─── */}
         <section className="grid gap-8 md:grid-cols-2">
           <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white dark:bg-zinc-900">
-            <h2 className="font-serif text-xl font-bold text-[#0A2540] dark:text-white">
+            <h2 className="font-heading text-xl font-bold text-[#0A2540] dark:text-white">
               Nossa Missão
             </h2>
             <p className="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
@@ -117,7 +117,7 @@ export default function QuemSomos() {
           </div>
 
           <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white dark:bg-zinc-900">
-            <h2 className="font-serif text-xl font-bold text-[#0A2540] dark:text-white">
+            <h2 className="font-heading text-xl font-bold text-[#0A2540] dark:text-white">
               Compromisso com Dados e Isenção
             </h2>
             <p className="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
@@ -128,7 +128,7 @@ export default function QuemSomos() {
 
         {/* ─── Pilares de Cobertura ─── */}
         <section aria-label="Pilares editoriais do Applin">
-          <h2 className="font-serif text-2xl font-bold text-[#0A2540] dark:text-white mb-4">
+          <h2 className="font-heading text-2xl font-bold text-[#0A2540] dark:text-white mb-4">
             O que cobrimos
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -144,7 +144,7 @@ export default function QuemSomos() {
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="font-serif text-base font-bold text-[#0A2540] dark:text-white group-hover:text-[#BA2221] transition-colors">
+                    <h3 className="font-heading text-base font-bold text-[#0A2540] dark:text-white group-hover:text-[#BA2221] transition-colors">
                       {pillar.title}
                     </h3>
                     <p className="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -160,7 +160,7 @@ export default function QuemSomos() {
         {/* ─── Redação e Autores (Modelo Híbrido: Redação + Especialistas) ─── */}
         <section aria-label="Equipe editorial e autores" className="space-y-5">
           <div>
-            <h2 className="font-serif text-2xl font-bold text-[#0A2540] dark:text-white">
+            <h2 className="font-heading text-2xl font-bold text-[#0A2540] dark:text-white">
               Equipe Editorial e Autoria
             </h2>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
@@ -175,7 +175,7 @@ export default function QuemSomos() {
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#BA2221]">
                     Redação Institucional
                   </span>
-                  <h3 className="mt-1 font-serif text-xl font-bold text-[#0A2540] dark:text-white">
+                  <h3 className="mt-1 font-heading text-xl font-bold text-[#0A2540] dark:text-white">
                     {institutionalAuthor.name}
                   </h3>
                   <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
@@ -204,7 +204,7 @@ export default function QuemSomos() {
                 className="flex flex-col justify-between rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 hover:border-[#0A2540] dark:hover:border-zinc-600 transition-colors"
               >
                 <div>
-                  <h3 className="font-serif text-base font-bold text-[#0A2540] dark:text-white">
+                  <h3 className="font-heading text-base font-bold text-[#0A2540] dark:text-white">
                     {author.name}
                   </h3>
                   <p className="mt-0.5 text-xs font-semibold text-[#BA2221]">
@@ -227,7 +227,7 @@ export default function QuemSomos() {
         <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-4">
           <div className="flex items-center gap-2 text-[#0A2540] dark:text-white">
             <ShieldCheck className="h-5 w-5 text-emerald-600" aria-hidden="true" />
-            <h2 className="font-serif text-xl font-bold">
+            <h2 className="font-heading text-xl font-bold">
               Transparência, Governança e Sede
             </h2>
           </div>

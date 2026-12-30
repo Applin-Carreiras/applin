@@ -218,7 +218,7 @@ export default function ProfissoesHubInteractive({
                     CBO {occ.cbo_formatado}
                   </span>
 
-                  <h3 className="font-serif text-base font-bold text-slate-950 group-hover:text-[#BA2221] transition-colors leading-snug line-clamp-2">
+                  <h3 className="font-heading text-base font-bold text-slate-950 group-hover:text-[#BA2221] transition-colors leading-snug line-clamp-2">
                     {tituloNatural}
                   </h3>
                 </div>

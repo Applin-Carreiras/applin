@@ -31,7 +31,7 @@ export default function HomeEmAltaPodcastBand({
       <div>
         <div className="flex items-center gap-2 mb-4">
           <span className="inline-block h-5 w-1 bg-[#BA2221] rounded-xs" aria-hidden="true" />
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-white">
+          <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-white">
             Em alta
           </h2>
         </div>
@@ -75,7 +75,7 @@ export default function HomeEmAltaPodcastBand({
                         </>
                       )}
                     </div>
-                    <h3 className="mt-1 font-serif text-base font-bold text-[#0A2540] dark:text-white group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug line-clamp-3">
+                    <h3 className="mt-1 font-heading text-base font-bold text-[#0A2540] dark:text-white group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug line-clamp-3">
                       {article.title}
                     </h3>
                   </Link>

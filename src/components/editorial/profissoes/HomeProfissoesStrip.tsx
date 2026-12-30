@@ -40,7 +40,7 @@ export default function HomeProfissoesStrip({
             />
             <h2
               id="home-profissoes-title"
-              className="font-serif text-xl sm:text-2xl font-bold text-slate-950 dark:text-zinc-50 tracking-tight"
+              className="font-heading text-xl sm:text-2xl font-bold text-slate-950 dark:text-zinc-50 tracking-tight"
             >
               Guia de Profissões e Salários (CBO)
             </h2>
@@ -81,7 +81,7 @@ export default function HomeProfissoesStrip({
                   />
                 </div>
 
-                <h3 className="font-serif text-base font-bold text-slate-950 dark:text-zinc-50 group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug line-clamp-2">
+                <h3 className="font-heading text-base font-bold text-slate-950 dark:text-zinc-50 group-hover:text-[#BA2221] dark:group-hover:text-red-400 transition-colors leading-snug line-clamp-2">
                   {displayTitle}
                 </h3>
               </div>

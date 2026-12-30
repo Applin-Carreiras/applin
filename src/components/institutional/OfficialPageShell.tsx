@@ -28,7 +28,7 @@ export default function OfficialPageShell({
           <p className="text-xs font-bold uppercase tracking-wider text-[#BA2221] mb-2">
             {kicker}
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#0A2540] leading-tight">
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-[#0A2540] leading-tight">
             {title}
           </h1>
           {subtitle ? (

@@ -108,7 +108,7 @@ export default async function IndicatorsHubPage() {
             <span className="text-white font-semibold">Indicadores</span>
           </nav>
 
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Indicadores do Trabalho e Economia
           </h1>
           <p className="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
@@ -139,7 +139,7 @@ export default async function IndicatorsHubPage() {
               <div className="flex flex-wrap items-baseline gap-3">
                 <Link
                   href={`/indicadores/${leadIndicator.slug}`}
-                  className="font-serif text-lg sm:text-xl font-bold text-[#0A2540] dark:text-white hover:text-[#BA2221] transition-colors"
+                  className="font-heading text-lg sm:text-xl font-bold text-[#0A2540] dark:text-white hover:text-[#BA2221] transition-colors"
                 >
                   {leadIndicator.label}
                 </Link>
@@ -212,7 +212,7 @@ export default async function IndicatorsHubPage() {
             {/* Caixa 1: Trabalho & Renda */}
             <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-100 dark:border-zinc-800">
-                <h2 className="font-serif text-base font-bold text-[#0A2540] dark:text-white">
+                <h2 className="font-heading text-base font-bold text-[#0A2540] dark:text-white">
                   Trabalho &amp; Renda
                 </h2>
                 <span className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">IBGE / MTE</span>
@@ -239,7 +239,7 @@ export default async function IndicatorsHubPage() {
             {/* Caixa 2: Preços & Juros */}
             <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-100 dark:border-zinc-800">
-                <h2 className="font-serif text-base font-bold text-[#0A2540] dark:text-white">
+                <h2 className="font-heading text-base font-bold text-[#0A2540] dark:text-white">
                   Preços &amp; Juros
                 </h2>
                 <span className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">BCB / Copom</span>
@@ -267,7 +267,7 @@ export default async function IndicatorsHubPage() {
 
         {/* ─── Faixa Horizontal de Mini-Cards (Estilo Ações no InfoMoney) ─── */}
         <section aria-label="Acesso rápido por indicador">
-          <h2 className="font-serif text-lg font-bold text-[#0A2540] dark:text-white mb-3">
+          <h2 className="font-heading text-lg font-bold text-[#0A2540] dark:text-white mb-3">
             Indicadores do Brasil
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
@@ -297,7 +297,7 @@ export default async function IndicatorsHubPage() {
 
         {/* ─── 4 Blocos Temáticos Compactos (Estilo B3 / Ações / FIIs do InfoMoney) ─── */}
         <section aria-label="Indicadores por tema">
-          <h2 className="font-serif text-lg font-bold text-[#0A2540] dark:text-white mb-3">
+          <h2 className="font-heading text-lg font-bold text-[#0A2540] dark:text-white mb-3">
             Explore por Tema
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -307,7 +307,7 @@ export default async function IndicatorsHubPage() {
                 className="flex flex-col justify-between rounded-xl bg-zinc-100/80 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 p-5"
               >
                 <div>
-                  <h3 className="font-serif text-base font-bold text-[#0A2540] dark:text-white">
+                  <h3 className="font-heading text-base font-bold text-[#0A2540] dark:text-white">
                     {block.title}
                   </h3>
                   <p className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -332,7 +332,7 @@ export default async function IndicatorsHubPage() {
 
         {/* ─── Metodologia e Transparência (FAQ Interativo) ─── */}
         <section aria-label="Perguntas frequentes sobre os indicadores" className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6">
-          <h2 className="font-serif text-xl font-bold text-[#0A2540] dark:text-white">
+          <h2 className="font-heading text-xl font-bold text-[#0A2540] dark:text-white">
             Metodologia e Transparência dos Dados
           </h2>
           <p className="mt-1 mb-4 text-xs text-zinc-500 dark:text-zinc-400">

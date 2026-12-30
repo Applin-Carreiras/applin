@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Source_Serif_4, Source_Sans_3, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { GoogleAnalyticsTracker } from "@/components/providers/GoogleAnalyticsTracker";
 import { PostHogTracker } from "@/components/providers/PostHogTracker";
@@ -7,8 +7,13 @@ import { ClarityTracker } from "@/components/providers/ClarityTracker";
 import { isTelemetryAllowedServer } from "@/lib/analytics/telemetryGuard";
 import type { RouteHtmlLang } from "@/lib/seo/route-locale";
 
-const sourceSerif4 = Source_Serif_4({ variable: "--font-heading", subsets: ["latin"], display: "swap" });
-const sourceSans3 = Source_Sans_3({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  adjustFontFallback: true,
+});
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 const defaultOgImage = { url: "https://applin.com.br/opengraph-image", width: 1200, height: 630, alt: "Applin Carreiras — Guias Práticos de Currículo e Emprego" };
 
@@ -50,7 +55,7 @@ export default function AppRootLayout({ children, htmlLang }: { children: React.
   const shouldEnablePostHog = Boolean(posthogKey) && telemetryAllowed;
   const shouldEnableClarity = Boolean(clarityProjectId) && telemetryAllowed;
 
-  return <html lang={htmlLang} data-scroll-behavior="smooth" className={`${sourceSans3.variable} ${sourceSerif4.variable} ${geistMono.variable} h-full antialiased`}>
+  return <html lang={htmlLang} data-scroll-behavior="smooth" className={`${inter.variable} ${geistMono.variable} h-full`}>
     <head />
     <body className="relative flex min-h-full flex-col selection:bg-primary/35 selection:text-foreground">
       <a

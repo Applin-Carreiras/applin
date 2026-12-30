@@ -201,7 +201,7 @@ export default function ApplinLeAudioCard({ className = "" }: ApplinLeAudioCardP
         </div>
 
         {/* Título do Episódio */}
-        <h3 className="mt-4 font-serif text-base sm:text-lg font-bold leading-snug text-white">
+        <h3 className="mt-4 font-heading text-base sm:text-lg font-bold leading-snug text-white">
           <Link
             href={`/blog/${activeEpisode.slug}`}
             className="transition-colors hover:text-red-300"

@@ -63,7 +63,7 @@ export default function WhatsAppQuickCopy({ className = "" }: WhatsAppQuickCopyP
             <MessageSquare className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h2 className="font-serif text-lg sm:text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            <h2 className="font-heading text-lg sm:text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
               Mensagem Pronta para WhatsApp
             </h2>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">

@@ -48,7 +48,7 @@ export default async function ProfissoesHubPage() {
       {/* ─── Hero Editorial Limpo (mesmo ritmo de /ferramentas e /noticias) ─── */}
       <StickySectionHero title="Profissões e Salários">
         <div className="relative z-10 mx-auto max-w-7xl">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
             Profissões e Salários no Brasil
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">

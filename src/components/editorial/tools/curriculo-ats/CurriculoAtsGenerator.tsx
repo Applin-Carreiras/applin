@@ -232,7 +232,7 @@ export default function CurriculoAtsGenerator() {
                 {!dataOpen && data.basics.name.trim() ? (
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden="true" />
                 ) : null}
-                <span className="font-serif text-sm sm:text-base font-bold text-slate-900">
+                <span className="font-heading text-sm sm:text-base font-bold text-slate-900">
                   Seus dados
                 </span>
               </div>
