@@ -22,6 +22,11 @@ describe("análise estrutural no navegador", () => {
     expect(result.dimensions.flatMap((d) => d.suggestions)).toEqual([]);
   });
 
+  it("avalia atuação por conta própria com objetivo e sem contato", () => {
+    const result = analyzeResume("Célia Prado. Trabalho por conta própria. Faço barras de calça e ajusto uniformes para clientes do bairro. Gostaria de trabalhar em uma confecção perto de casa.");
+    expect(result.dimensions.find(d => d.title === "Contato")?.suggestions).toHaveLength(2);
+  });
+
   it("exclui experiência e ajusta os pesos no primeiro emprego", () => {
     const first = [
       contact,

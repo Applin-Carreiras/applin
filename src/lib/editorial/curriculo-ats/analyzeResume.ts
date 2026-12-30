@@ -56,7 +56,10 @@ export function analyzeResume(text: string, job = "") {
     /\b(primeir[oa] (emprego|oportunidade|experiencia)|sem experiencia|nunca trabalhei)\b/.test(
       lower,
     );
+  const selfEmployed = /\b(?:trabalho|atuo) por conta propria\b/.test(lower);
+  const careerGoal = /\b(?:gostaria de trabalhar|busco (?:emprego|uma vaga)|procuro emprego)\b/.test(lower);
   const experience =
+    selfEmployed ||
     s.hasExperienceSection ||
     /\b(autonom[oa]|freelancer|informal|estagio|voluntari[oa]|projetos?|mei)\b/.test(lower);
   const period =
@@ -72,7 +75,8 @@ export function analyzeResume(text: string, job = "") {
   const isVacancy =
     /\b(beneficios|requisitos)\b/.test(lower) &&
     /\b(candidatar|salario|candidatos|contrata|oferecemos)\b/.test(lower);
-  if (sections === 0 || (!contact && sections < 2) || ((isLetter || isVacancy) && !objective)) {
+  const informalProfile = selfEmployed && careerGoal && !isLetter && !isVacancy;
+  if (sections === 0 || (!contact && sections < 2 && !informalProfile) || ((isLetter || isVacancy) && !objective)) {
     throw new Error(
       "Não encontramos informações suficientes para reconhecer um currículo. Confira o texto e inclua seções como Formação, Objetivo ou Experiência.",
     );
