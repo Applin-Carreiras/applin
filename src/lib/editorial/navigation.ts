@@ -29,21 +29,7 @@ export const HEADER_GUIDE_SECTION_ORDER: readonly EditorialSection[] = [
   "mercado-e-dados",
 ] as const;
 
-export const FUNNEL_ANALISE_NAV_ITEM: NavItem = {
-  id: "analisar-curriculo",
-  label: "Analisar currículo",
-  href: "/servicos/analisar-curriculo",
-  description: "Prévia grátis e análise completa paga",
-  group: "service",
-};
-
-/**
- * Catálogo de serviços reais disponíveis no portal.
- * A opção "Ver todos os serviços →" só é exibida quando houver mais de 1 oferta real.
- */
-export const AVAILABLE_SERVICES: readonly NavItem[] = [
-  FUNNEL_ANALISE_NAV_ITEM,
-];
+export const AVAILABLE_SERVICES: readonly NavItem[] = [];
 
 export const HEADER_CLUSTER_LINKS: readonly NavItem[] = HEADER_GUIDE_SECTION_ORDER.map(
   (slug) => {
@@ -163,7 +149,7 @@ export function getPrimaryNavigation(): readonly NavItem[] {
     {
       id: "servicos",
       label: "Serviços",
-      href: "/servicos/analisar-curriculo",
+      href: AVAILABLE_SERVICES[0].href,
       subItems: servicesSubItems,
     },
   ];

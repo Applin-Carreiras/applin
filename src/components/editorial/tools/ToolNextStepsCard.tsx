@@ -117,23 +117,8 @@ export default function ToolNextStepsCard({
   toolSlug,
   className = "",
 }: ToolNextStepsCardProps) {
-  const baseConfig = getToolNextSteps(toolSlug);
-  if (!baseConfig) return null;
-
-  const config =
-    toolSlug === "gerador-curriculo-ats"
-      ? {
-          ...baseConfig,
-          primary: {
-            label: "Conferir o que pode travar seu currículo antes de enviar",
-            description:
-              "Envie o arquivo que você acabou de baixar para receber diagnóstico ATS completo e 3 ajustes práticos.",
-            href: "/servicos/analisar-curriculo?utm_source=gerador-ats&utm_medium=tool_next_step&utm_content=pos-download",
-            badge: "Análise Completa · Pix R$ 9,90",
-          },
-          secondary: baseConfig.primary,
-        }
-      : baseConfig;
+  const config = getToolNextSteps(toolSlug);
+  if (!config) return null;
 
   const { footerLink } = config;
 

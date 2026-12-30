@@ -37,15 +37,18 @@ describe("editorial route integrity", () => {
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/blog/page.tsx"))).toBe(true);
   });
 
-  it("ensures dual editorial routes (/noticias and /blog) and canonical /servicos/analisar-curriculo route exist", () => {
+  it("ensures dual editorial routes (/noticias and /blog) stay independent of commercial analysis", () => {
     const nextConfigContent = fs.readFileSync(path.resolve(__dirname, "../../next.config.ts"), "utf8");
     expect(nextConfigContent).not.toContain('{ source: "/noticias", destination: "/", permanent: true }');
     expect(nextConfigContent).not.toContain('{ source: "/noticias/:slug*", destination: "/blog/:slug*", permanent: true }');
     expect(nextConfigContent).toContain('{ source: "/sitemap-news.xml", destination: "/news-sitemap.xml", permanent: true }');
     expect(nextConfigContent).toContain("...getSeoRedirects()");
-    expect(nextConfigContent).toContain('{ source: "/analise", destination: "/servicos/analisar-curriculo", permanent: true }');
-    expect(nextConfigContent).toContain('{ source: "/servicos", destination: "/servicos/analisar-curriculo", permanent: false }');
-    expect(fs.existsSync(path.resolve(__dirname, "(funnel)/servicos/analisar-curriculo/page.tsx"))).toBe(true);
+    expect(nextConfigContent).not.toContain("/servicos/analisar-curriculo");
+    expect(read("(pt)/layout.tsx")).not.toContain("FunnelFloatingWidget");
+    expect(read("(pt)/(editorial)/ferramentas/page.tsx")).not.toMatch(/Raio-X|analisar-curriculo/);
+    expect(read("../lib/seo/sitemaps.ts")).not.toContain("/servicos/analisar-curriculo");
+    expect(read("../lib/seo/redirects.ts")).not.toContain("/servicos/analisar-curriculo");
+    expect(fs.existsSync(path.resolve(__dirname, "(funnel)/servicos/analisar-curriculo/page.tsx"))).toBe(false);
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/noticias/page.tsx"))).toBe(true);
     expect(fs.existsSync(path.resolve(__dirname, "(pt)/(editorial)/noticias/[...slug]/page.tsx"))).toBe(true);
     const noticiasPage = read("(pt)/(editorial)/noticias/[...slug]/page.tsx");

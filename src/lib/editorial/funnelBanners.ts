@@ -98,7 +98,7 @@ function resolveCltToolTarget(slug: string): {
 
 /**
  * Resolve o kit de topo de funil estilo RD Station para um artigo editorial.
- * Conecta cada cluster à ferramenta gratuita correspondente e à análise de currículo.
+ * Conecta cada cluster à ferramenta gratuita correspondente.
  */
 export function resolveArticleFunnelKit(input: {
   slug: string;
@@ -168,13 +168,7 @@ export function resolveArticleFunnelKit(input: {
       ctaLabel: "Criar currículo grátis",
       href: `/ferramentas/gerador-curriculo-ats?${utm}&utm_medium=banner_pos_abertura`,
     },
-    inlineAction: {
-      title: "Já tem um currículo pronto?",
-      description:
-        "Confira grátis se o arquivo está legível e veja 3 ajustes prioritários por R$ 9,90 no Pix.",
-      ctaLabel: "Verificar currículo",
-      href: `/servicos/analisar-curriculo?${utm}&utm_medium=card_inline`,
-    },
+    inlineAction: null,
     inlineCallout: {
       label: "Vai enviar o currículo pelo celular?",
       linkText:

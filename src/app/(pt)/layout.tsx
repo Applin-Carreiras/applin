@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import RootHeader from "@/components/layout/RootHeader";
 import Footer from "@/components/layout/Footer";
-import FunnelFloatingWidget from "@/components/funnel/FunnelFloatingWidget";
 import ToastNotification from "@/components/ui/ToastNotification";
 import { EditorialSectionProvider } from "@/components/layout/EditorialSectionContext";
 import { defaultMetadata } from "../AppRootLayout";
@@ -28,7 +27,6 @@ export default function PortugueseRootLayout({
           {children}
         </main>
         <Footer />
-        <FunnelFloatingWidget />
         <ToastNotification />
       </div>
     </EditorialSectionProvider>

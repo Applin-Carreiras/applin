@@ -2,7 +2,6 @@
 
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 
 export interface FloatingActionProps {
   /** Mode preserved for backward compatibility; always behaves as 'top' scroll. */
@@ -12,13 +11,7 @@ export interface FloatingActionProps {
 export default function FloatingAction({
   mode: _mode,
 }: FloatingActionProps = {}) {
-  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
-  const isLauncherHiddenOnRoute =
-    Boolean(pathname?.startsWith("/blog")) ||
-    Boolean(pathname?.startsWith("/noticias")) ||
-    Boolean(pathname?.startsWith("/analise")) ||
-    Boolean(pathname?.startsWith("/servicos/analisar-curriculo"));
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 360);
@@ -34,9 +27,7 @@ export default function FloatingAction({
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Voltar ao topo"
-      className={`fixed z-40 inline-flex h-[38px] w-[38px] items-center justify-center rounded-full border border-[#E2E8F0] bg-[#FFFFFF] text-[#0C2340] shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C2340] focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 ${
-        isLauncherHiddenOnRoute ? "bottom-4 right-4" : "bottom-[92px] right-5 sm:right-7"
-      }`}
+      className="fixed bottom-4 right-4 z-40 inline-flex h-[38px] w-[38px] items-center justify-center rounded-full border border-[#E2E8F0] bg-[#FFFFFF] text-[#0C2340] shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C2340] focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
     >
       <ArrowUp className="size-4" aria-hidden="true" />
     </button>

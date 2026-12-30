@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { resolveArticleFunnelKit } from "./funnelBanners";
 
 describe("resolveArticleFunnelKit (Padrão RD Station)", () => {
-  it("mapeia artigos de currículo/carreira para banner WebP de currículo e /analise quando funil ativo", () => {
+  it("mapeia artigos de currículo/carreira para banner WebP de currículo sem oferta paga", () => {
     const kit = resolveArticleFunnelKit({
       slug: "como-enviar-curriculo-pelo-whatsapp",
       cluster: "oficios-e-curriculo",
@@ -11,7 +11,7 @@ describe("resolveArticleFunnelKit (Padrão RD Station)", () => {
     expect(kit.openingBanner.desktopSrc).toBe("/banners/banner-curriculo-desktop.webp");
     expect(kit.openingBanner.mobileSrc).toBe("/banners/banner-curriculo-mobile.webp");
     expect(kit.openingBanner.href).toContain("/ferramentas/gerador-curriculo-ats");
-    expect(kit.inlineAction?.href).toContain("/servicos/analisar-curriculo");
+    expect(kit.inlineAction).toBeNull();
     expect(kit.inlineCallout.href).toContain("/ferramentas/gerador-mensagem-whatsapp");
   });
 
