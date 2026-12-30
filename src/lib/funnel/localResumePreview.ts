@@ -1,3 +1,5 @@
+import { resumeSignals } from "@/lib/editorial/curriculo-ats/resumeSignals";
+
 export type LocalPillarStatus = "critical" | "warning" | "good";
 export type LocalScoreTier = "forte" | "bom" | "risco";
 
@@ -70,48 +72,10 @@ export function buildLocalTechnicalPreview(
   filename: string,
   targetJobHint?: string
 ): LocalTechnicalPreview {
-  const normalized = extractedText.replace(/\s+/g, " ").trim();
-  const words = normalized ? normalized.split(/\s+/) : [];
-  const wordCount = words.length;
-  const estimatedPages = Math.max(1, Math.min(6, Math.ceil(wordCount / 380)));
-
-  const hasEmail = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(normalized);
-  const hasPhone =
-    /(?:\+?55\s?)?(?:\(?\d{2}\)?\s?)?(?:9\s?)?\d{4}[-.\s]?\d{4}/.test(
-      normalized
-    );
-
-  const lower = normalized
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-
-  const hasExperienceSection =
-    /\b(experiencia|historico profissional|trajetoria|atuacao|cargos|empregos?)\b/.test(
-      lower
-    );
-  const hasEducationSection =
-    /\b(formacao|escolaridade|ensino medio|ensino superior|graduacao|tecnico|cursos?)\b/.test(
-      lower
-    );
-  const hasSkillsSection =
-    /\b(habilidades|competencias|conhecimentos|ferramentas|sistemas|cnh|certificacoes)\b/.test(
-      lower
-    );
-
-  const hasMetrics =
-    /\b(\d+\s?%|\+\s?\d+|r\$\s?\d+|\d+\s?(clientes|vendas|anos|pessoas|equipe|unidades|entregas|projetos|chamados|atendimentos|pedidos|pacientes|alunos|processos))\b/i.test(
-      lower
-    );
-  const hasVagueCliches =
-    /\b(proativo|dinamico|dedicado|facilidade de aprendizado|trabalho em equipe|em busca de oportunidade|crescer junto)\b/.test(
-      lower
-    );
-  const hasDates = /\b(19|20)\d{2}\b/.test(lower);
-  const hasActionVerbs =
-    /\b(gerenciei|coordenei|reduzi|aumentei|implantei|atendi|controlei|operei|organizei|liderando|responsavel por|desenvolvi|vendi|negociei|realizei|executei|administrei|conduzi)\b/.test(
-      lower
-    );
+  const {
+    wordCount, estimatedPages, lower, hasEmail, hasPhone, hasExperienceSection,
+    hasEducationSection, hasSkillsSection, hasMetrics, hasVagueCliches, hasDates, hasActionVerbs,
+  } = resumeSignals(extractedText);
 
   const detectedSectionsCount = [
     hasExperienceSection,

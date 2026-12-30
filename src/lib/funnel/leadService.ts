@@ -38,6 +38,7 @@ export type SourcePageType =
   | "blog_hub"
   | "blog_home"
   | "footer"
+  | "tool"
   | "resource_modal";
 
 export interface LeadPayload {
@@ -312,6 +313,36 @@ if (typeof window !== "undefined") {
 export async function submitLead(
   payload: LeadPayload
 ): Promise<LeadSubmissionResult> {
+  // O cadastro voluntário em ferramentas não inclui a navegação nem entra na fila offline.
+  if (payload.sourcePageType === "tool") {
+    if (!payload.consentAccepted || !payload.newsletterOptIn) {
+      throw new Error("Confirme se deseja receber as dicas por e-mail.");
+    }
+    const response = await fetch(getLeadsApiEndpoint(), {
+      method: "POST",
+      headers: getHeaders(),
+      referrerPolicy: "no-referrer",
+      signal: AbortSignal.timeout(10000),
+      body: JSON.stringify({
+        email: payload.email,
+        leadIntent: payload.leadIntent,
+        captureVariant: "updates",
+        sourcePageType: "tool",
+        sourceSlug: payload.sourceSlug,
+        consentAccepted: true,
+        consentTextVersion: payload.consentTextVersion,
+        newsletterOptIn: true,
+        whatsappOptIn: false,
+      }),
+    });
+    if (!response.ok) throw new Error("Inscrição indisponível.");
+    const result = (await response.json()) as LeadSubmissionResult;
+    if (result.success !== true || !result.leadId || result.status !== "active") {
+      throw new Error("Inscrição não confirmada.");
+    }
+    return result;
+  }
+
   const navContext = extractNavigationContext();
   const mergedPayload: LeadPayload = {
     ...navContext,

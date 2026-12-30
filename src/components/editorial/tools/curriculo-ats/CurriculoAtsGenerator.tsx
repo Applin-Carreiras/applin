@@ -281,7 +281,7 @@ export default function CurriculoAtsGenerator() {
         </div>
 
         {/* Coluna direita: Prévia ao vivo sticky */}
-        <div className={`min-w-0 lg:sticky lg:top-20 ${hasGenerated ? "block" : "hidden lg:block"}`}>
+        <div className={`min-w-0 lg:sticky lg:top-32 ${hasGenerated ? "block" : "hidden lg:block"}`}>
           <GeneratedResult
             data={debouncedData}
             onChange={(next) => {

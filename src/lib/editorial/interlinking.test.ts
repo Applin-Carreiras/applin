@@ -5,6 +5,17 @@ import { blogPostsFromRegistry } from "./registry";
 describe("getContextualLinks", () => {
   const published = blogPostsFromRegistry.filter((p) => p.status === "published");
 
+  it.each([
+    ["erros-no-curriculo", "Erros no currículo", "analisador-curriculo"],
+    ["revisar-curriculo", "Como revisar o currículo", "analisador-curriculo"],
+    ["alternativa-ao-canva-para-curriculo-ats", "Currículo no Canva", "analisador-curriculo"],
+    ["modelo-de-curriculo", "Modelo de currículo", "gerador-curriculo-ats"],
+    ["erros-no-curriculo-whatsapp", "Enviar currículo pelo WhatsApp", "gerador-mensagem-whatsapp"],
+  ])("preserva a intenção de %s", (slug, title, expected) => {
+    const post = { ...published[0], type: undefined, slug, title, tags: [], cluster: "carreira" as const };
+    expect(getContextualLinks(post, []).tool?.slug).toBe(expected);
+  });
+
   it("never returns the current post itself", () => {
     const sample = published[0];
     const result = getContextualLinks(sample, published);

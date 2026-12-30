@@ -10,6 +10,7 @@ import SeguroDesempregoCalculator from "@/components/editorial/tools/SeguroDesem
 import SalarioLiquidoCalculator from "@/components/editorial/tools/SalarioLiquidoCalculator";
 import WhatsAppMessageGenerator from "@/components/editorial/tools/WhatsAppMessageGenerator";
 import ObjetivoCurriculoGenerator from "@/components/editorial/tools/ObjetivoCurriculoGenerator";
+import ResumeAnalyzer from "@/components/editorial/tools/curriculo-ats/ResumeAnalyzer";
 import CurriculoAtsGenerator from "@/components/editorial/tools/curriculo-ats/CurriculoAtsGenerator";
 import ConsultaCboTool from "@/components/editorial/tools/ConsultaCboTool";
 import ComparadorProfissoesTool from "@/components/editorial/tools/ComparadorProfissoesTool";
@@ -91,7 +92,11 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
     notFound();
   }
 
-  const otherTools = EDITORIAL_TOOLS.filter((t) => t.slug !== tool.slug);
+  const otherTools = EDITORIAL_TOOLS.filter((t) =>
+    t.slug !== tool.slug &&
+    !(tool.slug === "analisador-curriculo" && t.slug === "gerador-curriculo-ats") &&
+    !(tool.slug === "gerador-curriculo-ats" && t.slug === "analisador-curriculo")
+  );
   const profissoesManifest =
     tool.slug === "consulta-cbo" || tool.slug === "comparador-profissoes"
       ? await fetchProfissoesManifest()
@@ -113,7 +118,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
     if (toolSlug.includes("salario-liquido")) return <SalarioLiquidoIllustration className="w-full h-32" />;
     if (toolSlug.includes("rescisao")) return <RescisaoIllustration className="w-full h-32" />;
     if (toolSlug.includes("whatsapp")) return <WhatsAppIllustration className="w-full h-32" />;
-    if (toolSlug.includes("curriculo-ats")) return <CurriculoAtsIllustration className="w-full h-32" />;
+    if (toolSlug.includes("curriculo-ats") || toolSlug === "analisador-curriculo") return <CurriculoAtsIllustration className="w-full h-32" />;
     if (toolSlug.includes("consulta-cbo")) return <ConsultaCboIllustration className="w-full h-32" />;
     if (toolSlug.includes("comparador-profissoes")) return <ComparadorProfissoesIllustration className="w-full h-32" />;
     if (toolSlug.includes("objetivo")) return <ObjetivoIllustration className="w-full h-32" />;
@@ -177,11 +182,11 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
         actionColor: "text-emerald-700 group-hover:text-emerald-800",
       };
     }
-    if (toolSlug.includes("curriculo-ats")) {
+    if (toolSlug.includes("curriculo-ats") || toolSlug === "analisador-curriculo") {
       return {
-        label: "CURRÍCULO ATS",
+        label: toolSlug === "analisador-curriculo" ? "REVISÃO" : "CURRÍCULO ATS",
         pill: "bg-blue-100 text-blue-900 border-blue-200",
-        action: "Criar currículo",
+        action: toolSlug === "analisador-curriculo" ? "Analisar currículo" : "Criar currículo",
         actionColor: "text-[#0A2540] group-hover:text-blue-900",
       };
     }
@@ -266,6 +271,7 @@ export default async function EditorialToolPage({ params }: ToolPageProps) {
           {tool.slug === "gerador-mensagem-whatsapp" && <WhatsAppMessageGenerator />}
           {tool.slug === "gerador-objetivo-curriculo" && <ObjetivoCurriculoGenerator />}
           {tool.slug === "gerador-curriculo-ats" && <CurriculoAtsGenerator />}
+          {tool.slug === "analisador-curriculo" && <ResumeAnalyzer />}
           {tool.slug === "consulta-cbo" && <ConsultaCboTool initialManifest={profissoesManifest} />}
           {tool.slug === "comparador-profissoes" && (
             <ComparadorProfissoesTool

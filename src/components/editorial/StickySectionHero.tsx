@@ -29,15 +29,23 @@ export default function StickySectionHero({
   const heroRef = useRef<HTMLElement | null>(null);
   const [isSticky, setIsSticky] = useState(false);
   const [headerHeight, setHeaderHeight] = useState(0);
+  const [headerHidden, setHeaderHidden] = useState(false);
 
   useEffect(() => {
-    const headerEl = document.querySelector("header");
+    const findPrimaryHeader = () =>
+      document.querySelector<HTMLElement>('header[data-header-hidden]') ??
+      document.querySelector<HTMLElement>("header");
 
     const syncMetrics = () => {
+      const headerEl = findPrimaryHeader();
       const currentHeaderHeight = headerEl
         ? Math.round(headerEl.getBoundingClientRect().height)
         : 0;
+      const isCurrentlyHidden =
+        headerEl?.getAttribute("data-header-hidden") === "true";
+
       setHeaderHeight(currentHeaderHeight);
+      setHeaderHidden(isCurrentlyHidden);
 
       if (!heroRef.current) return;
       const heroRect = heroRef.current.getBoundingClientRect();
@@ -49,10 +57,21 @@ export default function StickySectionHero({
     window.addEventListener("scroll", syncMetrics, { passive: true });
     window.addEventListener("resize", syncMetrics, { passive: true });
 
+    const headerEl = findPrimaryHeader();
     let resizeObserver: ResizeObserver | null = null;
-    if (headerEl && typeof ResizeObserver !== "undefined") {
-      resizeObserver = new ResizeObserver(syncMetrics);
-      resizeObserver.observe(headerEl);
+    let mutationObserver: MutationObserver | null = null;
+    if (headerEl) {
+      if (typeof ResizeObserver !== "undefined") {
+        resizeObserver = new ResizeObserver(syncMetrics);
+        resizeObserver.observe(headerEl);
+      }
+      if (typeof MutationObserver !== "undefined") {
+        mutationObserver = new MutationObserver(syncMetrics);
+        mutationObserver.observe(headerEl, {
+          attributes: true,
+          attributeFilter: ["data-header-hidden"],
+        });
+      }
     }
 
     return () => {
@@ -60,6 +79,7 @@ export default function StickySectionHero({
       window.removeEventListener("scroll", syncMetrics);
       window.removeEventListener("resize", syncMetrics);
       resizeObserver?.disconnect();
+      mutationObserver?.disconnect();
     };
   }, []);
 
@@ -73,11 +93,22 @@ export default function StickySectionHero({
         <div
           role="region"
           aria-label={`Seção atual: ${title}`}
-          style={{ top: `${headerHeight}px` }}
-          className="fixed inset-x-0 z-30 bg-[#0A2540]/95 backdrop-blur-md text-white border-b border-white/15 shadow-md transition-all duration-200 ease-out"
+          aria-hidden={headerHidden || undefined}
+          inert={headerHidden ? true : undefined}
+          style={{
+            top: `${headerHeight}px`,
+            transform: headerHidden
+              ? `translateY(calc(-100% - ${headerHeight}px))`
+              : "translateY(0)",
+          }}
+          className={`fixed inset-x-0 z-30 bg-[#0A2540]/95 backdrop-blur-md text-white border-b border-white/15 shadow-md transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none ${
+            headerHidden
+              ? "opacity-0 pointer-events-none"
+              : "opacity-100 pointer-events-auto"
+          }`}
         >
           <div
-            className={`${containerClassName} px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4`}
+            className={`${containerClassName} px-4 sm:px-6 lg:px-8 py-1 flex items-center justify-between gap-4`}
           >
             <span className="font-serif text-base sm:text-lg font-bold tracking-tight text-white truncate">
               {title}
@@ -86,7 +117,7 @@ export default function StickySectionHero({
             {backHref && backLabel && (
               <Link
                 href={backHref}
-                className="shrink-0 text-xs font-semibold text-slate-200 hover:text-white transition-colors"
+                className="inline-flex min-h-[44px] shrink-0 items-center px-2 -mr-2 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-md"
               >
                 {backLabel}
               </Link>

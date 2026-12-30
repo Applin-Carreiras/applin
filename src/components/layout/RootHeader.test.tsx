@@ -7,22 +7,19 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("RootHeader (Applin 3.0: Single-row Header, Unified Tree & A11y)", () => {
-  it("renders single-row desktop bar and unified links in SSR HTML with Services always active", () => {
+  it("renders single-row desktop bar and unified links in SSR HTML without commercial links", () => {
     const html = renderToStaticMarkup(<RootHeader />);
 
     // Primary 1st-level desktop labels
     expect(html).toContain("Guias");
     expect(html).toContain("Notícias");
     expect(html).toContain("Profissões e salários");
-    expect(html).toContain("Serviços");
+    expect(html).not.toContain("Serviços");
     expect(html).toContain("Ferramentas grátis");
     expect(html).toContain("Entrar");
 
-    // Services always visible and omits catalog link with 1 service
-    expect(html).toContain("Analisar currículo");
-    expect(html).toContain("Prévia grátis e análise completa paga");
-    expect(html).toContain('href="/servicos/analisar-curriculo"');
-    expect(html).not.toContain("Ver todos os serviços");
+    expect(html).not.toContain("Analisar currículo");
+    expect(html).not.toContain('href="/servicos');
 
     // Collapsed dropdown/drawer links remain in HTML for SEO crawlability
     expect(html).toContain('href="/oficios-e-curriculo"');

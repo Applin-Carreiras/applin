@@ -87,8 +87,6 @@ const nextConfig: NextConfig = {
       { source: "/blog/profissoes/:path*", destination: "/?categoria=profissoes", permanent: true },
       { source: "/blog/mercado-de-trabalho/:path*", destination: "/?categoria=mercado-de-trabalho", permanent: true },
       { source: "/sitemap-news.xml", destination: "/news-sitemap.xml", permanent: true },
-      { source: "/servicos", destination: "/servicos/analisar-curriculo", permanent: false },
-      { source: "/analise", destination: "/servicos/analisar-curriculo", permanent: true },
     ];
   },
   async rewrites() {
@@ -103,6 +101,10 @@ const nextConfig: NextConfig = {
       {
         source: "/api/funil/:path*",
         destination: `${target}/api/funil/:path*`,
+      },
+      {
+        source: "/api/leads",
+        destination: `${target}/api/leads`,
       },
     ];
   },

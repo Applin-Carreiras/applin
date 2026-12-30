@@ -26,7 +26,7 @@ export const TOOL_CATEGORIES: readonly ToolCategoryInfo[] = [
   {
     id: "curriculo-ats",
     label: "Currículo & Modelos",
-    description: "Estruturação de objetivos e formatação otimizada para sistemas ATS.",
+    description: "Criação, revisão e formatação de currículos para processos seletivos.",
   },
   {
     id: "direitos-trabalhistas",
@@ -146,6 +146,21 @@ export const EDITORIAL_TOOLS: readonly EditorialTool[] = [
     iconName: "Scale",
     isNew: true,
     isFeatured: true,
+  },
+  {
+    slug: "analisador-curriculo",
+    name: "Analisador de Currículo Grátis",
+    seoTitle: "Analisador de Currículo Grátis: Confira seu CV Online",
+    shortDescription: "Analise seu currículo em PDF ou Word gratuitamente. Confira a estrutura, identifique pontos de melhoria e receba orientações práticas sem cadastro.",
+    fullDescription: "Revise contatos, experiência, formação e habilidades. Compare o texto com uma vaga e imprima o resultado sem enviar o documento ao servidor.",
+    category: "curriculo-ats",
+    categoryLabel: "Currículo & Modelos",
+    targetArticleSlug: "alternativa-ao-canva-para-curriculo-ats",
+    status: "active",
+    hostingMode: "native",
+    features: ["PDF, Word ou texto colado", "Análise local sem cadastro", "Comparação opcional com uma vaga"],
+    iconName: "FileText",
+    isNew: true,
   },
   {
     slug: "calculadora-rescisao-clt",
@@ -306,7 +321,7 @@ export interface ToolNextStepLink {
   readonly label: string;
   readonly description: string;
   readonly href: string;
-  readonly badge: "Ferramenta grátis" | "Guia 2027";
+  readonly badge: "Ferramenta grátis" | "Guia 2027" | "Guia prático";
 }
 
 export interface ToolNextStepsConfig {
@@ -323,19 +338,39 @@ export interface ToolNextStepsConfig {
 }
 
 export const TOOL_NEXT_STEPS: Readonly<Record<string, ToolNextStepsConfig>> = {
+  "analisador-curriculo": {
+    heading: "Como aplicar as sugestões",
+    recommendationsHeading: "Cursos para desenvolver novas habilidades",
+    recommendations: [
+      getCareerRecommendationById("ead-mec-gratuitos"),
+      getCareerRecommendationById("ead-senac-servicos"),
+    ],
+    primary: {
+      label: "Editar o currículo no gerador gratuito",
+      description: "Importe o arquivo no gerador, revise os campos e baixe uma nova versão em PDF ou Word.",
+      href: "/ferramentas/gerador-curriculo-ats",
+      badge: "Ferramenta grátis",
+    },
+    secondary: {
+      label: "Ver como deixar o PDF legível",
+      description: "Confira a ordem de leitura e a formatação do currículo antes de enviá-lo.",
+      href: "/blog/alternativa-ao-canva-para-curriculo-ats",
+      badge: "Guia prático",
+    },
+  },
   "gerador-curriculo-ats": {
     heading: "Próximos passos após baixar seu currículo",
     primary: {
+      label: "Revisar meu currículo grátis",
+      description: "Confira as informações que o analisador consegue ler no arquivo que você baixou.",
+      href: "/ferramentas/analisador-curriculo",
+      badge: "Ferramenta grátis",
+    },
+    secondary: {
       label: "Criar mensagem educada para WhatsApp",
       description: "Vai enviar o currículo pelo celular? Gere uma abordagem pronta para recrutadores.",
       href: "/ferramentas/gerador-mensagem-whatsapp",
       badge: "Ferramenta grátis",
-    },
-    secondary: {
-      label: "Ver os 7 estados que mais contratam 45+ em 2027",
-      description: "Confira o levantamento do Novo CAGED com onde estão as melhores vagas para quem tem 45+.",
-      href: "/blog/estados-que-mais-contratam-45-mais",
-      badge: "Guia 2027",
     },
     recommendationsHeading: "Trilhas gratuitas e oficiais para fortalecer seu currículo",
     recommendations: [

@@ -11,10 +11,10 @@ export interface WikidataEntityRef {
 export const WIKIDATA_TOPIC_TAXONOMY: Readonly<Record<string, WikidataEntityRef>> = {
   // Fundamentos de Currículo e ATS
   "curriculo": { qid: "Q186649", name: "Curriculum vitae", url: "https://www.wikidata.org/wiki/Q186649" },
-  "curriculo-ats": { qid: "Q738983", name: "Applicant Tracking System", url: "https://www.wikidata.org/wiki/Q738983" },
-  "ats": { qid: "Q738983", name: "Applicant Tracking System", url: "https://www.wikidata.org/wiki/Q738983" },
-  "ats-fundamentos": { qid: "Q738983", name: "Applicant Tracking System", url: "https://www.wikidata.org/wiki/Q738983" },
-  "formatacao-ats": { qid: "Q738983", name: "Applicant Tracking System", url: "https://www.wikidata.org/wiki/Q738983" },
+  "curriculo-ats": { qid: "Q4781462", name: "Applicant Tracking System", url: "https://www.wikidata.org/wiki/Q4781462" },
+  "ats": { qid: "Q4781462", name: "Applicant Tracking System", url: "https://www.wikidata.org/wiki/Q4781462" },
+  "ats-fundamentos": { qid: "Q4781462", name: "Applicant Tracking System", url: "https://www.wikidata.org/wiki/Q4781462" },
+  "formatacao-ats": { qid: "Q4781462", name: "Applicant Tracking System", url: "https://www.wikidata.org/wiki/Q4781462" },
   "formatacao-curriculo": { qid: "Q186649", name: "Curriculum vitae", url: "https://www.wikidata.org/wiki/Q186649" },
   "modelo-de-curriculo": { qid: "Q186649", name: "Curriculum vitae", url: "https://www.wikidata.org/wiki/Q186649" },
 
@@ -124,11 +124,15 @@ export const TOOL_WIKIDATA_ABOUT: Readonly<Record<string, readonly ToolWikidataT
   ],
   "gerador-objetivo-curriculo": [
     { "@type": "Thing", name: "Curriculum vitae", sameAs: "https://www.wikidata.org/wiki/Q186649" },
-    { "@type": "Thing", name: "Applicant Tracking System", sameAs: "https://www.wikidata.org/wiki/Q738983" },
+    { "@type": "Thing", name: "Applicant Tracking System", sameAs: "https://www.wikidata.org/wiki/Q4781462" },
+  ],
+  "analisador-curriculo": [
+    { "@type": "Thing", name: "Curriculum vitae", sameAs: "https://www.wikidata.org/wiki/Q186649" },
+    { "@type": "Thing", name: "Applicant Tracking System", sameAs: "https://www.wikidata.org/wiki/Q4781462" },
   ],
   "gerador-curriculo-ats": [
     { "@type": "Thing", name: "Curriculum vitae", sameAs: "https://www.wikidata.org/wiki/Q186649" },
-    { "@type": "Thing", name: "Applicant Tracking System", sameAs: "https://www.wikidata.org/wiki/Q738983" },
+    { "@type": "Thing", name: "Applicant Tracking System", sameAs: "https://www.wikidata.org/wiki/Q4781462" },
   ],
   "calculadora-seguro-desemprego": [
     { "@type": "Thing", name: "Seguro-desemprego", sameAs: "https://www.wikidata.org/wiki/Q190024" },

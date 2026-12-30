@@ -164,43 +164,51 @@ export async function BlogArticleRoute({
     type: resolved.post.type,
   });
 
+  const reviewTool = contextualLinks.tool?.slug === "analisador-curriculo" &&
+    !JSON.stringify(renderableBlocks).includes("/ferramentas/analisador-curriculo")
+    ? contextualLinks.tool
+    : null;
+
   const Content = () => (
-    <BlogBlockRenderer
-      blocks={renderableBlocks}
-      posts={livePosts}
-      article={resolved.post}
-      renderAdSlot={(slotIdx) => {
-        if (slotIdx === 0 && funnelKit.inlineAction) {
-          return (
-            <EditorialInlineActionCard
-              key="rd-inline-action"
-              card={funnelKit.inlineAction}
-              articleSlug={slug}
-            />
-          );
+    <>
+      <BlogBlockRenderer
+        blocks={renderableBlocks}
+        posts={livePosts}
+        article={resolved.post}
+        renderAdSlot={(slotIdx) => {
+          if (slotIdx === 0 && funnelKit.inlineAction) {
+            return (
+              <EditorialInlineActionCard
+                key="rd-inline-action"
+                card={funnelKit.inlineAction}
+                articleSlug={slug}
+              />
+            );
+          }
+          if (slotIdx === 1) {
+            return (
+              <EditorialInlineCallout
+                key="rd-inline-callout"
+                callout={funnelKit.inlineCallout}
+                articleSlug={slug}
+              />
+            );
+          }
+          return null;
+        }}
+        contextualProfissaoSlot={
+          relatedProfissao ? (
+            <ArticleRelatedProfissaoCallout profissao={relatedProfissao} />
+          ) : undefined
         }
-        if (slotIdx === 1) {
-          return (
-            <EditorialInlineCallout
-              key="rd-inline-callout"
-              callout={funnelKit.inlineCallout}
-              articleSlug={slug}
-            />
-          );
+        contextualArticleSlot={
+          contextualLinks.article ? (
+            <ContextualArticleCallout variant="article" post={contextualLinks.article} />
+          ) : undefined
         }
-        return null;
-      }}
-      contextualProfissaoSlot={
-        relatedProfissao ? (
-          <ArticleRelatedProfissaoCallout profissao={relatedProfissao} />
-        ) : undefined
-      }
-      contextualArticleSlot={
-        contextualLinks.article ? (
-          <ContextualArticleCallout variant="article" post={contextualLinks.article} />
-        ) : undefined
-      }
-    />
+      />
+      {reviewTool && <ContextualArticleCallout variant="tool" tool={reviewTool} cluster={resolved.post.cluster} />}
+    </>
   );
 
   return (

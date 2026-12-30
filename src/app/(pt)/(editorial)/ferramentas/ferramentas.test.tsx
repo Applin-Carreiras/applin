@@ -22,7 +22,7 @@ describe("Dynamic Tool Page (/ferramentas/[slug])", () => {
   it("generateStaticParams pre-renders all registered tools", async () => {
     const params = await generateStaticParams();
     expect(params.length).toBe(EDITORIAL_TOOLS.length);
-    expect(params.length).toBe(11);
+    expect(params.filter(p => p.slug === "analisador-curriculo")).toHaveLength(1);
     expect(params.map((p) => p.slug)).toEqual(EDITORIAL_TOOLS.map((t) => t.slug));
     expect(params.map((p) => p.slug)).toContain("consulta-cbo");
     expect(params.map((p) => p.slug)).toContain("comparador-profissoes");
@@ -39,6 +39,12 @@ describe("Dynamic Tool Page (/ferramentas/[slug])", () => {
     expect(meta.alternates?.canonical).toBe(
       "https://applin.com.br/ferramentas/calculadora-salario-liquido-clt"
     );
+  });
+
+  it("mantém a URL canônica e o título do analisador", async () => {
+    const meta = await generateToolMetadata({ params: Promise.resolve({ slug: "analisador-curriculo" }) });
+    expect(meta.alternates?.canonical).toBe("https://applin.com.br/ferramentas/analisador-curriculo");
+    expect(meta.title).toBe("Analisador de Currículo Grátis: Confira seu CV Online");
   });
 
   it("returns fallback title for an unknown tool in generateMetadata", async () => {

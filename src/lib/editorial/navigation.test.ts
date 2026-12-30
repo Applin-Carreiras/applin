@@ -28,13 +28,12 @@ describe("editorial navigation (Applin 3.0)", () => {
     expect(HEADER_CLUSTER_LINKS[1].href).toBe("/direitos-e-dinheiro");
   });
 
-  it("builds a single unified tree for desktop and mobile with Services always active", () => {
+  it("builds a single unified tree for desktop and mobile without inactive services", () => {
     const tree = getPrimaryNavigation();
     expect(tree.map((item) => item.id)).toEqual([
       "guias",
       "noticias",
       "profissoes-e-salarios",
-      "servicos",
     ]);
 
     const guias = tree.find((item) => item.id === "guias");
@@ -57,18 +56,8 @@ describe("editorial navigation (Applin 3.0)", () => {
       "/indicadores",
     ]);
 
-    const servicos = tree.find((item) => item.id === "servicos");
-    expect(servicos).toBeDefined();
-    expect(servicos?.label).toBe("Serviços");
-    expect(servicos?.subItems).toHaveLength(AVAILABLE_SERVICES.length);
-    expect(servicos?.subItems?.[0]).toMatchObject({
-      label: "Analisar currículo",
-      href: "/servicos/analisar-curriculo",
-      description: "Prévia grátis e análise completa paga",
-    });
-    expect(
-      servicos?.subItems?.some((sub) => sub.label.includes("Ver todos os serviços")),
-    ).toBe(false);
+    expect(AVAILABLE_SERVICES).toHaveLength(0);
+    expect(JSON.stringify(tree)).not.toContain("/servicos");
   });
 
   it("keeps MAIN_NAV_LINKS and MOBILE_DRAWER_LINKS free of footer-only routes", () => {

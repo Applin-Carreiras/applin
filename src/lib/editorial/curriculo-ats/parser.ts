@@ -1,6 +1,6 @@
 import type { ResumeData } from "./types";
 
-const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
+export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
 
 const EMAIL_RE = /[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/;
 const PHONE_RE = /(?:\+?55\s?)?(?:\(?\d{2}\)?\s?)?(?:9?\d{4}[\s\-]?\d{4})/;

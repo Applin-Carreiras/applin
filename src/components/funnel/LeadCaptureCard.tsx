@@ -170,6 +170,7 @@ export default function LeadCaptureCard({
   className = "",
 }: LeadCaptureCardProps) {
   const componentId = useId();
+  const toolUpdates = sourcePageType === "tool";
   const effectiveMode: CaptureVariant =
     mode ?? (variant === "quick_alert" ? "updates" : "progressive");
 
@@ -234,7 +235,9 @@ export default function LeadCaptureCard({
       setStep(effectiveMode === "updates" ? 3 : 2);
     } catch (err) {
       setErrorMessage(
-        err instanceof Error
+        toolUpdates
+          ? "Não foi possível confirmar a inscrição. Você pode tentar de novo ou continuar usando o resultado."
+          : err instanceof Error
           ? err.message
           : "Não foi possível enviar seus dados. Tente novamente."
       );
@@ -278,8 +281,9 @@ export default function LeadCaptureCard({
   const isCentered = !isCompact;
   const isUpdatesFlow = variant === "quick_alert" || effectiveMode === "updates";
 
-  const step1ButtonText =
-    variant === "quick_alert"
+  const step1ButtonText = toolUpdates
+    ? "Quero receber dicas"
+    : variant === "quick_alert"
       ? "Quero Acompanhar →"
       : isCompact
       ? "Receber Grátis →"
@@ -762,7 +766,9 @@ export default function LeadCaptureCard({
               }
             >
               {isUpdatesFlow
-                ? "Você passará a receber nossas atualizações semanais em:"
+                ? toolUpdates
+                  ? "Você receberá dicas e novidades do Applin em:"
+                  : "Você passará a receber nossas atualizações semanais em:"
                 : "Enviamos os materiais e instruções diretamente para:"}
             </p>
             <p

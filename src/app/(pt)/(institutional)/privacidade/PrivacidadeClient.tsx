@@ -52,7 +52,7 @@ export default function PrivacidadeClient() {
           <p>{t("privacidade.s3Text")}</p>
         </section>
 
-        <section id="analise-curriculo">
+        <section id="gerador-curriculo">
           <h2 className="mb-2 text-lg font-semibold text-foreground">
             {t("privacidade.s4Title")}
           </h2>

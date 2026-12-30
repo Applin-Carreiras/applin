@@ -644,3 +644,16 @@
     animation: none;
   }
 }
+
+@media print {
+  body:has(#resume-report) :is(header, footer, aside, nav, button),
+  body:has(#resume-report) main :not(:has(#resume-report)):not(#resume-report, #resume-report *) {
+    display: none !important;
+  }
+  body:has(#resume-report) main *:has(#resume-report) {
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+}

@@ -26,7 +26,6 @@ import { getLiveApplinLePodcasts } from "@/lib/editorial/applinLePodcasts";
 export const SITE_URL = "https://applin.com.br";
 
 export const STATIC_PAGE_LAST_MODIFIED: Record<string, string> = {
-  "/servicos/analisar-curriculo": "2026-12-23T00:00:00.000Z",
   "/ferramentas": "2026-11-25T00:00:00.000Z",
   "/indicadores": "2026-11-27T00:00:00.000Z",
   "/podcasts": "2026-11-27T00:00:00.000Z",
@@ -446,7 +445,6 @@ export async function getInstitutionalSitemapEntries(
 
   const staticRoutes: readonly string[] = [
     ...INSTITUTIONAL_STATIC_ROUTES,
-    "/servicos/analisar-curriculo",
   ];
 
   for (const path of staticRoutes) {
