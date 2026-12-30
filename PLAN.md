@@ -99,3 +99,11 @@ Uma execução por largura em localhost, sem limitação de rede e com recursos 
 ## Fase 5 — Aprovação humana pendente
 
 Entregar evidências visuais, resultados e limitações por repositório. Não promover para produção nem solicitar indexação sem autorização.
+
+### Parecer de homologação em 30/12/2026
+
+A revisão humana dos três PDFs revelou que a descrição de trabalho por conta própria da Célia era recusada. A correção em `af9a713` alterou `analyzeResume.ts` e seu teste. O motor retornou 100 para Marta, 91 para Davi e 47 para Célia. Os 14 testes do módulo passaram após a correção. A suíte completa e o build registrados acima correspondem à versão anterior.
+
+Os PRs [portal #288](https://github.com/Applin-Carreiras/applin/pull/288/files) e [API #21](https://github.com/Applin-Carreiras/applin-api/pull/21/files) reúnem os arquivos para revisão em developer. O ZIP local da fase 4 contém as capturas em desktop e mobile. A retomada comercial está documentada na fase 1.
+
+O endereço do analisador em dev respondeu 404. O POST vazio na rota de leads em dev retornou 400 por falta de consentimento. Para o aceite final, homologar a versão corrigida, cadastrar um endereço de teste autorizado, verificar origem e consentimento persistidos, repetir a inscrição e validar recebimento e descadastro. A publicação aguarda essas evidências e a aprovação humana.
